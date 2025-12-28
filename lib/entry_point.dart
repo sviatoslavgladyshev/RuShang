@@ -102,11 +102,23 @@ class _EntryPointState extends State<EntryPoint> {
                 ? Colors.white
                 : const Color(0xFF101015),
             child: BottomNavigationBar(
-              currentIndex: _currentIndex,
+              currentIndex: AccountTypeManager.isBusiness() 
+                  ? (_currentIndex >= 2 ? _currentIndex + 1 : _currentIndex)
+                  : _currentIndex,
               onTap: (index) {
-                if (index != _currentIndex) {
+                int pageIndex;
+                if (AccountTypeManager.isBusiness()) {
+                  // For business accounts: 0=Home, 1=Categories, 2=Empty(ignore), 3=Favorites, 4=Profile
+                  // Map to pages: 0=Home, 1=Categories, skip 2, 2=Favorites, 3=Profile
+                  if (index == 2) return; // Ignore empty space tap
+                  pageIndex = index > 2 ? index - 1 : index;
+                } else {
+                  // For individual users: 0=Home, 1=Categories, 2=Favorites, 3=Profile
+                  pageIndex = index;
+                }
+                if (pageIndex != _currentIndex) {
                   setState(() {
-                    _currentIndex = index;
+                    _currentIndex = pageIndex;
                   });
                 }
               },
@@ -136,19 +148,20 @@ class _EntryPointState extends State<EntryPoint> {
                       svgIcon("assets/icons/Category.svg", color: primaryColor),
                   label: AppLocalizations.of(context)!.categories,
                 ),
-                // Empty item for center button space
-                const BottomNavigationBarItem(
-                  icon: SizedBox.shrink(),
-                  label: '',
+                // Empty item for center button space (only for business accounts)
+                if (AccountTypeManager.isBusiness())
+                  const BottomNavigationBarItem(
+                    icon: SizedBox.shrink(),
+                    label: '',
+                  ),
+                BottomNavigationBarItem(
+                  icon: svgIcon("assets/icons/Bookmark.svg"),
+                  activeIcon:
+                      svgIcon("assets/icons/Bookmark.svg", color: primaryColor),
+                  label: AccountTypeManager.isBusiness() 
+                      ? 'Мои бизнесы' 
+                      : AppLocalizations.of(context)!.favorites,
                 ),
-            BottomNavigationBarItem(
-              icon: svgIcon("assets/icons/Bookmark.svg"),
-              activeIcon:
-                  svgIcon("assets/icons/Bookmark.svg", color: primaryColor),
-              label: AccountTypeManager.isBusiness() 
-                  ? 'Мои бизнесы' 
-                  : AppLocalizations.of(context)!.favorites,
-            ),
                 BottomNavigationBarItem(
                   icon: svgIcon("assets/icons/Profile.svg"),
                   activeIcon:

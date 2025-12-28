@@ -1,21 +1,6 @@
 # Russian Community Shanghai - Business Directory & E-Commerce App
 
-<p align="center">
-  <img src="readme%20image/Build%20you%20shop%20app%20in%20days.png" alt="Russian Community Shanghai App" style="width: 500px; height: auto;">
-</p>
-
-<p align="center">
-  A comprehensive Flutter mobile application designed for the Russian community in Shanghai. Discover restaurants, entertainment venues, services, and businesses while enabling business owners to publish and manage their listings.
-</p>
-
-<!-- Device image -->
-</br >
-</br >
-<p align="center">
-  <img src="readme image/Device_frame.png" alt="Russian Community Shanghai App - Home and Business Details" style="width: 1100px; height: auto;">
-</p>
-</br >
-</br >
+A comprehensive Flutter mobile application designed for the Russian community in Shanghai. Discover restaurants, entertainment venues, services, and businesses while enabling business owners to publish and manage their listings.
 
 ## About the App
 
@@ -29,25 +14,9 @@
 - **Multi-language Support**: Russian (default) with infrastructure for additional languages
 - **Modern UI/UX**: Clean, minimal design with smooth animations and custom loading states
 
-<!-- Gif preview -->
-</br >
-</br >
-<p align="center">
-  <img src="readme image/FlutterShop_Intro.gif" alt="Russian Community Shanghai App Preview" style="width: 643px; height: auto;">
-</p>
-</br >
-</br >
-
 ### Well Organized Project Structure
 
-The project follows a clean, modular architecture making it easy to maintain and extend:
-
-<!-- Full preview -->
-</br >
-</br >
-<p align="center">
-  <img src="https://public-files.gumroad.com/m3v3lyyipbzczcws5gcuhpbkmczk" alt="Russian Community Shanghai App Screens" style="width: 100%; height: auto;">
-</p>
+The project follows a clean, modular architecture making it easy to maintain and extend.
 
 ### Design Highlights
 
