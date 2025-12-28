@@ -1,0 +1,148 @@
+// For demo only
+import 'package:shop/constants.dart';
+
+class BusinessModel {
+  final String image, category, title, description;
+  final String? address, phone, website;
+  final double? rating;
+  final int? reviewCount;
+
+  BusinessModel({
+    required this.image,
+    required this.category,
+    required this.title,
+    required this.description,
+    this.address,
+    this.phone,
+    this.website,
+    this.rating,
+    this.reviewCount,
+  });
+}
+
+List<BusinessModel> demoPopularBusinesses = [
+  BusinessModel(
+    image: "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=800&q=80",
+    title: "Русский Ресторан 'Москва'",
+    category: "Рестораны",
+    description: "Аутентичная русская кухня в центре Шанхая",
+    address: "Нанкинская улица, 123",
+    phone: "+86 21 1234 5678",
+    rating: 4.8,
+    reviewCount: 127,
+  ),
+  BusinessModel(
+    image: "https://images.unsplash.com/photo-1470229722913-7c0e2dbbafd3?w=800&q=80",
+    title: "Русский Клуб 'Балтика'",
+    category: "Развлечения",
+    description: "Клуб для русскоязычного сообщества с живой музыкой",
+    address: "Хуайхайская дорога, 456",
+    phone: "+86 21 2345 6789",
+    rating: 4.6,
+    reviewCount: 89,
+  ),
+  BusinessModel(
+    image: "https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?w=800&q=80",
+    title: "Русская Парикмахерская",
+    category: "Услуги",
+    description: "Стрижки и укладки в европейском стиле",
+    address: "Улица Сычуань, 789",
+    phone: "+86 21 3456 7890",
+    rating: 4.7,
+    reviewCount: 56,
+  ),
+  BusinessModel(
+    image: "https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=800&q=80",
+    title: "Магазин 'Русские Товары'",
+    category: "Магазины",
+    description: "Продукты и товары из России",
+    address: "Улица Чаншу, 321",
+    phone: "+86 21 4567 8901",
+    rating: 4.9,
+    reviewCount: 203,
+  ),
+  BusinessModel(
+    image: "https://images.unsplash.com/photo-1503676260728-1c00da094a0b?w=800&q=80",
+    title: "Русская Школа Шанхая",
+    category: "Образование",
+    description: "Обучение для детей и взрослых",
+    address: "Улица Хэншань, 654",
+    phone: "+86 21 5678 9012",
+    rating: 4.8,
+    reviewCount: 145,
+  ),
+  BusinessModel(
+    image: "https://images.unsplash.com/photo-1576091160399-112ba8d25d1f?w=800&q=80",
+    title: "Русский Медицинский Центр",
+    category: "Здоровье",
+    description: "Медицинские услуги на русском языке",
+    address: "Улица Фусин, 987",
+    phone: "+86 21 6789 0123",
+    rating: 4.9,
+    reviewCount: 178,
+  ),
+];
+List<BusinessModel> demoFeaturedBusinesses = [
+  BusinessModel(
+    image: "https://images.unsplash.com/photo-1503095396549-807759245b35?w=800&q=80",
+    title: "Русский Театр Шанхая",
+    category: "Развлечения",
+    description: "Театральные постановки и культурные мероприятия",
+    address: "Улица Хуанпу, 111",
+    phone: "+86 21 7890 1234",
+    rating: 4.7,
+    reviewCount: 92,
+  ),
+  BusinessModel(
+    image: "https://images.unsplash.com/photo-1555396273-367ea4eb4db5?w=800&q=80",
+    title: "Русское Кафе 'Самовар'",
+    category: "Рестораны",
+    description: "Уютное кафе с русской выпечкой и чаем",
+    address: "Улица Тяньпин, 222",
+    phone: "+86 21 8901 2345",
+    rating: 4.6,
+    reviewCount: 134,
+  ),
+  BusinessModel(
+    image: "https://images.unsplash.com/photo-1450101499163-c8848c66ca85?w=800&q=80",
+    title: "Русский Юридический Центр",
+    category: "Услуги",
+    description: "Юридические консультации на русском языке",
+    address: "Улица Цзюлу, 333",
+    phone: "+86 21 9012 3456",
+    rating: 4.8,
+    reviewCount: 67,
+  ),
+];
+List<BusinessModel> demoRecommendedBusinesses = [
+  BusinessModel(
+    image: "https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=800&q=80",
+    title: "Русский Фитнес Клуб",
+    category: "Спорт",
+    description: "Тренажерный зал и групповые занятия",
+    address: "Улица Синхуа, 444",
+    phone: "+86 21 0123 4567",
+    rating: 4.5,
+    reviewCount: 78,
+  ),
+  BusinessModel(
+    image: "https://images.unsplash.com/photo-1509440159596-0249088772ff?w=800&q=80",
+    title: "Русская Пекарня",
+    category: "Еда",
+    description: "Свежая выпечка и хлеб",
+    address: "Улица Яньань, 555",
+    phone: "+86 21 1234 5678",
+    rating: 4.9,
+    reviewCount: 156,
+  ),
+  BusinessModel(
+    image: "https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?w=800&q=80",
+    title: "Русский Переводчик",
+    category: "Услуги",
+    description: "Услуги перевода и нотариальные услуги",
+    address: "Улица Цзянсу, 666",
+    phone: "+86 21 2345 6789",
+    rating: 4.7,
+    reviewCount: 112,
+  ),
+];

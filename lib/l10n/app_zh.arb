@@ -1,0 +1,93 @@
+{
+  "@@locale": "zh",
+  "appTitle": "上海俄罗斯社区",
+  "@appTitle": {
+    "description": "The app title"
+  },
+  "home": "首页",
+  "categories": "分类",
+  "favorites": "收藏",
+  "search": "搜索",
+  "profile": "个人资料",
+  "popularPlaces": "热门地点",
+  "recommendedPlaces": "推荐地点",
+  "bestPlaces": "最佳地点",
+  "mostPopular": "最受欢迎",
+  "allCategories": "所有分类",
+  "entertainment": "娱乐",
+  "restaurants": "餐厅",
+  "services": "服务",
+  "businesses": "商业",
+  "welcomeBack": "欢迎回来！",
+  "loginDescription": "使用您注册时输入的数据登录。",
+  "forgotPassword": "忘记密码？",
+  "login": "登录",
+  "noAccount": "没有账户？",
+  "signUp": "注册",
+  "emailAddress": "电子邮件地址",
+  "password": "密码",
+  "findPlace": "找点什么...",
+  "account": "账户",
+  "myPlaces": "我的地点",
+  "addresses": "地址",
+  "settings": "设置",
+  "personalization": "个性化",
+  "notifications": "通知",
+  "off": "关闭",
+  "language": "语言",
+  "location": "位置",
+  "helpSupport": "帮助和支持",
+  "getHelp": "获取帮助",
+  "faq": "常见问题",
+  "logOut": "退出",
+  "skip": "跳过",
+  "wallet": "钱包",
+  "walletHistory": "钱包历史",
+  "returnText": "返回",
+  "@returnText": {
+    "description": "Return text for wallet"
+  },
+  "visit": "访问",
+  "letsGetStarted": "让我们开始吧！",
+  "signUpDescription": "请输入您的有效数据以创建账户。",
+  "agreeWith": "我同意",
+  "termsOfService": "服务条款",
+  "privacyPolicy": "和隐私政策。",
+  "continueButton": "继续",
+  "@continueButton": {
+    "description": "Continue button text"
+  },
+  "haveAccount": "您有账户吗？",
+  "fullName": "全名",
+  "confirmPassword": "确认密码",
+  "enterFullName": "请输入您的全名",
+  "enterPassword": "请输入密码",
+  "confirmPasswordHint": "确认密码",
+  "agreeToTermsError": "请同意服务条款和隐私政策",
+  "newItemsFreeShipping": "新地点 \n免费",
+  "blackFriday": "黑色 \n星期五",
+  "collection": "收藏",
+  "grabYoursNow": "立即 \n获取",
+  "summerSale": "夏季 \n促销",
+  "specialOffer": "特别优惠",
+  "shopNow": "立即查看",
+  "percentOff": "{percent}% 折扣",
+  "@percentOff": {
+    "description": "Discount percentage text",
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "upToPercentOff": "高达 {percent}% 折扣",
+  "@upToPercentOff": {
+    "description": "Up to discount percentage",
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  }
+}
+

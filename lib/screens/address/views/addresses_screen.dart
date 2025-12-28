@@ -1,0 +1,40 @@
+import 'package:flutter/material.dart';
+import 'package:shop/constants.dart';
+import 'package:shop/l10n/app_localizations.dart';
+
+class AddressesScreen extends StatelessWidget {
+  const AddressesScreen({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(
+        title: Text(AppLocalizations.of(context)!.addresses),
+      ),
+      body: SafeArea(
+        child: Center(
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              Icon(
+                Icons.location_on_outlined,
+                size: 64,
+                color: Theme.of(context).iconTheme.color?.withOpacity(0.3),
+              ),
+              const SizedBox(height: defaultPadding),
+              Text(
+                "Нет адресов",
+                style: Theme.of(context).textTheme.titleLarge,
+              ),
+              const SizedBox(height: defaultPadding / 2),
+              Text(
+                "Добавьте адрес для сохранения",
+                style: Theme.of(context).textTheme.bodyMedium,
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}

@@ -1,0 +1,93 @@
+{
+  "@@locale": "en",
+  "appTitle": "Russian Community Shanghai",
+  "@appTitle": {
+    "description": "The app title"
+  },
+  "home": "Home",
+  "categories": "Categories",
+  "favorites": "Favorites",
+  "search": "Search",
+  "profile": "Profile",
+  "popularPlaces": "Popular Places",
+  "recommendedPlaces": "Recommended Places",
+  "bestPlaces": "Best Places",
+  "mostPopular": "Most Popular",
+  "allCategories": "All Categories",
+  "entertainment": "Entertainment",
+  "restaurants": "Restaurants",
+  "services": "Services",
+  "businesses": "Businesses",
+  "welcomeBack": "Welcome back!",
+  "loginDescription": "Log in with your data that you entered during your registration.",
+  "forgotPassword": "Forgot password?",
+  "login": "Log in",
+  "noAccount": "Don't have an account?",
+  "signUp": "Sign up",
+  "emailAddress": "Email address",
+  "password": "Password",
+  "findPlace": "Find something...",
+  "account": "Account",
+  "myPlaces": "My Places",
+  "addresses": "Addresses",
+  "settings": "Settings",
+  "personalization": "Personalization",
+  "notifications": "Notifications",
+  "off": "Off",
+  "language": "Language",
+  "location": "Location",
+  "helpSupport": "Help & Support",
+  "getHelp": "Get Help",
+  "faq": "FAQ",
+  "logOut": "Log Out",
+  "skip": "Skip",
+  "wallet": "Wallet",
+  "walletHistory": "Wallet history",
+  "returnText": "Return",
+  "@returnText": {
+    "description": "Return text for wallet"
+  },
+  "visit": "Visit",
+  "letsGetStarted": "Let's get started!",
+  "signUpDescription": "Please enter your valid data in order to create an account.",
+  "agreeWith": "I agree with the",
+  "termsOfService": "Terms of service",
+  "privacyPolicy": "& privacy policy.",
+  "continueButton": "Continue",
+  "@continueButton": {
+    "description": "Continue button text"
+  },
+  "haveAccount": "Do you have an account?",
+  "fullName": "Full Name",
+  "confirmPassword": "Confirm Password",
+  "enterFullName": "Enter your full name",
+  "enterPassword": "Enter password",
+  "confirmPasswordHint": "Confirm password",
+  "agreeToTermsError": "Please agree to the terms of service and privacy policy",
+  "newItemsFreeShipping": "New items with \nFree shipping",
+  "blackFriday": "Black \nfriday",
+  "collection": "Collection",
+  "grabYoursNow": "Grab \nyours now",
+  "summerSale": "SUMMER \nSALE",
+  "specialOffer": "SPECIAL OFFER",
+  "shopNow": "Shop now",
+  "percentOff": "{percent}% off",
+  "@percentOff": {
+    "description": "Discount percentage text",
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "upToPercentOff": "UP TO {percent}% OFF",
+  "@upToPercentOff": {
+    "description": "Up to discount percentage",
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  }
+}
+

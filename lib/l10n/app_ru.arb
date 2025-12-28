@@ -1,0 +1,93 @@
+{
+  "@@locale": "ru",
+  "appTitle": "РуШан",
+  "@appTitle": {
+    "description": "The app title"
+  },
+  "home": "Главная",
+  "categories": "Категории",
+  "favorites": "Избранное",
+  "search": "Поиск",
+  "profile": "Профиль",
+  "popularPlaces": "Популярные места",
+  "recommendedPlaces": "Рекомендуемые места",
+  "bestPlaces": "Лучшие места",
+  "mostPopular": "Самые популярные",
+  "allCategories": "Все категории",
+  "entertainment": "Развлечения",
+  "restaurants": "Рестораны",
+  "services": "Услуги",
+  "businesses": "Бизнесы",
+  "welcomeBack": "Добро пожаловать!",
+  "loginDescription": "Войдите, используя данные, которые вы указали при регистрации.",
+  "forgotPassword": "Забыли пароль?",
+  "login": "Войти",
+  "noAccount": "Нет аккаунта?",
+  "signUp": "Зарегистрироваться",
+  "emailAddress": "Email адрес",
+  "password": "Пароль",
+  "findPlace": "Найти место...",
+  "account": "Аккаунт",
+  "myPlaces": "Мои места",
+  "addresses": "Адреса",
+  "settings": "Настройки",
+  "personalization": "Персонализация",
+  "notifications": "Уведомления",
+  "off": "Выкл",
+  "language": "Язык",
+  "location": "Местоположение",
+  "helpSupport": "Помощь и поддержка",
+  "getHelp": "Получить помощь",
+  "faq": "Часто задаваемые вопросы",
+  "logOut": "Выйти",
+  "skip": "Пропустить",
+  "wallet": "Кошелек",
+  "walletHistory": "История кошелька",
+  "returnText": "Возврат",
+  "@returnText": {
+    "description": "Return text for wallet"
+  },
+  "visit": "Посещение",
+  "letsGetStarted": "Давайте начнем!",
+  "signUpDescription": "Пожалуйста, введите ваши данные для создания аккаунта.",
+  "agreeWith": "Я согласен с",
+  "termsOfService": "Условиями использования",
+  "privacyPolicy": "политикой конфиденциальности",
+  "continueButton": "Продолжить",
+  "@continueButton": {
+    "description": "Continue button text"
+  },
+  "haveAccount": "У вас уже есть аккаунт?",
+  "fullName": "Полное имя",
+  "confirmPassword": "Подтвердите пароль",
+  "enterFullName": "Введите ваше полное имя",
+  "enterPassword": "Введите пароль",
+  "confirmPasswordHint": "Подтвердите пароль",
+  "agreeToTermsError": "Пожалуйста, согласитесь с условиями использования и политикой конфиденциальности",
+  "newItemsFreeShipping": "Новые места \nБесплатно",
+  "blackFriday": "Черная \nпятница",
+  "collection": "Коллекция",
+  "grabYoursNow": "Получите \nсейчас",
+  "summerSale": "ЛЕТНЯЯ \nРАСПРОДАЖА",
+  "specialOffer": "СПЕЦИАЛЬНОЕ ПРЕДЛОЖЕНИЕ",
+  "shopNow": "Смотреть сейчас",
+  "percentOff": "{percent}% скидка",
+  "@percentOff": {
+    "description": "Discount percentage text",
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "upToPercentOff": "ДО {percent}% СКИДКА",
+  "@upToPercentOff": {
+    "description": "Up to discount percentage",
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  }
+}
+

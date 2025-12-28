@@ -1,0 +1,105 @@
+import 'package:flutter/material.dart';
+import 'package:shop/components/business/business_card.dart';
+import 'package:shop/constants.dart';
+import 'package:shop/l10n/app_localizations.dart';
+import 'package:shop/models/product_model.dart';
+import 'package:shop/route/screen_export.dart';
+import 'package:shop/screens/search/views/components/search_form.dart';
+
+class SearchScreen extends StatefulWidget {
+  const SearchScreen({super.key});
+
+  @override
+  State<SearchScreen> createState() => _SearchScreenState();
+}
+
+class _SearchScreenState extends State<SearchScreen> {
+  String _searchQuery = '';
+  List<BusinessModel> _searchResults = [];
+
+  void _performSearch(String? query) {
+    setState(() {
+      _searchQuery = query ?? '';
+      if (_searchQuery.isEmpty) {
+        _searchResults = [];
+      } else {
+        // Combine all business lists for search
+        final allBusinesses = [
+          ...demoPopularBusinesses,
+          ...demoFeaturedBusinesses,
+          ...demoRecommendedBusinesses,
+        ];
+        _searchResults = allBusinesses
+            .where((business) =>
+                business.title.toLowerCase().contains(_searchQuery.toLowerCase()) ||
+                business.category.toLowerCase().contains(_searchQuery.toLowerCase()) ||
+                business.description.toLowerCase().contains(_searchQuery.toLowerCase()))
+            .toList();
+      }
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(
+        title: Text(AppLocalizations.of(context)!.search),
+      ),
+      body: SafeArea(
+        child: Padding(
+          padding: const EdgeInsets.all(defaultPadding),
+          child: Column(
+            children: [
+              SearchForm(
+                onChanged: _performSearch,
+              ),
+              const SizedBox(height: defaultPadding * 2),
+              Expanded(
+                child: _searchQuery.isEmpty
+                    ? Center(
+                        child: Text(
+                          AppLocalizations.of(context)!.search,
+                          style: Theme.of(context).textTheme.bodyLarge,
+                          textAlign: TextAlign.center,
+                        ),
+                      )
+                    : _searchResults.isEmpty
+                        ? Center(
+                            child: Text(
+                              "Ничего не найдено",
+                              style: Theme.of(context).textTheme.bodyLarge,
+                              textAlign: TextAlign.center,
+                            ),
+                          )
+                        : GridView.builder(
+                            gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+                              crossAxisCount: 3,
+                              childAspectRatio: 0.7,
+                              crossAxisSpacing: defaultPadding / 2,
+                              mainAxisSpacing: defaultPadding / 2,
+                            ),
+                            itemCount: _searchResults.length,
+                            itemBuilder: (context, index) {
+                              final business = _searchResults[index];
+                              return BusinessCard(
+                                image: business.image,
+                                category: business.category,
+                                title: business.title,
+                                rating: business.rating,
+                                reviewCount: business.reviewCount,
+                                press: () {
+                                  Navigator.pushNamed(
+                                      context, productDetailsScreenRoute,
+                                      arguments: index.isEven);
+                                },
+                              );
+                            },
+                          ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}

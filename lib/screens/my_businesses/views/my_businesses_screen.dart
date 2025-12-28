@@ -1,0 +1,74 @@
+import 'package:flutter/material.dart';
+import 'package:shop/components/business/business_card.dart';
+import 'package:shop/constants.dart';
+import 'package:shop/models/product_model.dart';
+import 'package:shop/route/route_constants.dart';
+import 'package:shop/utils/business_storage.dart';
+
+class MyBusinessesScreen extends StatelessWidget {
+  const MyBusinessesScreen({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    final businesses = BusinessStorage.getPublishedBusinesses();
+    
+    return Scaffold(
+      appBar: AppBar(
+        title: const Text('Мои бизнесы'),
+      ),
+      body: businesses.isEmpty
+          ? Center(
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  Icon(
+                    Icons.business_center,
+                    size: 64,
+                    color: Colors.grey[400],
+                  ),
+                  const SizedBox(height: defaultPadding),
+                  Text(
+                    'У вас пока нет опубликованных бизнесов',
+                    style: Theme.of(context).textTheme.titleMedium?.copyWith(
+                      color: Colors.grey[600],
+                    ),
+                    textAlign: TextAlign.center,
+                  ),
+                  const SizedBox(height: defaultPadding),
+                  ElevatedButton.icon(
+                    onPressed: () {
+                      Navigator.pushNamed(context, businessPublishScreenRoute);
+                    },
+                    icon: const Icon(Icons.add),
+                    label: const Text('Опубликовать бизнес'),
+                  ),
+                ],
+              ),
+            )
+          : GridView.builder(
+              padding: const EdgeInsets.all(defaultPadding),
+              gridDelegate: const SliverGridDelegateWithMaxCrossAxisExtent(
+                maxCrossAxisExtent: 200.0,
+                mainAxisSpacing: defaultPadding,
+                crossAxisSpacing: defaultPadding,
+                childAspectRatio: 0.66,
+              ),
+              itemCount: businesses.length,
+              itemBuilder: (context, index) {
+                final business = businesses[index];
+                return BusinessCard(
+                  image: business.image,
+                  category: business.category,
+                  title: business.title,
+                  rating: business.rating,
+                  reviewCount: business.reviewCount,
+                  press: () {
+                    Navigator.pushNamed(context, productDetailsScreenRoute);
+                  },
+                );
+              },
+            ),
+    );
+  }
+}
+
