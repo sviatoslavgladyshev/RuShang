@@ -21,7 +21,7 @@ class ProfileScreen extends StatelessWidget {
             name: AccountTypeManager.isBusiness() ? "Бизнес аккаунт" : "Пользователь",
             email: AccountTypeManager.isBusiness() ? "business@example.com" : "user@example.com",
             imageSrc: "https://i.imgur.com/IXnwbLk.png",
-            proLableText: AccountTypeManager.isBusiness() ? "Бизнес" : null,
+            proLableText: AccountTypeManager.isBusiness() ? "Бизнес" : "",
             isPro: AccountTypeManager.isBusiness(),
             press: () {
               Navigator.pushNamed(context, userInfoScreenRoute);

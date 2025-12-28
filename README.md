@@ -1,63 +1,64 @@
-# Flutter E-Commerce App Template
+# Russian Community Shanghai - Business Directory & E-Commerce App
 
 <p align="center">
-  <img src="readme%20image/Build%20you%20shop%20app%20in%20days.png" alt="Build you shop app in days" style="width: 500px; height: auto;">
+  <img src="readme%20image/Build%20you%20shop%20app%20in%20days.png" alt="Russian Community Shanghai App" style="width: 500px; height: auto;">
 </p>
 
 <p align="center">
-  The FlutterShop template makes it easier to develop an e-commerce app using Flutter. It includes all the necessary pages to build a shopping app for both Android and iOS using flutter.
-</p>
-
-<!-- Buttons -->
-<p align="center">
-  <a href="https://cutt.ly/fefxdqE9" style="text-decoration: none;" target="_blank">
-    <img src="readme image/buy_now_btn.png" alt="Full template" style="margin-right: 32px; width: 170px; height: 50px;">
-  </a>
-  &nbsp;&nbsp;&nbsp;&nbsp;
-  <a href="https://cutt.ly/1efxdynN" style="text-decoration: none;" target="_blank">
-    <img src="readme image/preview_btn.png" alt="Preview" style="width: 136px; height: 50px;">
-  </a>
+  A comprehensive Flutter mobile application designed for the Russian community in Shanghai. Discover restaurants, entertainment venues, services, and businesses while enabling business owners to publish and manage their listings.
 </p>
 
 <!-- Device image -->
 </br >
 </br >
 <p align="center">
-  <img src="readme image/Device_frame.png" alt="Ecommerce app Home, product details page" style="width: 1100px; height: auto;">
+  <img src="readme image/Device_frame.png" alt="Russian Community Shanghai App - Home and Business Details" style="width: 1100px; height: auto;">
 </p>
 </br >
 </br >
 
-This shop app template comes with 100+ screens. Some of these pages are Splash, Login, Signup, Home, Product, Search, Cart, Profile, Payment, Wallet, Order Tracking, and Order History. Additionally, all pages support both light and dark themes.You just need to connect the UI to your preferred backend, such as Firebase, WordPress, or your custom API. You can do anything you want with it.
+## About the App
+
+**Russian Community Shanghai** is a dual-purpose mobile application that serves both as a business directory and e-commerce platform. The app helps the Russian community in Shanghai discover local businesses, restaurants, entertainment venues, and services, while also providing business owners with tools to publish and manage their listings.
+
+### Key Features
+
+- **For Individual Users**: Browse, search, and discover businesses; save favorites; manage personal preferences and orders
+- **For Business Owners**: Publish business listings, manage multiple businesses, track visits/engagement, and explore partnership opportunities
+- **100+ Screens**: Comprehensive UI covering all aspects of business discovery, e-commerce, and business management
+- **Multi-language Support**: Russian (default) with infrastructure for additional languages
+- **Modern UI/UX**: Clean, minimal design with smooth animations and custom loading states
 
 <!-- Gif preview -->
 </br >
 </br >
 <p align="center">
-  <img src="readme image/FlutterShop_Intro.gif" alt="Build you shop app in days" style="width: 643px; height: auto;">
+  <img src="readme image/FlutterShop_Intro.gif" alt="Russian Community Shanghai App Preview" style="width: 643px; height: auto;">
 </p>
 </br >
 </br >
 
-### Well organized project very easy to customize
+### Well Organized Project Structure
 
-![FlutterShop E-commerce Template Project Structure](https://public-files.gumroad.com/v1kbfvdugf3urvw03qrqgmc5pl1c)
+The project follows a clean, modular architecture making it easy to maintain and extend:
 
 <!-- Full preview -->
 </br >
 </br >
 <p align="center">
-  <img src="https://public-files.gumroad.com/m3v3lyyipbzczcws5gcuhpbkmczk" alt="Build you shop app in days" style="width: 100%; height: auto;">
+  <img src="https://public-files.gumroad.com/m3v3lyyipbzczcws5gcuhpbkmczk" alt="Russian Community Shanghai App Screens" style="width: 100%; height: auto;">
 </p>
 
-### Loading is no longer boring [New update V1.1] [Doc](https://abu-anwar.gitbook.io/fluttershop-doc/custom-loading)
+### Design Highlights
 
-The progress indicator that comes with Flutter, by default is okay in most places, but not in every place. Especially when you build an ecommerce app. This is why we have created a custom loading effect that boosts your user engagement even during the loading process. This kind of loading is common in popular apps like YouTube and LinkedIn. It's a small detail, but it makes a big difference.
-![FlutterShop Custom loading](https://public-files.gumroad.com/qqnmt9nu5677thkq1961tlwj405u)
+- **Custom Loading Animations**: Engaging skeleton screens and shimmer effects (similar to YouTube/LinkedIn) that keep users engaged during loading
+- **Smooth Transitions**: Page transitions using FadeThroughTransition for a polished user experience
+- **Modern Color Scheme**: Purple primary color (#7B61FF) with a clean, professional aesthetic
+- **Typography**: Plus Jakarta and Grandis Extended fonts for excellent readability
 
-## Screens on the FlutterShop E-commerce Template
+## App Features & Screens
 
-As mentioned, this kit contains 100+ nicely crafted minimal screens that cover everything you need!👇
+The app includes 100+ carefully crafted screens covering all aspects of business discovery and e-commerce functionality:
 
 ### Onboarding
 
@@ -85,32 +86,47 @@ As mentioned, this kit contains 100+ nicely crafted minimal screens that cover e
 - Enable fingerprint
 - Enable face ID
 
-### Product
+### Product/Business Details
 
-- Product page
-  - Notify when available (Out of stock)
-  - Buy Now
-  - Product details
-  - Product reviews
-  - Add review
+- **Product/Business page** with comprehensive information:
+  - Product/business images gallery
+  - Availability tags (in stock, out of stock)
+  - Notify when available feature
+  - Buy Now (direct purchase)
+  - Product reviews and ratings
+  - Add review functionality
   - Shipping methods
   - Product return policy
   - Product size guide
   - Store Pickup Availability
+  - Location-based store availability
   - Added to cart message
-  - Product gallery (Will be added soon)
+  - Quantity selection controls
 
 ### Main Page
 
-- Home page
+- **Home page** with dynamic content:
+  - Promotional carousel with offers and categories
+  - Popular businesses/products section
+  - Flash sale section
+  - Best sellers showcase
+  - Most popular items
+  - Featured banners
+  - Business-specific sections (for business accounts):
+    - "My Businesses" section
+    - Partnership opportunities
 - On sales page
 - Kids product page
 - Brand page
-- Discover Page (Categories)
-  - Style 1
-  - Style 2 (Will be added soon)
-  - Style 3 (Will be added soon)
-- Bookmark products page
+- **Discover Page (Categories)**:
+  - Entertainment (Развлечения)
+  - Restaurants (Рестораны)
+  - Services (Услуги)
+  - Businesses (Бизнесы)
+  - Expandable category navigation
+- **Bookmark/Favorites page**:
+  - For individual users: Saved favorite businesses
+  - For business accounts: "My Businesses" management with filtering
 
 ### Search
 
@@ -139,43 +155,47 @@ As mentioned, this kit contains 100+ nicely crafted minimal screens that cover e
 - Add new card
 - Scan card (Will be added soon)
 
-### Profile
+### Profile & Account Management
 
-- Account
-  - Normal version
-  - Pro version
-  - Profile
-    - Edit profile
-  - Notifications
-    - Empty notification
-    - Enable notification
-    - Notification options
-  - Select Language
-  - Addresses
-    - Empty address
-    - Add new address
-  - Add number
-    - Verification code
-  - Selected location
-  - Payment
-    - Cards
-    - Empty payment
-  - Wallet
-    - Empty Wallet
-    - Wallet history
-  - Help & Chat (Support)
-    - Chat
-  - Preferences
+- **Account Management**:
+  - **Individual User Profile**: Standard profile with personal information
+  - **Business Account Profile**: Enhanced profile with business management features
+  - Edit profile with picture management
+  - **Business Publishing** (Business accounts only):
+    - Publish new business listings
+    - Manage multiple businesses
+    - Business information form (name, description, category, address, contact)
+  - **My Businesses** screen (Business accounts):
+    - View all published businesses
+    - Filter by category and location
+    - Sort options
+- **Notifications**:
+  - Notification list
+  - Empty notification state
+  - Enable/disable notifications
+  - Notification settings and options
+- **Settings & Preferences**:
+  - Select Language (Russian default, multi-language support)
+  - Addresses management (add, edit, delete)
+  - Payment methods (cards management)
+  - Wallet functionality:
+    - View wallet balance
+    - Wallet transaction history
+    - Return/refund tracking
+  - Help & Support (Chat/FAQ)
+  - Preferences and personalization
 
-### Order
+### Orders & Tracking
 
-- Account Orders
+- **Order Management**:
+  - **For Individual Users**: "My Places" - order history and tracking
+  - **For Business Accounts**: "Visits" - track customer visits and engagement
   - Processing orders
-    - Cancel order
+  - Cancel order with reason selection
   - Canceled orders
   - Delivered orders
-  - Return orders (Will be added soon)
-  - More screens added in that sector soon
+  - Order details and tracking
+  - Return orders (infrastructure ready)
 
 ### Return & Request (Will be added soon)
 
@@ -198,19 +218,92 @@ As mentioned, this kit contains 100+ nicely crafted minimal screens that cover e
 - Empty payment
 - Empty wallet
 
-and MORE!!!! 🤩
+## Technical Stack
 
-If you want to learn how to build ecommerce template on Flutter [watch the playlist on YouTube](https://youtube.com/playlist?list=PLxUBb2A_UUy8OlaNZpS2mfL8xpHcnd_Af), In the first video, we start by making a neat onboarding screen for our shopping app. This works on both Android and iOS because it's made with Flutter. In the next video, we tackle the 'Sign In' and 'Forgot Password' screens, adding some unique error messages. The third video covers the 'Sign Up' and OTP processes. The fourth one is fun – we create the main homepage. In the fifth, we dive into the product page, and in the sixth, we craft an order page with cool features like 'swipe to delete.' Finally, in the seventh video, we design the user profile page.
+### Framework & Dependencies
+- **Flutter**: Cross-platform mobile development framework
+- **Dart SDK**: >=3.2.0 <4.0.0
+- **Key Packages**:
+  - `flutter_svg`: SVG icon rendering
+  - `cached_network_image`: Optimized image loading and caching
+  - `flutter_rating_bar`: Product/business rating display
+  - `animations`: Smooth page transitions
+  - `url_launcher`: External link handling
+  - `form_field_validator`: Form validation
+  - `flutter_localizations`: Internationalization support
 
-Visit FlutterLibrary.com to Download the [Flutter e-commerce app template](https://www.flutterlibrary.com/templates/e-commerce-app) & other templates, and components.
+### Architecture
+- **Component-Based**: Modular, reusable UI components
+- **Screen-Based Navigation**: Named routes with centralized routing
+- **Theme System**: Light theme implemented with dark theme infrastructure
+- **Localization**: ARB file-based system (Russian default, extensible)
+
+### Design System
+- **Primary Color**: Purple (#7B61FF)
+- **Typography**: Plus Jakarta (primary), Grandis Extended (display)
+- **UI Components**: Consistent button styles, cards, forms, and navigation
+- **Responsive**: Optimized for Android and iOS devices
+
+## Getting Started
+
+### Prerequisites
+- Flutter SDK (>=3.2.0)
+- Dart SDK
+- Android Studio / Xcode (for platform-specific builds)
+
+### Installation
+1. Clone the repository
+2. Run `flutter pub get` to install dependencies
+3. Run `flutter run` to start the app
+
+### Backend Integration
+The UI is complete and ready for backend integration. Connect to your preferred backend:
+- Firebase
+- WordPress
+- Custom REST API
+- GraphQL API
+
+## Project Structure
+
+```
+lib/
+├── components/          # Reusable UI components
+├── screens/            # All app screens organized by feature
+│   ├── auth/          # Authentication screens
+│   ├── home/          # Home screen and components
+│   ├── business_publish/  # Business publishing (business accounts)
+│   ├── product/       # Product/business detail screens
+│   ├── search/        # Search functionality
+│   ├── cart/          # Shopping cart and checkout
+│   ├── profile/       # Profile and account management
+│   └── ...
+├── models/            # Data models
+├── route/             # Navigation and routing
+├── theme/             # Theme configuration
+├── l10n/              # Localization files (ARB)
+└── utils/             # Utility functions
+```
+
+## Features Summary
+
+✅ **100+ Screens** covering all e-commerce and business directory needs  
+✅ **Dual Account Types** - Individual users and business owners  
+✅ **Business Publishing** - Complete business listing management  
+✅ **Advanced Search** - With filters, suggestions, and history  
+✅ **Shopping Cart** - Full checkout flow with multiple payment methods  
+✅ **Order Management** - Track orders and manage history  
+✅ **Wallet System** - Balance tracking and transaction history  
+✅ **Multi-language** - Russian default with extensible localization  
+✅ **Modern UI/UX** - Smooth animations and custom loading states  
+✅ **Responsive Design** - Works on both Android and iOS  
+
+## Contributing
+
+This app is designed specifically for the Russian community in Shanghai. Contributions and improvements are welcome!
+
+## License
+
+[Add your license information here]
 
 
 
-</br >
-</br >
-<!-- Buttons -->
-<p align="center">
-  <a href="https://app.gumroad.com/checkout?product=uxznc&option=B3wWhE6QH46cfm31C7jEmQ%3D%3D&quantity=1&referrer=https://github.com" style="text-decoration: none;" target="_blank">
-    <img src="readme image/buy_now_btn.png" alt="Full template" style="margin-right: 32px; width: 170px; height: 50px;">
-  </a>
-</p>
