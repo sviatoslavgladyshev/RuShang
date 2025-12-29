@@ -150,18 +150,18 @@ class _EntryPointState extends State<EntryPoint> {
                 ),
                 // Empty item for center button space (only for business accounts)
                 if (AccountTypeManager.isBusiness())
-                  const BottomNavigationBarItem(
-                    icon: SizedBox.shrink(),
-                    label: '',
-                  ),
-                BottomNavigationBarItem(
-                  icon: svgIcon("assets/icons/Bookmark.svg"),
-                  activeIcon:
-                      svgIcon("assets/icons/Bookmark.svg", color: primaryColor),
-                  label: AccountTypeManager.isBusiness() 
-                      ? 'Мои бизнесы' 
-                      : AppLocalizations.of(context)!.favorites,
+                const BottomNavigationBarItem(
+                  icon: SizedBox.shrink(),
+                  label: '',
                 ),
+            BottomNavigationBarItem(
+              icon: svgIcon("assets/icons/Bookmark.svg"),
+              activeIcon:
+                  svgIcon("assets/icons/Bookmark.svg", color: primaryColor),
+              label: AccountTypeManager.isBusiness() 
+                  ? 'Мои бизнесы' 
+                  : AppLocalizations.of(context)!.favorites,
+            ),
                 BottomNavigationBarItem(
                   icon: svgIcon("assets/icons/Profile.svg"),
                   activeIcon:

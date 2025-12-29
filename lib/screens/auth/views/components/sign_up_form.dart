@@ -8,21 +8,26 @@ class SignUpForm extends StatelessWidget {
   const SignUpForm({
     super.key,
     required this.formKey,
+    this.shouldValidate = false,
   });
 
   final GlobalKey<FormState> formKey;
+  final bool shouldValidate;
 
   @override
   Widget build(BuildContext context) {
     return Form(
       key: formKey,
+      autovalidateMode: shouldValidate 
+          ? AutovalidateMode.onUserInteraction 
+          : AutovalidateMode.disabled,
       child: Column(
         children: [
           TextFormField(
             onSaved: (emal) {
               // Email
             },
-            validator: emaildValidator.call,
+            validator: emaildValidator(context).call,
             textInputAction: TextInputAction.next,
             keyboardType: TextInputType.emailAddress,
             decoration: InputDecoration(
@@ -51,10 +56,13 @@ class SignUpForm extends StatelessWidget {
             onSaved: (pass) {
               // Password
             },
-            validator: passwordValidator.call,
+            validator: passwordValidator(context),
             obscureText: true,
+            textInputAction: TextInputAction.done,
             decoration: InputDecoration(
               hintText: AppLocalizations.of(context)!.password,
+              helperText: AppLocalizations.of(context)!.passwordHelperText,
+              helperMaxLines: 1,
               prefixIcon: Padding(
                 padding:
                     const EdgeInsets.symmetric(vertical: defaultPadding * 0.75),

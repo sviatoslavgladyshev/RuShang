@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:form_field_validator/form_field_validator.dart';
+import 'package:shop/l10n/app_localizations.dart';
 
 // Business images for Russian community in Shanghai
 const productDemoImg1 = "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=800&q=80"; // Restaurant
@@ -66,16 +67,34 @@ const double defaultPadding = 16.0;
 const double defaultBorderRadious = 12.0;
 const Duration defaultDuration = Duration(milliseconds: 300);
 
-final passwordValidator = MultiValidator([
-  RequiredValidator(errorText: 'Пароль обязателен'),
-  MinLengthValidator(8, errorText: 'пароль должен быть не менее 8 символов'),
-  PatternValidator(r'(?=.*?[#?!@$%^&*-])',
-      errorText: 'Пароль должен содержать хотя бы один специальный символ')
-]);
+String? Function(String?) passwordValidator(BuildContext context) {
+  return (String? value) {
+    final l10n = AppLocalizations.of(context);
+    if (value == null || value.isEmpty) {
+      return l10n?.requiredField ?? 'Required field';
+    }
+    if (value.length < 8) {
+      return l10n?.minimumCharacters ?? 'Minimum 8 characters';
+    }
+    if (!RegExp(r'(?=.*[a-zA-Z])').hasMatch(value)) {
+      return l10n?.passwordRequirements ?? 'Must contain letters, numbers and special symbols';
+    }
+    if (!RegExp(r'(?=.*[0-9])').hasMatch(value)) {
+      return l10n?.passwordRequirements ?? 'Must contain letters, numbers and special symbols';
+    }
+    if (!RegExp(r'(?=.*?[#?!@$%^&*-])').hasMatch(value)) {
+      return l10n?.passwordRequirements ?? 'Must contain letters, numbers and special symbols';
+    }
+    return null;
+  };
+}
 
-final emaildValidator = MultiValidator([
-  RequiredValidator(errorText: 'Email обязателен'),
-  EmailValidator(errorText: "Введите действительный email адрес"),
-]);
+MultiValidator emaildValidator(BuildContext context) {
+  final l10n = AppLocalizations.of(context);
+  return MultiValidator([
+    RequiredValidator(errorText: l10n?.requiredField ?? 'Required field'),
+    EmailValidator(errorText: l10n?.invalidEmail ?? "Invalid email"),
+  ]);
+}
 
 const pasNotMatchErrorText = "пароли не совпадают";

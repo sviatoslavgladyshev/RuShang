@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:shop/l10n/app_localizations.dart';
 
 import '../../../../constants.dart';
 
@@ -15,17 +16,18 @@ class LogInForm extends StatelessWidget {
   Widget build(BuildContext context) {
     return Form(
       key: formKey,
+      autovalidateMode: AutovalidateMode.onUserInteraction,
       child: Column(
         children: [
           TextFormField(
             onSaved: (emal) {
               // Email
             },
-            validator: emaildValidator.call,
+            validator: emaildValidator(context).call,
             textInputAction: TextInputAction.next,
             keyboardType: TextInputType.emailAddress,
             decoration: InputDecoration(
-              hintText: "Email адрес",
+              hintText: AppLocalizations.of(context)!.emailAddress,
               prefixIcon: Padding(
                 padding:
                     const EdgeInsets.symmetric(vertical: defaultPadding * 0.75),
@@ -49,10 +51,10 @@ class LogInForm extends StatelessWidget {
             onSaved: (pass) {
               // Password
             },
-            validator: passwordValidator.call,
+            validator: passwordValidator(context),
             obscureText: true,
             decoration: InputDecoration(
-              hintText: "Пароль",
+              hintText: AppLocalizations.of(context)!.password,
               prefixIcon: Padding(
                 padding:
                     const EdgeInsets.symmetric(vertical: defaultPadding * 0.75),

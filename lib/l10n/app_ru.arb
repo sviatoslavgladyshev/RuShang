@@ -88,6 +88,15 @@
         "type": "int"
       }
     }
-  }
+  },
+  "requiredField": "Обязательное поле",
+  "minimumCharacters": "Минимум 8 символов",
+  "passwordRequirements": "Должен содержать буквы, цифры и спец. символы",
+  "passwordHelperText": "Буквы, цифры и спец. символы",
+  "invalidEmail": "Неверный email",
+  "accountType": "Тип аккаунта",
+  "individual": "Частное лицо",
+  "business": "Бизнес",
+  "selectAccountType": "Пожалуйста, выберите тип аккаунта"
 }
 

@@ -88,6 +88,15 @@
         "type": "int"
       }
     }
-  }
+  },
+  "requiredField": "Required field",
+  "minimumCharacters": "Minimum 8 characters",
+  "passwordRequirements": "Must contain letters, numbers and special symbols",
+  "passwordHelperText": "Letters, numbers and special symbols",
+  "invalidEmail": "Invalid email",
+  "accountType": "Account Type",
+  "individual": "Individual",
+  "business": "Business",
+  "selectAccountType": "Please select an account type"
 }
 

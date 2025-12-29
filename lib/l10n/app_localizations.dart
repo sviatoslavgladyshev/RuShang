@@ -483,6 +483,60 @@ abstract class AppLocalizations {
   /// In ru, this message translates to:
   /// **'ДО {percent}% СКИДКА'**
   String upToPercentOff(int percent);
+
+  /// No description provided for @requiredField.
+  ///
+  /// In ru, this message translates to:
+  /// **'Обязательное поле'**
+  String get requiredField;
+
+  /// No description provided for @minimumCharacters.
+  ///
+  /// In ru, this message translates to:
+  /// **'Минимум 8 символов'**
+  String get minimumCharacters;
+
+  /// No description provided for @passwordRequirements.
+  ///
+  /// In ru, this message translates to:
+  /// **'Должен содержать буквы, цифры и спец. символы'**
+  String get passwordRequirements;
+
+  /// No description provided for @passwordHelperText.
+  ///
+  /// In ru, this message translates to:
+  /// **'Буквы, цифры и спец. символы'**
+  String get passwordHelperText;
+
+  /// No description provided for @invalidEmail.
+  ///
+  /// In ru, this message translates to:
+  /// **'Неверный email'**
+  String get invalidEmail;
+
+  /// No description provided for @accountType.
+  ///
+  /// In ru, this message translates to:
+  /// **'Тип аккаунта'**
+  String get accountType;
+
+  /// No description provided for @individual.
+  ///
+  /// In ru, this message translates to:
+  /// **'Частное лицо'**
+  String get individual;
+
+  /// No description provided for @business.
+  ///
+  /// In ru, this message translates to:
+  /// **'Бизнес'**
+  String get business;
+
+  /// No description provided for @selectAccountType.
+  ///
+  /// In ru, this message translates to:
+  /// **'Пожалуйста, выберите тип аккаунта'**
+  String get selectAccountType;
 }
 
 class _AppLocalizationsDelegate

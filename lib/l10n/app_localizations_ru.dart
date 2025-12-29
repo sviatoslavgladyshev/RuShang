@@ -206,4 +206,32 @@ class AppLocalizationsRu extends AppLocalizations {
   String upToPercentOff(int percent) {
     return 'ДО $percent% СКИДКА';
   }
+
+  @override
+  String get requiredField => 'Обязательное поле';
+
+  @override
+  String get minimumCharacters => 'Минимум 8 символов';
+
+  @override
+  String get passwordRequirements =>
+      'Должен содержать буквы, цифры и спец. символы';
+
+  @override
+  String get passwordHelperText => 'Буквы, цифры и спец. символы';
+
+  @override
+  String get invalidEmail => 'Неверный email';
+
+  @override
+  String get accountType => 'Тип аккаунта';
+
+  @override
+  String get individual => 'Частное лицо';
+
+  @override
+  String get business => 'Бизнес';
+
+  @override
+  String get selectAccountType => 'Пожалуйста, выберите тип аккаунта';
 }

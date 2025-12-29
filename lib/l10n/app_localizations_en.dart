@@ -206,4 +206,32 @@ class AppLocalizationsEn extends AppLocalizations {
   String upToPercentOff(int percent) {
     return 'UP TO $percent% OFF';
   }
+
+  @override
+  String get requiredField => 'Required field';
+
+  @override
+  String get minimumCharacters => 'Minimum 8 characters';
+
+  @override
+  String get passwordRequirements =>
+      'Must contain letters, numbers and special symbols';
+
+  @override
+  String get passwordHelperText => 'Letters, numbers and special symbols';
+
+  @override
+  String get invalidEmail => 'Invalid email';
+
+  @override
+  String get accountType => 'Account Type';
+
+  @override
+  String get individual => 'Individual';
+
+  @override
+  String get business => 'Business';
+
+  @override
+  String get selectAccountType => 'Please select an account type';
 }

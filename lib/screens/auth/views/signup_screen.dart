@@ -18,6 +18,7 @@ class _SignUpScreenState extends State<SignUpScreen> {
   final _formKey = GlobalKey<FormState>();
   bool _agreeToTerms = false;
   String? _accountType; // 'individual' or 'business'
+  bool _hasAttemptedSubmit = false; // Track if user tried to submit
 
   @override
   Widget build(BuildContext context) {
@@ -46,7 +47,7 @@ class _SignUpScreenState extends State<SignUpScreen> {
                   ),
                   const SizedBox(height: defaultPadding),
                   Text(
-                    'Тип аккаунта',
+                    AppLocalizations.of(context)!.accountType,
                     style: Theme.of(context).textTheme.titleSmall?.copyWith(
                       fontWeight: FontWeight.w600,
                     ),
@@ -55,115 +56,123 @@ class _SignUpScreenState extends State<SignUpScreen> {
                   Row(
                     children: [
                       Expanded(
-                        child: InkWell(
-                          onTap: () {
-                            setState(() {
-                              _accountType = 'individual';
-                            });
-                          },
-                          child: Container(
-                            padding: const EdgeInsets.all(defaultPadding),
-                            decoration: BoxDecoration(
-                              border: Border.all(
-                                color: _accountType == 'individual'
-                                    ? primaryColor
-                                    : Theme.of(context).dividerColor,
-                                width: _accountType == 'individual' ? 2 : 1,
+                        child: Material(
+                          color: Colors.transparent,
+                          child: InkWell(
+                            onTap: () {
+                              setState(() {
+                                _accountType = 'individual';
+                              });
+                            },
+                            borderRadius: BorderRadius.circular(defaultBorderRadious),
+                            child: Container(
+                              padding: const EdgeInsets.symmetric(
+                                horizontal: defaultPadding,
+                                vertical: defaultPadding * 1.25,
                               ),
-                              borderRadius: BorderRadius.circular(12),
-                              color: _accountType == 'individual'
-                                  ? primaryColor.withOpacity(0.1)
-                                  : Colors.transparent,
-                            ),
-                            child: Row(
-                              mainAxisAlignment: MainAxisAlignment.center,
-                              children: [
-                                Icon(
-                                  Icons.person,
+                              decoration: BoxDecoration(
+                                border: Border.all(
                                   color: _accountType == 'individual'
                                       ? primaryColor
-                                      : Theme.of(context).iconTheme.color,
+                                      : blackColor20,
+                                  width: _accountType == 'individual' ? 2 : 1.5,
                                 ),
-                                const SizedBox(width: 8),
-                                Text(
-                                  'Частное лицо',
-                                  style: TextStyle(
-                                    fontWeight: _accountType == 'individual'
-                                        ? FontWeight.bold
-                                        : FontWeight.normal,
+                                borderRadius: BorderRadius.circular(defaultBorderRadious),
+                                color: _accountType == 'individual'
+                                    ? primaryColor.withOpacity(0.08)
+                                    : Colors.transparent,
+                              ),
+                              child: Row(
+                                mainAxisAlignment: MainAxisAlignment.center,
+                                children: [
+                                  Icon(
+                                    Icons.person_outline,
                                     color: _accountType == 'individual'
                                         ? primaryColor
-                                        : null,
+                                        : blackColor60,
+                                    size: 24,
                                   ),
-                                ),
-                              ],
+                                  const SizedBox(width: 10),
+                                Text(
+                                  AppLocalizations.of(context)!.individual,
+                                    style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                                      fontWeight: _accountType == 'individual'
+                                          ? FontWeight.w600
+                                          : FontWeight.w500,
+                                      color: _accountType == 'individual'
+                                          ? primaryColor
+                                          : blackColor80,
+                                    ),
+                                  ),
+                                ],
+                              ),
                             ),
                           ),
                         ),
                       ),
                       const SizedBox(width: defaultPadding),
                       Expanded(
-                        child: InkWell(
-                          onTap: () {
-                            setState(() {
-                              _accountType = 'business';
-                            });
-                          },
-                          child: Container(
-                            padding: const EdgeInsets.all(defaultPadding),
-                            decoration: BoxDecoration(
-                              border: Border.all(
-                                color: _accountType == 'business'
-                                    ? primaryColor
-                                    : Theme.of(context).dividerColor,
-                                width: _accountType == 'business' ? 2 : 1,
+                        child: Material(
+                          color: Colors.transparent,
+                          child: InkWell(
+                            onTap: () {
+                              setState(() {
+                                _accountType = 'business';
+                              });
+                            },
+                            borderRadius: BorderRadius.circular(defaultBorderRadious),
+                            child: Container(
+                              padding: const EdgeInsets.symmetric(
+                                horizontal: defaultPadding,
+                                vertical: defaultPadding * 1.25,
                               ),
-                              borderRadius: BorderRadius.circular(12),
-                              color: _accountType == 'business'
-                                  ? primaryColor.withOpacity(0.1)
-                                  : Colors.transparent,
-                            ),
-                            child: Row(
-                              mainAxisAlignment: MainAxisAlignment.center,
-                              children: [
-                                Icon(
-                                  Icons.business,
+                              decoration: BoxDecoration(
+                                border: Border.all(
                                   color: _accountType == 'business'
                                       ? primaryColor
-                                      : Theme.of(context).iconTheme.color,
+                                      : blackColor20,
+                                  width: _accountType == 'business' ? 2 : 1.5,
                                 ),
-                                const SizedBox(width: 8),
-                                Text(
-                                  'Бизнес',
-                                  style: TextStyle(
-                                    fontWeight: _accountType == 'business'
-                                        ? FontWeight.bold
-                                        : FontWeight.normal,
+                                borderRadius: BorderRadius.circular(defaultBorderRadious),
+                                color: _accountType == 'business'
+                                    ? primaryColor.withOpacity(0.08)
+                                    : Colors.transparent,
+                              ),
+                              child: Row(
+                                mainAxisAlignment: MainAxisAlignment.center,
+                                children: [
+                                  Icon(
+                                    Icons.business_outlined,
                                     color: _accountType == 'business'
                                         ? primaryColor
-                                        : null,
+                                        : blackColor60,
+                                    size: 24,
                                   ),
-                                ),
-                              ],
+                                  const SizedBox(width: 10),
+                                Text(
+                                  AppLocalizations.of(context)!.business,
+                                    style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                                      fontWeight: _accountType == 'business'
+                                          ? FontWeight.w600
+                                          : FontWeight.w500,
+                                      color: _accountType == 'business'
+                                          ? primaryColor
+                                          : blackColor80,
+                                    ),
+                                  ),
+                                ],
+                              ),
                             ),
                           ),
                         ),
                       ),
                     ],
                   ),
-                  if (_accountType == null)
-                    Padding(
-                      padding: const EdgeInsets.only(top: defaultPadding / 2),
-                      child: Text(
-                        'Пожалуйста, выберите тип аккаунта',
-                        style: TextStyle(
-                          color: Theme.of(context).colorScheme.error,
-                          fontSize: 12,
-                        ),
-                      ),
-                    ),
                   const SizedBox(height: defaultPadding),
-                  SignUpForm(formKey: _formKey),
+                  SignUpForm(
+                    formKey: _formKey,
+                    shouldValidate: _hasAttemptedSubmit,
+                  ),
                   const SizedBox(height: defaultPadding),
                   Row(
                     crossAxisAlignment: CrossAxisAlignment.start,
@@ -219,28 +228,37 @@ class _SignUpScreenState extends State<SignUpScreen> {
                       if (_accountType == null) {
                         ScaffoldMessenger.of(context).showSnackBar(
                           SnackBar(
-                            content: const Text('Пожалуйста, выберите тип аккаунта'),
+                            content: Text(AppLocalizations.of(context)!.selectAccountType),
                             backgroundColor: Theme.of(context).colorScheme.error,
                           ),
                         );
                         return;
                       }
-                      if (_formKey.currentState!.validate()) {
-                        if (!_agreeToTerms) {
-                          ScaffoldMessenger.of(context).showSnackBar(
-                            SnackBar(
-                              content: Text(
-                                AppLocalizations.of(context)!.agreeToTermsError,
+                      
+                      // Set shouldValidate to true to enable validation
+                      setState(() {
+                        _hasAttemptedSubmit = true;
+                      });
+                      
+                      // Small delay to allow form to rebuild with new autovalidateMode
+                      Future.microtask(() {
+                        if (_formKey.currentState!.validate()) {
+                          if (!_agreeToTerms) {
+                            ScaffoldMessenger.of(context).showSnackBar(
+                              SnackBar(
+                                content: Text(
+                                  AppLocalizations.of(context)!.agreeToTermsError,
+                                ),
+                                backgroundColor: Theme.of(context).colorScheme.error,
                               ),
-                              backgroundColor: Theme.of(context).colorScheme.error,
-                            ),
-                          );
-                          return;
+                            );
+                            return;
+                          }
+                          // Save account type
+                          AccountTypeManager.setAccountType(_accountType);
+                          Navigator.pushNamed(context, entryPointScreenRoute);
                         }
-                      // Save account type
-                      AccountTypeManager.setAccountType(_accountType);
-                      Navigator.pushNamed(context, entryPointScreenRoute);
-                      }
+                      });
                     },
                     child: Text(AppLocalizations.of(context)!.continueButton),
                   ),
