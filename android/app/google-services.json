@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "91931949948",
+    "project_id": "orienta-cn",
+    "storage_bucket": "orienta-cn.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:91931949948:android:87aca010c1f2816fed82f9",
+        "android_client_info": {
+          "package_name": "com.example.shop"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCvq10lgmesOUtppqevGC9YZJ2Gdr25AOs"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

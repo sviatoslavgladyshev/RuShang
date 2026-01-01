@@ -35,10 +35,9 @@ class OnbordingContent extends StatelessWidget {
         ),
         if (!isTextOnTop) const Spacer(),
         if (!isTextOnTop)
-          const OnbordTitleDescription(
-            title: "Найдите места для \nразвлечений и услуг",
-            description:
-                "Здесь вы найдете богатое разнообразие мест: рестораны, развлечения, услуги и бизнесы для русской общины в Шанхае.",
+          OnbordTitleDescription(
+            title: title,
+            description: description,
           ),
 
         const Spacer(),

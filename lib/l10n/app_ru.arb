@@ -25,6 +25,10 @@
   "noAccount": "Нет аккаунта?",
   "signUp": "Зарегистрироваться",
   "emailAddress": "Email адрес",
+  "emailOrPhone": "Email или телефон",
+  "@emailOrPhone": {
+    "description": "Placeholder text for email or phone input field"
+  },
   "password": "Пароль",
   "findPlace": "Найти место...",
   "account": "Аккаунт",
@@ -59,8 +63,12 @@
   },
   "haveAccount": "У вас уже есть аккаунт?",
   "fullName": "Полное имя",
+  "firstName": "Имя",
+  "businessName": "Название бизнеса",
   "confirmPassword": "Подтвердите пароль",
   "enterFullName": "Введите ваше полное имя",
+  "enterFirstName": "Введите ваше имя",
+  "enterBusinessName": "Введите название бизнеса",
   "enterPassword": "Введите пароль",
   "confirmPasswordHint": "Подтвердите пароль",
   "agreeToTermsError": "Пожалуйста, согласитесь с условиями использования и политикой конфиденциальности",
@@ -97,6 +105,49 @@
   "accountType": "Тип аккаунта",
   "individual": "Частное лицо",
   "business": "Бизнес",
-  "selectAccountType": "Пожалуйста, выберите тип аккаунта"
+  "selectAccountType": "Пожалуйста, выберите тип аккаунта",
+  "onboardingTitle0": "Найдите места для \nразвлечений и услуг",
+  "onboardingDescription0": "Здесь вы найдете богатое разнообразие мест: рестораны, развлечения, услуги и бизнесы для русской общины в Шанхае.",
+  "onboardingTitle1": "Сохраняйте любимые \nместа",
+  "onboardingDescription1": "Добавляйте любые места в избранное, чтобы не пропустить их в будущем.",
+  "onboardingTitle2": "Отзывы и рейтинги",
+  "onboardingDescription2": "Читайте отзывы и оценки других пользователей, чтобы выбрать лучшее место.",
+  "onboardingTitle3": "Карта и навигация",
+  "onboardingDescription3": "Легко находите места на карте и получайте информацию о том, как до них добраться.",
+  "onboardingTitle4": "Близлежащие места",
+  "onboardingDescription4": "Легко находите близлежащие места, просматривайте информацию о них и получайте контакты.",
+  "phoneNumber": "Номер телефона",
+  "enterPhoneNumber": "Введите номер телефона",
+  "invalidPhoneNumber": "Неверный номер телефона",
+  "loginWithEmail": "Войти по Email",
+  "loginWithPhone": "Войти по телефону",
+  "signUpWithEmail": "Регистрация по Email",
+  "signUpWithPhone": "Регистрация по телефону",
+  "authenticationMethod": "Способ аутентификации",
+  "verificationCode": "Код подтверждения",
+  "enterVerificationCode": "Введите код подтверждения",
+  "verificationCodeSent": "Код подтверждения отправлен",
+  "verificationCodeSentTo": "Мы отправили код подтверждения на",
+  "resendCode": "Отправить код повторно",
+  "resendCodeIn": "Отправить код повторно через {seconds}с",
+  "@resendCodeIn": {
+    "description": "Обратный отсчет для повторной отправки кода",
+    "placeholders": {
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
+  "verify": "Подтвердить",
+  "step": "Шаг",
+  "stepOf": "из",
+  "step1": "Основная информация",
+  "step2": "Подтверждение",
+  "step3": "Пароль и условия",
+  "next": "Далее",
+  "back": "Назад",
+  "invalidVerificationCode": "Неверный код подтверждения",
+  "codeExpired": "Код подтверждения истек",
+  "pleaseEnterCode": "Пожалуйста, введите код подтверждения"
 }
 

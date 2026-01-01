@@ -1,4 +1,3 @@
-import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:shop/components/dot_indicators.dart';
@@ -17,55 +16,56 @@ class OnBordingScreen extends StatefulWidget {
 }
 
 class _OnBordingScreenState extends State<OnBordingScreen> {
-  late PageController _pageController;
   int _pageIndex = 0;
-  final List<Onbord> _onbordData = [
-    Onbord(
-      image: "assets/Illustration/Illustration-0.png",
-      imageDarkTheme: "assets/Illustration/Illustration_darkTheme_0.png",
-      title: "Найдите места для \nразвлечений и услуг",
-      description:
-          "Здесь вы найдете богатое разнообразие мест: рестораны, развлечения, услуги и бизнесы для русской общины в Шанхае.",
-    ),
-    Onbord(
-      image: "assets/Illustration/Illustration-1.png",
-      imageDarkTheme: "assets/Illustration/Illustration_darkTheme_1.png",
-      title: "Сохраняйте любимые \nместа",
-      description:
-          "Добавляйте любые места в избранное, чтобы не пропустить их в будущем.",
-    ),
-    Onbord(
-      image: "assets/Illustration/Illustration-2.png",
-      imageDarkTheme: "assets/Illustration/Illustration_darkTheme_2.png",
-      title: "Отзывы и рейтинги",
-      description: "Читайте отзывы и оценки других пользователей, чтобы выбрать лучшее место.",
-    ),
-    Onbord(
-      image: "assets/Illustration/Illustration-3.png",
-      imageDarkTheme: "assets/Illustration/Illustration_darkTheme_3.png",
-      title: "Карта и навигация",
-      description:
-          "Легко находите места на карте и получайте информацию о том, как до них добраться.",
-    ),
-    Onbord(
-      image: "assets/Illustration/Illustration-4.png",
-      imageDarkTheme: "assets/Illustration/Illustration_darkTheme_4.png",
-      title: "Близлежащие места",
-      description:
-          "Легко находите близлежащие места, просматривайте информацию о них и получайте контакты.",
-    ),
-  ];
 
-  @override
-  void initState() {
-    _pageController = PageController(initialPage: 0);
-    super.initState();
+  List<Onbord> _getOnbordData(BuildContext context) {
+    final localizations = AppLocalizations.of(context)!;
+    return [
+      Onbord(
+        image: "assets/Illustration/Illustration-0.png",
+        imageDarkTheme: "assets/Illustration/Illustration_darkTheme_0.png",
+        title: localizations.onboardingTitle0,
+        description: localizations.onboardingDescription0,
+      ),
+      Onbord(
+        image: "assets/Illustration/Illustration-1.png",
+        imageDarkTheme: "assets/Illustration/Illustration_darkTheme_1.png",
+        title: localizations.onboardingTitle1,
+        description: localizations.onboardingDescription1,
+      ),
+      Onbord(
+        image: "assets/Illustration/Illustration-2.png",
+        imageDarkTheme: "assets/Illustration/Illustration_darkTheme_2.png",
+        title: localizations.onboardingTitle2,
+        description: localizations.onboardingDescription2,
+      ),
+      Onbord(
+        image: "assets/Illustration/Illustration-3.png",
+        imageDarkTheme: "assets/Illustration/Illustration_darkTheme_3.png",
+        title: localizations.onboardingTitle3,
+        description: localizations.onboardingDescription3,
+      ),
+      Onbord(
+        image: "assets/Illustration/Illustration-4.png",
+        imageDarkTheme: "assets/Illustration/Illustration_darkTheme_4.png",
+        title: localizations.onboardingTitle4,
+        description: localizations.onboardingDescription4,
+      ),
+    ];
   }
 
-  @override
-  void dispose() {
-    _pageController.dispose();
-    super.dispose();
+  Widget _buildOnboardingPage(BuildContext context) {
+    final onbordData = _getOnbordData(context);
+    return OnbordingContent(
+      key: ValueKey<int>(_pageIndex),
+      title: onbordData[_pageIndex].title,
+      description: onbordData[_pageIndex].description,
+      image: (Theme.of(context).brightness == Brightness.dark &&
+              onbordData[_pageIndex].imageDarkTheme != null)
+          ? onbordData[_pageIndex].imageDarkTheme!
+          : onbordData[_pageIndex].image,
+      isTextOnTop: _pageIndex.isOdd,
+    );
   }
 
   void _showLanguageDialog(BuildContext context) {
@@ -101,18 +101,29 @@ class _OnBordingScreenState extends State<OnBordingScreen> {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    'Выберите язык / Select Language / 选择语言',
-                    style: Theme.of(context).textTheme.titleLarge?.copyWith(
-                      fontWeight: FontWeight.bold,
-                    ),
+                    AppLocalizations.of(context)!.language,
+                    style: Theme.of(context).textTheme.titleLarge,
+                    softWrap: false,
+                    overflow: TextOverflow.visible,
                   ),
                   const SizedBox(height: defaultPadding * 1.5),
                   _LanguageOption(
-                    flag: SvgPicture.asset(
-                      'assets/flags/England.svg',
+                    flag: Container(
                       width: 40,
                       height: 40,
-                      fit: BoxFit.contain,
+                      decoration: BoxDecoration(
+                        borderRadius: BorderRadius.circular(8),
+                        border: Border.all(color: Colors.grey.shade300, width: 0.5),
+                      ),
+                      child: ClipRRect(
+                        borderRadius: BorderRadius.circular(8),
+                        child: SvgPicture.asset(
+                          'assets/flags/England.svg',
+                          width: 40,
+                          height: 40,
+                          fit: BoxFit.cover,
+                        ),
+                      ),
                     ),
                     title: 'English',
                     subtitle: 'English',
@@ -120,6 +131,7 @@ class _OnBordingScreenState extends State<OnBordingScreen> {
                     onTap: () {
                       MyApp.of(context)?.setLocale(const Locale('en'));
                       Navigator.pop(context);
+                      setState(() {}); // Refresh to update onboarding content
                     },
                   ),
                   const SizedBox(height: defaultPadding),
@@ -131,17 +143,35 @@ class _OnBordingScreenState extends State<OnBordingScreen> {
                     onTap: () {
                       MyApp.of(context)?.setLocale(const Locale('ru'));
                       Navigator.pop(context);
+                      setState(() {}); // Refresh to update onboarding content
                     },
                   ),
                   const SizedBox(height: defaultPadding),
                   _LanguageOption(
-                    flag: _ChineseFlag(width: 40, height: 40),
+                    flag: Container(
+                      width: 40,
+                      height: 40,
+                      decoration: BoxDecoration(
+                        borderRadius: BorderRadius.circular(8),
+                        border: Border.all(color: Colors.grey.shade300, width: 0.5),
+                      ),
+                      child: ClipRRect(
+                        borderRadius: BorderRadius.circular(8),
+                        child: SvgPicture.asset(
+                          'assets/flags/China.svg',
+                          width: 40,
+                          height: 40,
+                          fit: BoxFit.cover,
+                        ),
+                      ),
+                    ),
                     title: '中文',
                     subtitle: 'Chinese',
                     isSelected: currentLocale.languageCode == 'zh',
                     onTap: () {
                       MyApp.of(context)?.setLocale(const Locale('zh'));
                       Navigator.pop(context);
+                      setState(() {}); // Refresh to update onboarding content
                     },
                   ),
                   SizedBox(height: MediaQuery.of(context).padding.bottom),
@@ -176,11 +206,11 @@ class _OnBordingScreenState extends State<OnBordingScreen> {
                         BlendMode.srcIn,
                       ),
                     ),
-                    tooltip: 'Language / Язык',
+                    tooltip: AppLocalizations.of(context)!.language,
                   ),
                   TextButton(
                     onPressed: () {
-                      Navigator.pushNamed(context, logInScreenRoute);
+                      Navigator.pushNamed(context, signUpScreenRoute);
                     },
                     child: Text(
                       AppLocalizations.of(context)!.skip,
@@ -191,29 +221,29 @@ class _OnBordingScreenState extends State<OnBordingScreen> {
                 ],
               ),
               Expanded(
-                child: PageView.builder(
-                  controller: _pageController,
-                  itemCount: _onbordData.length,
-                  onPageChanged: (value) {
-                    setState(() {
-                      _pageIndex = value;
-                    });
+                child: AnimatedSwitcher(
+                  duration: const Duration(milliseconds: 500),
+                  transitionBuilder: (Widget child, Animation<double> animation) {
+                    return FadeTransition(
+                      opacity: animation,
+                      child: ScaleTransition(
+                        scale: Tween<double>(begin: 0.95, end: 1.0).animate(
+                          CurvedAnimation(
+                            parent: animation,
+                            curve: Curves.easeOut,
+                          ),
+                        ),
+                        child: child,
+                      ),
+                    );
                   },
-                  itemBuilder: (context, index) => OnbordingContent(
-                    title: _onbordData[index].title,
-                    description: _onbordData[index].description,
-                    image: (Theme.of(context).brightness == Brightness.dark &&
-                            _onbordData[index].imageDarkTheme != null)
-                        ? _onbordData[index].imageDarkTheme!
-                        : _onbordData[index].image,
-                    isTextOnTop: index.isOdd,
-                  ),
+                  child: _buildOnboardingPage(context),
                 ),
               ),
               Row(
                 children: [
                   ...List.generate(
-                    _onbordData.length,
+                    _getOnbordData(context).length,
                     (index) => Padding(
                       padding: const EdgeInsets.only(right: defaultPadding / 4),
                       child: DotIndicator(isActive: index == _pageIndex),
@@ -225,11 +255,13 @@ class _OnBordingScreenState extends State<OnBordingScreen> {
                     width: 60,
                     child: ElevatedButton(
                       onPressed: () {
-                        if (_pageIndex < _onbordData.length - 1) {
-                          _pageController.nextPage(
-                              curve: Curves.ease, duration: defaultDuration);
+                        final onbordData = _getOnbordData(context);
+                        if (_pageIndex < onbordData.length - 1) {
+                          setState(() {
+                            _pageIndex++;
+                          });
                         } else {
-                          Navigator.pushNamed(context, logInScreenRoute);
+                          Navigator.pushNamed(context, signUpScreenRoute);
                         }
                       },
                       style: ElevatedButton.styleFrom(
@@ -270,11 +302,11 @@ class _RussianFlag extends StatelessWidget {
       width: width,
       height: height,
       decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(4),
+        borderRadius: BorderRadius.circular(8),
         border: Border.all(color: Colors.grey.shade300, width: 0.5),
       ),
       child: ClipRRect(
-        borderRadius: BorderRadius.circular(4),
+        borderRadius: BorderRadius.circular(8),
         child: Column(
           children: [
             Expanded(
@@ -305,87 +337,6 @@ class _RussianFlag extends StatelessWidget {
   }
 }
 
-class _ChineseFlag extends StatelessWidget {
-  final double width;
-  final double height;
-
-  const _ChineseFlag({
-    required this.width,
-    required this.height,
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      width: width,
-      height: height,
-      decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(4),
-        border: Border.all(color: Colors.grey.shade300, width: 0.5),
-        color: const Color(0xFFDE2910),
-      ),
-      child: ClipRRect(
-        borderRadius: BorderRadius.circular(4),
-        child: Stack(
-          children: [
-            Container(
-              width: double.infinity,
-              height: double.infinity,
-              color: const Color(0xFFDE2910),
-            ),
-            // Large star in top-left area
-            Positioned(
-              left: width * 0.2,
-              top: height * 0.2,
-              child: CustomPaint(
-                size: Size(width * 0.4, height * 0.4),
-                painter: _StarPainter(
-                  color: const Color(0xFFFFDE00),
-                  points: 5,
-                ),
-              ),
-            ),
-          ],
-        ),
-      ),
-    );
-  }
-}
-
-class _StarPainter extends CustomPainter {
-  final Color color;
-  final int points;
-
-  _StarPainter({required this.color, required this.points});
-
-  @override
-  void paint(Canvas canvas, Size size) {
-    final paint = Paint()
-      ..color = color
-      ..style = PaintingStyle.fill;
-
-    final center = Offset(size.width / 2, size.height / 2);
-    final radius = size.width / 2;
-    final path = Path();
-
-    for (int i = 0; i < points * 2; i++) {
-      final angle = (i * math.pi) / points - math.pi / 2;
-      final r = i.isEven ? radius : radius * 0.4;
-      final x = center.dx + r * math.cos(angle);
-      final y = center.dy + r * math.sin(angle);
-      if (i == 0) {
-        path.moveTo(x, y);
-      } else {
-        path.lineTo(x, y);
-      }
-    }
-    path.close();
-    canvas.drawPath(path, paint);
-  }
-
-  @override
-  bool shouldRepaint(covariant CustomPainter oldDelegate) => false;
-}
 
 class _LanguageOption extends StatelessWidget {
   final Widget flag;

@@ -1,6 +1,6 @@
 {
   "@@locale": "zh",
-  "appTitle": "上海俄罗斯社区",
+  "appTitle": "Rushang",
   "@appTitle": {
     "description": "The app title"
   },
@@ -25,6 +25,10 @@
   "noAccount": "没有账户？",
   "signUp": "注册",
   "emailAddress": "电子邮件地址",
+  "emailOrPhone": "电子邮件或电话",
+  "@emailOrPhone": {
+    "description": "Placeholder text for email or phone input field"
+  },
   "password": "密码",
   "findPlace": "找点什么...",
   "account": "账户",
@@ -59,8 +63,12 @@
   },
   "haveAccount": "您有账户吗？",
   "fullName": "全名",
+  "firstName": "名字",
+  "businessName": "企业名称",
   "confirmPassword": "确认密码",
   "enterFullName": "请输入您的全名",
+  "enterFirstName": "请输入您的名字",
+  "enterBusinessName": "请输入企业名称",
   "enterPassword": "请输入密码",
   "confirmPasswordHint": "确认密码",
   "agreeToTermsError": "请同意服务条款和隐私政策",
@@ -88,6 +96,58 @@
         "type": "int"
       }
     }
-  }
+  },
+  "requiredField": "必填字段",
+  "minimumCharacters": "最少8个字符",
+  "passwordRequirements": "必须包含字母、数字和特殊符号",
+  "passwordHelperText": "字母、数字和特殊符号",
+  "invalidEmail": "无效的电子邮件",
+  "accountType": "账户类型",
+  "individual": "个人",
+  "business": "企业",
+  "selectAccountType": "请选择账户类型",
+  "onboardingTitle0": "寻找娱乐和 \n服务场所",
+  "onboardingDescription0": "在这里，您会发现各种各样的场所：餐厅、娱乐、服务和上海俄罗斯社区的企业。",
+  "onboardingTitle1": "保存您喜爱的 \n场所",
+  "onboardingDescription1": "将任何场所添加到收藏夹，这样您就不会错过它们。",
+  "onboardingTitle2": "评论和评分",
+  "onboardingDescription2": "阅读其他用户的评论和评分，以选择最佳场所。",
+  "onboardingTitle3": "地图和导航",
+  "onboardingDescription3": "轻松在地图上找到场所，并获取如何到达那里的信息。",
+  "onboardingTitle4": "附近场所",
+  "onboardingDescription4": "轻松找到附近的场所，查看相关信息并获取联系方式。",
+  "phoneNumber": "电话号码",
+  "enterPhoneNumber": "请输入您的电话号码",
+  "invalidPhoneNumber": "无效的电话号码",
+  "loginWithEmail": "使用电子邮件登录",
+  "loginWithPhone": "使用电话登录",
+  "signUpWithEmail": "使用电子邮件注册",
+  "signUpWithPhone": "使用电话注册",
+  "authenticationMethod": "身份验证方式",
+  "verificationCode": "验证码",
+  "enterVerificationCode": "请输入验证码",
+  "verificationCodeSent": "验证码已发送",
+  "verificationCodeSentTo": "我们已向以下地址发送验证码",
+  "resendCode": "重新发送验证码",
+  "resendCodeIn": "{seconds}秒后重新发送",
+  "@resendCodeIn": {
+    "description": "重新发送验证码倒计时",
+    "placeholders": {
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
+  "verify": "验证",
+  "step": "步骤",
+  "stepOf": "共",
+  "step1": "基本信息",
+  "step2": "验证",
+  "step3": "密码和条款",
+  "next": "下一步",
+  "back": "返回",
+  "invalidVerificationCode": "验证码无效",
+  "codeExpired": "验证码已过期",
+  "pleaseEnterCode": "请输入验证码"
 }
 

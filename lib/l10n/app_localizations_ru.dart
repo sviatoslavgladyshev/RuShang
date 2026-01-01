@@ -76,6 +76,9 @@ class AppLocalizationsRu extends AppLocalizations {
   String get emailAddress => 'Email адрес';
 
   @override
+  String get emailOrPhone => 'Email или телефон';
+
+  @override
   String get password => 'Пароль';
 
   @override
@@ -161,10 +164,22 @@ class AppLocalizationsRu extends AppLocalizations {
   String get fullName => 'Полное имя';
 
   @override
+  String get firstName => 'Имя';
+
+  @override
+  String get businessName => 'Название бизнеса';
+
+  @override
   String get confirmPassword => 'Подтвердите пароль';
 
   @override
   String get enterFullName => 'Введите ваше полное имя';
+
+  @override
+  String get enterFirstName => 'Введите ваше имя';
+
+  @override
+  String get enterBusinessName => 'Введите название бизнеса';
 
   @override
   String get enterPassword => 'Введите пароль';
@@ -234,4 +249,116 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get selectAccountType => 'Пожалуйста, выберите тип аккаунта';
+
+  @override
+  String get onboardingTitle0 => 'Найдите места для \nразвлечений и услуг';
+
+  @override
+  String get onboardingDescription0 =>
+      'Здесь вы найдете богатое разнообразие мест: рестораны, развлечения, услуги и бизнесы для русской общины в Шанхае.';
+
+  @override
+  String get onboardingTitle1 => 'Сохраняйте любимые \nместа';
+
+  @override
+  String get onboardingDescription1 =>
+      'Добавляйте любые места в избранное, чтобы не пропустить их в будущем.';
+
+  @override
+  String get onboardingTitle2 => 'Отзывы и рейтинги';
+
+  @override
+  String get onboardingDescription2 =>
+      'Читайте отзывы и оценки других пользователей, чтобы выбрать лучшее место.';
+
+  @override
+  String get onboardingTitle3 => 'Карта и навигация';
+
+  @override
+  String get onboardingDescription3 =>
+      'Легко находите места на карте и получайте информацию о том, как до них добраться.';
+
+  @override
+  String get onboardingTitle4 => 'Близлежащие места';
+
+  @override
+  String get onboardingDescription4 =>
+      'Легко находите близлежащие места, просматривайте информацию о них и получайте контакты.';
+
+  @override
+  String get phoneNumber => 'Номер телефона';
+
+  @override
+  String get enterPhoneNumber => 'Введите номер телефона';
+
+  @override
+  String get invalidPhoneNumber => 'Неверный номер телефона';
+
+  @override
+  String get loginWithEmail => 'Войти по Email';
+
+  @override
+  String get loginWithPhone => 'Войти по телефону';
+
+  @override
+  String get signUpWithEmail => 'Регистрация по Email';
+
+  @override
+  String get signUpWithPhone => 'Регистрация по телефону';
+
+  @override
+  String get authenticationMethod => 'Способ аутентификации';
+
+  @override
+  String get verificationCode => 'Код подтверждения';
+
+  @override
+  String get enterVerificationCode => 'Введите код подтверждения';
+
+  @override
+  String get verificationCodeSent => 'Код подтверждения отправлен';
+
+  @override
+  String get verificationCodeSentTo => 'Мы отправили код подтверждения на';
+
+  @override
+  String get resendCode => 'Отправить код повторно';
+
+  @override
+  String resendCodeIn(int seconds) {
+    return 'Отправить код повторно через $secondsс';
+  }
+
+  @override
+  String get verify => 'Подтвердить';
+
+  @override
+  String get step => 'Шаг';
+
+  @override
+  String get stepOf => 'из';
+
+  @override
+  String get step1 => 'Основная информация';
+
+  @override
+  String get step2 => 'Подтверждение';
+
+  @override
+  String get step3 => 'Пароль и условия';
+
+  @override
+  String get next => 'Далее';
+
+  @override
+  String get back => 'Назад';
+
+  @override
+  String get invalidVerificationCode => 'Неверный код подтверждения';
+
+  @override
+  String get codeExpired => 'Код подтверждения истек';
+
+  @override
+  String get pleaseEnterCode => 'Пожалуйста, введите код подтверждения';
 }

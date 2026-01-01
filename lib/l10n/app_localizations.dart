@@ -232,6 +232,12 @@ abstract class AppLocalizations {
   /// **'Email адрес'**
   String get emailAddress;
 
+  /// Placeholder text for email or phone input field
+  ///
+  /// In ru, this message translates to:
+  /// **'Email или телефон'**
+  String get emailOrPhone;
+
   /// No description provided for @password.
   ///
   /// In ru, this message translates to:
@@ -400,6 +406,18 @@ abstract class AppLocalizations {
   /// **'Полное имя'**
   String get fullName;
 
+  /// No description provided for @firstName.
+  ///
+  /// In ru, this message translates to:
+  /// **'Имя'**
+  String get firstName;
+
+  /// No description provided for @businessName.
+  ///
+  /// In ru, this message translates to:
+  /// **'Название бизнеса'**
+  String get businessName;
+
   /// No description provided for @confirmPassword.
   ///
   /// In ru, this message translates to:
@@ -411,6 +429,18 @@ abstract class AppLocalizations {
   /// In ru, this message translates to:
   /// **'Введите ваше полное имя'**
   String get enterFullName;
+
+  /// No description provided for @enterFirstName.
+  ///
+  /// In ru, this message translates to:
+  /// **'Введите ваше имя'**
+  String get enterFirstName;
+
+  /// No description provided for @enterBusinessName.
+  ///
+  /// In ru, this message translates to:
+  /// **'Введите название бизнеса'**
+  String get enterBusinessName;
 
   /// No description provided for @enterPassword.
   ///
@@ -537,6 +567,216 @@ abstract class AppLocalizations {
   /// In ru, this message translates to:
   /// **'Пожалуйста, выберите тип аккаунта'**
   String get selectAccountType;
+
+  /// No description provided for @onboardingTitle0.
+  ///
+  /// In ru, this message translates to:
+  /// **'Найдите места для \nразвлечений и услуг'**
+  String get onboardingTitle0;
+
+  /// No description provided for @onboardingDescription0.
+  ///
+  /// In ru, this message translates to:
+  /// **'Здесь вы найдете богатое разнообразие мест: рестораны, развлечения, услуги и бизнесы для русской общины в Шанхае.'**
+  String get onboardingDescription0;
+
+  /// No description provided for @onboardingTitle1.
+  ///
+  /// In ru, this message translates to:
+  /// **'Сохраняйте любимые \nместа'**
+  String get onboardingTitle1;
+
+  /// No description provided for @onboardingDescription1.
+  ///
+  /// In ru, this message translates to:
+  /// **'Добавляйте любые места в избранное, чтобы не пропустить их в будущем.'**
+  String get onboardingDescription1;
+
+  /// No description provided for @onboardingTitle2.
+  ///
+  /// In ru, this message translates to:
+  /// **'Отзывы и рейтинги'**
+  String get onboardingTitle2;
+
+  /// No description provided for @onboardingDescription2.
+  ///
+  /// In ru, this message translates to:
+  /// **'Читайте отзывы и оценки других пользователей, чтобы выбрать лучшее место.'**
+  String get onboardingDescription2;
+
+  /// No description provided for @onboardingTitle3.
+  ///
+  /// In ru, this message translates to:
+  /// **'Карта и навигация'**
+  String get onboardingTitle3;
+
+  /// No description provided for @onboardingDescription3.
+  ///
+  /// In ru, this message translates to:
+  /// **'Легко находите места на карте и получайте информацию о том, как до них добраться.'**
+  String get onboardingDescription3;
+
+  /// No description provided for @onboardingTitle4.
+  ///
+  /// In ru, this message translates to:
+  /// **'Близлежащие места'**
+  String get onboardingTitle4;
+
+  /// No description provided for @onboardingDescription4.
+  ///
+  /// In ru, this message translates to:
+  /// **'Легко находите близлежащие места, просматривайте информацию о них и получайте контакты.'**
+  String get onboardingDescription4;
+
+  /// No description provided for @phoneNumber.
+  ///
+  /// In ru, this message translates to:
+  /// **'Номер телефона'**
+  String get phoneNumber;
+
+  /// No description provided for @enterPhoneNumber.
+  ///
+  /// In ru, this message translates to:
+  /// **'Введите номер телефона'**
+  String get enterPhoneNumber;
+
+  /// No description provided for @invalidPhoneNumber.
+  ///
+  /// In ru, this message translates to:
+  /// **'Неверный номер телефона'**
+  String get invalidPhoneNumber;
+
+  /// No description provided for @loginWithEmail.
+  ///
+  /// In ru, this message translates to:
+  /// **'Войти по Email'**
+  String get loginWithEmail;
+
+  /// No description provided for @loginWithPhone.
+  ///
+  /// In ru, this message translates to:
+  /// **'Войти по телефону'**
+  String get loginWithPhone;
+
+  /// No description provided for @signUpWithEmail.
+  ///
+  /// In ru, this message translates to:
+  /// **'Регистрация по Email'**
+  String get signUpWithEmail;
+
+  /// No description provided for @signUpWithPhone.
+  ///
+  /// In ru, this message translates to:
+  /// **'Регистрация по телефону'**
+  String get signUpWithPhone;
+
+  /// No description provided for @authenticationMethod.
+  ///
+  /// In ru, this message translates to:
+  /// **'Способ аутентификации'**
+  String get authenticationMethod;
+
+  /// No description provided for @verificationCode.
+  ///
+  /// In ru, this message translates to:
+  /// **'Код подтверждения'**
+  String get verificationCode;
+
+  /// No description provided for @enterVerificationCode.
+  ///
+  /// In ru, this message translates to:
+  /// **'Введите код подтверждения'**
+  String get enterVerificationCode;
+
+  /// No description provided for @verificationCodeSent.
+  ///
+  /// In ru, this message translates to:
+  /// **'Код подтверждения отправлен'**
+  String get verificationCodeSent;
+
+  /// No description provided for @verificationCodeSentTo.
+  ///
+  /// In ru, this message translates to:
+  /// **'Мы отправили код подтверждения на'**
+  String get verificationCodeSentTo;
+
+  /// No description provided for @resendCode.
+  ///
+  /// In ru, this message translates to:
+  /// **'Отправить код повторно'**
+  String get resendCode;
+
+  /// Обратный отсчет для повторной отправки кода
+  ///
+  /// In ru, this message translates to:
+  /// **'Отправить код повторно через {seconds}с'**
+  String resendCodeIn(int seconds);
+
+  /// No description provided for @verify.
+  ///
+  /// In ru, this message translates to:
+  /// **'Подтвердить'**
+  String get verify;
+
+  /// No description provided for @step.
+  ///
+  /// In ru, this message translates to:
+  /// **'Шаг'**
+  String get step;
+
+  /// No description provided for @stepOf.
+  ///
+  /// In ru, this message translates to:
+  /// **'из'**
+  String get stepOf;
+
+  /// No description provided for @step1.
+  ///
+  /// In ru, this message translates to:
+  /// **'Основная информация'**
+  String get step1;
+
+  /// No description provided for @step2.
+  ///
+  /// In ru, this message translates to:
+  /// **'Подтверждение'**
+  String get step2;
+
+  /// No description provided for @step3.
+  ///
+  /// In ru, this message translates to:
+  /// **'Пароль и условия'**
+  String get step3;
+
+  /// No description provided for @next.
+  ///
+  /// In ru, this message translates to:
+  /// **'Далее'**
+  String get next;
+
+  /// No description provided for @back.
+  ///
+  /// In ru, this message translates to:
+  /// **'Назад'**
+  String get back;
+
+  /// No description provided for @invalidVerificationCode.
+  ///
+  /// In ru, this message translates to:
+  /// **'Неверный код подтверждения'**
+  String get invalidVerificationCode;
+
+  /// No description provided for @codeExpired.
+  ///
+  /// In ru, this message translates to:
+  /// **'Код подтверждения истек'**
+  String get codeExpired;
+
+  /// No description provided for @pleaseEnterCode.
+  ///
+  /// In ru, this message translates to:
+  /// **'Пожалуйста, введите код подтверждения'**
+  String get pleaseEnterCode;
 }
 
 class _AppLocalizationsDelegate

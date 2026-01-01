@@ -1,8 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:shop/constants.dart';
 import 'package:shop/route/route_constants.dart';
+import 'package:shop/l10n/app_localizations.dart';
 
 import 'components/login_form.dart';
+import 'components/auth_image_carousel.dart';
 
 class LoginScreen extends StatefulWidget {
   const LoginScreen({super.key});
@@ -22,65 +24,64 @@ class _LoginScreenState extends State<LoginScreen> {
       body: SingleChildScrollView(
         child: Column(
           children: [
-            Image.asset(
-              "assets/images/login_dark.png",
-              fit: BoxFit.cover,
-            ),
-            Padding(
-              padding: const EdgeInsets.all(defaultPadding),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    "Добро пожаловать!",
-                    style: Theme.of(context).textTheme.headlineSmall,
-                  ),
-                  const SizedBox(height: defaultPadding / 2),
-                  const Text(
-                    "Войдите, используя данные, которые вы указали при регистрации.",
-                  ),
-                  const SizedBox(height: defaultPadding),
-                  LogInForm(formKey: _formKey),
-                  Align(
-                    child: TextButton(
-                      child: const Text("Забыли пароль?"),
-                      onPressed: () {
-                        Navigator.pushNamed(
-                            context, passwordRecoveryScreenRoute);
-                      },
+            // Image carousel (ignores top safe area)
+            const AuthImageCarousel(height: 0.3),
+            SafeArea(
+              top: false,
+              child: Padding(
+                padding: const EdgeInsets.all(defaultPadding * 1.5),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      AppLocalizations.of(context)!.welcomeBack,
+                      style: Theme.of(context).textTheme.headlineSmall,
                     ),
-                  ),
-                  SizedBox(
-                    height: size.height > 700
-                        ? size.height * 0.1
-                        : defaultPadding,
-                  ),
-                  ElevatedButton(
-                    onPressed: () {
-                      if (_formKey.currentState!.validate()) {
-                        Navigator.pushNamedAndRemoveUntil(
-                            context,
-                            entryPointScreenRoute,
-                            ModalRoute.withName(logInScreenRoute));
-                      }
-                    },
-                    child: const Text("Войти"),
-                  ),
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: [
-                      const Text("Нет аккаунта?"),
-                      TextButton(
+                    const SizedBox(height: defaultPadding),
+                    Text(
+                      AppLocalizations.of(context)!.loginDescription,
+                    ),
+                    const SizedBox(height: defaultPadding * 1.5),
+                    LogInForm(formKey: _formKey),
+                    const SizedBox(height: defaultPadding),
+                    Align(
+                      child: TextButton(
+                        child: Text(AppLocalizations.of(context)!.forgotPassword),
                         onPressed: () {
-                          Navigator.pushNamed(context, signUpScreenRoute);
+                          Navigator.pushNamed(
+                              context, passwordRecoveryScreenRoute);
                         },
-                        child: const Text("Зарегистрироваться"),
-                      )
-                    ],
-                  ),
-                ],
+                      ),
+                    ),
+                    const SizedBox(height: defaultPadding * 1.5),
+                    ElevatedButton(
+                      onPressed: () {
+                        if (_formKey.currentState!.validate()) {
+                          Navigator.pushNamedAndRemoveUntil(
+                              context,
+                              entryPointScreenRoute,
+                              ModalRoute.withName(logInScreenRoute));
+                        }
+                      },
+                      child: Text(AppLocalizations.of(context)!.login),
+                    ),
+                    const SizedBox(height: defaultPadding),
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        Text(AppLocalizations.of(context)!.noAccount),
+                        TextButton(
+                          onPressed: () {
+                            Navigator.pushNamed(context, signUpScreenRoute);
+                          },
+                          child: Text(AppLocalizations.of(context)!.signUp),
+                        )
+                      ],
+                    ),
+                  ],
+                ),
               ),
-            )
+            ),
           ],
         ),
       ),

@@ -1,6 +1,6 @@
 {
   "@@locale": "en",
-  "appTitle": "Russian Community Shanghai",
+  "appTitle": "Rushang",
   "@appTitle": {
     "description": "The app title"
   },
@@ -25,6 +25,10 @@
   "noAccount": "Don't have an account?",
   "signUp": "Sign up",
   "emailAddress": "Email address",
+  "emailOrPhone": "Email or Phone",
+  "@emailOrPhone": {
+    "description": "Placeholder text for email or phone input field"
+  },
   "password": "Password",
   "findPlace": "Find something...",
   "account": "Account",
@@ -59,8 +63,12 @@
   },
   "haveAccount": "Do you have an account?",
   "fullName": "Full Name",
+  "firstName": "First Name",
+  "businessName": "Business Name",
   "confirmPassword": "Confirm Password",
   "enterFullName": "Enter your full name",
+  "enterFirstName": "Enter your first name",
+  "enterBusinessName": "Enter your business name",
   "enterPassword": "Enter password",
   "confirmPasswordHint": "Confirm password",
   "agreeToTermsError": "Please agree to the terms of service and privacy policy",
@@ -97,6 +105,49 @@
   "accountType": "Account Type",
   "individual": "Individual",
   "business": "Business",
-  "selectAccountType": "Please select an account type"
+  "selectAccountType": "Please select an account type",
+  "onboardingTitle0": "Find places for \nentertainment and services",
+  "onboardingDescription0": "Here you'll find a rich variety of places: restaurants, entertainment, services and businesses for the Russian community in Shanghai.",
+  "onboardingTitle1": "Save your favorite \nplaces",
+  "onboardingDescription1": "Add any places to favorites so you don't miss them in the future.",
+  "onboardingTitle2": "Reviews and ratings",
+  "onboardingDescription2": "Read reviews and ratings from other users to choose the best place.",
+  "onboardingTitle3": "Map and navigation",
+  "onboardingDescription3": "Easily find places on the map and get information on how to get there.",
+  "onboardingTitle4": "Nearby places",
+  "onboardingDescription4": "Easily find nearby places, view information about them and get contacts.",
+  "phoneNumber": "Phone number",
+  "enterPhoneNumber": "Enter your phone number",
+  "invalidPhoneNumber": "Invalid phone number",
+  "loginWithEmail": "Login with Email",
+  "loginWithPhone": "Login with Phone",
+  "signUpWithEmail": "Sign up with Email",
+  "signUpWithPhone": "Sign up with Phone",
+  "authenticationMethod": "Authentication Method",
+  "verificationCode": "Verification Code",
+  "enterVerificationCode": "Enter verification code",
+  "verificationCodeSent": "Verification code sent",
+  "verificationCodeSentTo": "We've sent a verification code to",
+  "resendCode": "Resend code",
+  "resendCodeIn": "Resend code in {seconds}s",
+  "@resendCodeIn": {
+    "description": "Resend code countdown",
+    "placeholders": {
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
+  "verify": "Verify",
+  "step": "Step",
+  "stepOf": "of",
+  "step1": "Basic Information",
+  "step2": "Verification",
+  "step3": "Password & Terms",
+  "next": "Next",
+  "back": "Back",
+  "invalidVerificationCode": "Invalid verification code",
+  "codeExpired": "Verification code expired",
+  "pleaseEnterCode": "Please enter the verification code"
 }
 

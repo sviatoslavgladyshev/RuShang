@@ -73,12 +73,42 @@ Route<dynamic> generateRoute(RouteSettings settings) {
     //     builder: (context) => const PreferredLanguageScreen(),
     //   );
     case logInScreenRoute:
-      return MaterialPageRoute(
-        builder: (context) => const LoginScreen(),
+      return PageRouteBuilder(
+        pageBuilder: (context, animation, secondaryAnimation) => const LoginScreen(),
+        transitionsBuilder: (context, animation, secondaryAnimation, child) {
+          return FadeTransition(
+            opacity: animation,
+            child: ScaleTransition(
+              scale: Tween<double>(begin: 0.95, end: 1.0).animate(
+                CurvedAnimation(
+                  parent: animation,
+                  curve: Curves.easeOut,
+                ),
+              ),
+              child: child,
+            ),
+          );
+        },
+        transitionDuration: const Duration(milliseconds: 400),
       );
     case signUpScreenRoute:
-      return MaterialPageRoute(
-        builder: (context) => const SignUpScreen(),
+      return PageRouteBuilder(
+        pageBuilder: (context, animation, secondaryAnimation) => const SignUpScreen(),
+        transitionsBuilder: (context, animation, secondaryAnimation, child) {
+          return FadeTransition(
+            opacity: animation,
+            child: ScaleTransition(
+              scale: Tween<double>(begin: 0.95, end: 1.0).animate(
+                CurvedAnimation(
+                  parent: animation,
+                  curve: Curves.easeOut,
+                ),
+              ),
+              child: child,
+            ),
+          );
+        },
+        transitionDuration: const Duration(milliseconds: 400),
       );
     // case profileSetupScreenRoute:
     //   return MaterialPageRoute(

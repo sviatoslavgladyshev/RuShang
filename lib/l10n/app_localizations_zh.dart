@@ -9,7 +9,7 @@ class AppLocalizationsZh extends AppLocalizations {
   AppLocalizationsZh([String locale = 'zh']) : super(locale);
 
   @override
-  String get appTitle => '上海俄罗斯社区';
+  String get appTitle => 'Rushang';
 
   @override
   String get home => '首页';
@@ -73,6 +73,9 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get emailAddress => '电子邮件地址';
+
+  @override
+  String get emailOrPhone => '电子邮件或电话';
 
   @override
   String get password => '密码';
@@ -159,10 +162,22 @@ class AppLocalizationsZh extends AppLocalizations {
   String get fullName => '全名';
 
   @override
+  String get firstName => '名字';
+
+  @override
+  String get businessName => '企业名称';
+
+  @override
   String get confirmPassword => '确认密码';
 
   @override
   String get enterFullName => '请输入您的全名';
+
+  @override
+  String get enterFirstName => '请输入您的名字';
+
+  @override
+  String get enterBusinessName => '请输入企业名称';
 
   @override
   String get enterPassword => '请输入密码';
@@ -205,30 +220,136 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
-  String get requiredField => 'Обязательное поле';
+  String get requiredField => '必填字段';
 
   @override
-  String get minimumCharacters => 'Минимум 8 символов';
+  String get minimumCharacters => '最少8个字符';
 
   @override
-  String get passwordRequirements =>
-      'Должен содержать буквы, цифры и спец. символы';
+  String get passwordRequirements => '必须包含字母、数字和特殊符号';
 
   @override
-  String get passwordHelperText => 'Буквы, цифры и спец. символы';
+  String get passwordHelperText => '字母、数字和特殊符号';
 
   @override
-  String get invalidEmail => 'Неверный email';
+  String get invalidEmail => '无效的电子邮件';
 
   @override
-  String get accountType => 'Тип аккаунта';
+  String get accountType => '账户类型';
 
   @override
-  String get individual => 'Частное лицо';
+  String get individual => '个人';
 
   @override
-  String get business => 'Бизнес';
+  String get business => '企业';
 
   @override
-  String get selectAccountType => 'Пожалуйста, выберите тип аккаунта';
+  String get selectAccountType => '请选择账户类型';
+
+  @override
+  String get onboardingTitle0 => '寻找娱乐和 \n服务场所';
+
+  @override
+  String get onboardingDescription0 => '在这里，您会发现各种各样的场所：餐厅、娱乐、服务和上海俄罗斯社区的企业。';
+
+  @override
+  String get onboardingTitle1 => '保存您喜爱的 \n场所';
+
+  @override
+  String get onboardingDescription1 => '将任何场所添加到收藏夹，这样您就不会错过它们。';
+
+  @override
+  String get onboardingTitle2 => '评论和评分';
+
+  @override
+  String get onboardingDescription2 => '阅读其他用户的评论和评分，以选择最佳场所。';
+
+  @override
+  String get onboardingTitle3 => '地图和导航';
+
+  @override
+  String get onboardingDescription3 => '轻松在地图上找到场所，并获取如何到达那里的信息。';
+
+  @override
+  String get onboardingTitle4 => '附近场所';
+
+  @override
+  String get onboardingDescription4 => '轻松找到附近的场所，查看相关信息并获取联系方式。';
+
+  @override
+  String get phoneNumber => '电话号码';
+
+  @override
+  String get enterPhoneNumber => '请输入您的电话号码';
+
+  @override
+  String get invalidPhoneNumber => '无效的电话号码';
+
+  @override
+  String get loginWithEmail => '使用电子邮件登录';
+
+  @override
+  String get loginWithPhone => '使用电话登录';
+
+  @override
+  String get signUpWithEmail => '使用电子邮件注册';
+
+  @override
+  String get signUpWithPhone => '使用电话注册';
+
+  @override
+  String get authenticationMethod => '身份验证方式';
+
+  @override
+  String get verificationCode => '验证码';
+
+  @override
+  String get enterVerificationCode => '请输入验证码';
+
+  @override
+  String get verificationCodeSent => '验证码已发送';
+
+  @override
+  String get verificationCodeSentTo => '我们已向以下地址发送验证码';
+
+  @override
+  String get resendCode => '重新发送验证码';
+
+  @override
+  String resendCodeIn(int seconds) {
+    return '$seconds秒后重新发送';
+  }
+
+  @override
+  String get verify => '验证';
+
+  @override
+  String get step => '步骤';
+
+  @override
+  String get stepOf => '共';
+
+  @override
+  String get step1 => '基本信息';
+
+  @override
+  String get step2 => '验证';
+
+  @override
+  String get step3 => '密码和条款';
+
+  @override
+  String get next => '下一步';
+
+  @override
+  String get back => '返回';
+
+  @override
+  String get invalidVerificationCode => '验证码无效';
+
+  @override
+  String get codeExpired => '验证码已过期';
+
+  @override
+  String get pleaseEnterCode => '请输入验证码';
 }

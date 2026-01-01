@@ -9,7 +9,7 @@ class AppLocalizationsEn extends AppLocalizations {
   AppLocalizationsEn([String locale = 'en']) : super(locale);
 
   @override
-  String get appTitle => 'Russian Community Shanghai';
+  String get appTitle => 'Rushang';
 
   @override
   String get home => 'Home';
@@ -74,6 +74,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get emailAddress => 'Email address';
+
+  @override
+  String get emailOrPhone => 'Email or Phone';
 
   @override
   String get password => 'Password';
@@ -161,10 +164,22 @@ class AppLocalizationsEn extends AppLocalizations {
   String get fullName => 'Full Name';
 
   @override
+  String get firstName => 'First Name';
+
+  @override
+  String get businessName => 'Business Name';
+
+  @override
   String get confirmPassword => 'Confirm Password';
 
   @override
   String get enterFullName => 'Enter your full name';
+
+  @override
+  String get enterFirstName => 'Enter your first name';
+
+  @override
+  String get enterBusinessName => 'Enter your business name';
 
   @override
   String get enterPassword => 'Enter password';
@@ -234,4 +249,116 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get selectAccountType => 'Please select an account type';
+
+  @override
+  String get onboardingTitle0 => 'Find places for \nentertainment and services';
+
+  @override
+  String get onboardingDescription0 =>
+      'Here you\'ll find a rich variety of places: restaurants, entertainment, services and businesses for the Russian community in Shanghai.';
+
+  @override
+  String get onboardingTitle1 => 'Save your favorite \nplaces';
+
+  @override
+  String get onboardingDescription1 =>
+      'Add any places to favorites so you don\'t miss them in the future.';
+
+  @override
+  String get onboardingTitle2 => 'Reviews and ratings';
+
+  @override
+  String get onboardingDescription2 =>
+      'Read reviews and ratings from other users to choose the best place.';
+
+  @override
+  String get onboardingTitle3 => 'Map and navigation';
+
+  @override
+  String get onboardingDescription3 =>
+      'Easily find places on the map and get information on how to get there.';
+
+  @override
+  String get onboardingTitle4 => 'Nearby places';
+
+  @override
+  String get onboardingDescription4 =>
+      'Easily find nearby places, view information about them and get contacts.';
+
+  @override
+  String get phoneNumber => 'Phone number';
+
+  @override
+  String get enterPhoneNumber => 'Enter your phone number';
+
+  @override
+  String get invalidPhoneNumber => 'Invalid phone number';
+
+  @override
+  String get loginWithEmail => 'Login with Email';
+
+  @override
+  String get loginWithPhone => 'Login with Phone';
+
+  @override
+  String get signUpWithEmail => 'Sign up with Email';
+
+  @override
+  String get signUpWithPhone => 'Sign up with Phone';
+
+  @override
+  String get authenticationMethod => 'Authentication Method';
+
+  @override
+  String get verificationCode => 'Verification Code';
+
+  @override
+  String get enterVerificationCode => 'Enter verification code';
+
+  @override
+  String get verificationCodeSent => 'Verification code sent';
+
+  @override
+  String get verificationCodeSentTo => 'We\'ve sent a verification code to';
+
+  @override
+  String get resendCode => 'Resend code';
+
+  @override
+  String resendCodeIn(int seconds) {
+    return 'Resend code in ${seconds}s';
+  }
+
+  @override
+  String get verify => 'Verify';
+
+  @override
+  String get step => 'Step';
+
+  @override
+  String get stepOf => 'of';
+
+  @override
+  String get step1 => 'Basic Information';
+
+  @override
+  String get step2 => 'Verification';
+
+  @override
+  String get step3 => 'Password & Terms';
+
+  @override
+  String get next => 'Next';
+
+  @override
+  String get back => 'Back';
+
+  @override
+  String get invalidVerificationCode => 'Invalid verification code';
+
+  @override
+  String get codeExpired => 'Verification code expired';
+
+  @override
+  String get pleaseEnterCode => 'Please enter the verification code';
 }

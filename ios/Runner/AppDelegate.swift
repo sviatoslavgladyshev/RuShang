@@ -10,4 +10,17 @@ import Flutter
     GeneratedPluginRegistrant.register(with: self)
     return super.application(application, didFinishLaunchingWithOptions: launchOptions)
   }
+  
+  // Handle reCAPTCHA verification for phone authentication
+  override func application(
+    _ app: UIApplication,
+    open url: URL,
+    options: [UIApplication.OpenURLOptionsKey : Any] = [:]
+  ) -> Bool {
+    // Handle Firebase phone auth reCAPTCHA
+    if url.scheme?.hasPrefix("com.googleusercontent.apps") == true {
+      return super.application(app, open: url, options: options)
+    }
+    return false
+  }
 }

@@ -97,4 +97,19 @@ MultiValidator emaildValidator(BuildContext context) {
   ]);
 }
 
+String? Function(String?) phoneValidator(BuildContext context) {
+  return (String? value) {
+    final l10n = AppLocalizations.of(context);
+    if (value == null || value.isEmpty) {
+      return l10n?.requiredField ?? 'Required field';
+    }
+    // Basic phone validation - at least 7 digits
+    final digitsOnly = value.replaceAll(RegExp(r'[^\d]'), '');
+    if (digitsOnly.length < 7) {
+      return l10n?.invalidPhoneNumber ?? 'Invalid phone number';
+    }
+    return null;
+  };
+}
+
 const pasNotMatchErrorText = "пароли не совпадают";

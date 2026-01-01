@@ -50,6 +50,17 @@
 	<string>http</string>
 	<string>https</string>
 	</array>
+	<key>CFBundleURLTypes</key>
+	<array>
+		<dict>
+			<key>CFBundleTypeRole</key>
+			<string>Editor</string>
+			<key>CFBundleURLSchemes</key>
+			<array>
+				<string>app-1-91931949948-ios-dacb3dda1319066ced82f9</string>
+			</array>
+		</dict>
+	</array>
 
 </dict>
 </plist>
