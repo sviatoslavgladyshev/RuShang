@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_rating_bar/flutter_rating_bar.dart';
+import 'package:shop/l10n/app_localizations.dart';
+import 'package:shop/utils/category_translator.dart';
 
 import '../../constants.dart';
 import '../network_image_with_loader.dart';
@@ -45,7 +47,7 @@ class SecondaryBusinessCard extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    category.toUpperCase(),
+                    translateCategory(context, category).toUpperCase(),
                     style: Theme.of(context)
                         .textTheme
                         .bodyMedium!
@@ -90,7 +92,7 @@ class SecondaryBusinessCard extends StatelessWidget {
                     )
                   else
                     Text(
-                      "Нет оценок",
+                      AppLocalizations.of(context)?.noRatings ?? "No ratings",
                       style: TextStyle(
                         color: Theme.of(context)
                             .textTheme

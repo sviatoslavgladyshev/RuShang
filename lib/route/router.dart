@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:shop/entry_point.dart';
 
 import 'screen_export.dart';
+import 'custom_page_route.dart';
 
 // Yuo will get 50+ screens and more once you have the full template
 // 🔗 Full template: https://theflutterway.gumroad.com/l/fluttershop
@@ -64,9 +65,15 @@ import 'screen_export.dart';
 
 Route<dynamic> generateRoute(RouteSettings settings) {
   switch (settings.name) {
+    case authCheckScreenRoute:
+      return createCustomPageRoute(
+        child: const AuthCheckScreen(),
+        settings: settings,
+      );
     case onbordingScreenRoute:
-      return MaterialPageRoute(
-        builder: (context) => const OnBordingScreen(),
+      return createCustomPageRoute(
+        child: const OnBordingScreen(),
+        settings: settings,
       );
     // case preferredLanuageScreenRoute:
     //   return MaterialPageRoute(
@@ -115,8 +122,9 @@ Route<dynamic> generateRoute(RouteSettings settings) {
     //     builder: (context) => const ProfileSetupScreen(),
     //   );
     case passwordRecoveryScreenRoute:
-      return MaterialPageRoute(
-        builder: (context) => const PasswordRecoveryScreen(),
+      return createCustomPageRoute(
+        child: const PasswordRecoveryScreen(),
+        settings: settings,
       );
     // case verificationMethodScreenRoute:
     //   return MaterialPageRoute(
@@ -159,79 +167,96 @@ Route<dynamic> generateRoute(RouteSettings settings) {
     //     builder: (context) => const SetupFaceIdScreen(),
     //   );
     case productDetailsScreenRoute:
-      return MaterialPageRoute(
-        builder: (context) {
-          bool isProductAvailable = settings.arguments as bool? ?? true;
-          return ProductDetailsScreen(isProductAvailable: isProductAvailable);
-        },
+      return createCustomPageRoute(
+        child: ProductDetailsScreen(
+          isProductAvailable: settings.arguments as bool? ?? true,
+        ),
+        settings: settings,
       );
     case productReviewsScreenRoute:
-      return MaterialPageRoute(
-        builder: (context) => const ProductReviewsScreen(),
+      return createCustomPageRoute(
+        child: const ProductReviewsScreen(),
+        settings: settings,
       );
     // case addReviewsScreenRoute:
-    //   return MaterialPageRoute(
-    //     builder: (context) => const AddReviewScreen(),
+    //   return createCustomPageRoute(
+    //     child: const AddReviewScreen(),
+    //     settings: settings,
     //   );
     case homeScreenRoute:
-      return MaterialPageRoute(
-        builder: (context) => const HomeScreen(),
+      return createCustomPageRoute(
+        child: const HomeScreen(),
+        settings: settings,
       );
     // case brandScreenRoute:
-    //   return MaterialPageRoute(
-    //     builder: (context) => const BrandScreen(),
+    //   return createCustomPageRoute(
+    //     child: const BrandScreen(),
+    //     settings: settings,
     //   );
     // case discoverWithImageScreenRoute:
-    //   return MaterialPageRoute(
-    //     builder: (context) => const DiscoverWithImageScreen(),
+    //   return createCustomPageRoute(
+    //     child: const DiscoverWithImageScreen(),
+    //     settings: settings,
     //   );
     // case subDiscoverScreenRoute:
-    //   return MaterialPageRoute(
-    //     builder: (context) => const SubDiscoverScreen(),
+    //   return createCustomPageRoute(
+    //     child: const SubDiscoverScreen(),
+    //     settings: settings,
     //   );
     case discoverScreenRoute:
-      return MaterialPageRoute(
-        builder: (context) => const DiscoverScreen(),
+      return createCustomPageRoute(
+        child: const DiscoverScreen(),
+        settings: settings,
       );
     case onSaleScreenRoute:
-      return MaterialPageRoute(
-        builder: (context) => const OnSaleScreen(),
+      return createCustomPageRoute(
+        child: const OnSaleScreen(),
+        settings: settings,
       );
     case kidsScreenRoute:
-      return MaterialPageRoute(
-        builder: (context) => const KidsScreen(),
+      return createCustomPageRoute(
+        child: const KidsScreen(),
+        settings: settings,
       );
     case searchScreenRoute:
-      return MaterialPageRoute(
-        builder: (context) => const SearchScreen(),
+      return createCustomPageRoute(
+        child: const SearchScreen(),
+        settings: settings,
       );
     // case searchHistoryScreenRoute:
-    //   return MaterialPageRoute(
-    //     builder: (context) => const SearchHistoryScreen(),
+    //   return createCustomPageRoute(
+    //     child: const SearchHistoryScreen(),
+    //     settings: settings,
     //   );
     case bookmarkScreenRoute:
-      return MaterialPageRoute(
-        builder: (context) => const BookmarkScreen(),
+      return createCustomPageRoute(
+        child: const BookmarkScreen(),
+        settings: settings,
       );
     case entryPointScreenRoute:
-      return MaterialPageRoute(
-        builder: (context) => const EntryPoint(),
+      return createCustomPageRoute(
+        child: const EntryPoint(),
+        settings: settings,
       );
     case profileScreenRoute:
-      return MaterialPageRoute(
-        builder: (context) => const ProfileScreen(),
+      return createCustomPageRoute(
+        child: const ProfileScreen(),
+        settings: settings,
       );
     // case getHelpScreenRoute:
-    //   return MaterialPageRoute(
-    //     builder: (context) => const GetHelpScreen(),
+    //   return createCustomPageRoute(
+    //     child: const GetHelpScreen(),
+    //     settings: settings,
     //   );
     // case chatScreenRoute:
-    //   return MaterialPageRoute(
-    //     builder: (context) => const ChatScreen(),
+    //   return createCustomPageRoute(
+    //     child: const ChatScreen(),
+    //     settings: settings,
     //   );
     case userInfoScreenRoute:
-      return MaterialPageRoute(
-        builder: (context) => const UserInfoScreen(),
+      return createCustomPageRoute(
+        child: const UserInfoScreen(),
+        settings: settings,
       );
     // case currentPasswordScreenRoute:
     //   return MaterialPageRoute(
@@ -242,40 +267,49 @@ Route<dynamic> generateRoute(RouteSettings settings) {
     //     builder: (context) => const EditUserInfoScreen(),
     //   );
     case notificationsScreenRoute:
-      return MaterialPageRoute(
-        builder: (context) => const NotificationsScreen(),
+      return createCustomPageRoute(
+        child: const NotificationsScreen(),
+        settings: settings,
       );
     case noNotificationScreenRoute:
-      return MaterialPageRoute(
-        builder: (context) => const NoNotificationScreen(),
+      return createCustomPageRoute(
+        child: const NoNotificationScreen(),
+        settings: settings,
       );
     case enableNotificationScreenRoute:
-      return MaterialPageRoute(
-        builder: (context) => const EnableNotificationScreen(),
+      return createCustomPageRoute(
+        child: const EnableNotificationScreen(),
+        settings: settings,
       );
     case notificationOptionsScreenRoute:
-      return MaterialPageRoute(
-        builder: (context) => const NotificationOptionsScreen(),
+      return createCustomPageRoute(
+        child: const NotificationOptionsScreen(),
+        settings: settings,
       );
-    // case selectLanguageScreenRoute:
-    //   return MaterialPageRoute(
-    //     builder: (context) => const SelectLanguageScreen(),
-    //   );
+    case selectLanguageScreenRoute:
+      return createCustomPageRoute(
+        child: const SelectLanguageScreen(),
+        settings: settings,
+      );
     // case noAddressScreenRoute:
-    //   return MaterialPageRoute(
-    //     builder: (context) => const NoAddressScreen(),
+    //   return createCustomPageRoute(
+    //     child: const NoAddressScreen(),
+    //     settings: settings,
     //   );
     case addressesScreenRoute:
-      return MaterialPageRoute(
-        builder: (context) => const AddressesScreen(),
+      return createCustomPageRoute(
+        child: const AddressesScreen(),
+        settings: settings,
       );
     // case addNewAddressesScreenRoute:
-    //   return MaterialPageRoute(
-    //     builder: (context) => const AddNewAddressScreen(),
+    //   return createCustomPageRoute(
+    //     child: const AddNewAddressScreen(),
+    //     settings: settings,
     //   );
     case ordersScreenRoute:
-      return MaterialPageRoute(
-        builder: (context) => const OrdersScreen(),
+      return createCustomPageRoute(
+        child: const OrdersScreen(),
+        settings: settings,
       );
     // case orderProcessingScreenRoute:
     //   return MaterialPageRoute(
@@ -298,24 +332,29 @@ Route<dynamic> generateRoute(RouteSettings settings) {
     //     builder: (context) => const CancledOrdersScreen(),
     //   );
     case preferencesScreenRoute:
-      return MaterialPageRoute(
-        builder: (context) => const PreferencesScreen(),
+      return createCustomPageRoute(
+        child: const PreferencesScreen(),
+        settings: settings,
       );
     // case emptyPaymentScreenRoute:
-    //   return MaterialPageRoute(
-    //     builder: (context) => const EmptyPaymentScreen(),
+    //   return createCustomPageRoute(
+    //     child: const EmptyPaymentScreen(),
+    //     settings: settings,
     //   );
     case emptyWalletScreenRoute:
-      return MaterialPageRoute(
-        builder: (context) => const EmptyWalletScreen(),
+      return createCustomPageRoute(
+        child: const EmptyWalletScreen(),
+        settings: settings,
       );
     case walletScreenRoute:
-      return MaterialPageRoute(
-        builder: (context) => const WalletScreen(),
+      return createCustomPageRoute(
+        child: const WalletScreen(),
+        settings: settings,
       );
     case cartScreenRoute:
-      return MaterialPageRoute(
-        builder: (context) => const CartScreen(),
+      return createCustomPageRoute(
+        child: const CartScreen(),
+        settings: settings,
       );
     // case paymentMethodScreenRoute:
     //   return MaterialPageRoute(
@@ -330,17 +369,19 @@ Route<dynamic> generateRoute(RouteSettings settings) {
     //     builder: (context) => const ThanksForOrderScreen(),
     //   );
     case businessPublishScreenRoute:
-      return MaterialPageRoute(
-        builder: (context) => const BusinessPublishScreen(),
+      return createCustomPageRoute(
+        child: const BusinessPublishScreen(),
+        settings: settings,
       );
     case myBusinessesScreenRoute:
-      return MaterialPageRoute(
-        builder: (context) => const MyBusinessesScreen(),
+      return createCustomPageRoute(
+        child: const MyBusinessesScreen(),
+        settings: settings,
       );
     default:
-      return MaterialPageRoute(
-        // Make a screen for undefine
-        builder: (context) => const OnBordingScreen(),
+      return createCustomPageRoute(
+        child: const OnBordingScreen(),
+        settings: settings,
       );
   }
 }

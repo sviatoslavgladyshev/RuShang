@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
+import 'package:shop/l10n/app_localizations.dart';
 import 'package:shop/theme/input_decoration_theme.dart';
 
 import '../../../constants.dart';
@@ -25,7 +26,7 @@ class LocationPermissonStoreAvailabilityScreen extends StatelessWidget {
                     child: BackButton(),
                   ),
                   Text(
-                    "Store Pickup Availability",
+                    AppLocalizations.of(context)!.storePickupAvailability,
                     style: Theme.of(context).textTheme.titleSmall,
                   ),
                   const SizedBox(width: 40),
@@ -73,20 +74,20 @@ class LocationPermissonStoreAvailabilityScreen extends StatelessWidget {
                       ),
                     ),
                     Text(
-                      "Your Location Services are turned off.",
+                      AppLocalizations.of(context)!.locationServicesTurnedOff,
                       style: TextStyle(
                           fontSize: 18,
                           fontWeight: FontWeight.w500,
                           color: Theme.of(context).textTheme.bodyLarge!.color),
                     ),
                     const SizedBox(height: defaultPadding),
-                    const Text(
-                      "Turn on Location Services in your device Settings to search for stores by current location. You can still search by Country/Region, City or Zip Code.",
+                    Text(
+                      AppLocalizations.of(context)!.turnOnLocationServices,
                     ),
                     const SizedBox(height: defaultPadding * 1.5),
                     ElevatedButton(
                       onPressed: () {},
-                      child: const Text("Settings"),
+                      child: Text(AppLocalizations.of(context)!.settings),
                     )
                   ],
                 ),

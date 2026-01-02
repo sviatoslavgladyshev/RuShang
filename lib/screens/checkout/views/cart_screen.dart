@@ -9,7 +9,7 @@ class CartScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text("Избранное"),
+        title: Text(AppLocalizations.of(context)!.favorites),
       ),
       body: SafeArea(
         child: Center(
@@ -23,12 +23,12 @@ class CartScreen extends StatelessWidget {
               ),
               const SizedBox(height: defaultPadding),
               Text(
-                "Избранное пусто",
+                AppLocalizations.of(context)!.favoritesEmpty,
                 style: Theme.of(context).textTheme.titleLarge,
               ),
               const SizedBox(height: defaultPadding / 2),
               Text(
-                "Добавьте места в избранное",
+                AppLocalizations.of(context)!.addToFavorites,
                 style: Theme.of(context).textTheme.bodyMedium,
               ),
       ],

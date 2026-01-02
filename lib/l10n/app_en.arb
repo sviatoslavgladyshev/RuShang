@@ -18,6 +18,11 @@
   "restaurants": "Restaurants",
   "services": "Services",
   "businesses": "Businesses",
+  "shops": "Shops",
+  "education": "Education",
+  "health": "Health",
+  "sports": "Sports",
+  "beauty": "Beauty",
   "welcomeBack": "Welcome back!",
   "loginDescription": "Log in with your data that you entered during your registration.",
   "forgotPassword": "Forgot password?",
@@ -148,6 +153,198 @@
   "back": "Back",
   "invalidVerificationCode": "Invalid verification code",
   "codeExpired": "Verification code expired",
-  "pleaseEnterCode": "Please enter the verification code"
+  "pleaseEnterCode": "Please enter the verification code",
+  "verificationCodeSentTitle": "Verification code sent!",
+  "checkEmailForCode": "Please check your email at {email} for the 6-digit verification code.",
+  "@checkEmailForCode": {
+    "description": "Message to check email for verification code",
+    "placeholders": {
+      "email": {
+        "type": "String"
+      }
+    }
+  },
+  "checkSpamFolder": "If you don't receive it, check your spam folder.",
+  "rememberMe": "Remember me",
+  "passwordsMatch": "Passwords match",
+  "passwordsDoNotMatch": "Passwords do not match",
+  "preferences": "Preferences",
+  "selectLanguage": "Select Language",
+  "cookiePreferences": "Cookie Preferences",
+  "analytics": "Analytics",
+  "analyticsDescription": "Analytics cookies help us improve our application by collecting and reporting info on how you use it. They collect information in a way that does not directly identify anyone.",
+  "personalization": "Personalization",
+  "personalizationDescription": "Personalization cookies collect information about your use of this app in order to display content and experience that are relevant to you.",
+  "marketing": "Marketing",
+  "marketingDescription": "Marketing cookies collect information about your use of this and other apps to enable display ads and other marketing that is more relevant to you.",
+  "socialMediaCookies": "Social media cookies",
+  "socialMediaCookiesDescription": "These cookies are set by a range of social media services that we have added to the site to enable you to share our content with your friends and networks.",
+  "myBusinesses": "My Businesses",
+  "myBusiness": "My Business",
+  "businessAccount": "Business Account",
+  "account": "Account",
+  "visits": "Visits",
+  "noResultsFound": "No results found",
+  "newPlaces": "New \nplaces",
+  "recommended": "RECOMMENDED",
+  "russianCommunity": "Russian \ncommunity",
+  "shanghai": "Shanghai",
+  "community": "COMMUNITY",
+  "category": "Category",
+  "allCategories": "All categories",
+  "allLocations": "All locations",
+  "sortBy": "Sort by",
+  "noSort": "No sort",
+  "sortByRating": "By rating",
+  "sortByReviews": "By number of reviews",
+  "sortByName": "By name",
+  "applyFilters": "Apply filters",
+  "filters": "Filters",
+  "myPublishedBusinesses": "My published businesses",
+  "businessPublishedSuccessfully": "Business published successfully!",
+  "publishBusiness": "Publish Business",
+  "businessInformation": "Business Information",
+  "businessNameLabel": "Business Name *",
+  "enterBusinessNameHint": "Enter your business name",
+  "pleaseEnterBusinessName": "Please enter business name",
+  "pleaseSelectCategory": "Please select a category",
+  "descriptionLabel": "Description *",
+  "describeBusinessHint": "Describe your business or services",
+  "pleaseEnterDescription": "Please enter description",
+  "contactInformation": "Contact Information",
+  "addressLabel": "Address *",
+  "enterAddressHint": "Enter your business address",
+  "pleaseEnterAddress": "Please enter address",
+  "phoneLabel": "Phone *",
+  "pleaseEnterPhone": "Please enter phone",
+  "websiteLabel": "Website (optional)",
+  "imageLabel": "Image",
+  "imageUrlLabel": "Image URL (optional)",
+  "publish": "Publish",
+  "favoritesEmpty": "Favorites empty",
+  "addToFavorites": "Add places to favorites",
+  "noPublishedBusinesses": "You don't have any published businesses yet",
+  "recommendedForYou": "Recommended \nSpecially for you",
+  "noRatings": "No ratings",
+  "editProfile": "Edit Profile",
+  "name": "Name",
+  "enterYourName": "Enter your name",
+  "enterYourEmail": "Enter your email",
+  "save": "Save",
+  "nameRequired": "Name is required",
+  "failedToSave": "Failed to save",
+  "reset": "Reset",
+  "noResults": "No results",
+  "passwordRecovery": "Password Recovery",
+  "enterEmailForRecovery": "Enter your email to recover your password",
+  "send": "Send",
+  "placeDetails": "Place Details",
+  "locationInformation": "Location Information",
+  "wallet": "Wallet",
+  "notificationsEnabled": "Notifications Enabled",
+  "emailNotifications": "Email Notifications",
+  "enable": "Enable",
+  "reviews": "Reviews",
+  "information": "Information",
+  "order": "Order",
+  "getFullCode": "Get full code",
+  "settings": "Settings",
+  "continueShopping": "Continue shopping",
+  "checkout": "Checkout",
+  "chargeBalance": "+ Charge Balance",
+  "all": "All",
+  "searchCountries": "Search countries...",
+  "cvv": "CVV",
+  "pleaseEnterValidPhone": "Please enter a valid phone number",
+  "pleaseEnterValidEmail": "Please enter a valid email address",
+  "phoneNumberMissing": "Phone number is missing. Please go back and enter your phone number again.",
+  "enableNotifications": "Enable Notifications",
+  "noReviews": "No reviews",
+  "reviewsWillAppearHere": "Reviews will appear here",
+  "placeInformation": "Place Information",
+  "noSavedPlaces": "No saved places",
+  "savedPlacesWillAppearHere": "Your saved places will appear here",
+  "shippingInformation": "Shipping Information",
+  "placedOn": "Placed on {date}",
+  "@placedOn": {
+    "description": "Order placed date",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "addedToCart": "Added to cart",
+  "clickCheckoutToComplete": "Click the checkout button to complete the purchase process.",
+  "turnOnLocationServices": "Turn on Location Services in your device Settings to search for stores by current location. You can still search by Country/Region, City or Zip Code.",
+  "locationServicesTurnedOff": "Your Location Services are turned off.",
+  "storePickupAvailability": "Store Pickup Availability",
+  "yourCurrentBalance": "Your current balance",
+  "emptyWalletHistory": "Empty wallet history",
+  "emptyWalletDescription": "Your wallet transaction history will appear here once you make your first transaction.",
+  "ordered": "Ordered",
+  "processing": "Processing",
+  "packed": "Packed",
+  "shipped": "Shipped",
+  "delivered": "Delivered",
+  "canceled": "Canceled",
+  "basedOnReviews": "Based on {count} Reviews",
+  "@basedOnReviews": {
+    "description": "Review count text",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "starRating": "{count} Star",
+  "@starRating": {
+    "description": "Star rating text",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "failedToSendVerificationCode": "Failed to send verification code",
+  "invalidPhoneNumberFormat": "Invalid phone number format. Please check your number.",
+  "tooManyVerificationAttempts": "Too many verification attempts",
+  "tooManyAttemptsMessage": "Too many verification attempts have been made. Please wait 1-2 hours before trying again, or try from a different device or network.",
+  "smsQuotaExceeded": "SMS quota exceeded",
+  "smsQuotaExceededMessage": "The SMS sending quota has been exceeded. Please contact support or try again later.",
+  "phoneNumberRequired": "Phone number is required",
+  "invalidVerificationCode": "Invalid verification code",
+  "verificationCodeSentToPhone": "Verification code sent!",
+  "codeSentToPhoneMessage": "Code sent to: {phoneNumber}\n\nPlease check your SMS messages. The code should arrive within a few seconds.",
+  "@codeSentToPhoneMessage": {
+    "description": "Message shown when verification code is sent to phone",
+    "placeholders": {
+      "phoneNumber": {
+        "type": "String"
+      }
+    }
+  },
+  "errorOccurred": "An error occurred. Please try again.",
+  "failedToSaveUserData": "Unable to save your information. Please try again later.",
+  "unexpectedError": "An unexpected error occurred. Please try again or contact support if the problem persists.",
+  "translate": "Translate",
+  "translating": "Translating...",
+  "translationFailed": "Translation failed",
+  "originalText": "Original text",
+  "translatedText": "Translated text",
+  "showOriginal": "Show original",
+  "verificationCodeExpired": "Verification code has expired. Please request a new one.",
+  "verificationError": "Verification error. Please try again.",
+  "emailNotVerifiedYet": "Email not verified yet",
+  "emailVerificationInstructions": "Please click the verification link in the email sent to {email}, then tap \"Check Again\".",
+  "@emailVerificationInstructions": {
+    "description": "Instructions for email verification",
+    "placeholders": {
+      "email": {
+        "type": "String"
+      }
+    }
+  },
+  "failedToPickImage": "Unable to select image. Please try again."
 }
 

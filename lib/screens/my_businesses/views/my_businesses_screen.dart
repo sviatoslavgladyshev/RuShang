@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:shop/components/business/business_card.dart';
 import 'package:shop/constants.dart';
+import 'package:shop/l10n/app_localizations.dart';
 import 'package:shop/models/product_model.dart';
 import 'package:shop/route/route_constants.dart';
 import 'package:shop/utils/business_storage.dart';
@@ -14,7 +15,7 @@ class MyBusinessesScreen extends StatelessWidget {
     
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Мои бизнесы'),
+        title: Text(AppLocalizations.of(context)!.myBusinesses),
       ),
       body: businesses.isEmpty
           ? Center(
@@ -28,7 +29,7 @@ class MyBusinessesScreen extends StatelessWidget {
                   ),
                   const SizedBox(height: defaultPadding),
                   Text(
-                    'У вас пока нет опубликованных бизнесов',
+                    AppLocalizations.of(context)!.noPublishedBusinesses,
                     style: Theme.of(context).textTheme.titleMedium?.copyWith(
                       color: Colors.grey[600],
                     ),
@@ -40,7 +41,7 @@ class MyBusinessesScreen extends StatelessWidget {
                       Navigator.pushNamed(context, businessPublishScreenRoute);
                     },
                     icon: const Icon(Icons.add),
-                    label: const Text('Опубликовать бизнес'),
+                    label: Text(AppLocalizations.of(context)!.publishBusiness),
                   ),
                 ],
               ),

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:shop/components/business/business_card.dart';
 import 'package:shop/constants.dart';
+import 'package:shop/l10n/app_localizations.dart';
 import 'package:shop/models/product_model.dart';
 import 'package:shop/route/route_constants.dart';
 import 'package:shop/utils/business_storage.dart';
@@ -25,14 +26,14 @@ class MyBusinessesSection extends StatelessWidget {
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
               Text(
-                'Мои бизнесы',
+                AppLocalizations.of(context)!.myBusinesses,
                 style: Theme.of(context).textTheme.titleSmall,
               ),
               TextButton(
                 onPressed: () {
                   Navigator.pushNamed(context, myBusinessesScreenRoute);
                 },
-                child: const Text('Все'),
+                child: Text(AppLocalizations.of(context)!.all),
               ),
             ],
           ),

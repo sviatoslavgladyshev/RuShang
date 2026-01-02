@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:shop/constants.dart';
+import 'package:shop/l10n/app_localizations.dart';
 import 'package:shop/models/product_model.dart';
+import 'package:shop/utils/category_translator.dart';
 
 import 'components/wallet_balance_card.dart';
 import 'components/wallet_history_card.dart';
@@ -12,7 +14,7 @@ class WalletScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text("Кошелек"),
+        title: Text(AppLocalizations.of(context)!.wallet),
       ),
       body: SafeArea(
         child: Padding(
@@ -32,7 +34,7 @@ class WalletScreen extends StatelessWidget {
                 padding: const EdgeInsets.only(top: defaultPadding / 2),
                 sliver: SliverToBoxAdapter(
                   child: Text(
-                    "История кошелька",
+                    AppLocalizations.of(context)!.walletHistory,
                     style: Theme.of(context).textTheme.titleSmall,
                   ),
                 ),
@@ -49,13 +51,13 @@ class WalletScreen extends StatelessWidget {
                         BusinessModel(
                           image: "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=800&q=80",
                           title: "Русский Ресторан 'Москва'",
-                          category: "Рестораны",
+                          category: translateCategory(context, "Рестораны"),
                           description: "Аутентичная русская кухня",
                         ),
                         BusinessModel(
                           image: "https://images.unsplash.com/photo-1470229722913-7c0e2dbbafd3?w=800&q=80",
                           title: "Русский Клуб 'Балтика'",
-                          category: "Развлечения",
+                          category: translateCategory(context, "Развлечения"),
                           description: "Клуб для русскоязычного сообщества",
                         ),
                       ],

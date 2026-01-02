@@ -72,7 +72,7 @@ List<BusinessModel> demoPopularBusinesses = [
     reviewCount: 145,
   ),
   BusinessModel(
-    image: "https://images.unsplash.com/photo-1576091160399-112ba8d25d1f?w=800&q=80",
+    image: "https://images.unsplash.com/photo-1576091160550-2173dba999ef?w=800&q=80",
     title: "Русский Медицинский Центр",
     category: "Здоровье",
     description: "Медицинские услуги на русском языке",

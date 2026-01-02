@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:shop/l10n/app_localizations.dart';
 import 'package:shop/models/category_model.dart';
 import 'package:shop/route/screen_export.dart';
 
@@ -6,29 +7,63 @@ import '../../../../constants.dart';
 
 // Category data with icons for home page
 class HomeCategoryModel {
-  final String name;
+  final String Function(BuildContext) nameGetter;
   final IconData icon;
   final String? route;
 
   HomeCategoryModel({
-    required this.name,
+    required this.nameGetter,
     required this.icon,
     this.route,
   });
 }
 
-final List<HomeCategoryModel> homeCategories = [
-  HomeCategoryModel(name: "Все категории", icon: Icons.apps),
-  HomeCategoryModel(name: "Развлечения", icon: Icons.music_note, route: onSaleScreenRoute),
-  HomeCategoryModel(name: "Рестораны", icon: Icons.restaurant),
-  HomeCategoryModel(name: "Услуги", icon: Icons.build),
-  HomeCategoryModel(name: "Магазины", icon: Icons.shopping_bag),
-  HomeCategoryModel(name: "Бизнесы", icon: Icons.business, route: kidsScreenRoute),
-  HomeCategoryModel(name: "Образование", icon: Icons.school),
-  HomeCategoryModel(name: "Здоровье", icon: Icons.local_hospital),
-  HomeCategoryModel(name: "Спорт", icon: Icons.sports_soccer),
-  HomeCategoryModel(name: "Красота", icon: Icons.face),
-];
+List<HomeCategoryModel> getHomeCategories() {
+  return [
+    HomeCategoryModel(
+      nameGetter: (context) => AppLocalizations.of(context)!.allCategories,
+      icon: Icons.apps,
+    ),
+    HomeCategoryModel(
+      nameGetter: (context) => AppLocalizations.of(context)!.entertainment,
+      icon: Icons.music_note,
+      route: onSaleScreenRoute,
+    ),
+    HomeCategoryModel(
+      nameGetter: (context) => AppLocalizations.of(context)!.restaurants,
+      icon: Icons.restaurant,
+    ),
+    HomeCategoryModel(
+      nameGetter: (context) => AppLocalizations.of(context)!.services,
+      icon: Icons.build,
+    ),
+    HomeCategoryModel(
+      nameGetter: (context) => AppLocalizations.of(context)!.shops,
+      icon: Icons.shopping_bag,
+    ),
+    HomeCategoryModel(
+      nameGetter: (context) => AppLocalizations.of(context)!.businesses,
+      icon: Icons.business,
+      route: kidsScreenRoute,
+    ),
+    HomeCategoryModel(
+      nameGetter: (context) => AppLocalizations.of(context)!.education,
+      icon: Icons.school,
+    ),
+    HomeCategoryModel(
+      nameGetter: (context) => AppLocalizations.of(context)!.health,
+      icon: Icons.local_hospital,
+    ),
+    HomeCategoryModel(
+      nameGetter: (context) => AppLocalizations.of(context)!.sports,
+      icon: Icons.sports_soccer,
+    ),
+    HomeCategoryModel(
+      nameGetter: (context) => AppLocalizations.of(context)!.beauty,
+      icon: Icons.face,
+    ),
+  ];
+}
 
 class Categories extends StatelessWidget {
   const Categories({
@@ -37,6 +72,7 @@ class Categories extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final homeCategories = getHomeCategories();
     return SingleChildScrollView(
       scrollDirection: Axis.horizontal,
       child: Row(
@@ -49,7 +85,7 @@ class Categories extends StatelessWidget {
                   right:
                       index == homeCategories.length - 1 ? defaultPadding : 0),
               child: CategoryBtn(
-                category: homeCategories[index].name,
+                category: homeCategories[index].nameGetter(context),
                 icon: homeCategories[index].icon,
                 isActive: index == 0,
                 press: () {

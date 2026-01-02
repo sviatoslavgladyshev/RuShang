@@ -24,7 +24,7 @@ class EnableNotificationScreen extends StatelessWidget {
               ),
               const SizedBox(height: defaultPadding),
               Text(
-                "Включить уведомления",
+                AppLocalizations.of(context)!.enableNotifications,
                 style: Theme.of(context).textTheme.titleLarge,
                 textAlign: TextAlign.center,
               ),
@@ -33,7 +33,7 @@ class EnableNotificationScreen extends StatelessWidget {
                 onPressed: () {
                   Navigator.pop(context);
                 },
-                child: const Text("Включить"),
+                child: Text(AppLocalizations.of(context)!.enable),
               ),
             ],
           ),

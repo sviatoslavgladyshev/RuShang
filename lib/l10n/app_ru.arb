@@ -18,6 +18,11 @@
   "restaurants": "Рестораны",
   "services": "Услуги",
   "businesses": "Бизнесы",
+  "shops": "Магазины",
+  "education": "Образование",
+  "health": "Здоровье",
+  "sports": "Спорт",
+  "beauty": "Красота",
   "welcomeBack": "Добро пожаловать!",
   "loginDescription": "Войдите, используя данные, которые вы указали при регистрации.",
   "forgotPassword": "Забыли пароль?",
@@ -148,6 +153,198 @@
   "back": "Назад",
   "invalidVerificationCode": "Неверный код подтверждения",
   "codeExpired": "Код подтверждения истек",
-  "pleaseEnterCode": "Пожалуйста, введите код подтверждения"
+  "pleaseEnterCode": "Пожалуйста, введите код подтверждения",
+  "verificationCodeSentTitle": "Код подтверждения отправлен!",
+  "checkEmailForCode": "Пожалуйста, проверьте вашу электронную почту {email} для получения 6-значного кода подтверждения.",
+  "@checkEmailForCode": {
+    "description": "Сообщение о проверке электронной почты для кода подтверждения",
+    "placeholders": {
+      "email": {
+        "type": "String"
+      }
+    }
+  },
+  "checkSpamFolder": "Если вы не получили его, проверьте папку со спамом.",
+  "rememberMe": "Запомнить меня",
+  "passwordsMatch": "Пароли совпадают",
+  "passwordsDoNotMatch": "Пароли не совпадают",
+  "preferences": "Настройки",
+  "selectLanguage": "Выберите язык",
+  "cookiePreferences": "Настройки cookie",
+  "analytics": "Аналитика",
+  "analyticsDescription": "Файлы cookie аналитики помогают нам улучшать приложение, собирая и сообщая информацию о том, как вы его используете. Они собирают информацию таким образом, который не позволяет напрямую идентифицировать кого-либо.",
+  "personalization": "Персонализация",
+  "personalizationDescription": "Файлы cookie персонализации собирают информацию о вашем использовании этого приложения, чтобы отображать контент и опыт, которые актуальны для вас.",
+  "marketing": "Маркетинг",
+  "marketingDescription": "Маркетинговые файлы cookie собирают информацию о вашем использовании этого и других приложений, чтобы включать рекламу и другой маркетинг, который более актуален для вас.",
+  "socialMediaCookies": "Файлы cookie социальных сетей",
+  "socialMediaCookiesDescription": "Эти файлы cookie устанавливаются рядом сервисов социальных сетей, которые мы добавили на сайт, чтобы вы могли делиться нашим контентом с друзьями и сетями.",
+  "myBusinesses": "Мои бизнесы",
+  "myBusiness": "Мой бизнес",
+  "businessAccount": "Бизнес аккаунт",
+  "account": "Аккаунт",
+  "visits": "Посещения",
+  "noResultsFound": "Ничего не найдено",
+  "newPlaces": "Новые \nместа",
+  "recommended": "РЕКОМЕНДУЕМ",
+  "russianCommunity": "Русское \nсообщество",
+  "shanghai": "Шанхай",
+  "community": "СООБЩЕСТВО",
+  "category": "Категория",
+  "allCategories": "Все категории",
+  "allLocations": "Все местоположения",
+  "sortBy": "Сортировка",
+  "noSort": "Без сортировки",
+  "sortByRating": "По рейтингу",
+  "sortByReviews": "По количеству отзывов",
+  "sortByName": "По названию",
+  "applyFilters": "Применить фильтры",
+  "filters": "Фильтры",
+  "myPublishedBusinesses": "Мои опубликованные бизнесы",
+  "businessPublishedSuccessfully": "Бизнес успешно опубликован!",
+  "publishBusiness": "Опубликовать бизнес",
+  "businessInformation": "Информация о бизнесе",
+  "businessNameLabel": "Название бизнеса *",
+  "enterBusinessNameHint": "Введите название вашего бизнеса",
+  "pleaseEnterBusinessName": "Пожалуйста, введите название бизнеса",
+  "pleaseSelectCategory": "Пожалуйста, выберите категорию",
+  "descriptionLabel": "Описание *",
+  "describeBusinessHint": "Опишите ваш бизнес или услуги",
+  "pleaseEnterDescription": "Пожалуйста, введите описание",
+  "contactInformation": "Контактная информация",
+  "addressLabel": "Адрес *",
+  "enterAddressHint": "Введите адрес вашего бизнеса",
+  "pleaseEnterAddress": "Пожалуйста, введите адрес",
+  "phoneLabel": "Телефон *",
+  "pleaseEnterPhone": "Пожалуйста, введите телефон",
+  "websiteLabel": "Веб-сайт (необязательно)",
+  "imageLabel": "Изображение",
+  "imageUrlLabel": "URL изображения (необязательно)",
+  "publish": "Опубликовать",
+  "favoritesEmpty": "Избранное пусто",
+  "addToFavorites": "Добавьте места в избранное",
+  "noPublishedBusinesses": "У вас пока нет опубликованных бизнесов",
+  "recommendedForYou": "Рекомендуем \nСпециально для вас",
+  "noRatings": "Нет оценок",
+  "editProfile": "Редактировать профиль",
+  "name": "Имя",
+  "enterYourName": "Введите ваше имя",
+  "enterYourEmail": "Введите ваш email",
+  "save": "Сохранить",
+  "nameRequired": "Имя обязательно",
+  "failedToSave": "Не удалось сохранить",
+  "reset": "Сбросить",
+  "noResults": "Нет результатов",
+  "passwordRecovery": "Восстановление пароля",
+  "enterEmailForRecovery": "Введите ваш email для восстановления пароля",
+  "send": "Отправить",
+  "placeDetails": "Детали места",
+  "locationInformation": "Информация о местоположении",
+  "wallet": "Кошелек",
+  "notificationsEnabled": "Уведомления включены",
+  "emailNotifications": "Email уведомления",
+  "enable": "Включить",
+  "reviews": "Отзывы",
+  "information": "Информация",
+  "order": "Заказ",
+  "getFullCode": "Получить полный код",
+  "settings": "Настройки",
+  "continueShopping": "Продолжить покупки",
+  "checkout": "Оформить заказ",
+  "chargeBalance": "+ Пополнить баланс",
+  "all": "Все",
+  "searchCountries": "Поиск стран...",
+  "cvv": "CVV",
+  "pleaseEnterValidPhone": "Пожалуйста, введите действительный номер телефона",
+  "pleaseEnterValidEmail": "Пожалуйста, введите действительный email адрес",
+  "phoneNumberMissing": "Номер телефона отсутствует. Пожалуйста, вернитесь назад и введите номер телефона снова.",
+  "enableNotifications": "Включить уведомления",
+  "noReviews": "Нет отзывов",
+  "reviewsWillAppearHere": "Отзывы появятся здесь",
+  "placeInformation": "Информация о месте",
+  "noSavedPlaces": "Нет сохраненных мест",
+  "savedPlacesWillAppearHere": "Ваши сохраненные места появятся здесь",
+  "shippingInformation": "Информация о доставке",
+  "placedOn": "Размещено {date}",
+  "@placedOn": {
+    "description": "Дата размещения заказа",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "addedToCart": "Добавлено в корзину",
+  "clickCheckoutToComplete": "Нажмите кнопку оформления заказа, чтобы завершить процесс покупки.",
+  "turnOnLocationServices": "Включите службы геолокации в настройках устройства, чтобы искать магазины по текущему местоположению. Вы все еще можете искать по стране/региону, городу или почтовому индексу.",
+  "locationServicesTurnedOff": "Ваши службы геолокации отключены.",
+  "storePickupAvailability": "Доступность самовывоза",
+  "yourCurrentBalance": "Ваш текущий баланс",
+  "emptyWalletHistory": "Пустая история кошелька",
+  "emptyWalletDescription": "История транзакций вашего кошелька появится здесь после первой транзакции.",
+  "ordered": "Заказано",
+  "processing": "Обработка",
+  "packed": "Упаковано",
+  "shipped": "Отправлено",
+  "delivered": "Доставлено",
+  "canceled": "Отменено",
+  "basedOnReviews": "На основе {count} отзывов",
+  "@basedOnReviews": {
+    "description": "Текст количества отзывов",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "starRating": "{count} звезд",
+  "@starRating": {
+    "description": "Текст рейтинга звезд",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "failedToSendVerificationCode": "Не удалось отправить код подтверждения",
+  "invalidPhoneNumberFormat": "Неверный формат номера телефона. Пожалуйста, проверьте ваш номер.",
+  "tooManyVerificationAttempts": "Слишком много попыток подтверждения",
+  "tooManyAttemptsMessage": "Слишком много попыток подтверждения. Пожалуйста, подождите 1-2 часа перед повторной попыткой или попробуйте с другого устройства или сети.",
+  "smsQuotaExceeded": "Превышена квота SMS",
+  "smsQuotaExceededMessage": "Превышена квота отправки SMS. Пожалуйста, свяжитесь со службой поддержки или попробуйте позже.",
+  "phoneNumberRequired": "Номер телефона обязателен",
+  "invalidVerificationCode": "Неверный код подтверждения",
+  "verificationCodeSentToPhone": "Код подтверждения отправлен!",
+  "codeSentToPhoneMessage": "Код отправлен на: {phoneNumber}\n\nПожалуйста, проверьте ваши SMS сообщения. Код должен прийти в течение нескольких секунд.",
+  "@codeSentToPhoneMessage": {
+    "description": "Сообщение, показываемое при отправке кода подтверждения на телефон",
+    "placeholders": {
+      "phoneNumber": {
+        "type": "String"
+      }
+    }
+  },
+  "errorOccurred": "Произошла ошибка. Пожалуйста, попробуйте снова.",
+  "failedToSaveUserData": "Не удалось сохранить вашу информацию. Пожалуйста, попробуйте позже.",
+  "unexpectedError": "Произошла непредвиденная ошибка. Пожалуйста, попробуйте снова или свяжитесь со службой поддержки, если проблема сохраняется.",
+  "translate": "Перевести",
+  "translating": "Перевод...",
+  "translationFailed": "Ошибка перевода",
+  "originalText": "Оригинальный текст",
+  "translatedText": "Переведенный текст",
+  "showOriginal": "Показать оригинал",
+  "verificationCodeExpired": "Код подтверждения истек. Пожалуйста, запросите новый.",
+  "verificationError": "Ошибка подтверждения. Пожалуйста, попробуйте снова.",
+  "emailNotVerifiedYet": "Email еще не подтвержден",
+  "emailVerificationInstructions": "Пожалуйста, нажмите на ссылку подтверждения в письме, отправленном на {email}, затем нажмите \"Проверить снова\".",
+  "@emailVerificationInstructions": {
+    "description": "Инструкции по подтверждению email",
+    "placeholders": {
+      "email": {
+        "type": "String"
+      }
+    }
+  },
+  "failedToPickImage": "Не удалось выбрать изображение. Пожалуйста, попробуйте снова."
 }
 

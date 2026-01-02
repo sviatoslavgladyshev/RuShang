@@ -190,6 +190,36 @@ abstract class AppLocalizations {
   /// **'Бизнесы'**
   String get businesses;
 
+  /// No description provided for @shops.
+  ///
+  /// In ru, this message translates to:
+  /// **'Магазины'**
+  String get shops;
+
+  /// No description provided for @education.
+  ///
+  /// In ru, this message translates to:
+  /// **'Образование'**
+  String get education;
+
+  /// No description provided for @health.
+  ///
+  /// In ru, this message translates to:
+  /// **'Здоровье'**
+  String get health;
+
+  /// No description provided for @sports.
+  ///
+  /// In ru, this message translates to:
+  /// **'Спорт'**
+  String get sports;
+
+  /// No description provided for @beauty.
+  ///
+  /// In ru, this message translates to:
+  /// **'Красота'**
+  String get beauty;
+
   /// No description provided for @welcomeBack.
   ///
   /// In ru, this message translates to:
@@ -777,6 +807,834 @@ abstract class AppLocalizations {
   /// In ru, this message translates to:
   /// **'Пожалуйста, введите код подтверждения'**
   String get pleaseEnterCode;
+
+  /// No description provided for @verificationCodeSentTitle.
+  ///
+  /// In ru, this message translates to:
+  /// **'Код подтверждения отправлен!'**
+  String get verificationCodeSentTitle;
+
+  /// Сообщение о проверке электронной почты для кода подтверждения
+  ///
+  /// In ru, this message translates to:
+  /// **'Пожалуйста, проверьте вашу электронную почту {email} для получения 6-значного кода подтверждения.'**
+  String checkEmailForCode(String email);
+
+  /// No description provided for @checkSpamFolder.
+  ///
+  /// In ru, this message translates to:
+  /// **'Если вы не получили его, проверьте папку со спамом.'**
+  String get checkSpamFolder;
+
+  /// No description provided for @rememberMe.
+  ///
+  /// In ru, this message translates to:
+  /// **'Запомнить меня'**
+  String get rememberMe;
+
+  /// No description provided for @passwordsMatch.
+  ///
+  /// In ru, this message translates to:
+  /// **'Пароли совпадают'**
+  String get passwordsMatch;
+
+  /// No description provided for @passwordsDoNotMatch.
+  ///
+  /// In ru, this message translates to:
+  /// **'Пароли не совпадают'**
+  String get passwordsDoNotMatch;
+
+  /// No description provided for @preferences.
+  ///
+  /// In ru, this message translates to:
+  /// **'Настройки'**
+  String get preferences;
+
+  /// No description provided for @selectLanguage.
+  ///
+  /// In ru, this message translates to:
+  /// **'Выберите язык'**
+  String get selectLanguage;
+
+  /// No description provided for @cookiePreferences.
+  ///
+  /// In ru, this message translates to:
+  /// **'Настройки cookie'**
+  String get cookiePreferences;
+
+  /// No description provided for @analytics.
+  ///
+  /// In ru, this message translates to:
+  /// **'Аналитика'**
+  String get analytics;
+
+  /// No description provided for @analyticsDescription.
+  ///
+  /// In ru, this message translates to:
+  /// **'Файлы cookie аналитики помогают нам улучшать приложение, собирая и сообщая информацию о том, как вы его используете. Они собирают информацию таким образом, который не позволяет напрямую идентифицировать кого-либо.'**
+  String get analyticsDescription;
+
+  /// No description provided for @personalizationDescription.
+  ///
+  /// In ru, this message translates to:
+  /// **'Файлы cookie персонализации собирают информацию о вашем использовании этого приложения, чтобы отображать контент и опыт, которые актуальны для вас.'**
+  String get personalizationDescription;
+
+  /// No description provided for @marketing.
+  ///
+  /// In ru, this message translates to:
+  /// **'Маркетинг'**
+  String get marketing;
+
+  /// No description provided for @marketingDescription.
+  ///
+  /// In ru, this message translates to:
+  /// **'Маркетинговые файлы cookie собирают информацию о вашем использовании этого и других приложений, чтобы включать рекламу и другой маркетинг, который более актуален для вас.'**
+  String get marketingDescription;
+
+  /// No description provided for @socialMediaCookies.
+  ///
+  /// In ru, this message translates to:
+  /// **'Файлы cookie социальных сетей'**
+  String get socialMediaCookies;
+
+  /// No description provided for @socialMediaCookiesDescription.
+  ///
+  /// In ru, this message translates to:
+  /// **'Эти файлы cookie устанавливаются рядом сервисов социальных сетей, которые мы добавили на сайт, чтобы вы могли делиться нашим контентом с друзьями и сетями.'**
+  String get socialMediaCookiesDescription;
+
+  /// No description provided for @myBusinesses.
+  ///
+  /// In ru, this message translates to:
+  /// **'Мои бизнесы'**
+  String get myBusinesses;
+
+  /// No description provided for @myBusiness.
+  ///
+  /// In ru, this message translates to:
+  /// **'Мой бизнес'**
+  String get myBusiness;
+
+  /// No description provided for @businessAccount.
+  ///
+  /// In ru, this message translates to:
+  /// **'Бизнес аккаунт'**
+  String get businessAccount;
+
+  /// No description provided for @visits.
+  ///
+  /// In ru, this message translates to:
+  /// **'Посещения'**
+  String get visits;
+
+  /// No description provided for @noResultsFound.
+  ///
+  /// In ru, this message translates to:
+  /// **'Ничего не найдено'**
+  String get noResultsFound;
+
+  /// No description provided for @newPlaces.
+  ///
+  /// In ru, this message translates to:
+  /// **'Новые \nместа'**
+  String get newPlaces;
+
+  /// No description provided for @recommended.
+  ///
+  /// In ru, this message translates to:
+  /// **'РЕКОМЕНДУЕМ'**
+  String get recommended;
+
+  /// No description provided for @russianCommunity.
+  ///
+  /// In ru, this message translates to:
+  /// **'Русское \nсообщество'**
+  String get russianCommunity;
+
+  /// No description provided for @shanghai.
+  ///
+  /// In ru, this message translates to:
+  /// **'Шанхай'**
+  String get shanghai;
+
+  /// No description provided for @community.
+  ///
+  /// In ru, this message translates to:
+  /// **'СООБЩЕСТВО'**
+  String get community;
+
+  /// No description provided for @category.
+  ///
+  /// In ru, this message translates to:
+  /// **'Категория'**
+  String get category;
+
+  /// No description provided for @allLocations.
+  ///
+  /// In ru, this message translates to:
+  /// **'Все местоположения'**
+  String get allLocations;
+
+  /// No description provided for @sortBy.
+  ///
+  /// In ru, this message translates to:
+  /// **'Сортировка'**
+  String get sortBy;
+
+  /// No description provided for @noSort.
+  ///
+  /// In ru, this message translates to:
+  /// **'Без сортировки'**
+  String get noSort;
+
+  /// No description provided for @sortByRating.
+  ///
+  /// In ru, this message translates to:
+  /// **'По рейтингу'**
+  String get sortByRating;
+
+  /// No description provided for @sortByReviews.
+  ///
+  /// In ru, this message translates to:
+  /// **'По количеству отзывов'**
+  String get sortByReviews;
+
+  /// No description provided for @sortByName.
+  ///
+  /// In ru, this message translates to:
+  /// **'По названию'**
+  String get sortByName;
+
+  /// No description provided for @applyFilters.
+  ///
+  /// In ru, this message translates to:
+  /// **'Применить фильтры'**
+  String get applyFilters;
+
+  /// No description provided for @filters.
+  ///
+  /// In ru, this message translates to:
+  /// **'Фильтры'**
+  String get filters;
+
+  /// No description provided for @myPublishedBusinesses.
+  ///
+  /// In ru, this message translates to:
+  /// **'Мои опубликованные бизнесы'**
+  String get myPublishedBusinesses;
+
+  /// No description provided for @businessPublishedSuccessfully.
+  ///
+  /// In ru, this message translates to:
+  /// **'Бизнес успешно опубликован!'**
+  String get businessPublishedSuccessfully;
+
+  /// No description provided for @publishBusiness.
+  ///
+  /// In ru, this message translates to:
+  /// **'Опубликовать бизнес'**
+  String get publishBusiness;
+
+  /// No description provided for @businessInformation.
+  ///
+  /// In ru, this message translates to:
+  /// **'Информация о бизнесе'**
+  String get businessInformation;
+
+  /// No description provided for @businessNameLabel.
+  ///
+  /// In ru, this message translates to:
+  /// **'Название бизнеса *'**
+  String get businessNameLabel;
+
+  /// No description provided for @enterBusinessNameHint.
+  ///
+  /// In ru, this message translates to:
+  /// **'Введите название вашего бизнеса'**
+  String get enterBusinessNameHint;
+
+  /// No description provided for @pleaseEnterBusinessName.
+  ///
+  /// In ru, this message translates to:
+  /// **'Пожалуйста, введите название бизнеса'**
+  String get pleaseEnterBusinessName;
+
+  /// No description provided for @pleaseSelectCategory.
+  ///
+  /// In ru, this message translates to:
+  /// **'Пожалуйста, выберите категорию'**
+  String get pleaseSelectCategory;
+
+  /// No description provided for @descriptionLabel.
+  ///
+  /// In ru, this message translates to:
+  /// **'Описание *'**
+  String get descriptionLabel;
+
+  /// No description provided for @describeBusinessHint.
+  ///
+  /// In ru, this message translates to:
+  /// **'Опишите ваш бизнес или услуги'**
+  String get describeBusinessHint;
+
+  /// No description provided for @pleaseEnterDescription.
+  ///
+  /// In ru, this message translates to:
+  /// **'Пожалуйста, введите описание'**
+  String get pleaseEnterDescription;
+
+  /// No description provided for @contactInformation.
+  ///
+  /// In ru, this message translates to:
+  /// **'Контактная информация'**
+  String get contactInformation;
+
+  /// No description provided for @addressLabel.
+  ///
+  /// In ru, this message translates to:
+  /// **'Адрес *'**
+  String get addressLabel;
+
+  /// No description provided for @enterAddressHint.
+  ///
+  /// In ru, this message translates to:
+  /// **'Введите адрес вашего бизнеса'**
+  String get enterAddressHint;
+
+  /// No description provided for @pleaseEnterAddress.
+  ///
+  /// In ru, this message translates to:
+  /// **'Пожалуйста, введите адрес'**
+  String get pleaseEnterAddress;
+
+  /// No description provided for @phoneLabel.
+  ///
+  /// In ru, this message translates to:
+  /// **'Телефон *'**
+  String get phoneLabel;
+
+  /// No description provided for @pleaseEnterPhone.
+  ///
+  /// In ru, this message translates to:
+  /// **'Пожалуйста, введите телефон'**
+  String get pleaseEnterPhone;
+
+  /// No description provided for @websiteLabel.
+  ///
+  /// In ru, this message translates to:
+  /// **'Веб-сайт (необязательно)'**
+  String get websiteLabel;
+
+  /// No description provided for @imageLabel.
+  ///
+  /// In ru, this message translates to:
+  /// **'Изображение'**
+  String get imageLabel;
+
+  /// No description provided for @imageUrlLabel.
+  ///
+  /// In ru, this message translates to:
+  /// **'URL изображения (необязательно)'**
+  String get imageUrlLabel;
+
+  /// No description provided for @publish.
+  ///
+  /// In ru, this message translates to:
+  /// **'Опубликовать'**
+  String get publish;
+
+  /// No description provided for @favoritesEmpty.
+  ///
+  /// In ru, this message translates to:
+  /// **'Избранное пусто'**
+  String get favoritesEmpty;
+
+  /// No description provided for @addToFavorites.
+  ///
+  /// In ru, this message translates to:
+  /// **'Добавьте места в избранное'**
+  String get addToFavorites;
+
+  /// No description provided for @noPublishedBusinesses.
+  ///
+  /// In ru, this message translates to:
+  /// **'У вас пока нет опубликованных бизнесов'**
+  String get noPublishedBusinesses;
+
+  /// No description provided for @recommendedForYou.
+  ///
+  /// In ru, this message translates to:
+  /// **'Рекомендуем \nСпециально для вас'**
+  String get recommendedForYou;
+
+  /// No description provided for @noRatings.
+  ///
+  /// In ru, this message translates to:
+  /// **'Нет оценок'**
+  String get noRatings;
+
+  /// No description provided for @editProfile.
+  ///
+  /// In ru, this message translates to:
+  /// **'Редактировать профиль'**
+  String get editProfile;
+
+  /// No description provided for @name.
+  ///
+  /// In ru, this message translates to:
+  /// **'Имя'**
+  String get name;
+
+  /// No description provided for @enterYourName.
+  ///
+  /// In ru, this message translates to:
+  /// **'Введите ваше имя'**
+  String get enterYourName;
+
+  /// No description provided for @enterYourEmail.
+  ///
+  /// In ru, this message translates to:
+  /// **'Введите ваш email'**
+  String get enterYourEmail;
+
+  /// No description provided for @save.
+  ///
+  /// In ru, this message translates to:
+  /// **'Сохранить'**
+  String get save;
+
+  /// No description provided for @nameRequired.
+  ///
+  /// In ru, this message translates to:
+  /// **'Имя обязательно'**
+  String get nameRequired;
+
+  /// No description provided for @failedToSave.
+  ///
+  /// In ru, this message translates to:
+  /// **'Не удалось сохранить'**
+  String get failedToSave;
+
+  /// No description provided for @reset.
+  ///
+  /// In ru, this message translates to:
+  /// **'Сбросить'**
+  String get reset;
+
+  /// No description provided for @noResults.
+  ///
+  /// In ru, this message translates to:
+  /// **'Нет результатов'**
+  String get noResults;
+
+  /// No description provided for @passwordRecovery.
+  ///
+  /// In ru, this message translates to:
+  /// **'Восстановление пароля'**
+  String get passwordRecovery;
+
+  /// No description provided for @enterEmailForRecovery.
+  ///
+  /// In ru, this message translates to:
+  /// **'Введите ваш email для восстановления пароля'**
+  String get enterEmailForRecovery;
+
+  /// No description provided for @send.
+  ///
+  /// In ru, this message translates to:
+  /// **'Отправить'**
+  String get send;
+
+  /// No description provided for @placeDetails.
+  ///
+  /// In ru, this message translates to:
+  /// **'Детали места'**
+  String get placeDetails;
+
+  /// No description provided for @locationInformation.
+  ///
+  /// In ru, this message translates to:
+  /// **'Информация о местоположении'**
+  String get locationInformation;
+
+  /// No description provided for @notificationsEnabled.
+  ///
+  /// In ru, this message translates to:
+  /// **'Уведомления включены'**
+  String get notificationsEnabled;
+
+  /// No description provided for @emailNotifications.
+  ///
+  /// In ru, this message translates to:
+  /// **'Email уведомления'**
+  String get emailNotifications;
+
+  /// No description provided for @enable.
+  ///
+  /// In ru, this message translates to:
+  /// **'Включить'**
+  String get enable;
+
+  /// No description provided for @reviews.
+  ///
+  /// In ru, this message translates to:
+  /// **'Отзывы'**
+  String get reviews;
+
+  /// No description provided for @information.
+  ///
+  /// In ru, this message translates to:
+  /// **'Информация'**
+  String get information;
+
+  /// No description provided for @order.
+  ///
+  /// In ru, this message translates to:
+  /// **'Заказ'**
+  String get order;
+
+  /// No description provided for @getFullCode.
+  ///
+  /// In ru, this message translates to:
+  /// **'Получить полный код'**
+  String get getFullCode;
+
+  /// No description provided for @continueShopping.
+  ///
+  /// In ru, this message translates to:
+  /// **'Продолжить покупки'**
+  String get continueShopping;
+
+  /// No description provided for @checkout.
+  ///
+  /// In ru, this message translates to:
+  /// **'Оформить заказ'**
+  String get checkout;
+
+  /// No description provided for @chargeBalance.
+  ///
+  /// In ru, this message translates to:
+  /// **'+ Пополнить баланс'**
+  String get chargeBalance;
+
+  /// No description provided for @all.
+  ///
+  /// In ru, this message translates to:
+  /// **'Все'**
+  String get all;
+
+  /// No description provided for @searchCountries.
+  ///
+  /// In ru, this message translates to:
+  /// **'Поиск стран...'**
+  String get searchCountries;
+
+  /// No description provided for @cvv.
+  ///
+  /// In ru, this message translates to:
+  /// **'CVV'**
+  String get cvv;
+
+  /// No description provided for @pleaseEnterValidPhone.
+  ///
+  /// In ru, this message translates to:
+  /// **'Пожалуйста, введите действительный номер телефона'**
+  String get pleaseEnterValidPhone;
+
+  /// No description provided for @pleaseEnterValidEmail.
+  ///
+  /// In ru, this message translates to:
+  /// **'Пожалуйста, введите действительный email адрес'**
+  String get pleaseEnterValidEmail;
+
+  /// No description provided for @phoneNumberMissing.
+  ///
+  /// In ru, this message translates to:
+  /// **'Номер телефона отсутствует. Пожалуйста, вернитесь назад и введите номер телефона снова.'**
+  String get phoneNumberMissing;
+
+  /// No description provided for @enableNotifications.
+  ///
+  /// In ru, this message translates to:
+  /// **'Включить уведомления'**
+  String get enableNotifications;
+
+  /// No description provided for @noReviews.
+  ///
+  /// In ru, this message translates to:
+  /// **'Нет отзывов'**
+  String get noReviews;
+
+  /// No description provided for @reviewsWillAppearHere.
+  ///
+  /// In ru, this message translates to:
+  /// **'Отзывы появятся здесь'**
+  String get reviewsWillAppearHere;
+
+  /// No description provided for @placeInformation.
+  ///
+  /// In ru, this message translates to:
+  /// **'Информация о месте'**
+  String get placeInformation;
+
+  /// No description provided for @noSavedPlaces.
+  ///
+  /// In ru, this message translates to:
+  /// **'Нет сохраненных мест'**
+  String get noSavedPlaces;
+
+  /// No description provided for @savedPlacesWillAppearHere.
+  ///
+  /// In ru, this message translates to:
+  /// **'Ваши сохраненные места появятся здесь'**
+  String get savedPlacesWillAppearHere;
+
+  /// No description provided for @shippingInformation.
+  ///
+  /// In ru, this message translates to:
+  /// **'Информация о доставке'**
+  String get shippingInformation;
+
+  /// Дата размещения заказа
+  ///
+  /// In ru, this message translates to:
+  /// **'Размещено {date}'**
+  String placedOn(String date);
+
+  /// No description provided for @addedToCart.
+  ///
+  /// In ru, this message translates to:
+  /// **'Добавлено в корзину'**
+  String get addedToCart;
+
+  /// No description provided for @clickCheckoutToComplete.
+  ///
+  /// In ru, this message translates to:
+  /// **'Нажмите кнопку оформления заказа, чтобы завершить процесс покупки.'**
+  String get clickCheckoutToComplete;
+
+  /// No description provided for @turnOnLocationServices.
+  ///
+  /// In ru, this message translates to:
+  /// **'Включите службы геолокации в настройках устройства, чтобы искать магазины по текущему местоположению. Вы все еще можете искать по стране/региону, городу или почтовому индексу.'**
+  String get turnOnLocationServices;
+
+  /// No description provided for @locationServicesTurnedOff.
+  ///
+  /// In ru, this message translates to:
+  /// **'Ваши службы геолокации отключены.'**
+  String get locationServicesTurnedOff;
+
+  /// No description provided for @storePickupAvailability.
+  ///
+  /// In ru, this message translates to:
+  /// **'Доступность самовывоза'**
+  String get storePickupAvailability;
+
+  /// No description provided for @yourCurrentBalance.
+  ///
+  /// In ru, this message translates to:
+  /// **'Ваш текущий баланс'**
+  String get yourCurrentBalance;
+
+  /// No description provided for @emptyWalletHistory.
+  ///
+  /// In ru, this message translates to:
+  /// **'Пустая история кошелька'**
+  String get emptyWalletHistory;
+
+  /// No description provided for @emptyWalletDescription.
+  ///
+  /// In ru, this message translates to:
+  /// **'История транзакций вашего кошелька появится здесь после первой транзакции.'**
+  String get emptyWalletDescription;
+
+  /// No description provided for @ordered.
+  ///
+  /// In ru, this message translates to:
+  /// **'Заказано'**
+  String get ordered;
+
+  /// No description provided for @processing.
+  ///
+  /// In ru, this message translates to:
+  /// **'Обработка'**
+  String get processing;
+
+  /// No description provided for @packed.
+  ///
+  /// In ru, this message translates to:
+  /// **'Упаковано'**
+  String get packed;
+
+  /// No description provided for @shipped.
+  ///
+  /// In ru, this message translates to:
+  /// **'Отправлено'**
+  String get shipped;
+
+  /// No description provided for @delivered.
+  ///
+  /// In ru, this message translates to:
+  /// **'Доставлено'**
+  String get delivered;
+
+  /// No description provided for @canceled.
+  ///
+  /// In ru, this message translates to:
+  /// **'Отменено'**
+  String get canceled;
+
+  /// Текст количества отзывов
+  ///
+  /// In ru, this message translates to:
+  /// **'На основе {count} отзывов'**
+  String basedOnReviews(int count);
+
+  /// Текст рейтинга звезд
+  ///
+  /// In ru, this message translates to:
+  /// **'{count} звезд'**
+  String starRating(int count);
+
+  /// No description provided for @failedToSendVerificationCode.
+  ///
+  /// In ru, this message translates to:
+  /// **'Не удалось отправить код подтверждения'**
+  String get failedToSendVerificationCode;
+
+  /// No description provided for @invalidPhoneNumberFormat.
+  ///
+  /// In ru, this message translates to:
+  /// **'Неверный формат номера телефона. Пожалуйста, проверьте ваш номер.'**
+  String get invalidPhoneNumberFormat;
+
+  /// No description provided for @tooManyVerificationAttempts.
+  ///
+  /// In ru, this message translates to:
+  /// **'Слишком много попыток подтверждения'**
+  String get tooManyVerificationAttempts;
+
+  /// No description provided for @tooManyAttemptsMessage.
+  ///
+  /// In ru, this message translates to:
+  /// **'Слишком много попыток подтверждения. Пожалуйста, подождите 1-2 часа перед повторной попыткой или попробуйте с другого устройства или сети.'**
+  String get tooManyAttemptsMessage;
+
+  /// No description provided for @smsQuotaExceeded.
+  ///
+  /// In ru, this message translates to:
+  /// **'Превышена квота SMS'**
+  String get smsQuotaExceeded;
+
+  /// No description provided for @smsQuotaExceededMessage.
+  ///
+  /// In ru, this message translates to:
+  /// **'Превышена квота отправки SMS. Пожалуйста, свяжитесь со службой поддержки или попробуйте позже.'**
+  String get smsQuotaExceededMessage;
+
+  /// No description provided for @phoneNumberRequired.
+  ///
+  /// In ru, this message translates to:
+  /// **'Номер телефона обязателен'**
+  String get phoneNumberRequired;
+
+  /// No description provided for @verificationCodeSentToPhone.
+  ///
+  /// In ru, this message translates to:
+  /// **'Код подтверждения отправлен!'**
+  String get verificationCodeSentToPhone;
+
+  /// Сообщение, показываемое при отправке кода подтверждения на телефон
+  ///
+  /// In ru, this message translates to:
+  /// **'Код отправлен на: {phoneNumber}\n\nПожалуйста, проверьте ваши SMS сообщения. Код должен прийти в течение нескольких секунд.'**
+  String codeSentToPhoneMessage(String phoneNumber);
+
+  /// No description provided for @errorOccurred.
+  ///
+  /// In ru, this message translates to:
+  /// **'Произошла ошибка. Пожалуйста, попробуйте снова.'**
+  String get errorOccurred;
+
+  /// No description provided for @failedToSaveUserData.
+  ///
+  /// In ru, this message translates to:
+  /// **'Не удалось сохранить вашу информацию. Пожалуйста, попробуйте позже.'**
+  String get failedToSaveUserData;
+
+  /// No description provided for @unexpectedError.
+  ///
+  /// In ru, this message translates to:
+  /// **'Произошла непредвиденная ошибка. Пожалуйста, попробуйте снова или свяжитесь со службой поддержки, если проблема сохраняется.'**
+  String get unexpectedError;
+
+  /// No description provided for @translate.
+  ///
+  /// In ru, this message translates to:
+  /// **'Перевести'**
+  String get translate;
+
+  /// No description provided for @translating.
+  ///
+  /// In ru, this message translates to:
+  /// **'Перевод...'**
+  String get translating;
+
+  /// No description provided for @translationFailed.
+  ///
+  /// In ru, this message translates to:
+  /// **'Ошибка перевода'**
+  String get translationFailed;
+
+  /// No description provided for @originalText.
+  ///
+  /// In ru, this message translates to:
+  /// **'Оригинальный текст'**
+  String get originalText;
+
+  /// No description provided for @translatedText.
+  ///
+  /// In ru, this message translates to:
+  /// **'Переведенный текст'**
+  String get translatedText;
+
+  /// No description provided for @showOriginal.
+  ///
+  /// In ru, this message translates to:
+  /// **'Показать оригинал'**
+  String get showOriginal;
+
+  /// No description provided for @verificationCodeExpired.
+  ///
+  /// In ru, this message translates to:
+  /// **'Код подтверждения истек. Пожалуйста, запросите новый.'**
+  String get verificationCodeExpired;
+
+  /// No description provided for @verificationError.
+  ///
+  /// In ru, this message translates to:
+  /// **'Ошибка подтверждения. Пожалуйста, попробуйте снова.'**
+  String get verificationError;
+
+  /// No description provided for @emailNotVerifiedYet.
+  ///
+  /// In ru, this message translates to:
+  /// **'Email еще не подтвержден'**
+  String get emailNotVerifiedYet;
+
+  /// Инструкции по подтверждению email
+  ///
+  /// In ru, this message translates to:
+  /// **'Пожалуйста, нажмите на ссылку подтверждения в письме, отправленном на {email}, затем нажмите \"Проверить снова\".'**
+  String emailVerificationInstructions(String email);
+
+  /// No description provided for @failedToPickImage.
+  ///
+  /// In ru, this message translates to:
+  /// **'Не удалось выбрать изображение. Пожалуйста, попробуйте снова.'**
+  String get failedToPickImage;
 }
 
 class _AppLocalizationsDelegate

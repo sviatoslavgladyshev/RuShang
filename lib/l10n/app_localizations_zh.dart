@@ -39,7 +39,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get mostPopular => '最受欢迎';
 
   @override
-  String get allCategories => '所有分类';
+  String get allCategories => '所有类别';
 
   @override
   String get entertainment => '娱乐';
@@ -52,6 +52,21 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get businesses => '商业';
+
+  @override
+  String get shops => '商店';
+
+  @override
+  String get education => '教育';
+
+  @override
+  String get health => '健康';
+
+  @override
+  String get sports => '体育';
+
+  @override
+  String get beauty => '美容';
 
   @override
   String get welcomeBack => '欢迎回来！';
@@ -352,4 +367,435 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get pleaseEnterCode => '请输入验证码';
+
+  @override
+  String get verificationCodeSentTitle => '验证码已发送！';
+
+  @override
+  String checkEmailForCode(String email) {
+    return '请检查您的电子邮件 $email 以获取6位验证码。';
+  }
+
+  @override
+  String get checkSpamFolder => '如果您没有收到，请检查您的垃圾邮件文件夹。';
+
+  @override
+  String get rememberMe => '记住我';
+
+  @override
+  String get passwordsMatch => '密码匹配';
+
+  @override
+  String get passwordsDoNotMatch => '密码不匹配';
+
+  @override
+  String get preferences => '偏好设置';
+
+  @override
+  String get selectLanguage => '选择语言';
+
+  @override
+  String get cookiePreferences => 'Cookie 偏好设置';
+
+  @override
+  String get analytics => '分析';
+
+  @override
+  String get analyticsDescription =>
+      '分析 Cookie 通过收集和报告您如何使用应用程序的信息来帮助我们改进应用程序。它们以不直接识别任何人的方式收集信息。';
+
+  @override
+  String get personalizationDescription =>
+      '个性化 Cookie 收集有关您使用此应用程序的信息，以便显示与您相关的内容和体验。';
+
+  @override
+  String get marketing => '营销';
+
+  @override
+  String get marketingDescription =>
+      '营销 Cookie 收集有关您使用此应用程序和其他应用程序的信息，以启用与您更相关的展示广告和其他营销。';
+
+  @override
+  String get socialMediaCookies => '社交媒体 Cookie';
+
+  @override
+  String get socialMediaCookiesDescription =>
+      '这些 Cookie 由我们添加到网站的一系列社交媒体服务设置，使您能够与朋友和网络分享我们的内容。';
+
+  @override
+  String get myBusinesses => '我的企业';
+
+  @override
+  String get myBusiness => '我的企业';
+
+  @override
+  String get businessAccount => '企业账户';
+
+  @override
+  String get visits => '访问';
+
+  @override
+  String get noResultsFound => '未找到结果';
+
+  @override
+  String get newPlaces => '新 \n地点';
+
+  @override
+  String get recommended => '推荐';
+
+  @override
+  String get russianCommunity => '俄罗斯 \n社区';
+
+  @override
+  String get shanghai => '上海';
+
+  @override
+  String get community => '社区';
+
+  @override
+  String get category => '类别';
+
+  @override
+  String get allLocations => '所有位置';
+
+  @override
+  String get sortBy => '排序';
+
+  @override
+  String get noSort => '不排序';
+
+  @override
+  String get sortByRating => '按评分';
+
+  @override
+  String get sortByReviews => '按评论数';
+
+  @override
+  String get sortByName => '按名称';
+
+  @override
+  String get applyFilters => '应用筛选';
+
+  @override
+  String get filters => '筛选';
+
+  @override
+  String get myPublishedBusinesses => '我发布的企业';
+
+  @override
+  String get businessPublishedSuccessfully => '企业发布成功！';
+
+  @override
+  String get publishBusiness => '发布企业';
+
+  @override
+  String get businessInformation => '企业信息';
+
+  @override
+  String get businessNameLabel => '企业名称 *';
+
+  @override
+  String get enterBusinessNameHint => '请输入您的企业名称';
+
+  @override
+  String get pleaseEnterBusinessName => '请输入企业名称';
+
+  @override
+  String get pleaseSelectCategory => '请选择类别';
+
+  @override
+  String get descriptionLabel => '描述 *';
+
+  @override
+  String get describeBusinessHint => '描述您的企业或服务';
+
+  @override
+  String get pleaseEnterDescription => '请输入描述';
+
+  @override
+  String get contactInformation => '联系信息';
+
+  @override
+  String get addressLabel => '地址 *';
+
+  @override
+  String get enterAddressHint => '请输入您的企业地址';
+
+  @override
+  String get pleaseEnterAddress => '请输入地址';
+
+  @override
+  String get phoneLabel => '电话 *';
+
+  @override
+  String get pleaseEnterPhone => '请输入电话';
+
+  @override
+  String get websiteLabel => '网站（可选）';
+
+  @override
+  String get imageLabel => '图片';
+
+  @override
+  String get imageUrlLabel => '图片URL（可选）';
+
+  @override
+  String get publish => '发布';
+
+  @override
+  String get favoritesEmpty => '收藏为空';
+
+  @override
+  String get addToFavorites => '将地点添加到收藏';
+
+  @override
+  String get noPublishedBusinesses => '您还没有发布任何企业';
+
+  @override
+  String get recommendedForYou => '推荐 \n特别为您';
+
+  @override
+  String get noRatings => '暂无评分';
+
+  @override
+  String get editProfile => '编辑个人资料';
+
+  @override
+  String get name => '姓名';
+
+  @override
+  String get enterYourName => '请输入您的姓名';
+
+  @override
+  String get enterYourEmail => '请输入您的电子邮件';
+
+  @override
+  String get save => '保存';
+
+  @override
+  String get nameRequired => '姓名是必填项';
+
+  @override
+  String get failedToSave => '保存失败';
+
+  @override
+  String get reset => '重置';
+
+  @override
+  String get noResults => '无结果';
+
+  @override
+  String get passwordRecovery => '密码恢复';
+
+  @override
+  String get enterEmailForRecovery => '请输入您的电子邮件以恢复密码';
+
+  @override
+  String get send => '发送';
+
+  @override
+  String get placeDetails => '地点详情';
+
+  @override
+  String get locationInformation => '位置信息';
+
+  @override
+  String get notificationsEnabled => '通知已启用';
+
+  @override
+  String get emailNotifications => '电子邮件通知';
+
+  @override
+  String get enable => '启用';
+
+  @override
+  String get reviews => '评论';
+
+  @override
+  String get information => '信息';
+
+  @override
+  String get order => '订单';
+
+  @override
+  String get getFullCode => '获取完整代码';
+
+  @override
+  String get continueShopping => '继续购物';
+
+  @override
+  String get checkout => '结账';
+
+  @override
+  String get chargeBalance => '+ 充值余额';
+
+  @override
+  String get all => '全部';
+
+  @override
+  String get searchCountries => '搜索国家...';
+
+  @override
+  String get cvv => 'CVV';
+
+  @override
+  String get pleaseEnterValidPhone => '请输入有效的电话号码';
+
+  @override
+  String get pleaseEnterValidEmail => '请输入有效的电子邮件地址';
+
+  @override
+  String get phoneNumberMissing => '缺少电话号码。请返回并重新输入您的电话号码。';
+
+  @override
+  String get enableNotifications => '启用通知';
+
+  @override
+  String get noReviews => '暂无评论';
+
+  @override
+  String get reviewsWillAppearHere => '评论将显示在这里';
+
+  @override
+  String get placeInformation => '地点信息';
+
+  @override
+  String get noSavedPlaces => '没有保存的地点';
+
+  @override
+  String get savedPlacesWillAppearHere => '您保存的地点将显示在这里';
+
+  @override
+  String get shippingInformation => '配送信息';
+
+  @override
+  String placedOn(String date) {
+    return '下单日期 $date';
+  }
+
+  @override
+  String get addedToCart => '已添加到购物车';
+
+  @override
+  String get clickCheckoutToComplete => '点击结账按钮以完成购买过程。';
+
+  @override
+  String get turnOnLocationServices =>
+      '在设备设置中打开定位服务，以便按当前位置搜索商店。您仍然可以按国家/地区、城市或邮政编码搜索。';
+
+  @override
+  String get locationServicesTurnedOff => '您的定位服务已关闭。';
+
+  @override
+  String get storePickupAvailability => '商店取货可用性';
+
+  @override
+  String get yourCurrentBalance => '您当前的余额';
+
+  @override
+  String get emptyWalletHistory => '空钱包历史';
+
+  @override
+  String get emptyWalletDescription => '您的钱包交易历史将在您进行第一笔交易后显示在这里。';
+
+  @override
+  String get ordered => '已下单';
+
+  @override
+  String get processing => '处理中';
+
+  @override
+  String get packed => '已打包';
+
+  @override
+  String get shipped => '已发货';
+
+  @override
+  String get delivered => '已送达';
+
+  @override
+  String get canceled => '已取消';
+
+  @override
+  String basedOnReviews(int count) {
+    return '基于 $count 条评论';
+  }
+
+  @override
+  String starRating(int count) {
+    return '$count 星';
+  }
+
+  @override
+  String get failedToSendVerificationCode => '发送验证码失败';
+
+  @override
+  String get invalidPhoneNumberFormat => '电话号码格式无效。请检查您的号码。';
+
+  @override
+  String get tooManyVerificationAttempts => '验证尝试过多';
+
+  @override
+  String get tooManyAttemptsMessage => '验证尝试次数过多。请等待1-2小时后再试，或尝试使用其他设备或网络。';
+
+  @override
+  String get smsQuotaExceeded => 'SMS配额已超出';
+
+  @override
+  String get smsQuotaExceededMessage => 'SMS发送配额已超出。请联系支持或稍后再试。';
+
+  @override
+  String get phoneNumberRequired => '需要电话号码';
+
+  @override
+  String get verificationCodeSentToPhone => '验证码已发送！';
+
+  @override
+  String codeSentToPhoneMessage(String phoneNumber) {
+    return '代码已发送至：$phoneNumber\n\n请检查您的短信。代码应在几秒钟内到达。';
+  }
+
+  @override
+  String get errorOccurred => '发生错误。请重试。';
+
+  @override
+  String get failedToSaveUserData => '无法保存您的信息。请稍后再试。';
+
+  @override
+  String get unexpectedError => '发生意外错误。请重试，如果问题仍然存在，请联系支持。';
+
+  @override
+  String get translate => '翻译';
+
+  @override
+  String get translating => '翻译中...';
+
+  @override
+  String get translationFailed => '翻译失败';
+
+  @override
+  String get originalText => '原文';
+
+  @override
+  String get translatedText => '翻译文本';
+
+  @override
+  String get showOriginal => '显示原文';
+
+  @override
+  String get verificationCodeExpired => '验证码已过期。请申请新的验证码。';
+
+  @override
+  String get verificationError => '验证错误。请重试。';
+
+  @override
+  String get emailNotVerifiedYet => '电子邮件尚未验证';
+
+  @override
+  String emailVerificationInstructions(String email) {
+    return '请点击发送至 $email 的电子邮件中的验证链接，然后点击\"再次检查\"。';
+  }
+
+  @override
+  String get failedToPickImage => '无法选择图像。请重试。';
 }

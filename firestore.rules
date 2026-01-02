@@ -1,0 +1,69 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Email verification codes collection
+    // Allow creating codes (for signup requests)
+    // Allow reading codes (for verification - limited to specific email)
+    // Allow deleting codes (after successful verification)
+    match /email_verification_codes/{email} {
+      // Allow create: anyone can request a verification code
+      // Simplified validation - just check that required fields exist
+      allow create: if request.resource.data.keys().hasAll(['code', 'email', 'expiresAt'])
+        && request.resource.data.email is string
+        && request.resource.data.code is string;
+      
+      // Allow update: same validation as create (for when .set() is used on existing doc)
+      allow update: if request.resource.data.keys().hasAll(['code', 'email', 'expiresAt'])
+        && request.resource.data.email is string
+        && request.resource.data.code is string;
+      
+      // Allow read: for verification (email in path acts as identifier)
+      allow read: if true; // During signup, users aren't authenticated yet
+      
+      // Allow delete: after successful verification or when requesting new code
+      allow delete: if true;
+    }
+    
+    // Email send requests collection
+    // Allow creating requests to trigger Cloud Functions
+    // Cloud Functions will read and delete these
+    match /email_send_requests/{requestId} {
+      // Allow create: anyone can trigger email sending
+      allow create: if request.resource.data.keys().hasAll(['to', 'code', 'type'])
+        && request.resource.data.type == 'verification'
+        && request.resource.data.to is string
+        && request.resource.data.code is string;
+      
+      // Cloud Functions use admin SDK, so they bypass these rules
+      // But we can still define them for clarity
+      allow read, delete: if false; // Only Cloud Functions (admin SDK) can read/delete
+    }
+    
+    // Users collection
+    // Allow authenticated users to create/update their own user document
+    match /users/{userId} {
+      // Allow create: authenticated users can create their own document
+      allow create: if request.auth != null 
+        && request.auth.uid == userId
+        && request.resource.data.keys().hasAll(['firstName', 'language', 'createdAt']);
+      
+      // Allow update: authenticated users can update their own document
+      allow update: if request.auth != null 
+        && request.auth.uid == userId;
+      
+      // Allow read: users can read their own document
+      allow read: if request.auth != null 
+        && request.auth.uid == userId;
+      
+      // Allow delete: users can delete their own document
+      allow delete: if request.auth != null 
+        && request.auth.uid == userId;
+    }
+    
+    // Default deny all other collections
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

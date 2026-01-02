@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:shop/constants.dart';
+import 'package:shop/l10n/app_localizations.dart';
 import 'package:shop/models/category_model.dart';
 import 'package:shop/models/product_model.dart';
 import 'package:shop/utils/business_storage.dart';
@@ -33,9 +34,10 @@ class _BusinessPublishScreenState extends State<BusinessPublishScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Опубликовать бизнес'),
+        title: Text(l10n.publishBusiness),
       ),
       body: SingleChildScrollView(
         padding: const EdgeInsets.all(defaultPadding),
@@ -45,7 +47,7 @@ class _BusinessPublishScreenState extends State<BusinessPublishScreen> {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(
-                'Информация о бизнесе',
+                l10n.businessInformation,
                 style: Theme.of(context).textTheme.titleLarge?.copyWith(
                   fontWeight: FontWeight.bold,
                 ),
@@ -53,14 +55,14 @@ class _BusinessPublishScreenState extends State<BusinessPublishScreen> {
               const SizedBox(height: defaultPadding),
               TextFormField(
                 controller: _businessNameController,
-                decoration: const InputDecoration(
-                  labelText: 'Название бизнеса *',
-                  hintText: 'Введите название вашего бизнеса',
-                  border: OutlineInputBorder(),
+                decoration: InputDecoration(
+                  labelText: l10n.businessNameLabel,
+                  hintText: l10n.enterBusinessNameHint,
+                  border: const OutlineInputBorder(),
                 ),
                 validator: (value) {
                   if (value == null || value.isEmpty) {
-                    return 'Пожалуйста, введите название бизнеса';
+                    return l10n.pleaseEnterBusinessName;
                   }
                   return null;
                 },
@@ -68,12 +70,12 @@ class _BusinessPublishScreenState extends State<BusinessPublishScreen> {
               const SizedBox(height: defaultPadding),
               DropdownButtonFormField<String>(
                 value: _selectedCategory,
-                decoration: const InputDecoration(
-                  labelText: 'Категория *',
-                  border: OutlineInputBorder(),
+                decoration: InputDecoration(
+                  labelText: '${l10n.category} *',
+                  border: const OutlineInputBorder(),
                 ),
-                hint: const Text('Выберите категорию'),
-                items: demoCategoriesWithImage.map((category) {
+                hint: Text(l10n.category),
+                items: getDemoCategoriesWithImage(context).map((category) {
                   return DropdownMenuItem<String>(
                     value: category.title,
                     child: Text(category.title),
@@ -81,7 +83,7 @@ class _BusinessPublishScreenState extends State<BusinessPublishScreen> {
                 }).toList(),
                 validator: (value) {
                   if (value == null || value.isEmpty) {
-                    return 'Пожалуйста, выберите категорию';
+                    return l10n.pleaseSelectCategory;
                   }
                   return null;
                 },
@@ -95,21 +97,21 @@ class _BusinessPublishScreenState extends State<BusinessPublishScreen> {
               TextFormField(
                 controller: _descriptionController,
                 maxLines: 4,
-                decoration: const InputDecoration(
-                  labelText: 'Описание *',
-                  hintText: 'Опишите ваш бизнес или услуги',
-                  border: OutlineInputBorder(),
+                decoration: InputDecoration(
+                  labelText: l10n.descriptionLabel,
+                  hintText: l10n.describeBusinessHint,
+                  border: const OutlineInputBorder(),
                 ),
                 validator: (value) {
                   if (value == null || value.isEmpty) {
-                    return 'Пожалуйста, введите описание';
+                    return l10n.pleaseEnterDescription;
                   }
                   return null;
                 },
               ),
               const SizedBox(height: defaultPadding),
               Text(
-                'Контактная информация',
+                l10n.contactInformation,
                 style: Theme.of(context).textTheme.titleMedium?.copyWith(
                   fontWeight: FontWeight.bold,
                 ),
@@ -117,15 +119,15 @@ class _BusinessPublishScreenState extends State<BusinessPublishScreen> {
               const SizedBox(height: defaultPadding),
               TextFormField(
                 controller: _addressController,
-                decoration: const InputDecoration(
-                  labelText: 'Адрес *',
-                  hintText: 'Введите адрес вашего бизнеса',
-                  border: OutlineInputBorder(),
-                  prefixIcon: Icon(Icons.location_on),
+                decoration: InputDecoration(
+                  labelText: l10n.addressLabel,
+                  hintText: l10n.enterAddressHint,
+                  border: const OutlineInputBorder(),
+                  prefixIcon: const Icon(Icons.location_on),
                 ),
                 validator: (value) {
                   if (value == null || value.isEmpty) {
-                    return 'Пожалуйста, введите адрес';
+                    return l10n.pleaseEnterAddress;
                   }
                   return null;
                 },
@@ -134,15 +136,15 @@ class _BusinessPublishScreenState extends State<BusinessPublishScreen> {
               TextFormField(
                 controller: _phoneController,
                 keyboardType: TextInputType.phone,
-                decoration: const InputDecoration(
-                  labelText: 'Телефон *',
+                decoration: InputDecoration(
+                  labelText: l10n.phoneLabel,
                   hintText: '+86 21 1234 5678',
-                  border: OutlineInputBorder(),
-                  prefixIcon: Icon(Icons.phone),
+                  border: const OutlineInputBorder(),
+                  prefixIcon: const Icon(Icons.phone),
                 ),
                 validator: (value) {
                   if (value == null || value.isEmpty) {
-                    return 'Пожалуйста, введите телефон';
+                    return l10n.pleaseEnterPhone;
                   }
                   return null;
                 },
@@ -151,16 +153,16 @@ class _BusinessPublishScreenState extends State<BusinessPublishScreen> {
               TextFormField(
                 controller: _websiteController,
                 keyboardType: TextInputType.url,
-                decoration: const InputDecoration(
-                  labelText: 'Веб-сайт (необязательно)',
+                decoration: InputDecoration(
+                  labelText: l10n.websiteLabel,
                   hintText: 'https://example.com',
-                  border: OutlineInputBorder(),
-                  prefixIcon: Icon(Icons.language),
+                  border: const OutlineInputBorder(),
+                  prefixIcon: const Icon(Icons.language),
                 ),
               ),
               const SizedBox(height: defaultPadding),
               Text(
-                'Изображение',
+                l10n.imageLabel,
                 style: Theme.of(context).textTheme.titleMedium?.copyWith(
                   fontWeight: FontWeight.bold,
                 ),
@@ -172,11 +174,11 @@ class _BusinessPublishScreenState extends State<BusinessPublishScreen> {
                     _selectedImageUrl = value;
                   });
                 },
-                decoration: const InputDecoration(
-                  labelText: 'URL изображения (необязательно)',
+                decoration: InputDecoration(
+                  labelText: l10n.imageUrlLabel,
                   hintText: 'https://images.unsplash.com/...',
-                  border: OutlineInputBorder(),
-                  prefixIcon: Icon(Icons.image),
+                  border: const OutlineInputBorder(),
+                  prefixIcon: const Icon(Icons.image),
                 ),
               ),
               if (_selectedImageUrl != null && _selectedImageUrl!.isNotEmpty)
@@ -229,17 +231,17 @@ class _BusinessPublishScreenState extends State<BusinessPublishScreen> {
                       BusinessStorage.addBusiness(business);
                       
                       ScaffoldMessenger.of(context).showSnackBar(
-                        const SnackBar(
-                          content: Text('Бизнес успешно опубликован!'),
+                        SnackBar(
+                          content: Text(l10n.businessPublishedSuccessfully),
                           backgroundColor: Colors.green,
                         ),
                       );
                       Navigator.pop(context);
                     }
                   },
-                  child: const Text(
-                    'Опубликовать',
-                    style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
+                  child: Text(
+                    l10n.publish,
+                    style: const TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
                   ),
                 ),
               ),

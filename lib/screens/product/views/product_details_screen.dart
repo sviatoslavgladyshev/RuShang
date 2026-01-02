@@ -4,6 +4,7 @@ import 'package:shop/components/cart_button.dart';
 import 'package:shop/components/custom_modal_bottom_sheet.dart';
 import 'package:shop/components/product/product_card.dart';
 import 'package:shop/constants.dart';
+import 'package:shop/l10n/app_localizations.dart';
 import 'package:shop/screens/product/views/product_returns_screen.dart';
 
 import 'package:shop/route/screen_export.dart';
@@ -78,10 +79,10 @@ class ProductDetailsScreen extends StatelessWidget {
                 customModalBottomSheet(
                   context,
                   height: MediaQuery.of(context).size.height * 0.92,
-                  child: const Padding(
-                    padding: EdgeInsets.all(defaultPadding),
+                  child: Padding(
+                    padding: const EdgeInsets.all(defaultPadding),
                     child: Center(
-                      child: Text("Детали места"),
+                      child: Text(AppLocalizations.of(context)!.placeDetails),
                     ),
                   ),
                 );
@@ -89,15 +90,15 @@ class ProductDetailsScreen extends StatelessWidget {
             ),
             ProductListTile(
               svgSrc: "assets/icons/Delivery.svg",
-              title: "Shipping Information",
+              title: AppLocalizations.of(context)!.shippingInformation,
               press: () {
                 customModalBottomSheet(
                   context,
                   height: MediaQuery.of(context).size.height * 0.92,
-                  child: const Padding(
-                    padding: EdgeInsets.all(defaultPadding),
+                  child: Padding(
+                    padding: const EdgeInsets.all(defaultPadding),
                     child: Center(
-                      child: Text("Информация о местоположении"),
+                      child: Text(AppLocalizations.of(context)!.locationInformation),
                     ),
                   ),
                 );

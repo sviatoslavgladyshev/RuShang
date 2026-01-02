@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:shop/components/Banner/S/banner_s_style_1.dart';
 import 'package:shop/components/Banner/S/banner_s_style_5.dart';
 import 'package:shop/constants.dart';
+import 'package:shop/l10n/app_localizations.dart';
 import 'package:shop/route/screen_export.dart';
 import 'package:shop/utils/account_type_manager.dart';
 
@@ -41,8 +42,8 @@ class HomeScreen extends StatelessWidget {
                   // While loading use 👇
                   // const BannerMSkelton(),‚
                   BannerSStyle1(
-                    title: "Новые \nместа",
-                    subtitle: "РЕКОМЕНДУЕМ",
+                    title: AppLocalizations.of(context)!.newPlaces,
+                    subtitle: AppLocalizations.of(context)!.recommended,
                     discountParcent: 50,
                     press: () {
                       Navigator.pushNamed(context, onSaleScreenRoute);
@@ -64,9 +65,9 @@ class HomeScreen extends StatelessWidget {
                   // While loading use 👇
                   // const BannerSSkelton(),
                   BannerSStyle5(
-                    title: "Русское \nсообщество",
-                    subtitle: "Шанхай",
-                    bottomText: "Сообщество".toUpperCase(),
+                    title: AppLocalizations.of(context)!.russianCommunity,
+                    subtitle: AppLocalizations.of(context)!.shanghai,
+                    bottomText: AppLocalizations.of(context)!.community.toUpperCase(),
                     press: () {
                       Navigator.pushNamed(context, onSaleScreenRoute);
                     },

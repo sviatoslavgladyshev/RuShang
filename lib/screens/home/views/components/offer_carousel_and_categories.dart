@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:shop/l10n/app_localizations.dart';
 
 import '../../../../constants.dart';
 import 'categories.dart';
@@ -21,7 +22,7 @@ class OffersCarouselAndCategories extends StatelessWidget {
         Padding(
           padding: const EdgeInsets.symmetric(horizontal: defaultPadding),
           child: Text(
-            "Категории",
+            AppLocalizations.of(context)!.categories,
             style: Theme.of(context).textTheme.titleSmall,
           ),
         ),

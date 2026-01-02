@@ -18,20 +18,20 @@ class PasswordRecoveryScreen extends StatelessWidget {
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
               Text(
-                "Восстановление пароля",
+                AppLocalizations.of(context)!.passwordRecovery,
                 style: Theme.of(context).textTheme.headlineSmall,
                 textAlign: TextAlign.center,
               ),
               const SizedBox(height: defaultPadding),
-              const Text(
-                "Введите ваш email для восстановления пароля",
+              Text(
+                AppLocalizations.of(context)!.enterEmailForRecovery,
                 textAlign: TextAlign.center,
               ),
               const SizedBox(height: defaultPadding * 2),
               TextFormField(
-                decoration: const InputDecoration(
-                  labelText: "Email",
-                  hintText: "Введите ваш email",
+                decoration: InputDecoration(
+                  labelText: AppLocalizations.of(context)!.emailAddress,
+                  hintText: AppLocalizations.of(context)!.enterYourEmail,
                 ),
               ),
               const SizedBox(height: defaultPadding),
@@ -39,7 +39,7 @@ class PasswordRecoveryScreen extends StatelessWidget {
                 onPressed: () {
                   Navigator.pop(context);
                 },
-                child: const Text("Отправить"),
+                child: Text(AppLocalizations.of(context)!.send),
               ),
             ],
           ),

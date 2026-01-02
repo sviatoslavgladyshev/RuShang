@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:shop/l10n/app_localizations.dart';
 import 'package:shop/route/route_constants.dart';
 
 import '/components/Banner/M/banner_m_with_counter.dart';
@@ -20,14 +21,14 @@ class FlashSale extends StatelessWidget {
         // const BannerMWithCounterSkelton(),
         BannerMWithCounter(
           duration: const Duration(hours: 8),
-          text: "Рекомендуем \nСпециально для вас",
+          text: AppLocalizations.of(context)!.recommendedForYou,
           press: () {},
         ),
         const SizedBox(height: defaultPadding / 2),
         Padding(
           padding: const EdgeInsets.all(defaultPadding),
           child: Text(
-            "Рекомендуемые места",
+            AppLocalizations.of(context)!.recommendedPlaces,
             style: Theme.of(context).textTheme.titleSmall,
           ),
         ),

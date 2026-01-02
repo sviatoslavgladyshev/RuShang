@@ -43,16 +43,6 @@ class _LoginScreenState extends State<LoginScreen> {
                     ),
                     const SizedBox(height: defaultPadding * 1.5),
                     LogInForm(formKey: _formKey),
-                    const SizedBox(height: defaultPadding),
-                    Align(
-                      child: TextButton(
-                        child: Text(AppLocalizations.of(context)!.forgotPassword),
-                        onPressed: () {
-                          Navigator.pushNamed(
-                              context, passwordRecoveryScreenRoute);
-                        },
-                      ),
-                    ),
                     const SizedBox(height: defaultPadding * 1.5),
                     ElevatedButton(
                       onPressed: () {

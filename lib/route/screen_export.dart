@@ -1,4 +1,5 @@
 export '/screens/onbording/views/onbording_screnn.dart';
+export '/screens/auth/views/auth_check_screen.dart';
 export '/screens/auth/views/login_screen.dart';
 export '/screens/auth/views/password_recovery_screen.dart';
 export '/screens/auth/views/signup_screen.dart';
@@ -22,6 +23,7 @@ export '/screens/notification/view/notification_ontions_screen.dart';
 export '/screens/notification/view/notificatios_screen.dart';
 export '/screens/order/views/orders_screen.dart';
 export '/screens/preferences/views/preferences_screen.dart';
+export '/screens/preferences/views/select_language_screen.dart';
 export '/screens/wallet/views/empty_wallet_screen.dart';
 export '/screens/wallet/views/wallet_screen.dart';
 export '/screens/profile/views/profile_screen.dart';

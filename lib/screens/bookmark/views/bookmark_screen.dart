@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:shop/components/business/business_card.dart';
+import 'package:shop/l10n/app_localizations.dart';
 import 'package:shop/models/product_model.dart';
 import 'package:shop/route/route_constants.dart';
 import 'package:shop/utils/account_type_manager.dart';
@@ -231,7 +232,7 @@ class _BookmarkScreenState extends State<BookmarkScreen> {
                       setState(() {});
                     },
                     icon: const Icon(Icons.refresh, size: 18),
-                    label: const Text('Сбросить'),
+                    label: Text(AppLocalizations.of(context)!.reset),
                   ),
                 ],
               ),
@@ -239,7 +240,7 @@ class _BookmarkScreenState extends State<BookmarkScreen> {
               const SizedBox(height: defaultPadding),
               _buildFilterSection(
                 context,
-                'Категория',
+                AppLocalizations.of(context)!.category,
                 Icons.category,
                 DropdownButtonFormField<String>(
                   value: _selectedCategory,
@@ -267,11 +268,11 @@ class _BookmarkScreenState extends State<BookmarkScreen> {
                       vertical: defaultPadding,
                     ),
                   ),
-                  hint: const Text('Все категории'),
+                  hint: Text(AppLocalizations.of(context)!.allCategories),
                   items: [
-                    const DropdownMenuItem<String>(
+                    DropdownMenuItem<String>(
                       value: null,
-                      child: Text('Все категории'),
+                      child: Text(AppLocalizations.of(context)!.allCategories),
                     ),
                     ..._availableCategories.map((category) =>
                         DropdownMenuItem<String>(
@@ -289,7 +290,7 @@ class _BookmarkScreenState extends State<BookmarkScreen> {
               const SizedBox(height: defaultPadding),
               _buildFilterSection(
                 context,
-                'Местоположение',
+                AppLocalizations.of(context)!.location,
                 Icons.location_on,
                 DropdownButtonFormField<String>(
                   value: _selectedLocation,
@@ -317,11 +318,11 @@ class _BookmarkScreenState extends State<BookmarkScreen> {
                       vertical: defaultPadding,
                     ),
                   ),
-                  hint: const Text('Все местоположения'),
+                  hint: Text(AppLocalizations.of(context)!.allLocations),
                   items: [
-                    const DropdownMenuItem<String>(
+                    DropdownMenuItem<String>(
                       value: null,
-                      child: Text('Все местоположения'),
+                      child: Text(AppLocalizations.of(context)!.allLocations),
                     ),
                     ..._availableLocations.map((location) =>
                         DropdownMenuItem<String>(
@@ -339,7 +340,7 @@ class _BookmarkScreenState extends State<BookmarkScreen> {
               const SizedBox(height: defaultPadding),
               _buildFilterSection(
                 context,
-                'Сортировка',
+                AppLocalizations.of(context)!.sortBy,
                 Icons.sort,
                 DropdownButtonFormField<String>(
                   value: _sortBy,
@@ -367,19 +368,19 @@ class _BookmarkScreenState extends State<BookmarkScreen> {
                       vertical: defaultPadding,
                     ),
                   ),
-                  hint: const Text('Без сортировки'),
-                  items: const [
+                  hint: Text(AppLocalizations.of(context)!.noSort),
+                  items: [
                     DropdownMenuItem<String>(
                       value: null,
-                      child: Text('Без сортировки'),
+                      child: Text(AppLocalizations.of(context)!.noSort),
                     ),
                     DropdownMenuItem<String>(
                       value: 'rating',
                       child: Row(
                         children: [
-                          Icon(Icons.star, size: 18, color: Colors.amber),
-                          SizedBox(width: 8),
-                          Text('По рейтингу'),
+                          const Icon(Icons.star, size: 18, color: Colors.amber),
+                          const SizedBox(width: 8),
+                          Text(AppLocalizations.of(context)!.sortByRating),
                         ],
                       ),
                     ),
@@ -387,9 +388,9 @@ class _BookmarkScreenState extends State<BookmarkScreen> {
                       value: 'reviews',
                       child: Row(
                         children: [
-                          Icon(Icons.comment, size: 18),
-                          SizedBox(width: 8),
-                          Text('По количеству отзывов'),
+                          const Icon(Icons.comment, size: 18),
+                          const SizedBox(width: 8),
+                          Text(AppLocalizations.of(context)!.sortByReviews),
                         ],
                       ),
                     ),
@@ -397,9 +398,9 @@ class _BookmarkScreenState extends State<BookmarkScreen> {
                       value: 'name',
                       child: Row(
                         children: [
-                          Icon(Icons.sort_by_alpha, size: 18),
-                          SizedBox(width: 8),
-                          Text('По названию'),
+                          const Icon(Icons.sort_by_alpha, size: 18),
+                          const SizedBox(width: 8),
+                          Text(AppLocalizations.of(context)!.sortByName),
                         ],
                       ),
                     ),
@@ -425,9 +426,9 @@ class _BookmarkScreenState extends State<BookmarkScreen> {
                     setState(() {});
                     Navigator.pop(context);
                   },
-                  child: const Text(
-                    'Применить фильтры',
-                    style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
+                  child: Text(
+                    AppLocalizations.of(context)!.applyFilters,
+                    style: const TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
                   ),
                 ),
               ),
@@ -501,13 +502,15 @@ class _BookmarkScreenState extends State<BookmarkScreen> {
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
                 Text(
-                  AccountTypeManager.isBusiness() ? 'Мои бизнесы' : 'Избранное',
+                  AccountTypeManager.isBusiness() 
+                      ? AppLocalizations.of(context)!.myBusinesses 
+                      : AppLocalizations.of(context)!.favorites,
                   style: Theme.of(context).textTheme.titleLarge,
                 ),
                 IconButton(
                   icon: const Icon(Icons.filter_list),
                   onPressed: _showFilterDialog,
-                  tooltip: 'Фильтры',
+                  tooltip: AppLocalizations.of(context)!.filters,
                 ),
               ],
             ),
@@ -520,7 +523,7 @@ class _BookmarkScreenState extends State<BookmarkScreen> {
                     defaultPadding, defaultPadding, defaultPadding, defaultPadding / 2),
                 sliver: SliverToBoxAdapter(
                   child: Text(
-                    'Мои опубликованные бизнесы',
+                    AppLocalizations.of(context)!.myPublishedBusinesses,
                     style: Theme.of(context).textTheme.titleSmall,
                   ),
                 ),
@@ -592,17 +595,17 @@ class _BookmarkScreenState extends State<BookmarkScreen> {
               ),
             ],
             if (myBusinesses.isEmpty && otherBusinesses.isEmpty)
-              const SliverFillRemaining(
+              SliverFillRemaining(
                 child: Center(
-                  child: Text('Нет результатов'),
+                  child: Text(AppLocalizations.of(context)!.noResults),
                 ),
               ),
           ] else ...[
             // Individual account view
             if (filtered.isEmpty)
-              const SliverFillRemaining(
+              SliverFillRemaining(
                 child: Center(
-                  child: Text('Нет результатов'),
+                  child: Text(AppLocalizations.of(context)!.noResults),
                 ),
               )
             else

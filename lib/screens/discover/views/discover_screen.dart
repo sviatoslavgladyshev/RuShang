@@ -33,22 +33,27 @@ class DiscoverScreen extends StatelessWidget {
             //   child: DiscoverCategoriesSkelton(),
             // ),
             Expanded(
-              child: GridView.builder(
-                padding: const EdgeInsets.all(defaultPadding),
-                gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-                  crossAxisCount: 3,
-                  childAspectRatio: 1.0,
-                  crossAxisSpacing: defaultPadding / 2,
-                  mainAxisSpacing: defaultPadding / 2,
-                ),
-                itemCount: demoCategoriesWithImage.length,
-                itemBuilder: (context, index) => CategoryCard(
-                  image: demoCategoriesWithImage[index].image!,
-                  title: demoCategoriesWithImage[index].title,
-                  press: () {
-                    Navigator.pushNamed(context, onSaleScreenRoute);
-                  },
-                ),
+              child: Builder(
+                builder: (context) {
+                  final categories = getDemoCategoriesWithImage(context);
+                  return GridView.builder(
+                    padding: const EdgeInsets.all(defaultPadding),
+                    gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+                      crossAxisCount: 3,
+                      childAspectRatio: 1.0,
+                      crossAxisSpacing: defaultPadding / 2,
+                      mainAxisSpacing: defaultPadding / 2,
+                    ),
+                    itemCount: categories.length,
+                    itemBuilder: (context, index) => CategoryCard(
+                      image: categories[index].image!,
+                      title: categories[index].title,
+                      press: () {
+                        Navigator.pushNamed(context, onSaleScreenRoute);
+                      },
+                    ),
+                  );
+                },
               ),
             )
           ],

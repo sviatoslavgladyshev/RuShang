@@ -1,3 +1,4 @@
+const String authCheckScreenRoute = "auth_check";
 const String onbordingScreenRoute = "onbording";
 const String notificationPermissionScreenRoute = "notification_permission";
 const String preferredLanuageScreenRoute = "preferred_language";

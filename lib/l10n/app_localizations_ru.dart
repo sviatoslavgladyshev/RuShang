@@ -54,6 +54,21 @@ class AppLocalizationsRu extends AppLocalizations {
   String get businesses => 'Бизнесы';
 
   @override
+  String get shops => 'Магазины';
+
+  @override
+  String get education => 'Образование';
+
+  @override
+  String get health => 'Здоровье';
+
+  @override
+  String get sports => 'Спорт';
+
+  @override
+  String get beauty => 'Красота';
+
+  @override
   String get welcomeBack => 'Добро пожаловать!';
 
   @override
@@ -361,4 +376,453 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get pleaseEnterCode => 'Пожалуйста, введите код подтверждения';
+
+  @override
+  String get verificationCodeSentTitle => 'Код подтверждения отправлен!';
+
+  @override
+  String checkEmailForCode(String email) {
+    return 'Пожалуйста, проверьте вашу электронную почту $email для получения 6-значного кода подтверждения.';
+  }
+
+  @override
+  String get checkSpamFolder =>
+      'Если вы не получили его, проверьте папку со спамом.';
+
+  @override
+  String get rememberMe => 'Запомнить меня';
+
+  @override
+  String get passwordsMatch => 'Пароли совпадают';
+
+  @override
+  String get passwordsDoNotMatch => 'Пароли не совпадают';
+
+  @override
+  String get preferences => 'Настройки';
+
+  @override
+  String get selectLanguage => 'Выберите язык';
+
+  @override
+  String get cookiePreferences => 'Настройки cookie';
+
+  @override
+  String get analytics => 'Аналитика';
+
+  @override
+  String get analyticsDescription =>
+      'Файлы cookie аналитики помогают нам улучшать приложение, собирая и сообщая информацию о том, как вы его используете. Они собирают информацию таким образом, который не позволяет напрямую идентифицировать кого-либо.';
+
+  @override
+  String get personalizationDescription =>
+      'Файлы cookie персонализации собирают информацию о вашем использовании этого приложения, чтобы отображать контент и опыт, которые актуальны для вас.';
+
+  @override
+  String get marketing => 'Маркетинг';
+
+  @override
+  String get marketingDescription =>
+      'Маркетинговые файлы cookie собирают информацию о вашем использовании этого и других приложений, чтобы включать рекламу и другой маркетинг, который более актуален для вас.';
+
+  @override
+  String get socialMediaCookies => 'Файлы cookie социальных сетей';
+
+  @override
+  String get socialMediaCookiesDescription =>
+      'Эти файлы cookie устанавливаются рядом сервисов социальных сетей, которые мы добавили на сайт, чтобы вы могли делиться нашим контентом с друзьями и сетями.';
+
+  @override
+  String get myBusinesses => 'Мои бизнесы';
+
+  @override
+  String get myBusiness => 'Мой бизнес';
+
+  @override
+  String get businessAccount => 'Бизнес аккаунт';
+
+  @override
+  String get visits => 'Посещения';
+
+  @override
+  String get noResultsFound => 'Ничего не найдено';
+
+  @override
+  String get newPlaces => 'Новые \nместа';
+
+  @override
+  String get recommended => 'РЕКОМЕНДУЕМ';
+
+  @override
+  String get russianCommunity => 'Русское \nсообщество';
+
+  @override
+  String get shanghai => 'Шанхай';
+
+  @override
+  String get community => 'СООБЩЕСТВО';
+
+  @override
+  String get category => 'Категория';
+
+  @override
+  String get allLocations => 'Все местоположения';
+
+  @override
+  String get sortBy => 'Сортировка';
+
+  @override
+  String get noSort => 'Без сортировки';
+
+  @override
+  String get sortByRating => 'По рейтингу';
+
+  @override
+  String get sortByReviews => 'По количеству отзывов';
+
+  @override
+  String get sortByName => 'По названию';
+
+  @override
+  String get applyFilters => 'Применить фильтры';
+
+  @override
+  String get filters => 'Фильтры';
+
+  @override
+  String get myPublishedBusinesses => 'Мои опубликованные бизнесы';
+
+  @override
+  String get businessPublishedSuccessfully => 'Бизнес успешно опубликован!';
+
+  @override
+  String get publishBusiness => 'Опубликовать бизнес';
+
+  @override
+  String get businessInformation => 'Информация о бизнесе';
+
+  @override
+  String get businessNameLabel => 'Название бизнеса *';
+
+  @override
+  String get enterBusinessNameHint => 'Введите название вашего бизнеса';
+
+  @override
+  String get pleaseEnterBusinessName => 'Пожалуйста, введите название бизнеса';
+
+  @override
+  String get pleaseSelectCategory => 'Пожалуйста, выберите категорию';
+
+  @override
+  String get descriptionLabel => 'Описание *';
+
+  @override
+  String get describeBusinessHint => 'Опишите ваш бизнес или услуги';
+
+  @override
+  String get pleaseEnterDescription => 'Пожалуйста, введите описание';
+
+  @override
+  String get contactInformation => 'Контактная информация';
+
+  @override
+  String get addressLabel => 'Адрес *';
+
+  @override
+  String get enterAddressHint => 'Введите адрес вашего бизнеса';
+
+  @override
+  String get pleaseEnterAddress => 'Пожалуйста, введите адрес';
+
+  @override
+  String get phoneLabel => 'Телефон *';
+
+  @override
+  String get pleaseEnterPhone => 'Пожалуйста, введите телефон';
+
+  @override
+  String get websiteLabel => 'Веб-сайт (необязательно)';
+
+  @override
+  String get imageLabel => 'Изображение';
+
+  @override
+  String get imageUrlLabel => 'URL изображения (необязательно)';
+
+  @override
+  String get publish => 'Опубликовать';
+
+  @override
+  String get favoritesEmpty => 'Избранное пусто';
+
+  @override
+  String get addToFavorites => 'Добавьте места в избранное';
+
+  @override
+  String get noPublishedBusinesses => 'У вас пока нет опубликованных бизнесов';
+
+  @override
+  String get recommendedForYou => 'Рекомендуем \nСпециально для вас';
+
+  @override
+  String get noRatings => 'Нет оценок';
+
+  @override
+  String get editProfile => 'Редактировать профиль';
+
+  @override
+  String get name => 'Имя';
+
+  @override
+  String get enterYourName => 'Введите ваше имя';
+
+  @override
+  String get enterYourEmail => 'Введите ваш email';
+
+  @override
+  String get save => 'Сохранить';
+
+  @override
+  String get nameRequired => 'Имя обязательно';
+
+  @override
+  String get failedToSave => 'Не удалось сохранить';
+
+  @override
+  String get reset => 'Сбросить';
+
+  @override
+  String get noResults => 'Нет результатов';
+
+  @override
+  String get passwordRecovery => 'Восстановление пароля';
+
+  @override
+  String get enterEmailForRecovery =>
+      'Введите ваш email для восстановления пароля';
+
+  @override
+  String get send => 'Отправить';
+
+  @override
+  String get placeDetails => 'Детали места';
+
+  @override
+  String get locationInformation => 'Информация о местоположении';
+
+  @override
+  String get notificationsEnabled => 'Уведомления включены';
+
+  @override
+  String get emailNotifications => 'Email уведомления';
+
+  @override
+  String get enable => 'Включить';
+
+  @override
+  String get reviews => 'Отзывы';
+
+  @override
+  String get information => 'Информация';
+
+  @override
+  String get order => 'Заказ';
+
+  @override
+  String get getFullCode => 'Получить полный код';
+
+  @override
+  String get continueShopping => 'Продолжить покупки';
+
+  @override
+  String get checkout => 'Оформить заказ';
+
+  @override
+  String get chargeBalance => '+ Пополнить баланс';
+
+  @override
+  String get all => 'Все';
+
+  @override
+  String get searchCountries => 'Поиск стран...';
+
+  @override
+  String get cvv => 'CVV';
+
+  @override
+  String get pleaseEnterValidPhone =>
+      'Пожалуйста, введите действительный номер телефона';
+
+  @override
+  String get pleaseEnterValidEmail =>
+      'Пожалуйста, введите действительный email адрес';
+
+  @override
+  String get phoneNumberMissing =>
+      'Номер телефона отсутствует. Пожалуйста, вернитесь назад и введите номер телефона снова.';
+
+  @override
+  String get enableNotifications => 'Включить уведомления';
+
+  @override
+  String get noReviews => 'Нет отзывов';
+
+  @override
+  String get reviewsWillAppearHere => 'Отзывы появятся здесь';
+
+  @override
+  String get placeInformation => 'Информация о месте';
+
+  @override
+  String get noSavedPlaces => 'Нет сохраненных мест';
+
+  @override
+  String get savedPlacesWillAppearHere =>
+      'Ваши сохраненные места появятся здесь';
+
+  @override
+  String get shippingInformation => 'Информация о доставке';
+
+  @override
+  String placedOn(String date) {
+    return 'Размещено $date';
+  }
+
+  @override
+  String get addedToCart => 'Добавлено в корзину';
+
+  @override
+  String get clickCheckoutToComplete =>
+      'Нажмите кнопку оформления заказа, чтобы завершить процесс покупки.';
+
+  @override
+  String get turnOnLocationServices =>
+      'Включите службы геолокации в настройках устройства, чтобы искать магазины по текущему местоположению. Вы все еще можете искать по стране/региону, городу или почтовому индексу.';
+
+  @override
+  String get locationServicesTurnedOff => 'Ваши службы геолокации отключены.';
+
+  @override
+  String get storePickupAvailability => 'Доступность самовывоза';
+
+  @override
+  String get yourCurrentBalance => 'Ваш текущий баланс';
+
+  @override
+  String get emptyWalletHistory => 'Пустая история кошелька';
+
+  @override
+  String get emptyWalletDescription =>
+      'История транзакций вашего кошелька появится здесь после первой транзакции.';
+
+  @override
+  String get ordered => 'Заказано';
+
+  @override
+  String get processing => 'Обработка';
+
+  @override
+  String get packed => 'Упаковано';
+
+  @override
+  String get shipped => 'Отправлено';
+
+  @override
+  String get delivered => 'Доставлено';
+
+  @override
+  String get canceled => 'Отменено';
+
+  @override
+  String basedOnReviews(int count) {
+    return 'На основе $count отзывов';
+  }
+
+  @override
+  String starRating(int count) {
+    return '$count звезд';
+  }
+
+  @override
+  String get failedToSendVerificationCode =>
+      'Не удалось отправить код подтверждения';
+
+  @override
+  String get invalidPhoneNumberFormat =>
+      'Неверный формат номера телефона. Пожалуйста, проверьте ваш номер.';
+
+  @override
+  String get tooManyVerificationAttempts =>
+      'Слишком много попыток подтверждения';
+
+  @override
+  String get tooManyAttemptsMessage =>
+      'Слишком много попыток подтверждения. Пожалуйста, подождите 1-2 часа перед повторной попыткой или попробуйте с другого устройства или сети.';
+
+  @override
+  String get smsQuotaExceeded => 'Превышена квота SMS';
+
+  @override
+  String get smsQuotaExceededMessage =>
+      'Превышена квота отправки SMS. Пожалуйста, свяжитесь со службой поддержки или попробуйте позже.';
+
+  @override
+  String get phoneNumberRequired => 'Номер телефона обязателен';
+
+  @override
+  String get verificationCodeSentToPhone => 'Код подтверждения отправлен!';
+
+  @override
+  String codeSentToPhoneMessage(String phoneNumber) {
+    return 'Код отправлен на: $phoneNumber\n\nПожалуйста, проверьте ваши SMS сообщения. Код должен прийти в течение нескольких секунд.';
+  }
+
+  @override
+  String get errorOccurred => 'Произошла ошибка. Пожалуйста, попробуйте снова.';
+
+  @override
+  String get failedToSaveUserData =>
+      'Не удалось сохранить вашу информацию. Пожалуйста, попробуйте позже.';
+
+  @override
+  String get unexpectedError =>
+      'Произошла непредвиденная ошибка. Пожалуйста, попробуйте снова или свяжитесь со службой поддержки, если проблема сохраняется.';
+
+  @override
+  String get translate => 'Перевести';
+
+  @override
+  String get translating => 'Перевод...';
+
+  @override
+  String get translationFailed => 'Ошибка перевода';
+
+  @override
+  String get originalText => 'Оригинальный текст';
+
+  @override
+  String get translatedText => 'Переведенный текст';
+
+  @override
+  String get showOriginal => 'Показать оригинал';
+
+  @override
+  String get verificationCodeExpired =>
+      'Код подтверждения истек. Пожалуйста, запросите новый.';
+
+  @override
+  String get verificationError =>
+      'Ошибка подтверждения. Пожалуйста, попробуйте снова.';
+
+  @override
+  String get emailNotVerifiedYet => 'Email еще не подтвержден';
+
+  @override
+  String emailVerificationInstructions(String email) {
+    return 'Пожалуйста, нажмите на ссылку подтверждения в письме, отправленном на $email, затем нажмите \"Проверить снова\".';
+  }
+
+  @override
+  String get failedToPickImage =>
+      'Не удалось выбрать изображение. Пожалуйста, попробуйте снова.';
 }

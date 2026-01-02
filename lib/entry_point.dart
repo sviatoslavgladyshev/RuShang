@@ -1,4 +1,3 @@
-import 'package:animations/animations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:shop/l10n/app_localizations.dart';
@@ -15,11 +14,12 @@ class EntryPoint extends StatefulWidget {
 }
 
 class _EntryPointState extends State<EntryPoint> {
-  final List _pages = const [
-    HomeScreen(),
-    DiscoverScreen(),
-    BookmarkScreen(),
-    ProfileScreen(),
+  // Use non-const list to allow state preservation
+  final List<Widget> _pages = [
+    const HomeScreen(),
+    const DiscoverScreen(),
+    const BookmarkScreen(),
+    const ProfileScreen(),
   ];
   int _currentIndex = 0;
 
@@ -46,9 +46,9 @@ class _EntryPointState extends State<EntryPoint> {
         leading: const SizedBox(),
         leadingWidth: 0,
         centerTitle: false,
-        title: Text(
+          title: Text(
           AccountTypeManager.isBusiness() 
-              ? 'Мой бизнес' 
+              ? AppLocalizations.of(context)!.myBusiness
               : AppLocalizations.of(context)!.appTitle,
           style: Theme.of(context).textTheme.titleLarge?.copyWith(
             fontWeight: FontWeight.bold,
@@ -81,17 +81,11 @@ class _EntryPointState extends State<EntryPoint> {
           ),
         ],
       ),
-      // body: _pages[_currentIndex],
-      body: PageTransitionSwitcher(
-        duration: defaultDuration,
-        transitionBuilder: (child, animation, secondAnimation) {
-          return FadeThroughTransition(
-            animation: animation,
-            secondaryAnimation: secondAnimation,
-            child: child,
-          );
-        },
-        child: _pages[_currentIndex],
+      // Use IndexedStack to keep all tabs in memory (cached)
+      // This prevents reloading when switching tabs
+      body: IndexedStack(
+        index: _currentIndex,
+        children: _pages,
       ),
       bottomNavigationBar: Stack(
         clipBehavior: Clip.none,
@@ -143,10 +137,10 @@ class _EntryPointState extends State<EntryPoint> {
                   label: AppLocalizations.of(context)!.home,
                 ),
                 BottomNavigationBarItem(
-                  icon: svgIcon("assets/icons/Category.svg"),
+                  icon: svgIcon("assets/icons/Search.svg"),
                   activeIcon:
-                      svgIcon("assets/icons/Category.svg", color: primaryColor),
-                  label: AppLocalizations.of(context)!.categories,
+                      svgIcon("assets/icons/Search.svg", color: primaryColor),
+                  label: AppLocalizations.of(context)!.search,
                 ),
                 // Empty item for center button space (only for business accounts)
                 if (AccountTypeManager.isBusiness())
@@ -158,8 +152,8 @@ class _EntryPointState extends State<EntryPoint> {
               icon: svgIcon("assets/icons/Bookmark.svg"),
               activeIcon:
                   svgIcon("assets/icons/Bookmark.svg", color: primaryColor),
-              label: AccountTypeManager.isBusiness() 
-                  ? 'Мои бизнесы' 
+                  label: AccountTypeManager.isBusiness() 
+                  ? AppLocalizations.of(context)!.myBusinesses
                   : AppLocalizations.of(context)!.favorites,
             ),
                 BottomNavigationBarItem(

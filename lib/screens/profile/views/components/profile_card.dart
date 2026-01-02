@@ -24,14 +24,25 @@ class ProfileCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    // Check if imageSrc is a valid URL or default placeholder
+    final bool hasValidImage = imageSrc.isNotEmpty && 
+        (imageSrc.startsWith('http://') || imageSrc.startsWith('https://'));
+    
     return ListTile(
       onTap: press,
       leading: CircleAvatar(
         radius: 28,
-        child: NetworkImageWithLoader(
-          imageSrc,
-          radius: 100,
-        ),
+        backgroundColor: Theme.of(context).colorScheme.surfaceVariant,
+        child: hasValidImage
+            ? NetworkImageWithLoader(
+                imageSrc,
+                radius: 100,
+              )
+            : const Icon(
+                Icons.person,
+                size: 28,
+                color: Colors.grey,
+              ),
       ),
       title: Row(
         children: [

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:shop/constants.dart';
+import 'package:shop/l10n/app_localizations.dart';
 
 class ProductReviewsScreen extends StatelessWidget {
   const ProductReviewsScreen({super.key});
@@ -8,7 +9,7 @@ class ProductReviewsScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text("Отзывы"),
+        title: Text(AppLocalizations.of(context)!.reviews),
       ),
       body: SafeArea(
         child: Center(
@@ -22,12 +23,12 @@ class ProductReviewsScreen extends StatelessWidget {
               ),
               const SizedBox(height: defaultPadding),
               Text(
-                "Нет отзывов",
+                AppLocalizations.of(context)!.noReviews,
                 style: Theme.of(context).textTheme.titleLarge,
               ),
               const SizedBox(height: defaultPadding / 2),
               Text(
-                "Отзывы появятся здесь",
+                AppLocalizations.of(context)!.reviewsWillAppearHere,
                 style: Theme.of(context).textTheme.bodyMedium,
                 textAlign: TextAlign.center,
               ),

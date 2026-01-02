@@ -17,13 +17,13 @@ class NotificationOptionsScreen extends StatelessWidget {
           child: Column(
             children: [
               SwitchListTile(
-                title: const Text("Уведомления включены"),
+                title: Text(AppLocalizations.of(context)!.notificationsEnabled),
                 value: true,
                 onChanged: (value) {},
               ),
               const Divider(),
               SwitchListTile(
-                title: const Text("Email уведомления"),
+                title: Text(AppLocalizations.of(context)!.emailNotifications),
                 value: false,
                 onChanged: (value) {},
               ),

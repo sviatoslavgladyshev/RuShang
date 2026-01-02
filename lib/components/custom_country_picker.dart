@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:shop/constants.dart';
+import 'package:shop/l10n/app_localizations.dart';
 
 class Country {
   final String name;
@@ -342,7 +343,7 @@ class _CustomCountryPickerState extends State<CustomCountryPicker> {
                       });
                     },
                     decoration: InputDecoration(
-                      hintText: 'Search countries...',
+                      hintText: AppLocalizations.of(context)!.searchCountries,
                       prefixIcon: const Icon(Icons.search),
                       border: OutlineInputBorder(
                         borderRadius: BorderRadius.circular(defaultBorderRadious),

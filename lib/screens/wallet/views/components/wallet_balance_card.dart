@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:shop/l10n/app_localizations.dart';
 
 import '../../../../constants.dart';
 
@@ -32,9 +33,9 @@ class WalletBalanceCard extends StatelessWidget {
               child: Column(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
-                  const Text(
-                    "Your current balance",
-                    style: TextStyle(
+                  Text(
+                    AppLocalizations.of(context)!.yourCurrentBalance,
+                    style: const TextStyle(
                         color: whileColor80,
                         fontWeight: FontWeight.w500,
                         fontSize: 12),
@@ -62,7 +63,7 @@ class WalletBalanceCard extends StatelessWidget {
                 ),
               ),
             ),
-            child: const Text("+ Charge Balance"),
+            child: Text(AppLocalizations.of(context)!.chargeBalance),
           )
         ],
       ),

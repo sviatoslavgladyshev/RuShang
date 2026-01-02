@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:shop/constants.dart';
+import 'package:shop/l10n/app_localizations.dart';
 
 class SizeGuideScreen extends StatefulWidget {
   const SizeGuideScreen({super.key});
@@ -13,15 +14,15 @@ class _SizeGuideScreenState extends State<SizeGuideScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text("Информация"),
+        title: Text(AppLocalizations.of(context)!.information),
       ),
       body: SafeArea(
         child: Padding(
           padding: const EdgeInsets.all(defaultPadding),
-          child: const Center(
+          child: Center(
             child: Text(
-              "Информация о месте",
-              style: TextStyle(fontSize: 18),
+              AppLocalizations.of(context)!.placeInformation,
+              style: const TextStyle(fontSize: 18),
             ),
           ),
         ),

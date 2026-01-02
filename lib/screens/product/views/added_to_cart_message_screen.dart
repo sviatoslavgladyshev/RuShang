@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:shop/constants.dart';
+import 'package:shop/l10n/app_localizations.dart';
 import 'package:shop/route/screen_export.dart';
 
 class AddedToCartMessageScreen extends StatelessWidget {
@@ -22,15 +23,15 @@ class AddedToCartMessageScreen extends StatelessWidget {
               ),
               const Spacer(flex: 2),
               Text(
-                "Added to cart",
+                AppLocalizations.of(context)!.addedToCart,
                 style: Theme.of(context)
                     .textTheme
                     .headlineSmall!
                     .copyWith(fontWeight: FontWeight.w500),
               ),
               const SizedBox(height: defaultPadding / 2),
-              const Text(
-                "Click the checkout button to complete the purchase process.",
+              Text(
+                AppLocalizations.of(context)!.clickCheckoutToComplete,
                 textAlign: TextAlign.center,
               ),
               const Spacer(flex: 2),
@@ -38,12 +39,12 @@ class AddedToCartMessageScreen extends StatelessWidget {
                 onPressed: () {
                   Navigator.pushNamed(context, entryPointScreenRoute);
                 },
-                child: const Text("Continue shopping"),
+                child: Text(AppLocalizations.of(context)!.continueShopping),
               ),
               const SizedBox(height: defaultPadding),
               ElevatedButton(
                 onPressed: () {},
-                child: const Text("Checkout"),
+                child: Text(AppLocalizations.of(context)!.checkout),
               ),
               const Spacer(),
             ],

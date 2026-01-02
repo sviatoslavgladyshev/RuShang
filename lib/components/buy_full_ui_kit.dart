@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:shop/l10n/app_localizations.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import '../constants.dart';
@@ -148,7 +149,7 @@ class _BuyFullKitState extends State<BuyFullKit> {
                                 buyLink();
                               },
                               // child: Text("Get full kit"),
-                              label: const Text("Get full code"),
+                              label: Text(AppLocalizations.of(context)!.getFullCode),
                               icon: SvgPicture.asset(
                                 "assets/icons/Bag.svg",
                                 colorFilter: const ColorFilter.mode(

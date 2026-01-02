@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:shop/components/business/business_card.dart';
+import 'package:shop/l10n/app_localizations.dart';
 import 'package:shop/models/product_model.dart';
 
 import '../../../../constants.dart';
@@ -19,7 +20,7 @@ class BestSellers extends StatelessWidget {
         Padding(
           padding: const EdgeInsets.all(defaultPadding),
           child: Text(
-            "Лучшие места",
+            AppLocalizations.of(context)!.bestPlaces,
             style: Theme.of(context).textTheme.titleSmall,
           ),
         ),

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:shop/l10n/app_localizations.dart';
 
 import '../../../constants.dart';
 import 'components/wallet_balance_card.dart';
@@ -10,7 +11,7 @@ class EmptyWalletScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text("Wallet"),
+        title: Text(AppLocalizations.of(context)!.wallet),
       ),
       body: SafeArea(
         child: Column(
@@ -31,14 +32,14 @@ class EmptyWalletScreen extends StatelessWidget {
             ),
             const Spacer(),
             Text(
-              "Empty wallet history",
+              AppLocalizations.of(context)!.emptyWalletHistory,
               style: Theme.of(context).textTheme.titleLarge,
             ),
-            const Padding(
-              padding: EdgeInsets.symmetric(
+            Padding(
+              padding: const EdgeInsets.symmetric(
                   horizontal: defaultPadding * 1.5, vertical: defaultPadding),
               child: Text(
-                "Customer network effects freemium. Advisor android paradigm shift product management. Customer disruptive crowdsource",
+                AppLocalizations.of(context)!.emptyWalletDescription,
                 textAlign: TextAlign.center,
               ),
             ),

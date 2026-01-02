@@ -113,5 +113,26 @@ class UserService {
       throw Exception('Failed to get user data: $e');
     }
   }
+
+  /// Update user's profile image URL
+  static Future<void> updateProfileImageUrl(String imageUrl) async {
+    try {
+      final user = _auth.currentUser;
+      
+      if (user == null) {
+        throw Exception('No authenticated user found');
+      }
+
+      await _firestore
+          .collection(_usersCollection)
+          .doc(user.uid)
+          .update({
+        'profileImageUrl': imageUrl,
+        'updatedAt': FieldValue.serverTimestamp(),
+      });
+    } catch (e) {
+      throw Exception('Failed to update profile image: $e');
+    }
+  }
 }
 

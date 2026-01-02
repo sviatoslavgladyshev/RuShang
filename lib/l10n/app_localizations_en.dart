@@ -39,7 +39,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get mostPopular => 'Most Popular';
 
   @override
-  String get allCategories => 'All Categories';
+  String get allCategories => 'All categories';
 
   @override
   String get entertainment => 'Entertainment';
@@ -52,6 +52,21 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get businesses => 'Businesses';
+
+  @override
+  String get shops => 'Shops';
+
+  @override
+  String get education => 'Education';
+
+  @override
+  String get health => 'Health';
+
+  @override
+  String get sports => 'Sports';
+
+  @override
+  String get beauty => 'Beauty';
 
   @override
   String get welcomeBack => 'Welcome back!';
@@ -361,4 +376,449 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get pleaseEnterCode => 'Please enter the verification code';
+
+  @override
+  String get verificationCodeSentTitle => 'Verification code sent!';
+
+  @override
+  String checkEmailForCode(String email) {
+    return 'Please check your email at $email for the 6-digit verification code.';
+  }
+
+  @override
+  String get checkSpamFolder =>
+      'If you don\'t receive it, check your spam folder.';
+
+  @override
+  String get rememberMe => 'Remember me';
+
+  @override
+  String get passwordsMatch => 'Passwords match';
+
+  @override
+  String get passwordsDoNotMatch => 'Passwords do not match';
+
+  @override
+  String get preferences => 'Preferences';
+
+  @override
+  String get selectLanguage => 'Select Language';
+
+  @override
+  String get cookiePreferences => 'Cookie Preferences';
+
+  @override
+  String get analytics => 'Analytics';
+
+  @override
+  String get analyticsDescription =>
+      'Analytics cookies help us improve our application by collecting and reporting info on how you use it. They collect information in a way that does not directly identify anyone.';
+
+  @override
+  String get personalizationDescription =>
+      'Personalization cookies collect information about your use of this app in order to display content and experience that are relevant to you.';
+
+  @override
+  String get marketing => 'Marketing';
+
+  @override
+  String get marketingDescription =>
+      'Marketing cookies collect information about your use of this and other apps to enable display ads and other marketing that is more relevant to you.';
+
+  @override
+  String get socialMediaCookies => 'Social media cookies';
+
+  @override
+  String get socialMediaCookiesDescription =>
+      'These cookies are set by a range of social media services that we have added to the site to enable you to share our content with your friends and networks.';
+
+  @override
+  String get myBusinesses => 'My Businesses';
+
+  @override
+  String get myBusiness => 'My Business';
+
+  @override
+  String get businessAccount => 'Business Account';
+
+  @override
+  String get visits => 'Visits';
+
+  @override
+  String get noResultsFound => 'No results found';
+
+  @override
+  String get newPlaces => 'New \nplaces';
+
+  @override
+  String get recommended => 'RECOMMENDED';
+
+  @override
+  String get russianCommunity => 'Russian \ncommunity';
+
+  @override
+  String get shanghai => 'Shanghai';
+
+  @override
+  String get community => 'COMMUNITY';
+
+  @override
+  String get category => 'Category';
+
+  @override
+  String get allLocations => 'All locations';
+
+  @override
+  String get sortBy => 'Sort by';
+
+  @override
+  String get noSort => 'No sort';
+
+  @override
+  String get sortByRating => 'By rating';
+
+  @override
+  String get sortByReviews => 'By number of reviews';
+
+  @override
+  String get sortByName => 'By name';
+
+  @override
+  String get applyFilters => 'Apply filters';
+
+  @override
+  String get filters => 'Filters';
+
+  @override
+  String get myPublishedBusinesses => 'My published businesses';
+
+  @override
+  String get businessPublishedSuccessfully =>
+      'Business published successfully!';
+
+  @override
+  String get publishBusiness => 'Publish Business';
+
+  @override
+  String get businessInformation => 'Business Information';
+
+  @override
+  String get businessNameLabel => 'Business Name *';
+
+  @override
+  String get enterBusinessNameHint => 'Enter your business name';
+
+  @override
+  String get pleaseEnterBusinessName => 'Please enter business name';
+
+  @override
+  String get pleaseSelectCategory => 'Please select a category';
+
+  @override
+  String get descriptionLabel => 'Description *';
+
+  @override
+  String get describeBusinessHint => 'Describe your business or services';
+
+  @override
+  String get pleaseEnterDescription => 'Please enter description';
+
+  @override
+  String get contactInformation => 'Contact Information';
+
+  @override
+  String get addressLabel => 'Address *';
+
+  @override
+  String get enterAddressHint => 'Enter your business address';
+
+  @override
+  String get pleaseEnterAddress => 'Please enter address';
+
+  @override
+  String get phoneLabel => 'Phone *';
+
+  @override
+  String get pleaseEnterPhone => 'Please enter phone';
+
+  @override
+  String get websiteLabel => 'Website (optional)';
+
+  @override
+  String get imageLabel => 'Image';
+
+  @override
+  String get imageUrlLabel => 'Image URL (optional)';
+
+  @override
+  String get publish => 'Publish';
+
+  @override
+  String get favoritesEmpty => 'Favorites empty';
+
+  @override
+  String get addToFavorites => 'Add places to favorites';
+
+  @override
+  String get noPublishedBusinesses =>
+      'You don\'t have any published businesses yet';
+
+  @override
+  String get recommendedForYou => 'Recommended \nSpecially for you';
+
+  @override
+  String get noRatings => 'No ratings';
+
+  @override
+  String get editProfile => 'Edit Profile';
+
+  @override
+  String get name => 'Name';
+
+  @override
+  String get enterYourName => 'Enter your name';
+
+  @override
+  String get enterYourEmail => 'Enter your email';
+
+  @override
+  String get save => 'Save';
+
+  @override
+  String get nameRequired => 'Name is required';
+
+  @override
+  String get failedToSave => 'Failed to save';
+
+  @override
+  String get reset => 'Reset';
+
+  @override
+  String get noResults => 'No results';
+
+  @override
+  String get passwordRecovery => 'Password Recovery';
+
+  @override
+  String get enterEmailForRecovery =>
+      'Enter your email to recover your password';
+
+  @override
+  String get send => 'Send';
+
+  @override
+  String get placeDetails => 'Place Details';
+
+  @override
+  String get locationInformation => 'Location Information';
+
+  @override
+  String get notificationsEnabled => 'Notifications Enabled';
+
+  @override
+  String get emailNotifications => 'Email Notifications';
+
+  @override
+  String get enable => 'Enable';
+
+  @override
+  String get reviews => 'Reviews';
+
+  @override
+  String get information => 'Information';
+
+  @override
+  String get order => 'Order';
+
+  @override
+  String get getFullCode => 'Get full code';
+
+  @override
+  String get continueShopping => 'Continue shopping';
+
+  @override
+  String get checkout => 'Checkout';
+
+  @override
+  String get chargeBalance => '+ Charge Balance';
+
+  @override
+  String get all => 'All';
+
+  @override
+  String get searchCountries => 'Search countries...';
+
+  @override
+  String get cvv => 'CVV';
+
+  @override
+  String get pleaseEnterValidPhone => 'Please enter a valid phone number';
+
+  @override
+  String get pleaseEnterValidEmail => 'Please enter a valid email address';
+
+  @override
+  String get phoneNumberMissing =>
+      'Phone number is missing. Please go back and enter your phone number again.';
+
+  @override
+  String get enableNotifications => 'Enable Notifications';
+
+  @override
+  String get noReviews => 'No reviews';
+
+  @override
+  String get reviewsWillAppearHere => 'Reviews will appear here';
+
+  @override
+  String get placeInformation => 'Place Information';
+
+  @override
+  String get noSavedPlaces => 'No saved places';
+
+  @override
+  String get savedPlacesWillAppearHere => 'Your saved places will appear here';
+
+  @override
+  String get shippingInformation => 'Shipping Information';
+
+  @override
+  String placedOn(String date) {
+    return 'Placed on $date';
+  }
+
+  @override
+  String get addedToCart => 'Added to cart';
+
+  @override
+  String get clickCheckoutToComplete =>
+      'Click the checkout button to complete the purchase process.';
+
+  @override
+  String get turnOnLocationServices =>
+      'Turn on Location Services in your device Settings to search for stores by current location. You can still search by Country/Region, City or Zip Code.';
+
+  @override
+  String get locationServicesTurnedOff =>
+      'Your Location Services are turned off.';
+
+  @override
+  String get storePickupAvailability => 'Store Pickup Availability';
+
+  @override
+  String get yourCurrentBalance => 'Your current balance';
+
+  @override
+  String get emptyWalletHistory => 'Empty wallet history';
+
+  @override
+  String get emptyWalletDescription =>
+      'Your wallet transaction history will appear here once you make your first transaction.';
+
+  @override
+  String get ordered => 'Ordered';
+
+  @override
+  String get processing => 'Processing';
+
+  @override
+  String get packed => 'Packed';
+
+  @override
+  String get shipped => 'Shipped';
+
+  @override
+  String get delivered => 'Delivered';
+
+  @override
+  String get canceled => 'Canceled';
+
+  @override
+  String basedOnReviews(int count) {
+    return 'Based on $count Reviews';
+  }
+
+  @override
+  String starRating(int count) {
+    return '$count Star';
+  }
+
+  @override
+  String get failedToSendVerificationCode => 'Failed to send verification code';
+
+  @override
+  String get invalidPhoneNumberFormat =>
+      'Invalid phone number format. Please check your number.';
+
+  @override
+  String get tooManyVerificationAttempts => 'Too many verification attempts';
+
+  @override
+  String get tooManyAttemptsMessage =>
+      'Too many verification attempts have been made. Please wait 1-2 hours before trying again, or try from a different device or network.';
+
+  @override
+  String get smsQuotaExceeded => 'SMS quota exceeded';
+
+  @override
+  String get smsQuotaExceededMessage =>
+      'The SMS sending quota has been exceeded. Please contact support or try again later.';
+
+  @override
+  String get phoneNumberRequired => 'Phone number is required';
+
+  @override
+  String get verificationCodeSentToPhone => 'Verification code sent!';
+
+  @override
+  String codeSentToPhoneMessage(String phoneNumber) {
+    return 'Code sent to: $phoneNumber\n\nPlease check your SMS messages. The code should arrive within a few seconds.';
+  }
+
+  @override
+  String get errorOccurred => 'An error occurred. Please try again.';
+
+  @override
+  String get failedToSaveUserData =>
+      'Unable to save your information. Please try again later.';
+
+  @override
+  String get unexpectedError =>
+      'An unexpected error occurred. Please try again or contact support if the problem persists.';
+
+  @override
+  String get translate => 'Translate';
+
+  @override
+  String get translating => 'Translating...';
+
+  @override
+  String get translationFailed => 'Translation failed';
+
+  @override
+  String get originalText => 'Original text';
+
+  @override
+  String get translatedText => 'Translated text';
+
+  @override
+  String get showOriginal => 'Show original';
+
+  @override
+  String get verificationCodeExpired =>
+      'Verification code has expired. Please request a new one.';
+
+  @override
+  String get verificationError => 'Verification error. Please try again.';
+
+  @override
+  String get emailNotVerifiedYet => 'Email not verified yet';
+
+  @override
+  String emailVerificationInstructions(String email) {
+    return 'Please click the verification link in the email sent to $email, then tap \"Check Again\".';
+  }
+
+  @override
+  String get failedToPickImage => 'Unable to select image. Please try again.';
 }

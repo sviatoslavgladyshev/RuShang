@@ -66,7 +66,7 @@ class _SearchScreenState extends State<SearchScreen> {
                     : _searchResults.isEmpty
                         ? Center(
                             child: Text(
-                              "Ничего не найдено",
+                              AppLocalizations.of(context)!.noResultsFound,
                               style: Theme.of(context).textTheme.bodyLarge,
                               textAlign: TextAlign.center,
                             ),

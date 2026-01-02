@@ -4,6 +4,7 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:shop/components/custom_country_picker.dart';
 import 'package:shop/l10n/app_localizations.dart';
 import 'package:shop/utils/phone_formatter.dart';
+import 'package:shop/route/route_constants.dart';
 
 import '../../../../constants.dart';
 
@@ -26,6 +27,8 @@ class _LogInFormState extends State<LogInForm> {
   final TextEditingController _passwordController = TextEditingController();
   final FocusNode _contactFocusNode = FocusNode();
   final GlobalKey _contactFieldKey = GlobalKey();
+  bool _obscurePassword = true;
+  bool _rememberMe = false;
 
   String get contactValue => _contactController.text.trim();
   
@@ -280,7 +283,7 @@ class _LogInFormState extends State<LogInForm> {
             key: const ValueKey('password_field'),
             controller: _passwordController,
             validator: passwordValidator(context),
-            obscureText: true,
+            obscureText: _obscurePassword,
             decoration: InputDecoration(
               hintText: l10n?.password,
               enabledBorder: OutlineInputBorder(
@@ -317,7 +320,50 @@ class _LogInFormState extends State<LogInForm> {
                       BlendMode.srcIn),
                 ),
               ),
+              suffixIcon: IconButton(
+                icon: Icon(
+                  _obscurePassword ? Icons.visibility : Icons.visibility_off,
+                ),
+                onPressed: () {
+                  setState(() {
+                    _obscurePassword = !_obscurePassword;
+                  });
+                },
+              ),
             ),
+          ),
+          const SizedBox(height: defaultPadding / 2),
+          // Remember me and Forgot password row
+          Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              Row(
+                children: [
+                  Checkbox(
+                    value: _rememberMe,
+                    onChanged: (value) {
+                      setState(() {
+                        _rememberMe = value ?? false;
+                      });
+                    },
+                    materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                  ),
+                  Text(
+                    l10n?.rememberMe ?? 'Remember me',
+                    style: Theme.of(context).textTheme.bodySmall,
+                  ),
+                ],
+              ),
+              TextButton(
+                onPressed: () {
+                  Navigator.pushNamed(context, passwordRecoveryScreenRoute);
+                },
+                child: Text(
+                  l10n?.forgotPassword ?? 'Forgot password?',
+                  style: Theme.of(context).textTheme.bodySmall,
+                ),
+              ),
+            ],
           ),
         ],
       ),

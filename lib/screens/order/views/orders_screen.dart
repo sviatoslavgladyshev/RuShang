@@ -9,7 +9,7 @@ class OrdersScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text("Мои места"),
+        title: Text(AppLocalizations.of(context)!.myPlaces),
       ),
       body: SafeArea(
         child: Center(
@@ -23,12 +23,12 @@ class OrdersScreen extends StatelessWidget {
               ),
               const SizedBox(height: defaultPadding),
               Text(
-                "Нет сохраненных мест",
+                AppLocalizations.of(context)!.noSavedPlaces,
                 style: Theme.of(context).textTheme.titleLarge,
               ),
               const SizedBox(height: defaultPadding / 2),
               Text(
-                "Ваши сохраненные места появятся здесь",
+                AppLocalizations.of(context)!.savedPlacesWillAppearHere,
                 style: Theme.of(context).textTheme.bodyMedium,
                 textAlign: TextAlign.center,
               ),

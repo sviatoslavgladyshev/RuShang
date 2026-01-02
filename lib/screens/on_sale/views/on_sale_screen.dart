@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:shop/constants.dart';
 import 'package:shop/components/business/business_card.dart';
+import 'package:shop/l10n/app_localizations.dart';
 import 'package:shop/models/product_model.dart';
 
 class OnSaleScreen extends StatelessWidget {
@@ -10,7 +11,7 @@ class OnSaleScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text("Рекомендуемые места"),
+        title: Text(AppLocalizations.of(context)!.recommendedPlaces),
       ),
       body: SafeArea(
         child: Padding(

@@ -18,6 +18,11 @@
   "restaurants": "餐厅",
   "services": "服务",
   "businesses": "商业",
+  "shops": "商店",
+  "education": "教育",
+  "health": "健康",
+  "sports": "体育",
+  "beauty": "美容",
   "welcomeBack": "欢迎回来！",
   "loginDescription": "使用您注册时输入的数据登录。",
   "forgotPassword": "忘记密码？",
@@ -148,6 +153,198 @@
   "back": "返回",
   "invalidVerificationCode": "验证码无效",
   "codeExpired": "验证码已过期",
-  "pleaseEnterCode": "请输入验证码"
+  "pleaseEnterCode": "请输入验证码",
+  "verificationCodeSentTitle": "验证码已发送！",
+  "checkEmailForCode": "请检查您的电子邮件 {email} 以获取6位验证码。",
+  "@checkEmailForCode": {
+    "description": "检查电子邮件验证码的消息",
+    "placeholders": {
+      "email": {
+        "type": "String"
+      }
+    }
+  },
+  "checkSpamFolder": "如果您没有收到，请检查您的垃圾邮件文件夹。",
+  "rememberMe": "记住我",
+  "passwordsMatch": "密码匹配",
+  "passwordsDoNotMatch": "密码不匹配",
+  "preferences": "偏好设置",
+  "selectLanguage": "选择语言",
+  "cookiePreferences": "Cookie 偏好设置",
+  "analytics": "分析",
+  "analyticsDescription": "分析 Cookie 通过收集和报告您如何使用应用程序的信息来帮助我们改进应用程序。它们以不直接识别任何人的方式收集信息。",
+  "personalization": "个性化",
+  "personalizationDescription": "个性化 Cookie 收集有关您使用此应用程序的信息，以便显示与您相关的内容和体验。",
+  "marketing": "营销",
+  "marketingDescription": "营销 Cookie 收集有关您使用此应用程序和其他应用程序的信息，以启用与您更相关的展示广告和其他营销。",
+  "socialMediaCookies": "社交媒体 Cookie",
+  "socialMediaCookiesDescription": "这些 Cookie 由我们添加到网站的一系列社交媒体服务设置，使您能够与朋友和网络分享我们的内容。",
+  "myBusinesses": "我的企业",
+  "myBusiness": "我的企业",
+  "businessAccount": "企业账户",
+  "account": "账户",
+  "visits": "访问",
+  "noResultsFound": "未找到结果",
+  "newPlaces": "新 \n地点",
+  "recommended": "推荐",
+  "russianCommunity": "俄罗斯 \n社区",
+  "shanghai": "上海",
+  "community": "社区",
+  "category": "类别",
+  "allCategories": "所有类别",
+  "allLocations": "所有位置",
+  "sortBy": "排序",
+  "noSort": "不排序",
+  "sortByRating": "按评分",
+  "sortByReviews": "按评论数",
+  "sortByName": "按名称",
+  "applyFilters": "应用筛选",
+  "filters": "筛选",
+  "myPublishedBusinesses": "我发布的企业",
+  "businessPublishedSuccessfully": "企业发布成功！",
+  "publishBusiness": "发布企业",
+  "businessInformation": "企业信息",
+  "businessNameLabel": "企业名称 *",
+  "enterBusinessNameHint": "请输入您的企业名称",
+  "pleaseEnterBusinessName": "请输入企业名称",
+  "pleaseSelectCategory": "请选择类别",
+  "descriptionLabel": "描述 *",
+  "describeBusinessHint": "描述您的企业或服务",
+  "pleaseEnterDescription": "请输入描述",
+  "contactInformation": "联系信息",
+  "addressLabel": "地址 *",
+  "enterAddressHint": "请输入您的企业地址",
+  "pleaseEnterAddress": "请输入地址",
+  "phoneLabel": "电话 *",
+  "pleaseEnterPhone": "请输入电话",
+  "websiteLabel": "网站（可选）",
+  "imageLabel": "图片",
+  "imageUrlLabel": "图片URL（可选）",
+  "publish": "发布",
+  "favoritesEmpty": "收藏为空",
+  "addToFavorites": "将地点添加到收藏",
+  "noPublishedBusinesses": "您还没有发布任何企业",
+  "recommendedForYou": "推荐 \n特别为您",
+  "noRatings": "暂无评分",
+  "editProfile": "编辑个人资料",
+  "name": "姓名",
+  "enterYourName": "请输入您的姓名",
+  "enterYourEmail": "请输入您的电子邮件",
+  "save": "保存",
+  "nameRequired": "姓名是必填项",
+  "failedToSave": "保存失败",
+  "reset": "重置",
+  "noResults": "无结果",
+  "passwordRecovery": "密码恢复",
+  "enterEmailForRecovery": "请输入您的电子邮件以恢复密码",
+  "send": "发送",
+  "placeDetails": "地点详情",
+  "locationInformation": "位置信息",
+  "wallet": "钱包",
+  "notificationsEnabled": "通知已启用",
+  "emailNotifications": "电子邮件通知",
+  "enable": "启用",
+  "reviews": "评论",
+  "information": "信息",
+  "order": "订单",
+  "getFullCode": "获取完整代码",
+  "settings": "设置",
+  "continueShopping": "继续购物",
+  "checkout": "结账",
+  "chargeBalance": "+ 充值余额",
+  "all": "全部",
+  "searchCountries": "搜索国家...",
+  "cvv": "CVV",
+  "pleaseEnterValidPhone": "请输入有效的电话号码",
+  "pleaseEnterValidEmail": "请输入有效的电子邮件地址",
+  "phoneNumberMissing": "缺少电话号码。请返回并重新输入您的电话号码。",
+  "enableNotifications": "启用通知",
+  "noReviews": "暂无评论",
+  "reviewsWillAppearHere": "评论将显示在这里",
+  "placeInformation": "地点信息",
+  "noSavedPlaces": "没有保存的地点",
+  "savedPlacesWillAppearHere": "您保存的地点将显示在这里",
+  "shippingInformation": "配送信息",
+  "placedOn": "下单日期 {date}",
+  "@placedOn": {
+    "description": "订单下单日期",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "addedToCart": "已添加到购物车",
+  "clickCheckoutToComplete": "点击结账按钮以完成购买过程。",
+  "turnOnLocationServices": "在设备设置中打开定位服务，以便按当前位置搜索商店。您仍然可以按国家/地区、城市或邮政编码搜索。",
+  "locationServicesTurnedOff": "您的定位服务已关闭。",
+  "storePickupAvailability": "商店取货可用性",
+  "yourCurrentBalance": "您当前的余额",
+  "emptyWalletHistory": "空钱包历史",
+  "emptyWalletDescription": "您的钱包交易历史将在您进行第一笔交易后显示在这里。",
+  "ordered": "已下单",
+  "processing": "处理中",
+  "packed": "已打包",
+  "shipped": "已发货",
+  "delivered": "已送达",
+  "canceled": "已取消",
+  "basedOnReviews": "基于 {count} 条评论",
+  "@basedOnReviews": {
+    "description": "评论数量文本",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "starRating": "{count} 星",
+  "@starRating": {
+    "description": "星级评分文本",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "failedToSendVerificationCode": "发送验证码失败",
+  "invalidPhoneNumberFormat": "电话号码格式无效。请检查您的号码。",
+  "tooManyVerificationAttempts": "验证尝试过多",
+  "tooManyAttemptsMessage": "验证尝试次数过多。请等待1-2小时后再试，或尝试使用其他设备或网络。",
+  "smsQuotaExceeded": "SMS配额已超出",
+  "smsQuotaExceededMessage": "SMS发送配额已超出。请联系支持或稍后再试。",
+  "phoneNumberRequired": "需要电话号码",
+  "invalidVerificationCode": "验证码无效",
+  "verificationCodeSentToPhone": "验证码已发送！",
+  "codeSentToPhoneMessage": "代码已发送至：{phoneNumber}\n\n请检查您的短信。代码应在几秒钟内到达。",
+  "@codeSentToPhoneMessage": {
+    "description": "验证码发送到手机时显示的消息",
+    "placeholders": {
+      "phoneNumber": {
+        "type": "String"
+      }
+    }
+  },
+  "errorOccurred": "发生错误。请重试。",
+  "failedToSaveUserData": "无法保存您的信息。请稍后再试。",
+  "unexpectedError": "发生意外错误。请重试，如果问题仍然存在，请联系支持。",
+  "translate": "翻译",
+  "translating": "翻译中...",
+  "translationFailed": "翻译失败",
+  "originalText": "原文",
+  "translatedText": "翻译文本",
+  "showOriginal": "显示原文",
+  "verificationCodeExpired": "验证码已过期。请申请新的验证码。",
+  "verificationError": "验证错误。请重试。",
+  "emailNotVerifiedYet": "电子邮件尚未验证",
+  "emailVerificationInstructions": "请点击发送至 {email} 的电子邮件中的验证链接，然后点击\"再次检查\"。",
+  "@emailVerificationInstructions": {
+    "description": "电子邮件验证说明",
+    "placeholders": {
+      "email": {
+        "type": "String"
+      }
+    }
+  },
+  "failedToPickImage": "无法选择图像。请重试。"
 }
 

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:shop/l10n/app_localizations.dart';
 import 'package:shop/theme/input_decoration_theme.dart';
 
 class SearchForm extends StatelessWidget {
@@ -38,7 +39,7 @@ class SearchForm extends StatelessWidget {
         validator: validator,
         textInputAction: TextInputAction.search,
         decoration: InputDecoration(
-          hintText: "Найти место...",
+          hintText: AppLocalizations.of(context)?.findPlace ?? "Find something...",
           filled: false,
           border: secodaryOutlineInputBorder(context),
           enabledBorder: secodaryOutlineInputBorder(context),
