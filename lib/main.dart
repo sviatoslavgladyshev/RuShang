@@ -8,12 +8,20 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:shop/firebase_options.dart';
 import 'package:shop/services/user_service.dart';
+import 'package:shop/utils/translation_service.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await Firebase.initializeApp(
     options: DefaultFirebaseOptions.currentPlatform,
   );
+
+  const apiKey =
+      String.fromEnvironment('GOOGLE_TRANSLATE_API_KEY', defaultValue: '');
+  if (apiKey.isNotEmpty) {
+    TranslationService.setApiKey(apiKey);
+  }
+
   runApp(const MyApp());
 }
 
@@ -33,22 +41,15 @@ class _MyAppState extends State<MyApp> {
   Locale get locale => _locale;
 
   void setLocale(Locale locale) {
-    setState(() {
-      _locale = locale;
-    });
+    setState(() => _locale = locale);
     _saveLocale(locale);
-    // Also save to Firestore if user is logged in
     _updateLanguageInFirestore(locale.languageCode);
   }
 
   Future<void> _updateLanguageInFirestore(String languageCode) async {
     try {
-      // Only update if user is authenticated
       await UserService.updateUserLanguage(languageCode);
-    } catch (e) {
-      // Silently fail if user is not authenticated or update fails
-      // This is expected during onboarding or when not logged in
-    }
+    } catch (_) {}
   }
 
   Locale _getDeviceLocale() {
@@ -56,31 +57,23 @@ class _MyAppState extends State<MyApp> {
     final supportedLanguageCodes = AppLocalizations.supportedLocales
         .map((locale) => locale.languageCode)
         .toList();
-    
-    // Check if device locale is supported
+
     if (supportedLanguageCodes.contains(deviceLocale.languageCode)) {
       return Locale(deviceLocale.languageCode);
     }
-    
-    // Fallback to English if device locale is not supported
+
     return const Locale('en');
   }
 
   Future<void> _loadLocale() async {
     final prefs = await SharedPreferences.getInstance();
     final languageCode = prefs.getString('language_code');
-    
+
     if (languageCode != null) {
-      // Use saved preference if it exists
-      setState(() {
-        _locale = Locale(languageCode);
-      });
+      setState(() => _locale = Locale(languageCode));
     } else {
-      // Use device locale if no preference is saved
       final deviceLocale = _getDeviceLocale();
-      setState(() {
-        _locale = deviceLocale;
-      });
+      setState(() => _locale = deviceLocale);
     }
   }
 
@@ -92,9 +85,7 @@ class _MyAppState extends State<MyApp> {
   @override
   void initState() {
     super.initState();
-    // Initialize with device locale immediately (synchronously)
     _locale = _getDeviceLocale();
-    // Then load saved preference if it exists (asynchronously)
     _loadLocale();
   }
 

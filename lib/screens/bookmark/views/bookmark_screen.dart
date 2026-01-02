@@ -5,6 +5,7 @@ import 'package:shop/models/product_model.dart';
 import 'package:shop/route/route_constants.dart';
 import 'package:shop/utils/account_type_manager.dart';
 import 'package:shop/utils/business_storage.dart';
+import 'package:shop/services/business_service.dart';
 
 import '../../../constants.dart';
 
@@ -19,6 +20,33 @@ class _BookmarkScreenState extends State<BookmarkScreen> {
   String? _selectedCategory;
   String? _selectedLocation;
   String? _sortBy;
+  List<BusinessModel> _firebaseBusinesses = [];
+  bool _isLoading = true;
+
+  @override
+  void initState() {
+    super.initState();
+    _loadBusinesses();
+  }
+
+  Future<void> _loadBusinesses() async {
+    try {
+      final businesses = await BusinessService.getBusinesses(limit: 50);
+      if (mounted) {
+        setState(() {
+          _firebaseBusinesses = businesses;
+          _isLoading = false;
+        });
+      }
+    } catch (e) {
+      print('Error loading businesses: $e');
+      if (mounted) {
+        setState(() {
+          _isLoading = false;
+        });
+      }
+    }
+  }
 
   List<BusinessModel> get _allBusinesses {
     if (AccountTypeManager.isBusiness()) {
@@ -29,9 +57,7 @@ class _BookmarkScreenState extends State<BookmarkScreen> {
       
       final allBusinesses = [
         ...BusinessStorage.getPublishedBusinesses(),
-        ...demoPopularBusinesses,
-        ...demoFeaturedBusinesses,
-        ...demoRecommendedBusinesses,
+        ..._firebaseBusinesses,
       ];
       
       // Remove duplicates (in case a published business matches a demo one)
@@ -44,12 +70,8 @@ class _BookmarkScreenState extends State<BookmarkScreen> {
         return true;
       }).toList();
     } else {
-      // For individual accounts, show all businesses
-      return [
-        ...demoPopularBusinesses,
-        ...demoFeaturedBusinesses,
-        ...demoRecommendedBusinesses,
-      ];
+      // For individual accounts, show all businesses from Firebase
+      return _firebaseBusinesses;
     }
   }
 
@@ -472,18 +494,19 @@ class _BookmarkScreenState extends State<BookmarkScreen> {
 
   List<BusinessModel> get _otherBusinesses {
     final myBusinessTitles = _myBusinesses.map((b) => b.title).toSet();
-    final allBusinesses = [
-      ...demoPopularBusinesses,
-      ...demoFeaturedBusinesses,
-      ...demoRecommendedBusinesses,
-    ];
-    return allBusinesses
+    return _firebaseBusinesses
         .where((b) => !myBusinessTitles.contains(b.title))
         .toList();
   }
 
   @override
   Widget build(BuildContext context) {
+    if (_isLoading) {
+      return const Scaffold(
+        body: Center(child: CircularProgressIndicator()),
+      );
+    }
+
     final filtered = _filteredBusinesses;
     final myBusinesses = AccountTypeManager.isBusiness() 
         ? _filteredMyBusinesses 

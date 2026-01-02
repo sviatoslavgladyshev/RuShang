@@ -1,5 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:shop/entry_point.dart';
+import 'package:shop/screens/messages/views/conversations_screen.dart';
+import 'package:shop/screens/offers/views/create_offer_screen.dart';
+import 'package:shop/screens/offers/views/my_offers_screen.dart';
 
 import 'screen_export.dart';
 import 'custom_page_route.dart';
@@ -376,6 +379,21 @@ Route<dynamic> generateRoute(RouteSettings settings) {
     case myBusinessesScreenRoute:
       return createCustomPageRoute(
         child: const MyBusinessesScreen(),
+        settings: settings,
+      );
+    case myOffersScreenRoute:
+      return createCustomPageRoute(
+        child: const MyOffersScreen(),
+        settings: settings,
+      );
+    case createOfferScreenRoute:
+      return createCustomPageRoute(
+        child: const CreateOfferScreen(),
+        settings: settings,
+      );
+    case conversationsScreenRoute:
+      return createCustomPageRoute(
+        child: const ConversationsScreen(),
         settings: settings,
       );
     default:

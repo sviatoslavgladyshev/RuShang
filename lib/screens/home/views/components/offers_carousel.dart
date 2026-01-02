@@ -7,6 +7,8 @@ import 'package:shop/components/Banner/M/banner_m_style_3.dart';
 import 'package:shop/components/Banner/M/banner_m_style_4.dart';
 import 'package:shop/components/dot_indicators.dart';
 import 'package:shop/l10n/app_localizations.dart';
+import 'package:shop/models/offer_model.dart';
+import 'package:shop/services/offer_service.dart';
 
 import '../../../../constants.dart';
 
@@ -24,46 +26,79 @@ class _OffersCarouselState extends State<OffersCarousel> {
   late PageController _pageController;
   Timer? _timer;
   List<Widget> _offers = [];
+  List<OfferModel> _offerModels = [];
+  bool _isLoading = true;
 
-  // Offers List - will be built in build method to access localization
-  List<Widget> _buildOffers(BuildContext context) {
-    final localizations = AppLocalizations.of(context)!;
-    return [
-      BannerMStyle1(
-        image: "https://images.unsplash.com/photo-1555396273-367ea4eb4db5?w=800&q=80",
+  // Build offers widgets from Firebase data
+  List<Widget> _buildOffersFromData(List<OfferModel> offers) {
+    return offers.map((offer) {
+      switch (offer.style) {
+        case 'style1':
+          return BannerMStyle1(
+            image: offer.image,
+            press: () {},
+          );
+        case 'style2':
+          return BannerMStyle2(
+            image: offer.image,
+            discountParcent: offer.discountPercent ?? 0,
         press: () {},
-      ),
-      BannerMStyle2(
-        image: "https://images.unsplash.com/photo-1470229722913-7c0e2dbbafd3?w=800&q=80",
-        discountParcent: 50,
+          );
+        case 'style3':
+          return BannerMStyle3(
+            image: offer.image,
+            discountParcent: offer.discountPercent ?? 0,
         press: () {},
-      ),
-      BannerMStyle3(
-        image: "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=800&q=80",
-        discountParcent: 50,
+          );
+        case 'style4':
+          return BannerMStyle4(
+            image: offer.image,
+            discountParcent: offer.discountPercent ?? 0,
         press: () {},
-      ),
-      BannerMStyle4(
-        image: "https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=800&q=80",
-        discountParcent: 80,
+          );
+        default:
+          return BannerMStyle1(
+            image: offer.image,
         press: () {},
-      ),
-    ];
+          );
+      }
+    }).toList();
+  }
+
+  Future<void> _loadOffers() async {
+    try {
+      final offers = await OfferService.getOffers();
+      if (mounted) {
+        setState(() {
+          _offerModels = offers;
+          _offers = _buildOffersFromData(offers);
+          _isLoading = false;
+          if (_offers.isNotEmpty) {
+            _startAutoScroll();
+          }
+        });
+      }
+    } catch (e) {
+      print('Error loading offers: $e');
+      if (mounted) {
+        setState(() {
+          _isLoading = false;
+        });
+      }
+    }
   }
 
   @override
   void initState() {
     super.initState();
     _pageController = PageController(initialPage: 0);
+    _loadOffers();
   }
 
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
-    if (_offers.isEmpty) {
-      _offers = _buildOffers(context);
-      _startAutoScroll();
-    }
+    // Offers are loaded in initState now
   }
 
   void _startAutoScroll() {
@@ -92,6 +127,17 @@ class _OffersCarouselState extends State<OffersCarousel> {
 
   @override
   Widget build(BuildContext context) {
+    if (_isLoading) {
+      return AspectRatio(
+        aspectRatio: 1.87,
+        child: const Center(child: CircularProgressIndicator()),
+      );
+    }
+
+    if (_offers.isEmpty) {
+      return const SizedBox.shrink();
+    }
+
     return AspectRatio(
       aspectRatio: 1.87,
       child: Stack(

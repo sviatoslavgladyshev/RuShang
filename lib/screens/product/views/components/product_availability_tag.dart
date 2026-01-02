@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:shop/l10n/app_localizations.dart';
 
 import '../../../../constants.dart';
 
@@ -12,6 +13,7 @@ class ProductAvailabilityTag extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
     return Container(
       padding: const EdgeInsets.all(defaultPadding / 2),
       decoration: BoxDecoration(
@@ -21,7 +23,7 @@ class ProductAvailabilityTag extends StatelessWidget {
         ),
       ),
       child: Text(
-        isAvailable ? "Available in stock" : "Currently unavailable",
+        isAvailable ? l10n.availableInStock : l10n.currentlyUnavailable,
         style: Theme.of(context)
             .textTheme
             .labelSmall!

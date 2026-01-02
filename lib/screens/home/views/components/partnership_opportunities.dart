@@ -4,29 +4,66 @@ import 'package:shop/constants.dart';
 import 'package:shop/models/product_model.dart';
 import 'package:shop/route/route_constants.dart';
 import 'package:shop/utils/business_storage.dart';
+import 'package:shop/services/business_service.dart';
 
-class PartnershipOpportunities extends StatelessWidget {
+class PartnershipOpportunities extends StatefulWidget {
   const PartnershipOpportunities({super.key});
 
   @override
-  Widget build(BuildContext context) {
-    // Get all businesses except the ones published by this business
+  State<PartnershipOpportunities> createState() => _PartnershipOpportunitiesState();
+}
+
+class _PartnershipOpportunitiesState extends State<PartnershipOpportunities> {
+  List<BusinessModel> _businesses = [];
+  bool _isLoading = true;
+
+  @override
+  void initState() {
+    super.initState();
+    _loadBusinesses();
+  }
+
+  Future<void> _loadBusinesses() async {
+    try {
+      // Get all businesses from Firebase
+      final allBusinesses = await BusinessService.getBusinesses(limit: 20);
+      
+      // Get my businesses to filter out
     final myBusinessTitles = BusinessStorage.getPublishedBusinesses()
         .map((b) => b.title)
         .toSet();
-    
-    final allBusinesses = [
-      ...demoPopularBusinesses,
-      ...demoFeaturedBusinesses,
-      ...demoRecommendedBusinesses,
-    ];
     
     // Filter out own businesses
     final otherBusinesses = allBusinesses
         .where((b) => !myBusinessTitles.contains(b.title))
         .toList();
     
-    if (otherBusinesses.isEmpty) {
+      if (mounted) {
+        setState(() {
+          _businesses = otherBusinesses;
+          _isLoading = false;
+        });
+      }
+    } catch (e) {
+      print('Error loading businesses: $e');
+      if (mounted) {
+        setState(() {
+          _isLoading = false;
+        });
+      }
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    if (_isLoading) {
+      return const SizedBox(
+        height: 220,
+        child: Center(child: CircularProgressIndicator()),
+      );
+    }
+
+    if (_businesses.isEmpty) {
       return const SizedBox.shrink();
     }
     
@@ -44,18 +81,18 @@ class PartnershipOpportunities extends StatelessWidget {
           height: 220,
           child: ListView.builder(
             scrollDirection: Axis.horizontal,
-            itemCount: otherBusinesses.length,
+            itemCount: _businesses.length,
             itemBuilder: (context, index) => Padding(
               padding: EdgeInsets.only(
                 left: defaultPadding,
-                right: index == otherBusinesses.length - 1 ? defaultPadding : 0,
+                right: index == _businesses.length - 1 ? defaultPadding : 0,
               ),
               child: BusinessCard(
-                image: otherBusinesses[index].image,
-                category: otherBusinesses[index].category,
-                title: otherBusinesses[index].title,
-                rating: otherBusinesses[index].rating,
-                reviewCount: otherBusinesses[index].reviewCount,
+                image: _businesses[index].image,
+                category: _businesses[index].category,
+                title: _businesses[index].title,
+                rating: _businesses[index].rating,
+                reviewCount: _businesses[index].reviewCount,
                 press: () {
                   Navigator.pushNamed(context, productDetailsScreenRoute);
                 },

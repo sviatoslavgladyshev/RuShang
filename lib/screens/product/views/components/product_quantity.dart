@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:shop/l10n/app_localizations.dart';
 
 import '../../../../constants.dart';
 
@@ -16,11 +17,12 @@ class ProductQuantity extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
-          "Quantity",
+          l10n.quantity,
           style: Theme.of(context).textTheme.titleSmall,
         ),
         const SizedBox(height: defaultPadding),

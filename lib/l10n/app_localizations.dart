@@ -1363,13 +1363,13 @@ abstract class AppLocalizations {
   /// No description provided for @noReviews.
   ///
   /// In ru, this message translates to:
-  /// **'Нет отзывов'**
+  /// **'Пока нет отзывов'**
   String get noReviews;
 
   /// No description provided for @reviewsWillAppearHere.
   ///
   /// In ru, this message translates to:
-  /// **'Отзывы появятся здесь'**
+  /// **'Отзывы появятся здесь, когда клиенты оставят их.'**
   String get reviewsWillAppearHere;
 
   /// No description provided for @placeInformation.
@@ -1635,6 +1635,474 @@ abstract class AppLocalizations {
   /// In ru, this message translates to:
   /// **'Не удалось выбрать изображение. Пожалуйста, попробуйте снова.'**
   String get failedToPickImage;
+
+  /// No description provided for @buyNow.
+  ///
+  /// In ru, this message translates to:
+  /// **'Купить сейчас'**
+  String get buyNow;
+
+  /// No description provided for @unitPrice.
+  ///
+  /// In ru, this message translates to:
+  /// **'Цена за единицу'**
+  String get unitPrice;
+
+  /// No description provided for @totalPrice.
+  ///
+  /// In ru, this message translates to:
+  /// **'Общая цена'**
+  String get totalPrice;
+
+  /// No description provided for @addToCart.
+  ///
+  /// In ru, this message translates to:
+  /// **'Добавить в корзину'**
+  String get addToCart;
+
+  /// No description provided for @productDetails.
+  ///
+  /// In ru, this message translates to:
+  /// **'Детали товара'**
+  String get productDetails;
+
+  /// No description provided for @returns.
+  ///
+  /// In ru, this message translates to:
+  /// **'Возвраты'**
+  String get returns;
+
+  /// No description provided for @youMayAlsoLike.
+  ///
+  /// In ru, this message translates to:
+  /// **'Вам также может понравиться'**
+  String get youMayAlsoLike;
+
+  /// No description provided for @productInfo.
+  ///
+  /// In ru, this message translates to:
+  /// **'Информация о товаре'**
+  String get productInfo;
+
+  /// Количество отзывов в скобках
+  ///
+  /// In ru, this message translates to:
+  /// **'({count} отзывов)'**
+  String reviewsCount(int count);
+
+  /// No description provided for @size.
+  ///
+  /// In ru, this message translates to:
+  /// **'Размер'**
+  String get size;
+
+  /// No description provided for @bust.
+  ///
+  /// In ru, this message translates to:
+  /// **'Обхват груди'**
+  String get bust;
+
+  /// No description provided for @waist.
+  ///
+  /// In ru, this message translates to:
+  /// **'Талия'**
+  String get waist;
+
+  /// No description provided for @hips.
+  ///
+  /// In ru, this message translates to:
+  /// **'Бедра'**
+  String get hips;
+
+  /// No description provided for @sizeGuide.
+  ///
+  /// In ru, this message translates to:
+  /// **'Таблица размеров'**
+  String get sizeGuide;
+
+  /// No description provided for @selectSizeToCheck.
+  ///
+  /// In ru, this message translates to:
+  /// **'Выберите размер, чтобы проверить наличие в магазинах и варианты самовывоза.'**
+  String get selectSizeToCheck;
+
+  /// No description provided for @checkStores.
+  ///
+  /// In ru, this message translates to:
+  /// **'Проверить магазины'**
+  String get checkStores;
+
+  /// No description provided for @showTranslated.
+  ///
+  /// In ru, this message translates to:
+  /// **'Показать перевод'**
+  String get showTranslated;
+
+  /// No description provided for @availableInStock.
+  ///
+  /// In ru, this message translates to:
+  /// **'В наличии'**
+  String get availableInStock;
+
+  /// No description provided for @currentlyUnavailable.
+  ///
+  /// In ru, this message translates to:
+  /// **'Временно недоступно'**
+  String get currentlyUnavailable;
+
+  /// No description provided for @selectSize.
+  ///
+  /// In ru, this message translates to:
+  /// **'Выберите размер'**
+  String get selectSize;
+
+  /// No description provided for @quantity.
+  ///
+  /// In ru, this message translates to:
+  /// **'Количество'**
+  String get quantity;
+
+  /// No description provided for @selectColor.
+  ///
+  /// In ru, this message translates to:
+  /// **'Выберите цвет'**
+  String get selectColor;
+
+  /// No description provided for @returnPolicy.
+  ///
+  /// In ru, this message translates to:
+  /// **'Бесплатный предоплаченный возврат и обмен для заказов, отправленных в США. Получите возврат средств быстрее с помощью простого онлайн-возврата и распечатайте БЕСПЛАТНУЮ предоплаченную этикетку возврата SmartLabel@ онлайн! Верните или обменяйте любой неиспользованный или дефектный товар по почте или в одном из наших магазинов в США или Канаде. Товары, изготовленные на заказ, не могут быть отменены, обменены или возвращены.'**
+  String get returnPolicy;
+
+  /// No description provided for @autoLocate.
+  ///
+  /// In ru, this message translates to:
+  /// **'Автоматическое определение'**
+  String get autoLocate;
+
+  /// No description provided for @currentLocation.
+  ///
+  /// In ru, this message translates to:
+  /// **'Текущее местоположение'**
+  String get currentLocation;
+
+  /// No description provided for @searchLocations.
+  ///
+  /// In ru, this message translates to:
+  /// **'Поиск местоположений...'**
+  String get searchLocations;
+
+  /// No description provided for @selectLocation.
+  ///
+  /// In ru, this message translates to:
+  /// **'Выбрать местоположение'**
+  String get selectLocation;
+
+  /// Название приложения, отображаемое рядом с логотипом
+  ///
+  /// In ru, this message translates to:
+  /// **'Ориента'**
+  String get appName;
+
+  /// No description provided for @myOffers.
+  ///
+  /// In ru, this message translates to:
+  /// **'Мои предложения'**
+  String get myOffers;
+
+  /// No description provided for @createOffer.
+  ///
+  /// In ru, this message translates to:
+  /// **'Создать предложение'**
+  String get createOffer;
+
+  /// No description provided for @editOffer.
+  ///
+  /// In ru, this message translates to:
+  /// **'Редактировать предложение'**
+  String get editOffer;
+
+  /// No description provided for @newOffer.
+  ///
+  /// In ru, this message translates to:
+  /// **'Новое предложение'**
+  String get newOffer;
+
+  /// No description provided for @offerDetails.
+  ///
+  /// In ru, this message translates to:
+  /// **'Детали предложения'**
+  String get offerDetails;
+
+  /// No description provided for @offerTitle.
+  ///
+  /// In ru, this message translates to:
+  /// **'Название предложения'**
+  String get offerTitle;
+
+  /// No description provided for @enterOfferTitle.
+  ///
+  /// In ru, this message translates to:
+  /// **'Введите название предложения'**
+  String get enterOfferTitle;
+
+  /// No description provided for @pleaseEnterOfferTitle.
+  ///
+  /// In ru, this message translates to:
+  /// **'Пожалуйста, введите название предложения'**
+  String get pleaseEnterOfferTitle;
+
+  /// No description provided for @enterOfferDescription.
+  ///
+  /// In ru, this message translates to:
+  /// **'Опишите ваше предложение'**
+  String get enterOfferDescription;
+
+  /// No description provided for @pricing.
+  ///
+  /// In ru, this message translates to:
+  /// **'Цены'**
+  String get pricing;
+
+  /// No description provided for @discountPercent.
+  ///
+  /// In ru, this message translates to:
+  /// **'Скидка %'**
+  String get discountPercent;
+
+  /// No description provided for @promoCode.
+  ///
+  /// In ru, this message translates to:
+  /// **'Промокод'**
+  String get promoCode;
+
+  /// No description provided for @originalPrice.
+  ///
+  /// In ru, this message translates to:
+  /// **'Оригинальная цена'**
+  String get originalPrice;
+
+  /// No description provided for @offerPrice.
+  ///
+  /// In ru, this message translates to:
+  /// **'Цена по акции'**
+  String get offerPrice;
+
+  /// No description provided for @validity.
+  ///
+  /// In ru, this message translates to:
+  /// **'Срок действия'**
+  String get validity;
+
+  /// No description provided for @expirationDate.
+  ///
+  /// In ru, this message translates to:
+  /// **'Дата окончания'**
+  String get expirationDate;
+
+  /// No description provided for @selectDate.
+  ///
+  /// In ru, this message translates to:
+  /// **'Выберите дату'**
+  String get selectDate;
+
+  /// No description provided for @termsAndConditions.
+  ///
+  /// In ru, this message translates to:
+  /// **'Условия и правила'**
+  String get termsAndConditions;
+
+  /// No description provided for @enterTerms.
+  ///
+  /// In ru, this message translates to:
+  /// **'Введите условия и правила'**
+  String get enterTerms;
+
+  /// No description provided for @publishOffer.
+  ///
+  /// In ru, this message translates to:
+  /// **'Опубликовать предложение'**
+  String get publishOffer;
+
+  /// No description provided for @updateOffer.
+  ///
+  /// In ru, this message translates to:
+  /// **'Обновить предложение'**
+  String get updateOffer;
+
+  /// No description provided for @offerCreated.
+  ///
+  /// In ru, this message translates to:
+  /// **'Предложение успешно создано!'**
+  String get offerCreated;
+
+  /// No description provided for @offerUpdated.
+  ///
+  /// In ru, this message translates to:
+  /// **'Предложение успешно обновлено!'**
+  String get offerUpdated;
+
+  /// No description provided for @offerDeleted.
+  ///
+  /// In ru, this message translates to:
+  /// **'Предложение успешно удалено!'**
+  String get offerDeleted;
+
+  /// No description provided for @deleteOffer.
+  ///
+  /// In ru, this message translates to:
+  /// **'Удалить предложение'**
+  String get deleteOffer;
+
+  /// No description provided for @deleteOfferConfirmation.
+  ///
+  /// In ru, this message translates to:
+  /// **'Вы уверены, что хотите удалить это предложение?'**
+  String get deleteOfferConfirmation;
+
+  /// No description provided for @active.
+  ///
+  /// In ru, this message translates to:
+  /// **'Активные'**
+  String get active;
+
+  /// No description provided for @expired.
+  ///
+  /// In ru, this message translates to:
+  /// **'Истёкшие'**
+  String get expired;
+
+  /// No description provided for @noActiveOffers.
+  ///
+  /// In ru, this message translates to:
+  /// **'Нет активных предложений'**
+  String get noActiveOffers;
+
+  /// No description provided for @noExpiredOffers.
+  ///
+  /// In ru, this message translates to:
+  /// **'Нет истекших предложений'**
+  String get noExpiredOffers;
+
+  /// No description provided for @createFirstOffer.
+  ///
+  /// In ru, this message translates to:
+  /// **'Создайте первое предложение, чтобы привлечь клиентов!'**
+  String get createFirstOffer;
+
+  /// No description provided for @views.
+  ///
+  /// In ru, this message translates to:
+  /// **'просмотров'**
+  String get views;
+
+  /// No description provided for @clicks.
+  ///
+  /// In ru, this message translates to:
+  /// **'кликов'**
+  String get clicks;
+
+  /// No description provided for @daysLeft.
+  ///
+  /// In ru, this message translates to:
+  /// **'дней осталось'**
+  String get daysLeft;
+
+  /// No description provided for @pause.
+  ///
+  /// In ru, this message translates to:
+  /// **'Приостановить'**
+  String get pause;
+
+  /// No description provided for @activate.
+  ///
+  /// In ru, this message translates to:
+  /// **'Активировать'**
+  String get activate;
+
+  /// No description provided for @messages.
+  ///
+  /// In ru, this message translates to:
+  /// **'Сообщения'**
+  String get messages;
+
+  /// No description provided for @noMessages.
+  ///
+  /// In ru, this message translates to:
+  /// **'Пока нет сообщений'**
+  String get noMessages;
+
+  /// No description provided for @noMessagesBusinessDescription.
+  ///
+  /// In ru, this message translates to:
+  /// **'Когда клиенты свяжутся с вами, их сообщения появятся здесь.'**
+  String get noMessagesBusinessDescription;
+
+  /// No description provided for @noMessagesUserDescription.
+  ///
+  /// In ru, this message translates to:
+  /// **'Начните разговор с бизнесом, чтобы увидеть сообщения здесь.'**
+  String get noMessagesUserDescription;
+
+  /// No description provided for @pleaseLogin.
+  ///
+  /// In ru, this message translates to:
+  /// **'Пожалуйста, войдите, чтобы просмотреть сообщения'**
+  String get pleaseLogin;
+
+  /// No description provided for @newMessage.
+  ///
+  /// In ru, this message translates to:
+  /// **'Новое сообщение'**
+  String get newMessage;
+
+  /// No description provided for @sendingMessageTo.
+  ///
+  /// In ru, this message translates to:
+  /// **'Отправка сообщения'**
+  String get sendingMessageTo;
+
+  /// No description provided for @yourMessage.
+  ///
+  /// In ru, this message translates to:
+  /// **'Ваше сообщение'**
+  String get yourMessage;
+
+  /// No description provided for @writeYourMessage.
+  ///
+  /// In ru, this message translates to:
+  /// **'Напишите ваше сообщение здесь...'**
+  String get writeYourMessage;
+
+  /// No description provided for @sendMessage.
+  ///
+  /// In ru, this message translates to:
+  /// **'Отправить сообщение'**
+  String get sendMessage;
+
+  /// No description provided for @typeMessage.
+  ///
+  /// In ru, this message translates to:
+  /// **'Введите сообщение...'**
+  String get typeMessage;
+
+  /// No description provided for @startConversation.
+  ///
+  /// In ru, this message translates to:
+  /// **'Начните разговор'**
+  String get startConversation;
+
+  /// No description provided for @imageUrl.
+  ///
+  /// In ru, this message translates to:
+  /// **'URL изображения'**
+  String get imageUrl;
+
+  /// No description provided for @offers.
+  ///
+  /// In ru, this message translates to:
+  /// **'Акции'**
+  String get offers;
 }
 
 class _AppLocalizationsDelegate

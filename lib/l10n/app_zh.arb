@@ -86,7 +86,7 @@
   "shopNow": "立即查看",
   "percentOff": "{percent}% 折扣",
   "@percentOff": {
-    "description": "Discount percentage text",
+    "description": "Discount percentage text - converted to Chinese format (75折 for 25% off)",
     "placeholders": {
       "percent": {
         "type": "int"
@@ -345,6 +345,47 @@
       }
     }
   },
-  "failedToPickImage": "无法选择图像。请重试。"
+  "failedToPickImage": "无法选择图像。请重试。",
+  "buyNow": "立即购买",
+  "unitPrice": "单价",
+  "totalPrice": "总价",
+  "addToCart": "添加到购物车",
+  "productDetails": "产品详情",
+  "returns": "退货",
+  "youMayAlsoLike": "您可能还喜欢",
+  "productInfo": "产品信息",
+  "reviewsCount": "({count} 条评论)",
+  "@reviewsCount": {
+    "description": "括号中的评论数",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "size": "尺寸",
+  "bust": "胸围",
+  "waist": "腰围",
+  "hips": "臀围",
+  "sizeGuide": "尺码指南",
+  "storePickupAvailability": "商店取货可用性",
+  "selectSizeToCheck": "选择尺寸以检查商店可用性和店内取货选项。",
+  "checkStores": "检查商店",
+  "showOriginal": "显示原文",
+  "showTranslated": "显示翻译",
+  "availableInStock": "有库存",
+  "currentlyUnavailable": "目前缺货",
+  "selectSize": "选择尺寸",
+  "quantity": "数量",
+  "selectColor": "选择颜色",
+  "returnPolicy": "运往美国的订单可免费预付退货和换货。通过简单的在线退货更快获得退款，并在线打印免费的预付退货智能标签！通过邮寄或在我们位于美国或加拿大的任何商店地点退回或更换任何未使用或有缺陷的商品。定制商品不能取消、更换或退货。",
+  "autoLocate": "自动定位",
+  "currentLocation": "当前位置",
+  "searchLocations": "搜索位置...",
+  "selectLocation": "选择位置",
+  "appName": "定向",
+  "@appName": {
+    "description": "显示在徽标旁边的应用程序名称"
+  }
 }
 

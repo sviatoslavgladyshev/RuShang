@@ -6,6 +6,8 @@ import 'package:shop/components/product/product_card.dart';
 import 'package:shop/constants.dart';
 import 'package:shop/l10n/app_localizations.dart';
 import 'package:shop/screens/product/views/product_returns_screen.dart';
+import 'package:shop/screens/messages/views/start_chat_screen.dart';
+import 'package:shop/utils/account_type_manager.dart';
 
 import 'package:shop/route/screen_export.dart';
 
@@ -64,17 +66,17 @@ class ProductDetailsScreen extends StatelessWidget {
               ],
             ),
             ProductInfo(
-              brand: "LIPSY LONDON",
-              title: "Sleeveless Ruffle",
+              brand: sampleBrandName,
+              title: sampleProductName,
               isAvailable: isProductAvailable,
               description:
-                  "A cool gray cap in soft corduroy. Watch me.' By buying cotton products from Lindex, you’re supporting more responsibly...",
+                  "A cool gray cap in soft corduroy. Watch me.' By buying cotton products from Lindex, you're supporting more responsibly...",
               rating: 4.4,
               numOfReviews: 126,
             ),
             ProductListTile(
               svgSrc: "assets/icons/Product.svg",
-              title: "Product Details",
+              title: AppLocalizations.of(context)!.productDetails,
               press: () {
                 customModalBottomSheet(
                   context,
@@ -106,7 +108,7 @@ class ProductDetailsScreen extends StatelessWidget {
             ),
             ProductListTile(
               svgSrc: "assets/icons/Return.svg",
-              title: "Returns",
+              title: AppLocalizations.of(context)!.returns,
               isShowBottomBorder: true,
               press: () {
                 customModalBottomSheet(
@@ -116,6 +118,38 @@ class ProductDetailsScreen extends StatelessWidget {
                 );
               },
             ),
+            // Contact Business Button - only show for non-business users
+            if (!AccountTypeManager.isBusiness())
+              SliverToBoxAdapter(
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: defaultPadding,
+                    vertical: defaultPadding / 2,
+                  ),
+                  child: OutlinedButton.icon(
+                    onPressed: () {
+                      Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                          builder: (_) => const StartChatScreen(
+                            businessId: 'demo_business_id',
+                            businessName: 'Sample Restaurant',
+                            businessImage: 'https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=800&q=80',
+                            businessOwnerId: 'demo_owner_id',
+                          ),
+                        ),
+                      );
+                    },
+                    icon: const Icon(Icons.message_outlined),
+                    label: Text(AppLocalizations.of(context)!.sendMessage),
+                    style: OutlinedButton.styleFrom(
+                      padding: const EdgeInsets.symmetric(vertical: 16),
+                      side: const BorderSide(color: primaryColor),
+                      foregroundColor: primaryColor,
+                    ),
+                  ),
+                ),
+              ),
             const SliverToBoxAdapter(
               child: Padding(
                 padding: EdgeInsets.all(defaultPadding),
@@ -132,7 +166,7 @@ class ProductDetailsScreen extends StatelessWidget {
             ),
             ProductListTile(
               svgSrc: "assets/icons/Chat.svg",
-              title: "Reviews",
+              title: AppLocalizations.of(context)!.reviews,
               isShowBottomBorder: true,
               press: () {
                 Navigator.pushNamed(context, productReviewsScreenRoute);
@@ -142,7 +176,7 @@ class ProductDetailsScreen extends StatelessWidget {
               padding: const EdgeInsets.all(defaultPadding),
               sliver: SliverToBoxAdapter(
                 child: Text(
-                  "You may also like",
+                  AppLocalizations.of(context)!.youMayAlsoLike,
                   style: Theme.of(context).textTheme.titleSmall!,
                 ),
               ),
@@ -159,8 +193,8 @@ class ProductDetailsScreen extends StatelessWidget {
                         right: index == 4 ? defaultPadding : 0),
                     child: ProductCard(
                       image: "https://images.unsplash.com/photo-1555396273-367ea4eb4db5?w=800&q=80",
-                      title: "Sleeveless Tiered Dobby Swing Dress",
-                      brandName: "LIPSY LONDON",
+                      title: sampleProductNameAlt,
+                      brandName: sampleBrandName,
                       price: 24.65,
                       priceAfetDiscount: index.isEven ? 20.99 : null,
                       dicountpercent: index.isEven ? 25 : null,

@@ -665,10 +665,11 @@ class AppLocalizationsEn extends AppLocalizations {
   String get enableNotifications => 'Enable Notifications';
 
   @override
-  String get noReviews => 'No reviews';
+  String get noReviews => 'No Reviews Yet';
 
   @override
-  String get reviewsWillAppearHere => 'Reviews will appear here';
+  String get reviewsWillAppearHere =>
+      'Reviews will appear here when customers leave feedback.';
 
   @override
   String get placeInformation => 'Place Information';
@@ -703,7 +704,7 @@ class AppLocalizationsEn extends AppLocalizations {
       'Your Location Services are turned off.';
 
   @override
-  String get storePickupAvailability => 'Store Pickup Availability';
+  String get storePickupAvailability => 'Store pickup availability';
 
   @override
   String get yourCurrentBalance => 'Your current balance';
@@ -821,4 +822,246 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get failedToPickImage => 'Unable to select image. Please try again.';
+
+  @override
+  String get buyNow => 'Buy Now';
+
+  @override
+  String get unitPrice => 'Unit price';
+
+  @override
+  String get totalPrice => 'Total price';
+
+  @override
+  String get addToCart => 'Add to cart';
+
+  @override
+  String get productDetails => 'Product Details';
+
+  @override
+  String get returns => 'Returns';
+
+  @override
+  String get youMayAlsoLike => 'You may also like';
+
+  @override
+  String get productInfo => 'Product info';
+
+  @override
+  String reviewsCount(int count) {
+    return '($count Reviews)';
+  }
+
+  @override
+  String get size => 'Size';
+
+  @override
+  String get bust => 'Bust';
+
+  @override
+  String get waist => 'Waist';
+
+  @override
+  String get hips => 'Hips';
+
+  @override
+  String get sizeGuide => 'Size guide';
+
+  @override
+  String get selectSizeToCheck =>
+      'Select a size to check store availability and In-Store pickup options.';
+
+  @override
+  String get checkStores => 'Check stores';
+
+  @override
+  String get showTranslated => 'Show translated';
+
+  @override
+  String get availableInStock => 'Available in stock';
+
+  @override
+  String get currentlyUnavailable => 'Currently unavailable';
+
+  @override
+  String get selectSize => 'Select Size';
+
+  @override
+  String get quantity => 'Quantity';
+
+  @override
+  String get selectColor => 'Select Color';
+
+  @override
+  String get returnPolicy =>
+      'Free pre-paid returns and exchanges for orders shipped to the US. Get refunded faster with easy online returns and print a FREE pre-paid return SmartLabel@ online! Return or exchange any unused or defective merchandise by mail or at one of our US or Canada store locations. Made to order items cannot be canceled, exchange or returned.';
+
+  @override
+  String get autoLocate => 'Auto Locate';
+
+  @override
+  String get currentLocation => 'Current Location';
+
+  @override
+  String get searchLocations => 'Search locations...';
+
+  @override
+  String get selectLocation => 'Select Location';
+
+  @override
+  String get appName => 'Orienta';
+
+  @override
+  String get myOffers => 'My Offers';
+
+  @override
+  String get createOffer => 'Create Offer';
+
+  @override
+  String get editOffer => 'Edit Offer';
+
+  @override
+  String get newOffer => 'New Offer';
+
+  @override
+  String get offerDetails => 'Offer Details';
+
+  @override
+  String get offerTitle => 'Offer Title';
+
+  @override
+  String get enterOfferTitle => 'Enter offer title';
+
+  @override
+  String get pleaseEnterOfferTitle => 'Please enter offer title';
+
+  @override
+  String get enterOfferDescription => 'Describe your offer';
+
+  @override
+  String get pricing => 'Pricing';
+
+  @override
+  String get discountPercent => 'Discount %';
+
+  @override
+  String get promoCode => 'Promo Code';
+
+  @override
+  String get originalPrice => 'Original Price';
+
+  @override
+  String get offerPrice => 'Offer Price';
+
+  @override
+  String get validity => 'Validity';
+
+  @override
+  String get expirationDate => 'Expiration Date';
+
+  @override
+  String get selectDate => 'Select date';
+
+  @override
+  String get termsAndConditions => 'Terms & Conditions';
+
+  @override
+  String get enterTerms => 'Enter terms and conditions';
+
+  @override
+  String get publishOffer => 'Publish Offer';
+
+  @override
+  String get updateOffer => 'Update Offer';
+
+  @override
+  String get offerCreated => 'Offer created successfully!';
+
+  @override
+  String get offerUpdated => 'Offer updated successfully!';
+
+  @override
+  String get offerDeleted => 'Offer deleted successfully!';
+
+  @override
+  String get deleteOffer => 'Delete Offer';
+
+  @override
+  String get deleteOfferConfirmation =>
+      'Are you sure you want to delete this offer?';
+
+  @override
+  String get active => 'Active';
+
+  @override
+  String get expired => 'Expired';
+
+  @override
+  String get noActiveOffers => 'No active offers';
+
+  @override
+  String get noExpiredOffers => 'No expired offers';
+
+  @override
+  String get createFirstOffer =>
+      'Create your first offer to attract customers!';
+
+  @override
+  String get views => 'views';
+
+  @override
+  String get clicks => 'clicks';
+
+  @override
+  String get daysLeft => 'days left';
+
+  @override
+  String get pause => 'Pause';
+
+  @override
+  String get activate => 'Activate';
+
+  @override
+  String get messages => 'Messages';
+
+  @override
+  String get noMessages => 'No messages yet';
+
+  @override
+  String get noMessagesBusinessDescription =>
+      'When customers contact you, their messages will appear here.';
+
+  @override
+  String get noMessagesUserDescription =>
+      'Start a conversation with a business to see messages here.';
+
+  @override
+  String get pleaseLogin => 'Please log in to view messages';
+
+  @override
+  String get newMessage => 'New Message';
+
+  @override
+  String get sendingMessageTo => 'Sending message to';
+
+  @override
+  String get yourMessage => 'Your Message';
+
+  @override
+  String get writeYourMessage => 'Write your message here...';
+
+  @override
+  String get sendMessage => 'Send Message';
+
+  @override
+  String get typeMessage => 'Type a message...';
+
+  @override
+  String get startConversation => 'Start a conversation';
+
+  @override
+  String get imageUrl => 'Image URL';
+
+  @override
+  String get offers => 'Offers';
 }

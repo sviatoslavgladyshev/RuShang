@@ -5,6 +5,7 @@ import 'package:shop/l10n/app_localizations.dart';
 import 'package:shop/models/product_model.dart';
 import 'package:shop/route/screen_export.dart';
 import 'package:shop/screens/search/views/components/search_form.dart';
+import 'package:shop/services/business_service.dart';
 
 class SearchScreen extends StatefulWidget {
   const SearchScreen({super.key});
@@ -16,27 +17,39 @@ class SearchScreen extends StatefulWidget {
 class _SearchScreenState extends State<SearchScreen> {
   String _searchQuery = '';
   List<BusinessModel> _searchResults = [];
+  bool _isSearching = false;
 
-  void _performSearch(String? query) {
+  Future<void> _performSearch(String? query) async {
+    final searchQuery = query ?? '';
+
     setState(() {
-      _searchQuery = query ?? '';
-      if (_searchQuery.isEmpty) {
+      _searchQuery = searchQuery;
+      if (searchQuery.isEmpty) {
         _searchResults = [];
+        _isSearching = false;
       } else {
-        // Combine all business lists for search
-        final allBusinesses = [
-          ...demoPopularBusinesses,
-          ...demoFeaturedBusinesses,
-          ...demoRecommendedBusinesses,
-        ];
-        _searchResults = allBusinesses
-            .where((business) =>
-                business.title.toLowerCase().contains(_searchQuery.toLowerCase()) ||
-                business.category.toLowerCase().contains(_searchQuery.toLowerCase()) ||
-                business.description.toLowerCase().contains(_searchQuery.toLowerCase()))
-            .toList();
+        _isSearching = true;
       }
     });
+
+    if (searchQuery.isNotEmpty) {
+      try {
+        final results = await BusinessService.searchBusinesses(searchQuery);
+        if (mounted) {
+          setState(() {
+            _searchResults = results;
+            _isSearching = false;
+          });
+        }
+      } catch (e) {
+        print('Error searching: $e');
+        if (mounted) {
+          setState(() {
+            _isSearching = false;
+          });
+      }
+      }
+    }
   }
 
   @override
@@ -63,6 +76,8 @@ class _SearchScreenState extends State<SearchScreen> {
                           textAlign: TextAlign.center,
                         ),
                       )
+                    : _isSearching
+                        ? const Center(child: CircularProgressIndicator())
                     : _searchResults.isEmpty
                         ? Center(
                             child: Text(

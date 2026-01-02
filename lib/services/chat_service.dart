@@ -1,0 +1,238 @@
+import 'package:cloud_firestore/cloud_firestore.dart';
+import 'package:firebase_auth/firebase_auth.dart';
+import 'package:shop/services/api_service.dart';
+
+/// Model for a chat
+class ChatModel {
+  final String id;
+  final String userId;
+  final String businessId;
+  final String businessOwnerId;
+  final String businessName;
+  final String? businessImage;
+  final String userName;
+  final String? userImage;
+  final String? lastMessage;
+  final DateTime? lastMessageAt;
+  final String? lastMessageSenderType;
+  final int unreadByUser;
+  final int unreadByBusiness;
+  final bool isActive;
+  final DateTime createdAt;
+
+  ChatModel({
+    required this.id,
+    required this.userId,
+    required this.businessId,
+    required this.businessOwnerId,
+    required this.businessName,
+    this.businessImage,
+    required this.userName,
+    this.userImage,
+    this.lastMessage,
+    this.lastMessageAt,
+    this.lastMessageSenderType,
+    required this.unreadByUser,
+    required this.unreadByBusiness,
+    required this.isActive,
+    required this.createdAt,
+  });
+
+  factory ChatModel.fromMap(Map<String, dynamic> map, String id) {
+    return ChatModel(
+      id: id,
+      userId: map['userId'] as String? ?? '',
+      businessId: map['businessId'] as String? ?? '',
+      businessOwnerId: map['businessOwnerId'] as String? ?? '',
+      businessName: map['businessName'] as String? ?? '',
+      businessImage: map['businessImage'] as String?,
+      userName: map['userName'] as String? ?? '',
+      userImage: map['userImage'] as String?,
+      lastMessage: map['lastMessage'] as String?,
+      lastMessageAt: (map['lastMessageAt'] as Timestamp?)?.toDate(),
+      lastMessageSenderType: map['lastMessageSenderType'] as String?,
+      unreadByUser: map['unreadByUser'] as int? ?? 0,
+      unreadByBusiness: map['unreadByBusiness'] as int? ?? 0,
+      isActive: map['isActive'] as bool? ?? true,
+      createdAt: (map['createdAt'] as Timestamp?)?.toDate() ?? DateTime.now(),
+    );
+  }
+}
+
+/// Model for a message
+class MessageModel {
+  final String id;
+  final String chatId;
+  final String senderId;
+  final String senderType; // 'user' or 'business'
+  final String content;
+  final String messageType; // 'text', 'image', 'service_request', 'system'
+  final bool isRead;
+  final DateTime? readAt;
+  final DateTime createdAt;
+
+  MessageModel({
+    required this.id,
+    required this.chatId,
+    required this.senderId,
+    required this.senderType,
+    required this.content,
+    required this.messageType,
+    required this.isRead,
+    this.readAt,
+    required this.createdAt,
+  });
+
+  factory MessageModel.fromMap(Map<String, dynamic> map, String id) {
+    return MessageModel(
+      id: id,
+      chatId: map['chatId'] as String? ?? '',
+      senderId: map['senderId'] as String? ?? '',
+      senderType: map['senderType'] as String? ?? 'user',
+      content: map['content'] as String? ?? '',
+      messageType: map['messageType'] as String? ?? 'text',
+      isRead: map['isRead'] as bool? ?? false,
+      readAt: (map['readAt'] as Timestamp?)?.toDate(),
+      createdAt: (map['createdAt'] as Timestamp?)?.toDate() ?? DateTime.now(),
+    );
+  }
+}
+
+/// Chat Service for messaging functionality
+class ChatService {
+  static final FirebaseFirestore _firestore = FirebaseFirestore.instance;
+
+  /// Create or get existing chat with a business
+  static Future<ChatModel?> getOrCreateChat(String businessId) async {
+    try {
+      final response = await ApiService.post('/chats', body: {
+        'businessId': businessId,
+      });
+
+      if (response['success'] == true && response['data'] != null) {
+        final data = response['data'] as Map<String, dynamic>;
+        return ChatModel.fromMap(data, data['id'] ?? '');
+      }
+      return null;
+    } catch (e) {
+      print('Error creating chat: $e');
+      return null;
+    }
+  }
+
+  /// Get all chats for the current user
+  static Future<List<ChatModel>> getUserChats() async {
+    try {
+      final response = await ApiService.get('/chats', queryParams: {'type': 'user'});
+
+      if (response['success'] == true && response['data'] != null) {
+        final List<dynamic> chatsData = response['data'];
+        return chatsData.map((data) {
+          return ChatModel.fromMap(data as Map<String, dynamic>, data['id'] ?? '');
+        }).toList();
+      }
+      return [];
+    } catch (e) {
+      print('Error getting user chats: $e');
+      return [];
+    }
+  }
+
+  /// Get all chats for business owner
+  static Future<List<ChatModel>> getBusinessChats() async {
+    try {
+      final response = await ApiService.get('/chats', queryParams: {'type': 'business'});
+
+      if (response['success'] == true && response['data'] != null) {
+        final List<dynamic> chatsData = response['data'];
+        return chatsData.map((data) {
+          return ChatModel.fromMap(data as Map<String, dynamic>, data['id'] ?? '');
+        }).toList();
+      }
+      return [];
+    } catch (e) {
+      print('Error getting business chats: $e');
+      return [];
+    }
+  }
+
+  /// Get messages for a chat (real-time stream)
+  static Stream<List<MessageModel>> getMessagesStream(String chatId) {
+    return _firestore
+        .collection('chats')
+        .doc(chatId)
+        .collection('messages')
+        .orderBy('createdAt', descending: false)
+        .snapshots()
+        .map((snapshot) {
+      return snapshot.docs.map((doc) {
+        return MessageModel.fromMap(doc.data(), doc.id);
+      }).toList();
+    });
+  }
+
+  /// Send a message
+  static Future<MessageModel?> sendMessage(String chatId, String content, {String messageType = 'text'}) async {
+    try {
+      final response = await ApiService.post('/chats/$chatId/messages', body: {
+        'content': content,
+        'messageType': messageType,
+      });
+
+      if (response['success'] == true && response['data'] != null) {
+        final data = response['data'] as Map<String, dynamic>;
+        return MessageModel.fromMap(data, data['id'] ?? '');
+      }
+      return null;
+    } catch (e) {
+      print('Error sending message: $e');
+      return null;
+    }
+  }
+
+  /// Mark messages as read
+  static Future<bool> markAsRead(String chatId) async {
+    try {
+      final response = await ApiService.put('/chats/$chatId/read');
+      return response['success'] == true;
+    } catch (e) {
+      print('Error marking as read: $e');
+      return false;
+    }
+  }
+
+  /// Get unread message count
+  static Future<int> getUnreadCount({String type = 'user'}) async {
+    try {
+      final response = await ApiService.get('/chats/unread-count', queryParams: {'type': type});
+      if (response['success'] == true && response['data'] != null) {
+        return response['data']['unreadCount'] as int? ?? 0;
+      }
+      return 0;
+    } catch (e) {
+      print('Error getting unread count: $e');
+      return 0;
+    }
+  }
+
+  /// Get chats stream for real-time updates
+  static Stream<List<ChatModel>> getChatsStream({String type = 'user'}) {
+    final userId = FirebaseAuth.instance.currentUser?.uid;
+    if (userId == null) return Stream.value([]);
+
+    final field = type == 'user' ? 'userId' : 'businessOwnerId';
+    
+    return _firestore
+        .collection('chats')
+        .where(field, isEqualTo: userId)
+        .where('isActive', isEqualTo: true)
+        .orderBy('lastMessageAt', descending: true)
+        .snapshots()
+        .map((snapshot) {
+      return snapshot.docs.map((doc) {
+        return ChatModel.fromMap(doc.data(), doc.id);
+      }).toList();
+    });
+  }
+}
+

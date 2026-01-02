@@ -1,16 +1,50 @@
 import 'package:flutter/material.dart';
 import 'package:shop/l10n/app_localizations.dart';
 import 'package:shop/route/route_constants.dart';
+import 'package:shop/models/product_model.dart';
+import 'package:shop/services/business_service.dart';
 
 import '/components/Banner/M/banner_m_with_counter.dart';
 import '../../../../components/business/business_card.dart';
 import '../../../../constants.dart';
-import '../../../../models/product_model.dart';
 
-class FlashSale extends StatelessWidget {
+class FlashSale extends StatefulWidget {
   const FlashSale({
     super.key,
   });
+
+  @override
+  State<FlashSale> createState() => _FlashSaleState();
+}
+
+class _FlashSaleState extends State<FlashSale> {
+  List<BusinessModel> _businesses = [];
+  bool _isLoading = true;
+
+  @override
+  void initState() {
+    super.initState();
+    _loadBusinesses();
+  }
+
+  Future<void> _loadBusinesses() async {
+    try {
+      final businesses = await BusinessService.getFeaturedBusinesses(limit: 10);
+      if (mounted) {
+        setState(() {
+          _businesses = businesses;
+          _isLoading = false;
+        });
+      }
+    } catch (e) {
+      print('Error loading featured businesses: $e');
+      if (mounted) {
+        setState(() {
+          _isLoading = false;
+        });
+      }
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -32,27 +66,32 @@ class FlashSale extends StatelessWidget {
             style: Theme.of(context).textTheme.titleSmall,
           ),
         ),
-        // While loading show 👇
-        // const ProductsSkelton(),
+        if (_isLoading)
+          const SizedBox(
+            height: 220,
+            child: Center(child: CircularProgressIndicator()),
+          )
+        else if (_businesses.isEmpty)
+          const SizedBox.shrink()
+        else
         SizedBox(
           height: 220,
           child: ListView.builder(
             scrollDirection: Axis.horizontal,
-            // Find demoFeaturedBusinesses on models/product_model.dart
-            itemCount: demoFeaturedBusinesses.length,
+              itemCount: _businesses.length,
             itemBuilder: (context, index) => Padding(
               padding: EdgeInsets.only(
                 left: defaultPadding,
-                right: index == demoFeaturedBusinesses.length - 1
+                  right: index == _businesses.length - 1
                     ? defaultPadding
                     : 0,
               ),
               child: BusinessCard(
-                image: demoFeaturedBusinesses[index].image,
-                category: demoFeaturedBusinesses[index].category,
-                title: demoFeaturedBusinesses[index].title,
-                rating: demoFeaturedBusinesses[index].rating,
-                reviewCount: demoFeaturedBusinesses[index].reviewCount,
+                  image: _businesses[index].image,
+                  category: _businesses[index].category,
+                  title: _businesses[index].title,
+                  rating: _businesses[index].rating,
+                  reviewCount: _businesses[index].reviewCount,
                 press: () {
                   Navigator.pushNamed(context, productDetailsScreenRoute,
                       arguments: index.isEven);

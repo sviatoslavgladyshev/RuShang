@@ -2,14 +2,48 @@ import 'package:flutter/material.dart';
 import 'package:shop/components/business/business_card.dart';
 import 'package:shop/l10n/app_localizations.dart';
 import 'package:shop/models/product_model.dart';
+import 'package:shop/services/business_service.dart';
 
 import '../../../../constants.dart';
 import '../../../../route/route_constants.dart';
 
-class BestSellers extends StatelessWidget {
+class BestSellers extends StatefulWidget {
   const BestSellers({
     super.key,
   });
+
+  @override
+  State<BestSellers> createState() => _BestSellersState();
+}
+
+class _BestSellersState extends State<BestSellers> {
+  List<BusinessModel> _businesses = [];
+  bool _isLoading = true;
+
+  @override
+  void initState() {
+    super.initState();
+    _loadBusinesses();
+  }
+
+  Future<void> _loadBusinesses() async {
+    try {
+      final businesses = await BusinessService.getRecommendedBusinesses(limit: 10);
+      if (mounted) {
+        setState(() {
+          _businesses = businesses;
+          _isLoading = false;
+        });
+      }
+    } catch (e) {
+      print('Error loading recommended businesses: $e');
+      if (mounted) {
+        setState(() {
+          _isLoading = false;
+        });
+      }
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -24,27 +58,32 @@ class BestSellers extends StatelessWidget {
             style: Theme.of(context).textTheme.titleSmall,
           ),
         ),
-        // While loading use 👇
-        // const ProductsSkelton(),
+        if (_isLoading)
+          const SizedBox(
+            height: 220,
+            child: Center(child: CircularProgressIndicator()),
+          )
+        else if (_businesses.isEmpty)
+          const SizedBox.shrink()
+        else
         SizedBox(
           height: 220,
           child: ListView.builder(
             scrollDirection: Axis.horizontal,
-            // Find demoRecommendedBusinesses on models/product_model.dart
-            itemCount: demoRecommendedBusinesses.length,
+              itemCount: _businesses.length,
             itemBuilder: (context, index) => Padding(
               padding: EdgeInsets.only(
                 left: defaultPadding,
-                right: index == demoRecommendedBusinesses.length - 1
+                  right: index == _businesses.length - 1
                     ? defaultPadding
                     : 0,
               ),
               child: BusinessCard(
-                image: demoRecommendedBusinesses[index].image,
-                category: demoRecommendedBusinesses[index].category,
-                title: demoRecommendedBusinesses[index].title,
-                rating: demoRecommendedBusinesses[index].rating,
-                reviewCount: demoRecommendedBusinesses[index].reviewCount,
+                  image: _businesses[index].image,
+                  category: _businesses[index].category,
+                  title: _businesses[index].title,
+                  rating: _businesses[index].rating,
+                  reviewCount: _businesses[index].reviewCount,
                 press: () {
                   Navigator.pushNamed(context, productDetailsScreenRoute,
                       arguments: index.isEven);

@@ -8,6 +8,9 @@ import 'package:shop/l10n/app_localizations.dart';
 import 'package:shop/route/screen_export.dart';
 import 'package:shop/utils/account_type_manager.dart';
 import 'package:shop/services/user_service.dart';
+import 'package:shop/services/location_service.dart';
+import 'package:shop/components/location_picker.dart';
+import 'package:shop/utils/translation_service.dart';
 
 import 'components/profile_card.dart';
 import 'components/profile_menu_item_list_tile.dart';
@@ -22,11 +25,98 @@ class ProfileScreen extends StatefulWidget {
 class _ProfileScreenState extends State<ProfileScreen> {
   Map<String, dynamic>? _userData;
   bool _isLoading = true;
+  LocationData? _currentLocation;
+  String? _translatedCity;
+  String? _translatedCountry;
 
   @override
   void initState() {
     super.initState();
     _loadUserData();
+    _loadLocation();
+  }
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    if (_currentLocation != null) {
+      _translateLocationNames();
+    }
+  }
+
+  Future<void> _loadLocation() async {
+    try {
+      final location = await LocationService.getSavedLocation();
+      setState(() {
+        _currentLocation = location;
+        _translatedCity = null;
+        _translatedCountry = null;
+      });
+      if (location != null) {
+        _translateLocationNames();
+      }
+    } catch (_) {}
+  }
+
+  void _translateLocationNames() {
+    if (_currentLocation == null) return;
+
+    final currentLocale = Localizations.localeOf(context);
+    final targetLanguage = currentLocale.languageCode;
+
+    final translatedCity = TranslationService.translateCity(
+      _currentLocation!.city,
+      targetLanguage,
+    );
+    final translatedCountry = TranslationService.translateCountry(
+      _currentLocation!.country,
+      targetLanguage,
+    );
+
+    setState(() {
+      _translatedCity = translatedCity;
+      _translatedCountry = translatedCountry;
+    });
+  }
+
+  Future<void> _openLocationPicker() async {
+    final result = await Navigator.push<LocationData>(
+      context,
+      MaterialPageRoute(
+        builder: (context) => LocationPicker(
+          initialLocation: _currentLocation,
+          onLocationSelected: (LocationData location) {
+            setState(() {
+              _currentLocation = location;
+              _translatedCity = null;
+              _translatedCountry = null;
+            });
+            LocationService.saveLocation(location);
+            _translateLocationNames();
+          },
+          showAutoLocateButton: true,
+        ),
+      ),
+    );
+
+    if (result != null) {
+      setState(() {
+        _currentLocation = result;
+        _translatedCity = null;
+        _translatedCountry = null;
+      });
+      await LocationService.saveLocation(result);
+      _translateLocationNames();
+    }
+  }
+
+  String _getLocationDisplayName() {
+    if (_currentLocation == null) {
+      return 'Select';
+    }
+    final city = _translatedCity ?? _currentLocation!.city;
+    final country = _translatedCountry ?? _currentLocation!.country;
+    return '$city, $country';
   }
 
   Future<void> _loadUserData() async {
@@ -50,6 +140,20 @@ class _ProfileScreenState extends State<ProfileScreen> {
     await _loadUserData();
   }
 
+  String _getCurrentLanguageName(BuildContext context) {
+    final currentLocale = Localizations.localeOf(context);
+    switch (currentLocale.languageCode) {
+      case 'en':
+        return 'English';
+      case 'ru':
+        return 'Русский';
+      case 'zh':
+        return '中文';
+      default:
+        return 'English';
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
@@ -70,6 +174,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                   imageSrc: profileImageUrl,
                   proLableText: isBusiness ? l10n.business : "",
                   isPro: isBusiness,
+                  isShowHi: false,
                   press: () async {
                     final result = await Navigator.pushNamed(context, userInfoScreenRoute);
                     // Refresh user data after returning from user info screen
@@ -99,7 +204,15 @@ class _ProfileScreenState extends State<ProfileScreen> {
             ),
           ),
           const SizedBox(height: defaultPadding / 2),
-          if (AccountTypeManager.isBusiness())
+          // Messages for all users
+          ProfileMenuListTile(
+            text: l10n.messages,
+            svgSrc: "assets/icons/Chat.svg",
+            press: () {
+              Navigator.pushNamed(context, conversationsScreenRoute);
+            },
+          ),
+          if (AccountTypeManager.isBusiness()) ...[
             ProfileMenuListTile(
               text: l10n.myBusinesses,
               svgSrc: "assets/icons/Product.svg",
@@ -107,6 +220,14 @@ class _ProfileScreenState extends State<ProfileScreen> {
                 Navigator.pushNamed(context, myBusinessesScreenRoute);
               },
             ),
+            ProfileMenuListTile(
+              text: l10n.myOffers,
+              svgSrc: "assets/icons/Discount.svg",
+              press: () {
+                Navigator.pushNamed(context, myOffersScreenRoute);
+              },
+            ),
+          ],
           ProfileMenuListTile(
             text: AccountTypeManager.isBusiness() ? l10n.visits : l10n.myPlaces,
             svgSrc: "assets/icons/Order.svg",
@@ -166,17 +287,26 @@ class _ProfileScreenState extends State<ProfileScreen> {
               style: Theme.of(context).textTheme.titleSmall,
             ),
           ),
-          ProfileMenuListTile(
-            text: l10n.language,
+          DividerListTileWithTrilingText(
             svgSrc: "assets/icons/Language.svg",
+            title: l10n.language,
+            trilingText: _getCurrentLanguageName(context),
             press: () {
-              Navigator.pushNamed(context, selectLanguageScreenRoute);
+              Navigator.pushNamed(context, selectLanguageScreenRoute).then((_) {
+                // Refresh to update language display and location translation if language changed
+                setState(() {
+                  _translatedCity = null;
+                  _translatedCountry = null;
+                });
+                _translateLocationNames();
+              });
             },
           ),
-          ProfileMenuListTile(
-            text: l10n.location,
+          DividerListTileWithTrilingText(
             svgSrc: "assets/icons/Location.svg",
-            press: () {},
+            title: l10n.location,
+            trilingText: _getLocationDisplayName(),
+            press: _openLocationPicker,
           ),
           const SizedBox(height: defaultPadding),
           Padding(

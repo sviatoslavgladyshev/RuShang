@@ -1,10 +1,10 @@
 module.exports = {
   env: {
-    es6: true,
+    es2021: true,
     node: true,
   },
   parserOptions: {
-    "ecmaVersion": 2018,
+    "ecmaVersion": 2021,
   },
   extends: [
     "eslint:recommended",
@@ -14,6 +14,10 @@ module.exports = {
     "no-restricted-globals": ["error", "name", "length"],
     "prefer-arrow-callback": "error",
     "quotes": ["error", "double", {"allowTemplateLiterals": true}],
+    "max-len": ["error", {"code": 120}],
+    "valid-jsdoc": "off",
+    "require-jsdoc": "off",
+    "new-cap": "off",
   },
   overrides: [
     {

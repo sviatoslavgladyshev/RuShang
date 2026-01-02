@@ -1,8 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_rating_bar/flutter_rating_bar.dart';
 import 'package:shop/l10n/app_localizations.dart';
-import 'package:http/http.dart' as http;
-import 'dart:convert';
+import 'package:shop/utils/translation_service.dart';
 
 import '../constants.dart';
 
@@ -53,46 +52,67 @@ class _ReviewItemCardState extends State<ReviewItemCard> {
       final locale = Localizations.localeOf(context);
       final targetLanguage = locale.languageCode;
 
-      // Use a free translation API (MyMemory Translation API)
       // Limit text length to avoid URL length issues
       final textToTranslate = widget.reviewText.length > 500 
           ? widget.reviewText.substring(0, 500) 
           : widget.reviewText;
       
-      final url = Uri.parse(
-        'https://api.mymemory.translated.net/get?q=${Uri.encodeComponent(textToTranslate)}&langpair=auto|$targetLanguage',
-      );
-
-      final response = await http.get(url).timeout(const Duration(seconds: 10));
+      // Detect source language
+      final sourceLanguage = TranslationService.detectSourceLanguage(textToTranslate);
       
-      if (response.statusCode == 200) {
-        final data = json.decode(response.body);
-        if (data['responseStatus'] == 200 && data['responseData'] != null) {
-          final translatedText = data['responseData']['translatedText'] as String;
+      // Only translate if languages are different
+      if (sourceLanguage == targetLanguage) {
+        setState(() {
+          _isTranslating = false;
+          _translationError = 'Source and target languages are the same';
+        });
+        return;
+      }
+      
+      // Use TranslationService with proper name preservation
+      // Extract potential proper names (user names, brand names, etc.)
+      final properNames = <String>[];
+      
+      // Extract user name if it looks like a proper name
+      if (widget.userName.isNotEmpty && 
+          (widget.userName[0].toUpperCase() == widget.userName[0] || 
+           widget.userName.contains(' '))) {
+        properNames.add(widget.userName);
+      }
+      
+      // Use TranslationService
+      final translatedText = await TranslationService.translateWithProperNames(
+        textToTranslate,
+        sourceLanguage,
+        targetLanguage,
+        explicitProperNames: properNames.isNotEmpty ? properNames : null,
+      );
+      
+      if (mounted) {
           setState(() {
             _translatedText = translatedText;
             _isTranslated = true;
             _isTranslating = false;
-          });
-        } else {
-          throw Exception('Translation API error');
-        }
-      } else {
-        throw Exception('Failed to translate: ${response.statusCode}');
+          _translationError = null;
+        });
       }
-    } catch (e) {
-      setState(() {
-        _translationError = e.toString();
-        _isTranslating = false;
-      });
+    } catch (e, stackTrace) {
+      print('Review translation error: $e');
+      print('Stack trace: $stackTrace');
       
       if (mounted) {
+        setState(() {
+          _translationError = e.toString().replaceAll('Exception: ', '');
+          _isTranslating = false;
+        });
+        
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
             content: Text(
-              '${AppLocalizations.of(context)!.translationFailed}: ${_translationError}',
+              '${AppLocalizations.of(context)!.translationFailed}: ${_translationError ?? "Unknown error"}',
             ),
             backgroundColor: Theme.of(context).colorScheme.error,
+            duration: const Duration(seconds: 4),
           ),
         );
       }
@@ -230,7 +250,7 @@ class _ReviewItemCardState extends State<ReviewItemCard> {
                   TextButton.icon(
                     onPressed: _translateText,
                     icon: Icon(
-                      _isTranslated ? Icons.translate_off : Icons.translate,
+                      _isTranslated ? Icons.close : Icons.translate,
                       size: 18,
                     ),
                     label: Text(

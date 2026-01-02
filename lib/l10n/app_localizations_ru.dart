@@ -665,10 +665,11 @@ class AppLocalizationsRu extends AppLocalizations {
   String get enableNotifications => 'Включить уведомления';
 
   @override
-  String get noReviews => 'Нет отзывов';
+  String get noReviews => 'Пока нет отзывов';
 
   @override
-  String get reviewsWillAppearHere => 'Отзывы появятся здесь';
+  String get reviewsWillAppearHere =>
+      'Отзывы появятся здесь, когда клиенты оставят их.';
 
   @override
   String get placeInformation => 'Информация о месте';
@@ -825,4 +826,247 @@ class AppLocalizationsRu extends AppLocalizations {
   @override
   String get failedToPickImage =>
       'Не удалось выбрать изображение. Пожалуйста, попробуйте снова.';
+
+  @override
+  String get buyNow => 'Купить сейчас';
+
+  @override
+  String get unitPrice => 'Цена за единицу';
+
+  @override
+  String get totalPrice => 'Общая цена';
+
+  @override
+  String get addToCart => 'Добавить в корзину';
+
+  @override
+  String get productDetails => 'Детали товара';
+
+  @override
+  String get returns => 'Возвраты';
+
+  @override
+  String get youMayAlsoLike => 'Вам также может понравиться';
+
+  @override
+  String get productInfo => 'Информация о товаре';
+
+  @override
+  String reviewsCount(int count) {
+    return '($count отзывов)';
+  }
+
+  @override
+  String get size => 'Размер';
+
+  @override
+  String get bust => 'Обхват груди';
+
+  @override
+  String get waist => 'Талия';
+
+  @override
+  String get hips => 'Бедра';
+
+  @override
+  String get sizeGuide => 'Таблица размеров';
+
+  @override
+  String get selectSizeToCheck =>
+      'Выберите размер, чтобы проверить наличие в магазинах и варианты самовывоза.';
+
+  @override
+  String get checkStores => 'Проверить магазины';
+
+  @override
+  String get showTranslated => 'Показать перевод';
+
+  @override
+  String get availableInStock => 'В наличии';
+
+  @override
+  String get currentlyUnavailable => 'Временно недоступно';
+
+  @override
+  String get selectSize => 'Выберите размер';
+
+  @override
+  String get quantity => 'Количество';
+
+  @override
+  String get selectColor => 'Выберите цвет';
+
+  @override
+  String get returnPolicy =>
+      'Бесплатный предоплаченный возврат и обмен для заказов, отправленных в США. Получите возврат средств быстрее с помощью простого онлайн-возврата и распечатайте БЕСПЛАТНУЮ предоплаченную этикетку возврата SmartLabel@ онлайн! Верните или обменяйте любой неиспользованный или дефектный товар по почте или в одном из наших магазинов в США или Канаде. Товары, изготовленные на заказ, не могут быть отменены, обменены или возвращены.';
+
+  @override
+  String get autoLocate => 'Автоматическое определение';
+
+  @override
+  String get currentLocation => 'Текущее местоположение';
+
+  @override
+  String get searchLocations => 'Поиск местоположений...';
+
+  @override
+  String get selectLocation => 'Выбрать местоположение';
+
+  @override
+  String get appName => 'Ориента';
+
+  @override
+  String get myOffers => 'Мои предложения';
+
+  @override
+  String get createOffer => 'Создать предложение';
+
+  @override
+  String get editOffer => 'Редактировать предложение';
+
+  @override
+  String get newOffer => 'Новое предложение';
+
+  @override
+  String get offerDetails => 'Детали предложения';
+
+  @override
+  String get offerTitle => 'Название предложения';
+
+  @override
+  String get enterOfferTitle => 'Введите название предложения';
+
+  @override
+  String get pleaseEnterOfferTitle =>
+      'Пожалуйста, введите название предложения';
+
+  @override
+  String get enterOfferDescription => 'Опишите ваше предложение';
+
+  @override
+  String get pricing => 'Цены';
+
+  @override
+  String get discountPercent => 'Скидка %';
+
+  @override
+  String get promoCode => 'Промокод';
+
+  @override
+  String get originalPrice => 'Оригинальная цена';
+
+  @override
+  String get offerPrice => 'Цена по акции';
+
+  @override
+  String get validity => 'Срок действия';
+
+  @override
+  String get expirationDate => 'Дата окончания';
+
+  @override
+  String get selectDate => 'Выберите дату';
+
+  @override
+  String get termsAndConditions => 'Условия и правила';
+
+  @override
+  String get enterTerms => 'Введите условия и правила';
+
+  @override
+  String get publishOffer => 'Опубликовать предложение';
+
+  @override
+  String get updateOffer => 'Обновить предложение';
+
+  @override
+  String get offerCreated => 'Предложение успешно создано!';
+
+  @override
+  String get offerUpdated => 'Предложение успешно обновлено!';
+
+  @override
+  String get offerDeleted => 'Предложение успешно удалено!';
+
+  @override
+  String get deleteOffer => 'Удалить предложение';
+
+  @override
+  String get deleteOfferConfirmation =>
+      'Вы уверены, что хотите удалить это предложение?';
+
+  @override
+  String get active => 'Активные';
+
+  @override
+  String get expired => 'Истёкшие';
+
+  @override
+  String get noActiveOffers => 'Нет активных предложений';
+
+  @override
+  String get noExpiredOffers => 'Нет истекших предложений';
+
+  @override
+  String get createFirstOffer =>
+      'Создайте первое предложение, чтобы привлечь клиентов!';
+
+  @override
+  String get views => 'просмотров';
+
+  @override
+  String get clicks => 'кликов';
+
+  @override
+  String get daysLeft => 'дней осталось';
+
+  @override
+  String get pause => 'Приостановить';
+
+  @override
+  String get activate => 'Активировать';
+
+  @override
+  String get messages => 'Сообщения';
+
+  @override
+  String get noMessages => 'Пока нет сообщений';
+
+  @override
+  String get noMessagesBusinessDescription =>
+      'Когда клиенты свяжутся с вами, их сообщения появятся здесь.';
+
+  @override
+  String get noMessagesUserDescription =>
+      'Начните разговор с бизнесом, чтобы увидеть сообщения здесь.';
+
+  @override
+  String get pleaseLogin => 'Пожалуйста, войдите, чтобы просмотреть сообщения';
+
+  @override
+  String get newMessage => 'Новое сообщение';
+
+  @override
+  String get sendingMessageTo => 'Отправка сообщения';
+
+  @override
+  String get yourMessage => 'Ваше сообщение';
+
+  @override
+  String get writeYourMessage => 'Напишите ваше сообщение здесь...';
+
+  @override
+  String get sendMessage => 'Отправить сообщение';
+
+  @override
+  String get typeMessage => 'Введите сообщение...';
+
+  @override
+  String get startConversation => 'Начните разговор';
+
+  @override
+  String get imageUrl => 'URL изображения';
+
+  @override
+  String get offers => 'Акции';
 }

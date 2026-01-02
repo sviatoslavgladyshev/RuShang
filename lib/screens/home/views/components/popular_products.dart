@@ -3,13 +3,47 @@ import 'package:shop/components/business/business_card.dart';
 import 'package:shop/l10n/app_localizations.dart';
 import 'package:shop/models/product_model.dart';
 import 'package:shop/route/screen_export.dart';
+import 'package:shop/services/business_service.dart';
 
 import '../../../../constants.dart';
 
-class PopularProducts extends StatelessWidget {
+class PopularProducts extends StatefulWidget {
   const PopularProducts({
     super.key,
   });
+
+  @override
+  State<PopularProducts> createState() => _PopularProductsState();
+}
+
+class _PopularProductsState extends State<PopularProducts> {
+  List<BusinessModel> _businesses = [];
+  bool _isLoading = true;
+
+  @override
+  void initState() {
+    super.initState();
+    _loadBusinesses();
+  }
+
+  Future<void> _loadBusinesses() async {
+    try {
+      final businesses = await BusinessService.getPopularBusinesses(limit: 10);
+      if (mounted) {
+        setState(() {
+          _businesses = businesses;
+          _isLoading = false;
+        });
+      }
+    } catch (e) {
+      print('Error loading popular businesses: $e');
+      if (mounted) {
+        setState(() {
+          _isLoading = false;
+        });
+      }
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -23,27 +57,32 @@ class PopularProducts extends StatelessWidget {
             style: Theme.of(context).textTheme.titleSmall,
           ),
         ),
-        // While loading use 👇
-        // const ProductsSkelton(),
+        if (_isLoading)
+          const SizedBox(
+            height: 220,
+            child: Center(child: CircularProgressIndicator()),
+          )
+        else if (_businesses.isEmpty)
+          const SizedBox.shrink()
+        else
         SizedBox(
           height: 220,
           child: ListView.builder(
             scrollDirection: Axis.horizontal,
-            // Find demoPopularBusinesses on models/product_model.dart
-            itemCount: demoPopularBusinesses.length,
+              itemCount: _businesses.length,
             itemBuilder: (context, index) => Padding(
               padding: EdgeInsets.only(
                 left: defaultPadding,
-                right: index == demoPopularBusinesses.length - 1
+                  right: index == _businesses.length - 1
                     ? defaultPadding
                     : 0,
               ),
               child: BusinessCard(
-                image: demoPopularBusinesses[index].image,
-                category: demoPopularBusinesses[index].category,
-                title: demoPopularBusinesses[index].title,
-                rating: demoPopularBusinesses[index].rating,
-                reviewCount: demoPopularBusinesses[index].reviewCount,
+                  image: _businesses[index].image,
+                  category: _businesses[index].category,
+                  title: _businesses[index].title,
+                  rating: _businesses[index].rating,
+                  reviewCount: _businesses[index].reviewCount,
                 press: () {
                   Navigator.pushNamed(context, productDetailsScreenRoute,
                       arguments: index.isEven);

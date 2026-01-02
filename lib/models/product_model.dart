@@ -2,12 +2,17 @@
 import 'package:shop/constants.dart';
 
 class BusinessModel {
+  final String? id;
   final String image, category, title, description;
   final String? address, phone, website;
   final double? rating;
   final int? reviewCount;
+  final bool isPopular;
+  final bool isFeatured;
+  final bool isRecommended;
 
   BusinessModel({
+    this.id,
     required this.image,
     required this.category,
     required this.title,
@@ -17,7 +22,45 @@ class BusinessModel {
     this.website,
     this.rating,
     this.reviewCount,
+    this.isPopular = false,
+    this.isFeatured = false,
+    this.isRecommended = false,
   });
+
+  factory BusinessModel.fromMap(Map<String, dynamic> map, String id) {
+    return BusinessModel(
+      id: id,
+      image: map['image'] as String? ?? '',
+      category: map['category'] as String? ?? '',
+      title: map['title'] as String? ?? '',
+      description: map['description'] as String? ?? '',
+      address: map['address'] as String?,
+      phone: map['phone'] as String?,
+      website: map['website'] as String?,
+      rating: (map['rating'] as num?)?.toDouble(),
+      reviewCount: map['reviewCount'] as int?,
+      isPopular: map['isPopular'] as bool? ?? false,
+      isFeatured: map['isFeatured'] as bool? ?? false,
+      isRecommended: map['isRecommended'] as bool? ?? false,
+    );
+  }
+
+  Map<String, dynamic> toMap() {
+    return {
+      'image': image,
+      'category': category,
+      'title': title,
+      'description': description,
+      'address': address,
+      'phone': phone,
+      'website': website,
+      'rating': rating,
+      'reviewCount': reviewCount,
+      'isPopular': isPopular,
+      'isFeatured': isFeatured,
+      'isRecommended': isRecommended,
+    };
+  }
 }
 
 List<BusinessModel> demoPopularBusinesses = [

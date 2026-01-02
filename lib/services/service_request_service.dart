@@ -1,0 +1,333 @@
+import 'package:cloud_firestore/cloud_firestore.dart';
+import 'package:firebase_auth/firebase_auth.dart';
+import 'package:shop/services/api_service.dart';
+
+/// Status of a service request
+enum ServiceRequestStatus {
+  pending,
+  accepted,
+  rejected,
+  inProgress,
+  completed,
+  cancelled,
+}
+
+extension ServiceRequestStatusExtension on ServiceRequestStatus {
+  String get value {
+    switch (this) {
+      case ServiceRequestStatus.pending:
+        return 'pending';
+      case ServiceRequestStatus.accepted:
+        return 'accepted';
+      case ServiceRequestStatus.rejected:
+        return 'rejected';
+      case ServiceRequestStatus.inProgress:
+        return 'in_progress';
+      case ServiceRequestStatus.completed:
+        return 'completed';
+      case ServiceRequestStatus.cancelled:
+        return 'cancelled';
+    }
+  }
+
+  static ServiceRequestStatus fromString(String value) {
+    switch (value) {
+      case 'pending':
+        return ServiceRequestStatus.pending;
+      case 'accepted':
+        return ServiceRequestStatus.accepted;
+      case 'rejected':
+        return ServiceRequestStatus.rejected;
+      case 'in_progress':
+        return ServiceRequestStatus.inProgress;
+      case 'completed':
+        return ServiceRequestStatus.completed;
+      case 'cancelled':
+        return ServiceRequestStatus.cancelled;
+      default:
+        return ServiceRequestStatus.pending;
+    }
+  }
+}
+
+/// Model for a service request
+class ServiceRequestModel {
+  final String id;
+  final String businessId;
+  final String businessOwnerId;
+  final String businessName;
+  final String? businessImage;
+  final String? serviceId;
+  final String serviceName;
+  final String? description;
+  final String userId;
+  final String userName;
+  final String? userEmail;
+  final String? userPhone;
+  final String? userImage;
+  final String? preferredDate;
+  final String? preferredTime;
+  final String? scheduledDate;
+  final String? scheduledTime;
+  final ServiceRequestStatus status;
+  final List<Map<String, dynamic>> statusHistory;
+  final double? estimatedPrice;
+  final double? finalPrice;
+  final String currency;
+  final String? userNotes;
+  final String? businessNotes;
+  final DateTime createdAt;
+  final DateTime? acceptedAt;
+  final DateTime? completedAt;
+
+  ServiceRequestModel({
+    required this.id,
+    required this.businessId,
+    required this.businessOwnerId,
+    required this.businessName,
+    this.businessImage,
+    this.serviceId,
+    required this.serviceName,
+    this.description,
+    required this.userId,
+    required this.userName,
+    this.userEmail,
+    this.userPhone,
+    this.userImage,
+    this.preferredDate,
+    this.preferredTime,
+    this.scheduledDate,
+    this.scheduledTime,
+    required this.status,
+    required this.statusHistory,
+    this.estimatedPrice,
+    this.finalPrice,
+    required this.currency,
+    this.userNotes,
+    this.businessNotes,
+    required this.createdAt,
+    this.acceptedAt,
+    this.completedAt,
+  });
+
+  factory ServiceRequestModel.fromMap(Map<String, dynamic> map, String id) {
+    return ServiceRequestModel(
+      id: id,
+      businessId: map['businessId'] as String? ?? '',
+      businessOwnerId: map['businessOwnerId'] as String? ?? '',
+      businessName: map['businessName'] as String? ?? '',
+      businessImage: map['businessImage'] as String?,
+      serviceId: map['serviceId'] as String?,
+      serviceName: map['serviceName'] as String? ?? 'Service',
+      description: map['description'] as String?,
+      userId: map['userId'] as String? ?? '',
+      userName: map['userName'] as String? ?? '',
+      userEmail: map['userEmail'] as String?,
+      userPhone: map['userPhone'] as String?,
+      userImage: map['userImage'] as String?,
+      preferredDate: map['preferredDate'] as String?,
+      preferredTime: map['preferredTime'] as String?,
+      scheduledDate: map['scheduledDate'] as String?,
+      scheduledTime: map['scheduledTime'] as String?,
+      status: ServiceRequestStatusExtension.fromString(map['status'] as String? ?? 'pending'),
+      statusHistory: (map['statusHistory'] as List<dynamic>?)
+          ?.map((e) => Map<String, dynamic>.from(e as Map))
+          .toList() ?? [],
+      estimatedPrice: (map['estimatedPrice'] as num?)?.toDouble(),
+      finalPrice: (map['finalPrice'] as num?)?.toDouble(),
+      currency: map['currency'] as String? ?? 'CNY',
+      userNotes: map['userNotes'] as String?,
+      businessNotes: map['businessNotes'] as String?,
+      createdAt: (map['createdAt'] as Timestamp?)?.toDate() ?? DateTime.now(),
+      acceptedAt: (map['acceptedAt'] as Timestamp?)?.toDate(),
+      completedAt: (map['completedAt'] as Timestamp?)?.toDate(),
+    );
+  }
+}
+
+/// Service Request Service
+class ServiceRequestService {
+  static final FirebaseFirestore _firestore = FirebaseFirestore.instance;
+
+  /// Create a new service request
+  static Future<ServiceRequestModel?> create({
+    required String businessId,
+    String? serviceId,
+    required String serviceName,
+    String? description,
+    String? preferredDate,
+    String? preferredTime,
+    Map<String, String>? contactInfo,
+  }) async {
+    try {
+      final response = await ApiService.post('/service-requests', body: {
+        'businessId': businessId,
+        'serviceId': serviceId,
+        'serviceName': serviceName,
+        'description': description,
+        'preferredDate': preferredDate,
+        'preferredTime': preferredTime,
+        'contactInfo': contactInfo,
+      });
+
+      if (response['success'] == true && response['data'] != null) {
+        final data = response['data'] as Map<String, dynamic>;
+        return ServiceRequestModel.fromMap(data, data['id'] ?? '');
+      }
+      return null;
+    } catch (e) {
+      print('Error creating service request: $e');
+      return null;
+    }
+  }
+
+  /// Get service requests for the current user
+  static Future<List<ServiceRequestModel>> getUserRequests({String? status}) async {
+    try {
+      final queryParams = <String, String>{'type': 'user'};
+      if (status != null) queryParams['status'] = status;
+
+      final response = await ApiService.get('/service-requests', queryParams: queryParams);
+
+      if (response['success'] == true && response['data'] != null) {
+        final List<dynamic> requestsData = response['data'];
+        return requestsData.map((data) {
+          return ServiceRequestModel.fromMap(data as Map<String, dynamic>, data['id'] ?? '');
+        }).toList();
+      }
+      return [];
+    } catch (e) {
+      print('Error getting user requests: $e');
+      return [];
+    }
+  }
+
+  /// Get service requests for business owner
+  static Future<List<ServiceRequestModel>> getBusinessRequests({String? status}) async {
+    try {
+      final queryParams = <String, String>{'type': 'business'};
+      if (status != null) queryParams['status'] = status;
+
+      final response = await ApiService.get('/service-requests', queryParams: queryParams);
+
+      if (response['success'] == true && response['data'] != null) {
+        final List<dynamic> requestsData = response['data'];
+        return requestsData.map((data) {
+          return ServiceRequestModel.fromMap(data as Map<String, dynamic>, data['id'] ?? '');
+        }).toList();
+      }
+      return [];
+    } catch (e) {
+      print('Error getting business requests: $e');
+      return [];
+    }
+  }
+
+  /// Accept a service request (business only)
+  static Future<bool> accept(String requestId, {
+    double? estimatedPrice,
+    String? scheduledDate,
+    String? scheduledTime,
+    String? businessNotes,
+  }) async {
+    try {
+      final response = await ApiService.put('/service-requests/$requestId/accept', body: {
+        'estimatedPrice': estimatedPrice,
+        'scheduledDate': scheduledDate,
+        'scheduledTime': scheduledTime,
+        'businessNotes': businessNotes,
+      });
+      return response['success'] == true;
+    } catch (e) {
+      print('Error accepting request: $e');
+      return false;
+    }
+  }
+
+  /// Reject a service request (business only)
+  static Future<bool> reject(String requestId, {String? reason}) async {
+    try {
+      final response = await ApiService.put('/service-requests/$requestId/reject', body: {
+        'reason': reason,
+      });
+      return response['success'] == true;
+    } catch (e) {
+      print('Error rejecting request: $e');
+      return false;
+    }
+  }
+
+  /// Cancel a service request
+  static Future<bool> cancel(String requestId, {String? reason}) async {
+    try {
+      final response = await ApiService.put('/service-requests/$requestId/cancel', body: {
+        'reason': reason,
+      });
+      return response['success'] == true;
+    } catch (e) {
+      print('Error cancelling request: $e');
+      return false;
+    }
+  }
+
+  /// Start progress (business only)
+  static Future<bool> startProgress(String requestId, {String? note}) async {
+    try {
+      final response = await ApiService.put('/service-requests/$requestId/start', body: {
+        'note': note,
+      });
+      return response['success'] == true;
+    } catch (e) {
+      print('Error starting progress: $e');
+      return false;
+    }
+  }
+
+  /// Complete a service request (business only)
+  static Future<bool> complete(String requestId, {double? finalPrice, String? completionNotes}) async {
+    try {
+      final response = await ApiService.put('/service-requests/$requestId/complete', body: {
+        'finalPrice': finalPrice,
+        'completionNotes': completionNotes,
+      });
+      return response['success'] == true;
+    } catch (e) {
+      print('Error completing request: $e');
+      return false;
+    }
+  }
+
+  /// Get pending request count for business
+  static Future<int> getPendingCount() async {
+    try {
+      final response = await ApiService.get('/service-requests/pending-count');
+      if (response['success'] == true && response['data'] != null) {
+        return response['data']['pendingCount'] as int? ?? 0;
+      }
+      return 0;
+    } catch (e) {
+      print('Error getting pending count: $e');
+      return 0;
+    }
+  }
+
+  /// Get service requests stream for real-time updates
+  static Stream<List<ServiceRequestModel>> getRequestsStream({String type = 'user'}) {
+    final userId = FirebaseAuth.instance.currentUser?.uid;
+    if (userId == null) return Stream.value([]);
+
+    final field = type == 'user' ? 'userId' : 'businessOwnerId';
+    
+    return _firestore
+        .collection('serviceRequests')
+        .where(field, isEqualTo: userId)
+        .orderBy('createdAt', descending: true)
+        .snapshots()
+        .map((snapshot) {
+      return snapshot.docs.map((doc) {
+        return ServiceRequestModel.fromMap(doc.data(), doc.id);
+      }).toList();
+    });
+  }
+}
+

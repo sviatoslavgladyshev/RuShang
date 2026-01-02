@@ -798,4 +798,246 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get failedToPickImage => '无法选择图像。请重试。';
+
+  @override
+  String get buyNow => '立即购买';
+
+  @override
+  String get unitPrice => '单价';
+
+  @override
+  String get totalPrice => '总价';
+
+  @override
+  String get addToCart => '添加到购物车';
+
+  @override
+  String get productDetails => '产品详情';
+
+  @override
+  String get returns => '退货';
+
+  @override
+  String get youMayAlsoLike => '您可能还喜欢';
+
+  @override
+  String get productInfo => '产品信息';
+
+  @override
+  String reviewsCount(int count) {
+    return '($count 条评论)';
+  }
+
+  @override
+  String get size => '尺寸';
+
+  @override
+  String get bust => '胸围';
+
+  @override
+  String get waist => '腰围';
+
+  @override
+  String get hips => '臀围';
+
+  @override
+  String get sizeGuide => '尺码指南';
+
+  @override
+  String get selectSizeToCheck => '选择尺寸以检查商店可用性和店内取货选项。';
+
+  @override
+  String get checkStores => '检查商店';
+
+  @override
+  String get showTranslated => '显示翻译';
+
+  @override
+  String get availableInStock => '有库存';
+
+  @override
+  String get currentlyUnavailable => '目前缺货';
+
+  @override
+  String get selectSize => '选择尺寸';
+
+  @override
+  String get quantity => '数量';
+
+  @override
+  String get selectColor => '选择颜色';
+
+  @override
+  String get returnPolicy =>
+      '运往美国的订单可免费预付退货和换货。通过简单的在线退货更快获得退款，并在线打印免费的预付退货智能标签！通过邮寄或在我们位于美国或加拿大的任何商店地点退回或更换任何未使用或有缺陷的商品。定制商品不能取消、更换或退货。';
+
+  @override
+  String get autoLocate => '自动定位';
+
+  @override
+  String get currentLocation => '当前位置';
+
+  @override
+  String get searchLocations => '搜索位置...';
+
+  @override
+  String get selectLocation => '选择位置';
+
+  @override
+  String get appName => '定向';
+
+  @override
+  String get myOffers => 'Мои предложения';
+
+  @override
+  String get createOffer => 'Создать предложение';
+
+  @override
+  String get editOffer => 'Редактировать предложение';
+
+  @override
+  String get newOffer => 'Новое предложение';
+
+  @override
+  String get offerDetails => 'Детали предложения';
+
+  @override
+  String get offerTitle => 'Название предложения';
+
+  @override
+  String get enterOfferTitle => 'Введите название предложения';
+
+  @override
+  String get pleaseEnterOfferTitle =>
+      'Пожалуйста, введите название предложения';
+
+  @override
+  String get enterOfferDescription => 'Опишите ваше предложение';
+
+  @override
+  String get pricing => 'Цены';
+
+  @override
+  String get discountPercent => 'Скидка %';
+
+  @override
+  String get promoCode => 'Промокод';
+
+  @override
+  String get originalPrice => 'Оригинальная цена';
+
+  @override
+  String get offerPrice => 'Цена по акции';
+
+  @override
+  String get validity => 'Срок действия';
+
+  @override
+  String get expirationDate => 'Дата окончания';
+
+  @override
+  String get selectDate => 'Выберите дату';
+
+  @override
+  String get termsAndConditions => 'Условия и правила';
+
+  @override
+  String get enterTerms => 'Введите условия и правила';
+
+  @override
+  String get publishOffer => 'Опубликовать предложение';
+
+  @override
+  String get updateOffer => 'Обновить предложение';
+
+  @override
+  String get offerCreated => 'Предложение успешно создано!';
+
+  @override
+  String get offerUpdated => 'Предложение успешно обновлено!';
+
+  @override
+  String get offerDeleted => 'Предложение успешно удалено!';
+
+  @override
+  String get deleteOffer => 'Удалить предложение';
+
+  @override
+  String get deleteOfferConfirmation =>
+      'Вы уверены, что хотите удалить это предложение?';
+
+  @override
+  String get active => 'Активные';
+
+  @override
+  String get expired => 'Истёкшие';
+
+  @override
+  String get noActiveOffers => 'Нет активных предложений';
+
+  @override
+  String get noExpiredOffers => 'Нет истекших предложений';
+
+  @override
+  String get createFirstOffer =>
+      'Создайте первое предложение, чтобы привлечь клиентов!';
+
+  @override
+  String get views => 'просмотров';
+
+  @override
+  String get clicks => 'кликов';
+
+  @override
+  String get daysLeft => 'дней осталось';
+
+  @override
+  String get pause => 'Приостановить';
+
+  @override
+  String get activate => 'Активировать';
+
+  @override
+  String get messages => 'Сообщения';
+
+  @override
+  String get noMessages => 'Пока нет сообщений';
+
+  @override
+  String get noMessagesBusinessDescription =>
+      'Когда клиенты свяжутся с вами, их сообщения появятся здесь.';
+
+  @override
+  String get noMessagesUserDescription =>
+      'Начните разговор с бизнесом, чтобы увидеть сообщения здесь.';
+
+  @override
+  String get pleaseLogin => 'Пожалуйста, войдите, чтобы просмотреть сообщения';
+
+  @override
+  String get newMessage => 'Новое сообщение';
+
+  @override
+  String get sendingMessageTo => 'Отправка сообщения';
+
+  @override
+  String get yourMessage => 'Ваше сообщение';
+
+  @override
+  String get writeYourMessage => 'Напишите ваше сообщение здесь...';
+
+  @override
+  String get sendMessage => 'Отправить сообщение';
+
+  @override
+  String get typeMessage => 'Введите сообщение...';
+
+  @override
+  String get startConversation => 'Начните разговор';
+
+  @override
+  String get imageUrl => 'URL изображения';
+
+  @override
+  String get offers => 'Акции';
 }

@@ -3,12 +3,13 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:shop/components/cart_button.dart';
 import 'package:shop/components/custom_modal_bottom_sheet.dart';
 import 'package:shop/components/network_image_with_loader.dart';
+import 'package:shop/l10n/app_localizations.dart';
 import 'package:shop/screens/product/views/added_to_cart_message_screen.dart';
 import 'package:shop/screens/product/views/components/product_list_tile.dart';
 import 'package:shop/screens/product/views/location_permission_store_availability_screen.dart';
 import 'package:shop/screens/product/views/size_guide_screen.dart';
-
-import '../../../constants.dart';
+import 'package:shop/constants.dart';
+import 'package:shop/core/colors.dart';
 import 'components/product_quantity.dart';
 import 'components/selected_colors.dart';
 import 'components/selected_size.dart';
@@ -27,8 +28,8 @@ class _ProductBuyNowScreenState extends State<ProductBuyNowScreen> {
     return Scaffold(
       bottomNavigationBar: CartButton(
         price: 269.4,
-        title: "Add to cart",
-        subTitle: "Total price",
+        title: AppLocalizations.of(context)!.addToCart,
+        subTitle: AppLocalizations.of(context)!.totalPrice,
         press: () {
           customModalBottomSheet(
             context,
@@ -40,20 +41,24 @@ class _ProductBuyNowScreenState extends State<ProductBuyNowScreen> {
       body: Column(
         children: [
           Padding(
-            padding: const EdgeInsets.symmetric(
-                horizontal: defaultPadding / 2, vertical: defaultPadding),
+            padding: EdgeInsets.symmetric(
+              horizontal: defaultPadding / 2,
+              vertical: defaultPadding,
+            ),
             child: Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
                 const BackButton(),
                 Text(
-                  "Sleeveless Ruffle",
+                  sampleProductName,
                   style: Theme.of(context).textTheme.titleSmall,
                 ),
                 IconButton(
                   onPressed: () {},
-                  icon: SvgPicture.asset("assets/icons/Bookmark.svg",
-                      color: Theme.of(context).textTheme.bodyLarge!.color),
+                  icon: SvgPicture.asset(
+                    "assets/icons/Bookmark.svg",
+                    color: Theme.of(context).textTheme.bodyLarge!.color,
+                  ),
                 ),
               ],
             ),
@@ -61,7 +66,7 @@ class _ProductBuyNowScreenState extends State<ProductBuyNowScreen> {
           Expanded(
             child: CustomScrollView(
               slivers: [
-                const SliverToBoxAdapter(
+                SliverToBoxAdapter(
                   child: Padding(
                     padding: EdgeInsets.symmetric(horizontal: defaultPadding),
                     child: AspectRatio(
@@ -71,7 +76,7 @@ class _ProductBuyNowScreenState extends State<ProductBuyNowScreen> {
                   ),
                 ),
                 SliverPadding(
-                  padding: const EdgeInsets.all(defaultPadding),
+                  padding: EdgeInsets.all(defaultPadding),
                   sliver: SliverToBoxAdapter(
                     child: Row(
                       crossAxisAlignment: CrossAxisAlignment.start,
@@ -95,11 +100,11 @@ class _ProductBuyNowScreenState extends State<ProductBuyNowScreen> {
                 SliverToBoxAdapter(
                   child: SelectedColors(
                     colors: const [
-                      Color(0xFFEA6262),
-                      Color(0xFFB1CC63),
-                      Color(0xFFFFBF5F),
-                      Color(0xFF9FE1DD),
-                      Color(0xFFC482DB),
+                      AppColors.productRed,
+                      AppColors.productGreen,
+                      AppColors.productOrange,
+                      AppColors.productTeal,
+                      AppColors.productPurple,
                     ],
                     selectedColorIndex: 2,
                     press: (value) {},
@@ -113,9 +118,9 @@ class _ProductBuyNowScreenState extends State<ProductBuyNowScreen> {
                   ),
                 ),
                 SliverPadding(
-                  padding: const EdgeInsets.symmetric(vertical: defaultPadding),
+                  padding: EdgeInsets.symmetric(vertical: defaultPadding),
                   sliver: ProductListTile(
-                    title: "Size guide",
+                    title: AppLocalizations.of(context)!.sizeGuide,
                     svgSrc: "assets/icons/Sizeguid.svg",
                     isShowBottomBorder: true,
                     press: () {
@@ -128,28 +133,26 @@ class _ProductBuyNowScreenState extends State<ProductBuyNowScreen> {
                   ),
                 ),
                 SliverPadding(
-                  padding:
-                      const EdgeInsets.symmetric(horizontal: defaultPadding),
+                  padding: EdgeInsets.symmetric(horizontal: defaultPadding),
                   sliver: SliverToBoxAdapter(
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        const SizedBox(height: defaultPadding / 2),
+                        SizedBox(height: defaultPadding / 2),
                         Text(
-                          "Store pickup availability",
+                          AppLocalizations.of(context)!.storePickupAvailability,
                           style: Theme.of(context).textTheme.titleSmall,
                         ),
-                        const SizedBox(height: defaultPadding / 2),
-                        const Text(
-                            "Select a size to check store availability and In-Store pickup options.")
+                        SizedBox(height: defaultPadding / 2),
+                        Text(AppLocalizations.of(context)!.selectSizeToCheck)
                       ],
                     ),
                   ),
                 ),
                 SliverPadding(
-                  padding: const EdgeInsets.symmetric(vertical: defaultPadding),
+                  padding: EdgeInsets.symmetric(vertical: defaultPadding),
                   sliver: ProductListTile(
-                    title: "Check stores",
+                    title: AppLocalizations.of(context)!.checkStores,
                     svgSrc: "assets/icons/Stores.svg",
                     isShowBottomBorder: true,
                     press: () {
@@ -161,8 +164,7 @@ class _ProductBuyNowScreenState extends State<ProductBuyNowScreen> {
                     },
                   ),
                 ),
-                const SliverToBoxAdapter(
-                    child: SizedBox(height: defaultPadding))
+                SliverToBoxAdapter(child: SizedBox(height: defaultPadding))
               ],
             ),
           )

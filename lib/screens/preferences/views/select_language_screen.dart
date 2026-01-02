@@ -3,6 +3,7 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:shop/constants.dart';
 import 'package:shop/l10n/app_localizations.dart';
 import 'package:shop/main.dart';
+import 'package:shop/core/colors.dart';
 
 class SelectLanguageScreen extends StatefulWidget {
   const SelectLanguageScreen({super.key});
@@ -23,7 +24,7 @@ class _SelectLanguageScreenState extends State<SelectLanguageScreen> {
       ),
       body: SafeArea(
         child: Padding(
-          padding: const EdgeInsets.all(defaultPadding * 1.5),
+          padding: EdgeInsets.all(defaultPadding * 1.5),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
@@ -33,17 +34,17 @@ class _SelectLanguageScreenState extends State<SelectLanguageScreen> {
                       fontWeight: FontWeight.bold,
                     ),
               ),
-              const SizedBox(height: defaultPadding * 2),
+              SizedBox(height: defaultPadding * 2),
               _LanguageOption(
                 flag: Container(
                   width: 48,
                   height: 48,
                   decoration: BoxDecoration(
-                    borderRadius: BorderRadius.circular(8),
-                    border: Border.all(color: Colors.grey.shade300, width: 0.5),
+                    borderRadius: BorderRadius.circular(defaultPadding / 2),
+                    border: Border.all(color: blackColor20, width: 0.5),
                   ),
                   child: ClipRRect(
-                    borderRadius: BorderRadius.circular(8),
+                    borderRadius: BorderRadius.circular(defaultPadding / 2),
                     child: SvgPicture.asset(
                       'assets/flags/England.svg',
                       width: 48,
@@ -60,7 +61,7 @@ class _SelectLanguageScreenState extends State<SelectLanguageScreen> {
                   Navigator.pop(context);
                 },
               ),
-              const SizedBox(height: defaultPadding),
+              SizedBox(height: defaultPadding),
               _LanguageOption(
                 flag: _RussianFlag(width: 48, height: 48),
                 title: 'Русский',
@@ -71,17 +72,17 @@ class _SelectLanguageScreenState extends State<SelectLanguageScreen> {
                   Navigator.pop(context);
                 },
               ),
-              const SizedBox(height: defaultPadding),
+              SizedBox(height: defaultPadding),
               _LanguageOption(
                 flag: Container(
                   width: 48,
                   height: 48,
                   decoration: BoxDecoration(
-                    borderRadius: BorderRadius.circular(8),
-                    border: Border.all(color: Colors.grey.shade300, width: 0.5),
+                    borderRadius: BorderRadius.circular(defaultPadding / 2),
+                    border: Border.all(color: blackColor20, width: 0.5),
                   ),
                   child: ClipRRect(
-                    borderRadius: BorderRadius.circular(8),
+                    borderRadius: BorderRadius.circular(defaultPadding / 2),
                     child: SvgPicture.asset(
                       'assets/flags/China.svg',
                       width: 48,
@@ -121,32 +122,32 @@ class _RussianFlag extends StatelessWidget {
       width: width,
       height: height,
       decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(8),
-        border: Border.all(color: Colors.grey.shade300, width: 0.5),
+        borderRadius: BorderRadius.circular(defaultPadding / 2),
+        border: Border.all(color: blackColor20, width: 0.5),
       ),
       child: ClipRRect(
-        borderRadius: BorderRadius.circular(8),
+        borderRadius: BorderRadius.circular(defaultPadding / 2),
         child: Column(
           children: [
             Expanded(
               flex: 1,
               child: Container(
                 width: double.infinity,
-                color: const Color(0xFFFFFFFF),
+                color: whiteColor,
               ),
             ),
             Expanded(
               flex: 1,
               child: Container(
                 width: double.infinity,
-                color: const Color(0xFF0039A6),
+                color: AppColors.russianBlue,
               ),
             ),
             Expanded(
               flex: 1,
               child: Container(
                 width: double.infinity,
-                color: const Color(0xFFD52B1E),
+                color: AppColors.russianRed,
               ),
             ),
           ],
@@ -179,10 +180,12 @@ class _LanguageOption extends StatelessWidget {
         onTap: onTap,
         borderRadius: BorderRadius.circular(defaultBorderRadious),
         child: Container(
-          padding: const EdgeInsets.all(defaultPadding),
+          padding: EdgeInsets.all(defaultPadding),
           decoration: BoxDecoration(
             border: Border.all(
-              color: isSelected ? primaryColor : Theme.of(context).dividerColor.withOpacity(0.3),
+              color: isSelected
+                  ? primaryColor
+                  : Theme.of(context).dividerColor.withOpacity(0.3),
               width: isSelected ? 2 : 1.5,
             ),
             borderRadius: BorderRadius.circular(defaultBorderRadious),
@@ -193,7 +196,7 @@ class _LanguageOption extends StatelessWidget {
           child: Row(
             children: [
               flag,
-              const SizedBox(width: defaultPadding),
+              SizedBox(width: defaultPadding),
               Expanded(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -201,15 +204,20 @@ class _LanguageOption extends StatelessWidget {
                     Text(
                       title,
                       style: Theme.of(context).textTheme.bodyLarge?.copyWith(
-                            fontWeight: isSelected ? FontWeight.w600 : FontWeight.w500,
+                            fontWeight:
+                                isSelected ? FontWeight.w600 : FontWeight.w500,
                             color: isSelected ? primaryColor : null,
                           ),
                     ),
-                    const SizedBox(height: 4),
+                    SizedBox(height: defaultPadding / 4),
                     Text(
                       subtitle,
                       style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                            color: Theme.of(context).textTheme.bodyLarge?.color?.withOpacity(0.6),
+                            color: Theme.of(context)
+                                .textTheme
+                                .bodyLarge
+                                ?.color
+                                ?.withOpacity(0.6),
                           ),
                     ),
                   ],
@@ -228,4 +236,3 @@ class _LanguageOption extends StatelessWidget {
     );
   }
 }
-

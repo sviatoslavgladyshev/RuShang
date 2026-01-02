@@ -2,16 +2,48 @@ import 'package:flutter/material.dart';
 import 'package:shop/l10n/app_localizations.dart';
 
 class CategoryModel {
+  final String? id;
   final String title;
   final String? image, svgSrc;
   final List<CategoryModel>? subCategories;
+  final String? parentId;
+  final bool hasImage;
+  final int order;
 
   CategoryModel({
+    this.id,
     required this.title,
     this.image,
     this.svgSrc,
     this.subCategories,
+    this.parentId,
+    this.hasImage = false,
+    this.order = 0,
   });
+
+  factory CategoryModel.fromMap(Map<String, dynamic> map, String id) {
+    return CategoryModel(
+      id: id,
+      title: map['title'] as String? ?? map['title_en'] as String? ?? '',
+      image: map['image'] as String?,
+      svgSrc: map['svgSrc'] as String?,
+      parentId: map['parentId'] as String?,
+      hasImage: map['hasImage'] as bool? ?? false,
+      order: map['order'] as int? ?? 0,
+    );
+  }
+
+  Map<String, dynamic> toMap() {
+    return {
+      'title': title,
+      'title_en': title, // For backward compatibility
+      'image': image,
+      'svgSrc': svgSrc,
+      'parentId': parentId,
+      'hasImage': hasImage,
+      'order': order,
+    };
+  }
 }
 
 List<CategoryModel> getDemoCategoriesWithImage(BuildContext context) {

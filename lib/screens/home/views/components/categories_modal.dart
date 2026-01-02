@@ -2,10 +2,44 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:shop/l10n/app_localizations.dart';
 import 'package:shop/models/category_model.dart';
+import 'package:shop/services/category_service.dart';
 import '../../../../constants.dart';
 
-class CategoriesModal extends StatelessWidget {
+class CategoriesModal extends StatefulWidget {
   const CategoriesModal({super.key});
+
+  @override
+  State<CategoriesModal> createState() => _CategoriesModalState();
+}
+
+class _CategoriesModalState extends State<CategoriesModal> {
+  List<CategoryModel> _categories = [];
+  bool _isLoading = true;
+
+  @override
+  void initState() {
+    super.initState();
+    _loadCategories();
+  }
+
+  Future<void> _loadCategories() async {
+    try {
+      final categories = await CategoryService.getCategories();
+      if (mounted) {
+        setState(() {
+          _categories = categories;
+          _isLoading = false;
+        });
+      }
+    } catch (e) {
+      print('Error loading categories: $e');
+      if (mounted) {
+        setState(() {
+          _isLoading = false;
+        });
+      }
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -51,11 +85,17 @@ class CategoriesModal extends StatelessWidget {
           const Divider(height: 1),
           // Categories list
           Expanded(
-            child: ListView.builder(
+            child: _isLoading
+                ? const Center(child: CircularProgressIndicator())
+                : _categories.isEmpty
+                    ? Center(
+                        child: Text(localizations.noResultsFound),
+                      )
+                    : ListView.builder(
               padding: const EdgeInsets.all(defaultPadding),
-              itemCount: demoCategories.length,
+                        itemCount: _categories.length,
               itemBuilder: (context, index) {
-                final category = demoCategories[index];
+                          final category = _categories[index];
                 return InkWell(
                   onTap: () {
                     Navigator.pop(context, category);

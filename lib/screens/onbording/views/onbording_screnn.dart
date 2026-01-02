@@ -5,7 +5,7 @@ import 'package:shop/constants.dart';
 import 'package:shop/route/route_constants.dart';
 import 'package:shop/main.dart';
 import 'package:shop/l10n/app_localizations.dart';
-
+import 'package:shop/core/colors.dart';
 import 'components/onbording_content.dart';
 
 class OnBordingScreen extends StatefulWidget {
@@ -77,7 +77,7 @@ class _OnBordingScreenState extends State<OnBordingScreen> {
       builder: (context) => Container(
         decoration: BoxDecoration(
           color: Theme.of(context).scaffoldBackgroundColor,
-          borderRadius: const BorderRadius.only(
+          borderRadius: BorderRadius.only(
             topLeft: Radius.circular(defaultBorderRadious * 2),
             topRight: Radius.circular(defaultBorderRadious * 2),
           ),
@@ -85,9 +85,8 @@ class _OnBordingScreenState extends State<OnBordingScreen> {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            // Handle bar
             Container(
-              margin: const EdgeInsets.only(top: defaultPadding / 2),
+              margin: EdgeInsets.only(top: defaultPadding / 2),
               width: 40,
               height: 4,
               decoration: BoxDecoration(
@@ -96,7 +95,7 @@ class _OnBordingScreenState extends State<OnBordingScreen> {
               ),
             ),
             Padding(
-              padding: const EdgeInsets.all(defaultPadding * 1.5),
+              padding: EdgeInsets.all(defaultPadding * 1.5),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
@@ -106,17 +105,17 @@ class _OnBordingScreenState extends State<OnBordingScreen> {
                     softWrap: false,
                     overflow: TextOverflow.visible,
                   ),
-                  const SizedBox(height: defaultPadding * 1.5),
+                  SizedBox(height: defaultPadding * 1.5),
                   _LanguageOption(
                     flag: Container(
                       width: 40,
                       height: 40,
                       decoration: BoxDecoration(
-                        borderRadius: BorderRadius.circular(8),
-                        border: Border.all(color: Colors.grey.shade300, width: 0.5),
+                        borderRadius: BorderRadius.circular(defaultPadding / 2),
+                        border: Border.all(color: blackColor20, width: 0.5),
                       ),
                       child: ClipRRect(
-                        borderRadius: BorderRadius.circular(8),
+                        borderRadius: BorderRadius.circular(defaultPadding / 2),
                         child: SvgPicture.asset(
                           'assets/flags/England.svg',
                           width: 40,
@@ -131,10 +130,10 @@ class _OnBordingScreenState extends State<OnBordingScreen> {
                     onTap: () {
                       MyApp.of(context)?.setLocale(const Locale('en'));
                       Navigator.pop(context);
-                      setState(() {}); // Refresh to update onboarding content
+                      setState(() {});
                     },
                   ),
-                  const SizedBox(height: defaultPadding),
+                  SizedBox(height: defaultPadding),
                   _LanguageOption(
                     flag: _RussianFlag(width: 40, height: 40),
                     title: 'Русский',
@@ -143,20 +142,20 @@ class _OnBordingScreenState extends State<OnBordingScreen> {
                     onTap: () {
                       MyApp.of(context)?.setLocale(const Locale('ru'));
                       Navigator.pop(context);
-                      setState(() {}); // Refresh to update onboarding content
+                      setState(() {});
                     },
                   ),
-                  const SizedBox(height: defaultPadding),
+                  SizedBox(height: defaultPadding),
                   _LanguageOption(
                     flag: Container(
                       width: 40,
                       height: 40,
                       decoration: BoxDecoration(
-                        borderRadius: BorderRadius.circular(8),
-                        border: Border.all(color: Colors.grey.shade300, width: 0.5),
+                        borderRadius: BorderRadius.circular(defaultPadding / 2),
+                        border: Border.all(color: blackColor20, width: 0.5),
                       ),
                       child: ClipRRect(
-                        borderRadius: BorderRadius.circular(8),
+                        borderRadius: BorderRadius.circular(defaultPadding / 2),
                         child: SvgPicture.asset(
                           'assets/flags/China.svg',
                           width: 40,
@@ -171,7 +170,7 @@ class _OnBordingScreenState extends State<OnBordingScreen> {
                     onTap: () {
                       MyApp.of(context)?.setLocale(const Locale('zh'));
                       Navigator.pop(context);
-                      setState(() {}); // Refresh to update onboarding content
+                      setState(() {});
                     },
                   ),
                   SizedBox(height: MediaQuery.of(context).padding.bottom),
@@ -189,7 +188,7 @@ class _OnBordingScreenState extends State<OnBordingScreen> {
     return Scaffold(
       body: SafeArea(
         child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: defaultPadding),
+          padding: EdgeInsets.symmetric(horizontal: defaultPadding),
           child: Column(
             children: [
               Row(
@@ -215,15 +214,17 @@ class _OnBordingScreenState extends State<OnBordingScreen> {
                     child: Text(
                       AppLocalizations.of(context)!.skip,
                       style: TextStyle(
-                          color: Theme.of(context).textTheme.bodyLarge!.color),
+                        color: Theme.of(context).textTheme.bodyLarge!.color,
+                      ),
                     ),
                   ),
                 ],
               ),
               Expanded(
                 child: AnimatedSwitcher(
-                  duration: const Duration(milliseconds: 500),
-                  transitionBuilder: (Widget child, Animation<double> animation) {
+                  duration: defaultDuration * 1.5,
+                  transitionBuilder:
+                      (Widget child, Animation<double> animation) {
                     return FadeTransition(
                       opacity: animation,
                       child: ScaleTransition(
@@ -245,7 +246,7 @@ class _OnBordingScreenState extends State<OnBordingScreen> {
                   ...List.generate(
                     _getOnbordData(context).length,
                     (index) => Padding(
-                      padding: const EdgeInsets.only(right: defaultPadding / 4),
+                      padding: EdgeInsets.only(right: defaultPadding / 4),
                       child: DotIndicator(isActive: index == _pageIndex),
                     ),
                   ),
@@ -269,8 +270,8 @@ class _OnBordingScreenState extends State<OnBordingScreen> {
                       ),
                       child: SvgPicture.asset(
                         "assets/icons/Arrow - Right.svg",
-                        colorFilter: const ColorFilter.mode(
-                          Colors.white,
+                        colorFilter: ColorFilter.mode(
+                          whiteColor,
                           BlendMode.srcIn,
                         ),
                       ),
@@ -278,7 +279,7 @@ class _OnBordingScreenState extends State<OnBordingScreen> {
                   ),
                 ],
               ),
-              const SizedBox(height: defaultPadding),
+              SizedBox(height: defaultPadding),
             ],
           ),
         ),
@@ -302,32 +303,32 @@ class _RussianFlag extends StatelessWidget {
       width: width,
       height: height,
       decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(8),
-        border: Border.all(color: Colors.grey.shade300, width: 0.5),
+        borderRadius: BorderRadius.circular(defaultPadding / 2),
+        border: Border.all(color: blackColor20, width: 0.5),
       ),
       child: ClipRRect(
-        borderRadius: BorderRadius.circular(8),
+        borderRadius: BorderRadius.circular(defaultPadding / 2),
         child: Column(
           children: [
             Expanded(
               flex: 1,
               child: Container(
                 width: double.infinity,
-                color: const Color(0xFFFFFFFF),
+                color: whiteColor,
               ),
             ),
             Expanded(
               flex: 1,
               child: Container(
                 width: double.infinity,
-                color: const Color(0xFF0039A6),
+                color: AppColors.russianBlue,
               ),
             ),
             Expanded(
               flex: 1,
               child: Container(
                 width: double.infinity,
-                color: const Color(0xFFD52B1E),
+                color: AppColors.russianRed,
               ),
             ),
           ],
@@ -336,7 +337,6 @@ class _RussianFlag extends StatelessWidget {
     );
   }
 }
-
 
 class _LanguageOption extends StatelessWidget {
   final Widget flag;
@@ -361,21 +361,19 @@ class _LanguageOption extends StatelessWidget {
         onTap: onTap,
         borderRadius: BorderRadius.circular(defaultBorderRadious),
         child: Container(
-          padding: const EdgeInsets.all(defaultPadding),
+          padding: EdgeInsets.all(defaultPadding),
           decoration: BoxDecoration(
             border: Border.all(
               color: isSelected ? primaryColor : blackColor20,
               width: isSelected ? 2 : 1.5,
             ),
             borderRadius: BorderRadius.circular(defaultBorderRadious),
-            color: isSelected
-                ? primaryColor.withOpacity(0.08)
-                : Colors.transparent,
+            color: isSelected ? primaryColor.withOpacity(0.08) : Colors.transparent,
           ),
           child: Row(
             children: [
               flag,
-              const SizedBox(width: defaultPadding),
+              SizedBox(width: defaultPadding),
               Expanded(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -383,11 +381,12 @@ class _LanguageOption extends StatelessWidget {
                     Text(
                       title,
                       style: Theme.of(context).textTheme.bodyLarge?.copyWith(
-                        fontWeight: isSelected ? FontWeight.w600 : FontWeight.w500,
+                            fontWeight:
+                                isSelected ? FontWeight.w600 : FontWeight.w500,
                         color: isSelected ? primaryColor : null,
                       ),
                     ),
-                    const SizedBox(height: 2),
+                    SizedBox(height: 2),
                     Text(
                       subtitle,
                       style: Theme.of(context).textTheme.bodySmall?.copyWith(

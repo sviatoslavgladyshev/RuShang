@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:shop/l10n/app_localizations.dart';
 
 import '../constants.dart';
 
@@ -6,17 +7,21 @@ class CartButton extends StatelessWidget {
   const CartButton({
     super.key,
     required this.price,
-    this.title = "Buy Now",
-    this.subTitle = "Unit price",
+    this.title,
+    this.subTitle,
     required this.press,
   });
 
   final double price;
-  final String title, subTitle;
+  final String? title, subTitle;
   final VoidCallback press;
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+    final displayTitle = title ?? l10n.buyNow;
+    final displaySubTitle = subTitle ?? l10n.unitPrice;
+    
     return SafeArea(
       child: Padding(
         padding: const EdgeInsets.symmetric(
@@ -52,7 +57,7 @@ class CartButton extends StatelessWidget {
                                 .copyWith(color: Colors.white),
                           ),
                           Text(
-                            subTitle,
+                            displaySubTitle,
                             style: const TextStyle(
                                 color: Colors.white54,
                                 fontWeight: FontWeight.w500),
@@ -68,7 +73,7 @@ class CartButton extends StatelessWidget {
                       height: double.infinity,
                       color: Colors.black.withOpacity(0.15),
                       child: Text(
-                        title,
+                        displayTitle,
                         style: Theme.of(context)
                             .textTheme
                             .titleSmall!

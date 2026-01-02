@@ -3,9 +3,43 @@ import 'package:shop/constants.dart';
 import 'package:shop/components/business/business_card.dart';
 import 'package:shop/l10n/app_localizations.dart';
 import 'package:shop/models/product_model.dart';
+import 'package:shop/services/business_service.dart';
 
-class KidsScreen extends StatelessWidget {
+class KidsScreen extends StatefulWidget {
   const KidsScreen({super.key});
+
+  @override
+  State<KidsScreen> createState() => _KidsScreenState();
+}
+
+class _KidsScreenState extends State<KidsScreen> {
+  List<BusinessModel> _businesses = [];
+  bool _isLoading = true;
+
+  @override
+  void initState() {
+    super.initState();
+    _loadBusinesses();
+  }
+
+  Future<void> _loadBusinesses() async {
+    try {
+      final businesses = await BusinessService.getRecommendedBusinesses(limit: 20);
+      if (mounted) {
+        setState(() {
+          _businesses = businesses;
+          _isLoading = false;
+        });
+      }
+    } catch (e) {
+      print('Error loading businesses: $e');
+      if (mounted) {
+        setState(() {
+          _isLoading = false;
+        });
+      }
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -14,7 +48,13 @@ class KidsScreen extends StatelessWidget {
         title: Text(AppLocalizations.of(context)!.businesses),
       ),
       body: SafeArea(
-        child: Padding(
+        child: _isLoading
+            ? const Center(child: CircularProgressIndicator())
+            : _businesses.isEmpty
+                ? Center(
+                    child: Text(AppLocalizations.of(context)!.noResultsFound),
+                  )
+                : Padding(
           padding: const EdgeInsets.all(defaultPadding),
           child: GridView.builder(
             gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
@@ -23,14 +63,14 @@ class KidsScreen extends StatelessWidget {
               crossAxisSpacing: defaultPadding,
               mainAxisSpacing: defaultPadding,
             ),
-            itemCount: demoRecommendedBusinesses.length,
+                      itemCount: _businesses.length,
             itemBuilder: (context, index) {
               return BusinessCard(
-                image: demoRecommendedBusinesses[index].image,
-                category: demoRecommendedBusinesses[index].category,
-                title: demoRecommendedBusinesses[index].title,
-                rating: demoRecommendedBusinesses[index].rating,
-                reviewCount: demoRecommendedBusinesses[index].reviewCount,
+                          image: _businesses[index].image,
+                          category: _businesses[index].category,
+                          title: _businesses[index].title,
+                          rating: _businesses[index].rating,
+                          reviewCount: _businesses[index].reviewCount,
                 press: () {},
               );
             },

@@ -58,7 +58,7 @@ class OrderProgress extends StatelessWidget {
           ),
         ),
         isCanceled
-            ? const Expanded(
+            ? Expanded(
                 child: ProcessDotWithLine(
                   title: AppLocalizations.of(context)!.canceled,
                   status: OrderProcessStatus.canceled,
