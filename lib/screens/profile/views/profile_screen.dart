@@ -8,9 +8,12 @@ import 'package:shop/l10n/app_localizations.dart';
 import 'package:shop/route/screen_export.dart';
 import 'package:shop/utils/account_type_manager.dart';
 import 'package:shop/services/user_service.dart';
+import 'package:shop/screens/bookings/views/bookings_screen.dart';
+import 'package:shop/screens/b2b/views/b2b_offers_screen.dart';
 import 'package:shop/services/location_service.dart';
 import 'package:shop/components/location_picker.dart';
 import 'package:shop/utils/translation_service.dart';
+import 'account_screen.dart';
 
 import 'components/profile_card.dart';
 import 'components/profile_menu_item_list_tile.dart';
@@ -119,6 +122,20 @@ class _ProfileScreenState extends State<ProfileScreen> {
     return '$city, $country';
   }
 
+  String _getCurrentLanguageName(BuildContext context) {
+    final currentLocale = Localizations.localeOf(context);
+    switch (currentLocale.languageCode) {
+      case 'en':
+        return 'English';
+      case 'ru':
+        return 'Русский';
+      case 'zh':
+        return '中文';
+      default:
+        return 'English';
+    }
+  }
+
   Future<void> _loadUserData() async {
     try {
       final userData = await UserService.getUserData();
@@ -138,20 +155,6 @@ class _ProfileScreenState extends State<ProfileScreen> {
 
   Future<void> _refreshUserData() async {
     await _loadUserData();
-  }
-
-  String _getCurrentLanguageName(BuildContext context) {
-    final currentLocale = Localizations.localeOf(context);
-    switch (currentLocale.languageCode) {
-      case 'en':
-        return 'English';
-      case 'ru':
-        return 'Русский';
-      case 'zh':
-        return '中文';
-      default:
-        return 'English';
-    }
   }
 
   @override
@@ -183,18 +186,19 @@ class _ProfileScreenState extends State<ProfileScreen> {
                     }
                   },
                 ),
-          Padding(
-            padding: const EdgeInsets.symmetric(
-                horizontal: defaultPadding, vertical: defaultPadding * 1.5),
-            child: GestureDetector(
-              onTap: () {},
-              child: const AspectRatio(
-                aspectRatio: 1.8,
-                child:
-                    NetworkImageWithLoader("https://i.imgur.com/dz0BBom.png"),
-              ),
-            ),
-          ),
+          // Starter plan banner - commented out
+          // Padding(
+          //   padding: const EdgeInsets.symmetric(
+          //       horizontal: defaultPadding, vertical: defaultPadding * 1.5),
+          //   child: GestureDetector(
+          //     onTap: () {},
+          //     child: const AspectRatio(
+          //       aspectRatio: 1.8,
+          //       child:
+          //           NetworkImageWithLoader("https://i.imgur.com/dz0BBom.png"),
+          //     ),
+          //   ),
+          // ),
 
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: defaultPadding),
@@ -204,12 +208,16 @@ class _ProfileScreenState extends State<ProfileScreen> {
             ),
           ),
           const SizedBox(height: defaultPadding / 2),
-          // Messages for all users
           ProfileMenuListTile(
-            text: l10n.messages,
-            svgSrc: "assets/icons/Chat.svg",
+            text: l10n.account,
+            svgSrc: "assets/icons/Profile.svg",
             press: () {
-              Navigator.pushNamed(context, conversationsScreenRoute);
+              Navigator.push(
+                context,
+                MaterialPageRoute(
+                  builder: (_) => const AccountScreen(),
+                ),
+              );
             },
           ),
           if (AccountTypeManager.isBusiness()) ...[
@@ -227,6 +235,18 @@ class _ProfileScreenState extends State<ProfileScreen> {
                 Navigator.pushNamed(context, myOffersScreenRoute);
               },
             ),
+            ProfileMenuListTile(
+              text: l10n.b2bOffers,
+              svgSrc: "assets/icons/Discount.svg",
+              press: () {
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(
+                    builder: (_) => const B2BOffersScreen(),
+                  ),
+                );
+              },
+            ),
           ],
           ProfileMenuListTile(
             text: AccountTypeManager.isBusiness() ? l10n.visits : l10n.myPlaces,
@@ -236,22 +256,15 @@ class _ProfileScreenState extends State<ProfileScreen> {
             },
           ),
           ProfileMenuListTile(
-            text: l10n.favorites,
-            svgSrc: "assets/icons/Wishlist.svg",
-            press: () {},
-          ),
-          ProfileMenuListTile(
-            text: l10n.addresses,
-            svgSrc: "assets/icons/Address.svg",
+            text: l10n.myBookings,
+            svgSrc: "assets/icons/Order.svg",
             press: () {
-              Navigator.pushNamed(context, addressesScreenRoute);
-            },
-          ),
-          ProfileMenuListTile(
-            text: l10n.settings,
-            svgSrc: "assets/icons/card.svg",
-            press: () {
-              Navigator.pushNamed(context, emptyPaymentScreenRoute);
+              Navigator.push(
+                context,
+                MaterialPageRoute(
+                  builder: (_) => const BookingsScreen(),
+                ),
+              );
             },
           ),
           const SizedBox(height: defaultPadding),
@@ -279,14 +292,6 @@ class _ProfileScreenState extends State<ProfileScreen> {
             },
           ),
           const SizedBox(height: defaultPadding),
-          Padding(
-            padding: const EdgeInsets.symmetric(
-                horizontal: defaultPadding, vertical: defaultPadding / 2),
-            child: Text(
-              l10n.settings,
-              style: Theme.of(context).textTheme.titleSmall,
-            ),
-          ),
           DividerListTileWithTrilingText(
             svgSrc: "assets/icons/Language.svg",
             title: l10n.language,

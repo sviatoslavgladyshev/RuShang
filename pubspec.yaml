@@ -27,6 +27,7 @@ dependencies:
   intl_phone_field: ^3.2.0
   image_picker: ^1.0.7
   http: ^1.1.0
+  flutter_dotenv: ^5.1.0
   
   # Firebase
   firebase_core: ^3.6.0
@@ -54,6 +55,7 @@ flutter:
     - assets/flags/icons/4x3/
     - assets/logo/
     - assets/screens/
+    - .env
 
   generate: true
 

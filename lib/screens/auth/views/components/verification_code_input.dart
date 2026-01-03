@@ -26,6 +26,8 @@ class _VerificationCodeInputState extends State<VerificationCodeInput> {
   final List<TextEditingController> _controllers = [];
   final List<FocusNode> _focusNodes = [];
   final List<String> _codes = [];
+  final TextEditingController _pasteController = TextEditingController();
+  final FocusNode _pasteFocusNode = FocusNode();
 
   @override
   void initState() {
@@ -50,21 +52,52 @@ class _VerificationCodeInputState extends State<VerificationCodeInput> {
     for (var node in _focusNodes) {
       node.dispose();
     }
+    _pasteController.dispose();
+    _pasteFocusNode.dispose();
     super.dispose();
+  }
+
+  void _handlePaste(String pastedText) {
+    // Extract only digits from pasted text
+    final digitsOnly = pastedText.replaceAll(RegExp(r'[^0-9]'), '');
+    
+    if (digitsOnly.length >= widget.length) {
+      // Take first 6 digits
+      final code = digitsOnly.substring(0, widget.length);
+      
+      // Fill all fields with the pasted code
+      for (int i = 0; i < widget.length; i++) {
+        _codes[i] = code[i];
+        _controllers[i].text = code[i];
+      }
+      
+      // Clear paste controller
+      _pasteController.clear();
+      
+      // Focus on last field
+      _focusNodes[widget.length - 1].requestFocus();
+      
+      // Check if complete
+      _checkCompletion();
+    } else if (digitsOnly.isNotEmpty) {
+      // Partial paste - fill what we can
+      for (int i = 0; i < digitsOnly.length && i < widget.length; i++) {
+        _codes[i] = digitsOnly[i];
+        _controllers[i].text = digitsOnly[i];
+      }
+      // Focus on next empty field or last field
+      final nextIndex = digitsOnly.length < widget.length ? digitsOnly.length : widget.length - 1;
+      _focusNodes[nextIndex].requestFocus();
+      _checkCompletion();
+    }
   }
 
   void _onCodeChanged(int index, String value) {
     if (value.length > 1) {
-      // Handle paste
-      final pastedCode = value.substring(0, widget.length);
-      for (int i = 0; i < pastedCode.length && i < widget.length; i++) {
-        _codes[i] = pastedCode[i];
-        _controllers[i].text = pastedCode[i];
-        if (i < widget.length - 1) {
-          _focusNodes[i + 1].requestFocus();
-        }
-      }
-      _checkCompletion();
+      // Handle paste in individual field
+      _handlePaste(value);
+      // Clear the field that received the paste
+      _controllers[index].clear();
       return;
     }
 
@@ -98,7 +131,33 @@ class _VerificationCodeInputState extends State<VerificationCodeInput> {
 
   @override
   Widget build(BuildContext context) {
-    return Row(
+    return Stack(
+      children: [
+        // Hidden TextField for paste - positioned off-screen but can receive focus
+        Positioned(
+          left: -1000,
+          top: -1000,
+          child: SizedBox(
+            width: 1,
+            height: 1,
+            child: TextField(
+              controller: _pasteController,
+              focusNode: _pasteFocusNode,
+              keyboardType: TextInputType.number,
+              inputFormatters: [
+                FilteringTextInputFormatter.digitsOnly,
+                LengthLimitingTextInputFormatter(widget.length),
+              ],
+              onChanged: (value) {
+                if (value.length >= widget.length) {
+                  _handlePaste(value);
+                }
+              },
+            ),
+          ),
+        ),
+        // Main code input fields
+        Row(
       mainAxisAlignment: MainAxisAlignment.spaceEvenly,
       children: List.generate(
         widget.length,
@@ -107,8 +166,24 @@ class _VerificationCodeInputState extends State<VerificationCodeInput> {
           height: 60,
           child: Focus(
             onKeyEvent: (node, event) {
-              if (event is KeyDownEvent && 
-                  event.logicalKey == LogicalKeyboardKey.backspace) {
+                  // Handle Ctrl+V or Cmd+V for paste
+                  if (event is KeyDownEvent) {
+                    final isMetaPressed = HardwareKeyboard.instance.isMetaPressed;
+                    final isControlPressed = HardwareKeyboard.instance.isControlPressed;
+                    if (event.logicalKey == LogicalKeyboardKey.keyV &&
+                        (isMetaPressed || isControlPressed)) {
+                      // Trigger paste by focusing the hidden field
+                      _pasteFocusNode.requestFocus();
+                      // Wait a bit then try to paste
+                      Future.delayed(const Duration(milliseconds: 100), () async {
+                        final clipboardData = await Clipboard.getData(Clipboard.kTextPlain);
+                        if (clipboardData?.text != null) {
+                          _handlePaste(clipboardData!.text!);
+                        }
+                      });
+                      return KeyEventResult.handled;
+                    }
+                    if (event.logicalKey == LogicalKeyboardKey.backspace) {
                 if (_controllers[index].text.isEmpty && index > 0) {
                   // If current field is empty, move to previous and clear it
                   _focusNodes[index - 1].requestFocus();
@@ -118,7 +193,6 @@ class _VerificationCodeInputState extends State<VerificationCodeInput> {
                   return KeyEventResult.handled;
                 } else if (_controllers[index].text.isNotEmpty) {
                   // If current field has text, clear it first
-                  // The onChanged will handle moving to previous if needed
                   _controllers[index].clear();
                   _codes[index] = '';
                   _checkCompletion();
@@ -129,9 +203,18 @@ class _VerificationCodeInputState extends State<VerificationCodeInput> {
                     });
                   }
                   return KeyEventResult.handled;
+                      }
                 }
               }
               return KeyEventResult.ignored;
+                },
+                child: GestureDetector(
+                  onLongPress: () async {
+                    // On long press, show paste option or handle paste
+                    final clipboardData = await Clipboard.getData(Clipboard.kTextPlain);
+                    if (clipboardData?.text != null) {
+                      _handlePaste(clipboardData!.text!);
+                    }
             },
             child: TextField(
               controller: _controllers[index],
@@ -147,7 +230,7 @@ class _VerificationCodeInputState extends State<VerificationCodeInput> {
                     fontWeight: FontWeight.bold,
                   ),
               decoration: InputDecoration(
-                contentPadding: const EdgeInsets.symmetric(vertical: 0),
+                      contentPadding: const EdgeInsets.symmetric(vertical: 0, horizontal: 4),
                 border: OutlineInputBorder(
                   borderRadius: BorderRadius.circular(defaultBorderRadious),
                   borderSide: BorderSide(
@@ -175,6 +258,9 @@ class _VerificationCodeInputState extends State<VerificationCodeInput> {
           ),
         ),
       ),
+          ),
+        ),
+      ],
     );
   }
 }

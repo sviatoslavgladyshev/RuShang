@@ -3,7 +3,7 @@
  * Firestore triggers for real-time chat functionality
  */
 
-const functions = require("firebase-functions");
+const {onDocumentCreated, onDocumentUpdated} = require("firebase-functions/v2/firestore");
 const admin = require("firebase-admin");
 const NotificationService = require("../services/notificationService");
 
@@ -11,12 +11,11 @@ const NotificationService = require("../services/notificationService");
  * Triggered when a new message is created
  * Sends push notification to the recipient
  */
-const onNewMessage = functions.firestore
-    .document("chats/{chatId}/messages/{messageId}")
-    .onCreate(async (snapshot, context) => {
-      const {chatId} = context.params;
-      const message = snapshot.data();
-
+const onNewMessage = onDocumentCreated(
+    "chats/{chatId}/messages/{messageId}",
+    async (event) => {
+      const {chatId} = event.params;
+      const message = event.data.data();
       try {
         const db = admin.firestore();
 
@@ -64,12 +63,12 @@ const onNewMessage = functions.firestore
  * Triggered when messages are marked as read
  * Can be used for read receipts
  */
-const onMessageRead = functions.firestore
-    .document("chats/{chatId}/messages/{messageId}")
-    .onUpdate(async (change, context) => {
-      const {chatId, messageId} = context.params;
-      const before = change.before.data();
-      const after = change.after.data();
+const onMessageRead = onDocumentUpdated(
+    "chats/{chatId}/messages/{messageId}",
+    async (event) => {
+      const {chatId, messageId} = event.params;
+      const before = event.data.before.data();
+      const after = event.data.after.data();
 
       // Check if message was just marked as read
       if (!before.isRead && after.isRead) {

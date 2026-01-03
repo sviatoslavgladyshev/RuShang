@@ -110,6 +110,45 @@ class ServiceRequestModel {
     this.completedAt,
   });
 
+  /// Helper to parse timestamp from various formats (Timestamp, Map, String, or null)
+  static DateTime? _parseTimestamp(dynamic value) {
+    if (value == null) return null;
+    
+    // If it's already a Timestamp object (from Firestore)
+    if (value is Timestamp) {
+      return value.toDate();
+    }
+    
+    // If it's a Map (from API JSON response)
+    if (value is Map<String, dynamic>) {
+      // Check if it's a Firestore timestamp format
+      if (value.containsKey('_seconds') || value.containsKey('seconds')) {
+        final seconds = (value['_seconds'] ?? value['seconds']) as int?;
+        final nanoseconds = (value['_nanoseconds'] ?? value['nanoseconds'] ?? 0) as int;
+        if (seconds != null) {
+          return DateTime.fromMillisecondsSinceEpoch(
+            seconds * 1000 + (nanoseconds ~/ 1000000),
+          );
+        }
+      }
+      // If it's an empty map (serverTimestamp placeholder), return null
+      if (value.isEmpty) {
+        return null;
+      }
+    }
+    
+    // If it's a String (ISO format)
+    if (value is String) {
+      try {
+        return DateTime.parse(value);
+      } catch (e) {
+        return null;
+      }
+    }
+    
+    return null;
+  }
+
   factory ServiceRequestModel.fromMap(Map<String, dynamic> map, String id) {
     return ServiceRequestModel(
       id: id,
@@ -138,9 +177,9 @@ class ServiceRequestModel {
       currency: map['currency'] as String? ?? 'CNY',
       userNotes: map['userNotes'] as String?,
       businessNotes: map['businessNotes'] as String?,
-      createdAt: (map['createdAt'] as Timestamp?)?.toDate() ?? DateTime.now(),
-      acceptedAt: (map['acceptedAt'] as Timestamp?)?.toDate(),
-      completedAt: (map['completedAt'] as Timestamp?)?.toDate(),
+      createdAt: _parseTimestamp(map['createdAt']) ?? DateTime.now(),
+      acceptedAt: _parseTimestamp(map['acceptedAt']),
+      completedAt: _parseTimestamp(map['completedAt']),
     );
   }
 }
@@ -170,14 +209,19 @@ class ServiceRequestService {
         'contactInfo': contactInfo,
       });
 
+      print('Service request response: $response');
+
       if (response['success'] == true && response['data'] != null) {
         final data = response['data'] as Map<String, dynamic>;
         return ServiceRequestModel.fromMap(data, data['id'] ?? '');
+      } else {
+        final error = response['error'] ?? 'Unknown error';
+        print('Service request creation failed: $error');
+        throw Exception(error);
       }
-      return null;
     } catch (e) {
       print('Error creating service request: $e');
-      return null;
+      rethrow;
     }
   }
 
@@ -312,6 +356,29 @@ class ServiceRequestService {
   }
 
   /// Get service requests stream for real-time updates
+  /// Get recent requests from user's subcollection (faster, direct Firestore access)
+  static Future<List<ServiceRequestModel>> getRecentUserRequests({int limit = 5}) async {
+    try {
+      final user = FirebaseAuth.instance.currentUser;
+      if (user == null) return [];
+
+      final snapshot = await _firestore
+          .collection("users")
+          .doc(user.uid)
+          .collection("requests")
+          .orderBy("createdAt", descending: true)
+          .limit(limit)
+          .get();
+
+      return snapshot.docs.map((doc) {
+        return ServiceRequestModel.fromMap(doc.data(), doc.id);
+      }).toList();
+    } catch (e) {
+      print("Error getting recent user requests: $e");
+      return [];
+    }
+  }
+
   static Stream<List<ServiceRequestModel>> getRequestsStream({String type = 'user'}) {
     final userId = FirebaseAuth.instance.currentUser?.uid;
     if (userId == null) return Stream.value([]);

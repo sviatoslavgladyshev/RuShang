@@ -1,5 +1,6 @@
 import 'dart:ui';
 import 'package:flutter/material.dart';
+import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:shop/l10n/app_localizations.dart';
 import 'package:shop/route/route_constants.dart';
 import 'package:shop/route/router.dart' as router;
@@ -12,14 +13,23 @@ import 'package:shop/utils/translation_service.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
+  
+  // Load environment variables
+  try {
+    await dotenv.load(fileName: ".env");
+  } catch (e) {
+    print('Warning: Could not load .env file: $e');
+  }
+  
   await Firebase.initializeApp(
     options: DefaultFirebaseOptions.currentPlatform,
   );
 
-  const apiKey =
-      String.fromEnvironment('GOOGLE_TRANSLATE_API_KEY', defaultValue: '');
-  if (apiKey.isNotEmpty) {
-    TranslationService.setApiKey(apiKey);
+  // Try to get Google Translate API key from environment
+  final translateApiKey = dotenv.env['GOOGLE_TRANSLATE_API_KEY'] ?? 
+      const String.fromEnvironment('GOOGLE_TRANSLATE_API_KEY', defaultValue: '');
+  if (translateApiKey.isNotEmpty) {
+    TranslationService.setApiKey(translateApiKey);
   }
 
   runApp(const MyApp());

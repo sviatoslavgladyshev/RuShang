@@ -442,10 +442,10 @@ abstract class AppLocalizations {
   /// **'Имя'**
   String get firstName;
 
-  /// No description provided for @businessName.
+  /// Метка поля названия бизнеса при регистрации
   ///
   /// In ru, this message translates to:
-  /// **'Название бизнеса'**
+  /// **'Название бизнеса *'**
   String get businessName;
 
   /// No description provided for @confirmPassword.
@@ -1036,7 +1036,7 @@ abstract class AppLocalizations {
   /// **'Опубликовать бизнес'**
   String get publishBusiness;
 
-  /// No description provided for @businessInformation.
+  /// Заголовок раздела информации о бизнесе при регистрации
   ///
   /// In ru, this message translates to:
   /// **'Информация о бизнесе'**
@@ -1138,11 +1138,65 @@ abstract class AppLocalizations {
   /// **'URL изображения (необязательно)'**
   String get imageUrlLabel;
 
+  /// Заголовок экрана публикации товара или услуги
+  ///
+  /// In ru, this message translates to:
+  /// **'Опубликовать товар/услугу'**
+  String get publishProductService;
+
+  /// Заголовок раздела информации о товаре/услуге
+  ///
+  /// In ru, this message translates to:
+  /// **'Информация о товаре/услуге'**
+  String get productServiceInformation;
+
+  /// Метка поля названия товара/услуги
+  ///
+  /// In ru, this message translates to:
+  /// **'Название товара/услуги *'**
+  String get productServiceName;
+
+  /// Сообщение валидации для названия товара/услуги
+  ///
+  /// In ru, this message translates to:
+  /// **'Пожалуйста, введите название товара/услуги'**
+  String get pleaseEnterProductServiceName;
+
+  /// Подсказка для поля названия товара/услуги
+  ///
+  /// In ru, this message translates to:
+  /// **'Введите название товара или услуги'**
+  String get enterProductServiceNameHint;
+
+  /// Сообщение валидации для названия бизнеса при регистрации
+  ///
+  /// In ru, this message translates to:
+  /// **'Пожалуйста, введите название бизнеса'**
+  String get pleaseEnterBusinessNameSignup;
+
+  /// Подсказка для поля названия бизнеса при регистрации
+  ///
+  /// In ru, this message translates to:
+  /// **'Введите название вашего бизнеса'**
+  String get enterBusinessNameHintSignup;
+
+  /// Текст кнопки для завершения регистрации бизнеса
+  ///
+  /// In ru, this message translates to:
+  /// **'Завершить регистрацию'**
+  String get completeRegistration;
+
   /// No description provided for @publish.
   ///
   /// In ru, this message translates to:
   /// **'Опубликовать'**
   String get publish;
+
+  /// Сообщение, отображаемое когда нет рекомендаций
+  ///
+  /// In ru, this message translates to:
+  /// **'Рекомендации недоступны'**
+  String get noRecommendations;
 
   /// No description provided for @favoritesEmpty.
   ///
@@ -1165,7 +1219,7 @@ abstract class AppLocalizations {
   /// No description provided for @recommendedForYou.
   ///
   /// In ru, this message translates to:
-  /// **'Рекомендуем \nСпециально для вас'**
+  /// **'Рекомендовано для вас'**
   String get recommendedForYou;
 
   /// No description provided for @noRatings.
@@ -1636,6 +1690,18 @@ abstract class AppLocalizations {
   /// **'Не удалось выбрать изображение. Пожалуйста, попробуйте снова.'**
   String get failedToPickImage;
 
+  /// No description provided for @businessLogo.
+  ///
+  /// In ru, this message translates to:
+  /// **'Логотип бизнеса'**
+  String get businessLogo;
+
+  /// No description provided for @invalidImageFormat.
+  ///
+  /// In ru, this message translates to:
+  /// **'Пожалуйста, выберите файл JPG или PNG.'**
+  String get invalidImageFormat;
+
   /// No description provided for @buyNow.
   ///
   /// In ru, this message translates to:
@@ -1837,7 +1903,7 @@ abstract class AppLocalizations {
   /// No description provided for @offerTitle.
   ///
   /// In ru, this message translates to:
-  /// **'Название предложения'**
+  /// **'Введите название предложения'**
   String get offerTitle;
 
   /// No description provided for @enterOfferTitle.
@@ -1903,7 +1969,7 @@ abstract class AppLocalizations {
   /// No description provided for @selectDate.
   ///
   /// In ru, this message translates to:
-  /// **'Выберите дату'**
+  /// **'Выбрать дату'**
   String get selectDate;
 
   /// No description provided for @termsAndConditions.
@@ -2103,6 +2169,474 @@ abstract class AppLocalizations {
   /// In ru, this message translates to:
   /// **'Акции'**
   String get offers;
+
+  /// No description provided for @description.
+  ///
+  /// In ru, this message translates to:
+  /// **'Описание'**
+  String get description;
+
+  /// No description provided for @cancel.
+  ///
+  /// In ru, this message translates to:
+  /// **'Отмена'**
+  String get cancel;
+
+  /// No description provided for @delete.
+  ///
+  /// In ru, this message translates to:
+  /// **'Удалить'**
+  String get delete;
+
+  /// No description provided for @edit.
+  ///
+  /// In ru, this message translates to:
+  /// **'Редактировать'**
+  String get edit;
+
+  /// No description provided for @bookAppointment.
+  ///
+  /// In ru, this message translates to:
+  /// **'Забронировать встречу'**
+  String get bookAppointment;
+
+  /// No description provided for @selectTime.
+  ///
+  /// In ru, this message translates to:
+  /// **'Выбрать время'**
+  String get selectTime;
+
+  /// No description provided for @pleaseSelectDate.
+  ///
+  /// In ru, this message translates to:
+  /// **'Пожалуйста, выберите дату'**
+  String get pleaseSelectDate;
+
+  /// No description provided for @pleaseSelectTime.
+  ///
+  /// In ru, this message translates to:
+  /// **'Пожалуйста, выберите время'**
+  String get pleaseSelectTime;
+
+  /// No description provided for @enterBookingDescription.
+  ///
+  /// In ru, this message translates to:
+  /// **'Введите описание бронирования или особые пожелания...'**
+  String get enterBookingDescription;
+
+  /// No description provided for @submitBooking.
+  ///
+  /// In ru, this message translates to:
+  /// **'Отправить запрос'**
+  String get submitBooking;
+
+  /// No description provided for @bookingRequestSent.
+  ///
+  /// In ru, this message translates to:
+  /// **'Запрос на бронирование успешно отправлен!'**
+  String get bookingRequestSent;
+
+  /// No description provided for @myRecentBookings.
+  ///
+  /// In ru, this message translates to:
+  /// **'Мои недавние бронирования'**
+  String get myRecentBookings;
+
+  /// No description provided for @viewAll.
+  ///
+  /// In ru, this message translates to:
+  /// **'Посмотреть все'**
+  String get viewAll;
+
+  /// No description provided for @pending.
+  ///
+  /// In ru, this message translates to:
+  /// **'В ожидании'**
+  String get pending;
+
+  /// No description provided for @accepted.
+  ///
+  /// In ru, this message translates to:
+  /// **'Принято'**
+  String get accepted;
+
+  /// No description provided for @inProgress.
+  ///
+  /// In ru, this message translates to:
+  /// **'В процессе'**
+  String get inProgress;
+
+  /// No description provided for @completed.
+  ///
+  /// In ru, this message translates to:
+  /// **'Завершено'**
+  String get completed;
+
+  /// No description provided for @rejected.
+  ///
+  /// In ru, this message translates to:
+  /// **'Отклонено'**
+  String get rejected;
+
+  /// No description provided for @cancelled.
+  ///
+  /// In ru, this message translates to:
+  /// **'Отменено'**
+  String get cancelled;
+
+  /// No description provided for @myBookings.
+  ///
+  /// In ru, this message translates to:
+  /// **'Бронь'**
+  String get myBookings;
+
+  /// No description provided for @noBookings.
+  ///
+  /// In ru, this message translates to:
+  /// **'Пока нет бронирований'**
+  String get noBookings;
+
+  /// No description provided for @created.
+  ///
+  /// In ru, this message translates to:
+  /// **'Создано'**
+  String get created;
+
+  /// No description provided for @bookingDetails.
+  ///
+  /// In ru, this message translates to:
+  /// **'Детали бронирования'**
+  String get bookingDetails;
+
+  /// No description provided for @status.
+  ///
+  /// In ru, this message translates to:
+  /// **'Статус'**
+  String get status;
+
+  /// No description provided for @serviceDetails.
+  ///
+  /// In ru, this message translates to:
+  /// **'Детали услуги'**
+  String get serviceDetails;
+
+  /// No description provided for @service.
+  ///
+  /// In ru, this message translates to:
+  /// **'Услуга'**
+  String get service;
+
+  /// No description provided for @scheduledDate.
+  ///
+  /// In ru, this message translates to:
+  /// **'Запланированная дата'**
+  String get scheduledDate;
+
+  /// No description provided for @scheduledTime.
+  ///
+  /// In ru, this message translates to:
+  /// **'Запланированное время'**
+  String get scheduledTime;
+
+  /// No description provided for @estimatedPrice.
+  ///
+  /// In ru, this message translates to:
+  /// **'Предварительная цена'**
+  String get estimatedPrice;
+
+  /// No description provided for @finalPrice.
+  ///
+  /// In ru, this message translates to:
+  /// **'Итоговая цена'**
+  String get finalPrice;
+
+  /// No description provided for @businessNotes.
+  ///
+  /// In ru, this message translates to:
+  /// **'Заметки бизнеса'**
+  String get businessNotes;
+
+  /// No description provided for @customer.
+  ///
+  /// In ru, this message translates to:
+  /// **'Клиент'**
+  String get customer;
+
+  /// No description provided for @general.
+  ///
+  /// In ru, this message translates to:
+  /// **'Общие'**
+  String get general;
+
+  /// No description provided for @accountInformation.
+  ///
+  /// In ru, this message translates to:
+  /// **'Информация об аккаунте'**
+  String get accountInformation;
+
+  /// No description provided for @b2bOffers.
+  ///
+  /// In ru, this message translates to:
+  /// **'B2B Предложения'**
+  String get b2bOffers;
+
+  /// No description provided for @incoming.
+  ///
+  /// In ru, this message translates to:
+  /// **'Входящие'**
+  String get incoming;
+
+  /// No description provided for @outgoing.
+  ///
+  /// In ru, this message translates to:
+  /// **'Исходящие'**
+  String get outgoing;
+
+  /// No description provided for @noIncomingOffers.
+  ///
+  /// In ru, this message translates to:
+  /// **'Нет входящих предложений'**
+  String get noIncomingOffers;
+
+  /// No description provided for @noOutgoingOffers.
+  ///
+  /// In ru, this message translates to:
+  /// **'Нет исходящих предложений'**
+  String get noOutgoingOffers;
+
+  /// No description provided for @sendOffer.
+  ///
+  /// In ru, this message translates to:
+  /// **'Отправить предложение'**
+  String get sendOffer;
+
+  /// No description provided for @bookService.
+  ///
+  /// In ru, this message translates to:
+  /// **'Забронировать услугу'**
+  String get bookService;
+
+  /// No description provided for @noBusinessSelected.
+  ///
+  /// In ru, this message translates to:
+  /// **'Бизнес не выбран'**
+  String get noBusinessSelected;
+
+  /// No description provided for @offerAccepted.
+  ///
+  /// In ru, this message translates to:
+  /// **'Предложение принято'**
+  String get offerAccepted;
+
+  /// No description provided for @offerRejected.
+  ///
+  /// In ru, this message translates to:
+  /// **'Предложение отклонено'**
+  String get offerRejected;
+
+  /// No description provided for @offerCancelled.
+  ///
+  /// In ru, this message translates to:
+  /// **'Предложение отменено'**
+  String get offerCancelled;
+
+  /// No description provided for @offerSentSuccessfully.
+  ///
+  /// In ru, this message translates to:
+  /// **'Предложение успешно отправлено'**
+  String get offerSentSuccessfully;
+
+  /// No description provided for @reject.
+  ///
+  /// In ru, this message translates to:
+  /// **'Отклонить'**
+  String get reject;
+
+  /// No description provided for @accept.
+  ///
+  /// In ru, this message translates to:
+  /// **'Принять'**
+  String get accept;
+
+  /// No description provided for @partnership.
+  ///
+  /// In ru, this message translates to:
+  /// **'Партнёрство'**
+  String get partnership;
+
+  /// No description provided for @collaboration.
+  ///
+  /// In ru, this message translates to:
+  /// **'Сотрудничество'**
+  String get collaboration;
+
+  /// No description provided for @wholesale.
+  ///
+  /// In ru, this message translates to:
+  /// **'Оптовая продажа'**
+  String get wholesale;
+
+  /// No description provided for @referral.
+  ///
+  /// In ru, this message translates to:
+  /// **'Реферал'**
+  String get referral;
+
+  /// No description provided for @other.
+  ///
+  /// In ru, this message translates to:
+  /// **'Другое'**
+  String get other;
+
+  /// No description provided for @sendingTo.
+  ///
+  /// In ru, this message translates to:
+  /// **'Отправка для'**
+  String get sendingTo;
+
+  /// No description provided for @offerType.
+  ///
+  /// In ru, this message translates to:
+  /// **'Тип предложения'**
+  String get offerType;
+
+  /// No description provided for @title.
+  ///
+  /// In ru, this message translates to:
+  /// **'Название'**
+  String get title;
+
+  /// No description provided for @pleaseEnterTitle.
+  ///
+  /// In ru, this message translates to:
+  /// **'Пожалуйста, введите название'**
+  String get pleaseEnterTitle;
+
+  /// No description provided for @offerDescription.
+  ///
+  /// In ru, this message translates to:
+  /// **'Опишите ваше предложение...'**
+  String get offerDescription;
+
+  /// No description provided for @terms.
+  ///
+  /// In ru, this message translates to:
+  /// **'Условия'**
+  String get terms;
+
+  /// No description provided for @offerTerms.
+  ///
+  /// In ru, this message translates to:
+  /// **'Введите условия...'**
+  String get offerTerms;
+
+  /// No description provided for @proposedValue.
+  ///
+  /// In ru, this message translates to:
+  /// **'Предлагаемая сумма'**
+  String get proposedValue;
+
+  /// No description provided for @trendingNow.
+  ///
+  /// In ru, this message translates to:
+  /// **'В тренде'**
+  String get trendingNow;
+
+  /// No description provided for @potentialPartners.
+  ///
+  /// In ru, this message translates to:
+  /// **'Потенциальные партнёры'**
+  String get potentialPartners;
+
+  /// No description provided for @matchesYourPreferences.
+  ///
+  /// In ru, this message translates to:
+  /// **'Соответствует вашим предпочтениям'**
+  String get matchesYourPreferences;
+
+  /// No description provided for @highlyRated.
+  ///
+  /// In ru, this message translates to:
+  /// **'Высокий рейтинг'**
+  String get highlyRated;
+
+  /// No description provided for @popular.
+  ///
+  /// In ru, this message translates to:
+  /// **'Популярный'**
+  String get popular;
+
+  /// No description provided for @nearYou.
+  ///
+  /// In ru, this message translates to:
+  /// **'Рядом с вами'**
+  String get nearYou;
+
+  /// No description provided for @inYourArea.
+  ///
+  /// In ru, this message translates to:
+  /// **'В вашем районе'**
+  String get inYourArea;
+
+  /// No description provided for @featured.
+  ///
+  /// In ru, this message translates to:
+  /// **'Рекомендуемый'**
+  String get featured;
+
+  /// No description provided for @newBusiness.
+  ///
+  /// In ru, this message translates to:
+  /// **'Новый'**
+  String get newBusiness;
+
+  /// No description provided for @hasOffers.
+  ///
+  /// In ru, this message translates to:
+  /// **'Есть акции'**
+  String get hasOffers;
+
+  /// No description provided for @complementaryServices.
+  ///
+  /// In ru, this message translates to:
+  /// **'Дополнительные услуги'**
+  String get complementaryServices;
+
+  /// No description provided for @sameIndustry.
+  ///
+  /// In ru, this message translates to:
+  /// **'Та же отрасль'**
+  String get sameIndustry;
+
+  /// No description provided for @similarScale.
+  ///
+  /// In ru, this message translates to:
+  /// **'Похожий масштаб'**
+  String get similarScale;
+
+  /// No description provided for @youMightAlsoLike.
+  ///
+  /// In ru, this message translates to:
+  /// **'Вам также может понравиться'**
+  String get youMightAlsoLike;
+
+  /// No description provided for @basedOnYourHistory.
+  ///
+  /// In ru, this message translates to:
+  /// **'На основе вашей истории'**
+  String get basedOnYourHistory;
+
+  /// No description provided for @similarBusinesses.
+  ///
+  /// In ru, this message translates to:
+  /// **'Похожие компании'**
+  String get similarBusinesses;
+
+  /// No description provided for @retry.
+  ///
+  /// In ru, this message translates to:
+  /// **'Повторить'**
+  String get retry;
 }
 
 class _AppLocalizationsDelegate

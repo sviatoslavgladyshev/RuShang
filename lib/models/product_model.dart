@@ -4,7 +4,7 @@ import 'package:shop/constants.dart';
 class BusinessModel {
   final String? id;
   final String image, category, title, description;
-  final String? address, phone, website;
+  final String? address, phone, website, ownerId;
   final double? rating;
   final int? reviewCount;
   final bool isPopular;
@@ -20,6 +20,7 @@ class BusinessModel {
     this.address,
     this.phone,
     this.website,
+    this.ownerId,
     this.rating,
     this.reviewCount,
     this.isPopular = false,
@@ -37,6 +38,7 @@ class BusinessModel {
       address: map['address'] as String?,
       phone: map['phone'] as String?,
       website: map['website'] as String?,
+      ownerId: map['ownerId'] as String?,
       rating: (map['rating'] as num?)?.toDouble(),
       reviewCount: map['reviewCount'] as int?,
       isPopular: map['isPopular'] as bool? ?? false,
@@ -54,6 +56,7 @@ class BusinessModel {
       'address': address,
       'phone': phone,
       'website': website,
+      'ownerId': ownerId,
       'rating': rating,
       'reviewCount': reviewCount,
       'isPopular': isPopular,

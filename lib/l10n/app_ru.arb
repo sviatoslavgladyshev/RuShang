@@ -220,7 +220,51 @@
   "websiteLabel": "Веб-сайт (необязательно)",
   "imageLabel": "Изображение",
   "imageUrlLabel": "URL изображения (необязательно)",
+  "publishProductService": "Опубликовать товар/услугу",
+  "@publishProductService": {
+    "description": "Заголовок экрана публикации товара или услуги"
+  },
+  "productServiceInformation": "Информация о товаре/услуге",
+  "@productServiceInformation": {
+    "description": "Заголовок раздела информации о товаре/услуге"
+  },
+  "productServiceName": "Название товара/услуги *",
+  "@productServiceName": {
+    "description": "Метка поля названия товара/услуги"
+  },
+  "pleaseEnterProductServiceName": "Пожалуйста, введите название товара/услуги",
+  "@pleaseEnterProductServiceName": {
+    "description": "Сообщение валидации для названия товара/услуги"
+  },
+  "enterProductServiceNameHint": "Введите название товара или услуги",
+  "@enterProductServiceNameHint": {
+    "description": "Подсказка для поля названия товара/услуги"
+  },
+  "businessInformation": "Информация о бизнесе",
+  "@businessInformation": {
+    "description": "Заголовок раздела информации о бизнесе при регистрации"
+  },
+  "businessName": "Название бизнеса *",
+  "@businessName": {
+    "description": "Метка поля названия бизнеса при регистрации"
+  },
+  "pleaseEnterBusinessNameSignup": "Пожалуйста, введите название бизнеса",
+  "@pleaseEnterBusinessNameSignup": {
+    "description": "Сообщение валидации для названия бизнеса при регистрации"
+  },
+  "enterBusinessNameHintSignup": "Введите название вашего бизнеса",
+  "@enterBusinessNameHintSignup": {
+    "description": "Подсказка для поля названия бизнеса при регистрации"
+  },
+  "completeRegistration": "Завершить регистрацию",
+  "@completeRegistration": {
+    "description": "Текст кнопки для завершения регистрации бизнеса"
+  },
   "publish": "Опубликовать",
+  "noRecommendations": "Рекомендации недоступны",
+  "@noRecommendations": {
+    "description": "Сообщение, отображаемое когда нет рекомендаций"
+  },
   "favoritesEmpty": "Избранное пусто",
   "addToFavorites": "Добавьте места в избранное",
   "noPublishedBusinesses": "У вас пока нет опубликованных бизнесов",
@@ -346,6 +390,8 @@
     }
   },
   "failedToPickImage": "Не удалось выбрать изображение. Пожалуйста, попробуйте снова.",
+  "businessLogo": "Логотип бизнеса",
+  "invalidImageFormat": "Пожалуйста, выберите файл JPG или PNG.",
   "buyNow": "Купить сейчас",
   "unitPrice": "Цена за единицу",
   "totalPrice": "Общая цена",
@@ -438,6 +484,90 @@
   "imageUrl": "URL изображения",
   "noReviews": "Пока нет отзывов",
   "reviewsWillAppearHere": "Отзывы появятся здесь, когда клиенты оставят их.",
-  "offers": "Акции"
+  "offers": "Акции",
+  "description": "Описание",
+  "cancel": "Отмена",
+  "delete": "Удалить",
+  "edit": "Редактировать",
+  "bookAppointment": "Забронировать встречу",
+  "selectDate": "Выбрать дату",
+  "selectTime": "Выбрать время",
+  "pleaseSelectDate": "Пожалуйста, выберите дату",
+  "pleaseSelectTime": "Пожалуйста, выберите время",
+  "enterBookingDescription": "Введите описание бронирования или особые пожелания...",
+  "submitBooking": "Отправить запрос",
+  "bookingRequestSent": "Запрос на бронирование успешно отправлен!",
+  "myRecentBookings": "Мои недавние бронирования",
+  "viewAll": "Посмотреть все",
+  "pending": "В ожидании",
+  "accepted": "Принято",
+  "inProgress": "В процессе",
+  "completed": "Завершено",
+  "rejected": "Отклонено",
+  "cancelled": "Отменено",
+  "myBookings": "Бронь",
+  "noBookings": "Пока нет бронирований",
+  "created": "Создано",
+  "bookingDetails": "Детали бронирования",
+  "status": "Статус",
+  "serviceDetails": "Детали услуги",
+  "service": "Услуга",
+  "scheduledDate": "Запланированная дата",
+  "scheduledTime": "Запланированное время",
+  "estimatedPrice": "Предварительная цена",
+  "finalPrice": "Итоговая цена",
+  "businessNotes": "Заметки бизнеса",
+  "customer": "Клиент",
+  "general": "Общие",
+  "accountInformation": "Информация об аккаунте",
+  
+  "b2bOffers": "B2B Предложения",
+  "incoming": "Входящие",
+  "outgoing": "Исходящие",
+  "noIncomingOffers": "Нет входящих предложений",
+  "noOutgoingOffers": "Нет исходящих предложений",
+  "sendOffer": "Отправить предложение",
+  "bookService": "Забронировать услугу",
+  "noBusinessSelected": "Бизнес не выбран",
+  "offerAccepted": "Предложение принято",
+  "offerRejected": "Предложение отклонено",
+  "offerCancelled": "Предложение отменено",
+  "offerSentSuccessfully": "Предложение успешно отправлено",
+  "reject": "Отклонить",
+  "accept": "Принять",
+  "partnership": "Партнёрство",
+  "collaboration": "Сотрудничество",
+  "wholesale": "Оптовая продажа",
+  "referral": "Реферал",
+  "other": "Другое",
+  "sendingTo": "Отправка для",
+  "offerType": "Тип предложения",
+  "title": "Название",
+  "offerTitle": "Введите название предложения",
+  "pleaseEnterTitle": "Пожалуйста, введите название",
+  "offerDescription": "Опишите ваше предложение...",
+  "terms": "Условия",
+  "offerTerms": "Введите условия...",
+  "proposedValue": "Предлагаемая сумма",
+  
+  "recommendedForYou": "Рекомендовано для вас",
+  "trendingNow": "В тренде",
+  "potentialPartners": "Потенциальные партнёры",
+  "matchesYourPreferences": "Соответствует вашим предпочтениям",
+  "highlyRated": "Высокий рейтинг",
+  "popular": "Популярный",
+  "nearYou": "Рядом с вами",
+  "inYourArea": "В вашем районе",
+  "featured": "Рекомендуемый",
+  "newBusiness": "Новый",
+  "hasOffers": "Есть акции",
+  "complementaryServices": "Дополнительные услуги",
+  "sameIndustry": "Та же отрасль",
+  "similarScale": "Похожий масштаб",
+  "youMightAlsoLike": "Вам также может понравиться",
+  "basedOnYourHistory": "На основе вашей истории",
+  "similarBusinesses": "Похожие компании",
+  "retry": "Повторить",
+  "noRecommendations": "Рекомендации недоступны"
 }
 

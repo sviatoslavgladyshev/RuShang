@@ -4,6 +4,7 @@
  */
 
 const BusinessOfferService = require("../services/businessOfferService");
+const UserService = require("../services/userService");
 
 class BusinessOfferController {
   /**
@@ -15,6 +16,15 @@ class BusinessOfferController {
       const userId = req.user?.uid;
       if (!userId) {
         return res.status(401).json({success: false, error: "Unauthorized"});
+      }
+
+      // Verify user is a business account
+      const isBusiness = await UserService.isBusiness(userId);
+      if (!isBusiness) {
+        return res.status(403).json({
+          success: false,
+          error: "Only business accounts can create offers",
+        });
       }
 
       const offer = await BusinessOfferService.create(req.body, userId);
@@ -55,19 +65,35 @@ class BusinessOfferController {
   static async getMyOffers(req, res) {
     try {
       const userId = req.user?.uid;
+      console.log(`[BusinessOfferController] getMyOffers called for userId: ${userId}`);
+
       if (!userId) {
+        console.error("[BusinessOfferController] No userId found in request");
         return res.status(401).json({success: false, error: "Unauthorized"});
       }
 
+      // Verify user is a business account
+      const isBusiness = await UserService.isBusiness(userId);
+      if (!isBusiness) {
+        console.error(`[BusinessOfferController] User ${userId} is not a business account`);
+        return res.status(403).json({
+          success: false,
+          error: "Only business accounts can access business offers",
+        });
+      }
+
       const {activeOnly} = req.query;
+      console.log(`[BusinessOfferController] Query params - activeOnly: ${activeOnly}`);
 
       const offers = await BusinessOfferService.getByOwner(userId, {
         activeOnly: activeOnly === "true",
       });
 
+      console.log(`[BusinessOfferController] Returning ${offers.length} offers`);
       res.json({success: true, data: offers});
     } catch (error) {
-      console.error("Error getting my offers:", error);
+      console.error("[BusinessOfferController] Error getting my offers:", error);
+      console.error("[BusinessOfferController] Error stack:", error.stack);
       res.status(500).json({success: false, error: error.message});
     }
   }
@@ -126,6 +152,15 @@ class BusinessOfferController {
         return res.status(401).json({success: false, error: "Unauthorized"});
       }
 
+      // Verify user is a business account
+      const isBusiness = await UserService.isBusiness(userId);
+      if (!isBusiness) {
+        return res.status(403).json({
+          success: false,
+          error: "Only business accounts can update offers",
+        });
+      }
+
       const {id} = req.params;
       const result = await BusinessOfferService.update(id, req.body, userId);
       res.json({success: true, data: result});
@@ -147,6 +182,15 @@ class BusinessOfferController {
       const userId = req.user?.uid;
       if (!userId) {
         return res.status(401).json({success: false, error: "Unauthorized"});
+      }
+
+      // Verify user is a business account
+      const isBusiness = await UserService.isBusiness(userId);
+      if (!isBusiness) {
+        return res.status(403).json({
+          success: false,
+          error: "Only business accounts can deactivate offers",
+        });
       }
 
       const {id} = req.params;
@@ -172,6 +216,15 @@ class BusinessOfferController {
         return res.status(401).json({success: false, error: "Unauthorized"});
       }
 
+      // Verify user is a business account
+      const isBusiness = await UserService.isBusiness(userId);
+      if (!isBusiness) {
+        return res.status(403).json({
+          success: false,
+          error: "Only business accounts can reactivate offers",
+        });
+      }
+
       const {id} = req.params;
       const {newExpirationDate} = req.body;
 
@@ -195,6 +248,15 @@ class BusinessOfferController {
       const userId = req.user?.uid;
       if (!userId) {
         return res.status(401).json({success: false, error: "Unauthorized"});
+      }
+
+      // Verify user is a business account
+      const isBusiness = await UserService.isBusiness(userId);
+      if (!isBusiness) {
+        return res.status(403).json({
+          success: false,
+          error: "Only business accounts can delete offers",
+        });
       }
 
       const {id} = req.params;
@@ -233,6 +295,15 @@ class BusinessOfferController {
       const userId = req.user?.uid;
       if (!userId) {
         return res.status(401).json({success: false, error: "Unauthorized"});
+      }
+
+      // Verify user is a business account
+      const isBusiness = await UserService.isBusiness(userId);
+      if (!isBusiness) {
+        return res.status(403).json({
+          success: false,
+          error: "Only business accounts can view offer statistics",
+        });
       }
 
       const {id} = req.params;

@@ -1,17 +1,25 @@
 import 'dart:math';
 import 'dart:convert';
+import 'dart:io';
+import 'dart:async';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
+import 'package:image_picker/image_picker.dart';
+import 'package:url_launcher/url_launcher.dart';
 import 'package:shop/l10n/app_localizations.dart';
 import 'package:shop/screens/auth/views/components/sign_up_form.dart';
 import 'package:shop/screens/auth/views/components/verification_screen_content.dart';
 import 'package:shop/route/route_constants.dart';
 import 'package:shop/utils/account_type_manager.dart';
 import 'package:shop/services/user_service.dart';
+import 'package:shop/services/auth_api_service.dart';
+import 'package:shop/services/image_upload_service.dart';
+import 'package:shop/services/google_places_service.dart';
 import 'package:shop/main.dart';
+import 'package:shop/models/category_model.dart';
 
 import '../../../constants.dart';
 import 'components/auth_image_carousel.dart';
@@ -44,6 +52,20 @@ class _SignUpScreenState extends State<SignUpScreen> {
   bool _confirmPasswordHasText = false; // Track if confirm password field has text
   bool _obscurePassword = true; // Track password visibility
   bool _obscureConfirmPassword = true; // Track confirm password visibility
+  
+  // Business details fields (step 4)
+  final TextEditingController _businessDescriptionController = TextEditingController();
+  final TextEditingController _businessAddressController = TextEditingController();
+  final TextEditingController _businessPhoneController = TextEditingController();
+  final TextEditingController _businessWebsiteController = TextEditingController();
+  String? _businessCategory;
+  String? _businessImageUrl;
+  File? _selectedBusinessImage;
+  
+  // Google Places Autocomplete
+  List<PlacePrediction> _addressPredictions = [];
+  bool _isLoadingAddress = false;
+  Timer? _addressDebounce;
 
   // Helper function to encode email for use as Firestore document ID
   // This ensures special characters in emails don't cause issues
@@ -70,6 +92,11 @@ class _SignUpScreenState extends State<SignUpScreen> {
   void dispose() {
     _passwordController.dispose();
     _confirmPasswordController.dispose();
+    _businessDescriptionController.dispose();
+    _businessAddressController.dispose();
+    _businessPhoneController.dispose();
+    _businessWebsiteController.dispose();
+    _addressDebounce?.cancel();
     super.dispose();
   }
 
@@ -357,12 +384,17 @@ class _SignUpScreenState extends State<SignUpScreen> {
       
       // Trigger email sending via Cloud Function (create a trigger document)
       try {
+        // Get current language for email localization
+        final locale = Localizations.localeOf(context);
+        final languageCode = locale.languageCode;
+        
         await FirebaseFirestore.instance
             .collection('email_send_requests')
             .add({
           'to': _email,
           'code': code,
           'type': 'verification',
+          'language': languageCode, // Include language for email localization
           'createdAt': FieldValue.serverTimestamp(),
         });
         print('📧 Email send request created - Cloud Function will send email');
@@ -459,8 +491,25 @@ class _SignUpScreenState extends State<SignUpScreen> {
   }
 
   Future<void> _handleResendCode() async {
+    if (_isEmailAuth) {
+      // Resend email verification code
+      if (_email != null && _email!.isNotEmpty) {
+        print('📧 Resending email verification code to: $_email');
+        await _sendEmailVerificationCode();
+      } else {
+        if (mounted) {
+          ScaffoldMessenger.of(context).showSnackBar(
+            SnackBar(
+              content: Text(AppLocalizations.of(context)!.unexpectedError),
+              backgroundColor: Theme.of(context).colorScheme.error,
+            ),
+          );
+        }
+      }
+    } else {
+      // Resend phone verification code
     if (_fullPhoneNumber != null && _fullPhoneNumber!.isNotEmpty) {
-      print('Resending verification code to: $_fullPhoneNumber');
+        print('📱 Resending verification code to: $_fullPhoneNumber');
       await _sendVerificationCode();
     } else {
       if (mounted) {
@@ -470,6 +519,7 @@ class _SignUpScreenState extends State<SignUpScreen> {
             backgroundColor: Theme.of(context).colorScheme.error,
           ),
         );
+        }
       }
     }
   }
@@ -501,7 +551,7 @@ class _SignUpScreenState extends State<SignUpScreen> {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
           content: Text(
-            "Passwords do not match",
+            AppLocalizations.of(context)!.passwordsDoNotMatch,
           ),
           backgroundColor: Theme.of(context).colorScheme.error,
         ),
@@ -523,6 +573,15 @@ class _SignUpScreenState extends State<SignUpScreen> {
 
     // Save account type
     AccountTypeManager.setAccountType(_accountType);
+    
+    // If business account, go to step 4 for business details
+    if (_accountType == 'business') {
+      setState(() {
+        _currentStep = 4;
+        _hasAttemptedSubmit = false;
+      });
+      return;
+    }
     
     // Get current language from app state or SharedPreferences
     String language;
@@ -575,7 +634,7 @@ class _SignUpScreenState extends State<SignUpScreen> {
         );
       }
 
-      // Create Firebase Auth user account
+      // Create Firebase Auth user account (for both individual and business)
       UserCredential? userCredential;
       if (_isEmailAuth && _email != null && _email!.isNotEmpty) {
         // Create user with email and password
@@ -615,7 +674,20 @@ class _SignUpScreenState extends State<SignUpScreen> {
         throw Exception('No valid authentication method');
       }
 
-      // Save user data to Firestore
+      // If business account, we'll handle registration in step 4
+      if (_accountType == 'business') {
+        // Close loading indicator
+        if (mounted) {
+          Navigator.of(context).pop(); // Close loading dialog
+        }
+        // Go to step 4 for business details
+        setState(() {
+          _currentStep = 4;
+        });
+        return;
+      }
+
+      // Save user data to Firestore for individual accounts
       await UserService.saveUserData(
         firstName: firstName,
         language: language,
@@ -656,6 +728,369 @@ class _SignUpScreenState extends State<SignUpScreen> {
     }
   }
 
+  Future<void> _pickBusinessImage(ImageSource source) async {
+    try {
+      final File? image = await ImageUploadService.pickImage(source: source);
+      if (image != null) {
+        setState(() {
+          _selectedBusinessImage = image;
+        });
+      }
+    } catch (e) {
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: Text(AppLocalizations.of(context)!.failedToPickImage),
+            backgroundColor: Theme.of(context).colorScheme.error,
+          ),
+        );
+      }
+    }
+  }
+
+  Future<void> _pickBusinessImageFromFiles() async {
+    try {
+      // For file picker, we'll use a platform channel or file_picker package
+      // For now, show a dialog explaining to use file manager
+      // Note: This requires file_picker package to be added
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: const Text('Please use your device file manager to select a JPG or PNG file'),
+            backgroundColor: Theme.of(context).colorScheme.error,
+          ),
+        );
+      }
+      // TODO: Implement proper file picker when file_picker package is added
+    } catch (e) {
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: Text(AppLocalizations.of(context)!.failedToPickImage),
+            backgroundColor: Theme.of(context).colorScheme.error,
+          ),
+        );
+      }
+    }
+  }
+
+  void _showCategoryPicker() {
+    showModalBottomSheet(
+      context: context,
+      backgroundColor: Colors.transparent,
+      builder: (BuildContext context) {
+        return Container(
+          decoration: BoxDecoration(
+            color: Theme.of(context).scaffoldBackgroundColor,
+            borderRadius: const BorderRadius.only(
+              topLeft: Radius.circular(defaultBorderRadious * 2),
+              topRight: Radius.circular(defaultBorderRadious * 2),
+            ),
+          ),
+          child: SafeArea(
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Container(
+                  margin: const EdgeInsets.only(top: defaultPadding / 2),
+                  width: 40,
+                  height: 4,
+                  decoration: BoxDecoration(
+                    color: Theme.of(context).dividerColor.withOpacity(0.3),
+                    borderRadius: BorderRadius.circular(2),
+                  ),
+                ),
+                const SizedBox(height: defaultPadding),
+                Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: defaultPadding),
+                  child: Text(
+                    'Select Category',
+                    style: Theme.of(context).textTheme.titleLarge?.copyWith(
+                          fontWeight: FontWeight.bold,
+                        ),
+                  ),
+                ),
+                const SizedBox(height: defaultPadding),
+                Flexible(
+                  child: ListView.builder(
+                    shrinkWrap: true,
+                    itemCount: getDemoCategoriesWithImage(context).length,
+                    itemBuilder: (context, index) {
+                      final category = getDemoCategoriesWithImage(context)[index];
+                      return ListTile(
+                        title: Text(category.title),
+                        onTap: () {
+                          setState(() {
+                            _businessCategory = category.title;
+                          });
+                          Navigator.pop(context);
+                        },
+                        selected: _businessCategory == category.title,
+                      );
+                    },
+                  ),
+                ),
+                const SizedBox(height: defaultPadding),
+              ],
+            ),
+          ),
+        );
+      },
+    );
+  }
+
+  Future<void> _onAddressChanged(String query) async {
+    _addressDebounce?.cancel();
+    
+    if (query.isEmpty) {
+      setState(() {
+        _addressPredictions = [];
+        _isLoadingAddress = false;
+      });
+      return;
+    }
+
+    setState(() {
+      _isLoadingAddress = true;
+    });
+
+    _addressDebounce = Timer(const Duration(milliseconds: 500), () async {
+      final predictions = await GooglePlacesService.getAutocompletePredictions(
+        query,
+        language: Localizations.localeOf(context).languageCode,
+      );
+      
+      if (mounted) {
+        setState(() {
+          _addressPredictions = predictions;
+          _isLoadingAddress = false;
+        });
+      }
+    });
+  }
+
+  Future<void> _selectAddress(PlacePrediction prediction) async {
+    setState(() {
+      _businessAddressController.text = prediction.description;
+      _addressPredictions = [];
+    });
+
+    // Optionally fetch place details for more precise address
+    final details = await GooglePlacesService.getPlaceDetails(prediction.placeId);
+    if (details != null && mounted) {
+      setState(() {
+        _businessAddressController.text = details.formattedAddress;
+      });
+    }
+  }
+
+  Future<void> _showImageSourceDialog() async {
+    showModalBottomSheet(
+      context: context,
+      backgroundColor: Colors.transparent,
+      builder: (BuildContext context) {
+        return Container(
+          decoration: BoxDecoration(
+            color: Theme.of(context).scaffoldBackgroundColor,
+            borderRadius: const BorderRadius.only(
+              topLeft: Radius.circular(defaultBorderRadious * 2),
+              topRight: Radius.circular(defaultBorderRadious * 2),
+            ),
+          ),
+          child: SafeArea(
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Container(
+                  margin: const EdgeInsets.only(top: defaultPadding / 2),
+                  width: 40,
+                  height: 4,
+                  decoration: BoxDecoration(
+                    color: Theme.of(context).dividerColor.withOpacity(0.3),
+                    borderRadius: BorderRadius.circular(2),
+                  ),
+                ),
+                const SizedBox(height: defaultPadding),
+                Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: defaultPadding),
+                  child: Text(
+                    'Select Photo',
+                    style: Theme.of(context).textTheme.titleLarge?.copyWith(
+                          fontWeight: FontWeight.bold,
+                        ),
+                  ),
+                ),
+                const SizedBox(height: defaultPadding * 1.5),
+                ListTile(
+                  leading: const Icon(Icons.photo_library),
+                  title: const Text('Choose from Gallery'),
+                  subtitle: const Text('Select a photo from your gallery'),
+                  onTap: () {
+                    Navigator.pop(context);
+                    _pickBusinessImage(ImageSource.gallery);
+                  },
+                ),
+                ListTile(
+                  leading: const Icon(Icons.camera_alt),
+                  title: const Text('Take a Picture'),
+                  subtitle: const Text('Capture a new photo with camera'),
+                  onTap: () {
+                    Navigator.pop(context);
+                    _pickBusinessImage(ImageSource.camera);
+                  },
+                ),
+                ListTile(
+                  leading: const Icon(Icons.folder),
+                  title: const Text('Choose from Files'),
+                  subtitle: const Text('Select JPG or PNG file from device'),
+                  onTap: () {
+                    Navigator.pop(context);
+                    _pickBusinessImageFromFiles();
+                  },
+                ),
+                const SizedBox(height: defaultPadding),
+              ],
+            ),
+          ),
+        );
+      },
+    );
+  }
+
+  Future<void> _handleStep4Complete() async {
+    final l10n = AppLocalizations.of(context);
+    // Validate business fields
+    if (_businessCategory == null || _businessCategory!.isEmpty) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text(l10n?.pleaseSelectCategory ?? 'Please select a category'),
+          backgroundColor: Theme.of(context).colorScheme.error,
+        ),
+      );
+      return;
+    }
+
+    // Show loading indicator
+    if (mounted) {
+      showDialog(
+        context: context,
+        barrierDismissible: false,
+        builder: (context) => const Center(
+          child: CircularProgressIndicator(),
+        ),
+      );
+    }
+
+    try {
+      // Upload business image if selected
+      String? uploadedImageUrl = _businessImageUrl;
+      if (_selectedBusinessImage != null) {
+        try {
+          uploadedImageUrl = await ImageUploadService.uploadProfileImage(_selectedBusinessImage!);
+        } catch (e) {
+          if (mounted) {
+            Navigator.of(context).pop(); // Close loading
+            ScaffoldMessenger.of(context).showSnackBar(
+              SnackBar(
+                content: Text('${l10n?.failedToPickImage ?? "Failed to upload image"}: $e'),
+                backgroundColor: Theme.of(context).colorScheme.error,
+              ),
+            );
+          }
+          return;
+        }
+      }
+
+      // Extract first name from full name
+      final firstName = _name?.split(' ').first ?? _name ?? '';
+      final lastName = _name?.split(' ').skip(1).join(' ') ?? '';
+
+      // Register business user via API
+      final response = await AuthApiService.registerBusiness(
+        email: _email ?? '',
+        firstName: firstName,
+        lastName: lastName.isNotEmpty ? lastName : null,
+        phone: _phone,
+        businessName: firstName, // Use first name as business name
+        businessCategory: _businessCategory!,
+        businessDescription: _businessDescriptionController.text.isNotEmpty 
+            ? _businessDescriptionController.text 
+            : null,
+        businessAddress: _businessAddressController.text.isNotEmpty 
+            ? _businessAddressController.text 
+            : null,
+        businessPhone: _businessPhoneController.text.isNotEmpty 
+            ? _businessPhoneController.text 
+            : null,
+        businessWebsite: _businessWebsiteController.text.isNotEmpty 
+            ? _businessWebsiteController.text 
+            : null,
+        businessImage: uploadedImageUrl,
+      );
+
+      // Close loading indicator
+      if (mounted) {
+        Navigator.of(context).pop();
+      }
+
+      if (response['success'] == true) {
+        // Navigate to main app
+        if (mounted) {
+          Navigator.pushNamedAndRemoveUntil(
+            context,
+            entryPointScreenRoute,
+            (route) => false,
+          );
+        }
+      } else {
+        if (mounted) {
+          ScaffoldMessenger.of(context).showSnackBar(
+            SnackBar(
+              content: Text(response['error'] ?? (l10n?.failedToSaveUserData ?? 'Failed to register business')),
+              backgroundColor: Theme.of(context).colorScheme.error,
+            ),
+          );
+        }
+      }
+    } catch (e) {
+      // Close loading indicator
+      if (mounted) {
+        Navigator.of(context).pop();
+      }
+
+      if (mounted) {
+        final l10n = AppLocalizations.of(context)!;
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: Text('${l10n.errorOccurred}: $e'),
+            backgroundColor: Theme.of(context).colorScheme.error,
+          ),
+        );
+      }
+    }
+  }
+
+  Widget _buildImagePlaceholder(BuildContext context) {
+    return Center(
+      child: Column(
+        mainAxisAlignment: MainAxisAlignment.center,
+        children: [
+          Icon(
+            Icons.add_photo_alternate,
+            size: 48,
+            color: Theme.of(context).colorScheme.onSurfaceVariant,
+          ),
+          const SizedBox(height: 8),
+          Text(
+            'Tap to add image',
+            style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                  color: Theme.of(context).colorScheme.onSurfaceVariant,
+                ),
+          ),
+        ],
+      ),
+    );
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -690,7 +1125,7 @@ class _SignUpScreenState extends State<SignUpScreen> {
                           ),
                           child: Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
-                            mainAxisSize: MainAxisSize.min,
+                            mainAxisSize: _currentStep == 4 ? MainAxisSize.max : MainAxisSize.min,
                             children: [
                               // Step 1: Basic Information
                               if (_currentStep == 1) ...[
@@ -1149,6 +1584,236 @@ class _SignUpScreenState extends State<SignUpScreen> {
                                   child: ElevatedButton(
                                     onPressed: _handleStep3Complete,
                                     child: Text(l10n?.continueButton ?? "Continue"),
+                                  ),
+                                ),
+                              ],
+
+                              // Step 4: Business Details (only for business accounts)
+                              if (_currentStep == 4) ...[
+                                Row(
+                                  children: [
+                                    IconButton(
+                                      icon: const Icon(Icons.arrow_back),
+                                      onPressed: () {
+                                        setState(() {
+                                          _currentStep = 3;
+                                        });
+                                      },
+                                    ),
+                                    Expanded(
+                                      child: Text(
+                                        l10n?.businessInformation ?? 'Business Information',
+                                        style: Theme.of(context).textTheme.titleLarge?.copyWith(
+                                          fontWeight: FontWeight.bold,
+                                        ),
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                                const SizedBox(height: defaultPadding),
+                                Expanded(
+                                  child: SingleChildScrollView(
+                                    physics: const ClampingScrollPhysics(),
+                                    child: Column(
+                                      crossAxisAlignment: CrossAxisAlignment.start,
+                                      children: [
+                                        // Category Label (no margin)
+                                        Text(
+                                          'Category *',
+                                          style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                                                fontWeight: FontWeight.w500,
+                                              ),
+                                        ),
+                                        const SizedBox(height: defaultPadding / 2),
+                                        // Category Dropdown (with left margin, custom UI)
+                                        Padding(
+                                          padding: const EdgeInsets.only(left: defaultPadding),
+                                          child: SizedBox(
+                                            width: 200,
+                                            child: GestureDetector(
+                                              onTap: _showCategoryPicker,
+                                              child: Container(
+                                                padding: const EdgeInsets.symmetric(
+                                                  horizontal: defaultPadding,
+                                                  vertical: defaultPadding * 0.75,
+                                                ),
+                                                decoration: BoxDecoration(
+                                                  border: Border.all(
+                                                    color: Theme.of(context).dividerColor,
+                                                  ),
+                                                  borderRadius: BorderRadius.circular(defaultBorderRadious),
+                                                ),
+                                                child: Row(
+                                                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                                  children: [
+                                                    Expanded(
+                                                      child: Text(
+                                                        _businessCategory ?? 'Select category',
+                                                        style: Theme.of(context).textTheme.bodyMedium,
+                                                        overflow: TextOverflow.ellipsis,
+                                                      ),
+                                                    ),
+                                                    Icon(
+                                                      Icons.arrow_drop_down,
+                                                      color: Theme.of(context).colorScheme.onSurface,
+                                                    ),
+                                                  ],
+                                                ),
+                                              ),
+                                            ),
+                                          ),
+                                        ),
+                                        const SizedBox(height: defaultPadding),
+                                        TextFormField(
+                                          controller: _businessDescriptionController,
+                                          maxLines: 4,
+                                          decoration: InputDecoration(
+                                            labelText: l10n?.descriptionLabel ?? 'Description',
+                                            hintText: l10n?.describeBusinessHint ?? 'Describe your business',
+                                            border: const OutlineInputBorder(),
+                                          ),
+                                        ),
+                                        const SizedBox(height: defaultPadding),
+                                        // Address with Google Places Autocomplete
+                                        Column(
+                                          crossAxisAlignment: CrossAxisAlignment.start,
+                                          children: [
+                                            TextFormField(
+                                              controller: _businessAddressController,
+                                              onChanged: _onAddressChanged,
+                                              decoration: InputDecoration(
+                                                labelText: l10n?.addressLabel ?? 'Address',
+                                                hintText: l10n?.enterAddressHint ?? 'Enter business address',
+                                                border: const OutlineInputBorder(),
+                                                prefixIcon: const Icon(Icons.location_on),
+                                                suffixIcon: _isLoadingAddress
+                                                    ? const SizedBox(
+                                                        width: 20,
+                                                        height: 20,
+                                                        child: Padding(
+                                                          padding: EdgeInsets.all(12.0),
+                                                          child: CircularProgressIndicator(strokeWidth: 2),
+                                                        ),
+                                                      )
+                                                    : const Icon(Icons.search),
+                                              ),
+                                            ),
+                                            if (_addressPredictions.isNotEmpty)
+                                              Container(
+                                                margin: const EdgeInsets.only(top: 4),
+                                                decoration: BoxDecoration(
+                                                  color: Theme.of(context).scaffoldBackgroundColor,
+                                                  border: Border.all(
+                                                    color: Theme.of(context).dividerColor,
+                                                  ),
+                                                  borderRadius: BorderRadius.circular(defaultBorderRadious),
+                                                  boxShadow: [
+                                                    BoxShadow(
+                                                      color: Colors.black.withOpacity(0.1),
+                                                      blurRadius: 4,
+                                                      offset: const Offset(0, 2),
+                                                    ),
+                                                  ],
+                                                ),
+                                                constraints: const BoxConstraints(maxHeight: 200),
+                                                child: ListView.builder(
+                                                  shrinkWrap: true,
+                                                  itemCount: _addressPredictions.length,
+                                                  itemBuilder: (context, index) {
+                                                    final prediction = _addressPredictions[index];
+                                                    return ListTile(
+                                                      dense: true,
+                                                      leading: const Icon(Icons.location_on, size: 20),
+                                                      title: Text(
+                                                        prediction.mainText,
+                                                        style: Theme.of(context).textTheme.bodyMedium,
+                                                      ),
+                                                      subtitle: Text(
+                                                        prediction.secondaryText,
+                                                        style: Theme.of(context).textTheme.bodySmall,
+                                                      ),
+                                                      onTap: () => _selectAddress(prediction),
+                                                    );
+                                                  },
+                                                ),
+                                              ),
+                                          ],
+                                        ),
+                                        const SizedBox(height: defaultPadding),
+                                        TextFormField(
+                                          controller: _businessPhoneController,
+                                          keyboardType: TextInputType.phone,
+                                          decoration: InputDecoration(
+                                            labelText: l10n?.phoneLabel ?? 'Business Phone',
+                                            hintText: '+86 21 1234 5678',
+                                            border: const OutlineInputBorder(),
+                                            prefixIcon: const Icon(Icons.phone),
+                                          ),
+                                        ),
+                                        const SizedBox(height: defaultPadding),
+                                        TextFormField(
+                                          controller: _businessWebsiteController,
+                                          keyboardType: TextInputType.url,
+                                          decoration: InputDecoration(
+                                            labelText: l10n?.websiteLabel ?? 'Website',
+                                            hintText: 'https://example.com',
+                                            border: const OutlineInputBorder(),
+                                            prefixIcon: const Icon(Icons.language),
+                                          ),
+                                        ),
+                                        const SizedBox(height: defaultPadding),
+                                        // Business Logo Upload
+                                        Text(
+                                          l10n?.businessLogo ?? 'Business Logo',
+                                          style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                                                fontWeight: FontWeight.w500,
+                                              ),
+                                        ),
+                                        const SizedBox(height: defaultPadding / 2),
+                                        GestureDetector(
+                                          onTap: _showImageSourceDialog,
+                                          child: Container(
+                                            width: double.infinity,
+                                            height: 150,
+                                            decoration: BoxDecoration(
+                                              border: Border.all(
+                                                color: Theme.of(context).dividerColor,
+                                                width: 1,
+                                              ),
+                                              borderRadius: BorderRadius.circular(defaultBorderRadious),
+                                            ),
+                                            child: _selectedBusinessImage != null
+                                                ? ClipRRect(
+                                                    borderRadius: BorderRadius.circular(defaultBorderRadious),
+                                                    child: Image.file(
+                                                      _selectedBusinessImage!,
+                                                      fit: BoxFit.cover,
+                                                    ),
+                                                  )
+                                                : _businessImageUrl != null && _businessImageUrl!.isNotEmpty
+                                                    ? ClipRRect(
+                                                        borderRadius: BorderRadius.circular(defaultBorderRadious),
+                                                        child: Image.network(
+                                                          _businessImageUrl!,
+                                                          fit: BoxFit.cover,
+                                                          errorBuilder: (context, error, stackTrace) {
+                                                            return _buildImagePlaceholder(context);
+                                                          },
+                                                        ),
+                                                      )
+                                                    : _buildImagePlaceholder(context),
+                                          ),
+                                        ),
+                                        const SizedBox(height: defaultPadding * 2),
+                                        SizedBox(
+                                          width: double.infinity,
+                                          child: ElevatedButton(
+                                            onPressed: _handleStep4Complete,
+                                            child: Text(l10n?.completeRegistration ?? "Complete Registration"),
+                                          ),
+                                        ),
+                                      ],
+                                    ),
                                   ),
                                 ),
                               ],

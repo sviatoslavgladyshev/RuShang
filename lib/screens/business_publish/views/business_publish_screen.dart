@@ -3,7 +3,7 @@ import 'package:shop/constants.dart';
 import 'package:shop/l10n/app_localizations.dart';
 import 'package:shop/models/category_model.dart';
 import 'package:shop/models/product_model.dart';
-import 'package:shop/utils/business_storage.dart';
+import 'package:shop/services/api_service.dart';
 
 class BusinessPublishScreen extends StatefulWidget {
   const BusinessPublishScreen({super.key});
@@ -32,12 +32,72 @@ class _BusinessPublishScreenState extends State<BusinessPublishScreen> {
     super.dispose();
   }
 
+  bool _isPublishing = false;
+
+  Future<void> _publishProductService() async {
+    if (!_formKey.currentState!.validate()) {
+      return;
+    }
+
+    final l10n = AppLocalizations.of(context)!;
+
+    setState(() {
+      _isPublishing = true;
+    });
+
+    try {
+      final response = await ApiService.post('/businesses', body: {
+        'title': _businessNameController.text,
+        'description': _descriptionController.text,
+        'category': _selectedCategory!,
+        'address': _addressController.text,
+        'phone': _phoneController.text,
+        'website': _websiteController.text.isNotEmpty ? _websiteController.text : null,
+        'image': _selectedImageUrl ?? "https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=800&q=80",
+      });
+
+      if (mounted) {
+        if (response['success'] == true) {
+          ScaffoldMessenger.of(context).showSnackBar(
+            SnackBar(
+              content: Text(l10n.businessPublishedSuccessfully),
+              backgroundColor: Colors.green,
+            ),
+          );
+          Navigator.pop(context, true); // Return true to indicate success
+        } else {
+          ScaffoldMessenger.of(context).showSnackBar(
+            SnackBar(
+              content: Text(response['error'] ?? l10n.failedToSaveUserData),
+              backgroundColor: Colors.red,
+            ),
+          );
+        }
+      }
+    } catch (e) {
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: Text('${l10n.errorOccurred}: $e'),
+            backgroundColor: Colors.red,
+          ),
+        );
+      }
+    } finally {
+      if (mounted) {
+        setState(() {
+          _isPublishing = false;
+        });
+      }
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
     return Scaffold(
       appBar: AppBar(
-        title: Text(l10n.publishBusiness),
+        title: Text(l10n.publishProductService),
       ),
       body: SingleChildScrollView(
         padding: const EdgeInsets.all(defaultPadding),
@@ -47,7 +107,7 @@ class _BusinessPublishScreenState extends State<BusinessPublishScreen> {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(
-                l10n.businessInformation,
+                l10n.productServiceInformation,
                 style: Theme.of(context).textTheme.titleLarge?.copyWith(
                   fontWeight: FontWeight.bold,
                 ),
@@ -56,13 +116,13 @@ class _BusinessPublishScreenState extends State<BusinessPublishScreen> {
               TextFormField(
                 controller: _businessNameController,
                 decoration: InputDecoration(
-                  labelText: l10n.businessNameLabel,
-                  hintText: l10n.enterBusinessNameHint,
+                  labelText: l10n.productServiceName,
+                  hintText: l10n.enterProductServiceNameHint,
                   border: const OutlineInputBorder(),
                 ),
                 validator: (value) {
                   if (value == null || value.isEmpty) {
-                    return l10n.pleaseEnterBusinessName;
+                    return l10n.pleaseEnterProductServiceName;
                   }
                   return null;
                 },
@@ -213,33 +273,17 @@ class _BusinessPublishScreenState extends State<BusinessPublishScreen> {
                       borderRadius: BorderRadius.circular(12),
                     ),
                   ),
-                  onPressed: () {
-                    if (_formKey.currentState!.validate()) {
-                      // Create and save the business
-                      final business = BusinessModel(
-                        image: _selectedImageUrl ?? "https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=800&q=80",
-                        category: _selectedCategory!,
-                        title: _businessNameController.text,
-                        description: _descriptionController.text,
-                        address: _addressController.text,
-                        phone: _phoneController.text,
-                        website: _websiteController.text.isNotEmpty ? _websiteController.text : null,
-                        rating: null, // New businesses start without rating
-                        reviewCount: null,
-                      );
-                      
-                      BusinessStorage.addBusiness(business);
-                      
-                      ScaffoldMessenger.of(context).showSnackBar(
-                        SnackBar(
-                          content: Text(l10n.businessPublishedSuccessfully),
-                          backgroundColor: Colors.green,
+                  onPressed: _isPublishing ? null : _publishProductService,
+                  child: _isPublishing
+                      ? const SizedBox(
+                          height: 20,
+                          width: 20,
+                          child: CircularProgressIndicator(
+                            strokeWidth: 2,
+                            valueColor: AlwaysStoppedAnimation<Color>(Colors.white),
                         ),
-                      );
-                      Navigator.pop(context);
-                    }
-                  },
-                  child: Text(
+                        )
+                      : Text(
                     l10n.publish,
                     style: const TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
                   ),

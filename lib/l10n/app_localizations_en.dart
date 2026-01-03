@@ -182,7 +182,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get firstName => 'First Name';
 
   @override
-  String get businessName => 'Business Name';
+  String get businessName => 'Business Name *';
 
   @override
   String get confirmPassword => 'Confirm Password';
@@ -551,7 +551,35 @@ class AppLocalizationsEn extends AppLocalizations {
   String get imageUrlLabel => 'Image URL (optional)';
 
   @override
+  String get publishProductService => 'Publish Product/Service';
+
+  @override
+  String get productServiceInformation => 'Product/Service Information';
+
+  @override
+  String get productServiceName => 'Product/Service Name *';
+
+  @override
+  String get pleaseEnterProductServiceName =>
+      'Please enter product/service name';
+
+  @override
+  String get enterProductServiceNameHint => 'Enter product or service name';
+
+  @override
+  String get pleaseEnterBusinessNameSignup => 'Please enter business name';
+
+  @override
+  String get enterBusinessNameHintSignup => 'Enter your business name';
+
+  @override
+  String get completeRegistration => 'Complete Registration';
+
+  @override
   String get publish => 'Publish';
+
+  @override
+  String get noRecommendations => 'No recommendations available';
 
   @override
   String get favoritesEmpty => 'Favorites empty';
@@ -564,7 +592,7 @@ class AppLocalizationsEn extends AppLocalizations {
       'You don\'t have any published businesses yet';
 
   @override
-  String get recommendedForYou => 'Recommended \nSpecially for you';
+  String get recommendedForYou => 'Recommended For You';
 
   @override
   String get noRatings => 'No ratings';
@@ -824,6 +852,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get failedToPickImage => 'Unable to select image. Please try again.';
 
   @override
+  String get businessLogo => 'Business Logo';
+
+  @override
+  String get invalidImageFormat => 'Please select a JPG or PNG file.';
+
+  @override
   String get buyNow => 'Buy Now';
 
   @override
@@ -927,7 +961,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get offerDetails => 'Offer Details';
 
   @override
-  String get offerTitle => 'Offer Title';
+  String get offerTitle => 'Enter offer title';
 
   @override
   String get enterOfferTitle => 'Enter offer title';
@@ -960,7 +994,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get expirationDate => 'Expiration Date';
 
   @override
-  String get selectDate => 'Select date';
+  String get selectDate => 'Select Date';
 
   @override
   String get termsAndConditions => 'Terms & Conditions';
@@ -1064,4 +1098,239 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get offers => 'Offers';
+
+  @override
+  String get description => 'Description';
+
+  @override
+  String get cancel => 'Cancel';
+
+  @override
+  String get delete => 'Delete';
+
+  @override
+  String get edit => 'Edit';
+
+  @override
+  String get bookAppointment => 'Book Appointment';
+
+  @override
+  String get selectTime => 'Select Time';
+
+  @override
+  String get pleaseSelectDate => 'Please select a date';
+
+  @override
+  String get pleaseSelectTime => 'Please select a time';
+
+  @override
+  String get enterBookingDescription =>
+      'Enter booking description or special requests...';
+
+  @override
+  String get submitBooking => 'Submit Booking';
+
+  @override
+  String get bookingRequestSent => 'Booking request sent successfully!';
+
+  @override
+  String get myRecentBookings => 'My Recent Bookings';
+
+  @override
+  String get viewAll => 'View All';
+
+  @override
+  String get pending => 'Pending';
+
+  @override
+  String get accepted => 'Accepted';
+
+  @override
+  String get inProgress => 'In Progress';
+
+  @override
+  String get completed => 'Completed';
+
+  @override
+  String get rejected => 'Rejected';
+
+  @override
+  String get cancelled => 'Cancelled';
+
+  @override
+  String get myBookings => 'Bookings';
+
+  @override
+  String get noBookings => 'No bookings yet';
+
+  @override
+  String get created => 'Created';
+
+  @override
+  String get bookingDetails => 'Booking Details';
+
+  @override
+  String get status => 'Status';
+
+  @override
+  String get serviceDetails => 'Service Details';
+
+  @override
+  String get service => 'Service';
+
+  @override
+  String get scheduledDate => 'Scheduled Date';
+
+  @override
+  String get scheduledTime => 'Scheduled Time';
+
+  @override
+  String get estimatedPrice => 'Estimated Price';
+
+  @override
+  String get finalPrice => 'Final Price';
+
+  @override
+  String get businessNotes => 'Business Notes';
+
+  @override
+  String get customer => 'Customer';
+
+  @override
+  String get general => 'General';
+
+  @override
+  String get accountInformation => 'Account Information';
+
+  @override
+  String get b2bOffers => 'B2B Offers';
+
+  @override
+  String get incoming => 'Incoming';
+
+  @override
+  String get outgoing => 'Outgoing';
+
+  @override
+  String get noIncomingOffers => 'No incoming offers';
+
+  @override
+  String get noOutgoingOffers => 'No outgoing offers';
+
+  @override
+  String get sendOffer => 'Send Offer';
+
+  @override
+  String get bookService => 'Book Service';
+
+  @override
+  String get noBusinessSelected => 'No business selected';
+
+  @override
+  String get offerAccepted => 'Offer accepted';
+
+  @override
+  String get offerRejected => 'Offer rejected';
+
+  @override
+  String get offerCancelled => 'Offer cancelled';
+
+  @override
+  String get offerSentSuccessfully => 'Offer sent successfully';
+
+  @override
+  String get reject => 'Reject';
+
+  @override
+  String get accept => 'Accept';
+
+  @override
+  String get partnership => 'Partnership';
+
+  @override
+  String get collaboration => 'Collaboration';
+
+  @override
+  String get wholesale => 'Wholesale';
+
+  @override
+  String get referral => 'Referral';
+
+  @override
+  String get other => 'Other';
+
+  @override
+  String get sendingTo => 'Sending to';
+
+  @override
+  String get offerType => 'Offer Type';
+
+  @override
+  String get title => 'Title';
+
+  @override
+  String get pleaseEnterTitle => 'Please enter a title';
+
+  @override
+  String get offerDescription => 'Describe your offer...';
+
+  @override
+  String get terms => 'Terms';
+
+  @override
+  String get offerTerms => 'Enter terms and conditions...';
+
+  @override
+  String get proposedValue => 'Proposed Value';
+
+  @override
+  String get trendingNow => 'Trending Now';
+
+  @override
+  String get potentialPartners => 'Potential Partners';
+
+  @override
+  String get matchesYourPreferences => 'Matches your preferences';
+
+  @override
+  String get highlyRated => 'Highly rated';
+
+  @override
+  String get popular => 'Popular';
+
+  @override
+  String get nearYou => 'Near you';
+
+  @override
+  String get inYourArea => 'In your area';
+
+  @override
+  String get featured => 'Featured';
+
+  @override
+  String get newBusiness => 'New';
+
+  @override
+  String get hasOffers => 'Has offers';
+
+  @override
+  String get complementaryServices => 'Complementary services';
+
+  @override
+  String get sameIndustry => 'Same industry';
+
+  @override
+  String get similarScale => 'Similar scale';
+
+  @override
+  String get youMightAlsoLike => 'You Might Also Like';
+
+  @override
+  String get basedOnYourHistory => 'Based on your history';
+
+  @override
+  String get similarBusinesses => 'Similar Businesses';
+
+  @override
+  String get retry => 'Retry';
 }

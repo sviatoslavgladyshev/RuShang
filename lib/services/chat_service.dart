@@ -103,11 +103,17 @@ class ChatService {
   static final FirebaseFirestore _firestore = FirebaseFirestore.instance;
 
   /// Create or get existing chat with a business
-  static Future<ChatModel?> getOrCreateChat(String businessId) async {
+  /// If senderBusinessId is provided, this is a B2B chat
+  static Future<ChatModel?> getOrCreateChat(String businessId, {String? senderBusinessId}) async {
     try {
-      final response = await ApiService.post('/chats', body: {
+      final body = <String, dynamic>{
         'businessId': businessId,
-      });
+      };
+      if (senderBusinessId != null) {
+        body['senderBusinessId'] = senderBusinessId;
+      }
+
+      final response = await ApiService.post('/chats', body: body);
 
       if (response['success'] == true && response['data'] != null) {
         final data = response['data'] as Map<String, dynamic>;
@@ -152,6 +158,29 @@ class ChatService {
       return [];
     } catch (e) {
       print('Error getting business chats: $e');
+      return [];
+    }
+  }
+
+  /// Get B2B chats for a business
+  static Future<List<ChatModel>> getB2BChats({String? businessId}) async {
+    try {
+      final queryParams = <String, String>{'type': 'b2b'};
+      if (businessId != null) {
+        queryParams['businessId'] = businessId;
+      }
+
+      final response = await ApiService.get('/chats', queryParams: queryParams);
+
+      if (response['success'] == true && response['data'] != null) {
+        final List<dynamic> chatsData = response['data'];
+        return chatsData.map((data) {
+          return ChatModel.fromMap(data as Map<String, dynamic>, data['id'] ?? '');
+        }).toList();
+      }
+      return [];
+    } catch (e) {
+      print('Error getting B2B chats: $e');
       return [];
     }
   }

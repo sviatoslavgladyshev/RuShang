@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "description": "Orienta Backend API - Firebase Cloud Functions",
   "scripts": {
-    "lint": "eslint .",
+    "lint": "eslint . --ignore-pattern 'scripts/**'",
     "serve": "firebase emulators:start --only functions",
     "shell": "firebase functions:shell",
     "start": "npm run shell",

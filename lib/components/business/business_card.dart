@@ -38,30 +38,36 @@ class BusinessCard extends StatelessWidget {
           Expanded(
             child: Padding(
               padding: const EdgeInsets.symmetric(
-                  horizontal: defaultPadding / 2, vertical: defaultPadding / 2),
+                  horizontal: defaultPadding / 2, vertical: 2),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
+                mainAxisSize: MainAxisSize.min,
                 children: [
                   Text(
                     translateCategory(context, category).toUpperCase(),
                     style: Theme.of(context)
                         .textTheme
                         .bodyMedium!
-                        .copyWith(fontSize: 10),
-                  ),
-                  const SizedBox(height: defaultPadding / 2),
-                  Text(
-                    title,
-                    maxLines: 2,
+                        .copyWith(fontSize: 9),
+                    maxLines: 1,
                     overflow: TextOverflow.ellipsis,
-                    style: Theme.of(context)
-                        .textTheme
-                        .titleSmall!
-                        .copyWith(fontSize: 12),
                   ),
-                  const Spacer(),
+                  const SizedBox(height: 2),
+                  Flexible(
+                    child: Text(
+                      title,
+                      maxLines: 2,
+                      overflow: TextOverflow.ellipsis,
+                      style: Theme.of(context)
+                          .textTheme
+                          .titleSmall!
+                          .copyWith(fontSize: 11),
+                    ),
+                  ),
+                  const SizedBox(height: 2),
                   if (rating != null)
                     Row(
+                      mainAxisSize: MainAxisSize.min,
                       children: [
                         RatingBarIndicator(
                           rating: rating!,
@@ -70,18 +76,22 @@ class BusinessCard extends StatelessWidget {
                             color: Colors.amber,
                           ),
                           itemCount: 5,
-                          itemSize: 12,
+                          itemSize: 10,
                         ),
                         const SizedBox(width: defaultPadding / 4),
                         if (reviewCount != null)
-                          Text(
-                            "($reviewCount)",
-                            style: TextStyle(
-                              color: Theme.of(context)
-                                  .textTheme
-                                  .bodyMedium!
-                                  .color,
-                              fontSize: 10,
+                          Flexible(
+                            child: Text(
+                              "($reviewCount)",
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                              style: TextStyle(
+                                color: Theme.of(context)
+                                    .textTheme
+                                    .bodyMedium!
+                                    .color,
+                                fontSize: 9,
+                              ),
                             ),
                           ),
                       ],
@@ -89,12 +99,14 @@ class BusinessCard extends StatelessWidget {
                   else
                     Text(
                       AppLocalizations.of(context)?.noRatings ?? "No ratings",
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
                       style: TextStyle(
                         color: Theme.of(context)
                             .textTheme
                             .bodyMedium!
                             .color,
-                        fontSize: 10,
+                        fontSize: 9,
                       ),
                     ),
                 ],

@@ -182,7 +182,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get firstName => 'Имя';
 
   @override
-  String get businessName => 'Название бизнеса';
+  String get businessName => 'Название бизнеса *';
 
   @override
   String get confirmPassword => 'Подтвердите пароль';
@@ -550,7 +550,37 @@ class AppLocalizationsRu extends AppLocalizations {
   String get imageUrlLabel => 'URL изображения (необязательно)';
 
   @override
+  String get publishProductService => 'Опубликовать товар/услугу';
+
+  @override
+  String get productServiceInformation => 'Информация о товаре/услуге';
+
+  @override
+  String get productServiceName => 'Название товара/услуги *';
+
+  @override
+  String get pleaseEnterProductServiceName =>
+      'Пожалуйста, введите название товара/услуги';
+
+  @override
+  String get enterProductServiceNameHint =>
+      'Введите название товара или услуги';
+
+  @override
+  String get pleaseEnterBusinessNameSignup =>
+      'Пожалуйста, введите название бизнеса';
+
+  @override
+  String get enterBusinessNameHintSignup => 'Введите название вашего бизнеса';
+
+  @override
+  String get completeRegistration => 'Завершить регистрацию';
+
+  @override
   String get publish => 'Опубликовать';
+
+  @override
+  String get noRecommendations => 'Рекомендации недоступны';
 
   @override
   String get favoritesEmpty => 'Избранное пусто';
@@ -562,7 +592,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get noPublishedBusinesses => 'У вас пока нет опубликованных бизнесов';
 
   @override
-  String get recommendedForYou => 'Рекомендуем \nСпециально для вас';
+  String get recommendedForYou => 'Рекомендовано для вас';
 
   @override
   String get noRatings => 'Нет оценок';
@@ -828,6 +858,12 @@ class AppLocalizationsRu extends AppLocalizations {
       'Не удалось выбрать изображение. Пожалуйста, попробуйте снова.';
 
   @override
+  String get businessLogo => 'Логотип бизнеса';
+
+  @override
+  String get invalidImageFormat => 'Пожалуйста, выберите файл JPG или PNG.';
+
+  @override
   String get buyNow => 'Купить сейчас';
 
   @override
@@ -931,7 +967,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get offerDetails => 'Детали предложения';
 
   @override
-  String get offerTitle => 'Название предложения';
+  String get offerTitle => 'Введите название предложения';
 
   @override
   String get enterOfferTitle => 'Введите название предложения';
@@ -965,7 +1001,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get expirationDate => 'Дата окончания';
 
   @override
-  String get selectDate => 'Выберите дату';
+  String get selectDate => 'Выбрать дату';
 
   @override
   String get termsAndConditions => 'Условия и правила';
@@ -1069,4 +1105,239 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get offers => 'Акции';
+
+  @override
+  String get description => 'Описание';
+
+  @override
+  String get cancel => 'Отмена';
+
+  @override
+  String get delete => 'Удалить';
+
+  @override
+  String get edit => 'Редактировать';
+
+  @override
+  String get bookAppointment => 'Забронировать встречу';
+
+  @override
+  String get selectTime => 'Выбрать время';
+
+  @override
+  String get pleaseSelectDate => 'Пожалуйста, выберите дату';
+
+  @override
+  String get pleaseSelectTime => 'Пожалуйста, выберите время';
+
+  @override
+  String get enterBookingDescription =>
+      'Введите описание бронирования или особые пожелания...';
+
+  @override
+  String get submitBooking => 'Отправить запрос';
+
+  @override
+  String get bookingRequestSent => 'Запрос на бронирование успешно отправлен!';
+
+  @override
+  String get myRecentBookings => 'Мои недавние бронирования';
+
+  @override
+  String get viewAll => 'Посмотреть все';
+
+  @override
+  String get pending => 'В ожидании';
+
+  @override
+  String get accepted => 'Принято';
+
+  @override
+  String get inProgress => 'В процессе';
+
+  @override
+  String get completed => 'Завершено';
+
+  @override
+  String get rejected => 'Отклонено';
+
+  @override
+  String get cancelled => 'Отменено';
+
+  @override
+  String get myBookings => 'Бронь';
+
+  @override
+  String get noBookings => 'Пока нет бронирований';
+
+  @override
+  String get created => 'Создано';
+
+  @override
+  String get bookingDetails => 'Детали бронирования';
+
+  @override
+  String get status => 'Статус';
+
+  @override
+  String get serviceDetails => 'Детали услуги';
+
+  @override
+  String get service => 'Услуга';
+
+  @override
+  String get scheduledDate => 'Запланированная дата';
+
+  @override
+  String get scheduledTime => 'Запланированное время';
+
+  @override
+  String get estimatedPrice => 'Предварительная цена';
+
+  @override
+  String get finalPrice => 'Итоговая цена';
+
+  @override
+  String get businessNotes => 'Заметки бизнеса';
+
+  @override
+  String get customer => 'Клиент';
+
+  @override
+  String get general => 'Общие';
+
+  @override
+  String get accountInformation => 'Информация об аккаунте';
+
+  @override
+  String get b2bOffers => 'B2B Предложения';
+
+  @override
+  String get incoming => 'Входящие';
+
+  @override
+  String get outgoing => 'Исходящие';
+
+  @override
+  String get noIncomingOffers => 'Нет входящих предложений';
+
+  @override
+  String get noOutgoingOffers => 'Нет исходящих предложений';
+
+  @override
+  String get sendOffer => 'Отправить предложение';
+
+  @override
+  String get bookService => 'Забронировать услугу';
+
+  @override
+  String get noBusinessSelected => 'Бизнес не выбран';
+
+  @override
+  String get offerAccepted => 'Предложение принято';
+
+  @override
+  String get offerRejected => 'Предложение отклонено';
+
+  @override
+  String get offerCancelled => 'Предложение отменено';
+
+  @override
+  String get offerSentSuccessfully => 'Предложение успешно отправлено';
+
+  @override
+  String get reject => 'Отклонить';
+
+  @override
+  String get accept => 'Принять';
+
+  @override
+  String get partnership => 'Партнёрство';
+
+  @override
+  String get collaboration => 'Сотрудничество';
+
+  @override
+  String get wholesale => 'Оптовая продажа';
+
+  @override
+  String get referral => 'Реферал';
+
+  @override
+  String get other => 'Другое';
+
+  @override
+  String get sendingTo => 'Отправка для';
+
+  @override
+  String get offerType => 'Тип предложения';
+
+  @override
+  String get title => 'Название';
+
+  @override
+  String get pleaseEnterTitle => 'Пожалуйста, введите название';
+
+  @override
+  String get offerDescription => 'Опишите ваше предложение...';
+
+  @override
+  String get terms => 'Условия';
+
+  @override
+  String get offerTerms => 'Введите условия...';
+
+  @override
+  String get proposedValue => 'Предлагаемая сумма';
+
+  @override
+  String get trendingNow => 'В тренде';
+
+  @override
+  String get potentialPartners => 'Потенциальные партнёры';
+
+  @override
+  String get matchesYourPreferences => 'Соответствует вашим предпочтениям';
+
+  @override
+  String get highlyRated => 'Высокий рейтинг';
+
+  @override
+  String get popular => 'Популярный';
+
+  @override
+  String get nearYou => 'Рядом с вами';
+
+  @override
+  String get inYourArea => 'В вашем районе';
+
+  @override
+  String get featured => 'Рекомендуемый';
+
+  @override
+  String get newBusiness => 'Новый';
+
+  @override
+  String get hasOffers => 'Есть акции';
+
+  @override
+  String get complementaryServices => 'Дополнительные услуги';
+
+  @override
+  String get sameIndustry => 'Та же отрасль';
+
+  @override
+  String get similarScale => 'Похожий масштаб';
+
+  @override
+  String get youMightAlsoLike => 'Вам также может понравиться';
+
+  @override
+  String get basedOnYourHistory => 'На основе вашей истории';
+
+  @override
+  String get similarBusinesses => 'Похожие компании';
+
+  @override
+  String get retry => 'Повторить';
 }

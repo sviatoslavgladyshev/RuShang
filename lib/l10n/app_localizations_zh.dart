@@ -180,7 +180,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get firstName => '名字';
 
   @override
-  String get businessName => '企业名称';
+  String get businessName => '企业名称 *';
 
   @override
   String get confirmPassword => '确认密码';
@@ -540,7 +540,34 @@ class AppLocalizationsZh extends AppLocalizations {
   String get imageUrlLabel => '图片URL（可选）';
 
   @override
+  String get publishProductService => '发布产品/服务';
+
+  @override
+  String get productServiceInformation => '产品/服务信息';
+
+  @override
+  String get productServiceName => '产品/服务名称 *';
+
+  @override
+  String get pleaseEnterProductServiceName => '请输入产品/服务名称';
+
+  @override
+  String get enterProductServiceNameHint => '输入产品或服务名称';
+
+  @override
+  String get pleaseEnterBusinessNameSignup => '请输入企业名称';
+
+  @override
+  String get enterBusinessNameHintSignup => '请输入您的企业名称';
+
+  @override
+  String get completeRegistration => '完成注册';
+
+  @override
   String get publish => '发布';
+
+  @override
+  String get noRecommendations => '暂无推荐';
 
   @override
   String get favoritesEmpty => '收藏为空';
@@ -552,7 +579,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get noPublishedBusinesses => '您还没有发布任何企业';
 
   @override
-  String get recommendedForYou => '推荐 \n特别为您';
+  String get recommendedForYou => '为您推荐';
 
   @override
   String get noRatings => '暂无评分';
@@ -800,6 +827,12 @@ class AppLocalizationsZh extends AppLocalizations {
   String get failedToPickImage => '无法选择图像。请重试。';
 
   @override
+  String get businessLogo => '企业标志';
+
+  @override
+  String get invalidImageFormat => '请选择 JPG 或 PNG 文件。';
+
+  @override
   String get buyNow => '立即购买';
 
   @override
@@ -887,157 +920,386 @@ class AppLocalizationsZh extends AppLocalizations {
   String get appName => '定向';
 
   @override
-  String get myOffers => 'Мои предложения';
+  String get myOffers => '我的优惠';
 
   @override
-  String get createOffer => 'Создать предложение';
+  String get createOffer => '创建优惠';
 
   @override
-  String get editOffer => 'Редактировать предложение';
+  String get editOffer => '编辑优惠';
 
   @override
-  String get newOffer => 'Новое предложение';
+  String get newOffer => '新优惠';
 
   @override
-  String get offerDetails => 'Детали предложения';
+  String get offerDetails => '优惠详情';
 
   @override
-  String get offerTitle => 'Название предложения';
+  String get offerTitle => '输入报价标题';
 
   @override
-  String get enterOfferTitle => 'Введите название предложения';
+  String get enterOfferTitle => '请输入优惠标题';
 
   @override
-  String get pleaseEnterOfferTitle =>
-      'Пожалуйста, введите название предложения';
+  String get pleaseEnterOfferTitle => '请输入优惠标题';
 
   @override
-  String get enterOfferDescription => 'Опишите ваше предложение';
+  String get enterOfferDescription => '请输入优惠描述';
 
   @override
-  String get pricing => 'Цены';
+  String get pricing => '定价';
 
   @override
-  String get discountPercent => 'Скидка %';
+  String get discountPercent => '折扣 %';
 
   @override
-  String get promoCode => 'Промокод';
+  String get promoCode => '促销码';
 
   @override
-  String get originalPrice => 'Оригинальная цена';
+  String get originalPrice => '原价';
 
   @override
-  String get offerPrice => 'Цена по акции';
+  String get offerPrice => '优惠价';
 
   @override
-  String get validity => 'Срок действия';
+  String get validity => '有效期';
 
   @override
-  String get expirationDate => 'Дата окончания';
+  String get expirationDate => '过期日期';
 
   @override
-  String get selectDate => 'Выберите дату';
+  String get selectDate => '选择日期';
 
   @override
-  String get termsAndConditions => 'Условия и правила';
+  String get termsAndConditions => '条款和条件';
 
   @override
-  String get enterTerms => 'Введите условия и правила';
+  String get enterTerms => '输入条款和条件';
 
   @override
-  String get publishOffer => 'Опубликовать предложение';
+  String get publishOffer => '发布优惠';
 
   @override
-  String get updateOffer => 'Обновить предложение';
+  String get updateOffer => '更新优惠';
 
   @override
-  String get offerCreated => 'Предложение успешно создано!';
+  String get offerCreated => '优惠创建成功！';
 
   @override
-  String get offerUpdated => 'Предложение успешно обновлено!';
+  String get offerUpdated => '优惠更新成功！';
 
   @override
-  String get offerDeleted => 'Предложение успешно удалено!';
+  String get offerDeleted => '优惠删除成功！';
 
   @override
-  String get deleteOffer => 'Удалить предложение';
+  String get deleteOffer => '删除优惠';
 
   @override
-  String get deleteOfferConfirmation =>
-      'Вы уверены, что хотите удалить это предложение?';
+  String get deleteOfferConfirmation => '您确定要删除此优惠吗？';
 
   @override
-  String get active => 'Активные';
+  String get active => '有效';
 
   @override
-  String get expired => 'Истёкшие';
+  String get expired => '已过期';
 
   @override
-  String get noActiveOffers => 'Нет активных предложений';
+  String get noActiveOffers => '暂无有效优惠';
 
   @override
-  String get noExpiredOffers => 'Нет истекших предложений';
+  String get noExpiredOffers => '暂无过期优惠';
 
   @override
-  String get createFirstOffer =>
-      'Создайте первое предложение, чтобы привлечь клиентов!';
+  String get createFirstOffer => '创建您的第一个优惠来吸引客户！';
 
   @override
-  String get views => 'просмотров';
+  String get views => '浏览量';
 
   @override
-  String get clicks => 'кликов';
+  String get clicks => '点击量';
 
   @override
-  String get daysLeft => 'дней осталось';
+  String get daysLeft => '剩余天数';
 
   @override
-  String get pause => 'Приостановить';
+  String get pause => '暂停';
 
   @override
-  String get activate => 'Активировать';
+  String get activate => '激活';
 
   @override
-  String get messages => 'Сообщения';
+  String get messages => '消息';
 
   @override
-  String get noMessages => 'Пока нет сообщений';
+  String get noMessages => '暂无消息';
 
   @override
-  String get noMessagesBusinessDescription =>
-      'Когда клиенты свяжутся с вами, их сообщения появятся здесь.';
+  String get noMessagesBusinessDescription => '当客户联系您时，他们的消息将显示在这里。';
 
   @override
-  String get noMessagesUserDescription =>
-      'Начните разговор с бизнесом, чтобы увидеть сообщения здесь.';
+  String get noMessagesUserDescription => '开始与企业对话，消息将显示在这里。';
 
   @override
-  String get pleaseLogin => 'Пожалуйста, войдите, чтобы просмотреть сообщения';
+  String get pleaseLogin => '请登录以查看消息';
 
   @override
-  String get newMessage => 'Новое сообщение';
+  String get newMessage => '新消息';
 
   @override
-  String get sendingMessageTo => 'Отправка сообщения';
+  String get sendingMessageTo => '发送消息给';
 
   @override
-  String get yourMessage => 'Ваше сообщение';
+  String get yourMessage => '您的消息';
 
   @override
-  String get writeYourMessage => 'Напишите ваше сообщение здесь...';
+  String get writeYourMessage => '在这里写下您的消息...';
 
   @override
-  String get sendMessage => 'Отправить сообщение';
+  String get sendMessage => '发送消息';
 
   @override
-  String get typeMessage => 'Введите сообщение...';
+  String get typeMessage => '输入消息...';
 
   @override
-  String get startConversation => 'Начните разговор';
+  String get startConversation => '开始对话';
 
   @override
-  String get imageUrl => 'URL изображения';
+  String get imageUrl => '图片链接';
 
   @override
-  String get offers => 'Акции';
+  String get offers => '优惠';
+
+  @override
+  String get description => '描述';
+
+  @override
+  String get cancel => '取消';
+
+  @override
+  String get delete => '删除';
+
+  @override
+  String get edit => '编辑';
+
+  @override
+  String get bookAppointment => '预约';
+
+  @override
+  String get selectTime => '选择时间';
+
+  @override
+  String get pleaseSelectDate => '请选择日期';
+
+  @override
+  String get pleaseSelectTime => '请选择时间';
+
+  @override
+  String get enterBookingDescription => '输入预约描述或特殊要求...';
+
+  @override
+  String get submitBooking => '提交预约';
+
+  @override
+  String get bookingRequestSent => '预约请求已成功发送！';
+
+  @override
+  String get myRecentBookings => '我的最近预约';
+
+  @override
+  String get viewAll => '查看全部';
+
+  @override
+  String get pending => '待处理';
+
+  @override
+  String get accepted => '已接受';
+
+  @override
+  String get inProgress => '进行中';
+
+  @override
+  String get completed => '已完成';
+
+  @override
+  String get rejected => '已拒绝';
+
+  @override
+  String get cancelled => '已取消';
+
+  @override
+  String get myBookings => '预约';
+
+  @override
+  String get noBookings => '暂无预约';
+
+  @override
+  String get created => '创建于';
+
+  @override
+  String get bookingDetails => '预约详情';
+
+  @override
+  String get status => '状态';
+
+  @override
+  String get serviceDetails => '服务详情';
+
+  @override
+  String get service => '服务';
+
+  @override
+  String get scheduledDate => '预定日期';
+
+  @override
+  String get scheduledTime => '预定时间';
+
+  @override
+  String get estimatedPrice => '预估价格';
+
+  @override
+  String get finalPrice => '最终价格';
+
+  @override
+  String get businessNotes => '商家备注';
+
+  @override
+  String get customer => '客户';
+
+  @override
+  String get general => '常规';
+
+  @override
+  String get accountInformation => '账户信息';
+
+  @override
+  String get b2bOffers => 'B2B报价';
+
+  @override
+  String get incoming => '收到的';
+
+  @override
+  String get outgoing => '发出的';
+
+  @override
+  String get noIncomingOffers => '没有收到的报价';
+
+  @override
+  String get noOutgoingOffers => '没有发出的报价';
+
+  @override
+  String get sendOffer => '发送报价';
+
+  @override
+  String get bookService => '预约服务';
+
+  @override
+  String get noBusinessSelected => '未选择商家';
+
+  @override
+  String get offerAccepted => '报价已接受';
+
+  @override
+  String get offerRejected => '报价已拒绝';
+
+  @override
+  String get offerCancelled => '报价已取消';
+
+  @override
+  String get offerSentSuccessfully => '报价发送成功';
+
+  @override
+  String get reject => '拒绝';
+
+  @override
+  String get accept => '接受';
+
+  @override
+  String get partnership => '合作伙伴';
+
+  @override
+  String get collaboration => '协作';
+
+  @override
+  String get wholesale => '批发';
+
+  @override
+  String get referral => '推荐';
+
+  @override
+  String get other => '其他';
+
+  @override
+  String get sendingTo => '发送给';
+
+  @override
+  String get offerType => '报价类型';
+
+  @override
+  String get title => '标题';
+
+  @override
+  String get pleaseEnterTitle => '请输入标题';
+
+  @override
+  String get offerDescription => '描述您的报价...';
+
+  @override
+  String get terms => '条款';
+
+  @override
+  String get offerTerms => '输入条款和条件...';
+
+  @override
+  String get proposedValue => '建议价值';
+
+  @override
+  String get trendingNow => '热门趋势';
+
+  @override
+  String get potentialPartners => '潜在合作伙伴';
+
+  @override
+  String get matchesYourPreferences => '符合您的偏好';
+
+  @override
+  String get highlyRated => '评分很高';
+
+  @override
+  String get popular => '热门';
+
+  @override
+  String get nearYou => '在您附近';
+
+  @override
+  String get inYourArea => '在您的区域';
+
+  @override
+  String get featured => '精选';
+
+  @override
+  String get newBusiness => '新商家';
+
+  @override
+  String get hasOffers => '有优惠';
+
+  @override
+  String get complementaryServices => '互补服务';
+
+  @override
+  String get sameIndustry => '同行业';
+
+  @override
+  String get similarScale => '规模相似';
+
+  @override
+  String get youMightAlsoLike => '您可能还喜欢';
+
+  @override
+  String get basedOnYourHistory => '根据您的历史';
+
+  @override
+  String get similarBusinesses => '类似商家';
+
+  @override
+  String get retry => '重试';
 }

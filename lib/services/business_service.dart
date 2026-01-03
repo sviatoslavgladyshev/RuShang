@@ -1,4 +1,5 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
+import 'package:firebase_auth/firebase_auth.dart';
 import 'package:shop/models/product_model.dart';
 
 class BusinessService {
@@ -133,6 +134,28 @@ class BusinessService {
       }).toList();
     } catch (e) {
       print('Error searching businesses: $e');
+      return [];
+    }
+  }
+
+  /// Get businesses owned by the current user
+  static Future<List<BusinessModel>> getMyBusinesses() async {
+    try {
+      final userId = FirebaseAuth.instance.currentUser?.uid;
+      if (userId == null) return [];
+
+      final snapshot = await _firestore
+          .collection(_businessesCollection)
+          .where('ownerId', isEqualTo: userId)
+          .orderBy('createdAt', descending: true)
+          .get();
+
+      return snapshot.docs.map((doc) {
+        final data = doc.data();
+        return BusinessModel.fromMap(data, doc.id);
+      }).toList();
+    } catch (e) {
+      print('Error fetching my businesses: $e');
       return [];
     }
   }

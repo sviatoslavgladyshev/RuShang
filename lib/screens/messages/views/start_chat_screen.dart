@@ -6,11 +6,15 @@ import 'package:shop/l10n/app_localizations.dart';
 import 'package:shop/screens/messages/views/chat_screen.dart';
 
 /// Screen to start a new chat with a business
+/// Supports both user-to-business and B2B chats
 class StartChatScreen extends StatefulWidget {
   final String businessId;
   final String businessName;
   final String? businessImage;
   final String businessOwnerId;
+  final bool isB2B;
+  final String? senderBusinessId;
+  final String? senderBusinessName;
 
   const StartChatScreen({
     super.key,
@@ -18,6 +22,9 @@ class StartChatScreen extends StatefulWidget {
     required this.businessName,
     this.businessImage,
     required this.businessOwnerId,
+    this.isB2B = false,
+    this.senderBusinessId,
+    this.senderBusinessName,
   });
 
   @override
@@ -48,64 +55,147 @@ class _StartChatScreenState extends State<StartChatScreen> {
           await _firestore.collection('users').doc(_currentUserId).get();
       final userData = userDoc.data() ?? {};
 
-      // Check if chat already exists
-      final existingChat = await _firestore
-          .collection('chats')
-          .where('userId', isEqualTo: _currentUserId)
-          .where('businessId', isEqualTo: widget.businessId)
-          .limit(1)
-          .get();
-
       String chatId;
 
-      if (existingChat.docs.isNotEmpty) {
-        // Use existing chat
-        chatId = existingChat.docs.first.id;
+      if (widget.isB2B && widget.senderBusinessId != null) {
+        // B2B Chat
+        // Check if B2B chat already exists
+        var existingChat = await _firestore
+            .collection('chats')
+            .where('chatType', isEqualTo: 'b2b')
+            .where('senderBusinessId', isEqualTo: widget.senderBusinessId)
+            .where('businessId', isEqualTo: widget.businessId)
+            .limit(1)
+            .get();
 
-        // Reactivate if needed
-        await _firestore.collection('chats').doc(chatId).update({
-          'isActive': true,
+        // Also check reverse direction
+        if (existingChat.docs.isEmpty) {
+          existingChat = await _firestore
+              .collection('chats')
+              .where('chatType', isEqualTo: 'b2b')
+              .where('senderBusinessId', isEqualTo: widget.businessId)
+              .where('businessId', isEqualTo: widget.senderBusinessId)
+              .limit(1)
+              .get();
+        }
+
+        if (existingChat.docs.isNotEmpty) {
+          chatId = existingChat.docs.first.id;
+          await _firestore.collection('chats').doc(chatId).update({
+            'isActive': true,
+          });
+        } else {
+          // Get sender business info
+          final senderBusinessDoc = await _firestore
+              .collection('businesses')
+              .doc(widget.senderBusinessId)
+              .get();
+          final senderBusinessData = senderBusinessDoc.data() ?? {};
+
+          // Create new B2B chat
+          final chatDoc = await _firestore.collection('chats').add({
+            'chatType': 'b2b',
+            'senderBusinessId': widget.senderBusinessId,
+            'senderBusinessOwnerId': _currentUserId,
+            'senderBusinessName': widget.senderBusinessName ?? senderBusinessData['title'] ?? 'Business',
+            'senderBusinessImage': senderBusinessData['image'],
+            'businessId': widget.businessId,
+            'businessName': widget.businessName,
+            'businessImage': widget.businessImage,
+            'businessOwnerId': widget.businessOwnerId,
+            // Legacy fields for compatibility
+            'userId': _currentUserId,
+            'userName': widget.senderBusinessName ?? senderBusinessData['title'] ?? 'Business',
+            'userImage': senderBusinessData['image'],
+            'lastMessage': message,
+            'lastMessageAt': FieldValue.serverTimestamp(),
+            'unreadBySender': 0,
+            'unreadByReceiver': 1,
+            'unreadByUser': 0,
+            'unreadByBusiness': 1,
+            'isActive': true,
+            'createdAt': FieldValue.serverTimestamp(),
+          });
+          chatId = chatDoc.id;
+        }
+
+        // Add first message with B2B sender type
+        await _firestore
+            .collection('chats')
+            .doc(chatId)
+            .collection('messages')
+            .add({
+          'text': message,
+          'senderId': _currentUserId,
+          'senderType': 'sender_business',
+          'senderBusinessId': widget.senderBusinessId,
+          'createdAt': FieldValue.serverTimestamp(),
+          'read': false,
         });
-      } else {
-        // Create new chat
-        final chatDoc = await _firestore.collection('chats').add({
-          'userId': _currentUserId,
-          'userName': '${userData['firstName'] ?? ''} ${userData['lastName'] ?? ''}'.trim(),
-          'userEmail': userData['email'],
-          'userImage': userData['profileImageUrl'],
-          'businessId': widget.businessId,
-          'businessName': widget.businessName,
-          'businessImage': widget.businessImage,
-          'businessOwnerId': widget.businessOwnerId,
+
+        // Update last message
+        await _firestore.collection('chats').doc(chatId).update({
           'lastMessage': message,
           'lastMessageAt': FieldValue.serverTimestamp(),
-          'unreadByBusiness': 1,
-          'unreadByUser': 0,
-          'isActive': true,
-          'createdAt': FieldValue.serverTimestamp(),
+          'lastMessageSenderType': 'sender_business',
+          'unreadByReceiver': FieldValue.increment(1),
+          'unreadByBusiness': FieldValue.increment(1),
         });
-        chatId = chatDoc.id;
+      } else {
+        // Regular user-to-business chat
+        final existingChat = await _firestore
+            .collection('chats')
+            .where('userId', isEqualTo: _currentUserId)
+            .where('businessId', isEqualTo: widget.businessId)
+            .limit(1)
+            .get();
+
+        if (existingChat.docs.isNotEmpty) {
+          chatId = existingChat.docs.first.id;
+          await _firestore.collection('chats').doc(chatId).update({
+            'isActive': true,
+          });
+        } else {
+          final chatDoc = await _firestore.collection('chats').add({
+            'chatType': 'user_to_business',
+            'userId': _currentUserId,
+            'userName': '${userData['firstName'] ?? ''} ${userData['lastName'] ?? ''}'.trim(),
+            'userEmail': userData['email'],
+            'userImage': userData['profileImageUrl'],
+            'businessId': widget.businessId,
+            'businessName': widget.businessName,
+            'businessImage': widget.businessImage,
+            'businessOwnerId': widget.businessOwnerId,
+            'lastMessage': message,
+            'lastMessageAt': FieldValue.serverTimestamp(),
+            'unreadByBusiness': 1,
+            'unreadByUser': 0,
+            'isActive': true,
+            'createdAt': FieldValue.serverTimestamp(),
+          });
+          chatId = chatDoc.id;
+        }
+
+        // Add first message
+        await _firestore
+            .collection('chats')
+            .doc(chatId)
+            .collection('messages')
+            .add({
+          'text': message,
+          'senderId': _currentUserId,
+          'senderType': 'user',
+          'createdAt': FieldValue.serverTimestamp(),
+          'read': false,
+        });
+
+        // Update last message
+        await _firestore.collection('chats').doc(chatId).update({
+          'lastMessage': message,
+          'lastMessageAt': FieldValue.serverTimestamp(),
+          'unreadByBusiness': FieldValue.increment(1),
+        });
       }
-
-      // Add first message
-      await _firestore
-          .collection('chats')
-          .doc(chatId)
-          .collection('messages')
-          .add({
-        'text': message,
-        'senderId': _currentUserId,
-        'senderType': 'user',
-        'createdAt': FieldValue.serverTimestamp(),
-        'read': false,
-      });
-
-      // Update last message
-      await _firestore.collection('chats').doc(chatId).update({
-        'lastMessage': message,
-        'lastMessageAt': FieldValue.serverTimestamp(),
-        'unreadByBusiness': FieldValue.increment(1),
-      });
 
       if (mounted) {
         // Navigate to chat screen
@@ -117,7 +207,7 @@ class _StartChatScreenState extends State<StartChatScreen> {
               otherName: widget.businessName,
               otherImage: widget.businessImage,
               otherId: widget.businessId,
-              isBusiness: false,
+              isBusiness: widget.isB2B,
             ),
           ),
         );

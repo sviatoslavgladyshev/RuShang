@@ -9,6 +9,7 @@ class ChatController {
   /**
    * POST /api/chats
    * Create or get existing chat with a business
+   * Supports both user-to-business and B2B chats
    */
   static async createOrGetChat(req, res) {
     try {
@@ -17,12 +18,15 @@ class ChatController {
         return res.status(401).json({success: false, error: "Unauthorized"});
       }
 
-      const {businessId} = req.body;
+      const {businessId, senderBusinessId} = req.body;
       if (!businessId) {
         return res.status(400).json({success: false, error: "businessId is required"});
       }
 
-      const chat = await ChatService.getOrCreateChat(userId, businessId);
+      // If senderBusinessId is provided, this is a B2B chat
+      const options = senderBusinessId ? {senderBusinessId} : {};
+
+      const chat = await ChatService.getOrCreateChat(userId, businessId, options);
       res.status(chat.isNew ? 201 : 200).json({success: true, data: chat});
     } catch (error) {
       console.error("Error creating chat:", error);
@@ -33,6 +37,7 @@ class ChatController {
   /**
    * GET /api/chats
    * Get all chats for the current user
+   * Supports user, business, and b2b types
    */
   static async getMyChats(req, res) {
     try {
@@ -41,10 +46,13 @@ class ChatController {
         return res.status(401).json({success: false, error: "Unauthorized"});
       }
 
-      const {type} = req.query; // 'user' or 'business'
+      const {type, businessId} = req.query; // 'user', 'business', or 'b2b'
 
       let chats;
-      if (type === "business") {
+      if (type === "b2b") {
+        // Get B2B chats
+        chats = await ChatService.getB2BChats(userId, businessId);
+      } else if (type === "business") {
         chats = await ChatService.getBusinessChats(userId);
       } else {
         chats = await ChatService.getUserChats(userId);

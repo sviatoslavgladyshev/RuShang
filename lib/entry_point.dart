@@ -5,11 +5,15 @@ import 'package:shop/constants.dart';
 import 'package:shop/route/screen_export.dart';
 import 'package:shop/screens/messages/views/conversations_screen.dart';
 import 'package:shop/screens/offers/views/my_offers_screen.dart';
+import 'package:shop/screens/bookings/views/bookings_screen.dart';
 import 'package:shop/utils/account_type_manager.dart';
 import 'package:shop/route/route_constants.dart';
 import 'package:shop/services/location_service.dart';
 import 'package:shop/components/location_picker.dart';
 import 'package:shop/utils/translation_service.dart';
+import 'package:shop/services/user_service.dart';
+import 'package:firebase_auth/firebase_auth.dart';
+import 'dart:async';
 
 class EntryPoint extends StatefulWidget {
   const EntryPoint({super.key});
@@ -25,13 +29,14 @@ class _EntryPointState extends State<EntryPoint> {
   String? _translatedCountry;
   bool _isLoadingLocation = true;
   double _scrollOffset = 0.0;
+  StreamSubscription<User?>? _authStateSubscription;
 
-  // Pages for individual users: Home, Search, Messages, Favorites, Profile
+  // Pages for individual users: Home, Search, Messages, Bookings, Profile
   List<Widget> get _individualPages => [
     const HomeScreen(),
     const DiscoverScreen(),
     const ConversationsScreen(),
-    const BookmarkScreen(),
+    const BookingsScreen(),
     const ProfileScreen(),
   ];
 
@@ -49,7 +54,133 @@ class _EntryPointState extends State<EntryPoint> {
   @override
   void initState() {
     super.initState();
+    _setupAuthListener();
     _loadLocation();
+    _loadAccountType();
+  }
+
+  @override
+  void dispose() {
+    _authStateSubscription?.cancel();
+    super.dispose();
+  }
+
+  void _setupAuthListener() {
+    // Listen for auth state changes (including user deletion)
+    _authStateSubscription = FirebaseAuth.instance.authStateChanges().listen((user) {
+      if (!mounted) return;
+      
+      if (user == null) {
+        // User was deleted or signed out
+        print('⚠️ User authentication state changed - user is null');
+        _handleUserDeleted();
+      } else {
+        // Verify user still exists in Firestore
+        _verifyUserExists(user.uid);
+      }
+    });
+  }
+
+  Future<void> _verifyUserExists(String userId) async {
+    try {
+      final userData = await UserService.getUserData();
+      if (userData == null) {
+        // User doesn't exist in Firestore - sign them out
+        print('⚠️ User $userId not found in Firestore - signing out');
+        await _handleUserDeleted();
+      }
+    } catch (e) {
+      print('Error verifying user exists: $e');
+      // If we can't verify, sign out to be safe
+      await _handleUserDeleted();
+    }
+  }
+
+  Future<void> _handleUserDeleted() async {
+    try {
+      // Clear local state
+      AccountTypeManager.setAccountType(null);
+      
+      // Sign out from Firebase Auth
+      await FirebaseAuth.instance.signOut();
+      
+      if (mounted) {
+        // Navigate to onboarding
+        Navigator.pushNamedAndRemoveUntil(
+          context,
+          onbordingScreenRoute,
+          (route) => false,
+        );
+      }
+    } catch (e) {
+      print('Error handling user deletion: $e');
+      if (mounted) {
+        Navigator.pushNamedAndRemoveUntil(
+          context,
+          onbordingScreenRoute,
+          (route) => false,
+        );
+      }
+    }
+  }
+
+  Future<void> _loadAccountType() async {
+    try {
+      // Verify user still exists
+      final user = FirebaseAuth.instance.currentUser;
+      if (user == null) {
+        // User was deleted - navigate to login
+        if (mounted) {
+          Navigator.pushNamedAndRemoveUntil(
+            context,
+            onbordingScreenRoute,
+            (route) => false,
+          );
+        }
+        return;
+      }
+
+      final userData = await UserService.getUserData();
+      if (userData == null) {
+        // User doesn't exist in Firestore - sign out
+        print('⚠️ User ${user.uid} not found in Firestore - signing out');
+        await FirebaseAuth.instance.signOut();
+        AccountTypeManager.setAccountType(null);
+        if (mounted) {
+          Navigator.pushNamedAndRemoveUntil(
+            context,
+            onbordingScreenRoute,
+            (route) => false,
+          );
+        }
+        return;
+      }
+
+      final accountType = userData['accountType'] as String?;
+      if (accountType != null) {
+        AccountTypeManager.setAccountType(accountType);
+        // Force rebuild to update UI
+        if (mounted) {
+          setState(() {});
+        }
+      }
+    } catch (e) {
+      print('Error loading account type: $e');
+      // If error, verify user still exists
+      final user = FirebaseAuth.instance.currentUser;
+      if (user == null || e.toString().contains('permission-denied') || e.toString().contains('not-found')) {
+        // User was deleted or doesn't have permission
+        await FirebaseAuth.instance.signOut();
+        AccountTypeManager.setAccountType(null);
+        if (mounted) {
+          Navigator.pushNamedAndRemoveUntil(
+            context,
+            onbordingScreenRoute,
+            (route) => false,
+          );
+        }
+      }
+    }
   }
 
   @override
@@ -290,7 +421,7 @@ class _EntryPointState extends State<EntryPoint> {
           if (isBusiness)
             Positioned(
               left: MediaQuery.of(context).size.width / 2 - 28,
-              top: -28,
+              top: 0,
               child: GestureDetector(
                 onTap: () => Navigator.pushNamed(context, businessPublishScreenRoute),
                 child: Container(
@@ -342,9 +473,13 @@ class _EntryPointState extends State<EntryPoint> {
         label: l10n.messages,
       ),
       BottomNavigationBarItem(
-        icon: svgIcon("assets/icons/Bookmark.svg"),
-        activeIcon: svgIcon("assets/icons/Bookmark.svg", color: primaryColor),
-        label: l10n.favorites,
+        icon: Icon(
+          Icons.calendar_today_outlined,
+          color: Theme.of(context).iconTheme.color?.withOpacity(
+              Theme.of(context).brightness == Brightness.dark ? 0.3 : 1),
+        ),
+        activeIcon: const Icon(Icons.calendar_today_outlined, color: primaryColor),
+        label: l10n.myBookings,
       ),
       BottomNavigationBarItem(
         icon: svgIcon("assets/icons/Profile.svg"),

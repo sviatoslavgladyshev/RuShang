@@ -1,6 +1,6 @@
 /**
  * Service Request Service
- * Handles service requests/bookings/orders between users and businesses
+ * Handles service requests/bookings/orders between users and businesses (including B2B)
  */
 
 const admin = require("firebase-admin");
@@ -14,9 +14,21 @@ const VALID_STATUSES = ["pending", "accepted", "rejected", "in_progress", "compl
 class ServiceRequestService {
   /**
    * Create a new service request
+   * Supports both user-to-business and B2B requests
    */
   static async create(requestData, userId) {
-    const {businessId, serviceId, serviceName, description, preferredDate, preferredTime, contactInfo} = requestData;
+    const {
+      businessId,
+      serviceId,
+      serviceName,
+      description,
+      preferredDate,
+      preferredTime,
+      contactInfo,
+      senderBusinessId, // For B2B requests
+    } = requestData;
+
+    const isB2B = !!senderBusinessId;
 
     // Get business details
     const businessDoc = await db.collection("businesses").doc(businessId).get();
@@ -25,30 +37,121 @@ class ServiceRequestService {
     }
     const business = businessDoc.data();
 
+    // Try to get ownerId - if missing, try to find owner by looking up users with this businessId
+    let ownerId = business.ownerId;
+
+    if (!ownerId || typeof ownerId !== "string" || ownerId.trim() === "") {
+      console.warn(`Business ${businessId} is missing ownerId. Attempting to find owner...`);
+
+      // Try to find a user who has this businessId
+      const usersWithBusiness = await db.collection("users")
+          .where("businessId", "==", businessId)
+          .limit(1)
+          .get();
+
+      if (!usersWithBusiness.empty) {
+        ownerId = usersWithBusiness.docs[0].id;
+        console.log(`Found owner ${ownerId} for business ${businessId} via user lookup`);
+
+        // Update the business document to include ownerId for future requests
+        try {
+          await db.collection("businesses").doc(businessId).update({
+            ownerId: ownerId,
+          });
+          console.log(`Updated business ${businessId} with ownerId ${ownerId}`);
+        } catch (updateError) {
+          console.error(`Failed to update business with ownerId: ${updateError}`);
+          // Continue anyway - we have the ownerId now
+        }
+      } else {
+        // Last resort: check if business has ownerEmail and try to find user by email
+        if (business.ownerEmail) {
+          const usersByEmail = await db.collection("users")
+              .where("email", "==", business.ownerEmail)
+              .limit(1)
+              .get();
+
+          if (!usersByEmail.empty) {
+            ownerId = usersByEmail.docs[0].id;
+            console.log(`Found owner ${ownerId} for business ${businessId} via email lookup`);
+
+            // Update the business document
+            try {
+              await db.collection("businesses").doc(businessId).update({
+                ownerId: ownerId,
+              });
+            } catch (updateError) {
+              console.error(`Failed to update business with ownerId: ${updateError}`);
+            }
+          }
+        }
+      }
+    }
+
+    // If still no ownerId, use a fallback for demo/sample data
+    // This allows bookings to proceed even for businesses without ownerId
+    if (!ownerId || typeof ownerId !== "string" || ownerId.trim() === "") {
+      console.warn(`Business ${businessId} does not have ownerId. Using fallback for demo data.`);
+      // Use a system/demo ownerId - this allows the booking to proceed
+      // Business owners can still find requests by querying by businessId
+      ownerId = `demo_owner_${businessId}`;
+      console.log(`Using fallback ownerId: ${ownerId} for business ${businessId}`);
+    }
+
     // Get user details
     const userDoc = await db.collection("users").doc(userId).get();
     const user = userDoc.exists ? userDoc.data() : {};
 
+    // For B2B requests, get sender business details
+    let senderBusiness = null;
+    if (isB2B) {
+      const senderBusinessDoc = await db.collection("businesses").doc(senderBusinessId).get();
+      if (!senderBusinessDoc.exists) {
+        throw new Error("Sender business not found");
+      }
+      senderBusiness = senderBusinessDoc.data();
+    }
+
     const now = admin.firestore.FieldValue.serverTimestamp();
 
-    const serviceRequest = {
-      // Request info
+    // Helper function to remove undefined values
+    const removeUndefined = (obj) => {
+      const cleaned = {};
+      for (const key in obj) {
+        if (obj[key] !== undefined) {
+          cleaned[key] = obj[key];
+        }
+      }
+      return cleaned;
+    };
+
+    const serviceRequest = removeUndefined({
+      // Request type
+      requestType: isB2B ? "b2b" : "user_to_business",
+
+      // Target business info
       businessId,
-      businessOwnerId: business.ownerId,
-      businessName: business.title,
-      businessImage: business.image,
+      businessOwnerId: ownerId,
+      businessName: business.title || "Unknown Business",
+      businessImage: business.image || null,
 
       // Service info
       serviceId: serviceId || null,
       serviceName: serviceName || "General Inquiry",
-      description,
+      description: description || null,
 
-      // User info
+      // Sender info (user or business)
       userId,
-      userName: user.firstName || user.name || "User",
-      userEmail: user.email || contactInfo?.email,
-      userPhone: contactInfo?.phone || user.phone,
-      userImage: user.profileImageUrl || null,
+      userName: isB2B ? (senderBusiness?.title || "Business") : (user.firstName || user.name || "User"),
+      userEmail: isB2B ? senderBusiness?.email : (user.email || contactInfo?.email || null),
+      userPhone: isB2B ? senderBusiness?.phone : (contactInfo?.phone || user.phone || null),
+      userImage: isB2B ? senderBusiness?.image : (user.profileImageUrl || null),
+
+      // B2B specific fields
+      senderBusinessId: isB2B ? senderBusinessId : null,
+      senderBusinessName: isB2B ? senderBusiness?.title : null,
+      senderBusinessImage: isB2B ? senderBusiness?.image : null,
+      senderBusinessOwnerId: isB2B ? (senderBusiness?.ownerId || userId) : null,
 
       // Scheduling
       preferredDate: preferredDate || null,
@@ -61,7 +164,7 @@ class ServiceRequestService {
       statusHistory: [{
         status: "pending",
         timestamp: new Date().toISOString(),
-        note: "Request created",
+        note: isB2B ? "B2B request created" : "Request created",
       }],
 
       // Pricing
@@ -70,7 +173,7 @@ class ServiceRequestService {
       currency: "CNY",
 
       // Notes
-      userNotes: description,
+      userNotes: description || null,
       businessNotes: null,
 
       // Timestamps
@@ -78,10 +181,58 @@ class ServiceRequestService {
       updatedAt: now,
       acceptedAt: null,
       completedAt: null,
-    };
+    });
 
-    const docRef = await db.collection(COLLECTION).add(serviceRequest);
-    return {id: docRef.id, ...serviceRequest};
+    // Create the main service request document
+    const docRef = db.collection(COLLECTION).doc();
+    const requestId = docRef.id;
+
+    // Use batch write to create in all three locations atomically
+    const batch = db.batch();
+
+    // 1. Main serviceRequests collection
+    batch.set(docRef, serviceRequest);
+
+    if (isB2B) {
+      // For B2B: store in sender business's requests subcollection
+      const senderBusinessRequestRef = db.collection("businesses").doc(senderBusinessId)
+          .collection("requests").doc(requestId);
+      batch.set(senderBusinessRequestRef, {
+        ...serviceRequest,
+        requestId: requestId,
+        direction: "outgoing", // This business sent the request
+      });
+
+      // Also store in user's requests (for the business owner)
+      const userRequestRef = db.collection("users").doc(userId)
+          .collection("requests").doc(requestId);
+      batch.set(userRequestRef, {
+        ...serviceRequest,
+        requestId: requestId,
+      });
+    } else {
+      // For user-to-business: store in user's requests subcollection
+      const userRequestRef = db.collection("users").doc(userId)
+          .collection("requests").doc(requestId);
+      batch.set(userRequestRef, {
+        ...serviceRequest,
+        requestId: requestId,
+      });
+    }
+
+    // Target business's requests subcollection: businesses/{businessId}/requests/{requestId}
+    const businessRequestRef = db.collection("businesses").doc(businessId)
+        .collection("requests").doc(requestId);
+    batch.set(businessRequestRef, {
+      ...serviceRequest,
+      requestId: requestId,
+      direction: "incoming", // This business receives the request
+    });
+
+    // Commit all writes atomically
+    await batch.commit();
+
+    return {id: requestId, ...serviceRequest};
   }
 
   /**

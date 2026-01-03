@@ -3,6 +3,7 @@ import 'package:shop/entry_point.dart';
 import 'package:shop/screens/messages/views/conversations_screen.dart';
 import 'package:shop/screens/offers/views/create_offer_screen.dart';
 import 'package:shop/screens/offers/views/my_offers_screen.dart';
+import 'package:shop/screens/booking/views/booking_screen.dart';
 
 import 'screen_export.dart';
 import 'custom_page_route.dart';
@@ -170,9 +171,14 @@ Route<dynamic> generateRoute(RouteSettings settings) {
     //     builder: (context) => const SetupFaceIdScreen(),
     //   );
     case productDetailsScreenRoute:
+      // Handle both old bool format and new string business ID format
+      final args = settings.arguments;
+      final bool isAvailable = args is bool ? args : true;
+      final String? businessId = args is String ? args : null;
       return createCustomPageRoute(
         child: ProductDetailsScreen(
-          isProductAvailable: settings.arguments as bool? ?? true,
+          isProductAvailable: isAvailable,
+          businessId: businessId,
         ),
         settings: settings,
       );
@@ -209,6 +215,11 @@ Route<dynamic> generateRoute(RouteSettings settings) {
     case discoverScreenRoute:
       return createCustomPageRoute(
         child: const DiscoverScreen(),
+        settings: settings,
+      );
+    case allRecommendationsScreenRoute:
+      return createCustomPageRoute(
+        child: const AllRecommendationsScreen(),
         settings: settings,
       );
     case onSaleScreenRoute:
@@ -394,6 +405,16 @@ Route<dynamic> generateRoute(RouteSettings settings) {
     case conversationsScreenRoute:
       return createCustomPageRoute(
         child: const ConversationsScreen(),
+        settings: settings,
+      );
+    case bookingScreenRoute:
+      final args = settings.arguments as Map<String, dynamic>?;
+      return createCustomPageRoute(
+        child: BookingScreen(
+          businessId: args?['businessId'] as String? ?? '',
+          businessName: args?['businessName'] as String? ?? '',
+          businessImage: args?['businessImage'] as String?,
+        ),
         settings: settings,
       );
     default:

@@ -19,10 +19,14 @@ const serviceRequestRoutes = require("./routes/serviceRequestRoutes");
 const notificationRoutes = require("./routes/notificationRoutes");
 const userRoutes = require("./routes/userRoutes");
 const businessOfferRoutes = require("./routes/businessOfferRoutes");
+const b2bOfferRoutes = require("./routes/b2bOfferRoutes");
+const recommendationRoutes = require("./routes/recommendationRoutes");
 
 // Import triggers
 const chatTriggers = require("./triggers/chatTriggers");
 const serviceRequestTriggers = require("./triggers/serviceRequestTriggers");
+const offerTriggers = require("./triggers/offerTriggers");
+const emailTriggers = require("./triggers/emailTriggers");
 
 // Create Express app
 const app = express();
@@ -32,16 +36,18 @@ app.use(cors({origin: true}));
 app.use(express.json());
 
 // API Routes
-app.use("/api/businesses", businessRoutes);
-app.use("/api/categories", categoryRoutes);
-app.use("/api/chats", chatRoutes);
-app.use("/api/service-requests", serviceRequestRoutes);
-app.use("/api/notifications", notificationRoutes);
-app.use("/api/users", userRoutes);
-app.use("/api/business-offers", businessOfferRoutes);
+app.use("/businesses", businessRoutes);
+app.use("/categories", categoryRoutes);
+app.use("/chats", chatRoutes);
+app.use("/service-requests", serviceRequestRoutes);
+app.use("/notifications", notificationRoutes);
+app.use("/users", userRoutes);
+app.use("/business-offers", businessOfferRoutes);
+app.use("/b2b-offers", b2bOfferRoutes);
+app.use("/recommendations", recommendationRoutes);
 
 // Health check
-app.get("/api/health", (req, res) => {
+app.get("/health", (req, res) => {
   res.json({status: "ok", timestamp: new Date().toISOString()});
 });
 
@@ -54,26 +60,55 @@ exports.onMessageRead = chatTriggers.onMessageRead;
 exports.onNewServiceRequest = serviceRequestTriggers.onNewServiceRequest;
 exports.onServiceRequestStatusChange = serviceRequestTriggers.onServiceRequestStatusChange;
 
+// Offer distribution triggers
+exports.onNewBusinessOffer = offerTriggers.onNewBusinessOffer;
+exports.onNewB2BOffer = offerTriggers.onNewB2BOffer;
+exports.onNewServiceRequestForMatching = offerTriggers.onNewServiceRequestForMatching;
+
+// Email triggers
+exports.sendVerificationEmail = emailTriggers.sendVerificationEmail;
+
 // Scheduled functions for cleanup
-exports.cleanupOldNotifications = functions.pubsub
-    .schedule("every 24 hours")
-    .onRun(async (context) => {
+// Runs daily at 2 AM UTC
+const {onSchedule} = require("firebase-functions/v2/scheduler");
+
+exports.cleanupOldNotifications = onSchedule(
+    {
+      schedule: "0 2 * * *",
+      timeZone: "UTC",
+    },
+    async (event) => {
       const db = admin.firestore();
       const thirtyDaysAgo = new Date();
       thirtyDaysAgo.setDate(thirtyDaysAgo.getDate() - 30);
 
-      const oldNotifications = await db
-          .collection("notifications")
-          .where("createdAt", "<", thirtyDaysAgo)
-          .where("read", "==", true)
-          .get();
+      try {
+        const oldNotifications = await db
+            .collection("notifications")
+            .where("read", "==", true)
+            .get();
 
-      const batch = db.batch();
-      oldNotifications.docs.forEach((doc) => {
-        batch.delete(doc.ref);
-      });
+        // Filter by date in memory since Firestore doesn't support multiple where clauses easily
+        const toDelete = oldNotifications.docs.filter((doc) => {
+          const createdAt = doc.data().createdAt;
+          if (!createdAt) return false;
+          const createdAtDate = createdAt.toDate ? createdAt.toDate() : new Date(createdAt);
+          return createdAtDate < thirtyDaysAgo;
+        });
 
-      await batch.commit();
-      console.log(`Cleaned up ${oldNotifications.size} old notifications`);
+        if (toDelete.length > 0) {
+          const batch = db.batch();
+          toDelete.forEach((doc) => {
+            batch.delete(doc.ref);
+          });
+
+          await batch.commit();
+          console.log(`Cleaned up ${toDelete.length} old notifications`);
+        } else {
+          console.log("No old notifications to clean up");
+        }
+      } catch (error) {
+        console.error("Error cleaning up old notifications:", error);
+      }
     });
 

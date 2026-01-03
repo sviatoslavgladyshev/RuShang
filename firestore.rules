@@ -23,6 +23,12 @@ service cloud.firestore {
       allow create: if isOwner(userId);
       allow update: if isOwner(userId);
       allow delete: if false;
+      
+      // User's requests subcollection
+      match /requests/{requestId} {
+        allow read: if isAuthenticated() && isOwner(userId);
+        allow write: if false; // Only written by backend functions
+      }
     }
 
     // ============= CATEGORIES =============
@@ -43,6 +49,18 @@ service cloud.firestore {
         allow read: if true;
         allow write: if isBusinessOwner(businessId);
       }
+      
+      // Business's requests subcollection
+      match /requests/{requestId} {
+        allow read: if isAuthenticated() && isBusinessOwner(businessId);
+        allow write: if false; // Only written by backend functions
+      }
+      
+      // Business's B2B offers subcollection
+      match /b2bOffers/{offerId} {
+        allow read: if isAuthenticated() && isBusinessOwner(businessId);
+        allow write: if false; // Only written by backend functions
+      }
     }
 
     // ============= OFFERS =============
@@ -61,26 +79,32 @@ service cloud.firestore {
     // ============= CHATS =============
     match /chats/{chatId} {
       // Allow read/write only to chat participants
+      // Supports both user-to-business and B2B chats
       allow read: if isAuthenticated() && 
         (resource.data.userId == request.auth.uid || 
-         resource.data.businessOwnerId == request.auth.uid);
+         resource.data.businessOwnerId == request.auth.uid ||
+         resource.data.senderBusinessOwnerId == request.auth.uid);
       allow create: if isAuthenticated();
       allow update: if isAuthenticated() && 
         (resource.data.userId == request.auth.uid || 
-         resource.data.businessOwnerId == request.auth.uid);
+         resource.data.businessOwnerId == request.auth.uid ||
+         resource.data.senderBusinessOwnerId == request.auth.uid);
       allow delete: if false;
       
       // Chat messages subcollection
       match /messages/{messageId} {
         allow read: if isAuthenticated() && 
           (get(/databases/$(database)/documents/chats/$(chatId)).data.userId == request.auth.uid ||
-           get(/databases/$(database)/documents/chats/$(chatId)).data.businessOwnerId == request.auth.uid);
+           get(/databases/$(database)/documents/chats/$(chatId)).data.businessOwnerId == request.auth.uid ||
+           get(/databases/$(database)/documents/chats/$(chatId)).data.senderBusinessOwnerId == request.auth.uid);
         allow create: if isAuthenticated() && 
           (get(/databases/$(database)/documents/chats/$(chatId)).data.userId == request.auth.uid ||
-           get(/databases/$(database)/documents/chats/$(chatId)).data.businessOwnerId == request.auth.uid);
+           get(/databases/$(database)/documents/chats/$(chatId)).data.businessOwnerId == request.auth.uid ||
+           get(/databases/$(database)/documents/chats/$(chatId)).data.senderBusinessOwnerId == request.auth.uid);
         allow update: if isAuthenticated() && 
           (get(/databases/$(database)/documents/chats/$(chatId)).data.userId == request.auth.uid ||
-           get(/databases/$(database)/documents/chats/$(chatId)).data.businessOwnerId == request.auth.uid);
+           get(/databases/$(database)/documents/chats/$(chatId)).data.businessOwnerId == request.auth.uid ||
+           get(/databases/$(database)/documents/chats/$(chatId)).data.senderBusinessOwnerId == request.auth.uid);
         allow delete: if false;
       }
     }
@@ -111,6 +135,37 @@ service cloud.firestore {
       allow read: if true; // Public read
       allow create: if isAuthenticated();
       allow update, delete: if isAuthenticated() && resource.data.ownerId == request.auth.uid;
+    }
+
+    // ============= B2B OFFERS =============
+    match /b2bOffers/{offerId} {
+      // Only participants can read B2B offers
+      allow read: if isAuthenticated() && 
+        (resource.data.senderBusinessOwnerId == request.auth.uid || 
+         resource.data.targetBusinessOwnerId == request.auth.uid);
+      allow create: if isAuthenticated();
+      // Only participants can update (accept/reject/cancel)
+      allow update: if isAuthenticated() && 
+        (resource.data.senderBusinessOwnerId == request.auth.uid || 
+         resource.data.targetBusinessOwnerId == request.auth.uid);
+      allow delete: if false;
+    }
+
+    // ============= EMAIL VERIFICATION CODES =============
+    match /email_verification_codes/{emailDocId} {
+      // Allow anyone to create verification codes (needed for signup)
+      // Allow anyone to read and delete (needed to verify during signup)
+      // Note: Document ID is base64-encoded email, so we can't easily verify ownership
+      // In production, consider adding rate limiting or other security measures
+      allow read, write: if true;
+    }
+
+    // ============= EMAIL SEND REQUESTS =============
+    match /email_send_requests/{requestId} {
+      // Allow anyone to create email send requests (needed for signup)
+      // Backend functions will read and delete these
+      allow create: if true;
+      allow read, update, delete: if false; // Only backend functions can read/delete
     }
 
     // ============= DEFAULT DENY =============

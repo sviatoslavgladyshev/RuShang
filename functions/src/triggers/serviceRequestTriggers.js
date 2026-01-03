@@ -3,7 +3,7 @@
  * Firestore triggers for real-time service request updates
  */
 
-const functions = require("firebase-functions");
+const {onDocumentCreated, onDocumentUpdated} = require("firebase-functions/v2/firestore");
 const admin = require("firebase-admin");
 const NotificationService = require("../services/notificationService");
 const ChatService = require("../services/chatService");
@@ -12,11 +12,11 @@ const ChatService = require("../services/chatService");
  * Triggered when a new service request is created
  * Notifies the business owner
  */
-const onNewServiceRequest = functions.firestore
-    .document("serviceRequests/{requestId}")
-    .onCreate(async (snapshot, context) => {
-      const {requestId} = context.params;
-      const request = snapshot.data();
+const onNewServiceRequest = onDocumentCreated(
+    "serviceRequests/{requestId}",
+    async (event) => {
+      const {requestId} = event.params;
+      const request = event.data.data();
 
       try {
       // Send push notification to business owner
@@ -52,12 +52,12 @@ const onNewServiceRequest = functions.firestore
  * Triggered when a service request is updated
  * Notifies relevant parties about status changes
  */
-const onServiceRequestStatusChange = functions.firestore
-    .document("serviceRequests/{requestId}")
-    .onUpdate(async (change, context) => {
-      const {requestId} = context.params;
-      const before = change.before.data();
-      const after = change.after.data();
+const onServiceRequestStatusChange = onDocumentUpdated(
+    "serviceRequests/{requestId}",
+    async (event) => {
+      const {requestId} = event.params;
+      const before = event.data.before.data();
+      const after = event.data.after.data();
 
       // Check if status changed
       if (before.status === after.status) {

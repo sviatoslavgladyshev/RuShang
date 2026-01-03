@@ -46,10 +46,13 @@ class BusinessService {
   }
 
   /**
-   * Create a new business
+   * Create a new business/product/service
+   * Saves to both businesses collection and users/{userId}/businesses subcollection
    */
   static async create(businessData, ownerId) {
     const now = admin.firestore.FieldValue.serverTimestamp();
+
+    // Create in businesses collection
     const docRef = await db.collection(COLLECTION).add({
       ...businessData,
       ownerId,
@@ -62,6 +65,25 @@ class BusinessService {
       createdAt: now,
       updatedAt: now,
     });
+
+    // Also save to users/{userId}/businesses subcollection
+    await db.collection("users")
+        .doc(ownerId)
+        .collection("businesses")
+        .doc(docRef.id)
+        .set({
+          ...businessData,
+          ownerId,
+          rating: 0,
+          reviewCount: 0,
+          isPopular: false,
+          isFeatured: false,
+          isRecommended: false,
+          isActive: true,
+          createdAt: now,
+          updatedAt: now,
+        });
+
     return {id: docRef.id};
   }
 

@@ -220,7 +220,51 @@
   "websiteLabel": "Website (optional)",
   "imageLabel": "Image",
   "imageUrlLabel": "Image URL (optional)",
+  "publishProductService": "Publish Product/Service",
+  "@publishProductService": {
+    "description": "Title for publishing product or service screen"
+  },
+  "productServiceInformation": "Product/Service Information",
+  "@productServiceInformation": {
+    "description": "Section title for product/service information"
+  },
+  "productServiceName": "Product/Service Name *",
+  "@productServiceName": {
+    "description": "Label for product/service name field"
+  },
+  "pleaseEnterProductServiceName": "Please enter product/service name",
+  "@pleaseEnterProductServiceName": {
+    "description": "Validation message for product/service name"
+  },
+  "enterProductServiceNameHint": "Enter product or service name",
+  "@enterProductServiceNameHint": {
+    "description": "Hint text for product/service name field"
+  },
+  "businessInformation": "Business Information",
+  "@businessInformation": {
+    "description": "Section title for business information during signup"
+  },
+  "businessName": "Business Name *",
+  "@businessName": {
+    "description": "Label for business name field during signup"
+  },
+  "pleaseEnterBusinessNameSignup": "Please enter business name",
+  "@pleaseEnterBusinessNameSignup": {
+    "description": "Validation message for business name during signup"
+  },
+  "enterBusinessNameHintSignup": "Enter your business name",
+  "@enterBusinessNameHintSignup": {
+    "description": "Hint text for business name field during signup"
+  },
+  "completeRegistration": "Complete Registration",
+  "@completeRegistration": {
+    "description": "Button text to complete business registration"
+  },
   "publish": "Publish",
+  "noRecommendations": "No recommendations available",
+  "@noRecommendations": {
+    "description": "Message shown when there are no recommendations"
+  },
   "favoritesEmpty": "Favorites empty",
   "addToFavorites": "Add places to favorites",
   "noPublishedBusinesses": "You don't have any published businesses yet",
@@ -346,6 +390,8 @@
     }
   },
   "failedToPickImage": "Unable to select image. Please try again.",
+  "businessLogo": "Business Logo",
+  "invalidImageFormat": "Please select a JPG or PNG file.",
   "buyNow": "Buy Now",
   "unitPrice": "Unit price",
   "totalPrice": "Total price",
@@ -437,6 +483,90 @@
   "imageUrl": "Image URL",
   "noReviews": "No Reviews Yet",
   "reviewsWillAppearHere": "Reviews will appear here when customers leave feedback.",
-  "offers": "Offers"
+  "offers": "Offers",
+  "description": "Description",
+  "cancel": "Cancel",
+  "delete": "Delete",
+  "edit": "Edit",
+  "bookAppointment": "Book Appointment",
+  "selectDate": "Select Date",
+  "selectTime": "Select Time",
+  "pleaseSelectDate": "Please select a date",
+  "pleaseSelectTime": "Please select a time",
+  "enterBookingDescription": "Enter booking description or special requests...",
+  "submitBooking": "Submit Booking",
+  "bookingRequestSent": "Booking request sent successfully!",
+  "myRecentBookings": "My Recent Bookings",
+  "viewAll": "View All",
+  "pending": "Pending",
+  "accepted": "Accepted",
+  "inProgress": "In Progress",
+  "completed": "Completed",
+  "rejected": "Rejected",
+  "cancelled": "Cancelled",
+  "myBookings": "Bookings",
+  "noBookings": "No bookings yet",
+  "created": "Created",
+  "bookingDetails": "Booking Details",
+  "status": "Status",
+  "serviceDetails": "Service Details",
+  "service": "Service",
+  "scheduledDate": "Scheduled Date",
+  "scheduledTime": "Scheduled Time",
+  "estimatedPrice": "Estimated Price",
+  "finalPrice": "Final Price",
+  "businessNotes": "Business Notes",
+  "customer": "Customer",
+  "general": "General",
+  "accountInformation": "Account Information",
+  
+  "b2bOffers": "B2B Offers",
+  "incoming": "Incoming",
+  "outgoing": "Outgoing",
+  "noIncomingOffers": "No incoming offers",
+  "noOutgoingOffers": "No outgoing offers",
+  "sendOffer": "Send Offer",
+  "bookService": "Book Service",
+  "noBusinessSelected": "No business selected",
+  "offerAccepted": "Offer accepted",
+  "offerRejected": "Offer rejected",
+  "offerCancelled": "Offer cancelled",
+  "offerSentSuccessfully": "Offer sent successfully",
+  "reject": "Reject",
+  "accept": "Accept",
+  "partnership": "Partnership",
+  "collaboration": "Collaboration",
+  "wholesale": "Wholesale",
+  "referral": "Referral",
+  "other": "Other",
+  "sendingTo": "Sending to",
+  "offerType": "Offer Type",
+  "title": "Title",
+  "offerTitle": "Enter offer title",
+  "pleaseEnterTitle": "Please enter a title",
+  "offerDescription": "Describe your offer...",
+  "terms": "Terms",
+  "offerTerms": "Enter terms and conditions...",
+  "proposedValue": "Proposed Value",
+  
+  "recommendedForYou": "Recommended For You",
+  "trendingNow": "Trending Now",
+  "potentialPartners": "Potential Partners",
+  "matchesYourPreferences": "Matches your preferences",
+  "highlyRated": "Highly rated",
+  "popular": "Popular",
+  "nearYou": "Near you",
+  "inYourArea": "In your area",
+  "featured": "Featured",
+  "newBusiness": "New",
+  "hasOffers": "Has offers",
+  "complementaryServices": "Complementary services",
+  "sameIndustry": "Same industry",
+  "similarScale": "Similar scale",
+  "youMightAlsoLike": "You Might Also Like",
+  "basedOnYourHistory": "Based on your history",
+  "similarBusinesses": "Similar Businesses",
+  "retry": "Retry",
+  "noRecommendations": "No recommendations available"
 }
 
