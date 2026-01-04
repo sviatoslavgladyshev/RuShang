@@ -158,14 +158,14 @@ class _VerificationCodeInputState extends State<VerificationCodeInput> {
         ),
         // Main code input fields
         Row(
-      mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-      children: List.generate(
-        widget.length,
-        (index) => SizedBox(
-          width: 50,
-          height: 60,
-          child: Focus(
-            onKeyEvent: (node, event) {
+          mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+          children: List.generate(
+            widget.length,
+            (index) => SizedBox(
+              width: 50,
+              height: 60,
+              child: Focus(
+                onKeyEvent: (node, event) {
                   // Handle Ctrl+V or Cmd+V for paste
                   if (event is KeyDownEvent) {
                     final isMetaPressed = HardwareKeyboard.instance.isMetaPressed;
@@ -184,29 +184,29 @@ class _VerificationCodeInputState extends State<VerificationCodeInput> {
                       return KeyEventResult.handled;
                     }
                     if (event.logicalKey == LogicalKeyboardKey.backspace) {
-                if (_controllers[index].text.isEmpty && index > 0) {
-                  // If current field is empty, move to previous and clear it
-                  _focusNodes[index - 1].requestFocus();
-                  _controllers[index - 1].clear();
-                  _codes[index - 1] = '';
-                  _checkCompletion();
-                  return KeyEventResult.handled;
-                } else if (_controllers[index].text.isNotEmpty) {
-                  // If current field has text, clear it first
-                  _controllers[index].clear();
-                  _codes[index] = '';
-                  _checkCompletion();
-                  // If field is now empty and not first, move to previous
-                  if (index > 0) {
-                    Future.microtask(() {
-                      _focusNodes[index - 1].requestFocus();
-                    });
-                  }
-                  return KeyEventResult.handled;
+                      if (_controllers[index].text.isEmpty && index > 0) {
+                        // If current field is empty, move to previous and clear it
+                        _focusNodes[index - 1].requestFocus();
+                        _controllers[index - 1].clear();
+                        _codes[index - 1] = '';
+                        _checkCompletion();
+                        return KeyEventResult.handled;
+                      } else if (_controllers[index].text.isNotEmpty) {
+                        // If current field has text, clear it first
+                        _controllers[index].clear();
+                        _codes[index] = '';
+                        _checkCompletion();
+                        // If field is now empty and not first, move to previous
+                        if (index > 0) {
+                          Future.microtask(() {
+                            _focusNodes[index - 1].requestFocus();
+                          });
+                        }
+                        return KeyEventResult.handled;
                       }
-                }
-              }
-              return KeyEventResult.ignored;
+                    }
+                  }
+                  return KeyEventResult.ignored;
                 },
                 child: GestureDetector(
                   onLongPress: () async {
@@ -215,49 +215,49 @@ class _VerificationCodeInputState extends State<VerificationCodeInput> {
                     if (clipboardData?.text != null) {
                       _handlePaste(clipboardData!.text!);
                     }
-            },
-            child: TextField(
-              controller: _controllers[index],
-              focusNode: _focusNodes[index],
-              textAlign: TextAlign.center,
-              textAlignVertical: TextAlignVertical.center,
-              keyboardType: TextInputType.number,
-              inputFormatters: [
-                FilteringTextInputFormatter.digitsOnly,
-                LengthLimitingTextInputFormatter(1),
-              ],
-              style: Theme.of(context).textTheme.headlineSmall?.copyWith(
-                    fontWeight: FontWeight.bold,
-                  ),
-              decoration: InputDecoration(
+                  },
+                  child: TextField(
+                    controller: _controllers[index],
+                    focusNode: _focusNodes[index],
+                    textAlign: TextAlign.center,
+                    textAlignVertical: TextAlignVertical.center,
+                    keyboardType: TextInputType.number,
+                    inputFormatters: [
+                      FilteringTextInputFormatter.digitsOnly,
+                      LengthLimitingTextInputFormatter(1),
+                    ],
+                    style: Theme.of(context).textTheme.headlineSmall?.copyWith(
+                          fontWeight: FontWeight.bold,
+                        ),
+                    decoration: InputDecoration(
                       contentPadding: const EdgeInsets.symmetric(vertical: 0, horizontal: 4),
-                border: OutlineInputBorder(
-                  borderRadius: BorderRadius.circular(defaultBorderRadious),
-                  borderSide: BorderSide(
-                    color: Theme.of(context).dividerColor,
+                      border: OutlineInputBorder(
+                        borderRadius: BorderRadius.circular(defaultBorderRadious),
+                        borderSide: BorderSide(
+                          color: Theme.of(context).dividerColor,
+                        ),
+                      ),
+                      enabledBorder: OutlineInputBorder(
+                        borderRadius: BorderRadius.circular(defaultBorderRadious),
+                        borderSide: BorderSide(
+                          color: Theme.of(context).dividerColor,
+                        ),
+                      ),
+                      focusedBorder: OutlineInputBorder(
+                        borderRadius: BorderRadius.circular(defaultBorderRadious),
+                        borderSide: BorderSide(
+                          color: Theme.of(context).colorScheme.primary,
+                          width: 2,
+                        ),
+                      ),
+                      filled: true,
+                      fillColor: Theme.of(context).colorScheme.surface,
+                    ),
+                    onChanged: (value) => _onCodeChanged(index, value),
                   ),
                 ),
-                enabledBorder: OutlineInputBorder(
-                  borderRadius: BorderRadius.circular(defaultBorderRadious),
-                  borderSide: BorderSide(
-                    color: Theme.of(context).dividerColor,
-                  ),
-                ),
-                focusedBorder: OutlineInputBorder(
-                  borderRadius: BorderRadius.circular(defaultBorderRadious),
-                  borderSide: BorderSide(
-                    color: Theme.of(context).colorScheme.primary,
-                    width: 2,
-                  ),
-                ),
-                filled: true,
-                fillColor: Theme.of(context).colorScheme.surface,
               ),
-              onChanged: (value) => _onCodeChanged(index, value),
             ),
-          ),
-        ),
-      ),
           ),
         ),
       ],

@@ -9,9 +9,9 @@ class UserService {
 
   /// Save user data to Firestore users collection
   /// 
-  /// [firstName] - User's first name
+  /// [firstName] - User's first name (for individual accounts) or business name (for business accounts)
   /// [language] - Selected language code (e.g., 'en', 'ru', 'zh')
-  /// [additionalData] - Optional additional user data to save
+  /// [additionalData] - Optional additional user data to save (should include accountType and businessName if business)
   /// 
   /// Returns the document ID if successful, throws exception on error
   static Future<String> saveUserData({
@@ -26,12 +26,24 @@ class UserService {
         throw Exception('No authenticated user found');
       }
 
+      // Check if this is a business account
+      final accountType = additionalData?['accountType'] as String?;
+      final isBusiness = accountType == 'business';
+      
       final userData = <String, dynamic>{
-        'firstName': firstName,
         'language': language,
         'createdAt': FieldValue.serverTimestamp(),
         'updatedAt': FieldValue.serverTimestamp(),
       };
+
+      // For business accounts, save businessName instead of firstName
+      if (isBusiness) {
+        final businessName = additionalData?['businessName'] as String? ?? firstName;
+        userData['businessName'] = businessName;
+      } else {
+        // For individual accounts, save firstName
+        userData['firstName'] = firstName;
+      }
 
       // Add additional data if provided
       if (additionalData != null) {

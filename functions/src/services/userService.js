@@ -89,10 +89,10 @@ class UserService {
     const now = admin.firestore.FieldValue.serverTimestamp();
 
     // Create user document
+    // For business accounts, save businessName instead of firstName/lastName
     await db.collection(COLLECTION).doc(userId).set({
       email,
-      firstName,
-      lastName,
+      businessName: businessName, // Save business name for business accounts
       phone: phone || null,
       accountType: "business",
       isOnline: true,
@@ -128,9 +128,10 @@ class UserService {
       updatedAt: now,
     });
 
-    // Update user with business reference
+    // Update user with business reference and mark tutorial as completed
     await db.collection(COLLECTION).doc(userId).update({
       businessId: businessRef.id,
+      tutorialCompleted: true,
     });
 
     return {
@@ -182,9 +183,12 @@ class UserService {
     });
 
     // Update user to business type
+    // For business accounts, save businessName instead of firstName/lastName
     await db.collection(COLLECTION).doc(userId).update({
       accountType: "business",
+      businessName: businessData.businessName, // Save business name for business accounts
       businessId: businessRef.id,
+      tutorialCompleted: true, // Mark tutorial as completed when upgrading
       updatedAt: now,
     });
 

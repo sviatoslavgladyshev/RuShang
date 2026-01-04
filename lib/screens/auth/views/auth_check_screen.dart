@@ -47,6 +47,16 @@ class _AuthCheckScreenState extends State<AuthCheckScreen> {
 
   Future<void> _verifyUserExists(String userId) async {
     try {
+      // First check: Verify user is authenticated in Firebase Auth
+      final authUser = FirebaseAuth.instance.currentUser;
+      if (authUser == null || authUser.uid != userId) {
+        // User is not authenticated in Firebase Auth - sign them out
+        print('⚠️ User $userId not authenticated in Firebase Auth - signing out');
+        await _handleUserDeleted();
+        return;
+      }
+      
+      // Second check: Verify user exists in Firestore
       final userData = await UserService.getUserData();
       if (userData == null) {
         // User doesn't exist in Firestore - sign them out
@@ -94,10 +104,11 @@ class _AuthCheckScreenState extends State<AuthCheckScreen> {
     
     if (!mounted) return;
 
+    // First check: Verify user is authenticated in Firebase Auth
     final user = FirebaseAuth.instance.currentUser;
     
     if (user != null) {
-      // Verify user exists in Firestore
+      // Second check: Verify user exists in Firestore
       try {
         final userData = await UserService.getUserData();
         if (userData == null) {
@@ -111,6 +122,18 @@ class _AuthCheckScreenState extends State<AuthCheckScreen> {
         final accountType = userData['accountType'] as String?;
         if (accountType != null) {
           AccountTypeManager.setAccountType(accountType);
+          
+          // Check if business account needs to complete setup tutorial
+          if (accountType == 'business') {
+            final tutorialCompleted = userData['tutorialCompleted'] as bool? ?? false;
+            // If business account hasn't completed tutorial, redirect to tutorial
+            if (!tutorialCompleted) {
+              if (mounted) {
+                Navigator.pushReplacementNamed(context, businessSetupTutorialScreenRoute);
+                return;
+              }
+            }
+          }
         }
       } catch (e) {
         print('Error loading user data: $e');
@@ -119,12 +142,12 @@ class _AuthCheckScreenState extends State<AuthCheckScreen> {
         return;
       }
       
-      // User is authenticated and exists, navigate to dashboard
+      // User is authenticated in Firebase Auth and exists in Firestore, navigate to dashboard
       if (mounted) {
       Navigator.pushReplacementNamed(context, entryPointScreenRoute);
       }
     } else {
-      // User is not authenticated, navigate to onboarding
+      // User is not authenticated in Firebase Auth, navigate to onboarding
       if (mounted) {
       Navigator.pushReplacementNamed(context, onbordingScreenRoute);
       }

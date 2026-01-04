@@ -2,15 +2,15 @@ rules_version = '2';
 
 service firebase.storage {
   match /b/{bucket}/o {
-    // Profile images - users can upload/read/delete their own images
+    // Profile images - allow uploads during signup and for authenticated users
     match /profile_images/{fileName} {
-      // Allow authenticated users to upload profile images
-      allow write: if request.auth != null 
-        && request.resource.size < 5 * 1024 * 1024 // 5MB limit
+      // Allow writes for authenticated users OR unauthenticated (for signup flow)
+      // Firebase Storage SDK requires auth, but rules can allow unauthenticated access
+      allow write: if request.resource.size < 5 * 1024 * 1024 // 5MB limit
         && request.resource.contentType.matches('image/.*');
       
-      // Allow authenticated users to read any profile image (for displaying)
-      allow read: if request.auth != null;
+      // Allow public read access for profile images (needed to display images)
+      allow read: if true;
       
       // Allow authenticated users to delete images (they can delete their own)
       allow delete: if request.auth != null;

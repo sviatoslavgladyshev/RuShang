@@ -16,12 +16,12 @@ class GooglePlacesService {
     }
 
     try {
+      // Removed types restriction to allow searching for both place names (establishments) and addresses
       final url = Uri.parse(
         '$_baseUrl/autocomplete/json?'
         'input=${Uri.encodeComponent(query)}&'
         'key=$_apiKey&'
-        'language=${language ?? 'en'}&'
-        'types=address',
+        'language=${language ?? 'en'}',
       );
 
       final response = await http.get(url).timeout(
@@ -32,14 +32,24 @@ class GooglePlacesService {
         final data = json.decode(response.body);
         if (data['status'] == 'OK' || data['status'] == 'ZERO_RESULTS') {
           final predictions = data['predictions'] as List<dynamic>? ?? [];
-          return predictions.map((prediction) {
-            return PlacePrediction(
-              placeId: prediction['place_id'] as String? ?? '',
-              description: prediction['description'] as String? ?? '',
-              mainText: prediction['structured_formatting']?['main_text'] as String? ?? '',
-              secondaryText: prediction['structured_formatting']?['secondary_text'] as String? ?? '',
-            );
-          }).toList();
+          return predictions
+              .where((prediction) {
+                // Filter out predictions with empty mainText, description, or placeId
+                final mainText = prediction['structured_formatting']?['main_text'] as String? ?? '';
+                final description = prediction['description'] as String? ?? '';
+                final placeId = prediction['place_id'] as String? ?? '';
+                return mainText.isNotEmpty && 
+                       description.isNotEmpty && 
+                       placeId.isNotEmpty;
+              })
+              .map((prediction) {
+                return PlacePrediction(
+                  placeId: prediction['place_id'] as String? ?? '',
+                  description: prediction['description'] as String? ?? '',
+                  mainText: prediction['structured_formatting']?['main_text'] as String? ?? '',
+                  secondaryText: prediction['structured_formatting']?['secondary_text'] as String? ?? '',
+                );
+              }).toList();
         }
       }
     } catch (e) {

@@ -30,6 +30,7 @@ export '/screens/profile/views/profile_screen.dart';
 export '/screens/profile/views/account_screen.dart';
 export '/screens/user_info/views/user_info_screen.dart';
 export '/screens/business_publish/views/business_publish_screen.dart';
+export '/screens/business_setup/views/business_setup_tutorial_screen.dart';
 export '/screens/my_businesses/views/my_businesses_screen.dart';
 export '/screens/bookings/views/bookings_screen.dart';
 export '/screens/b2b/views/b2b_offers_screen.dart';

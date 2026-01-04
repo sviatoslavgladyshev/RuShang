@@ -304,9 +304,7 @@ class _VerificationScreenContentState extends State<VerificationScreenContent> {
           ),
           const SizedBox(height: defaultPadding / 2),
           Text(
-            widget.isEmail
-                ? '${l10n?.verificationCodeSentTo ?? "We've sent a verification code to"} ${widget.contactInfo}\n\nPlease check your inbox and enter the 6-digit code below:'
-                : '${l10n?.verificationCodeSentTo ?? "We've sent a verification code to"} ${widget.contactInfo}\n\nEnter the 6-digit code below:',
+            '${l10n?.verificationCodeSentTo ?? "We've sent a verification code to"} ${widget.contactInfo}\n\n${widget.isEmail ? (l10n?.verificationCodeEmailMessage ?? "Please check your inbox and enter the 6-digit code below:") : (l10n?.verificationCodePhoneMessage ?? "Enter the 6-digit code below:")}',
             style: Theme.of(context).textTheme.bodyMedium?.copyWith(
                   color: Theme.of(context).textTheme.bodyLarge?.color?.withOpacity(0.7),
                 ),

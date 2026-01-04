@@ -155,6 +155,8 @@
   "codeExpired": "Verification code expired",
   "pleaseEnterCode": "Please enter the verification code",
   "verificationCodeSentTitle": "Verification code sent!",
+  "verificationCodeEmailMessage": "Please check your inbox and enter the 6-digit code below:",
+  "verificationCodePhoneMessage": "Enter the 6-digit code below:",
   "checkEmailForCode": "Please check your email at {email} for the 6-digit verification code.",
   "@checkEmailForCode": {
     "description": "Message to check email for verification code",
@@ -191,6 +193,10 @@
   "shanghai": "Shanghai",
   "community": "COMMUNITY",
   "category": "Category",
+  "selectCategory": "Select Category",
+  "@selectCategory": {
+    "description": "Title for category selection dialog"
+  },
   "allCategories": "All categories",
   "allLocations": "All locations",
   "sortBy": "Sort by",
@@ -259,6 +265,18 @@
   "completeRegistration": "Complete Registration",
   "@completeRegistration": {
     "description": "Button text to complete business registration"
+  },
+  "completeBusinessSetupToGetStarted": "Complete your business setup to get started",
+  "@completeBusinessSetupToGetStarted": {
+    "description": "Message shown on business setup tutorial screen"
+  },
+  "completeLater": "Later",
+  "@completeLater": {
+    "description": "Button text to skip business setup for now"
+  },
+  "completeBusinessSetup": "Setup Business",
+  "@completeBusinessSetup": {
+    "description": "Button text to complete business setup from profile"
   },
   "publish": "Publish",
   "noRecommendations": "No recommendations available",

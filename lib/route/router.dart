@@ -84,42 +84,16 @@ Route<dynamic> generateRoute(RouteSettings settings) {
     //     builder: (context) => const PreferredLanguageScreen(),
     //   );
     case logInScreenRoute:
-      return PageRouteBuilder(
-        pageBuilder: (context, animation, secondaryAnimation) => const LoginScreen(),
-        transitionsBuilder: (context, animation, secondaryAnimation, child) {
-          return FadeTransition(
-            opacity: animation,
-            child: ScaleTransition(
-              scale: Tween<double>(begin: 0.95, end: 1.0).animate(
-                CurvedAnimation(
-                  parent: animation,
-                  curve: Curves.easeOut,
-                ),
-              ),
-              child: child,
-            ),
-          );
-        },
-        transitionDuration: const Duration(milliseconds: 400),
+      return createCustomPageRoute(
+        child: const LoginScreen(),
+        settings: settings,
+        transitionType: TransitionType.fadeScale,
       );
     case signUpScreenRoute:
-      return PageRouteBuilder(
-        pageBuilder: (context, animation, secondaryAnimation) => const SignUpScreen(),
-        transitionsBuilder: (context, animation, secondaryAnimation, child) {
-          return FadeTransition(
-            opacity: animation,
-            child: ScaleTransition(
-              scale: Tween<double>(begin: 0.95, end: 1.0).animate(
-                CurvedAnimation(
-                  parent: animation,
-                  curve: Curves.easeOut,
-                ),
-              ),
-              child: child,
-            ),
-          );
-        },
-        transitionDuration: const Duration(milliseconds: 400),
+      return createCustomPageRoute(
+        child: const SignUpScreen(),
+        settings: settings,
+        transitionType: TransitionType.fadeScale,
       );
     // case profileSetupScreenRoute:
     //   return MaterialPageRoute(
@@ -386,6 +360,13 @@ Route<dynamic> generateRoute(RouteSettings settings) {
       return createCustomPageRoute(
         child: const BusinessPublishScreen(),
         settings: settings,
+        transitionType: TransitionType.fadeScale,
+      );
+    case businessSetupTutorialScreenRoute:
+      return createCustomPageRoute(
+        child: const BusinessSetupTutorialScreen(),
+        settings: settings,
+        transitionType: TransitionType.fadeScale,
       );
     case myBusinessesScreenRoute:
       return createCustomPageRoute(

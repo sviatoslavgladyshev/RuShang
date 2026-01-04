@@ -18,6 +18,9 @@ import 'package:shop/services/user_service.dart';
 import 'package:shop/services/auth_api_service.dart';
 import 'package:shop/services/image_upload_service.dart';
 import 'package:shop/services/google_places_service.dart';
+import 'package:shop/screens/auth/views/components/custom_phone_input.dart';
+import 'package:shop/components/custom_country_picker.dart';
+import 'package:shop/utils/phone_formatter.dart';
 import 'package:shop/main.dart';
 import 'package:shop/models/category_model.dart';
 
@@ -52,6 +55,9 @@ class _SignUpScreenState extends State<SignUpScreen> {
   bool _confirmPasswordHasText = false; // Track if confirm password field has text
   bool _obscurePassword = true; // Track password visibility
   bool _obscureConfirmPassword = true; // Track confirm password visibility
+  String? _createdUserId; // Store the user ID after creation in step 3
+  bool _isLoadingStep3 = false; // Loading state for step 3 button
+  bool _isLoadingStep4 = false; // Loading state for step 4 button
   
   // Business details fields (step 4)
   final TextEditingController _businessDescriptionController = TextEditingController();
@@ -61,11 +67,14 @@ class _SignUpScreenState extends State<SignUpScreen> {
   String? _businessCategory;
   String? _businessImageUrl;
   File? _selectedBusinessImage;
+  Country? _businessPhoneCountry;
+  String? _businessPhoneCountryCode;
   
   // Google Places Autocomplete
   List<PlacePrediction> _addressPredictions = [];
   bool _isLoadingAddress = false;
   Timer? _addressDebounce;
+  bool _isSelectingAddress = false; // Flag to prevent search when selecting
 
   // Helper function to encode email for use as Firestore document ID
   // This ensures special characters in emails don't cause issues
@@ -86,6 +95,14 @@ class _SignUpScreenState extends State<SignUpScreen> {
       // If decoding fails, return as-is (fallback)
       return encodedEmail;
     }
+  }
+
+  @override
+  void initState() {
+    super.initState();
+    // Initialize business phone country to China (default)
+    _businessPhoneCountry = Country(name: 'China', code: 'CN', dialCode: '+86');
+    _businessPhoneCountryCode = '+86';
   }
 
   @override
@@ -525,9 +542,13 @@ class _SignUpScreenState extends State<SignUpScreen> {
   }
 
   Future<void> _handleStep3Complete() async {
+    // Prevent multiple submissions
+    if (_isLoadingStep3) return;
+    
     // Mark that user has attempted to submit
     setState(() {
       _hasAttemptedSubmit = true;
+      _isLoadingStep3 = true;
     });
     
     // Validate password fields manually since step 3 doesn't use _formKey
@@ -574,15 +595,6 @@ class _SignUpScreenState extends State<SignUpScreen> {
     // Save account type
     AccountTypeManager.setAccountType(_accountType);
     
-    // If business account, go to step 4 for business details
-    if (_accountType == 'business') {
-      setState(() {
-        _currentStep = 4;
-        _hasAttemptedSubmit = false;
-      });
-      return;
-    }
-    
     // Get current language from app state or SharedPreferences
     String language;
     try {
@@ -623,16 +635,7 @@ class _SignUpScreenState extends State<SignUpScreen> {
         'isEmailAuth': _isEmailAuth,
       };
 
-      // Show loading indicator
-      if (mounted) {
-        showDialog(
-          context: context,
-          barrierDismissible: false,
-          builder: (context) => const Center(
-            child: CircularProgressIndicator(),
-          ),
-        );
-      }
+      // Loading is now shown in button, no need for dialog
 
       // Create Firebase Auth user account (for both individual and business)
       UserCredential? userCredential;
@@ -644,7 +647,44 @@ class _SignUpScreenState extends State<SignUpScreen> {
             email: _email!,
             password: password,
           );
-          print('✅ Firebase Auth user created successfully: ${userCredential.user?.uid}');
+          final userId = userCredential.user?.uid;
+          print('✅ Firebase Auth user created successfully: $userId');
+          
+          // Store the user ID for use in step 4
+          if (userId != null) {
+            _createdUserId = userId;
+            print('💾 Stored user ID for step 4: $_createdUserId');
+            
+            // Force reload the user to ensure auth state is set
+            if (userCredential.user != null) {
+              try {
+                await userCredential.user!.reload();
+                await userCredential.user!.getIdToken(true); // Force token refresh
+                print('✅ User reloaded and token refreshed');
+              } catch (e) {
+                print('⚠️ Error reloading user: $e');
+              }
+            }
+            
+            // Wait a moment for auth state to propagate
+            await Future.delayed(const Duration(milliseconds: 500));
+            
+            // Verify auth state is available
+            final currentUser = FirebaseAuth.instance.currentUser;
+            if (currentUser != null) {
+              print('✅ Auth state confirmed: ${currentUser.uid}');
+            } else {
+              print('⚠️ Auth state not yet available, will retry in step 4');
+              // Try one more time with a longer delay
+              await Future.delayed(const Duration(milliseconds: 500));
+              final retryUser = FirebaseAuth.instance.currentUser;
+              if (retryUser != null) {
+                print('✅ Auth state confirmed on retry: ${retryUser.uid}');
+              } else {
+                print('❌ Auth state still not available after retry');
+              }
+            }
+          }
         } catch (e) {
           print('❌ Error creating Firebase Auth user: $e');
           // Check if user already exists
@@ -655,7 +695,44 @@ class _SignUpScreenState extends State<SignUpScreen> {
               email: _email!,
               password: password,
             );
-            print('✅ Signed in existing user: ${userCredential.user?.uid}');
+            final userId = userCredential.user?.uid;
+            print('✅ Signed in existing user: $userId');
+            
+            // Store the user ID for use in step 4
+            if (userId != null) {
+              _createdUserId = userId;
+              print('💾 Stored user ID for step 4: $_createdUserId');
+              
+              // Force reload the user to ensure auth state is set
+              if (userCredential.user != null) {
+                try {
+                  await userCredential.user!.reload();
+                  await userCredential.user!.getIdToken(true); // Force token refresh
+                  print('✅ User reloaded and token refreshed');
+                } catch (e) {
+                  print('⚠️ Error reloading user: $e');
+                }
+              }
+              
+              // Wait a moment for auth state to propagate
+              await Future.delayed(const Duration(milliseconds: 500));
+              
+              // Verify auth state is available
+              final currentUser = FirebaseAuth.instance.currentUser;
+              if (currentUser != null) {
+                print('✅ Auth state confirmed: ${currentUser.uid}');
+              } else {
+                print('⚠️ Auth state not yet available, will retry in step 4');
+                // Try one more time with a longer delay
+                await Future.delayed(const Duration(milliseconds: 500));
+                final retryUser = FirebaseAuth.instance.currentUser;
+                if (retryUser != null) {
+                  print('✅ Auth state confirmed on retry: ${retryUser.uid}');
+                } else {
+                  print('❌ Auth state still not available after retry');
+                }
+              }
+            }
           } else {
             rethrow;
           }
@@ -669,34 +746,45 @@ class _SignUpScreenState extends State<SignUpScreen> {
           throw Exception('Phone authentication user not found. Please verify your phone number again.');
         }
         print('✅ Using existing phone auth user: ${currentUser.uid}');
+        
+        // Store the user ID for use in step 4
+        _createdUserId = currentUser.uid;
+        print('💾 Stored user ID for step 4: $_createdUserId');
+        
+        // Wait a moment for auth state to propagate (if needed)
+        await Future.delayed(const Duration(milliseconds: 300));
       } else {
         print('❌ No valid authentication method');
         throw Exception('No valid authentication method');
       }
 
-      // If business account, we'll handle registration in step 4
+      // For business accounts, save basic user data (business details will be collected in tutorial)
       if (_accountType == 'business') {
-        // Close loading indicator
-        if (mounted) {
-          Navigator.of(context).pop(); // Close loading dialog
-        }
-        // Go to step 4 for business details
-        setState(() {
-          _currentStep = 4;
-        });
-        return;
+        // Save business account with just businessName (from step 1)
+        // Business details (category, address, etc.) will be collected in the in-app tutorial
+        await UserService.saveUserData(
+          firstName: firstName, // This will be saved as businessName in the service
+          language: language,
+          additionalData: {
+            ...additionalData,
+            'businessName': firstName, // Ensure businessName is set
+            'tutorialCompleted': false, // Flag to indicate tutorial is not completed yet
+          },
+        );
+      } else {
+        // Save user data to Firestore for individual accounts
+        await UserService.saveUserData(
+          firstName: firstName,
+          language: language,
+          additionalData: additionalData,
+        );
       }
 
-      // Save user data to Firestore for individual accounts
-      await UserService.saveUserData(
-        firstName: firstName,
-        language: language,
-        additionalData: additionalData,
-      );
-
-      // Close loading indicator
+      // Reset loading state
       if (mounted) {
-        Navigator.of(context).pop(); // Close loading dialog
+        setState(() {
+          _isLoadingStep3 = false;
+        });
       }
 
       // Navigate to main app
@@ -708,13 +796,13 @@ class _SignUpScreenState extends State<SignUpScreen> {
         );
       }
     } catch (e) {
-      // Close loading indicator if still open
+      // Reset loading state
       if (mounted) {
-        Navigator.of(context).pop(); // Close loading dialog if open
-      }
-
-      // Show error message
-      if (mounted) {
+        setState(() {
+          _isLoadingStep3 = false;
+        });
+        
+        // Show error message
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
             content: Text(
@@ -804,7 +892,7 @@ class _SignUpScreenState extends State<SignUpScreen> {
                 Padding(
                   padding: const EdgeInsets.symmetric(horizontal: defaultPadding),
                   child: Text(
-                    'Select Category',
+                    AppLocalizations.of(context)?.selectCategory ?? 'Select Category',
                     style: Theme.of(context).textTheme.titleLarge?.copyWith(
                           fontWeight: FontWeight.bold,
                         ),
@@ -840,9 +928,23 @@ class _SignUpScreenState extends State<SignUpScreen> {
   }
 
   Future<void> _onAddressChanged(String query) async {
+    // Don't search if we're programmatically setting the address
+    if (_isSelectingAddress) {
+      return;
+    }
+    
     _addressDebounce?.cancel();
     
     if (query.isEmpty) {
+      setState(() {
+        _addressPredictions = [];
+        _isLoadingAddress = false;
+      });
+      return;
+    }
+
+    // Only search if query has at least 3 characters to avoid too many results
+    if (query.length < 3) {
       setState(() {
         _addressPredictions = [];
         _isLoadingAddress = false;
@@ -855,14 +957,26 @@ class _SignUpScreenState extends State<SignUpScreen> {
     });
 
     _addressDebounce = Timer(const Duration(milliseconds: 500), () async {
+      // Double check we're not selecting
+      if (_isSelectingAddress || !mounted) {
+        return;
+      }
+      
       final predictions = await GooglePlacesService.getAutocompletePredictions(
         query,
         language: Localizations.localeOf(context).languageCode,
       );
       
-      if (mounted) {
+      // Filter out any predictions with empty mainText or description
+      final validPredictions = predictions.where((p) => 
+        p.mainText.isNotEmpty && 
+        p.description.isNotEmpty &&
+        p.placeId.isNotEmpty
+      ).toList();
+      
+      if (mounted && !_isSelectingAddress) {
         setState(() {
-          _addressPredictions = predictions;
+          _addressPredictions = validPredictions;
           _isLoadingAddress = false;
         });
       }
@@ -870,17 +984,40 @@ class _SignUpScreenState extends State<SignUpScreen> {
   }
 
   Future<void> _selectAddress(PlacePrediction prediction) async {
+    // Cancel any pending searches
+    _addressDebounce?.cancel();
+    
+    // Set flag to prevent search trigger BEFORE clearing predictions
+    _isSelectingAddress = true;
+    
+    // Clear predictions immediately
     setState(() {
-      _businessAddressController.text = prediction.description;
       _addressPredictions = [];
+      _isLoadingAddress = false;
     });
 
     // Optionally fetch place details for more precise address
     final details = await GooglePlacesService.getPlaceDetails(prediction.placeId);
-    if (details != null && mounted) {
-      setState(() {
-        _businessAddressController.text = details.formattedAddress;
+    final selectedAddress = details?.formattedAddress ?? prediction.description;
+    
+    if (mounted) {
+      // Set the address text while flag is set (onChanged will check flag and return early)
+      _businessAddressController.text = selectedAddress;
+      
+      // Move cursor to end
+      _businessAddressController.selection = TextSelection.fromPosition(
+        TextPosition(offset: selectedAddress.length),
+      );
+      
+      // Reset flag after a longer delay to ensure text field has fully updated
+      // This prevents the onChanged callback from triggering a new search
+      Future.delayed(const Duration(milliseconds: 500), () {
+        if (mounted) {
+          _isSelectingAddress = false;
+        }
       });
+    } else {
+      _isSelectingAddress = false;
     }
   }
 
@@ -958,6 +1095,9 @@ class _SignUpScreenState extends State<SignUpScreen> {
   }
 
   Future<void> _handleStep4Complete() async {
+    // Prevent multiple submissions
+    if (_isLoadingStep4) return;
+    
     final l10n = AppLocalizations.of(context);
     // Validate business fields
     if (_businessCategory == null || _businessCategory!.isEmpty) {
@@ -970,26 +1110,41 @@ class _SignUpScreenState extends State<SignUpScreen> {
       return;
     }
 
-    // Show loading indicator
-    if (mounted) {
-      showDialog(
-        context: context,
-        barrierDismissible: false,
-        builder: (context) => const Center(
-          child: CircularProgressIndicator(),
-        ),
-      );
-    }
+    // Set loading state
+    setState(() {
+      _isLoadingStep4 = true;
+    });
 
     try {
       // Upload business image if selected
       String? uploadedImageUrl = _businessImageUrl;
       if (_selectedBusinessImage != null) {
         try {
-          uploadedImageUrl = await ImageUploadService.uploadProfileImage(_selectedBusinessImage!);
+          // Use stored user ID from step 3, or get current user, or fallback to email/phone
+          String? userId = _createdUserId;
+          
+          // If we don't have stored ID, try to get from current user
+          if (userId == null) {
+            final currentUser = FirebaseAuth.instance.currentUser;
+            userId = currentUser?.uid;
+            print('🔍 Current user from FirebaseAuth: ${userId ?? "null"}');
+          } else {
+            print('✅ Using stored user ID from step 3: $userId');
+          }
+          
+          // Final fallback
+          if (userId == null) {
+            userId = _email ?? _fullPhoneNumber ?? 'temp';
+            print('⚠️ Using fallback user ID: $userId');
+          }
+          
+          print('📤 Uploading image with user ID: $userId');
+          uploadedImageUrl = await ImageUploadService.uploadProfileImage(_selectedBusinessImage!, userId: userId);
         } catch (e) {
           if (mounted) {
-            Navigator.of(context).pop(); // Close loading
+            setState(() {
+              _isLoadingStep4 = false;
+            });
             ScaffoldMessenger.of(context).showSnackBar(
               SnackBar(
                 content: Text('${l10n?.failedToPickImage ?? "Failed to upload image"}: $e'),
@@ -1001,26 +1156,41 @@ class _SignUpScreenState extends State<SignUpScreen> {
         }
       }
 
-      // Extract first name from full name
-      final firstName = _name?.split(' ').first ?? _name ?? '';
-      final lastName = _name?.split(' ').skip(1).join(' ') ?? '';
+      // For business accounts, _name is the business name from step 1
+      final businessName = _name ?? '';
+      
+      if (businessName.isEmpty) {
+        if (mounted) {
+          setState(() {
+            _isLoadingStep4 = false;
+          });
+          ScaffoldMessenger.of(context).showSnackBar(
+            SnackBar(
+              content: Text(l10n?.requiredField ?? 'Business name is required'),
+              backgroundColor: Theme.of(context).colorScheme.error,
+            ),
+          );
+        }
+        return;
+      }
 
       // Register business user via API
+      // For business accounts, we use business name as firstName (API requirement)
       final response = await AuthApiService.registerBusiness(
         email: _email ?? '',
-        firstName: firstName,
-        lastName: lastName.isNotEmpty ? lastName : null,
+        firstName: businessName, // Use business name as firstName (API requirement)
+        lastName: null, // No lastName for business
         phone: _phone,
-        businessName: firstName, // Use first name as business name
+        businessName: businessName, // Use the actual business name from step 1
         businessCategory: _businessCategory!,
-        businessDescription: _businessDescriptionController.text.isNotEmpty 
-            ? _businessDescriptionController.text 
-            : null,
+        businessDescription: null,
         businessAddress: _businessAddressController.text.isNotEmpty 
             ? _businessAddressController.text 
             : null,
         businessPhone: _businessPhoneController.text.isNotEmpty 
-            ? _businessPhoneController.text 
+            ? (_businessPhoneCountryCode != null 
+                ? '$_businessPhoneCountryCode${PhoneFormatter.unformatPhoneNumber(_businessPhoneController.text)}'
+                : _businessPhoneController.text)
             : null,
         businessWebsite: _businessWebsiteController.text.isNotEmpty 
             ? _businessWebsiteController.text 
@@ -1028,9 +1198,11 @@ class _SignUpScreenState extends State<SignUpScreen> {
         businessImage: uploadedImageUrl,
       );
 
-      // Close loading indicator
+      // Reset loading state
       if (mounted) {
-        Navigator.of(context).pop();
+        setState(() {
+          _isLoadingStep4 = false;
+        });
       }
 
       if (response['success'] == true) {
@@ -1053,12 +1225,12 @@ class _SignUpScreenState extends State<SignUpScreen> {
         }
       }
     } catch (e) {
-      // Close loading indicator
+      // Reset loading state
       if (mounted) {
-        Navigator.of(context).pop();
-      }
-
-      if (mounted) {
+        setState(() {
+          _isLoadingStep4 = false;
+        });
+        
         final l10n = AppLocalizations.of(context)!;
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
@@ -1072,22 +1244,29 @@ class _SignUpScreenState extends State<SignUpScreen> {
 
   Widget _buildImagePlaceholder(BuildContext context) {
     return Center(
-      child: Column(
-        mainAxisAlignment: MainAxisAlignment.center,
-        children: [
-          Icon(
-            Icons.add_photo_alternate,
-            size: 48,
-            color: Theme.of(context).colorScheme.onSurfaceVariant,
+      child: ClipOval(
+        child: Container(
+          width: 150,
+          height: 150,
+          color: Theme.of(context).colorScheme.surfaceContainerHighest.withOpacity(0.3),
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              Icon(
+                Icons.add_photo_alternate,
+                size: 48,
+                color: Theme.of(context).colorScheme.onSurfaceVariant,
+              ),
+              const SizedBox(height: 8),
+              Text(
+                'Tap to add image',
+                style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                      color: Theme.of(context).colorScheme.onSurfaceVariant,
+                    ),
+              ),
+            ],
           ),
-          const SizedBox(height: 8),
-          Text(
-            'Tap to add image',
-            style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                  color: Theme.of(context).colorScheme.onSurfaceVariant,
-                ),
-          ),
-        ],
+        ),
       ),
     );
   }
@@ -1099,34 +1278,27 @@ class _SignUpScreenState extends State<SignUpScreen> {
     final screenWidth = MediaQuery.of(context).size.width;
 
     return Scaffold(
-      body: LayoutBuilder(
-        builder: (context, constraints) {
-          return SingleChildScrollView(
-            physics: const NeverScrollableScrollPhysics(),
-            child: ConstrainedBox(
-              constraints: BoxConstraints(
-                minHeight: constraints.maxHeight,
-              ),
-              child: IntrinsicHeight(
-        child: Column(
-          children: [
-                    // Image carousel (ignores top safe area)
-                    SizedBox(
-                      height: screenHeight * 0.25,
-                      child: const AuthImageCarousel(height: 0.25),
-                    ),
-                    Expanded(
-                      child: SafeArea(
-                        top: false,
-                        child: Padding(
-                          padding: const EdgeInsets.symmetric(
-                            horizontal: defaultPadding,
-                            vertical: defaultPadding * 1.5,
-                          ),
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            mainAxisSize: _currentStep == 4 ? MainAxisSize.max : MainAxisSize.min,
-                            children: [
+      body: Column(
+        children: [
+          // Image carousel (ignores top safe area)
+          SizedBox(
+            height: screenHeight * 0.25,
+            child: const AuthImageCarousel(height: 0.25),
+          ),
+          Expanded(
+            child: SafeArea(
+              top: false,
+              bottom: true,
+              child: SingleChildScrollView(
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: defaultPadding,
+                    vertical: defaultPadding * 1.5,
+                  ),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
                               // Step 1: Basic Information
                               if (_currentStep == 1) ...[
                   Text(
@@ -1582,258 +1754,41 @@ class _SignUpScreenState extends State<SignUpScreen> {
                                 SizedBox(
                                   width: double.infinity,
                                   child: ElevatedButton(
-                                    onPressed: _handleStep3Complete,
-                                    child: Text(l10n?.continueButton ?? "Continue"),
+                                    onPressed: _isLoadingStep3 ? null : _handleStep3Complete,
+                                    child: _isLoadingStep3
+                                        ? SizedBox(
+                                            height: 20,
+                                            width: 20,
+                                            child: CircularProgressIndicator(
+                                              strokeWidth: 2,
+                                              valueColor: AlwaysStoppedAnimation<Color>(
+                                                Theme.of(context).colorScheme.onPrimary,
+                                              ),
+                                            ),
+                                          )
+                                        : Text(l10n?.continueButton ?? "Continue"),
                                   ),
                                 ),
                               ],
 
-                              // Step 4: Business Details (only for business accounts)
-                              if (_currentStep == 4) ...[
-                                Row(
-                                  children: [
-                                    IconButton(
-                                      icon: const Icon(Icons.arrow_back),
-                                      onPressed: () {
-                                        setState(() {
-                                          _currentStep = 3;
-                                        });
-                                      },
-                                    ),
-                                    Expanded(
-                                      child: Text(
-                                        l10n?.businessInformation ?? 'Business Information',
-                                        style: Theme.of(context).textTheme.titleLarge?.copyWith(
-                                          fontWeight: FontWeight.bold,
-                                        ),
-                                      ),
-                                    ),
-                                  ],
-                                ),
-                                const SizedBox(height: defaultPadding),
-                                Expanded(
-                                  child: SingleChildScrollView(
-                                    physics: const ClampingScrollPhysics(),
-                                    child: Column(
-                                      crossAxisAlignment: CrossAxisAlignment.start,
-                                      children: [
-                                        // Category Label (no margin)
-                                        Text(
-                                          'Category *',
-                                          style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                                                fontWeight: FontWeight.w500,
-                                              ),
-                                        ),
-                                        const SizedBox(height: defaultPadding / 2),
-                                        // Category Dropdown (with left margin, custom UI)
-                                        Padding(
-                                          padding: const EdgeInsets.only(left: defaultPadding),
-                                          child: SizedBox(
-                                            width: 200,
-                                            child: GestureDetector(
-                                              onTap: _showCategoryPicker,
-                                              child: Container(
-                                                padding: const EdgeInsets.symmetric(
-                                                  horizontal: defaultPadding,
-                                                  vertical: defaultPadding * 0.75,
-                                                ),
-                                                decoration: BoxDecoration(
-                                                  border: Border.all(
-                                                    color: Theme.of(context).dividerColor,
-                                                  ),
-                                                  borderRadius: BorderRadius.circular(defaultBorderRadious),
-                                                ),
-                                                child: Row(
-                                                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                                                  children: [
-                                                    Expanded(
-                                                      child: Text(
-                                                        _businessCategory ?? 'Select category',
-                                                        style: Theme.of(context).textTheme.bodyMedium,
-                                                        overflow: TextOverflow.ellipsis,
-                                                      ),
-                                                    ),
-                                                    Icon(
-                                                      Icons.arrow_drop_down,
-                                                      color: Theme.of(context).colorScheme.onSurface,
-                                                    ),
-                                                  ],
-                                                ),
-                                              ),
-                                            ),
-                                          ),
-                                        ),
-                                        const SizedBox(height: defaultPadding),
-                                        TextFormField(
-                                          controller: _businessDescriptionController,
-                                          maxLines: 4,
-                                          decoration: InputDecoration(
-                                            labelText: l10n?.descriptionLabel ?? 'Description',
-                                            hintText: l10n?.describeBusinessHint ?? 'Describe your business',
-                                            border: const OutlineInputBorder(),
-                                          ),
-                                        ),
-                                        const SizedBox(height: defaultPadding),
-                                        // Address with Google Places Autocomplete
-                                        Column(
-                                          crossAxisAlignment: CrossAxisAlignment.start,
-                                          children: [
-                                            TextFormField(
-                                              controller: _businessAddressController,
-                                              onChanged: _onAddressChanged,
-                                              decoration: InputDecoration(
-                                                labelText: l10n?.addressLabel ?? 'Address',
-                                                hintText: l10n?.enterAddressHint ?? 'Enter business address',
-                                                border: const OutlineInputBorder(),
-                                                prefixIcon: const Icon(Icons.location_on),
-                                                suffixIcon: _isLoadingAddress
-                                                    ? const SizedBox(
-                                                        width: 20,
-                                                        height: 20,
-                                                        child: Padding(
-                                                          padding: EdgeInsets.all(12.0),
-                                                          child: CircularProgressIndicator(strokeWidth: 2),
-                                                        ),
-                                                      )
-                                                    : const Icon(Icons.search),
-                                              ),
-                                            ),
-                                            if (_addressPredictions.isNotEmpty)
-                                              Container(
-                                                margin: const EdgeInsets.only(top: 4),
-                                                decoration: BoxDecoration(
-                                                  color: Theme.of(context).scaffoldBackgroundColor,
-                                                  border: Border.all(
-                                                    color: Theme.of(context).dividerColor,
-                                                  ),
-                                                  borderRadius: BorderRadius.circular(defaultBorderRadious),
-                                                  boxShadow: [
-                                                    BoxShadow(
-                                                      color: Colors.black.withOpacity(0.1),
-                                                      blurRadius: 4,
-                                                      offset: const Offset(0, 2),
-                                                    ),
-                                                  ],
-                                                ),
-                                                constraints: const BoxConstraints(maxHeight: 200),
-                                                child: ListView.builder(
-                                                  shrinkWrap: true,
-                                                  itemCount: _addressPredictions.length,
-                                                  itemBuilder: (context, index) {
-                                                    final prediction = _addressPredictions[index];
-                                                    return ListTile(
-                                                      dense: true,
-                                                      leading: const Icon(Icons.location_on, size: 20),
-                                                      title: Text(
-                                                        prediction.mainText,
-                                                        style: Theme.of(context).textTheme.bodyMedium,
-                                                      ),
-                                                      subtitle: Text(
-                                                        prediction.secondaryText,
-                                                        style: Theme.of(context).textTheme.bodySmall,
-                                                      ),
-                                                      onTap: () => _selectAddress(prediction),
-                                                    );
-                                                  },
-                                                ),
-                                              ),
-                                          ],
-                                        ),
-                                        const SizedBox(height: defaultPadding),
-                                        TextFormField(
-                                          controller: _businessPhoneController,
-                                          keyboardType: TextInputType.phone,
-                                          decoration: InputDecoration(
-                                            labelText: l10n?.phoneLabel ?? 'Business Phone',
-                                            hintText: '+86 21 1234 5678',
-                                            border: const OutlineInputBorder(),
-                                            prefixIcon: const Icon(Icons.phone),
-                                          ),
-                                        ),
-                                        const SizedBox(height: defaultPadding),
-                                        TextFormField(
-                                          controller: _businessWebsiteController,
-                                          keyboardType: TextInputType.url,
-                                          decoration: InputDecoration(
-                                            labelText: l10n?.websiteLabel ?? 'Website',
-                                            hintText: 'https://example.com',
-                                            border: const OutlineInputBorder(),
-                                            prefixIcon: const Icon(Icons.language),
-                                          ),
-                                        ),
-                                        const SizedBox(height: defaultPadding),
-                                        // Business Logo Upload
-                                        Text(
-                                          l10n?.businessLogo ?? 'Business Logo',
-                                          style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                                                fontWeight: FontWeight.w500,
-                                              ),
-                                        ),
-                                        const SizedBox(height: defaultPadding / 2),
-                                        GestureDetector(
-                                          onTap: _showImageSourceDialog,
-                                          child: Container(
-                                            width: double.infinity,
-                                            height: 150,
-                                            decoration: BoxDecoration(
-                                              border: Border.all(
-                                                color: Theme.of(context).dividerColor,
-                                                width: 1,
-                                              ),
-                                              borderRadius: BorderRadius.circular(defaultBorderRadious),
-                                            ),
-                                            child: _selectedBusinessImage != null
-                                                ? ClipRRect(
-                                                    borderRadius: BorderRadius.circular(defaultBorderRadious),
-                                                    child: Image.file(
-                                                      _selectedBusinessImage!,
-                                                      fit: BoxFit.cover,
-                                                    ),
-                                                  )
-                                                : _businessImageUrl != null && _businessImageUrl!.isNotEmpty
-                                                    ? ClipRRect(
-                                                        borderRadius: BorderRadius.circular(defaultBorderRadious),
-                                                        child: Image.network(
-                                                          _businessImageUrl!,
-                                                          fit: BoxFit.cover,
-                                                          errorBuilder: (context, error, stackTrace) {
-                                                            return _buildImagePlaceholder(context);
-                                                          },
-                                                        ),
-                                                      )
-                                                    : _buildImagePlaceholder(context),
-                                          ),
-                                        ),
-                                        const SizedBox(height: defaultPadding * 2),
-                                        SizedBox(
-                                          width: double.infinity,
-                                          child: ElevatedButton(
-                                            onPressed: _handleStep4Complete,
-                                            child: Text(l10n?.completeRegistration ?? "Complete Registration"),
-                                          ),
-                                        ),
-                                      ],
-                                    ),
-                                  ),
-                                ),
-                              ],
+                              // Step 4 removed - business details are now collected in the in-app tutorial
 
                               // Login link (only on step 1)
                               if (_currentStep == 1) ...[
                                 const SizedBox(height: defaultPadding),
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: [
+                                Row(
+                                  mainAxisAlignment: MainAxisAlignment.center,
+                                  children: [
                                     Text(
                                       l10n?.haveAccount ?? "Do you have an account?",
                                       style: Theme.of(context).textTheme.bodySmall,
                                     ),
-                      TextButton(
-                        onPressed: () {
-                          Navigator.pushNamed(context, logInScreenRoute);
-                        },
+                                    TextButton(
+                                      onPressed: () {
+                                        Navigator.pushNamed(context, logInScreenRoute);
+                                      },
                                       child: Text(l10n?.login ?? "Log in"),
-                                    )
+                                    ),
                                   ],
                                 ),
                               ],
@@ -1842,13 +1797,9 @@ class _SignUpScreenState extends State<SignUpScreen> {
                         ),
                       ),
                     ),
-                    ],
                   ),
-                ),
+                ],
               ),
-            );
-          },
-        ),
     );
   }
 }

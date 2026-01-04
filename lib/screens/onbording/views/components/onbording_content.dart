@@ -7,12 +7,11 @@ class OnbordingContent extends StatelessWidget {
     super.key,
     this.isTextOnTop = false,
     required this.title,
-    required this.description,
     required this.image,
   });
 
   final bool isTextOnTop;
-  final String title, description, image;
+  final String title, image;
 
   @override
   Widget build(BuildContext context) {
@@ -23,7 +22,6 @@ class OnbordingContent extends StatelessWidget {
         if (isTextOnTop)
           OnbordTitleDescription(
             title: title,
-            description: description,
           ),
         if (isTextOnTop) const Spacer(),
 
@@ -37,7 +35,6 @@ class OnbordingContent extends StatelessWidget {
         if (!isTextOnTop)
           OnbordTitleDescription(
             title: title,
-            description: description,
           ),
 
         const Spacer(),
@@ -50,29 +47,19 @@ class OnbordTitleDescription extends StatelessWidget {
   const OnbordTitleDescription({
     super.key,
     required this.title,
-    required this.description,
   });
 
-  final String title, description;
+  final String title;
 
   @override
   Widget build(BuildContext context) {
-    return Column(
-      children: [
-        Text(
-          title,
-          textAlign: TextAlign.center,
-          style: Theme.of(context)
-              .textTheme
-              .headlineSmall!
-              .copyWith(fontWeight: FontWeight.w500),
-        ),
-        const SizedBox(height: defaultPadding),
-        Text(
-          description,
-          textAlign: TextAlign.center,
-        ),
-      ],
+    return Text(
+      title,
+      textAlign: TextAlign.center,
+      style: Theme.of(context)
+          .textTheme
+          .headlineSmall!
+          .copyWith(fontWeight: FontWeight.w500),
     );
   }
 }

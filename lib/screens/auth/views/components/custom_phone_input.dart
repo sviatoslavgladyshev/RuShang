@@ -51,42 +51,66 @@ class _CustomPhoneInputState extends State<CustomPhoneInput> {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
 
-    return TextFormField(
-      controller: _controller,
-      validator: widget.validator,
-      keyboardType: TextInputType.phone,
-      textInputAction: TextInputAction.next,
-      decoration: InputDecoration(
-        hintText: widget.hintText ?? l10n?.enterPhoneNumber,
-        prefixIcon: Padding(
-          padding: const EdgeInsets.symmetric(vertical: defaultPadding * 0.75),
-          child: SvgPicture.asset(
-            "assets/icons/Call.svg",
-            height: 24,
-            width: 24,
-            colorFilter: ColorFilter.mode(
-              Theme.of(context)
-                  .textTheme
-                  .bodyLarge!
-                  .color!
-                  .withOpacity(0.3),
-              BlendMode.srcIn,
+    return Row(
+      children: [
+        // Country code picker outside the field
+        CustomCountryPicker(
+          initialCountryCode: widget.initialCountryCode,
+          onCountrySelected: (country) {
+            setState(() {
+              _selectedCountry = country;
+            });
+            widget.onCountryChanged?.call(country);
+          },
+        ),
+        const SizedBox(width: defaultPadding / 2),
+        // Phone number input field
+        Expanded(
+          child: TextFormField(
+            controller: _controller,
+            validator: widget.validator,
+            keyboardType: TextInputType.phone,
+            textInputAction: TextInputAction.next,
+            decoration: InputDecoration(
+              hintText: widget.hintText ?? l10n?.enterPhoneNumber,
+              enabledBorder: OutlineInputBorder(
+                borderRadius: BorderRadius.circular(defaultBorderRadious),
+                borderSide: BorderSide(
+                  color: Theme.of(context).dividerColor.withOpacity(0.3),
+                ),
+              ),
+              focusedBorder: OutlineInputBorder(
+                borderRadius: BorderRadius.circular(defaultBorderRadious),
+                borderSide: BorderSide(
+                  color: Theme.of(context).colorScheme.primary,
+                ),
+              ),
+              border: OutlineInputBorder(
+                borderRadius: BorderRadius.circular(defaultBorderRadious),
+                borderSide: BorderSide(
+                  color: Theme.of(context).dividerColor.withOpacity(0.3),
+                ),
+              ),
+              prefixIcon: Padding(
+                padding: const EdgeInsets.symmetric(vertical: defaultPadding * 0.75),
+                child: SvgPicture.asset(
+                  "assets/icons/Call.svg",
+                  height: 24,
+                  width: 24,
+                  colorFilter: ColorFilter.mode(
+                    Theme.of(context)
+                        .textTheme
+                        .bodyLarge!
+                        .color!
+                        .withOpacity(0.3),
+                    BlendMode.srcIn,
+                  ),
+                ),
+              ),
             ),
           ),
         ),
-        prefix: Padding(
-          padding: const EdgeInsets.only(left: defaultPadding * 0.75, right: defaultPadding * 0.5),
-          child: CustomCountryPicker(
-            initialCountryCode: widget.initialCountryCode,
-            onCountrySelected: (country) {
-              setState(() {
-                _selectedCountry = country;
-              });
-              widget.onCountryChanged?.call(country);
-            },
-          ),
-        ),
-      ),
+      ],
     );
   }
 }

@@ -155,6 +155,8 @@
   "codeExpired": "验证码已过期",
   "pleaseEnterCode": "请输入验证码",
   "verificationCodeSentTitle": "验证码已发送！",
+  "verificationCodeEmailMessage": "请检查您的收件箱并在下方输入6位验证码：",
+  "verificationCodePhoneMessage": "请在下方输入6位验证码：",
   "checkEmailForCode": "请检查您的电子邮件 {email} 以获取6位验证码。",
   "@checkEmailForCode": {
     "description": "检查电子邮件验证码的消息",
@@ -191,6 +193,10 @@
   "shanghai": "上海",
   "community": "社区",
   "category": "类别",
+  "selectCategory": "选择类别",
+  "@selectCategory": {
+    "description": "类别选择对话框的标题"
+  },
   "allCategories": "所有类别",
   "allLocations": "所有位置",
   "sortBy": "排序",
@@ -259,6 +265,18 @@
   "completeRegistration": "完成注册",
   "@completeRegistration": {
     "description": "完成企业注册的按钮文本"
+  },
+  "completeBusinessSetupToGetStarted": "完成您的业务设置以开始",
+  "@completeBusinessSetupToGetStarted": {
+    "description": "在业务设置教程屏幕上显示的消息"
+  },
+  "completeLater": "稍后",
+  "@completeLater": {
+    "description": "暂时跳过业务设置的按钮文本"
+  },
+  "completeBusinessSetup": "设置业务",
+  "@completeBusinessSetup": {
+    "description": "从个人资料完成业务设置的按钮文本"
   },
   "publish": "发布",
   "noRecommendations": "暂无推荐",

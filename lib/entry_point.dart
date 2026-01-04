@@ -30,6 +30,8 @@ class _EntryPointState extends State<EntryPoint> {
   bool _isLoadingLocation = true;
   double _scrollOffset = 0.0;
   StreamSubscription<User?>? _authStateSubscription;
+  List<Widget>? _cachedPages;
+  bool? _cachedIsBusiness;
 
   // Pages for individual users: Home, Search, Messages, Bookings, Profile
   List<Widget> get _individualPages => [
@@ -49,11 +51,14 @@ class _EntryPointState extends State<EntryPoint> {
     const ProfileScreen(),
   ];
 
-  List<Widget> get _pages => AccountTypeManager.isBusiness() ? _businessPages : _individualPages;
+  List<Widget> get _pages => _cachedPages ?? [];
 
   @override
   void initState() {
     super.initState();
+    // Initialize pages cache
+    _cachedIsBusiness = AccountTypeManager.isBusiness();
+    _cachedPages = _cachedIsBusiness! ? _businessPages : _individualPages;
     _setupAuthListener();
     _loadLocation();
     _loadAccountType();
@@ -83,6 +88,16 @@ class _EntryPointState extends State<EntryPoint> {
 
   Future<void> _verifyUserExists(String userId) async {
     try {
+      // First check: Verify user is authenticated in Firebase Auth
+      final authUser = FirebaseAuth.instance.currentUser;
+      if (authUser == null || authUser.uid != userId) {
+        // User is not authenticated in Firebase Auth - sign them out
+        print('⚠️ User $userId not authenticated in Firebase Auth - signing out');
+        await _handleUserDeleted();
+        return;
+      }
+      
+      // Second check: Verify user exists in Firestore
       final userData = await UserService.getUserData();
       if (userData == null) {
         // User doesn't exist in Firestore - sign them out
@@ -126,10 +141,10 @@ class _EntryPointState extends State<EntryPoint> {
 
   Future<void> _loadAccountType() async {
     try {
-      // Verify user still exists
+      // First check: Verify user is authenticated in Firebase Auth
       final user = FirebaseAuth.instance.currentUser;
       if (user == null) {
-        // User was deleted - navigate to login
+        // User is not authenticated in Firebase Auth - navigate to login
         if (mounted) {
           Navigator.pushNamedAndRemoveUntil(
             context,
@@ -140,6 +155,7 @@ class _EntryPointState extends State<EntryPoint> {
         return;
       }
 
+      // Second check: Verify user exists in Firestore
       final userData = await UserService.getUserData();
       if (userData == null) {
         // User doesn't exist in Firestore - sign out
@@ -159,9 +175,31 @@ class _EntryPointState extends State<EntryPoint> {
       final accountType = userData['accountType'] as String?;
       if (accountType != null) {
         AccountTypeManager.setAccountType(accountType);
-        // Force rebuild to update UI
-        if (mounted) {
-          setState(() {});
+        
+        // Check if business account needs to complete setup tutorial
+        if (accountType == 'business') {
+          final tutorialCompleted = userData['tutorialCompleted'] as bool? ?? false;
+          // If business account hasn't completed tutorial, redirect to tutorial
+          if (!tutorialCompleted) {
+            if (mounted) {
+              Navigator.pushNamedAndRemoveUntil(
+                context,
+                businessSetupTutorialScreenRoute,
+                (route) => false,
+              );
+              return;
+            }
+          }
+        }
+        
+        final wasBusiness = AccountTypeManager.isBusiness();
+        final isNowBusiness = AccountTypeManager.isBusiness();
+        // Only rebuild if account type actually changed
+        if (wasBusiness != isNowBusiness) {
+          _cachedPages = null; // Clear cache to force recreation
+          if (mounted) {
+            setState(() {});
+          }
         }
       }
     } catch (e) {
@@ -197,7 +235,9 @@ class _EntryPointState extends State<EntryPoint> {
     setState(() => _isLoadingLocation = true);
 
     try {
-      final location = await LocationService.initializeLocation();
+      // Try to get saved location first, then initialize if not available
+      final savedLocation = await LocationService.getSavedLocation();
+      final location = savedLocation ?? await LocationService.initializeLocation();
       setState(() {
         _currentLocation = location;
         _translatedCity = null;
@@ -374,19 +414,9 @@ class _EntryPointState extends State<EntryPoint> {
           ),
         ],
       ),
-      body: NotificationListener<ScrollNotification>(
-        onNotification: (ScrollNotification notification) {
-          if (notification is ScrollUpdateNotification) {
-            setState(() {
-              _scrollOffset = notification.metrics.pixels;
-            });
-          }
-          return false;
-        },
-        child: IndexedStack(
-          index: _currentIndex,
-          children: _pages,
-        ),
+      body: IndexedStack(
+        index: _currentIndex,
+        children: _pages,
       ),
       bottomNavigationBar: Stack(
         clipBehavior: Clip.none,
@@ -402,7 +432,13 @@ class _EntryPointState extends State<EntryPoint> {
                 // For business users, index 2 is the FAB placeholder - skip it
                 if (isBusiness && index == 2) return;
                 if (index != _currentIndex) {
+                  final wasOnProfile = _currentIndex == 4;
+                  final goingToProfile = index == 4;
                   setState(() => _currentIndex = index);
+                  // Reload location when switching to/from profile tab to reflect any changes
+                  if (goingToProfile || (wasOnProfile && index != 4)) {
+                    _loadLocation();
+                  }
                 }
               },
               backgroundColor: Theme.of(context).brightness == Brightness.light
@@ -515,9 +551,9 @@ class _EntryPointState extends State<EntryPoint> {
         label: '',
       ),
       BottomNavigationBarItem(
-        icon: svgIcon("assets/icons/Discount.svg"),
-        activeIcon: svgIcon("assets/icons/Discount.svg", color: primaryColor),
-        label: l10n.offers,
+        icon: svgIcon("assets/icons/Product.svg"),
+        activeIcon: svgIcon("assets/icons/Product.svg", color: primaryColor),
+        label: l10n.services,
       ),
       BottomNavigationBarItem(
         icon: svgIcon("assets/icons/Profile.svg"),

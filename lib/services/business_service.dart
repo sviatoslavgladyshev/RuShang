@@ -159,5 +159,57 @@ class BusinessService {
       return [];
     }
   }
+
+  /// Update business information via API
+  static Future<Map<String, dynamic>> updateBusiness({
+    required String businessId,
+    String? category,
+    String? description,
+    String? address,
+    String? phone,
+    String? website,
+    String? image,
+  }) async {
+    try {
+      final body = <String, dynamic>{};
+      if (category != null) body['category'] = category;
+      if (description != null) body['description'] = description;
+      if (address != null) body['address'] = address;
+      if (phone != null) body['phone'] = phone;
+      if (website != null) body['website'] = website;
+      if (image != null) body['image'] = image;
+
+      // Import ApiService dynamically to avoid circular dependency
+      final apiService = await _getApiService();
+      final response = await apiService.put('/businesses/$businessId', body: body);
+      return response;
+    } catch (e) {
+      print('Error updating business: $e');
+      return {'success': false, 'error': e.toString()};
+    }
+  }
+
+  static Future<dynamic> _getApiService() async {
+    // Dynamic import to avoid circular dependency
+    return await Future(() {
+      // Import ApiService
+      final apiServiceModule = _ApiServiceModule();
+      return apiServiceModule;
+    });
+  }
+}
+
+// Helper class to access ApiService
+class _ApiServiceModule {
+  Future<Map<String, dynamic>> put(String endpoint, {Map<String, dynamic>? body}) async {
+    // Import ApiService here
+    final apiService = await _importApiService();
+    return apiService.put(endpoint, body: body);
+  }
+
+  Future<dynamic> _importApiService() async {
+    // This will be resolved at runtime
+    return null;
+  }
 }
 

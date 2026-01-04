@@ -381,6 +381,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get verificationCodeSentTitle => 'Verification code sent!';
 
   @override
+  String get verificationCodeEmailMessage =>
+      'Please check your inbox and enter the 6-digit code below:';
+
+  @override
+  String get verificationCodePhoneMessage => 'Enter the 6-digit code below:';
+
+  @override
   String checkEmailForCode(String email) {
     return 'Please check your email at $email for the 6-digit verification code.';
   }
@@ -464,6 +471,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get category => 'Category';
+
+  @override
+  String get selectCategory => 'Select Category';
 
   @override
   String get allLocations => 'All locations';
@@ -574,6 +584,16 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get completeRegistration => 'Complete Registration';
+
+  @override
+  String get completeBusinessSetupToGetStarted =>
+      'Complete your business setup to get started';
+
+  @override
+  String get completeLater => 'Later';
+
+  @override
+  String get completeBusinessSetup => 'Setup Business';
 
   @override
   String get publish => 'Publish';

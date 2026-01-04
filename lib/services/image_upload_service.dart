@@ -1,11 +1,9 @@
 import 'dart:io';
-import 'package:firebase_auth/firebase_auth.dart';
-import 'package:firebase_storage/firebase_storage.dart';
 import 'package:image_picker/image_picker.dart';
+import 'package:shop/services/backend/backend_provider_factory.dart';
+import 'package:shop/services/backend/storage_provider.dart';
 
 class ImageUploadService {
-  static final FirebaseStorage _storage = FirebaseStorage.instance;
-  static final FirebaseAuth _auth = FirebaseAuth.instance;
   static const String _profileImagesPath = 'profile_images';
 
   /// Pick an image from camera or gallery
@@ -30,25 +28,20 @@ class ImageUploadService {
     }
   }
 
-  /// Upload profile image to Firebase Storage
+  /// Upload profile image using the appropriate backend provider
   /// Returns the download URL of the uploaded image
-  static Future<String> uploadProfileImage(File imageFile) async {
+  /// [userId] is optional - if provided, uses it instead of current user (for signup flow)
+  static Future<String> uploadProfileImage(File imageFile, {String? userId}) async {
     try {
-      final user = _auth.currentUser;
+      // Get the appropriate storage provider based on region
+      final storageProvider = await BackendProviderFactory.getStorageProvider();
       
-      if (user == null) {
-        throw Exception('No authenticated user found');
-      }
-
-      // Create a reference to the file location
-      final String fileName = '${user.uid}_${DateTime.now().millisecondsSinceEpoch}.jpg';
-      final Reference ref = _storage.ref().child(_profileImagesPath).child(fileName);
-
-      // Upload the file
-      await ref.putFile(imageFile);
-
-      // Get the download URL
-      final String downloadURL = await ref.getDownloadURL();
+      // Upload using the provider
+      final downloadURL = await storageProvider.uploadFile(
+        imageFile,
+        _profileImagesPath,
+        userId: userId,
+      );
 
       return downloadURL;
     } catch (e) {
@@ -56,15 +49,14 @@ class ImageUploadService {
     }
   }
 
-  /// Delete profile image from Firebase Storage
+  /// Delete profile image using the appropriate backend provider
   static Future<void> deleteProfileImage(String imageUrl) async {
     try {
-      // Extract the file path from the URL
-      final Uri uri = Uri.parse(imageUrl);
-      final String path = uri.pathSegments.last;
+      // Get the appropriate storage provider based on region
+      final storageProvider = await BackendProviderFactory.getStorageProvider();
       
-      final Reference ref = _storage.ref().child(_profileImagesPath).child(path);
-      await ref.delete();
+      // Delete using the provider
+      await storageProvider.deleteFile(imageUrl);
     } catch (e) {
       // Ignore errors if file doesn't exist
       print('Error deleting image: $e');

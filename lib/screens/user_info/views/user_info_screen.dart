@@ -5,8 +5,10 @@ import 'package:image_picker/image_picker.dart';
 import 'package:shop/constants.dart';
 import 'package:shop/l10n/app_localizations.dart';
 import 'package:shop/services/user_service.dart';
+import 'package:shop/services/business_service.dart';
 import 'package:shop/services/image_upload_service.dart';
 import 'package:shop/components/network_image_with_loader.dart';
+import 'package:shop/utils/account_type_manager.dart';
 
 class UserInfoScreen extends StatefulWidget {
   const UserInfoScreen({super.key});
@@ -33,11 +35,34 @@ class _UserInfoScreenState extends State<UserInfoScreen> {
     try {
       final userData = await UserService.getUserData();
       final user = FirebaseAuth.instance.currentUser;
+      final isBusiness = AccountTypeManager.isBusiness();
+      
+      // For business accounts, fetch the business logo
+      String? businessLogoUrl;
+      if (isBusiness) {
+        final businessId = userData?['businessId'] as String?;
+        if (businessId != null) {
+          try {
+            final business = await BusinessService.getBusinessById(businessId);
+            businessLogoUrl = business?.image;
+          } catch (e) {
+            print('Error fetching business logo: $e');
+          }
+        }
+      }
       
       setState(() {
-        _nameController.text = userData?['firstName'] as String? ?? '';
+        // For business accounts, load businessName; for individual, load firstName
+        if (isBusiness) {
+          _nameController.text = userData?['businessName'] as String? ?? '';
+        } else {
+          _nameController.text = userData?['firstName'] as String? ?? '';
+        }
         _emailController.text = userData?['email'] as String? ?? user?.email ?? '';
-        _profileImageUrl = userData?['profileImageUrl'] as String?;
+        // For business accounts, use business logo if available, otherwise use profileImageUrl
+        _profileImageUrl = (isBusiness && businessLogoUrl != null && businessLogoUrl!.isNotEmpty)
+            ? businessLogoUrl
+            : (userData?['profileImageUrl'] as String?);
         _isLoading = false;
       });
     } catch (e) {
@@ -268,6 +293,7 @@ class _UserInfoScreenState extends State<UserInfoScreen> {
 
       // Get current language
       final language = await UserService.getCurrentLanguage();
+      final isBusiness = AccountTypeManager.isBusiness();
 
       // Save user data
       await UserService.saveUserData(
@@ -276,6 +302,8 @@ class _UserInfoScreenState extends State<UserInfoScreen> {
         additionalData: {
           'email': _emailController.text.trim(),
           'profileImageUrl': imageUrl,
+          'accountType': isBusiness ? 'business' : 'individual',
+          if (isBusiness) 'businessName': _nameController.text.trim(),
         },
       );
 

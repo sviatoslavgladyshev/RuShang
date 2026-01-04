@@ -59,7 +59,6 @@ class _OnBordingScreenState extends State<OnBordingScreen> {
     return OnbordingContent(
       key: ValueKey<int>(_pageIndex),
       title: onbordData[_pageIndex].title,
-      description: onbordData[_pageIndex].description,
       image: (Theme.of(context).brightness == Brightness.dark &&
               onbordData[_pageIndex].imageDarkTheme != null)
           ? onbordData[_pageIndex].imageDarkTheme!

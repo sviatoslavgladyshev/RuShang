@@ -51,7 +51,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get services => 'Услуги';
 
   @override
-  String get businesses => 'Бизнесы';
+  String get businesses => 'Компании';
 
   @override
   String get shops => 'Магазины';
@@ -182,7 +182,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get firstName => 'Имя';
 
   @override
-  String get businessName => 'Название бизнеса *';
+  String get businessName => 'Название компании *';
 
   @override
   String get confirmPassword => 'Подтвердите пароль';
@@ -194,7 +194,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get enterFirstName => 'Введите ваше имя';
 
   @override
-  String get enterBusinessName => 'Введите название бизнеса';
+  String get enterBusinessName => 'Введите название компании';
 
   @override
   String get enterPassword => 'Введите пароль';
@@ -260,7 +260,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get individual => 'Частное лицо';
 
   @override
-  String get business => 'Бизнес';
+  String get business => 'Компания';
 
   @override
   String get selectAccountType => 'Пожалуйста, выберите тип аккаунта';
@@ -270,7 +270,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get onboardingDescription0 =>
-      'Здесь вы найдете богатое разнообразие мест: рестораны, развлечения, услуги и бизнесы для русской общины в Шанхае.';
+      'Здесь вы найдете богатое разнообразие мест: рестораны, развлечения, услуги и компании для русской общины в Шанхае.';
 
   @override
   String get onboardingTitle1 => 'Сохраняйте любимые \nместа';
@@ -381,6 +381,13 @@ class AppLocalizationsRu extends AppLocalizations {
   String get verificationCodeSentTitle => 'Код подтверждения отправлен!';
 
   @override
+  String get verificationCodeEmailMessage =>
+      'Пожалуйста, проверьте свою почту и введите 6-значный код ниже:';
+
+  @override
+  String get verificationCodePhoneMessage => 'Введите 6-значный код ниже:';
+
+  @override
   String checkEmailForCode(String email) {
     return 'Пожалуйста, проверьте вашу электронную почту $email для получения 6-значного кода подтверждения.';
   }
@@ -433,13 +440,13 @@ class AppLocalizationsRu extends AppLocalizations {
       'Эти файлы cookie устанавливаются рядом сервисов социальных сетей, которые мы добавили на сайт, чтобы вы могли делиться нашим контентом с друзьями и сетями.';
 
   @override
-  String get myBusinesses => 'Мои бизнесы';
+  String get myBusinesses => 'Мои компании';
 
   @override
-  String get myBusiness => 'Мой бизнес';
+  String get myBusiness => 'Моя компания';
 
   @override
-  String get businessAccount => 'Бизнес аккаунт';
+  String get businessAccount => 'Аккаунт компании';
 
   @override
   String get visits => 'Посещения';
@@ -466,6 +473,9 @@ class AppLocalizationsRu extends AppLocalizations {
   String get category => 'Категория';
 
   @override
+  String get selectCategory => 'Выберите категорию';
+
+  @override
   String get allLocations => 'Все местоположения';
 
   @override
@@ -490,25 +500,25 @@ class AppLocalizationsRu extends AppLocalizations {
   String get filters => 'Фильтры';
 
   @override
-  String get myPublishedBusinesses => 'Мои опубликованные бизнесы';
+  String get myPublishedBusinesses => 'Мои опубликованные компании';
 
   @override
-  String get businessPublishedSuccessfully => 'Бизнес успешно опубликован!';
+  String get businessPublishedSuccessfully => 'Компания успешно опубликована!';
 
   @override
-  String get publishBusiness => 'Опубликовать бизнес';
+  String get publishBusiness => 'Опубликовать компанию';
 
   @override
-  String get businessInformation => 'Информация о бизнесе';
+  String get businessInformation => 'Информация о компании';
 
   @override
-  String get businessNameLabel => 'Название бизнеса *';
+  String get businessNameLabel => 'Название компании *';
 
   @override
-  String get enterBusinessNameHint => 'Введите название вашего бизнеса';
+  String get enterBusinessNameHint => 'Введите название вашей компании';
 
   @override
-  String get pleaseEnterBusinessName => 'Пожалуйста, введите название бизнеса';
+  String get pleaseEnterBusinessName => 'Пожалуйста, введите название компании';
 
   @override
   String get pleaseSelectCategory => 'Пожалуйста, выберите категорию';
@@ -517,7 +527,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get descriptionLabel => 'Описание *';
 
   @override
-  String get describeBusinessHint => 'Опишите ваш бизнес или услуги';
+  String get describeBusinessHint => 'Опишите вашу компанию или услуги';
 
   @override
   String get pleaseEnterDescription => 'Пожалуйста, введите описание';
@@ -529,7 +539,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get addressLabel => 'Адрес *';
 
   @override
-  String get enterAddressHint => 'Введите адрес вашего бизнеса';
+  String get enterAddressHint => 'Введите адрес вашей компании';
 
   @override
   String get pleaseEnterAddress => 'Пожалуйста, введите адрес';
@@ -568,13 +578,23 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get pleaseEnterBusinessNameSignup =>
-      'Пожалуйста, введите название бизнеса';
+      'Пожалуйста, введите название компании';
 
   @override
-  String get enterBusinessNameHintSignup => 'Введите название вашего бизнеса';
+  String get enterBusinessNameHintSignup => 'Введите название вашей компании';
 
   @override
   String get completeRegistration => 'Завершить регистрацию';
+
+  @override
+  String get completeBusinessSetupToGetStarted =>
+      'Завершите настройку компании, чтобы начать';
+
+  @override
+  String get completeLater => 'Позже';
+
+  @override
+  String get completeBusinessSetup => 'Настроить компанию';
 
   @override
   String get publish => 'Опубликовать';
@@ -589,7 +609,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get addToFavorites => 'Добавьте места в избранное';
 
   @override
-  String get noPublishedBusinesses => 'У вас пока нет опубликованных бизнесов';
+  String get noPublishedBusinesses => 'У вас пока нет опубликованных компаний';
 
   @override
   String get recommendedForYou => 'Рекомендовано для вас';
@@ -858,7 +878,7 @@ class AppLocalizationsRu extends AppLocalizations {
       'Не удалось выбрать изображение. Пожалуйста, попробуйте снова.';
 
   @override
-  String get businessLogo => 'Логотип бизнеса';
+  String get businessLogo => 'Логотип компании';
 
   @override
   String get invalidImageFormat => 'Пожалуйста, выберите файл JPG или PNG.';
@@ -1074,7 +1094,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get noMessagesUserDescription =>
-      'Начните разговор с бизнесом, чтобы увидеть сообщения здесь.';
+      'Начните разговор с компанией, чтобы увидеть сообщения здесь.';
 
   @override
   String get pleaseLogin => 'Пожалуйста, войдите, чтобы просмотреть сообщения';
@@ -1198,7 +1218,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get finalPrice => 'Итоговая цена';
 
   @override
-  String get businessNotes => 'Заметки бизнеса';
+  String get businessNotes => 'Заметки компании';
 
   @override
   String get customer => 'Клиент';
@@ -1231,7 +1251,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get bookService => 'Забронировать услугу';
 
   @override
-  String get noBusinessSelected => 'Бизнес не выбран';
+  String get noBusinessSelected => 'Компания не выбрана';
 
   @override
   String get offerAccepted => 'Предложение принято';

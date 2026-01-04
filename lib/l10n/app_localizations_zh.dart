@@ -372,6 +372,12 @@ class AppLocalizationsZh extends AppLocalizations {
   String get verificationCodeSentTitle => '验证码已发送！';
 
   @override
+  String get verificationCodeEmailMessage => '请检查您的收件箱并在下方输入6位验证码：';
+
+  @override
+  String get verificationCodePhoneMessage => '请在下方输入6位验证码：';
+
+  @override
   String checkEmailForCode(String email) {
     return '请检查您的电子邮件 $email 以获取6位验证码。';
   }
@@ -454,6 +460,9 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get category => '类别';
+
+  @override
+  String get selectCategory => '选择类别';
 
   @override
   String get allLocations => '所有位置';
@@ -562,6 +571,15 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get completeRegistration => '完成注册';
+
+  @override
+  String get completeBusinessSetupToGetStarted => '完成您的业务设置以开始';
+
+  @override
+  String get completeLater => '稍后';
+
+  @override
+  String get completeBusinessSetup => '设置业务';
 
   @override
   String get publish => '发布';

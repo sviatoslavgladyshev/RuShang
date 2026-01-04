@@ -8,11 +8,13 @@ import 'package:shop/l10n/app_localizations.dart';
 import 'package:shop/route/screen_export.dart';
 import 'package:shop/utils/account_type_manager.dart';
 import 'package:shop/services/user_service.dart';
+import 'package:shop/services/business_service.dart';
 import 'package:shop/screens/bookings/views/bookings_screen.dart';
 import 'package:shop/screens/b2b/views/b2b_offers_screen.dart';
 import 'package:shop/services/location_service.dart';
 import 'package:shop/components/location_picker.dart';
 import 'package:shop/utils/translation_service.dart';
+import 'package:shop/route/route_constants.dart';
 import 'account_screen.dart';
 
 import 'components/profile_card.dart';
@@ -140,9 +142,28 @@ class _ProfileScreenState extends State<ProfileScreen> {
     try {
       final userData = await UserService.getUserData();
       final user = FirebaseAuth.instance.currentUser;
+      final isBusiness = userData?['accountType'] == 'business' || AccountTypeManager.isBusiness();
+      
+      // For business accounts, fetch the business logo
+      String? businessLogoUrl;
+      if (isBusiness) {
+        final businessId = userData?['businessId'] as String?;
+        if (businessId != null) {
+          try {
+            final business = await BusinessService.getBusinessById(businessId);
+            businessLogoUrl = business?.image;
+          } catch (e) {
+            print('Error fetching business logo: $e');
+          }
+        }
+      }
       
       setState(() {
         _userData = userData;
+        // For business accounts, use business logo if available, otherwise use profileImageUrl
+        if (isBusiness && businessLogoUrl != null && businessLogoUrl!.isNotEmpty) {
+          _userData?['profileImageUrl'] = businessLogoUrl;
+        }
         _isLoading = false;
       });
     } catch (e) {
@@ -161,9 +182,12 @@ class _ProfileScreenState extends State<ProfileScreen> {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
     final user = FirebaseAuth.instance.currentUser;
-    final firstName = _userData?['firstName'] as String? ?? 'User';
-    final email = _userData?['email'] as String? ?? user?.email ?? 'user@example.com';
     final isBusiness = _userData?['accountType'] == 'business' || AccountTypeManager.isBusiness();
+    // For business accounts, use businessName; for individual, use firstName
+    final displayName = isBusiness 
+        ? (_userData?['businessName'] as String? ?? l10n.businessAccount)
+        : (_userData?['firstName'] as String? ?? 'User');
+    final email = _userData?['email'] as String? ?? user?.email ?? 'user@example.com';
     final profileImageUrl = _userData?['profileImageUrl'] as String? ?? '';
     
     return Scaffold(
@@ -172,7 +196,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
           : ListView(
               children: [
                 ProfileCard(
-                  name: isBusiness ? l10n.businessAccount : firstName,
+                  name: displayName,
                   email: email,
                   imageSrc: profileImageUrl,
                   proLableText: isBusiness ? l10n.business : "",
@@ -200,6 +224,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
           //   ),
           // ),
 
+          const SizedBox(height: defaultPadding * 1.5),
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: defaultPadding),
             child: Text(
@@ -220,6 +245,29 @@ class _ProfileScreenState extends State<ProfileScreen> {
               );
             },
           ),
+          // Show "Complete Business Setup" button if tutorial is not completed
+          if (AccountTypeManager.isBusiness() && 
+              (_userData?['tutorialCompleted'] as bool? ?? false) == false) ...[
+            const SizedBox(height: defaultPadding / 2),
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: defaultPadding),
+              child: SizedBox(
+                width: double.infinity,
+                child: ElevatedButton.icon(
+                  onPressed: () async {
+                    final result = await Navigator.pushNamed(context, businessSetupTutorialScreenRoute);
+                    // Refresh user data after returning from tutorial
+                    if (result == true || mounted) {
+                      _refreshUserData();
+                    }
+                  },
+                  icon: const Icon(Icons.business_center),
+                  label: Text(l10n.completeBusinessSetup),
+                ),
+              ),
+            ),
+            const SizedBox(height: defaultPadding / 2),
+          ],
           if (AccountTypeManager.isBusiness()) ...[
             ProfileMenuListTile(
               text: l10n.myBusinesses,

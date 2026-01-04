@@ -470,6 +470,8 @@ class _CustomCountryPickerState extends State<CustomCountryPicker> {
           bottom: defaultPadding * 0.75,
         ),
         decoration: BoxDecoration(
+          color: Theme.of(context).inputDecorationTheme.fillColor ?? 
+              Theme.of(context).colorScheme.surfaceContainerHighest.withOpacity(0.5),
           border: Border.all(
             color: Theme.of(context).dividerColor.withOpacity(0.3),
           ),
