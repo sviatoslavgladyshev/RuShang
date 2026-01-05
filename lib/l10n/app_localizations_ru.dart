@@ -51,7 +51,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get services => 'Услуги';
 
   @override
-  String get businesses => 'Компании';
+  String get businesses => 'Бизнесы';
 
   @override
   String get shops => 'Магазины';
@@ -182,7 +182,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get firstName => 'Имя';
 
   @override
-  String get businessName => 'Название компании *';
+  String get businessName => 'Название бизнеса *';
 
   @override
   String get confirmPassword => 'Подтвердите пароль';
@@ -194,7 +194,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get enterFirstName => 'Введите ваше имя';
 
   @override
-  String get enterBusinessName => 'Введите название компании';
+  String get enterBusinessName => 'Введите название бизнеса';
 
   @override
   String get enterPassword => 'Введите пароль';
@@ -260,7 +260,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get individual => 'Частное лицо';
 
   @override
-  String get business => 'Компания';
+  String get business => 'Бизнес';
 
   @override
   String get selectAccountType => 'Пожалуйста, выберите тип аккаунта';
@@ -270,7 +270,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get onboardingDescription0 =>
-      'Здесь вы найдете богатое разнообразие мест: рестораны, развлечения, услуги и компании для русской общины в Шанхае.';
+      'Здесь вы найдете богатое разнообразие мест: рестораны, развлечения, услуги и бизнесы для русской общины в Шанхае.';
 
   @override
   String get onboardingTitle1 => 'Сохраняйте любимые \nместа';
@@ -440,13 +440,13 @@ class AppLocalizationsRu extends AppLocalizations {
       'Эти файлы cookie устанавливаются рядом сервисов социальных сетей, которые мы добавили на сайт, чтобы вы могли делиться нашим контентом с друзьями и сетями.';
 
   @override
-  String get myBusinesses => 'Мои компании';
+  String get myBusinesses => 'Мои бизнесы';
 
   @override
-  String get myBusiness => 'Моя компания';
+  String get myBusiness => 'Мой бизнес';
 
   @override
-  String get businessAccount => 'Аккаунт компании';
+  String get businessAccount => 'Бизнес аккаунт';
 
   @override
   String get visits => 'Посещения';
@@ -473,7 +473,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get category => 'Категория';
 
   @override
-  String get selectCategory => 'Выберите категорию';
+  String get selectCategory => 'Выбрать категорию';
 
   @override
   String get allLocations => 'Все местоположения';
@@ -500,25 +500,25 @@ class AppLocalizationsRu extends AppLocalizations {
   String get filters => 'Фильтры';
 
   @override
-  String get myPublishedBusinesses => 'Мои опубликованные компании';
+  String get myPublishedBusinesses => 'Мои опубликованные бизнесы';
 
   @override
-  String get businessPublishedSuccessfully => 'Компания успешно опубликована!';
+  String get businessPublishedSuccessfully => 'Бизнес успешно опубликован!';
 
   @override
-  String get publishBusiness => 'Опубликовать компанию';
+  String get publishBusiness => 'Опубликовать бизнес';
 
   @override
-  String get businessInformation => 'Информация о компании';
+  String get businessInformation => 'Информация о бизнесе';
 
   @override
-  String get businessNameLabel => 'Название компании *';
+  String get businessNameLabel => 'Название бизнеса *';
 
   @override
-  String get enterBusinessNameHint => 'Введите название вашей компании';
+  String get enterBusinessNameHint => 'Введите название вашего бизнеса';
 
   @override
-  String get pleaseEnterBusinessName => 'Пожалуйста, введите название компании';
+  String get pleaseEnterBusinessName => 'Пожалуйста, введите название бизнеса';
 
   @override
   String get pleaseSelectCategory => 'Пожалуйста, выберите категорию';
@@ -527,7 +527,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get descriptionLabel => 'Описание *';
 
   @override
-  String get describeBusinessHint => 'Опишите вашу компанию или услуги';
+  String get describeBusinessHint => 'Опишите ваш бизнес или услуги';
 
   @override
   String get pleaseEnterDescription => 'Пожалуйста, введите описание';
@@ -539,7 +539,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get addressLabel => 'Адрес *';
 
   @override
-  String get enterAddressHint => 'Введите адрес вашей компании';
+  String get enterAddressHint => 'Введите адрес вашего бизнеса';
 
   @override
   String get pleaseEnterAddress => 'Пожалуйста, введите адрес';
@@ -578,23 +578,23 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get pleaseEnterBusinessNameSignup =>
-      'Пожалуйста, введите название компании';
+      'Пожалуйста, введите название бизнеса';
 
   @override
-  String get enterBusinessNameHintSignup => 'Введите название вашей компании';
+  String get enterBusinessNameHintSignup => 'Введите название вашего бизнеса';
 
   @override
   String get completeRegistration => 'Завершить регистрацию';
 
   @override
   String get completeBusinessSetupToGetStarted =>
-      'Завершите настройку компании, чтобы начать';
+      'Завершите настройку бизнеса, чтобы начать работу';
 
   @override
   String get completeLater => 'Позже';
 
   @override
-  String get completeBusinessSetup => 'Настроить компанию';
+  String get completeBusinessSetup => 'Настроить бизнес';
 
   @override
   String get publish => 'Опубликовать';
@@ -609,7 +609,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get addToFavorites => 'Добавьте места в избранное';
 
   @override
-  String get noPublishedBusinesses => 'У вас пока нет опубликованных компаний';
+  String get noPublishedBusinesses => 'У вас пока нет опубликованных бизнесов';
 
   @override
   String get recommendedForYou => 'Рекомендовано для вас';
@@ -878,7 +878,7 @@ class AppLocalizationsRu extends AppLocalizations {
       'Не удалось выбрать изображение. Пожалуйста, попробуйте снова.';
 
   @override
-  String get businessLogo => 'Логотип компании';
+  String get businessLogo => 'Логотип бизнеса';
 
   @override
   String get invalidImageFormat => 'Пожалуйста, выберите файл JPG или PNG.';
@@ -1094,7 +1094,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get noMessagesUserDescription =>
-      'Начните разговор с компанией, чтобы увидеть сообщения здесь.';
+      'Начните разговор с бизнесом, чтобы увидеть сообщения здесь.';
 
   @override
   String get pleaseLogin => 'Пожалуйста, войдите, чтобы просмотреть сообщения';
@@ -1218,7 +1218,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get finalPrice => 'Итоговая цена';
 
   @override
-  String get businessNotes => 'Заметки компании';
+  String get businessNotes => 'Заметки бизнеса';
 
   @override
   String get customer => 'Клиент';
@@ -1251,7 +1251,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get bookService => 'Забронировать услугу';
 
   @override
-  String get noBusinessSelected => 'Компания не выбрана';
+  String get noBusinessSelected => 'Бизнес не выбран';
 
   @override
   String get offerAccepted => 'Предложение принято';
@@ -1360,4 +1360,42 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get retry => 'Повторить';
+
+  @override
+  String get pendingRequests => 'Запросы в ожидании';
+
+  @override
+  String get activeOffers => 'Активные предложения';
+
+  @override
+  String get totalRequests => 'Всего запросов';
+
+  @override
+  String get rating => 'Рейтинг';
+
+  @override
+  String get quickActions => 'Быстрые действия';
+
+  @override
+  String get serviceRequests => 'Запросы на услуги';
+
+  @override
+  String get userNotFound => 'Аккаунт с этим email не найден.';
+
+  @override
+  String get wrongPassword => 'Неверный пароль.';
+
+  @override
+  String get userDisabled => 'Этот аккаунт был отключен.';
+
+  @override
+  String get tooManyRequests =>
+      'Слишком много неудачных попыток. Пожалуйста, попробуйте позже.';
+
+  @override
+  String get signInFailed => 'Вход не выполнен. Пожалуйста, попробуйте снова.';
+
+  @override
+  String get phoneSignInNotSupported =>
+      'Вход по телефону требует проверки. Пожалуйста, используйте email.';
 }

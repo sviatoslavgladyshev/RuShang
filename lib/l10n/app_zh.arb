@@ -193,10 +193,6 @@
   "shanghai": "上海",
   "community": "社区",
   "category": "类别",
-  "selectCategory": "选择类别",
-  "@selectCategory": {
-    "description": "类别选择对话框的标题"
-  },
   "allCategories": "所有类别",
   "allLocations": "所有位置",
   "sortBy": "排序",
@@ -265,18 +261,6 @@
   "completeRegistration": "完成注册",
   "@completeRegistration": {
     "description": "完成企业注册的按钮文本"
-  },
-  "completeBusinessSetupToGetStarted": "完成您的业务设置以开始",
-  "@completeBusinessSetupToGetStarted": {
-    "description": "在业务设置教程屏幕上显示的消息"
-  },
-  "completeLater": "稍后",
-  "@completeLater": {
-    "description": "暂时跳过业务设置的按钮文本"
-  },
-  "completeBusinessSetup": "设置业务",
-  "@completeBusinessSetup": {
-    "description": "从个人资料完成业务设置的按钮文本"
   },
   "publish": "发布",
   "noRecommendations": "暂无推荐",
@@ -623,6 +607,30 @@
   "basedOnYourHistory": "根据您的历史",
   "similarBusinesses": "类似商家",
   "retry": "重试",
-  "noRecommendations": "暂无推荐"
+  "noRecommendations": "暂无推荐",
+  "userNotFound": "未找到此电子邮件的账户。",
+  "@userNotFound": {
+    "description": "找不到用户账户时的错误消息"
+  },
+  "wrongPassword": "密码不正确。",
+  "@wrongPassword": {
+    "description": "密码错误时的错误消息"
+  },
+  "userDisabled": "此账户已被禁用。",
+  "@userDisabled": {
+    "description": "用户账户被禁用时的错误消息"
+  },
+  "tooManyRequests": "失败尝试次数过多。请稍后再试。",
+  "@tooManyRequests": {
+    "description": "登录尝试过多时的错误消息"
+  },
+  "signInFailed": "登录失败。请重试。",
+  "@signInFailed": {
+    "description": "通用登录错误消息"
+  },
+  "phoneSignInNotSupported": "手机登录需要验证。请使用电子邮件。",
+  "@phoneSignInNotSupported": {
+    "description": "登录屏幕不支持手机登录时的消息"
+  }
 }
 

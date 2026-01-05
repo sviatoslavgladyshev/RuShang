@@ -1,6 +1,7 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:shop/models/product_model.dart';
+import 'package:shop/services/api_service.dart';
 
 class BusinessService {
   static final FirebaseFirestore _firestore = FirebaseFirestore.instance;
@@ -179,37 +180,12 @@ class BusinessService {
       if (website != null) body['website'] = website;
       if (image != null) body['image'] = image;
 
-      // Import ApiService dynamically to avoid circular dependency
-      final apiService = await _getApiService();
-      final response = await apiService.put('/businesses/$businessId', body: body);
+      final response = await ApiService.put('/businesses/$businessId', body: body);
       return response;
     } catch (e) {
       print('Error updating business: $e');
       return {'success': false, 'error': e.toString()};
     }
-  }
-
-  static Future<dynamic> _getApiService() async {
-    // Dynamic import to avoid circular dependency
-    return await Future(() {
-      // Import ApiService
-      final apiServiceModule = _ApiServiceModule();
-      return apiServiceModule;
-    });
-  }
-}
-
-// Helper class to access ApiService
-class _ApiServiceModule {
-  Future<Map<String, dynamic>> put(String endpoint, {Map<String, dynamic>? body}) async {
-    // Import ApiService here
-    final apiService = await _importApiService();
-    return apiService.put(endpoint, body: body);
-  }
-
-  Future<dynamic> _importApiService() async {
-    // This will be resolved at runtime
-    return null;
   }
 }
 

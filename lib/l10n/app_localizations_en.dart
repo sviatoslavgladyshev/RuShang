@@ -1353,4 +1353,42 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get retry => 'Retry';
+
+  @override
+  String get pendingRequests => 'Pending Requests';
+
+  @override
+  String get activeOffers => 'Active Offers';
+
+  @override
+  String get totalRequests => 'Total Requests';
+
+  @override
+  String get rating => 'Rating';
+
+  @override
+  String get quickActions => 'Quick Actions';
+
+  @override
+  String get serviceRequests => 'Service Requests';
+
+  @override
+  String get userNotFound => 'No account found with this email.';
+
+  @override
+  String get wrongPassword => 'Incorrect password.';
+
+  @override
+  String get userDisabled => 'This account has been disabled.';
+
+  @override
+  String get tooManyRequests =>
+      'Too many failed attempts. Please try again later.';
+
+  @override
+  String get signInFailed => 'Sign in failed. Please try again.';
+
+  @override
+  String get phoneSignInNotSupported =>
+      'Phone sign in requires verification. Please use email.';
 }

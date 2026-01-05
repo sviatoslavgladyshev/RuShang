@@ -239,8 +239,16 @@ class _ProfileScreenState extends State<ProfileScreen> {
             press: () {
               Navigator.push(
                 context,
-                MaterialPageRoute(
-                  builder: (_) => const AccountScreen(),
+                PageRouteBuilder(
+                  pageBuilder: (context, animation, secondaryAnimation) => const AccountScreen(),
+                  transitionsBuilder: (context, animation, secondaryAnimation, child) {
+                    return FadeTransition(
+                      opacity: animation,
+                      child: child,
+                    );
+                  },
+                  transitionDuration: const Duration(milliseconds: 200),
+                  reverseTransitionDuration: const Duration(milliseconds: 200),
                 ),
               );
             },
@@ -269,13 +277,6 @@ class _ProfileScreenState extends State<ProfileScreen> {
             const SizedBox(height: defaultPadding / 2),
           ],
           if (AccountTypeManager.isBusiness()) ...[
-            ProfileMenuListTile(
-              text: l10n.myBusinesses,
-              svgSrc: "assets/icons/Product.svg",
-              press: () {
-                Navigator.pushNamed(context, myBusinessesScreenRoute);
-              },
-            ),
             ProfileMenuListTile(
               text: l10n.myOffers,
               svgSrc: "assets/icons/Discount.svg",

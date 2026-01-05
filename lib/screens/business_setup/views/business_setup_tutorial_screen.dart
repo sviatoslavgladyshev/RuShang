@@ -6,6 +6,7 @@ import 'package:shop/constants.dart';
 import 'package:shop/l10n/app_localizations.dart';
 import 'package:shop/services/user_service.dart';
 import 'package:shop/services/auth_api_service.dart';
+import 'package:shop/services/business_service.dart';
 import 'package:shop/services/image_upload_service.dart';
 import 'package:shop/services/google_places_service.dart';
 import 'package:shop/screens/auth/views/components/custom_phone_input.dart';
@@ -52,11 +53,55 @@ class _BusinessSetupTutorialScreenState extends State<BusinessSetupTutorialScree
   Future<void> _loadExistingData() async {
     try {
       final userData = await UserService.getUserData();
-      final businessName = userData?['businessName'] as String? ?? '';
-      // Pre-fill any existing data if available
+      final businessId = userData?['businessId'] as String?;
+      
+      // Pre-fill profile image from user data
       setState(() {
         _businessImageUrl = userData?['profileImageUrl'] as String?;
       });
+      
+      // If business exists, load its data
+      if (businessId != null && businessId.isNotEmpty) {
+        final business = await BusinessService.getBusinessById(businessId);
+        if (business != null) {
+          setState(() {
+            _businessCategory = business.category;
+            if (business.address != null && business.address!.isNotEmpty) {
+              _businessAddressController.text = business.address!;
+            }
+            if (business.phone != null && business.phone!.isNotEmpty) {
+              // Parse phone number to extract country code and number
+              final phone = business.phone!;
+              if (phone.startsWith('+')) {
+                // Try to extract country code
+                for (int i = 1; i <= 4; i++) {
+                  if (phone.length > i) {
+                    final potentialCode = phone.substring(0, i + 1);
+                    // Simple check - you might want to improve this
+                    if (potentialCode == '+86') {
+                      _businessPhoneCountryCode = '+86';
+                      _businessPhoneCountry = Country(name: 'China', code: 'CN', dialCode: '+86');
+                      _businessPhoneController.text = phone.substring(i + 1);
+                      break;
+                    }
+                  }
+                }
+                if (_businessPhoneController.text.isEmpty) {
+                  _businessPhoneController.text = phone;
+                }
+              } else {
+                _businessPhoneController.text = phone;
+              }
+            }
+            if (business.website != null && business.website!.isNotEmpty) {
+              _businessWebsiteController.text = business.website!;
+            }
+            if (business.image != null && business.image!.isNotEmpty) {
+              _businessImageUrl = business.image;
+            }
+          });
+        }
+      }
     } catch (e) {
       print('Error loading existing data: $e');
     }
@@ -252,28 +297,65 @@ class _BusinessSetupTutorialScreenState extends State<BusinessSetupTutorialScree
         uploadedImageUrl = await ImageUploadService.uploadProfileImage(_selectedBusinessImage!);
       }
 
-      // Register business via API
-      final response = await AuthApiService.registerBusiness(
-        email: email,
-        firstName: businessName,
-        lastName: null,
-        phone: phone,
-        businessName: businessName,
-        businessCategory: _businessCategory!,
-        businessDescription: null,
-        businessAddress: _businessAddressController.text.isNotEmpty 
-            ? _businessAddressController.text 
-            : null,
-        businessPhone: _businessPhoneController.text.isNotEmpty 
-            ? (_businessPhoneCountryCode != null 
-                ? '$_businessPhoneCountryCode${PhoneFormatter.unformatPhoneNumber(_businessPhoneController.text)}'
-                : _businessPhoneController.text)
-            : null,
-        businessWebsite: _businessWebsiteController.text.isNotEmpty 
-            ? _businessWebsiteController.text 
-            : null,
-        businessImage: uploadedImageUrl,
-      );
+      final businessId = userData?['businessId'] as String?;
+      
+      Map<String, dynamic> response;
+      
+      // If business already exists, update it; otherwise register new
+      if (businessId != null && businessId.isNotEmpty) {
+        // Update existing business
+        response = await BusinessService.updateBusiness(
+          businessId: businessId,
+          category: _businessCategory!,
+          description: null,
+          address: _businessAddressController.text.isNotEmpty 
+              ? _businessAddressController.text 
+              : null,
+          phone: _businessPhoneController.text.isNotEmpty 
+              ? (_businessPhoneCountryCode != null 
+                  ? '$_businessPhoneCountryCode${PhoneFormatter.unformatPhoneNumber(_businessPhoneController.text)}'
+                  : _businessPhoneController.text)
+              : null,
+          website: _businessWebsiteController.text.isNotEmpty 
+              ? _businessWebsiteController.text 
+              : null,
+          image: uploadedImageUrl,
+        );
+        
+        // Also update tutorialCompleted flag
+        if (response['success'] == true) {
+          await UserService.saveUserData(
+            firstName: businessName,
+            language: Localizations.localeOf(context).languageCode,
+            additionalData: {
+              'tutorialCompleted': true,
+            },
+          );
+        }
+      } else {
+        // Register new business via API
+        response = await AuthApiService.registerBusiness(
+          email: email,
+          firstName: businessName,
+          lastName: null,
+          phone: phone,
+          businessName: businessName,
+          businessCategory: _businessCategory!,
+          businessDescription: null,
+          businessAddress: _businessAddressController.text.isNotEmpty 
+              ? _businessAddressController.text 
+              : null,
+          businessPhone: _businessPhoneController.text.isNotEmpty 
+              ? (_businessPhoneCountryCode != null 
+                  ? '$_businessPhoneCountryCode${PhoneFormatter.unformatPhoneNumber(_businessPhoneController.text)}'
+                  : _businessPhoneController.text)
+              : null,
+          businessWebsite: _businessWebsiteController.text.isNotEmpty 
+              ? _businessWebsiteController.text 
+              : null,
+          businessImage: uploadedImageUrl,
+        );
+      }
 
       if (mounted) {
         setState(() {

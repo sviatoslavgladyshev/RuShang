@@ -462,7 +462,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get category => '类别';
 
   @override
-  String get selectCategory => '选择类别';
+  String get selectCategory => 'Выбрать категорию';
 
   @override
   String get allLocations => '所有位置';
@@ -573,13 +573,14 @@ class AppLocalizationsZh extends AppLocalizations {
   String get completeRegistration => '完成注册';
 
   @override
-  String get completeBusinessSetupToGetStarted => '完成您的业务设置以开始';
+  String get completeBusinessSetupToGetStarted =>
+      'Завершите настройку бизнеса, чтобы начать работу';
 
   @override
-  String get completeLater => '稍后';
+  String get completeLater => 'Позже';
 
   @override
-  String get completeBusinessSetup => '设置业务';
+  String get completeBusinessSetup => 'Настроить бизнес';
 
   @override
   String get publish => '发布';
@@ -1320,4 +1321,40 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get retry => '重试';
+
+  @override
+  String get pendingRequests => 'Запросы в ожидании';
+
+  @override
+  String get activeOffers => '活动优惠';
+
+  @override
+  String get totalRequests => 'Всего запросов';
+
+  @override
+  String get rating => 'Рейтинг';
+
+  @override
+  String get quickActions => 'Быстрые действия';
+
+  @override
+  String get serviceRequests => 'Запросы на услуги';
+
+  @override
+  String get userNotFound => '未找到此电子邮件的账户。';
+
+  @override
+  String get wrongPassword => '密码不正确。';
+
+  @override
+  String get userDisabled => '此账户已被禁用。';
+
+  @override
+  String get tooManyRequests => '失败尝试次数过多。请稍后再试。';
+
+  @override
+  String get signInFailed => '登录失败。请重试。';
+
+  @override
+  String get phoneSignInNotSupported => '手机登录需要验证。请使用电子邮件。';
 }

@@ -208,7 +208,11 @@ class _OnBordingScreenState extends State<OnBordingScreen> {
                   ),
                   TextButton(
                     onPressed: () {
-                      Navigator.pushNamed(context, signUpScreenRoute);
+                      Future.microtask(() {
+                        if (mounted) {
+                          Navigator.pushNamed(context, signUpScreenRoute);
+                        }
+                      });
                     },
                     child: Text(
                       AppLocalizations.of(context)!.skip,
@@ -261,7 +265,11 @@ class _OnBordingScreenState extends State<OnBordingScreen> {
                             _pageIndex++;
                           });
                         } else {
-                          Navigator.pushNamed(context, signUpScreenRoute);
+                          Future.microtask(() {
+                            if (mounted) {
+                              Navigator.pushNamed(context, signUpScreenRoute);
+                            }
+                          });
                         }
                       },
                       style: ElevatedButton.styleFrom(

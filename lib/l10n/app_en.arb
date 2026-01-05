@@ -585,6 +585,36 @@
   "basedOnYourHistory": "Based on your history",
   "similarBusinesses": "Similar Businesses",
   "retry": "Retry",
-  "noRecommendations": "No recommendations available"
+  "noRecommendations": "No recommendations available",
+  "pendingRequests": "Pending Requests",
+  "activeOffers": "Active Offers",
+  "totalRequests": "Total Requests",
+  "rating": "Rating",
+  "quickActions": "Quick Actions",
+  "serviceRequests": "Service Requests",
+  "userNotFound": "No account found with this email.",
+  "@userNotFound": {
+    "description": "Error message when user account is not found"
+  },
+  "wrongPassword": "Incorrect password.",
+  "@wrongPassword": {
+    "description": "Error message when password is incorrect"
+  },
+  "userDisabled": "This account has been disabled.",
+  "@userDisabled": {
+    "description": "Error message when user account is disabled"
+  },
+  "tooManyRequests": "Too many failed attempts. Please try again later.",
+  "@tooManyRequests": {
+    "description": "Error message when too many login attempts"
+  },
+  "signInFailed": "Sign in failed. Please try again.",
+  "@signInFailed": {
+    "description": "Generic sign in error message"
+  },
+  "phoneSignInNotSupported": "Phone sign in requires verification. Please use email.",
+  "@phoneSignInNotSupported": {
+    "description": "Message when phone sign in is not supported in login screen"
+  }
 }
 

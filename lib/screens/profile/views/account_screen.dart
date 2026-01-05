@@ -22,13 +22,58 @@ class _AccountScreenState extends State<AccountScreen> {
   BusinessModel? _businessData;
   bool _isLoading = true;
 
+  // Static cache for account data
+  static Map<String, dynamic>? _cachedUserData;
+  static BusinessModel? _cachedBusinessData;
+  static DateTime? _cacheTimestamp;
+  static const Duration _cacheExpiry = Duration(minutes: 5);
+
   @override
   void initState() {
     super.initState();
+    // Check cache first before showing loading
+    if (_cachedUserData != null && _cacheTimestamp != null) {
+      final cacheAge = DateTime.now().difference(_cacheTimestamp!);
+      if (cacheAge < _cacheExpiry) {
+        // Use cached data immediately without loading state
+        _userData = Map<String, dynamic>.from(_cachedUserData!);
+        _businessData = _cachedBusinessData;
+        _isLoading = false;
+        // Load fresh data silently in background
+        _loadUserData(forceRefresh: true, silent: true);
+        return;
+      }
+    }
+    // No cache or expired, load fresh data
     _loadUserData();
   }
 
-  Future<void> _loadUserData() async {
+  /// Clear the cache (call this when data is updated)
+  static void clearCache() {
+    _cachedUserData = null;
+    _cachedBusinessData = null;
+    _cacheTimestamp = null;
+  }
+
+  Future<void> _loadUserData({bool forceRefresh = false, bool silent = false}) async {
+    // Check cache first if not forcing refresh
+    if (!forceRefresh && _cachedUserData != null && _cacheTimestamp != null) {
+      final cacheAge = DateTime.now().difference(_cacheTimestamp!);
+      if (cacheAge < _cacheExpiry) {
+        // Use cached data immediately
+        if (!silent && mounted) {
+          setState(() {
+            _userData = Map<String, dynamic>.from(_cachedUserData!);
+            _businessData = _cachedBusinessData;
+            _isLoading = false;
+          });
+        }
+        // Don't refresh in background - cache is still valid
+        return;
+      }
+    }
+
+    // Load fresh data
     try {
       final userData = await UserService.getUserData();
       final isBusiness = userData?['accountType'] == 'business' || AccountTypeManager.isBusiness();
@@ -51,21 +96,66 @@ class _AccountScreenState extends State<AccountScreen> {
         }
       }
       
-      setState(() {
-        _userData = userData;
-        _businessData = businessData;
-        // For business accounts, use business logo if available, otherwise use profileImageUrl
-        if (isBusiness && businessLogoUrl != null && businessLogoUrl!.isNotEmpty) {
-          _userData?['profileImageUrl'] = businessLogoUrl;
+      // Check if data actually changed
+      final newUserData = userData != null ? Map<String, dynamic>.from(userData) : null;
+      if (isBusiness && businessLogoUrl != null && businessLogoUrl!.isNotEmpty) {
+        newUserData?['profileImageUrl'] = businessLogoUrl;
+      }
+      
+      final dataChanged = !_isDataEqual(_cachedUserData, newUserData) || 
+                          !_isBusinessDataEqual(_cachedBusinessData, businessData);
+      
+      // Update cache
+      _cachedUserData = newUserData;
+      _cachedBusinessData = businessData;
+      _cacheTimestamp = DateTime.now();
+
+      // Only update UI if data changed or not silent
+      if (mounted && (!silent || dataChanged)) {
+        setState(() {
+          _userData = _cachedUserData != null ? Map<String, dynamic>.from(_cachedUserData!) : null;
+          _businessData = _cachedBusinessData;
+          _isLoading = false;
+        });
+      } else if (mounted && silent && !dataChanged) {
+        // Data didn't change, just update loading state if needed
+        if (_isLoading) {
+          setState(() {
+            _isLoading = false;
+          });
         }
-        _isLoading = false;
-      });
+      }
     } catch (e) {
       print('Error loading user data: $e');
-      setState(() {
-        _isLoading = false;
-      });
+      if (mounted && !silent) {
+        setState(() {
+          _isLoading = false;
+        });
+      }
     }
+  }
+
+  bool _isDataEqual(Map<String, dynamic>? a, Map<String, dynamic>? b) {
+    if (a == null && b == null) return true;
+    if (a == null || b == null) return false;
+    if (a.length != b.length) return false;
+    for (final key in a.keys) {
+      if (a[key] != b[key]) return false;
+    }
+    return true;
+  }
+
+  bool _isBusinessDataEqual(BusinessModel? a, BusinessModel? b) {
+    if (a == null && b == null) return true;
+    if (a == null || b == null) return false;
+    return a.id == b.id && 
+           a.title == b.title &&
+           a.category == b.category &&
+           a.address == b.address &&
+           a.phone == b.phone &&
+           a.website == b.website &&
+           a.description == b.description &&
+           a.image == b.image;
   }
 
   @override
@@ -83,183 +173,252 @@ class _AccountScreenState extends State<AccountScreen> {
     final profileImageUrl = _userData?['profileImageUrl'] as String?;
 
     return Scaffold(
-      appBar: AppBar(
-        title: Text(l10n.account),
-      ),
+      backgroundColor: Theme.of(context).scaffoldBackgroundColor,
       body: _isLoading
-          ? const Center(child: CircularProgressIndicator())
-          : SingleChildScrollView(
-              padding: const EdgeInsets.all(defaultPadding),
-              child: Column(
-                children: [
-                  // Profile Image
-                  Center(
-                    child: Stack(
-                      children: [
-                        CircleAvatar(
-                          radius: 60,
-                          backgroundColor: Theme.of(context).dividerColor,
-                          child: profileImageUrl != null && profileImageUrl.isNotEmpty
-                              ? ClipOval(
-                                  child: CachedNetworkImage(
-                                    imageUrl: profileImageUrl,
-                                    fit: BoxFit.cover,
-                                    width: 120,
-                                    height: 120,
-                                    placeholder: (context, url) => Center(
-                                      child: CircularProgressIndicator(
-                                        strokeWidth: 2,
-                                        color: Theme.of(context).colorScheme.primary,
-                                      ),
-                                    ),
-                                    errorWidget: (context, url, error) => Icon(
-                                      Icons.person,
-                                      size: 60,
-                                      color: Theme.of(context).textTheme.bodySmall?.color,
-                                    ),
-                                  ),
-                                )
-                              : Icon(
-                                  Icons.person,
-                                  size: 60,
-                                  color: Theme.of(context).textTheme.bodySmall?.color,
-                                ),
-                        ),
-                        Positioned(
-                          bottom: 0,
-                          right: 0,
-                          child: CircleAvatar(
-                            radius: 20,
-                            backgroundColor: primaryColor,
-                            child: IconButton(
-                              icon: const Icon(Icons.camera_alt, color: whiteColor, size: 20),
-                              onPressed: () async {
-                                final result = await Navigator.pushNamed(context, userInfoScreenRoute);
-                                if (result == true && mounted) {
-                                  _loadUserData();
-                                }
-                              },
-                            ),
+          ? Center(
+              child: Container(
+                width: 50,
+                height: 50,
+                child: CircularProgressIndicator(
+                  strokeWidth: 3,
+                  valueColor: AlwaysStoppedAnimation<Color>(
+                    Theme.of(context).colorScheme.primary,
+                  ),
+                ),
+              ),
+            )
+          : Column(
+              children: [
+                // Custom Header
+                Container(
+                  padding: EdgeInsets.only(
+                    top: MediaQuery.of(context).padding.top + defaultPadding / 2,
+                    bottom: defaultPadding,
+                    left: defaultPadding,
+                    right: defaultPadding,
+                  ),
+                  decoration: BoxDecoration(
+                    color: Theme.of(context).scaffoldBackgroundColor,
+                  ),
+                  child: Row(
+                    children: [
+                      GestureDetector(
+                        onTap: () => Navigator.pop(context),
+                        child: Container(
+                          width: 40,
+                          height: 40,
+                          decoration: BoxDecoration(
+                            color: Theme.of(context).dividerColor.withOpacity(0.1),
+                            borderRadius: BorderRadius.circular(defaultBorderRadious),
+                          ),
+                          child: Icon(
+                            Icons.arrow_back_ios_new,
+                            size: 18,
+                            color: Theme.of(context).textTheme.bodyLarge?.color,
                           ),
                         ),
-                      ],
-                    ),
+                      ),
+                      const SizedBox(width: defaultPadding),
+                      Text(
+                        l10n.account,
+                        style: Theme.of(context).textTheme.titleLarge?.copyWith(
+                              fontWeight: FontWeight.w600,
+                            ),
+                      ),
+                    ],
                   ),
-                  const SizedBox(height: defaultPadding * 2),
-
-                  // Account Information
-                  Card(
+                ),
+                Expanded(
+                  child: SingleChildScrollView(
                     child: Padding(
                       padding: const EdgeInsets.all(defaultPadding),
                       child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          Text(
-                            l10n.accountInformation,
-                            style: Theme.of(context).textTheme.titleMedium,
-                          ),
-                          const SizedBox(height: defaultPadding),
-                          _InfoRow(
-                            icon: Icons.person_outline,
-                            label: isBusiness ? l10n.businessName : l10n.fullName,
-                            value: displayName,
-                          ),
-                          const SizedBox(height: defaultPadding / 2),
-                          _InfoRow(
-                            icon: Icons.email_outlined,
-                            label: l10n.emailAddress,
-                            value: email,
-                          ),
-                          if (phone.isNotEmpty) ...[
-                            const SizedBox(height: defaultPadding / 2),
-                            _InfoRow(
-                              icon: Icons.phone_outlined,
-                              label: l10n.phoneNumber,
-                              value: phone,
+                          // Profile Image
+                          Center(
+                            child: Stack(
+                              children: [
+                                CircleAvatar(
+                                  radius: 60,
+                                  backgroundColor: Theme.of(context).dividerColor,
+                                  child: profileImageUrl != null && profileImageUrl.isNotEmpty
+                                      ? ClipOval(
+                                          child: CachedNetworkImage(
+                                            imageUrl: profileImageUrl,
+                                            fit: BoxFit.cover,
+                                            width: 120,
+                                            height: 120,
+                                            placeholder: (context, url) => Center(
+                                              child: CircularProgressIndicator(
+                                                strokeWidth: 2,
+                                                color: Theme.of(context).colorScheme.primary,
+                                              ),
+                                            ),
+                                            errorWidget: (context, url, error) => Icon(
+                                              Icons.person,
+                                              size: 60,
+                                              color: Theme.of(context).textTheme.bodySmall?.color,
+                                            ),
+                                          ),
+                                        )
+                                      : Icon(
+                                          Icons.person,
+                                          size: 60,
+                                          color: Theme.of(context).textTheme.bodySmall?.color,
+                                        ),
+                                ),
+                                Positioned(
+                                  bottom: 0,
+                                  right: 0,
+                                  child: CircleAvatar(
+                                    radius: 20,
+                                    backgroundColor: primaryColor,
+                                    child: IconButton(
+                                      icon: const Icon(Icons.camera_alt, color: whiteColor, size: 20),
+                                      onPressed: () async {
+                                        final result = await Navigator.pushNamed(context, userInfoScreenRoute);
+                                        if (result == true && mounted) {
+                                          clearCache(); // Clear cache when data is updated
+                                          _loadUserData(forceRefresh: true);
+                                        }
+                                      },
+                                    ),
+                                  ),
+                                ),
+                              ],
                             ),
-                          ],
+                          ),
+                          const SizedBox(height: defaultPadding * 2),
+
+                          // Account Information (combined with Business Information for business accounts)
+                          Container(
+                            width: double.infinity,
+                            padding: const EdgeInsets.all(defaultPadding),
+                            decoration: BoxDecoration(
+                              color: Theme.of(context).textTheme.bodyLarge!.color!.withOpacity(0.035),
+                              borderRadius: BorderRadius.circular(defaultBorderRadious),
+                            ),
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Text(
+                                  isBusiness 
+                                      ? (l10n.businessInformation ?? 'Business Information')
+                                      : l10n.accountInformation,
+                                  style: Theme.of(context).textTheme.titleMedium,
+                                ),
+                                const SizedBox(height: defaultPadding),
+                                // Account Information
+                                _InfoRow(
+                                  icon: Icons.person_outline,
+                                  label: isBusiness ? l10n.businessName : l10n.fullName,
+                                  value: displayName,
+                                ),
+                                const SizedBox(height: defaultPadding / 2),
+                                _InfoRow(
+                                  icon: Icons.email_outlined,
+                                  label: l10n.emailAddress,
+                                  value: email,
+                                ),
+                                if (phone.isNotEmpty) ...[
+                                  const SizedBox(height: defaultPadding / 2),
+                                  _InfoRow(
+                                    icon: Icons.phone_outlined,
+                                    label: l10n.phoneNumber,
+                                    value: phone,
+                                  ),
+                                ],
+                                // Business Information (only for business accounts)
+                                if (isBusiness && _businessData != null) ...[
+                                  const SizedBox(height: defaultPadding / 2),
+                                  if (_businessData?.category != null && _businessData!.category.isNotEmpty) ...[
+                                    _InfoRow(
+                                      icon: Icons.category_outlined,
+                                      label: l10n.category ?? 'Category',
+                                      value: _businessData!.category,
+                                    ),
+                                    const SizedBox(height: defaultPadding / 2),
+                                  ],
+                                  if (_businessData?.address != null && _businessData!.address!.isNotEmpty) ...[
+                                    _InfoRow(
+                                      icon: Icons.location_on_outlined,
+                                      label: l10n.addressLabel ?? 'Address',
+                                      value: _businessData!.address!,
+                                    ),
+                                    const SizedBox(height: defaultPadding / 2),
+                                  ],
+                                  if (_businessData?.phone != null && _businessData!.phone!.isNotEmpty) ...[
+                                    _InfoRow(
+                                      icon: Icons.phone_outlined,
+                                      label: l10n.phoneNumber,
+                                      value: _businessData!.phone!,
+                                    ),
+                                    const SizedBox(height: defaultPadding / 2),
+                                  ],
+                                  if (_businessData?.website != null && _businessData!.website!.isNotEmpty) ...[
+                                    _InfoRow(
+                                      icon: Icons.language_outlined,
+                                      label: l10n.websiteLabel ?? 'Website',
+                                      value: _businessData!.website!,
+                                    ),
+                                    const SizedBox(height: defaultPadding / 2),
+                                  ],
+                                  if (_businessData?.description != null && _businessData!.description.isNotEmpty) ...[
+                                    _InfoRow(
+                                      icon: Icons.description_outlined,
+                                      label: l10n.description ?? 'Description',
+                                      value: _businessData!.description,
+                                    ),
+                                  ],
+                                ],
+                              ],
+                            ),
+                          ),
+                          
+                          const SizedBox(height: defaultPadding),
+                          
+                          // Edit Profile Button
+                          GestureDetector(
+                            onTap: () async {
+                              final result = await Navigator.pushNamed(context, userInfoScreenRoute);
+                              if (result == true && mounted) {
+                                clearCache(); // Clear cache when data is updated
+                                _loadUserData(forceRefresh: true);
+                              }
+                            },
+                            child: Container(
+                              width: double.infinity,
+                              padding: const EdgeInsets.symmetric(vertical: defaultPadding),
+                              decoration: BoxDecoration(
+                                color: primaryColor,
+                                borderRadius: BorderRadius.circular(defaultBorderRadious),
+                              ),
+                              child: Row(
+                                mainAxisAlignment: MainAxisAlignment.center,
+                                children: [
+                                  Icon(
+                                    Icons.edit,
+                                    color: whiteColor,
+                                    size: 20,
+                                  ),
+                                  const SizedBox(width: defaultPadding / 2),
+                                  Text(
+                                    l10n.editProfile,
+                                    style: Theme.of(context).textTheme.bodyLarge?.copyWith(
+                                          color: whiteColor,
+                                          fontWeight: FontWeight.w600,
+                                        ),
+                                  ),
+                                ],
+                              ),
+                            ),
+                          ),
                         ],
                       ),
                     ),
                   ),
-                  
-                  // Business Information (only for business accounts)
-                  if (isBusiness && _businessData != null) ...[
-                    const SizedBox(height: defaultPadding),
-                    Card(
-                      child: Padding(
-                        padding: const EdgeInsets.all(defaultPadding),
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Text(
-                              l10n.businessInformation ?? 'Business Information',
-                              style: Theme.of(context).textTheme.titleMedium,
-                            ),
-                            const SizedBox(height: defaultPadding),
-                            if (_businessData?.category != null && _businessData!.category.isNotEmpty) ...[
-                              _InfoRow(
-                                icon: Icons.category_outlined,
-                                label: l10n.category ?? 'Category',
-                                value: _businessData!.category,
-                              ),
-                              const SizedBox(height: defaultPadding / 2),
-                            ],
-                            if (_businessData?.address != null && _businessData!.address!.isNotEmpty) ...[
-                              _InfoRow(
-                                icon: Icons.location_on_outlined,
-                                label: l10n.addressLabel ?? 'Address',
-                                value: _businessData!.address!,
-                              ),
-                              const SizedBox(height: defaultPadding / 2),
-                            ],
-                            if (_businessData?.phone != null && _businessData!.phone!.isNotEmpty) ...[
-                              _InfoRow(
-                                icon: Icons.phone_outlined,
-                                label: l10n.phoneNumber,
-                                value: _businessData!.phone!,
-                              ),
-                              const SizedBox(height: defaultPadding / 2),
-                            ],
-                            if (_businessData?.website != null && _businessData!.website!.isNotEmpty) ...[
-                              _InfoRow(
-                                icon: Icons.language_outlined,
-                                label: l10n.websiteLabel ?? 'Website',
-                                value: _businessData!.website!,
-                              ),
-                              const SizedBox(height: defaultPadding / 2),
-                            ],
-                            if (_businessData?.description != null && _businessData!.description.isNotEmpty) ...[
-                              _InfoRow(
-                                icon: Icons.description_outlined,
-                                label: l10n.description ?? 'Description',
-                                value: _businessData!.description,
-                              ),
-                            ],
-                          ],
-                        ),
-                      ),
-                    ),
-                  ],
-                  
-                  const SizedBox(height: defaultPadding),
-                  
-                  // Edit Profile Button
-                  SizedBox(
-                    width: double.infinity,
-                    child: ElevatedButton.icon(
-                      onPressed: () async {
-                        final result = await Navigator.pushNamed(context, userInfoScreenRoute);
-                        if (result == true && mounted) {
-                          _loadUserData();
-                        }
-                      },
-                      icon: const Icon(Icons.edit),
-                      label: Text(l10n.editProfile),
-                    ),
-                  ),
-                ],
-              ),
+                ),
+              ],
             ),
     );
   }
@@ -276,6 +435,11 @@ class _InfoRow extends StatelessWidget {
     required this.value,
   });
 
+  /// Remove asterisks and "(optional)" from labels since this is a read-only display screen
+  String _cleanLabel(String label) {
+    return label.replaceAll(' *', '').replaceAll(RegExp(r'\s*\(optional\)', caseSensitive: false), '').trim();
+  }
+
   @override
   Widget build(BuildContext context) {
     return Row(
@@ -288,7 +452,7 @@ class _InfoRow extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(
-                label,
+                _cleanLabel(label),
                 style: Theme.of(context).textTheme.bodySmall,
               ),
               const SizedBox(height: 2),

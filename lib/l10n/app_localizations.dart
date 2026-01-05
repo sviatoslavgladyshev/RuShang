@@ -187,7 +187,7 @@ abstract class AppLocalizations {
   /// No description provided for @businesses.
   ///
   /// In ru, this message translates to:
-  /// **'Компании'**
+  /// **'Бизнесы'**
   String get businesses;
 
   /// No description provided for @shops.
@@ -442,10 +442,10 @@ abstract class AppLocalizations {
   /// **'Имя'**
   String get firstName;
 
-  /// Метка поля названия компании при регистрации
+  /// Метка поля названия бизнеса при регистрации
   ///
   /// In ru, this message translates to:
-  /// **'Название компании *'**
+  /// **'Название бизнеса *'**
   String get businessName;
 
   /// No description provided for @confirmPassword.
@@ -469,7 +469,7 @@ abstract class AppLocalizations {
   /// No description provided for @enterBusinessName.
   ///
   /// In ru, this message translates to:
-  /// **'Введите название компании'**
+  /// **'Введите название бизнеса'**
   String get enterBusinessName;
 
   /// No description provided for @enterPassword.
@@ -589,7 +589,7 @@ abstract class AppLocalizations {
   /// No description provided for @business.
   ///
   /// In ru, this message translates to:
-  /// **'Компания'**
+  /// **'Бизнес'**
   String get business;
 
   /// No description provided for @selectAccountType.
@@ -607,7 +607,7 @@ abstract class AppLocalizations {
   /// No description provided for @onboardingDescription0.
   ///
   /// In ru, this message translates to:
-  /// **'Здесь вы найдете богатое разнообразие мест: рестораны, развлечения, услуги и компании для русской общины в Шанхае.'**
+  /// **'Здесь вы найдете богатое разнообразие мест: рестораны, развлечения, услуги и бизнесы для русской общины в Шанхае.'**
   String get onboardingDescription0;
 
   /// No description provided for @onboardingTitle1.
@@ -919,19 +919,19 @@ abstract class AppLocalizations {
   /// No description provided for @myBusinesses.
   ///
   /// In ru, this message translates to:
-  /// **'Мои компании'**
+  /// **'Мои бизнесы'**
   String get myBusinesses;
 
   /// No description provided for @myBusiness.
   ///
   /// In ru, this message translates to:
-  /// **'Моя компания'**
+  /// **'Мой бизнес'**
   String get myBusiness;
 
   /// No description provided for @businessAccount.
   ///
   /// In ru, this message translates to:
-  /// **'Аккаунт компании'**
+  /// **'Бизнес аккаунт'**
   String get businessAccount;
 
   /// No description provided for @visits.
@@ -985,7 +985,7 @@ abstract class AppLocalizations {
   /// Заголовок диалога выбора категории
   ///
   /// In ru, this message translates to:
-  /// **'Выберите категорию'**
+  /// **'Выбрать категорию'**
   String get selectCategory;
 
   /// No description provided for @allLocations.
@@ -1039,43 +1039,43 @@ abstract class AppLocalizations {
   /// No description provided for @myPublishedBusinesses.
   ///
   /// In ru, this message translates to:
-  /// **'Мои опубликованные компании'**
+  /// **'Мои опубликованные бизнесы'**
   String get myPublishedBusinesses;
 
   /// No description provided for @businessPublishedSuccessfully.
   ///
   /// In ru, this message translates to:
-  /// **'Компания успешно опубликована!'**
+  /// **'Бизнес успешно опубликован!'**
   String get businessPublishedSuccessfully;
 
   /// No description provided for @publishBusiness.
   ///
   /// In ru, this message translates to:
-  /// **'Опубликовать компанию'**
+  /// **'Опубликовать бизнес'**
   String get publishBusiness;
 
-  /// Заголовок раздела информации о компании при регистрации
+  /// Заголовок раздела информации о бизнесе при регистрации
   ///
   /// In ru, this message translates to:
-  /// **'Информация о компании'**
+  /// **'Информация о бизнесе'**
   String get businessInformation;
 
   /// No description provided for @businessNameLabel.
   ///
   /// In ru, this message translates to:
-  /// **'Название компании *'**
+  /// **'Название бизнеса *'**
   String get businessNameLabel;
 
   /// No description provided for @enterBusinessNameHint.
   ///
   /// In ru, this message translates to:
-  /// **'Введите название вашей компании'**
+  /// **'Введите название вашего бизнеса'**
   String get enterBusinessNameHint;
 
   /// No description provided for @pleaseEnterBusinessName.
   ///
   /// In ru, this message translates to:
-  /// **'Пожалуйста, введите название компании'**
+  /// **'Пожалуйста, введите название бизнеса'**
   String get pleaseEnterBusinessName;
 
   /// No description provided for @pleaseSelectCategory.
@@ -1093,7 +1093,7 @@ abstract class AppLocalizations {
   /// No description provided for @describeBusinessHint.
   ///
   /// In ru, this message translates to:
-  /// **'Опишите вашу компанию или услуги'**
+  /// **'Опишите ваш бизнес или услуги'**
   String get describeBusinessHint;
 
   /// No description provided for @pleaseEnterDescription.
@@ -1117,7 +1117,7 @@ abstract class AppLocalizations {
   /// No description provided for @enterAddressHint.
   ///
   /// In ru, this message translates to:
-  /// **'Введите адрес вашей компании'**
+  /// **'Введите адрес вашего бизнеса'**
   String get enterAddressHint;
 
   /// No description provided for @pleaseEnterAddress.
@@ -1186,16 +1186,16 @@ abstract class AppLocalizations {
   /// **'Введите название товара или услуги'**
   String get enterProductServiceNameHint;
 
-  /// Сообщение валидации для названия компании при регистрации
+  /// Сообщение валидации для названия бизнеса при регистрации
   ///
   /// In ru, this message translates to:
-  /// **'Пожалуйста, введите название компании'**
+  /// **'Пожалуйста, введите название бизнеса'**
   String get pleaseEnterBusinessNameSignup;
 
   /// Подсказка для поля названия бизнеса при регистрации
   ///
   /// In ru, this message translates to:
-  /// **'Введите название вашей компании'**
+  /// **'Введите название вашего бизнеса'**
   String get enterBusinessNameHintSignup;
 
   /// Текст кнопки для завершения регистрации бизнеса
@@ -1204,13 +1204,13 @@ abstract class AppLocalizations {
   /// **'Завершить регистрацию'**
   String get completeRegistration;
 
-  /// Сообщение на экране обучения настройке бизнеса
+  /// Сообщение, отображаемое на экране обучения настройке бизнеса
   ///
   /// In ru, this message translates to:
-  /// **'Завершите настройку компании, чтобы начать'**
+  /// **'Завершите настройку бизнеса, чтобы начать работу'**
   String get completeBusinessSetupToGetStarted;
 
-  /// Текст кнопки для пропуска настройки бизнеса
+  /// Текст кнопки для пропуска настройки бизнеса на данный момент
   ///
   /// In ru, this message translates to:
   /// **'Позже'**
@@ -1219,7 +1219,7 @@ abstract class AppLocalizations {
   /// Текст кнопки для завершения настройки бизнеса из профиля
   ///
   /// In ru, this message translates to:
-  /// **'Настроить компанию'**
+  /// **'Настроить бизнес'**
   String get completeBusinessSetup;
 
   /// No description provided for @publish.
@@ -1249,7 +1249,7 @@ abstract class AppLocalizations {
   /// No description provided for @noPublishedBusinesses.
   ///
   /// In ru, this message translates to:
-  /// **'У вас пока нет опубликованных компаний'**
+  /// **'У вас пока нет опубликованных бизнесов'**
   String get noPublishedBusinesses;
 
   /// No description provided for @recommendedForYou.
@@ -1729,7 +1729,7 @@ abstract class AppLocalizations {
   /// No description provided for @businessLogo.
   ///
   /// In ru, this message translates to:
-  /// **'Логотип компании'**
+  /// **'Логотип бизнеса'**
   String get businessLogo;
 
   /// No description provided for @invalidImageFormat.
@@ -2143,7 +2143,7 @@ abstract class AppLocalizations {
   /// No description provided for @noMessagesUserDescription.
   ///
   /// In ru, this message translates to:
-  /// **'Начните разговор с компанией, чтобы увидеть сообщения здесь.'**
+  /// **'Начните разговор с бизнесом, чтобы увидеть сообщения здесь.'**
   String get noMessagesUserDescription;
 
   /// No description provided for @pleaseLogin.
@@ -2389,7 +2389,7 @@ abstract class AppLocalizations {
   /// No description provided for @businessNotes.
   ///
   /// In ru, this message translates to:
-  /// **'Заметки компании'**
+  /// **'Заметки бизнеса'**
   String get businessNotes;
 
   /// No description provided for @customer.
@@ -2455,7 +2455,7 @@ abstract class AppLocalizations {
   /// No description provided for @noBusinessSelected.
   ///
   /// In ru, this message translates to:
-  /// **'Компания не выбрана'**
+  /// **'Бизнес не выбран'**
   String get noBusinessSelected;
 
   /// No description provided for @offerAccepted.
@@ -2673,6 +2673,78 @@ abstract class AppLocalizations {
   /// In ru, this message translates to:
   /// **'Повторить'**
   String get retry;
+
+  /// No description provided for @pendingRequests.
+  ///
+  /// In ru, this message translates to:
+  /// **'Запросы в ожидании'**
+  String get pendingRequests;
+
+  /// No description provided for @activeOffers.
+  ///
+  /// In ru, this message translates to:
+  /// **'Активные предложения'**
+  String get activeOffers;
+
+  /// No description provided for @totalRequests.
+  ///
+  /// In ru, this message translates to:
+  /// **'Всего запросов'**
+  String get totalRequests;
+
+  /// No description provided for @rating.
+  ///
+  /// In ru, this message translates to:
+  /// **'Рейтинг'**
+  String get rating;
+
+  /// No description provided for @quickActions.
+  ///
+  /// In ru, this message translates to:
+  /// **'Быстрые действия'**
+  String get quickActions;
+
+  /// No description provided for @serviceRequests.
+  ///
+  /// In ru, this message translates to:
+  /// **'Запросы на услуги'**
+  String get serviceRequests;
+
+  /// Сообщение об ошибке, когда аккаунт пользователя не найден
+  ///
+  /// In ru, this message translates to:
+  /// **'Аккаунт с этим email не найден.'**
+  String get userNotFound;
+
+  /// Сообщение об ошибке, когда пароль неверен
+  ///
+  /// In ru, this message translates to:
+  /// **'Неверный пароль.'**
+  String get wrongPassword;
+
+  /// Сообщение об ошибке, когда аккаунт пользователя отключен
+  ///
+  /// In ru, this message translates to:
+  /// **'Этот аккаунт был отключен.'**
+  String get userDisabled;
+
+  /// Сообщение об ошибке при слишком большом количестве попыток входа
+  ///
+  /// In ru, this message translates to:
+  /// **'Слишком много неудачных попыток. Пожалуйста, попробуйте позже.'**
+  String get tooManyRequests;
+
+  /// Общее сообщение об ошибке входа
+  ///
+  /// In ru, this message translates to:
+  /// **'Вход не выполнен. Пожалуйста, попробуйте снова.'**
+  String get signInFailed;
+
+  /// Сообщение, когда вход по телефону не поддерживается на экране входа
+  ///
+  /// In ru, this message translates to:
+  /// **'Вход по телефону требует проверки. Пожалуйста, используйте email.'**
+  String get phoneSignInNotSupported;
 }
 
 class _AppLocalizationsDelegate

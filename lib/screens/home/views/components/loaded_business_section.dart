@@ -3,6 +3,7 @@ import 'package:shop/components/business/business_card.dart';
 import 'package:shop/components/business/secondary_business_card.dart';
 import 'package:shop/models/product_model.dart';
 import 'package:shop/route/route_constants.dart';
+import 'package:shop/core/text_styles.dart';
 
 import '../../../../constants.dart';
 
@@ -27,14 +28,7 @@ class LoadedBusinessSection extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        const SizedBox(height: defaultPadding / 2),
-        Padding(
-          padding: const EdgeInsets.all(defaultPadding),
-          child: Text(
-            title,
-            style: Theme.of(context).textTheme.titleSmall,
-          ),
-        ),
+        SectionTitle(title: title),
         SizedBox(
           height: isSecondary ? 114 : 220,
           child: ListView.builder(

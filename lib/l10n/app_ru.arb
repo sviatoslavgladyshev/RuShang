@@ -17,7 +17,7 @@
   "entertainment": "Развлечения",
   "restaurants": "Рестораны",
   "services": "Услуги",
-  "businesses": "Компании",
+  "businesses": "Бизнесы",
   "shops": "Магазины",
   "education": "Образование",
   "health": "Здоровье",
@@ -69,11 +69,11 @@
   "haveAccount": "У вас уже есть аккаунт?",
   "fullName": "Полное имя",
   "firstName": "Имя",
-  "businessName": "Название компании",
+  "businessName": "Название бизнеса",
   "confirmPassword": "Подтвердите пароль",
   "enterFullName": "Введите ваше полное имя",
   "enterFirstName": "Введите ваше имя",
-  "enterBusinessName": "Введите название компании",
+  "enterBusinessName": "Введите название бизнеса",
   "enterPassword": "Введите пароль",
   "confirmPasswordHint": "Подтвердите пароль",
   "agreeToTermsError": "Пожалуйста, согласитесь с условиями использования и политикой конфиденциальности",
@@ -109,10 +109,10 @@
   "invalidEmail": "Неверный email",
   "accountType": "Тип аккаунта",
   "individual": "Частное лицо",
-  "business": "Компания",
+  "business": "Бизнес",
   "selectAccountType": "Пожалуйста, выберите тип аккаунта",
   "onboardingTitle0": "Найдите места для \nразвлечений и услуг",
-  "onboardingDescription0": "Здесь вы найдете богатое разнообразие мест: рестораны, развлечения, услуги и компании для русской общины в Шанхае.",
+  "onboardingDescription0": "Здесь вы найдете богатое разнообразие мест: рестораны, развлечения, услуги и бизнесы для русской общины в Шанхае.",
   "onboardingTitle1": "Сохраняйте любимые \nместа",
   "onboardingDescription1": "Добавляйте любые места в избранное, чтобы не пропустить их в будущем.",
   "onboardingTitle2": "Отзывы и рейтинги",
@@ -181,9 +181,9 @@
   "marketingDescription": "Маркетинговые файлы cookie собирают информацию о вашем использовании этого и других приложений, чтобы включать рекламу и другой маркетинг, который более актуален для вас.",
   "socialMediaCookies": "Файлы cookie социальных сетей",
   "socialMediaCookiesDescription": "Эти файлы cookie устанавливаются рядом сервисов социальных сетей, которые мы добавили на сайт, чтобы вы могли делиться нашим контентом с друзьями и сетями.",
-  "myBusinesses": "Мои компании",
-  "myBusiness": "Моя компания",
-  "businessAccount": "Аккаунт компании",
+  "myBusinesses": "Мои бизнесы",
+  "myBusiness": "Мой бизнес",
+  "businessAccount": "Бизнес аккаунт",
   "account": "Аккаунт",
   "visits": "Посещения",
   "noResultsFound": "Ничего не найдено",
@@ -193,7 +193,7 @@
   "shanghai": "Шанхай",
   "community": "СООБЩЕСТВО",
   "category": "Категория",
-  "selectCategory": "Выберите категорию",
+  "selectCategory": "Выбрать категорию",
   "@selectCategory": {
     "description": "Заголовок диалога выбора категории"
   },
@@ -206,20 +206,20 @@
   "sortByName": "По названию",
   "applyFilters": "Применить фильтры",
   "filters": "Фильтры",
-  "myPublishedBusinesses": "Мои опубликованные компании",
-  "businessPublishedSuccessfully": "Компания успешно опубликована!",
-  "publishBusiness": "Опубликовать компанию",
-  "businessInformation": "Информация о компании",
-  "businessNameLabel": "Название компании *",
-  "enterBusinessNameHint": "Введите название вашей компании",
-  "pleaseEnterBusinessName": "Пожалуйста, введите название компании",
+  "myPublishedBusinesses": "Мои опубликованные бизнесы",
+  "businessPublishedSuccessfully": "Бизнес успешно опубликован!",
+  "publishBusiness": "Опубликовать бизнес",
+  "businessInformation": "Информация о бизнесе",
+  "businessNameLabel": "Название бизнеса *",
+  "enterBusinessNameHint": "Введите название вашего бизнеса",
+  "pleaseEnterBusinessName": "Пожалуйста, введите название бизнеса",
   "pleaseSelectCategory": "Пожалуйста, выберите категорию",
   "descriptionLabel": "Описание *",
-  "describeBusinessHint": "Опишите вашу компанию или услуги",
+  "describeBusinessHint": "Опишите ваш бизнес или услуги",
   "pleaseEnterDescription": "Пожалуйста, введите описание",
   "contactInformation": "Контактная информация",
   "addressLabel": "Адрес *",
-  "enterAddressHint": "Введите адрес вашей компании",
+  "enterAddressHint": "Введите адрес вашего бизнеса",
   "pleaseEnterAddress": "Пожалуйста, введите адрес",
   "phoneLabel": "Телефон *",
   "pleaseEnterPhone": "Пожалуйста, введите телефон",
@@ -246,19 +246,19 @@
   "@enterProductServiceNameHint": {
     "description": "Подсказка для поля названия товара/услуги"
   },
-  "businessInformation": "Информация о компании",
+  "businessInformation": "Информация о бизнесе",
   "@businessInformation": {
-    "description": "Заголовок раздела информации о компании при регистрации"
+    "description": "Заголовок раздела информации о бизнесе при регистрации"
   },
-  "businessName": "Название компании *",
+  "businessName": "Название бизнеса *",
   "@businessName": {
-    "description": "Метка поля названия компании при регистрации"
+    "description": "Метка поля названия бизнеса при регистрации"
   },
-  "pleaseEnterBusinessNameSignup": "Пожалуйста, введите название компании",
+  "pleaseEnterBusinessNameSignup": "Пожалуйста, введите название бизнеса",
   "@pleaseEnterBusinessNameSignup": {
-    "description": "Сообщение валидации для названия компании при регистрации"
+    "description": "Сообщение валидации для названия бизнеса при регистрации"
   },
-  "enterBusinessNameHintSignup": "Введите название вашей компании",
+  "enterBusinessNameHintSignup": "Введите название вашего бизнеса",
   "@enterBusinessNameHintSignup": {
     "description": "Подсказка для поля названия бизнеса при регистрации"
   },
@@ -266,15 +266,15 @@
   "@completeRegistration": {
     "description": "Текст кнопки для завершения регистрации бизнеса"
   },
-  "completeBusinessSetupToGetStarted": "Завершите настройку компании, чтобы начать",
+  "completeBusinessSetupToGetStarted": "Завершите настройку бизнеса, чтобы начать работу",
   "@completeBusinessSetupToGetStarted": {
-    "description": "Сообщение на экране обучения настройке бизнеса"
+    "description": "Сообщение, отображаемое на экране обучения настройке бизнеса"
   },
   "completeLater": "Позже",
   "@completeLater": {
-    "description": "Текст кнопки для пропуска настройки бизнеса"
+    "description": "Текст кнопки для пропуска настройки бизнеса на данный момент"
   },
-  "completeBusinessSetup": "Настроить компанию",
+  "completeBusinessSetup": "Настроить бизнес",
   "@completeBusinessSetup": {
     "description": "Текст кнопки для завершения настройки бизнеса из профиля"
   },
@@ -285,7 +285,7 @@
   },
   "favoritesEmpty": "Избранное пусто",
   "addToFavorites": "Добавьте места в избранное",
-  "noPublishedBusinesses": "У вас пока нет опубликованных компаний",
+  "noPublishedBusinesses": "У вас пока нет опубликованных бизнесов",
   "recommendedForYou": "Рекомендуем \nСпециально для вас",
   "noRatings": "Нет оценок",
   "editProfile": "Редактировать профиль",
@@ -408,7 +408,7 @@
     }
   },
   "failedToPickImage": "Не удалось выбрать изображение. Пожалуйста, попробуйте снова.",
-  "businessLogo": "Логотип компании",
+  "businessLogo": "Логотип бизнеса",
   "invalidImageFormat": "Пожалуйста, выберите файл JPG или PNG.",
   "buyNow": "Купить сейчас",
   "unitPrice": "Цена за единицу",
@@ -490,7 +490,7 @@
   "messages": "Сообщения",
   "noMessages": "Пока нет сообщений",
   "noMessagesBusinessDescription": "Когда клиенты свяжутся с вами, их сообщения появятся здесь.",
-  "noMessagesUserDescription": "Начните разговор с компанией, чтобы увидеть сообщения здесь.",
+  "noMessagesUserDescription": "Начните разговор с бизнесом, чтобы увидеть сообщения здесь.",
   "pleaseLogin": "Пожалуйста, войдите, чтобы просмотреть сообщения",
   "newMessage": "Новое сообщение",
   "sendingMessageTo": "Отправка сообщения",
@@ -534,7 +534,7 @@
   "scheduledTime": "Запланированное время",
   "estimatedPrice": "Предварительная цена",
   "finalPrice": "Итоговая цена",
-  "businessNotes": "Заметки компании",
+  "businessNotes": "Заметки бизнеса",
   "customer": "Клиент",
   "general": "Общие",
   "accountInformation": "Информация об аккаунте",
@@ -546,7 +546,7 @@
   "noOutgoingOffers": "Нет исходящих предложений",
   "sendOffer": "Отправить предложение",
   "bookService": "Забронировать услугу",
-  "noBusinessSelected": "Компания не выбрана",
+  "noBusinessSelected": "Бизнес не выбран",
   "offerAccepted": "Предложение принято",
   "offerRejected": "Предложение отклонено",
   "offerCancelled": "Предложение отменено",
@@ -586,6 +586,36 @@
   "basedOnYourHistory": "На основе вашей истории",
   "similarBusinesses": "Похожие компании",
   "retry": "Повторить",
-  "noRecommendations": "Рекомендации недоступны"
+  "noRecommendations": "Рекомендации недоступны",
+  "pendingRequests": "Запросы в ожидании",
+  "activeOffers": "Активные предложения",
+  "totalRequests": "Всего запросов",
+  "rating": "Рейтинг",
+  "quickActions": "Быстрые действия",
+  "serviceRequests": "Запросы на услуги",
+  "userNotFound": "Аккаунт с этим email не найден.",
+  "@userNotFound": {
+    "description": "Сообщение об ошибке, когда аккаунт пользователя не найден"
+  },
+  "wrongPassword": "Неверный пароль.",
+  "@wrongPassword": {
+    "description": "Сообщение об ошибке, когда пароль неверен"
+  },
+  "userDisabled": "Этот аккаунт был отключен.",
+  "@userDisabled": {
+    "description": "Сообщение об ошибке, когда аккаунт пользователя отключен"
+  },
+  "tooManyRequests": "Слишком много неудачных попыток. Пожалуйста, попробуйте позже.",
+  "@tooManyRequests": {
+    "description": "Сообщение об ошибке при слишком большом количестве попыток входа"
+  },
+  "signInFailed": "Вход не выполнен. Пожалуйста, попробуйте снова.",
+  "@signInFailed": {
+    "description": "Общее сообщение об ошибке входа"
+  },
+  "phoneSignInNotSupported": "Вход по телефону требует проверки. Пожалуйста, используйте email.",
+  "@phoneSignInNotSupported": {
+    "description": "Сообщение, когда вход по телефону не поддерживается на экране входа"
+  }
 }
 

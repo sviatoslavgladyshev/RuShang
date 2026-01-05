@@ -12,9 +12,11 @@ class LogInForm extends StatefulWidget {
   const LogInForm({
     super.key,
     required this.formKey,
+    this.onDataChanged,
   });
 
   final GlobalKey<FormState> formKey;
+  final void Function({required String contact, required String password, required bool isEmail})? onDataChanged;
 
   @override
   State<LogInForm> createState() => _LogInFormState();
@@ -31,6 +33,11 @@ class _LogInFormState extends State<LogInForm> {
   bool _rememberMe = false;
 
   String get contactValue => _contactController.text.trim();
+  
+  // Expose these for login screen to access
+  TextEditingController get passwordController => _passwordController;
+  Country? get selectedCountry => _selectedCountry;
+  bool isEmailAuth() => _isEmailAuth();
   
   int _calculateCursorPosition(String formatted, int digitsBeforeCursor) {
     int digitCount = 0;
@@ -154,7 +161,7 @@ class _LogInFormState extends State<LogInForm> {
     
     return Form(
       key: widget.formKey,
-      autovalidateMode: AutovalidateMode.onUserInteraction,
+      autovalidateMode: AutovalidateMode.disabled,
       child: Column(
         children: [
           // Universal Email or Phone field (auto-detected)
@@ -216,6 +223,12 @@ class _LogInFormState extends State<LogInForm> {
                         );
                       }
                     }
+                    // Notify parent of data change
+                    widget.onDataChanged?.call(
+                      contact: _contactController.text.trim(),
+                      password: _passwordController.text,
+                      isEmail: _isEmailAuth(),
+                    );
                   },
                   validator: (value) {
                     final isEmail = _isEmailAuth();
@@ -284,6 +297,14 @@ class _LogInFormState extends State<LogInForm> {
             controller: _passwordController,
             validator: passwordValidator(context),
             obscureText: _obscurePassword,
+            onChanged: (value) {
+              // Notify parent of data change
+              widget.onDataChanged?.call(
+                contact: _contactController.text.trim(),
+                password: value,
+                isEmail: _isEmailAuth(),
+              );
+            },
             decoration: InputDecoration(
               hintText: l10n?.password,
               enabledBorder: OutlineInputBorder(
