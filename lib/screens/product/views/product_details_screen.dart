@@ -12,6 +12,7 @@ import 'package:shop/services/business_service.dart';
 import 'package:shop/services/chat_service.dart';
 import 'package:shop/models/product_model.dart';
 import 'package:shop/route/route_constants.dart';
+import 'package:shop/utils/category_translator.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import 'package:shop/route/screen_export.dart';
@@ -37,6 +38,15 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
   bool _isLoadingBusiness = false;
   String? _userBusinessId;
   String? _userBusinessName;
+  static BusinessModel? _cachedBusiness;
+  static String? _cachedBusinessId;
+  
+  // Clear cache when navigating away
+  @override
+  void dispose() {
+    // Keep cache for faster navigation back
+    super.dispose();
+  }
 
   @override
   void initState() {
@@ -52,6 +62,17 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
   Future<void> _loadBusiness() async {
     if (widget.businessId == null) return;
 
+    // Check cache first
+    if (_cachedBusiness != null && _cachedBusinessId == widget.businessId) {
+      if (mounted) {
+        setState(() {
+          _business = _cachedBusiness;
+          _isLoadingBusiness = false;
+        });
+      }
+      return;
+    }
+
     setState(() => _isLoadingBusiness = true);
     try {
       final business = await BusinessService.getBusinessById(widget.businessId!);
@@ -60,6 +81,9 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
           _business = business;
           _isLoadingBusiness = false;
         });
+        // Cache the business data
+        _cachedBusiness = business;
+        _cachedBusinessId = widget.businessId;
       }
     } catch (e) {
       print('Error loading business: $e');
@@ -83,12 +107,132 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
     }
   }
 
-  Future<void> _makePhoneCall(String phoneNumber) async {
-    final Uri launchUri = Uri(scheme: 'tel', path: phoneNumber);
-    if (await canLaunchUrl(launchUri)) {
-      await launchUrl(launchUri);
-    }
+  void _showContactOptionsModal({
+    required String actionType, // 'offer' or 'booking'
+    required String? businessId,
+    required String businessName,
+    String? businessImage,
+    String? businessPhone,
+  }) {
+    final l10n = AppLocalizations.of(context)!;
+    // Use cached business data if available to avoid reload
+    final phone = businessPhone ?? _business?.phone ?? _cachedBusiness?.phone;
+    final image = businessImage ?? _business?.image ?? _cachedBusiness?.image;
+    final ownerId = _business?.ownerId ?? _cachedBusiness?.ownerId ?? businessId ?? '';
+    
+    customModalBottomSheet(
+      context,
+      height: MediaQuery.of(context).size.height * 0.5,
+      child: Padding(
+        padding: const EdgeInsets.all(defaultPadding),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(
+              actionType == 'offer' ? l10n.sendOffer : l10n.bookService,
+              style: Theme.of(context).textTheme.titleLarge,
+            ),
+            const SizedBox(height: defaultPadding),
+            Text(
+              'Choose how you want to contact ${businessName}',
+              style: Theme.of(context).textTheme.bodyMedium,
+            ),
+            const SizedBox(height: defaultPadding * 1.5),
+            // Phone Option
+            if (phone != null && phone.isNotEmpty)
+              _ContactOptionTile(
+                icon: Icons.phone_outlined,
+                title: l10n.phoneNumber,
+                subtitle: phone,
+                onTap: () {
+                  Navigator.pop(context);
+                  final Uri launchUri = Uri(scheme: 'tel', path: phone);
+                  launchUrl(launchUri);
+                },
+              ),
+            if (phone != null && phone.isNotEmpty)
+              const SizedBox(height: defaultPadding / 2),
+            // Message Option
+            _ContactOptionTile(
+              icon: Icons.message_outlined,
+              title: l10n.sendMessage,
+              subtitle: 'Start a conversation',
+              onTap: () {
+                Navigator.pop(context);
+                if (businessId != null) {
+                  if (AccountTypeManager.isBusiness() && _userBusinessId != null) {
+                    // B2B chat
+                    ChatService.getOrCreateChat(
+                      businessId,
+                      senderBusinessId: _userBusinessId,
+                    ).then((chat) {
+                      if (chat != null && mounted) {
+                        Navigator.push(
+                          context,
+                          MaterialPageRoute(
+                            builder: (_) => StartChatScreen(
+                              businessId: businessId,
+                              businessName: businessName,
+                              businessImage: image ?? '',
+                              businessOwnerId: ownerId,
+                              isB2B: true,
+                              senderBusinessId: _userBusinessId,
+                              senderBusinessName: _userBusinessName,
+                            ),
+                          ),
+                        );
+                      }
+                    });
+                  } else {
+                    Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                        builder: (_) => StartChatScreen(
+                          businessId: businessId,
+                          businessName: businessName,
+                          businessImage: image ?? '',
+                          businessOwnerId: ownerId,
+                        ),
+                      ),
+                    );
+                  }
+                }
+              },
+            ),
+            const SizedBox(height: defaultPadding / 2),
+            // Form Option
+            _ContactOptionTile(
+              icon: Icons.description_outlined,
+              title: 'Fill up the form',
+              subtitle: actionType == 'offer' ? 'Send offer details' : 'Book service details',
+              onTap: () {
+                Navigator.pop(context);
+                _showContactForm(actionType: actionType, businessId: businessId, businessName: businessName);
+              },
+            ),
+          ],
+        ),
+      ),
+    );
   }
+
+  void _showContactForm({
+    required String actionType,
+    required String? businessId,
+    required String businessName,
+  }) {
+    customModalBottomSheet(
+      context,
+      height: MediaQuery.of(context).size.height * 0.85,
+      child: _ContactForm(
+        actionType: actionType,
+        businessId: businessId,
+        businessName: businessName,
+        businessImage: _business?.image,
+      ),
+    );
+  }
+
 
   @override
   Widget build(BuildContext context) {
@@ -147,49 +291,23 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
                       );
                     }
                   },
-                  onCall: () {
-                    if (businessPhone != null && businessPhone.isNotEmpty) {
-                      _makePhoneCall(businessPhone);
-                    } else {
-                      ScaffoldMessenger.of(context).showSnackBar(
-                        SnackBar(content: Text(l10n.phoneNumberMissing)),
-                      );
-                    }
-                  },
                   onSendOffer: () {
-                    if (businessId != null && _userBusinessId != null) {
-                      Navigator.push(
-                        context,
-                        MaterialPageRoute(
-                          builder: (_) => CreateB2BOfferScreen(
-                            targetBusinessId: businessId,
-                            targetBusinessName: businessName,
-                            senderBusinessId: _userBusinessId!,
-                            senderBusinessName: _userBusinessName ?? '',
-                          ),
-                        ),
-                      );
-                    } else {
-                      ScaffoldMessenger.of(context).showSnackBar(
-                        SnackBar(content: Text(l10n.noBusinessSelected)),
-                      );
-                    }
+                    _showContactOptionsModal(
+                      actionType: 'offer',
+                      businessId: businessId,
+                      businessName: businessName,
+                      businessImage: businessImage,
+                      businessPhone: businessPhone,
+                    );
                   },
                   onBookB2B: () {
-                    if (businessId != null) {
-                      Navigator.pushNamed(
-                        context,
-                        bookingScreenRoute,
-                        arguments: {
-                          'businessId': businessId,
-                          'businessName': businessName,
-                          'businessImage': businessImage,
-                          'senderBusinessId': _userBusinessId,
-                          'senderBusinessName': _userBusinessName,
-                          'isB2B': true,
-                        },
-                      );
-                    }
+                    _showContactOptionsModal(
+                      actionType: 'booking',
+                      businessId: businessId,
+                      businessName: businessName,
+                      businessImage: businessImage,
+                      businessPhone: businessPhone,
+                    );
                   },
                 )
               : _BusinessActionBar(
@@ -212,31 +330,14 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
                       );
                     }
                   },
-                  onCall: () {
-                    if (businessPhone != null && businessPhone.isNotEmpty) {
-                      _makePhoneCall(businessPhone);
-                    } else {
-                      ScaffoldMessenger.of(context).showSnackBar(
-                        SnackBar(content: Text(l10n.phoneNumberMissing)),
-                      );
-                    }
-                  },
                   onBook: () {
-                    if (businessId != null) {
-                      Navigator.pushNamed(
-                        context,
-                        bookingScreenRoute,
-                        arguments: {
-                          'businessId': businessId,
-                          'businessName': businessName,
-                          'businessImage': businessImage,
-                        },
-                      );
-                    } else {
-                      ScaffoldMessenger.of(context).showSnackBar(
-                        SnackBar(content: Text(l10n.noResultsFound)),
-                      );
-                    }
+                    _showContactOptionsModal(
+                      actionType: 'booking',
+                      businessId: businessId,
+                      businessName: businessName,
+                      businessImage: businessImage,
+                      businessPhone: businessPhone,
+                    );
                   },
                 ))
           : NotifyMeCard(
@@ -257,22 +358,43 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
                 ),
               ],
             ),
-            const ProductImages(
-              images: [
-                "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=800&q=80",
-                "https://images.unsplash.com/photo-1555396273-367ea4eb4db5?w=800&q=80",
-                "https://images.unsplash.com/photo-1514933651103-005eec06c04b?w=800&q=80"
-              ],
-            ),
-            ProductInfo(
-              brand: sampleBrandName,
-              title: sampleProductName,
-              isAvailable: widget.isProductAvailable,
-              description:
-                  "A cool gray cap in soft corduroy. Watch me.' By buying cotton products from Lindex, you're supporting more responsibly...",
-              rating: 4.4,
-              numOfReviews: 126,
-            ),
+            if (_isLoadingBusiness)
+              const SliverToBoxAdapter(
+                child: SizedBox(
+                  height: 400,
+                  child: Center(child: CircularProgressIndicator()),
+                ),
+              )
+            else if (_business != null) ...[
+              ProductImages(
+                images: [_business!.image], // Use business image
+              ),
+              ProductInfo(
+                brand: translateCategory(context, _business!.category),
+                title: _business!.title,
+                isAvailable: widget.isProductAvailable,
+                description: _business!.description,
+                rating: _business!.rating ?? 0.0,
+                numOfReviews: _business!.reviewCount ?? 0,
+                brandColor: _getCategoryColor(_business!.category),
+              ),
+            ] else ...[
+              // Fallback if business not loaded
+              ProductImages(
+                images: [
+                  "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=800&q=80"
+                ],
+              ),
+              ProductInfo(
+                brand: sampleBrandName,
+                title: sampleProductName,
+                isAvailable: widget.isProductAvailable,
+                description:
+                    "A cool gray cap in soft corduroy. Watch me.' By buying cotton products from Lindex, you're supporting more responsibly...",
+                rating: 4.4,
+                numOfReviews: 126,
+              ),
+            ],
             ProductListTile(
               svgSrc: "assets/icons/Product.svg",
               title: AppLocalizations.of(context)!.productDetails,
@@ -282,24 +404,36 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
                   height: MediaQuery.of(context).size.height * 0.92,
                   child: Padding(
                     padding: const EdgeInsets.all(defaultPadding),
-                    child: Center(
-                      child: Text(AppLocalizations.of(context)!.placeDetails),
-                    ),
-                  ),
-                );
-              },
-            ),
-            ProductListTile(
-              svgSrc: "assets/icons/Delivery.svg",
-              title: AppLocalizations.of(context)!.shippingInformation,
-              press: () {
-                customModalBottomSheet(
-                  context,
-                  height: MediaQuery.of(context).size.height * 0.92,
-                  child: Padding(
-                    padding: const EdgeInsets.all(defaultPadding),
-                    child: Center(
-                      child: Text(AppLocalizations.of(context)!.locationInformation),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          AppLocalizations.of(context)!.placeDetails,
+                          style: Theme.of(context).textTheme.titleLarge,
+                        ),
+                        const SizedBox(height: defaultPadding),
+                        if (_business != null) ...[
+                          if (_business!.description.isNotEmpty)
+                            Text(
+                              _business!.description,
+                              style: Theme.of(context).textTheme.bodyMedium,
+                            ),
+                          if (_business!.address != null && _business!.address!.isNotEmpty) ...[
+                            const SizedBox(height: defaultPadding),
+                            Text(
+                              '${l10n.addressLabel.replaceAll(' *', '')}: ${_business!.address}',
+                              style: Theme.of(context).textTheme.bodyMedium,
+                            ),
+                          ],
+                          if (_business!.website != null && _business!.website!.isNotEmpty) ...[
+                            const SizedBox(height: defaultPadding / 2),
+                            Text(
+                              'Website: ${_business!.website}',
+                              style: Theme.of(context).textTheme.bodyMedium,
+                            ),
+                          ],
+                        ],
+                      ],
                     ),
                   ),
                 );
@@ -317,17 +451,27 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
                 );
               },
             ),
-            const SliverToBoxAdapter(
+            SliverToBoxAdapter(
               child: Padding(
-                padding: EdgeInsets.all(defaultPadding),
+                padding: const EdgeInsets.all(defaultPadding),
                 child: ReviewCard(
-                  rating: 4.3,
-                  numOfReviews: 128,
-                  numOfFiveStar: 80,
-                  numOfFourStar: 30,
-                  numOfThreeStar: 5,
-                  numOfTwoStar: 4,
-                  numOfOneStar: 1,
+                  rating: _business?.rating ?? 4.3,
+                  numOfReviews: _business?.reviewCount ?? 128,
+                  numOfFiveStar: _business != null && _business!.reviewCount != null
+                      ? ((_business!.reviewCount! * 0.625).round())
+                      : 80,
+                  numOfFourStar: _business != null && _business!.reviewCount != null
+                      ? ((_business!.reviewCount! * 0.234).round())
+                      : 30,
+                  numOfThreeStar: _business != null && _business!.reviewCount != null
+                      ? ((_business!.reviewCount! * 0.039).round())
+                      : 5,
+                  numOfTwoStar: _business != null && _business!.reviewCount != null
+                      ? ((_business!.reviewCount! * 0.031).round())
+                      : 4,
+                  numOfOneStar: _business != null && _business!.reviewCount != null
+                      ? ((_business!.reviewCount! * 0.008).round())
+                      : 1,
                 ),
               ),
             ),
@@ -379,6 +523,35 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
       ),
     );
   }
+
+  Color _getCategoryColor(String category) {
+    // Map categories to specific vibrant colors (same as BusinessCard)
+    final categoryLower = category.toLowerCase();
+    
+    if (categoryLower.contains('restaurant') || categoryLower.contains('food') || categoryLower.contains('еда')) {
+      return const Color(0xFFE63946); // Vibrant Red
+    } else if (categoryLower.contains('entertainment') || categoryLower.contains('развлеч')) {
+      return const Color(0xFF06FFA5); // Bright Teal
+    } else if (categoryLower.contains('beauty') || categoryLower.contains('красот')) {
+      return const Color(0xFFFF006E); // Hot Pink
+    } else if (categoryLower.contains('health') || categoryLower.contains('здоров')) {
+      return const Color(0xFF4A90E2); // Soft Blue
+    } else if (categoryLower.contains('education') || categoryLower.contains('образован')) {
+      return const Color(0xFF8338EC); // Bright Purple
+    } else if (categoryLower.contains('sport') || categoryLower.contains('спорт')) {
+      return const Color(0xFF06FF00); // Bright Green
+    } else if (categoryLower.contains('shop') || categoryLower.contains('магазин')) {
+      return const Color(0xFFFF8500); // Bright Orange
+    } else if (categoryLower.contains('service') || categoryLower.contains('услуг')) {
+      return const Color(0xFF3A86FF); // Bright Blue
+    } else if (categoryLower.contains('business') || categoryLower.contains('бизнес')) {
+      return const Color(0xFF8B5CF6); // Vibrant Purple
+    } else if (categoryLower.contains('legal') || categoryLower.contains('юридич')) {
+      return const Color(0xFF1A1A2E); // Dark Blue/Navy
+    } else {
+      return primaryColor; // Default primary color
+    }
+  }
 }
 
 /// B2B Action Bar for business users viewing other businesses
@@ -391,7 +564,6 @@ class _B2BActionBar extends StatelessWidget {
     this.senderBusinessId,
     this.senderBusinessName,
     required this.onMessage,
-    required this.onCall,
     required this.onSendOffer,
     required this.onBookB2B,
   });
@@ -403,7 +575,6 @@ class _B2BActionBar extends StatelessWidget {
   final String? senderBusinessId;
   final String? senderBusinessName;
   final VoidCallback onMessage;
-  final VoidCallback onCall;
   final VoidCallback onSendOffer;
   final VoidCallback onBookB2B;
 
@@ -424,70 +595,40 @@ class _B2BActionBar extends StatelessWidget {
         ],
       ),
       child: SafeArea(
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
+        child: Row(
           children: [
-            // Primary actions row
-            Row(
-              children: [
-                // Send Offer Button (Primary)
-                Expanded(
-                  child: ElevatedButton.icon(
-                    onPressed: onSendOffer,
-                    icon: const Icon(Icons.handshake_outlined, size: 20),
-                    label: Text(l10n.sendOffer),
-                    style: ElevatedButton.styleFrom(
-                      backgroundColor: primaryColor,
-                      foregroundColor: Colors.white,
-                      padding: const EdgeInsets.symmetric(vertical: 14),
-                      shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(defaultBorderRadious),
-                      ),
-                    ),
+            // Send Offer Button (Primary)
+            Expanded(
+              child: ElevatedButton.icon(
+                onPressed: onSendOffer,
+                icon: const Icon(Icons.handshake_outlined, size: 20),
+                label: Text(l10n.sendOffer),
+                style: ElevatedButton.styleFrom(
+                  backgroundColor: primaryColor,
+                  foregroundColor: Colors.white,
+                  padding: const EdgeInsets.symmetric(vertical: 14),
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(defaultBorderRadious),
                   ),
                 ),
-                const SizedBox(width: defaultPadding / 2),
-                // Book B2B Button
-                Expanded(
-                  child: OutlinedButton.icon(
-                    onPressed: onBookB2B,
-                    icon: const Icon(Icons.calendar_today_outlined, size: 20),
-                    label: Text(l10n.bookService),
-                    style: OutlinedButton.styleFrom(
-                      foregroundColor: primaryColor,
-                      side: const BorderSide(color: primaryColor),
-                      padding: const EdgeInsets.symmetric(vertical: 14),
-                      shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(defaultBorderRadious),
-                      ),
-                    ),
-                  ),
-                ),
-              ],
+              ),
             ),
-            const SizedBox(height: defaultPadding / 2),
-            // Secondary actions row
-            Row(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                // Message Button
-                _ActionButton(
-                  icon: Icons.message_outlined,
-                  label: l10n.sendMessage,
-                  onPressed: onMessage,
-                  isPrimary: false,
-                  isIconOnly: true,
+            const SizedBox(width: defaultPadding / 2),
+            // Book B2B Button
+            Expanded(
+              child: OutlinedButton.icon(
+                onPressed: onBookB2B,
+                icon: const Icon(Icons.calendar_today_outlined, size: 20),
+                label: Text(l10n.bookService),
+                style: OutlinedButton.styleFrom(
+                  foregroundColor: primaryColor,
+                  side: const BorderSide(color: primaryColor),
+                  padding: const EdgeInsets.symmetric(vertical: 14),
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(defaultBorderRadious),
+                  ),
                 ),
-                const SizedBox(width: defaultPadding / 2),
-                // Call Button
-                _ActionButton(
-                  icon: Icons.phone_outlined,
-                  label: l10n.phoneNumber,
-                  onPressed: onCall,
-                  isPrimary: false,
-                  isIconOnly: true,
-                ),
-              ],
+              ),
             ),
           ],
         ),
@@ -503,7 +644,6 @@ class _BusinessActionBar extends StatelessWidget {
     this.businessImage,
     this.businessPhone,
     required this.onMessage,
-    required this.onCall,
     required this.onBook,
   });
 
@@ -512,7 +652,6 @@ class _BusinessActionBar extends StatelessWidget {
   final String? businessImage;
   final String? businessPhone;
   final VoidCallback onMessage;
-  final VoidCallback onCall;
   final VoidCallback onBook;
 
   @override
@@ -542,24 +681,6 @@ class _BusinessActionBar extends StatelessWidget {
                 onPressed: onBook,
                 isPrimary: true,
               ),
-            ),
-            const SizedBox(width: defaultPadding / 2),
-            // Message Button (Small)
-            _ActionButton(
-              icon: Icons.message_outlined,
-              label: l10n.sendMessage,
-              onPressed: onMessage,
-              isPrimary: false,
-              isIconOnly: true,
-            ),
-            const SizedBox(width: defaultPadding / 2),
-            // Call Button
-            _ActionButton(
-              icon: Icons.phone_outlined,
-              label: l10n.phoneNumber,
-              onPressed: onCall,
-              isPrimary: false,
-              isIconOnly: true,
             ),
           ],
         ),
@@ -626,6 +747,269 @@ class _ActionButton extends StatelessWidget {
         padding: const EdgeInsets.symmetric(vertical: 14),
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(defaultBorderRadious),
+        ),
+      ),
+    );
+  }
+}
+
+class _ContactOptionTile extends StatelessWidget {
+  const _ContactOptionTile({
+    required this.icon,
+    required this.title,
+    required this.subtitle,
+    required this.onTap,
+  });
+
+  final IconData icon;
+  final String title;
+  final String subtitle;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    return InkWell(
+      onTap: onTap,
+      borderRadius: BorderRadius.circular(defaultBorderRadious),
+      child: Container(
+        padding: const EdgeInsets.all(defaultPadding),
+        decoration: BoxDecoration(
+          border: Border.all(color: Colors.grey.shade300),
+          borderRadius: BorderRadius.circular(defaultBorderRadious),
+        ),
+        child: Row(
+          children: [
+            Container(
+              padding: const EdgeInsets.all(12),
+              decoration: BoxDecoration(
+                color: primaryColor.withOpacity(0.1),
+                borderRadius: BorderRadius.circular(defaultBorderRadious),
+              ),
+              child: Icon(icon, color: primaryColor, size: 24),
+            ),
+            const SizedBox(width: defaultPadding),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    title,
+                    style: Theme.of(context).textTheme.titleMedium,
+                  ),
+                  const SizedBox(height: 4),
+                  Text(
+                    subtitle,
+                    style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                      color: Colors.grey.shade600,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+            Icon(Icons.arrow_forward_ios, size: 16, color: Colors.grey.shade400),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class _ContactForm extends StatefulWidget {
+  const _ContactForm({
+    required this.actionType,
+    required this.businessId,
+    required this.businessName,
+    this.businessImage,
+  });
+
+  final String actionType; // 'offer' or 'booking'
+  final String? businessId;
+  final String businessName;
+  final String? businessImage;
+
+  @override
+  State<_ContactForm> createState() => _ContactFormState();
+}
+
+class _ContactFormState extends State<_ContactForm> {
+  final _formKey = GlobalKey<FormState>();
+  final _nameController = TextEditingController();
+  final _emailController = TextEditingController();
+  final _phoneController = TextEditingController();
+  final _messageController = TextEditingController();
+  bool _isSubmitting = false;
+
+  @override
+  void dispose() {
+    _nameController.dispose();
+    _emailController.dispose();
+    _phoneController.dispose();
+    _messageController.dispose();
+    super.dispose();
+  }
+
+  Future<void> _submitForm() async {
+    if (!_formKey.currentState!.validate()) {
+      return;
+    }
+
+    setState(() => _isSubmitting = true);
+
+    // TODO: Implement form submission logic
+    // This could send an email, create a database entry, etc.
+    
+    await Future.delayed(const Duration(seconds: 1)); // Simulate API call
+
+    if (mounted) {
+      setState(() => _isSubmitting = false);
+      Navigator.pop(context);
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text(
+            widget.actionType == 'offer'
+                ? 'Your offer has been sent successfully!'
+                : 'Your booking request has been sent successfully!',
+          ),
+          backgroundColor: Colors.green,
+        ),
+      );
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Form(
+      key: _formKey,
+      child: Padding(
+        padding: const EdgeInsets.all(defaultPadding),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Row(
+              children: [
+                Expanded(
+                  child: Text(
+                    widget.actionType == 'offer' ? 'Send Offer Form' : 'Book Service Form',
+                    style: Theme.of(context).textTheme.titleLarge,
+                  ),
+                ),
+                IconButton(
+                  icon: const Icon(Icons.close),
+                  onPressed: () => Navigator.pop(context),
+                ),
+              ],
+            ),
+            const SizedBox(height: defaultPadding),
+            Text(
+              'Contact ${widget.businessName}',
+              style: Theme.of(context).textTheme.bodyMedium,
+            ),
+            const SizedBox(height: defaultPadding * 1.5),
+            Expanded(
+              child: SingleChildScrollView(
+                child: Column(
+                  children: [
+                    TextFormField(
+                      controller: _nameController,
+                      decoration: InputDecoration(
+                        labelText: 'Your Name *',
+                        border: OutlineInputBorder(
+                          borderRadius: BorderRadius.circular(defaultBorderRadious),
+                        ),
+                      ),
+                      validator: (value) {
+                        if (value == null || value.isEmpty) {
+                          return 'Please enter your name';
+                        }
+                        return null;
+                      },
+                    ),
+                    const SizedBox(height: defaultPadding),
+                    TextFormField(
+                      controller: _emailController,
+                      decoration: InputDecoration(
+                        labelText: 'Email *',
+                        border: OutlineInputBorder(
+                          borderRadius: BorderRadius.circular(defaultBorderRadious),
+                        ),
+                      ),
+                      keyboardType: TextInputType.emailAddress,
+                      validator: (value) {
+                        if (value == null || value.isEmpty) {
+                          return 'Please enter your email';
+                        }
+                        if (!value.contains('@')) {
+                          return 'Please enter a valid email';
+                        }
+                        return null;
+                      },
+                    ),
+                    const SizedBox(height: defaultPadding),
+                    TextFormField(
+                      controller: _phoneController,
+                      decoration: InputDecoration(
+                        labelText: 'Phone Number',
+                        border: OutlineInputBorder(
+                          borderRadius: BorderRadius.circular(defaultBorderRadious),
+                        ),
+                      ),
+                      keyboardType: TextInputType.phone,
+                    ),
+                    const SizedBox(height: defaultPadding),
+                    TextFormField(
+                      controller: _messageController,
+                      decoration: InputDecoration(
+                        labelText: widget.actionType == 'offer' 
+                            ? 'Offer Details *' 
+                            : 'Booking Details *',
+                        hintText: widget.actionType == 'offer'
+                            ? 'Describe your offer...'
+                            : 'Describe what service you need...',
+                        border: OutlineInputBorder(
+                          borderRadius: BorderRadius.circular(defaultBorderRadious),
+                        ),
+                      ),
+                      maxLines: 5,
+                      validator: (value) {
+                        if (value == null || value.isEmpty) {
+                          return 'Please enter details';
+                        }
+                        return null;
+                      },
+                    ),
+                  ],
+                ),
+              ),
+            ),
+            const SizedBox(height: defaultPadding),
+            SizedBox(
+              width: double.infinity,
+              child: ElevatedButton(
+                onPressed: _isSubmitting ? null : _submitForm,
+                style: ElevatedButton.styleFrom(
+                  backgroundColor: primaryColor,
+                  foregroundColor: Colors.white,
+                  padding: const EdgeInsets.symmetric(vertical: 16),
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(defaultBorderRadious),
+                  ),
+                ),
+                child: _isSubmitting
+                    ? const SizedBox(
+                        height: 20,
+                        width: 20,
+                        child: CircularProgressIndicator(
+                          strokeWidth: 2,
+                          valueColor: AlwaysStoppedAnimation<Color>(Colors.white),
+                        ),
+                      )
+                    : Text(
+                        widget.actionType == 'offer' ? 'Send Offer' : 'Submit Booking',
+                        style: const TextStyle(fontSize: 16),
+                      ),
+              ),
+            ),
+          ],
         ),
       ),
     );

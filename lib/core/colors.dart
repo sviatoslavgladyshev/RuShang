@@ -48,6 +48,7 @@ class AppColors {
   static const Color error = Color(0xFFEA5B5B);
 
   static const Color backgroundDark = Color(0xFF101015);
+  static const Color backgroundLight = Color(0xFFF5F5F5);
   static const Color transparent = Colors.transparent;
 
   static const Color russianBlue = Color(0xFF0039A6);
@@ -58,4 +59,10 @@ class AppColors {
   static const Color productOrange = Color(0xFFFFBF5F);
   static const Color productTeal = Color(0xFF9FE1DD);
   static const Color productPurple = Color(0xFFC482DB);
+
+  // Stat card colors
+  static const Color statCardPrimary = Color(0xFF7B61FF);
+  static const Color statCardOrange = Color(0xFFFF9800);
+  static const Color statCardBlue = Color(0xFF2196F3);
+  static const Color statCardAmber = Color(0xFFFFC107);
 }

@@ -51,6 +51,9 @@ class AppLocalizationsRu extends AppLocalizations {
   String get services => 'Услуги';
 
   @override
+  String get legalServices => 'Юридические услуги';
+
+  @override
   String get businesses => 'Бизнесы';
 
   @override
@@ -168,6 +171,12 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get privacyPolicy => 'политикой конфиденциальности';
+
+  @override
+  String get profileTermsOfService => 'Условия использования';
+
+  @override
+  String get profilePrivacyPolicy => 'Политика конфиденциальности';
 
   @override
   String get continueButton => 'Продолжить';
@@ -896,7 +905,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get addToCart => 'Добавить в корзину';
 
   @override
-  String get productDetails => 'Детали товара';
+  String get productDetails => 'Детали услуги';
 
   @override
   String get returns => 'Возвраты';
@@ -905,7 +914,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get youMayAlsoLike => 'Вам также может понравиться';
 
   @override
-  String get productInfo => 'Информация о товаре';
+  String get productInfo => 'Информация об услуге';
 
   @override
   String reviewsCount(int count) {
@@ -1066,6 +1075,15 @@ class AppLocalizationsRu extends AppLocalizations {
   @override
   String get createFirstOffer =>
       'Создайте первое предложение, чтобы привлечь клиентов!';
+
+  @override
+  String get connectionRequestsTitle => 'Запросы на подключение';
+
+  @override
+  String get activeOffersTitle => 'Активные предложения';
+
+  @override
+  String get expiredOffersTitle => 'Истекшие предложения';
 
   @override
   String get views => 'просмотров';
@@ -1311,6 +1329,30 @@ class AppLocalizationsRu extends AppLocalizations {
   String get proposedValue => 'Предлагаемая сумма';
 
   @override
+  String get timeline => 'Временная шкала';
+
+  @override
+  String get discount => 'Скидка';
+
+  @override
+  String get from => 'От';
+
+  @override
+  String get connectionRequestDetails => 'Запрос на подключение';
+
+  @override
+  String get validUntil => 'Действительно до';
+
+  @override
+  String get respondedAt => 'Ответ получен';
+
+  @override
+  String get responseMessage => 'Сообщение ответа';
+
+  @override
+  String get businessId => 'ID бизнеса';
+
+  @override
   String get trendingNow => 'В тренде';
 
   @override
@@ -1362,13 +1404,13 @@ class AppLocalizationsRu extends AppLocalizations {
   String get retry => 'Повторить';
 
   @override
-  String get pendingRequests => 'Запросы в ожидании';
+  String get pendingRequests => 'В ожидании';
 
   @override
-  String get activeOffers => 'Активные предложения';
+  String get activeOffers => 'Предложения';
 
   @override
-  String get totalRequests => 'Всего запросов';
+  String get totalRequests => 'Запросы';
 
   @override
   String get rating => 'Рейтинг';
@@ -1381,6 +1423,12 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get userNotFound => 'Аккаунт с этим email не найден.';
+
+  @override
+  String get statistics => 'Метрики';
+
+  @override
+  String get partnershipSuggestions => 'Возможные партнеры';
 
   @override
   String get wrongPassword => 'Неверный пароль.';
@@ -1398,4 +1446,112 @@ class AppLocalizationsRu extends AppLocalizations {
   @override
   String get phoneSignInNotSupported =>
       'Вход по телефону требует проверки. Пожалуйста, используйте email.';
+
+  @override
+  String get lastMessage => 'Последнее сообщение';
+
+  @override
+  String get originalMessage => 'Оригинал';
+
+  @override
+  String get hiddenMessages => 'Скрытые сообщения';
+
+  @override
+  String get unhideChat => 'Показать';
+
+  @override
+  String get noMessagesYet => 'Пока нет сообщений';
+
+  @override
+  String get unread => 'непрочитанных';
+
+  @override
+  String get viewProfile => 'Просмотр профиля';
+
+  @override
+  String get moreOptions => 'Больше опций';
+
+  @override
+  String get camera => 'Камера';
+
+  @override
+  String get gallery => 'Галерея';
+
+  @override
+  String get blockUser => 'Заблокировать пользователя';
+
+  @override
+  String get deleteChat => 'Удалить чат';
+
+  @override
+  String get report => 'Пожаловаться';
+
+  @override
+  String get imageAttachmentComingSoon =>
+      'Функция прикрепления изображений скоро появится';
+
+  @override
+  String get blockUserComingSoon =>
+      'Функция блокировки пользователя скоро появится';
+
+  @override
+  String get deleteChatComingSoon => 'Функция удаления чата скоро появится';
+
+  @override
+  String get reportComingSoon => 'Функция жалобы скоро появится';
+
+  @override
+  String get userProfileComingSoon =>
+      'Просмотр профиля пользователя скоро появится';
+
+  @override
+  String get failedToSendMessage => 'Не удалось отправить сообщение';
+
+  @override
+  String get attachFile => 'Прикрепить файл';
+
+  @override
+  String get attachImage => 'Прикрепить изображение';
+
+  @override
+  String get attachDocument => 'Прикрепить документ';
+
+  @override
+  String get allChats => 'Все чаты';
+
+  @override
+  String get unreadOnly => 'Только непрочитанные';
+
+  @override
+  String get markAsUnread => 'Пометить как непрочитанное';
+
+  @override
+  String get hideChat => 'Скрыть чат';
+
+  @override
+  String get messageDelivered => 'Доставлено';
+
+  @override
+  String get messageRead => 'Прочитано';
+
+  @override
+  String get messageSent => 'Отправлено';
+
+  @override
+  String get reply => 'Ответить';
+
+  @override
+  String get forward => 'Переслать';
+
+  @override
+  String get copy => 'Копировать';
+
+  @override
+  String get deleteMessage => 'Удалить';
+
+  @override
+  String get messageCopied => 'Сообщение скопировано';
+
+  @override
+  String get areYouSure => 'Вы уверены?';
 }

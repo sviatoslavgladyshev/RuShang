@@ -5,6 +5,7 @@ import 'package:shop/l10n/app_localizations.dart';
 import 'package:shop/models/product_model.dart';
 import 'package:shop/route/route_constants.dart';
 import 'package:shop/services/recommendation_service.dart';
+import 'package:shop/core/text_styles.dart';
 
 /// Personalized recommendations section for individual users
 class PersonalizedRecommendations extends StatefulWidget {
@@ -82,25 +83,17 @@ class _PersonalizedRecommendationsState extends State<PersonalizedRecommendation
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Padding(
-          padding: const EdgeInsets.symmetric(horizontal: defaultPadding),
-          child: Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [
-              Text(
-                l10n.recommendedForYou,
-                style: Theme.of(context).textTheme.titleSmall,
-              ),
-              TextButton(
-                onPressed: () {
-                  Navigator.pushNamed(context, allRecommendationsScreenRoute);
-                },
-                child: Text(l10n.viewAll),
-              ),
-            ],
+        SectionTitle(
+          title: l10n.recommendedForYou,
+          textStyle: Theme.of(context).textTheme.titleSmall,
+          action: TextButton(
+            onPressed: () {
+              Navigator.pushNamed(context, allRecommendationsScreenRoute);
+            },
+            child: Text(l10n.viewAll),
           ),
         ),
-        const SizedBox(height: defaultPadding / 2),
+        const SizedBox(height: defaultPadding / 4),
         SizedBox(
           height: 220,
           child: ListView.builder(
@@ -257,20 +250,12 @@ class _TrendingSectionState extends State<TrendingSection> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Padding(
-          padding: const EdgeInsets.symmetric(horizontal: defaultPadding),
-          child: Row(
-            children: [
-              const Icon(Icons.trending_up, color: primaryColor, size: 20),
-              const SizedBox(width: defaultPadding / 2),
-              Text(
-                l10n.trendingNow,
-                style: Theme.of(context).textTheme.titleSmall,
-              ),
-            ],
-          ),
+        SectionTitle(
+          title: l10n.trendingNow,
+          icon: Icons.trending_up,
+          textStyle: Theme.of(context).textTheme.titleSmall,
         ),
-        const SizedBox(height: defaultPadding / 2),
+        const SizedBox(height: defaultPadding / 4),
         SizedBox(
           height: 180,
           child: ListView.builder(
@@ -388,20 +373,11 @@ class _B2BPartnerRecommendationsState extends State<B2BPartnerRecommendations> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Padding(
-          padding: const EdgeInsets.symmetric(horizontal: defaultPadding),
-          child: Row(
-            children: [
-              const Icon(Icons.handshake_outlined, color: primaryColor, size: 20),
-              const SizedBox(width: defaultPadding / 2),
-              Text(
-                l10n.potentialPartners,
-                style: Theme.of(context).textTheme.titleSmall,
-              ),
-            ],
-          ),
+        SectionTitle(
+          title: l10n.potentialPartners,
+          icon: Icons.handshake_outlined,
+          textStyle: Theme.of(context).textTheme.titleSmall,
         ),
-        const SizedBox(height: defaultPadding / 2),
         SizedBox(
           height: 220,
           child: ListView.builder(

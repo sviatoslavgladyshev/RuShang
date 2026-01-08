@@ -17,7 +17,14 @@ String translateCategory(BuildContext context, String category) {
     'Спорт': l10n?.sports ?? 'Sports',
     'Красота': l10n?.beauty ?? 'Beauty',
     'Еда': l10n?.restaurants ?? 'Food', // Fallback to restaurants for "Еда"
+    'Юридические услуги': l10n?.legalServices ?? 'Legal Services',
   };
+  
+  // Also check if category contains Russian legal services text
+  final categoryLower = category.toLowerCase();
+  if (categoryLower.contains('юридич')) {
+    return l10n?.legalServices ?? 'Legal Services';
+  }
   
   return categoryMap[category] ?? category;
 }

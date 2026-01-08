@@ -146,5 +146,23 @@ class UserService {
       throw Exception('Failed to update profile image: $e');
     }
   }
+
+  /// Get user data by user ID (for viewing other users' profiles)
+  static Future<Map<String, dynamic>?> getUserDataById(String userId) async {
+    try {
+      final doc = await _firestore
+          .collection(_usersCollection)
+          .doc(userId)
+          .get();
+
+      if (doc.exists) {
+        return doc.data();
+      }
+      
+      return null;
+    } catch (e) {
+      throw Exception('Failed to get user data: $e');
+    }
+  }
 }
 

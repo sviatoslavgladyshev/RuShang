@@ -17,6 +17,7 @@
   "entertainment": "Entertainment",
   "restaurants": "Restaurants",
   "services": "Services",
+  "legalServices": "Legal Services",
   "businesses": "Businesses",
   "shops": "Shops",
   "education": "Education",
@@ -62,6 +63,8 @@
   "agreeWith": "I agree with the",
   "termsOfService": "Terms of service",
   "privacyPolicy": "& privacy policy.",
+  "profileTermsOfService": "Terms of service",
+  "profilePrivacyPolicy": "Privacy policy",
   "continueButton": "Continue",
   "@continueButton": {
     "description": "Continue button text"
@@ -414,10 +417,10 @@
   "unitPrice": "Unit price",
   "totalPrice": "Total price",
   "addToCart": "Add to cart",
-  "productDetails": "Product Details",
+  "productDetails": "Service Details",
   "returns": "Returns",
   "youMayAlsoLike": "You may also like",
-  "productInfo": "Product info",
+  "productInfo": "Service info",
   "reviewsCount": "({count} Reviews)",
   "@reviewsCount": {
     "description": "Review count in parentheses",
@@ -481,6 +484,9 @@
   "noActiveOffers": "No active offers",
   "noExpiredOffers": "No expired offers",
   "createFirstOffer": "Create your first offer to attract customers!",
+  "connectionRequestsTitle": "Connection Requests",
+  "activeOffersTitle": "Active Offers",
+  "expiredOffersTitle": "Expired Offers",
   "views": "views",
   "clicks": "clicks",
   "daysLeft": "days left",
@@ -564,6 +570,14 @@
   "pleaseEnterTitle": "Please enter a title",
   "offerDescription": "Describe your offer...",
   "terms": "Terms",
+  "timeline": "Timeline",
+  "discount": "Discount",
+  "from": "From",
+  "connectionRequestDetails": "Connection Request",
+  "validUntil": "Valid Until",
+  "respondedAt": "Responded At",
+  "responseMessage": "Response Message",
+  "businessId": "Business ID",
   "offerTerms": "Enter terms and conditions...",
   "proposedValue": "Proposed Value",
   
@@ -586,11 +600,14 @@
   "similarBusinesses": "Similar Businesses",
   "retry": "Retry",
   "noRecommendations": "No recommendations available",
-  "pendingRequests": "Pending Requests",
-  "activeOffers": "Active Offers",
+  "pendingRequests": "Pending",
+  "activeOffers": "Offers",
   "totalRequests": "Total Requests",
   "rating": "Rating",
   "quickActions": "Quick Actions",
+  "statistics": "Metrics",
+  "partnershipSuggestions": "Possible Partners",
+  "messages": "Messages",
   "serviceRequests": "Service Requests",
   "userNotFound": "No account found with this email.",
   "@userNotFound": {
@@ -615,6 +632,146 @@
   "phoneSignInNotSupported": "Phone sign in requires verification. Please use email.",
   "@phoneSignInNotSupported": {
     "description": "Message when phone sign in is not supported in login screen"
+  },
+  "lastMessage": "Last Message",
+  "@lastMessage": {
+    "description": "Label for the last message in a conversation"
+  },
+  "originalMessage": "Original",
+  "@originalMessage": {
+    "description": "Label for the original message before translation"
+  },
+  "hiddenMessages": "Hidden Messages",
+  "@hiddenMessages": {
+    "description": "Title for hidden messages section"
+  },
+  "unhideChat": "Unhide",
+  "@unhideChat": {
+    "description": "Button to unhide a chat"
+  },
+  "noMessagesYet": "No messages yet",
+  "@noMessagesYet": {
+    "description": "Message shown when there are no messages in a conversation"
+  },
+  "unread": "unread",
+  "@unread": {
+    "description": "Label for unread message count"
+  },
+  "viewProfile": "View Profile",
+  "@viewProfile": {
+    "description": "Menu option to view user profile"
+  },
+  "moreOptions": "More Options",
+  "@moreOptions": {
+    "description": "Menu option for more chat options"
+  },
+  "camera": "Camera",
+  "@camera": {
+    "description": "Camera option for image picker"
+  },
+  "gallery": "Gallery",
+  "@gallery": {
+    "description": "Gallery option for image picker"
+  },
+  "blockUser": "Block User",
+  "@blockUser": {
+    "description": "Option to block a user"
+  },
+  "deleteChat": "Delete Chat",
+  "@deleteChat": {
+    "description": "Option to delete a chat"
+  },
+  "report": "Report",
+  "@report": {
+    "description": "Option to report a user or chat"
+  },
+  "imageAttachmentComingSoon": "Image attachment feature coming soon",
+  "@imageAttachmentComingSoon": {
+    "description": "Message shown when image attachment is not yet implemented"
+  },
+  "blockUserComingSoon": "Block user feature coming soon",
+  "@blockUserComingSoon": {
+    "description": "Message shown when block user feature is not yet implemented"
+  },
+  "deleteChatComingSoon": "Delete chat feature coming soon",
+  "@deleteChatComingSoon": {
+    "description": "Message shown when delete chat feature is not yet implemented"
+  },
+  "reportComingSoon": "Report feature coming soon",
+  "@reportComingSoon": {
+    "description": "Message shown when report feature is not yet implemented"
+  },
+  "userProfileComingSoon": "User profile view coming soon",
+  "@userProfileComingSoon": {
+    "description": "Message shown when user profile view is not yet implemented"
+  },
+  "failedToSendMessage": "Failed to send message",
+  "@failedToSendMessage": {
+    "description": "Error message when message sending fails"
+  },
+  "attachFile": "Attach File",
+  "@attachFile": {
+    "description": "Menu option to attach a file"
+  },
+  "attachImage": "Attach Image",
+  "@attachImage": {
+    "description": "Menu option to attach an image"
+  },
+  "attachDocument": "Attach Document",
+  "@attachDocument": {
+    "description": "Menu option to attach a document"
+  },
+  "allChats": "All Chats",
+  "@allChats": {
+    "description": "Filter option to show all chats"
+  },
+  "unreadOnly": "Unread Only",
+  "@unreadOnly": {
+    "description": "Filter option to show only unread chats"
+  },
+  "markAsUnread": "Mark as Unread",
+  "@markAsUnread": {
+    "description": "Action to mark a chat as unread"
+  },
+  "hideChat": "Hide Chat",
+  "@hideChat": {
+    "description": "Action to hide a chat"
+  },
+  "messageDelivered": "Delivered",
+  "@messageDelivered": {
+    "description": "Indicator that message was delivered"
+  },
+  "messageRead": "Read",
+  "@messageRead": {
+    "description": "Indicator that message was read"
+  },
+  "messageSent": "Sent",
+  "@messageSent": {
+    "description": "Indicator that message was sent"
+  },
+  "reply": "Reply",
+  "@reply": {
+    "description": "Action to reply to a message"
+  },
+  "forward": "Forward",
+  "@forward": {
+    "description": "Action to forward a message"
+  },
+  "copy": "Copy",
+  "@copy": {
+    "description": "Action to copy a message"
+  },
+  "deleteMessage": "Delete",
+  "@deleteMessage": {
+    "description": "Action to delete a message"
+  },
+  "messageCopied": "Message copied",
+  "@messageCopied": {
+    "description": "Notification that message was copied"
+  },
+  "areYouSure": "Are you sure?",
+  "@areYouSure": {
+    "description": "Confirmation question"
   }
 }
 

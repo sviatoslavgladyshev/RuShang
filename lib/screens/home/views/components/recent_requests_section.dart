@@ -4,6 +4,7 @@ import 'package:shop/l10n/app_localizations.dart';
 import 'package:shop/services/service_request_service.dart';
 import 'package:shop/route/route_constants.dart';
 import 'package:shop/screens/bookings/views/bookings_screen.dart';
+import 'package:shop/core/text_styles.dart';
 import 'package:intl/intl.dart';
 
 class RecentRequestsSection extends StatelessWidget {
@@ -25,27 +26,18 @@ class RecentRequestsSection extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Padding(
-          padding: const EdgeInsets.symmetric(horizontal: defaultPadding),
-          child: Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [
-              Text(
-                l10n.myRecentBookings,
-                style: Theme.of(context).textTheme.titleMedium,
-              ),
-              TextButton(
-                onPressed: () {
-                  Navigator.push(
-                    context,
-                    MaterialPageRoute(
-                      builder: (_) => const BookingsScreen(),
-                    ),
-                  );
-                },
-                child: Text(l10n.viewAll),
-              ),
-            ],
+        SectionTitle(
+          title: l10n.myRecentBookings,
+          action: TextButton(
+            onPressed: () {
+              Navigator.push(
+                context,
+                MaterialPageRoute(
+                  builder: (_) => const BookingsScreen(),
+                ),
+              );
+            },
+            child: Text(l10n.viewAll),
           ),
         ),
         const SizedBox(height: defaultPadding / 2),

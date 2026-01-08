@@ -38,10 +38,10 @@ class ProfileCard extends StatelessWidget {
                 imageSrc,
                 radius: 100,
               )
-            : const Icon(
+            : Icon(
                 Icons.person,
                 size: 28,
-                color: Colors.grey,
+                color: Theme.of(context).textTheme.bodySmall?.color,
               ),
       ),
       title: Row(

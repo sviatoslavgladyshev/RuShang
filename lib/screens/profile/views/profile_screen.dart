@@ -15,6 +15,7 @@ import 'package:shop/services/location_service.dart';
 import 'package:shop/components/location_picker.dart';
 import 'package:shop/utils/translation_service.dart';
 import 'package:shop/route/route_constants.dart';
+import 'package:shop/main.dart';
 import 'account_screen.dart';
 
 import 'components/profile_card.dart';
@@ -138,6 +139,47 @@ class _ProfileScreenState extends State<ProfileScreen> {
     }
   }
 
+  Widget _buildThemeToggleTile(BuildContext context) {
+    final themeMode = MyApp.of(context)?.themeMode ?? ThemeMode.light;
+    final isDark = themeMode == ThemeMode.dark;
+    
+    return Column(
+      children: [
+        ListTile(
+          onTap: _toggleTheme,
+          minLeadingWidth: 24,
+          leading: Icon(
+            isDark ? Icons.dark_mode : Icons.light_mode,
+            size: 24,
+            color: Theme.of(context).iconTheme.color,
+          ),
+          title: const Text(
+            'Dark Theme',
+            style: TextStyle(fontSize: 14, height: 1),
+          ),
+          trailing: Switch(
+            value: isDark,
+            onChanged: (value) {
+              _toggleTheme();
+            },
+          ),
+        ),
+        const Divider(height: 1),
+      ],
+    );
+  }
+
+  void _toggleTheme() {
+    final myAppState = MyApp.of(context);
+    if (myAppState != null) {
+      final currentTheme = myAppState.themeMode;
+      final newTheme = currentTheme == ThemeMode.dark 
+          ? ThemeMode.light 
+          : ThemeMode.dark;
+      myAppState.setThemeMode(newTheme);
+    }
+  }
+
   Future<void> _loadUserData() async {
     try {
       final userData = await UserService.getUserData();
@@ -191,11 +233,18 @@ class _ProfileScreenState extends State<ProfileScreen> {
     final profileImageUrl = _userData?['profileImageUrl'] as String? ?? '';
     
     return Scaffold(
-      body: _isLoading
-          ? const Center(child: CircularProgressIndicator())
-          : ListView(
-              children: [
-                ProfileCard(
+      body: SafeArea(
+        child: _isLoading
+            ? const Center(child: CircularProgressIndicator())
+            : Column(
+                children: [
+                  // Add space between header and content
+                  SizedBox(height: defaultPadding),
+                  // Profile content
+                  Expanded(
+                    child: ListView(
+                      children: [
+                        ProfileCard(
                   name: displayName,
                   email: email,
                   imageSrc: profileImageUrl,
@@ -333,14 +382,6 @@ class _ProfileScreenState extends State<ProfileScreen> {
               Navigator.pushNamed(context, enableNotificationScreenRoute);
             },
           ),
-          ProfileMenuListTile(
-            text: l10n.preferences,
-            svgSrc: "assets/icons/Preferences.svg",
-            press: () {
-              Navigator.pushNamed(context, preferencesScreenRoute);
-            },
-          ),
-          const SizedBox(height: defaultPadding),
           DividerListTileWithTrilingText(
             svgSrc: "assets/icons/Language.svg",
             title: l10n.language,
@@ -361,6 +402,23 @@ class _ProfileScreenState extends State<ProfileScreen> {
             title: l10n.location,
             trilingText: _getLocationDisplayName(),
             press: _openLocationPicker,
+          ),
+          _buildThemeToggleTile(context),
+          DividerListTileWithTrilingText(
+            svgSrc: "assets/icons/Help.svg",
+            title: l10n.profilePrivacyPolicy,
+            trilingText: '',
+            press: () {
+              Navigator.pushNamed(context, termsOfServicesScreenRoute);
+            },
+          ),
+          DividerListTileWithTrilingText(
+            svgSrc: "assets/icons/FAQ.svg",
+            title: l10n.profileTermsOfService,
+            trilingText: '',
+            press: () {
+              Navigator.pushNamed(context, termsOfServicesScreenRoute);
+            },
           ),
           const SizedBox(height: defaultPadding),
           Padding(
@@ -404,7 +462,11 @@ class _ProfileScreenState extends State<ProfileScreen> {
               style: const TextStyle(color: errorColor, fontSize: 14, height: 1),
             ),
           )
-        ],
+                      ],
+                    ),
+                  ),
+                ],
+              ),
       ),
     );
   }

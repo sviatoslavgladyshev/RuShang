@@ -17,12 +17,14 @@
   "entertainment": "娱乐",
   "restaurants": "餐厅",
   "services": "服务",
+  "legalServices": "法律服务",
   "businesses": "商业",
   "shops": "商店",
   "education": "教育",
   "health": "健康",
   "sports": "体育",
   "beauty": "美容",
+  "statistics": "指标",
   "welcomeBack": "欢迎回来！",
   "loginDescription": "使用您注册时输入的数据登录。",
   "forgotPassword": "忘记密码？",
@@ -62,6 +64,8 @@
   "agreeWith": "我同意",
   "termsOfService": "服务条款",
   "privacyPolicy": "和隐私政策。",
+  "profileTermsOfService": "服务条款",
+  "profilePrivacyPolicy": "隐私政策",
   "continueButton": "继续",
   "@continueButton": {
     "description": "Continue button text"
@@ -193,6 +197,10 @@
   "shanghai": "上海",
   "community": "社区",
   "category": "类别",
+  "selectCategory": "选择类别",
+  "@selectCategory": {
+    "description": "类别选择对话框的标题"
+  },
   "allCategories": "所有类别",
   "allLocations": "所有位置",
   "sortBy": "排序",
@@ -261,6 +269,18 @@
   "completeRegistration": "完成注册",
   "@completeRegistration": {
     "description": "完成企业注册的按钮文本"
+  },
+  "completeBusinessSetupToGetStarted": "完成您的企业设置以开始使用",
+  "@completeBusinessSetupToGetStarted": {
+    "description": "在企业设置教程屏幕上显示的消息"
+  },
+  "completeLater": "稍后",
+  "@completeLater": {
+    "description": "暂时跳过企业设置的按钮文本"
+  },
+  "completeBusinessSetup": "设置企业",
+  "@completeBusinessSetup": {
+    "description": "从个人资料完成企业设置的按钮文本"
   },
   "publish": "发布",
   "noRecommendations": "暂无推荐",
@@ -398,10 +418,10 @@
   "unitPrice": "单价",
   "totalPrice": "总价",
   "addToCart": "添加到购物车",
-  "productDetails": "产品详情",
+  "productDetails": "服务详情",
   "returns": "退货",
   "youMayAlsoLike": "您可能还喜欢",
-  "productInfo": "产品信息",
+  "productInfo": "服务信息",
   "reviewsCount": "({count} 条评论)",
   "@reviewsCount": {
     "description": "括号中的评论数",
@@ -446,7 +466,7 @@
   "expiresAt": "过期时间",
   "termsAndConditions": "条款和条件",
   "publishOffer": "发布优惠",
-  "activeOffers": "活动优惠",
+  "activeOffers": "优惠",
   "expiredOffers": "已过期优惠",
   "views": "浏览量",
   "clicks": "点击量",
@@ -516,6 +536,9 @@
   "expired": "已过期",
   "noActiveOffers": "暂无有效优惠",
   "noExpiredOffers": "暂无过期优惠",
+  "connectionRequestsTitle": "连接请求",
+  "activeOffersTitle": "有效优惠",
+  "expiredOffersTitle": "过期优惠",
   "createFirstOffer": "创建您的第一个优惠来吸引客户！",
   "daysLeft": "剩余天数",
   "pause": "暂停",
@@ -588,10 +611,19 @@
   "terms": "条款",
   "offerTerms": "输入条款和条件...",
   "proposedValue": "建议价值",
+  "timeline": "时间线",
+  "discount": "折扣",
+  "from": "来自",
+  "connectionRequestDetails": "连接请求",
+  "validUntil": "有效期至",
+  "respondedAt": "回复时间",
+  "responseMessage": "回复消息",
+  "businessId": "商家ID",
   
   "recommendedForYou": "为您推荐",
   "trendingNow": "热门趋势",
   "potentialPartners": "潜在合作伙伴",
+  "messages": "信息",
   "matchesYourPreferences": "符合您的偏好",
   "highlyRated": "评分很高",
   "popular": "热门",
@@ -631,6 +663,148 @@
   "phoneSignInNotSupported": "手机登录需要验证。请使用电子邮件。",
   "@phoneSignInNotSupported": {
     "description": "登录屏幕不支持手机登录时的消息"
+  },
+  "partnershipSuggestions": "可能的合作伙伴",
+  "pendingRequests": "待处理",
+  "totalRequests": "总请求数",
+  "rating": "评分",
+  "quickActions": "快速操作",
+  "serviceRequests": "服务请求",
+  "lastMessage": "最后一条消息",
+  "@lastMessage": {
+    "description": "Label for the last message in a conversation"
+  },
+  "originalMessage": "原文",
+  "@originalMessage": {
+    "description": "Label for the original message before translation"
+  },
+  "hiddenMessages": "隐藏的消息",
+  "@hiddenMessages": {
+    "description": "Title for hidden messages section"
+  },
+  "unhideChat": "取消隐藏",
+  "@unhideChat": {
+    "description": "Button to unhide a chat"
+  },
+  "noMessagesYet": "还没有消息",
+  "@noMessagesYet": {
+    "description": "Message shown when there are no messages in a conversation"
+  },
+  "unread": "未读",
+  "@unread": {
+    "description": "Label for unread message count"
+  },
+  "viewProfile": "查看个人资料",
+  "@viewProfile": {
+    "description": "Menu option to view user profile"
+  },
+  "moreOptions": "更多选项",
+  "@moreOptions": {
+    "description": "Menu option for more chat options"
+  },
+  "camera": "相机",
+  "@camera": {
+    "description": "Camera option for image picker"
+  },
+  "gallery": "图库",
+  "@gallery": {
+    "description": "Gallery option for image picker"
+  },
+  "blockUser": "屏蔽用户",
+  "@blockUser": {
+    "description": "Option to block a user"
+  },
+  "deleteChat": "删除聊天",
+  "@deleteChat": {
+    "description": "Option to delete a chat"
+  },
+  "report": "举报",
+  "@report": {
+    "description": "Option to report a user or chat"
+  },
+  "imageAttachmentComingSoon": "图片附件功能即将推出",
+  "@imageAttachmentComingSoon": {
+    "description": "Message shown when image attachment is not yet implemented"
+  },
+  "blockUserComingSoon": "屏蔽用户功能即将推出",
+  "@blockUserComingSoon": {
+    "description": "Message shown when block user feature is not yet implemented"
+  },
+  "deleteChatComingSoon": "删除聊天功能即将推出",
+  "@deleteChatComingSoon": {
+    "description": "Message shown when delete chat feature is not yet implemented"
+  },
+  "reportComingSoon": "举报功能即将推出",
+  "@reportComingSoon": {
+    "description": "Message shown when report feature is not yet implemented"
+  },
+  "userProfileComingSoon": "用户个人资料视图即将推出",
+  "@userProfileComingSoon": {
+    "description": "Message shown when user profile view is not yet implemented"
+  },
+  "failedToSendMessage": "发送消息失败",
+  "@failedToSendMessage": {
+    "description": "Error message when message sending fails"
+  },
+  "attachFile": "附加文件",
+  "@attachFile": {
+    "description": "Menu option to attach a file"
+  },
+  "attachImage": "附加图片",
+  "@attachImage": {
+    "description": "Menu option to attach an image"
+  },
+  "attachDocument": "附加文档",
+  "@attachDocument": {
+    "description": "Menu option to attach a document"
+  },
+  "allChats": "所有聊天",
+  "@allChats": {
+    "description": "Filter option to show all chats"
+  },
+  "unreadOnly": "仅未读",
+  "@unreadOnly": {
+    "description": "Filter option to show only unread chats"
+  },
+  "markAsUnread": "标记为未读",
+  "@markAsUnread": {
+    "description": "Action to mark a chat as unread"
+  },
+  "hideChat": "隐藏聊天",
+  "@hideChat": {
+    "description": "Action to hide a chat"
+  },
+  "messageDelivered": "已送达",
+  "@messageDelivered": {
+    "description": "Indicator that message was delivered"
+  },
+  "messageRead": "已读",
+  "@messageRead": {
+    "description": "Indicator that message was read"
+  },
+  "messageSent": "已发送",
+  "@messageSent": {
+    "description": "Indicator that message was sent"
+  },
+  "reply": "回复",
+  "@reply": {
+    "description": "Action to reply to a message"
+  },
+  "forward": "转发",
+  "@forward": {
+    "description": "Action to forward a message"
+  },
+  "copy": "复制",
+  "@copy": {
+    "description": "Action to copy a message"
+  },
+  "deleteMessage": "删除",
+  "@deleteMessage": {
+    "description": "Action to delete a message"
+  },
+  "messageCopied": "消息已复制",
+  "@messageCopied": {
+    "description": "Notification that message was copied"
   }
 }
 

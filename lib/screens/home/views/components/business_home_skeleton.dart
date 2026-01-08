@@ -10,8 +10,15 @@ class BusinessHomeSkeleton extends StatelessWidget {
       slivers: [
         // Add space between header and stats cards
         SliverToBoxAdapter(
-          child: SizedBox(height: defaultPadding * 1.5),
+          child: SizedBox(height: defaultPadding),
         ),
+        
+        // Statistics section title
+        SliverToBoxAdapter(
+          child: _buildSectionTitleSkeleton(context),
+        ),
+        
+        const SliverToBoxAdapter(child: SizedBox(height: defaultPadding / 2)),
         
         // Stats cards skeleton
         SliverToBoxAdapter(
@@ -23,14 +30,31 @@ class BusinessHomeSkeleton extends StatelessWidget {
         
         SliverToBoxAdapter(child: SizedBox(height: defaultPadding)),
         
-        // Quick actions skeleton
+        // Partnership suggestions section title
+        SliverToBoxAdapter(
+          child: _buildSectionTitleWithActionSkeleton(context),
+        ),
+        
+        // Partnership suggestions skeleton
+        SliverToBoxAdapter(
+          child: _SkeletonPartnershipSuggestions(),
+        ),
+        
+        SliverToBoxAdapter(child: SizedBox(height: defaultPadding)),
+        
+        // Messages section title with action
+        SliverToBoxAdapter(
+          child: _buildSectionTitleWithActionSkeleton(context),
+        ),
+
+        // Messages list skeleton (vertical list inside card)
         SliverToBoxAdapter(
           child: Padding(
             padding: const EdgeInsets.symmetric(horizontal: defaultPadding),
-            child: _SkeletonQuickActions(),
+            child: _SkeletonMessagesList(),
           ),
         ),
-        
+
         SliverToBoxAdapter(child: SizedBox(height: defaultPadding)),
         
         // Pending requests section skeleton
@@ -56,7 +80,7 @@ class BusinessHomeSkeleton extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              _buildSectionTitleSkeleton(context),
+              _buildSectionTitleWithActionSkeleton(context),
               Padding(
                 padding: const EdgeInsets.symmetric(horizontal: defaultPadding),
                 child: _SkeletonOffersList(),
@@ -83,6 +107,30 @@ class BusinessHomeSkeleton extends StatelessWidget {
       ),
     );
   }
+
+  Widget _buildSectionTitleWithActionSkeleton(BuildContext context) {
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: defaultPadding),
+      child: Padding(
+        padding: const EdgeInsets.only(bottom: defaultPadding / 2),
+        child: Row(
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          children: [
+            _SkeletonBox(
+              width: 150,
+              height: 20,
+              borderRadius: 4,
+            ),
+            _SkeletonBox(
+              width: 60,
+              height: 16,
+              borderRadius: 4,
+            ),
+          ],
+        ),
+      ),
+    );
+  }
 }
 
 class _SkeletonStatsGrid extends StatelessWidget {
@@ -94,8 +142,103 @@ class _SkeletonStatsGrid extends StatelessWidget {
       physics: const NeverScrollableScrollPhysics(),
       crossAxisSpacing: defaultPadding / 2,
       mainAxisSpacing: defaultPadding / 2,
-      childAspectRatio: 1.5,
+      childAspectRatio: 2.05,
       children: List.generate(4, (index) => _SkeletonStatCard()),
+    );
+  }
+}
+
+class _SkeletonPartnershipSuggestions extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) {
+    return SizedBox(
+      height: 200,
+      child: ListView.builder(
+        scrollDirection: Axis.horizontal,
+        padding: const EdgeInsets.symmetric(horizontal: defaultPadding / 4),
+        itemCount: 3,
+        itemBuilder: (context, index) {
+          final isFirst = index == 0;
+          final isLast = index == 2;
+          return Padding(
+            padding: EdgeInsets.only(
+              left: isFirst ? defaultPadding : defaultPadding / 4,
+              right: isLast ? defaultPadding : defaultPadding / 4,
+            ),
+            child: _SkeletonPartnershipCard(),
+          );
+        },
+      ),
+    );
+  }
+}
+
+class _SkeletonPartnershipCard extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) {
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+    return Container(
+      width: 140,
+      height: 200,
+      child: Card(
+        color: isDark ? Theme.of(context).cardColor : Colors.white,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(defaultBorderRadious),
+          side: BorderSide(
+            color: isDark ? Colors.grey[700]! : Colors.grey.shade300,
+            width: 1.0,
+          ),
+        ),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Padding(
+              padding: EdgeInsets.only(
+                top: defaultPadding / 1.4,
+                bottom: defaultPadding / 2,
+              ),
+              child: Center(
+                child: _SkeletonBox(
+                  width: 80,
+                  height: 80,
+                  borderRadius: 40,
+                ),
+              ),
+            ),
+            Expanded(
+              child: Padding(
+                padding: const EdgeInsets.symmetric(
+                  horizontal: defaultPadding / 4,
+                  vertical: 0,
+                ),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.center,
+                  mainAxisAlignment: MainAxisAlignment.start,
+                  children: [
+                    _SkeletonBox(
+                      width: 80,
+                      height: 20,
+                      borderRadius: 4,
+                    ),
+                    const SizedBox(height: 2),
+                    _SkeletonBox(
+                      width: 100,
+                      height: 28,
+                      borderRadius: 4,
+                    ),
+                    const SizedBox(height: 4),
+                    _SkeletonBox(
+                      width: 100,
+                      height: 24,
+                      borderRadius: defaultBorderRadious * 2,
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          ],
+        ),
+      ),
     );
   }
 }
@@ -103,28 +246,50 @@ class _SkeletonStatsGrid extends StatelessWidget {
 class _SkeletonStatCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
+    final isDark = Theme.of(context).brightness == Brightness.dark;
     return Card(
+      color: isDark ? Theme.of(context).cardColor : Colors.white,
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(defaultBorderRadious),
+        side: BorderSide(
+          color: isDark ? Colors.grey[700]! : Colors.grey.shade300,
+          width: 1,
+        ),
+      ),
       child: Padding(
-        padding: const EdgeInsets.all(defaultPadding / 2),
+        padding: EdgeInsets.symmetric(
+          horizontal: defaultPadding,
+          vertical: defaultPadding / 3,
+        ),
         child: Column(
+          mainAxisSize: MainAxisSize.min,
           mainAxisAlignment: MainAxisAlignment.center,
+          crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             _SkeletonBox(
-              width: 32,
-              height: 32,
-              borderRadius: 16,
-            ),
-            const SizedBox(height: defaultPadding / 2),
-            _SkeletonBox(
-              width: 40,
-              height: 24,
+              width: 80,
+              height: 12,
               borderRadius: 4,
             ),
             const SizedBox(height: defaultPadding / 4),
-            _SkeletonBox(
-              width: 80,
-              height: 14,
-              borderRadius: 4,
+            Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              crossAxisAlignment: CrossAxisAlignment.center,
+              children: [
+                Expanded(
+                  child: _SkeletonBox(
+                    width: 40,
+                    height: 24,
+                    borderRadius: 4,
+                  ),
+                ),
+                const SizedBox(width: defaultPadding / 2),
+                _SkeletonBox(
+                  width: 40,
+                  height: 40,
+                  borderRadius: 20,
+                ),
+              ],
             ),
           ],
         ),
@@ -133,72 +298,20 @@ class _SkeletonStatCard extends StatelessWidget {
   }
 }
 
-class _SkeletonQuickActions extends StatelessWidget {
-  @override
-  Widget build(BuildContext context) {
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        _SkeletonBox(
-          width: 120,
-          height: 20,
-          borderRadius: 4,
-        ),
-        const SizedBox(height: defaultPadding / 2),
-        Row(
-          children: [
-            Expanded(
-              child: _SkeletonButton(),
-            ),
-            const SizedBox(width: defaultPadding / 2),
-            Expanded(
-              child: _SkeletonButton(),
-            ),
-          ],
-        ),
-        const SizedBox(height: defaultPadding / 2),
-        Row(
-          children: [
-            Expanded(
-              child: _SkeletonButton(),
-            ),
-            const SizedBox(width: defaultPadding / 2),
-            Expanded(
-              child: _SkeletonButton(),
-            ),
-          ],
-        ),
-      ],
-    );
-  }
-}
-
-class _SkeletonButton extends StatelessWidget {
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      height: 48,
-      decoration: BoxDecoration(
-        border: Border.all(
-          color: Theme.of(context).dividerColor.withOpacity(0.2),
-        ),
-        borderRadius: BorderRadius.circular(defaultBorderRadious),
-      ),
-      child: Center(
-        child: _SkeletonBox(
-          width: 100,
-          height: 16,
-          borderRadius: 4,
-        ),
-      ),
-    );
-  }
-}
 
 class _SkeletonRequestCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
+    final isDark = Theme.of(context).brightness == Brightness.dark;
     return Card(
+      color: isDark ? Theme.of(context).cardColor : Colors.white,
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(defaultBorderRadious),
+        side: BorderSide(
+          color: isDark ? Colors.grey[700]! : Colors.grey.shade300,
+          width: 1,
+        ),
+      ),
       margin: const EdgeInsets.only(bottom: defaultPadding / 2),
       child: ListTile(
         leading: _SkeletonBox(
@@ -260,9 +373,18 @@ class _SkeletonOffersList extends StatelessWidget {
 class _SkeletonOfferCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
+    final isDark = Theme.of(context).brightness == Brightness.dark;
     return Container(
       width: 280,
       child: Card(
+        color: isDark ? Theme.of(context).cardColor : Colors.white,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(defaultBorderRadious),
+          side: BorderSide(
+            color: isDark ? Colors.grey[700]! : Colors.grey.shade300,
+            width: 1.0,
+          ),
+        ),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
@@ -292,6 +414,91 @@ class _SkeletonOfferCard extends StatelessWidget {
             ),
           ],
         ),
+      ),
+    );
+  }
+}
+
+class _SkeletonMessagesList extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) {
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+    return Card(
+      color: isDark ? Theme.of(context).cardColor : Colors.white,
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(defaultBorderRadious),
+        side: BorderSide(
+          color: isDark ? Colors.grey[700]! : Colors.grey.shade300,
+          width: 1,
+        ),
+      ),
+      child: Column(
+        children: List.generate(4, (index) {
+          final isLast = index == 3;
+          return Column(
+            children: [
+              Padding(
+                padding: const EdgeInsets.symmetric(
+                  horizontal: defaultPadding,
+                  vertical: defaultPadding,
+                ),
+                child: Row(
+                  children: [
+                    _SkeletonBox(
+                      width: 48,
+                      height: 48,
+                      borderRadius: 24,
+                    ),
+                    const SizedBox(width: defaultPadding),
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Row(
+                            children: [
+                              Expanded(
+                                child: _SkeletonBox(
+                                  width: 120,
+                                  height: 14,
+                                  borderRadius: 4,
+                                ),
+                              ),
+                              const SizedBox(width: defaultPadding / 2),
+                              _SkeletonBox(
+                                width: 40,
+                                height: 12,
+                                borderRadius: 6,
+                              ),
+                            ],
+                          ),
+                          const SizedBox(height: 6),
+                          _SkeletonBox(
+                            width: double.infinity,
+                            height: 12,
+                            borderRadius: 4,
+                          ),
+                        ],
+                      ),
+                    ),
+                    const SizedBox(width: defaultPadding / 2),
+                    _SkeletonBox(
+                      width: 32,
+                      height: 18,
+                      borderRadius: 9,
+                    ),
+                  ],
+                ),
+              ),
+              if (!isLast)
+                Divider(
+                  height: 1,
+                  indent: defaultPadding + 48 + defaultPadding,
+                  endIndent: defaultPadding,
+                  color: isDark ? Colors.grey[700] : Colors.grey[300],
+                ),
+            ],
+          );
+        }),
       ),
     );
   }

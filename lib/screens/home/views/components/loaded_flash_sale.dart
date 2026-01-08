@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:shop/l10n/app_localizations.dart';
 import 'package:shop/route/route_constants.dart';
 import 'package:shop/models/product_model.dart';
+import 'package:shop/core/text_styles.dart';
 
 import '/components/Banner/M/banner_m_with_counter.dart';
 import '../../../../components/business/business_card.dart';
@@ -30,13 +31,12 @@ class LoadedFlashSale extends StatelessWidget {
           press: () {},
         ),
         const SizedBox(height: defaultPadding / 2),
-        Padding(
+        SectionTitle(
+          title: AppLocalizations.of(context)!.recommendedPlaces,
+          textStyle: Theme.of(context).textTheme.titleSmall,
           padding: const EdgeInsets.all(defaultPadding),
-          child: Text(
-            AppLocalizations.of(context)!.recommendedPlaces,
-            style: Theme.of(context).textTheme.titleSmall,
-          ),
         ),
+        const SizedBox(height: defaultPadding / 4),
         SizedBox(
           height: 220,
           child: ListView.builder(

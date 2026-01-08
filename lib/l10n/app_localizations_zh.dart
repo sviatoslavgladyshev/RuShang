@@ -51,6 +51,9 @@ class AppLocalizationsZh extends AppLocalizations {
   String get services => '服务';
 
   @override
+  String get legalServices => '法律服务';
+
+  @override
   String get businesses => '商业';
 
   @override
@@ -166,6 +169,12 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get privacyPolicy => '和隐私政策。';
+
+  @override
+  String get profileTermsOfService => '服务条款';
+
+  @override
+  String get profilePrivacyPolicy => '隐私政策';
 
   @override
   String get continueButton => '继续';
@@ -462,7 +471,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get category => '类别';
 
   @override
-  String get selectCategory => 'Выбрать категорию';
+  String get selectCategory => '选择类别';
 
   @override
   String get allLocations => '所有位置';
@@ -573,14 +582,13 @@ class AppLocalizationsZh extends AppLocalizations {
   String get completeRegistration => '完成注册';
 
   @override
-  String get completeBusinessSetupToGetStarted =>
-      'Завершите настройку бизнеса, чтобы начать работу';
+  String get completeBusinessSetupToGetStarted => '完成您的企业设置以开始使用';
 
   @override
-  String get completeLater => 'Позже';
+  String get completeLater => '稍后';
 
   @override
-  String get completeBusinessSetup => 'Настроить бизнес';
+  String get completeBusinessSetup => '设置企业';
 
   @override
   String get publish => '发布';
@@ -864,7 +872,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get addToCart => '添加到购物车';
 
   @override
-  String get productDetails => '产品详情';
+  String get productDetails => '服务详情';
 
   @override
   String get returns => '退货';
@@ -873,7 +881,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get youMayAlsoLike => '您可能还喜欢';
 
   @override
-  String get productInfo => '产品信息';
+  String get productInfo => '服务信息';
 
   @override
   String reviewsCount(int count) {
@@ -1032,6 +1040,15 @@ class AppLocalizationsZh extends AppLocalizations {
   String get createFirstOffer => '创建您的第一个优惠来吸引客户！';
 
   @override
+  String get connectionRequestsTitle => '连接请求';
+
+  @override
+  String get activeOffersTitle => '有效优惠';
+
+  @override
+  String get expiredOffersTitle => '过期优惠';
+
+  @override
   String get views => '浏览量';
 
   @override
@@ -1047,7 +1064,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get activate => '激活';
 
   @override
-  String get messages => '消息';
+  String get messages => '信息';
 
   @override
   String get noMessages => '暂无消息';
@@ -1272,6 +1289,30 @@ class AppLocalizationsZh extends AppLocalizations {
   String get proposedValue => '建议价值';
 
   @override
+  String get timeline => '时间线';
+
+  @override
+  String get discount => '折扣';
+
+  @override
+  String get from => '来自';
+
+  @override
+  String get connectionRequestDetails => '连接请求';
+
+  @override
+  String get validUntil => '有效期至';
+
+  @override
+  String get respondedAt => '回复时间';
+
+  @override
+  String get responseMessage => '回复消息';
+
+  @override
+  String get businessId => '商家ID';
+
+  @override
   String get trendingNow => '热门趋势';
 
   @override
@@ -1323,25 +1364,31 @@ class AppLocalizationsZh extends AppLocalizations {
   String get retry => '重试';
 
   @override
-  String get pendingRequests => 'Запросы в ожидании';
+  String get pendingRequests => '待处理';
 
   @override
-  String get activeOffers => '活动优惠';
+  String get activeOffers => '优惠';
 
   @override
-  String get totalRequests => 'Всего запросов';
+  String get totalRequests => '总请求数';
 
   @override
-  String get rating => 'Рейтинг';
+  String get rating => '评分';
 
   @override
-  String get quickActions => 'Быстрые действия';
+  String get quickActions => '快速操作';
 
   @override
-  String get serviceRequests => 'Запросы на услуги';
+  String get serviceRequests => '服务请求';
 
   @override
   String get userNotFound => '未找到此电子邮件的账户。';
+
+  @override
+  String get statistics => '指标';
+
+  @override
+  String get partnershipSuggestions => '可能的合作伙伴';
 
   @override
   String get wrongPassword => '密码不正确。';
@@ -1357,4 +1404,109 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get phoneSignInNotSupported => '手机登录需要验证。请使用电子邮件。';
+
+  @override
+  String get lastMessage => '最后一条消息';
+
+  @override
+  String get originalMessage => '原文';
+
+  @override
+  String get hiddenMessages => '隐藏的消息';
+
+  @override
+  String get unhideChat => '取消隐藏';
+
+  @override
+  String get noMessagesYet => '还没有消息';
+
+  @override
+  String get unread => '未读';
+
+  @override
+  String get viewProfile => '查看个人资料';
+
+  @override
+  String get moreOptions => '更多选项';
+
+  @override
+  String get camera => '相机';
+
+  @override
+  String get gallery => '图库';
+
+  @override
+  String get blockUser => '屏蔽用户';
+
+  @override
+  String get deleteChat => '删除聊天';
+
+  @override
+  String get report => '举报';
+
+  @override
+  String get imageAttachmentComingSoon => '图片附件功能即将推出';
+
+  @override
+  String get blockUserComingSoon => '屏蔽用户功能即将推出';
+
+  @override
+  String get deleteChatComingSoon => '删除聊天功能即将推出';
+
+  @override
+  String get reportComingSoon => '举报功能即将推出';
+
+  @override
+  String get userProfileComingSoon => '用户个人资料视图即将推出';
+
+  @override
+  String get failedToSendMessage => '发送消息失败';
+
+  @override
+  String get attachFile => '附加文件';
+
+  @override
+  String get attachImage => '附加图片';
+
+  @override
+  String get attachDocument => '附加文档';
+
+  @override
+  String get allChats => '所有聊天';
+
+  @override
+  String get unreadOnly => '仅未读';
+
+  @override
+  String get markAsUnread => '标记为未读';
+
+  @override
+  String get hideChat => '隐藏聊天';
+
+  @override
+  String get messageDelivered => '已送达';
+
+  @override
+  String get messageRead => '已读';
+
+  @override
+  String get messageSent => '已发送';
+
+  @override
+  String get reply => '回复';
+
+  @override
+  String get forward => '转发';
+
+  @override
+  String get copy => '复制';
+
+  @override
+  String get deleteMessage => '删除';
+
+  @override
+  String get messageCopied => '消息已复制';
+
+  @override
+  String get areYouSure => '您确定吗？';
 }

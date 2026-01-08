@@ -184,6 +184,12 @@ abstract class AppLocalizations {
   /// **'Услуги'**
   String get services;
 
+  /// No description provided for @legalServices.
+  ///
+  /// In ru, this message translates to:
+  /// **'Юридические услуги'**
+  String get legalServices;
+
   /// No description provided for @businesses.
   ///
   /// In ru, this message translates to:
@@ -417,6 +423,18 @@ abstract class AppLocalizations {
   /// In ru, this message translates to:
   /// **'политикой конфиденциальности'**
   String get privacyPolicy;
+
+  /// No description provided for @profileTermsOfService.
+  ///
+  /// In ru, this message translates to:
+  /// **'Условия использования'**
+  String get profileTermsOfService;
+
+  /// No description provided for @profilePrivacyPolicy.
+  ///
+  /// In ru, this message translates to:
+  /// **'Политика конфиденциальности'**
+  String get profilePrivacyPolicy;
 
   /// Continue button text
   ///
@@ -1765,7 +1783,7 @@ abstract class AppLocalizations {
   /// No description provided for @productDetails.
   ///
   /// In ru, this message translates to:
-  /// **'Детали товара'**
+  /// **'Детали услуги'**
   String get productDetails;
 
   /// No description provided for @returns.
@@ -1783,7 +1801,7 @@ abstract class AppLocalizations {
   /// No description provided for @productInfo.
   ///
   /// In ru, this message translates to:
-  /// **'Информация о товаре'**
+  /// **'Информация об услуге'**
   String get productInfo;
 
   /// Количество отзывов в скобках
@@ -2091,6 +2109,24 @@ abstract class AppLocalizations {
   /// In ru, this message translates to:
   /// **'Создайте первое предложение, чтобы привлечь клиентов!'**
   String get createFirstOffer;
+
+  /// No description provided for @connectionRequestsTitle.
+  ///
+  /// In ru, this message translates to:
+  /// **'Запросы на подключение'**
+  String get connectionRequestsTitle;
+
+  /// No description provided for @activeOffersTitle.
+  ///
+  /// In ru, this message translates to:
+  /// **'Активные предложения'**
+  String get activeOffersTitle;
+
+  /// No description provided for @expiredOffersTitle.
+  ///
+  /// In ru, this message translates to:
+  /// **'Истекшие предложения'**
+  String get expiredOffersTitle;
 
   /// No description provided for @views.
   ///
@@ -2572,6 +2608,54 @@ abstract class AppLocalizations {
   /// **'Предлагаемая сумма'**
   String get proposedValue;
 
+  /// No description provided for @timeline.
+  ///
+  /// In ru, this message translates to:
+  /// **'Временная шкала'**
+  String get timeline;
+
+  /// No description provided for @discount.
+  ///
+  /// In ru, this message translates to:
+  /// **'Скидка'**
+  String get discount;
+
+  /// No description provided for @from.
+  ///
+  /// In ru, this message translates to:
+  /// **'От'**
+  String get from;
+
+  /// No description provided for @connectionRequestDetails.
+  ///
+  /// In ru, this message translates to:
+  /// **'Запрос на подключение'**
+  String get connectionRequestDetails;
+
+  /// No description provided for @validUntil.
+  ///
+  /// In ru, this message translates to:
+  /// **'Действительно до'**
+  String get validUntil;
+
+  /// No description provided for @respondedAt.
+  ///
+  /// In ru, this message translates to:
+  /// **'Ответ получен'**
+  String get respondedAt;
+
+  /// No description provided for @responseMessage.
+  ///
+  /// In ru, this message translates to:
+  /// **'Сообщение ответа'**
+  String get responseMessage;
+
+  /// No description provided for @businessId.
+  ///
+  /// In ru, this message translates to:
+  /// **'ID бизнеса'**
+  String get businessId;
+
   /// No description provided for @trendingNow.
   ///
   /// In ru, this message translates to:
@@ -2677,19 +2761,19 @@ abstract class AppLocalizations {
   /// No description provided for @pendingRequests.
   ///
   /// In ru, this message translates to:
-  /// **'Запросы в ожидании'**
+  /// **'В ожидании'**
   String get pendingRequests;
 
   /// No description provided for @activeOffers.
   ///
   /// In ru, this message translates to:
-  /// **'Активные предложения'**
+  /// **'Предложения'**
   String get activeOffers;
 
   /// No description provided for @totalRequests.
   ///
   /// In ru, this message translates to:
-  /// **'Всего запросов'**
+  /// **'Запросы'**
   String get totalRequests;
 
   /// No description provided for @rating.
@@ -2715,6 +2799,18 @@ abstract class AppLocalizations {
   /// In ru, this message translates to:
   /// **'Аккаунт с этим email не найден.'**
   String get userNotFound;
+
+  /// No description provided for @statistics.
+  ///
+  /// In ru, this message translates to:
+  /// **'Метрики'**
+  String get statistics;
+
+  /// No description provided for @partnershipSuggestions.
+  ///
+  /// In ru, this message translates to:
+  /// **'Возможные партнеры'**
+  String get partnershipSuggestions;
 
   /// Сообщение об ошибке, когда пароль неверен
   ///
@@ -2745,6 +2841,216 @@ abstract class AppLocalizations {
   /// In ru, this message translates to:
   /// **'Вход по телефону требует проверки. Пожалуйста, используйте email.'**
   String get phoneSignInNotSupported;
+
+  /// Label for the last message in a conversation
+  ///
+  /// In ru, this message translates to:
+  /// **'Последнее сообщение'**
+  String get lastMessage;
+
+  /// Label for the original message before translation
+  ///
+  /// In ru, this message translates to:
+  /// **'Оригинал'**
+  String get originalMessage;
+
+  /// Title for hidden messages section
+  ///
+  /// In ru, this message translates to:
+  /// **'Скрытые сообщения'**
+  String get hiddenMessages;
+
+  /// Button to unhide a chat
+  ///
+  /// In ru, this message translates to:
+  /// **'Показать'**
+  String get unhideChat;
+
+  /// Message shown when there are no messages in a conversation
+  ///
+  /// In ru, this message translates to:
+  /// **'Пока нет сообщений'**
+  String get noMessagesYet;
+
+  /// Label for unread message count
+  ///
+  /// In ru, this message translates to:
+  /// **'непрочитанных'**
+  String get unread;
+
+  /// Menu option to view user profile
+  ///
+  /// In ru, this message translates to:
+  /// **'Просмотр профиля'**
+  String get viewProfile;
+
+  /// Menu option for more chat options
+  ///
+  /// In ru, this message translates to:
+  /// **'Больше опций'**
+  String get moreOptions;
+
+  /// Camera option for image picker
+  ///
+  /// In ru, this message translates to:
+  /// **'Камера'**
+  String get camera;
+
+  /// Gallery option for image picker
+  ///
+  /// In ru, this message translates to:
+  /// **'Галерея'**
+  String get gallery;
+
+  /// Option to block a user
+  ///
+  /// In ru, this message translates to:
+  /// **'Заблокировать пользователя'**
+  String get blockUser;
+
+  /// Option to delete a chat
+  ///
+  /// In ru, this message translates to:
+  /// **'Удалить чат'**
+  String get deleteChat;
+
+  /// Option to report a user or chat
+  ///
+  /// In ru, this message translates to:
+  /// **'Пожаловаться'**
+  String get report;
+
+  /// Message shown when image attachment is not yet implemented
+  ///
+  /// In ru, this message translates to:
+  /// **'Функция прикрепления изображений скоро появится'**
+  String get imageAttachmentComingSoon;
+
+  /// Message shown when block user feature is not yet implemented
+  ///
+  /// In ru, this message translates to:
+  /// **'Функция блокировки пользователя скоро появится'**
+  String get blockUserComingSoon;
+
+  /// Message shown when delete chat feature is not yet implemented
+  ///
+  /// In ru, this message translates to:
+  /// **'Функция удаления чата скоро появится'**
+  String get deleteChatComingSoon;
+
+  /// Message shown when report feature is not yet implemented
+  ///
+  /// In ru, this message translates to:
+  /// **'Функция жалобы скоро появится'**
+  String get reportComingSoon;
+
+  /// Message shown when user profile view is not yet implemented
+  ///
+  /// In ru, this message translates to:
+  /// **'Просмотр профиля пользователя скоро появится'**
+  String get userProfileComingSoon;
+
+  /// Error message when message sending fails
+  ///
+  /// In ru, this message translates to:
+  /// **'Не удалось отправить сообщение'**
+  String get failedToSendMessage;
+
+  /// Menu option to attach a file
+  ///
+  /// In ru, this message translates to:
+  /// **'Прикрепить файл'**
+  String get attachFile;
+
+  /// Menu option to attach an image
+  ///
+  /// In ru, this message translates to:
+  /// **'Прикрепить изображение'**
+  String get attachImage;
+
+  /// Menu option to attach a document
+  ///
+  /// In ru, this message translates to:
+  /// **'Прикрепить документ'**
+  String get attachDocument;
+
+  /// Filter option to show all chats
+  ///
+  /// In ru, this message translates to:
+  /// **'Все чаты'**
+  String get allChats;
+
+  /// Filter option to show only unread chats
+  ///
+  /// In ru, this message translates to:
+  /// **'Только непрочитанные'**
+  String get unreadOnly;
+
+  /// Action to mark a chat as unread
+  ///
+  /// In ru, this message translates to:
+  /// **'Пометить как непрочитанное'**
+  String get markAsUnread;
+
+  /// Action to hide a chat
+  ///
+  /// In ru, this message translates to:
+  /// **'Скрыть чат'**
+  String get hideChat;
+
+  /// Indicator that message was delivered
+  ///
+  /// In ru, this message translates to:
+  /// **'Доставлено'**
+  String get messageDelivered;
+
+  /// Indicator that message was read
+  ///
+  /// In ru, this message translates to:
+  /// **'Прочитано'**
+  String get messageRead;
+
+  /// Indicator that message was sent
+  ///
+  /// In ru, this message translates to:
+  /// **'Отправлено'**
+  String get messageSent;
+
+  /// Action to reply to a message
+  ///
+  /// In ru, this message translates to:
+  /// **'Ответить'**
+  String get reply;
+
+  /// Action to forward a message
+  ///
+  /// In ru, this message translates to:
+  /// **'Переслать'**
+  String get forward;
+
+  /// Action to copy a message
+  ///
+  /// In ru, this message translates to:
+  /// **'Копировать'**
+  String get copy;
+
+  /// Action to delete a message
+  ///
+  /// In ru, this message translates to:
+  /// **'Удалить'**
+  String get deleteMessage;
+
+  /// Notification that message was copied
+  ///
+  /// In ru, this message translates to:
+  /// **'Сообщение скопировано'**
+  String get messageCopied;
+
+  /// Confirmation question
+  ///
+  /// In ru, this message translates to:
+  /// **'Вы уверены?'**
+  String get areYouSure;
 }
 
 class _AppLocalizationsDelegate

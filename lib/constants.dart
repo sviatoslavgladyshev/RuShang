@@ -51,6 +51,12 @@ const Color warningColor = colors.AppColors.warning;
 const Color errorColor = colors.AppColors.error;
 const Color backgroundDarkColor = colors.AppColors.backgroundDark;
 
+// Stat card colors
+const Color statCardPrimaryColor = colors.AppColors.statCardPrimary;
+const Color statCardOrangeColor = colors.AppColors.statCardOrange;
+const Color statCardBlueColor = colors.AppColors.statCardBlue;
+const Color statCardAmberColor = colors.AppColors.statCardAmber;
+
 const double defaultPadding = spacing.AppSpacing.defaultPadding;
 const double defaultBorderRadious = spacing.AppSpacing.defaultBorderRadius;
 const Duration defaultDuration = spacing.AppDurations.defaultAnimation;

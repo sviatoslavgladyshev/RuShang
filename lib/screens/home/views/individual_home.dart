@@ -1,0 +1,138 @@
+import 'package:flutter/material.dart';
+import 'package:shop/constants.dart';
+import 'package:shop/l10n/app_localizations.dart';
+import 'package:shop/models/product_model.dart';
+import 'package:shop/services/service_request_service.dart';
+import 'package:shop/components/Banner/S/banner_s_style_1.dart';
+import 'package:shop/components/Banner/S/banner_s_style_5.dart';
+import 'package:shop/route/screen_export.dart';
+import 'components/offer_carousel_and_categories.dart';
+import 'components/loaded_business_section.dart';
+import 'components/loaded_flash_sale.dart';
+import 'components/recent_requests_section.dart';
+import 'components/personalized_recommendations.dart';
+
+class IndividualHomeScreen extends StatelessWidget {
+  const IndividualHomeScreen({
+    super.key,
+    required this.popularBusinesses,
+    required this.featuredBusinesses,
+    required this.recommendedBusinesses,
+    required this.mostPopularBusinesses,
+    required this.recentRequests,
+    required this.onRefresh,
+  });
+
+  final List<BusinessModel> popularBusinesses;
+  final List<BusinessModel> featuredBusinesses;
+  final List<BusinessModel> recommendedBusinesses;
+  final List<BusinessModel> mostPopularBusinesses;
+  final List<ServiceRequestModel> recentRequests;
+  final Future<void> Function() onRefresh;
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      body: SafeArea(
+        child: RefreshIndicator(
+          onRefresh: onRefresh,
+          child: CustomScrollView(
+            slivers: [
+              const SliverToBoxAdapter(child: OffersCarouselAndCategories()),
+              // Show recent requests for individual users
+              if (recentRequests.isNotEmpty)
+                SliverToBoxAdapter(
+                  child: RecentRequestsSection(requests: recentRequests),
+                ),
+              // Personalized recommendations for individual users
+              const SliverToBoxAdapter(
+                child: Padding(
+                  padding: EdgeInsets.only(top: defaultPadding),
+                  child: PersonalizedRecommendations(),
+                ),
+              ),
+              // Trending section for all users
+              const SliverToBoxAdapter(
+                child: Padding(
+                  padding: EdgeInsets.symmetric(vertical: defaultPadding),
+                  child: TrendingSection(),
+                ),
+              ),
+              // Popular Places
+              SliverToBoxAdapter(
+                child: LoadedBusinessSection(
+                  title: AppLocalizations.of(context)!.popularPlaces,
+                  businesses: popularBusinesses,
+                ),
+              ),
+              // Featured / Recommended
+              SliverPadding(
+                padding: const EdgeInsets.symmetric(vertical: defaultPadding * 1.5),
+                sliver: SliverToBoxAdapter(
+                  child: LoadedFlashSale(
+                    businesses: featuredBusinesses,
+                  ),
+                ),
+              ),
+              SliverToBoxAdapter(
+                child: Column(
+                  children: [
+                    BannerSStyle1(
+                      title: AppLocalizations.of(context)!.newPlaces,
+                      subtitle: AppLocalizations.of(context)!.recommended,
+                      discountParcent: 50,
+                      press: () {
+                        Navigator.pushNamed(context, onSaleScreenRoute);
+                      },
+                    ),
+                    const SizedBox(height: defaultPadding / 4),
+                  ],
+                ),
+              ),
+              // Best Places
+              SliverToBoxAdapter(
+                child: LoadedBusinessSection(
+                  title: AppLocalizations.of(context)!.bestPlaces,
+                  businesses: recommendedBusinesses,
+                ),
+              ),
+              // Most Popular
+              SliverToBoxAdapter(
+                child: LoadedBusinessSection(
+                  title: AppLocalizations.of(context)!.mostPopular,
+                  businesses: mostPopularBusinesses,
+                  isSecondary: true,
+                ),
+              ),
+              SliverToBoxAdapter(
+                child: Column(
+                  children: [
+                    const SizedBox(height: defaultPadding * 1.5),
+                    const SizedBox(height: defaultPadding / 4),
+                    BannerSStyle5(
+                      title: AppLocalizations.of(context)!.russianCommunity,
+                      subtitle: AppLocalizations.of(context)!.shanghai,
+                      bottomText: AppLocalizations.of(context)!.community.toUpperCase(),
+                      press: () {
+                        Navigator.pushNamed(context, onSaleScreenRoute);
+                      },
+                    ),
+                    const SizedBox(height: defaultPadding / 4),
+                  ],
+                ),
+              ),
+              // Additional Best Sellers
+              SliverToBoxAdapter(
+                child: LoadedBusinessSection(
+                  title: AppLocalizations.of(context)!.bestPlaces,
+                  businesses: recommendedBusinesses,
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+

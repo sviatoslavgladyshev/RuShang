@@ -51,6 +51,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get services => 'Services';
 
   @override
+  String get legalServices => 'Legal Services';
+
+  @override
   String get businesses => 'Businesses';
 
   @override
@@ -168,6 +171,12 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get privacyPolicy => '& privacy policy.';
+
+  @override
+  String get profileTermsOfService => 'Terms of service';
+
+  @override
+  String get profilePrivacyPolicy => 'Privacy policy';
 
   @override
   String get continueButton => 'Continue';
@@ -890,7 +899,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get addToCart => 'Add to cart';
 
   @override
-  String get productDetails => 'Product Details';
+  String get productDetails => 'Service Details';
 
   @override
   String get returns => 'Returns';
@@ -899,7 +908,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get youMayAlsoLike => 'You may also like';
 
   @override
-  String get productInfo => 'Product info';
+  String get productInfo => 'Service info';
 
   @override
   String reviewsCount(int count) {
@@ -1059,6 +1068,15 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get createFirstOffer =>
       'Create your first offer to attract customers!';
+
+  @override
+  String get connectionRequestsTitle => 'Connection Requests';
+
+  @override
+  String get activeOffersTitle => 'Active Offers';
+
+  @override
+  String get expiredOffersTitle => 'Expired Offers';
 
   @override
   String get views => 'views';
@@ -1304,6 +1322,30 @@ class AppLocalizationsEn extends AppLocalizations {
   String get proposedValue => 'Proposed Value';
 
   @override
+  String get timeline => 'Timeline';
+
+  @override
+  String get discount => 'Discount';
+
+  @override
+  String get from => 'From';
+
+  @override
+  String get connectionRequestDetails => 'Connection Request';
+
+  @override
+  String get validUntil => 'Valid Until';
+
+  @override
+  String get respondedAt => 'Responded At';
+
+  @override
+  String get responseMessage => 'Response Message';
+
+  @override
+  String get businessId => 'Business ID';
+
+  @override
   String get trendingNow => 'Trending Now';
 
   @override
@@ -1355,10 +1397,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get retry => 'Retry';
 
   @override
-  String get pendingRequests => 'Pending Requests';
+  String get pendingRequests => 'Pending';
 
   @override
-  String get activeOffers => 'Active Offers';
+  String get activeOffers => 'Offers';
 
   @override
   String get totalRequests => 'Total Requests';
@@ -1376,6 +1418,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get userNotFound => 'No account found with this email.';
 
   @override
+  String get statistics => 'Metrics';
+
+  @override
+  String get partnershipSuggestions => 'Possible Partners';
+
+  @override
   String get wrongPassword => 'Incorrect password.';
 
   @override
@@ -1391,4 +1439,110 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get phoneSignInNotSupported =>
       'Phone sign in requires verification. Please use email.';
+
+  @override
+  String get lastMessage => 'Last Message';
+
+  @override
+  String get originalMessage => 'Original';
+
+  @override
+  String get hiddenMessages => 'Hidden Messages';
+
+  @override
+  String get unhideChat => 'Unhide';
+
+  @override
+  String get noMessagesYet => 'No messages yet';
+
+  @override
+  String get unread => 'unread';
+
+  @override
+  String get viewProfile => 'View Profile';
+
+  @override
+  String get moreOptions => 'More Options';
+
+  @override
+  String get camera => 'Camera';
+
+  @override
+  String get gallery => 'Gallery';
+
+  @override
+  String get blockUser => 'Block User';
+
+  @override
+  String get deleteChat => 'Delete Chat';
+
+  @override
+  String get report => 'Report';
+
+  @override
+  String get imageAttachmentComingSoon =>
+      'Image attachment feature coming soon';
+
+  @override
+  String get blockUserComingSoon => 'Block user feature coming soon';
+
+  @override
+  String get deleteChatComingSoon => 'Delete chat feature coming soon';
+
+  @override
+  String get reportComingSoon => 'Report feature coming soon';
+
+  @override
+  String get userProfileComingSoon => 'User profile view coming soon';
+
+  @override
+  String get failedToSendMessage => 'Failed to send message';
+
+  @override
+  String get attachFile => 'Attach File';
+
+  @override
+  String get attachImage => 'Attach Image';
+
+  @override
+  String get attachDocument => 'Attach Document';
+
+  @override
+  String get allChats => 'All Chats';
+
+  @override
+  String get unreadOnly => 'Unread Only';
+
+  @override
+  String get markAsUnread => 'Mark as Unread';
+
+  @override
+  String get hideChat => 'Hide Chat';
+
+  @override
+  String get messageDelivered => 'Delivered';
+
+  @override
+  String get messageRead => 'Read';
+
+  @override
+  String get messageSent => 'Sent';
+
+  @override
+  String get reply => 'Reply';
+
+  @override
+  String get forward => 'Forward';
+
+  @override
+  String get copy => 'Copy';
+
+  @override
+  String get deleteMessage => 'Delete';
+
+  @override
+  String get messageCopied => 'Message copied';
+
+  @override
+  String get areYouSure => 'Are you sure?';
 }

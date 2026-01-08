@@ -86,8 +86,6 @@ class DividerListTileWithTrilingText extends StatelessWidget {
               const SizedBox(width: 4),
               SvgPicture.asset(
                 "assets/icons/miniRight.svg",
-                height: 16,
-                width: 16,
                 colorFilter: ColorFilter.mode(
                     Theme.of(context).iconTheme.color!.withOpacity(0.4),
                     BlendMode.srcIn),

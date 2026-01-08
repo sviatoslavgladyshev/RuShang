@@ -17,6 +17,7 @@
   "entertainment": "Развлечения",
   "restaurants": "Рестораны",
   "services": "Услуги",
+  "legalServices": "Юридические услуги",
   "businesses": "Бизнесы",
   "shops": "Магазины",
   "education": "Образование",
@@ -62,6 +63,8 @@
   "agreeWith": "Я согласен с",
   "termsOfService": "Условиями использования",
   "privacyPolicy": "политикой конфиденциальности",
+  "profileTermsOfService": "Условия использования",
+  "profilePrivacyPolicy": "Политика конфиденциальности",
   "continueButton": "Продолжить",
   "@continueButton": {
     "description": "Continue button text"
@@ -414,10 +417,10 @@
   "unitPrice": "Цена за единицу",
   "totalPrice": "Общая цена",
   "addToCart": "Добавить в корзину",
-  "productDetails": "Детали товара",
+  "productDetails": "Детали услуги",
   "returns": "Возвраты",
   "youMayAlsoLike": "Вам также может понравиться",
-  "productInfo": "Информация о товаре",
+  "productInfo": "Информация об услуге",
   "reviewsCount": "({count} отзывов)",
   "@reviewsCount": {
     "description": "Количество отзывов в скобках",
@@ -482,6 +485,9 @@
   "noActiveOffers": "Нет активных предложений",
   "noExpiredOffers": "Нет истекших предложений",
   "createFirstOffer": "Создайте первое предложение, чтобы привлечь клиентов!",
+  "connectionRequestsTitle": "Запросы на подключение",
+  "activeOffersTitle": "Активные предложения",
+  "expiredOffersTitle": "Истекшие предложения",
   "views": "просмотров",
   "clicks": "кликов",
   "daysLeft": "дней осталось",
@@ -567,10 +573,19 @@
   "terms": "Условия",
   "offerTerms": "Введите условия...",
   "proposedValue": "Предлагаемая сумма",
+  "timeline": "Временная шкала",
+  "discount": "Скидка",
+  "from": "От",
+  "connectionRequestDetails": "Запрос на подключение",
+  "validUntil": "Действительно до",
+  "respondedAt": "Ответ получен",
+  "responseMessage": "Сообщение ответа",
+  "businessId": "ID бизнеса",
   
   "recommendedForYou": "Рекомендовано для вас",
   "trendingNow": "В тренде",
   "potentialPartners": "Потенциальные партнёры",
+  "messages": "Сообщения",
   "matchesYourPreferences": "Соответствует вашим предпочтениям",
   "highlyRated": "Высокий рейтинг",
   "popular": "Популярный",
@@ -587,13 +602,15 @@
   "similarBusinesses": "Похожие компании",
   "retry": "Повторить",
   "noRecommendations": "Рекомендации недоступны",
-  "pendingRequests": "Запросы в ожидании",
-  "activeOffers": "Активные предложения",
-  "totalRequests": "Всего запросов",
+  "pendingRequests": "В ожидании",
+  "activeOffers": "Предложения",
+  "totalRequests": "Запросы",
   "rating": "Рейтинг",
   "quickActions": "Быстрые действия",
   "serviceRequests": "Запросы на услуги",
   "userNotFound": "Аккаунт с этим email не найден.",
+  "statistics": "Метрики",
+  "partnershipSuggestions": "Возможные партнеры",
   "@userNotFound": {
     "description": "Сообщение об ошибке, когда аккаунт пользователя не найден"
   },
@@ -616,6 +633,146 @@
   "phoneSignInNotSupported": "Вход по телефону требует проверки. Пожалуйста, используйте email.",
   "@phoneSignInNotSupported": {
     "description": "Сообщение, когда вход по телефону не поддерживается на экране входа"
+  },
+  "lastMessage": "Последнее сообщение",
+  "@lastMessage": {
+    "description": "Label for the last message in a conversation"
+  },
+  "originalMessage": "Оригинал",
+  "@originalMessage": {
+    "description": "Label for the original message before translation"
+  },
+  "hiddenMessages": "Скрытые сообщения",
+  "@hiddenMessages": {
+    "description": "Title for hidden messages section"
+  },
+  "unhideChat": "Показать",
+  "@unhideChat": {
+    "description": "Button to unhide a chat"
+  },
+  "noMessagesYet": "Пока нет сообщений",
+  "@noMessagesYet": {
+    "description": "Message shown when there are no messages in a conversation"
+  },
+  "unread": "непрочитанных",
+  "@unread": {
+    "description": "Label for unread message count"
+  },
+  "viewProfile": "Просмотр профиля",
+  "@viewProfile": {
+    "description": "Menu option to view user profile"
+  },
+  "moreOptions": "Больше опций",
+  "@moreOptions": {
+    "description": "Menu option for more chat options"
+  },
+  "camera": "Камера",
+  "@camera": {
+    "description": "Camera option for image picker"
+  },
+  "gallery": "Галерея",
+  "@gallery": {
+    "description": "Gallery option for image picker"
+  },
+  "blockUser": "Заблокировать пользователя",
+  "@blockUser": {
+    "description": "Option to block a user"
+  },
+  "deleteChat": "Удалить чат",
+  "@deleteChat": {
+    "description": "Option to delete a chat"
+  },
+  "report": "Пожаловаться",
+  "@report": {
+    "description": "Option to report a user or chat"
+  },
+  "imageAttachmentComingSoon": "Функция прикрепления изображений скоро появится",
+  "@imageAttachmentComingSoon": {
+    "description": "Message shown when image attachment is not yet implemented"
+  },
+  "blockUserComingSoon": "Функция блокировки пользователя скоро появится",
+  "@blockUserComingSoon": {
+    "description": "Message shown when block user feature is not yet implemented"
+  },
+  "deleteChatComingSoon": "Функция удаления чата скоро появится",
+  "@deleteChatComingSoon": {
+    "description": "Message shown when delete chat feature is not yet implemented"
+  },
+  "reportComingSoon": "Функция жалобы скоро появится",
+  "@reportComingSoon": {
+    "description": "Message shown when report feature is not yet implemented"
+  },
+  "userProfileComingSoon": "Просмотр профиля пользователя скоро появится",
+  "@userProfileComingSoon": {
+    "description": "Message shown when user profile view is not yet implemented"
+  },
+  "failedToSendMessage": "Не удалось отправить сообщение",
+  "@failedToSendMessage": {
+    "description": "Error message when message sending fails"
+  },
+  "attachFile": "Прикрепить файл",
+  "@attachFile": {
+    "description": "Menu option to attach a file"
+  },
+  "attachImage": "Прикрепить изображение",
+  "@attachImage": {
+    "description": "Menu option to attach an image"
+  },
+  "attachDocument": "Прикрепить документ",
+  "@attachDocument": {
+    "description": "Menu option to attach a document"
+  },
+  "allChats": "Все чаты",
+  "@allChats": {
+    "description": "Filter option to show all chats"
+  },
+  "unreadOnly": "Только непрочитанные",
+  "@unreadOnly": {
+    "description": "Filter option to show only unread chats"
+  },
+  "markAsUnread": "Пометить как непрочитанное",
+  "@markAsUnread": {
+    "description": "Action to mark a chat as unread"
+  },
+  "hideChat": "Скрыть чат",
+  "@hideChat": {
+    "description": "Action to hide a chat"
+  },
+  "messageDelivered": "Доставлено",
+  "@messageDelivered": {
+    "description": "Indicator that message was delivered"
+  },
+  "messageRead": "Прочитано",
+  "@messageRead": {
+    "description": "Indicator that message was read"
+  },
+  "messageSent": "Отправлено",
+  "@messageSent": {
+    "description": "Indicator that message was sent"
+  },
+  "reply": "Ответить",
+  "@reply": {
+    "description": "Action to reply to a message"
+  },
+  "forward": "Переслать",
+  "@forward": {
+    "description": "Action to forward a message"
+  },
+  "copy": "Копировать",
+  "@copy": {
+    "description": "Action to copy a message"
+  },
+  "deleteMessage": "Удалить",
+  "@deleteMessage": {
+    "description": "Action to delete a message"
+  },
+  "messageCopied": "Сообщение скопировано",
+  "@messageCopied": {
+    "description": "Notification that message was copied"
+  },
+  "areYouSure": "Вы уверены?",
+  "@areYouSure": {
+    "description": "Confirmation question"
   }
 }
 

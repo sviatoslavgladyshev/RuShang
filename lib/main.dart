@@ -1,10 +1,12 @@
 import 'dart:ui';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:shop/l10n/app_localizations.dart';
 import 'package:shop/route/route_constants.dart';
 import 'package:shop/route/router.dart' as router;
 import 'package:shop/theme/app_theme.dart';
+import 'package:shop/constants.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:shop/firebase_options.dart';
@@ -14,7 +16,14 @@ import 'package:shop/utils/translation_service.dart';
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
   
-  // Load environment variables
+  SystemChrome.setSystemUIOverlayStyle(const SystemUiOverlayStyle(
+    statusBarColor: Colors.transparent,
+    statusBarIconBrightness: Brightness.light,
+    statusBarBrightness: Brightness.light,
+    systemNavigationBarColor: Colors.white,
+    systemNavigationBarIconBrightness: Brightness.dark,
+  ));
+  
   try {
     await dotenv.load(fileName: ".env");
   } catch (e) {
@@ -25,7 +34,6 @@ void main() async {
     options: DefaultFirebaseOptions.currentPlatform,
   );
 
-  // Try to get Google Translate API key from environment
   final translateApiKey = dotenv.env['GOOGLE_TRANSLATE_API_KEY'] ?? 
       const String.fromEnvironment('GOOGLE_TRANSLATE_API_KEY', defaultValue: '');
   if (translateApiKey.isNotEmpty) {
@@ -47,13 +55,32 @@ class MyApp extends StatefulWidget {
 
 class _MyAppState extends State<MyApp> {
   late Locale _locale;
+  ThemeMode _themeMode = ThemeMode.light;
 
   Locale get locale => _locale;
+  ThemeMode get themeMode => _themeMode;
 
   void setLocale(Locale locale) {
     setState(() => _locale = locale);
     _saveLocale(locale);
     _updateLanguageInFirestore(locale.languageCode);
+  }
+
+  void setThemeMode(ThemeMode mode) {
+    setState(() => _themeMode = mode);
+    _saveThemeMode(mode);
+    _updateStatusBar(mode);
+  }
+
+  void _updateStatusBar(ThemeMode mode) {
+    final isDark = mode == ThemeMode.dark;
+    SystemChrome.setSystemUIOverlayStyle(SystemUiOverlayStyle(
+      statusBarColor: isDark ? Colors.white : Colors.transparent,
+      statusBarIconBrightness: isDark ? Brightness.dark : Brightness.light,
+      statusBarBrightness: isDark ? Brightness.dark : Brightness.light,
+      systemNavigationBarColor: isDark ? backgroundDarkColor : Colors.white,
+      systemNavigationBarIconBrightness: isDark ? Brightness.light : Brightness.dark,
+    ));
   }
 
   Future<void> _updateLanguageInFirestore(String languageCode) async {
@@ -92,25 +119,52 @@ class _MyAppState extends State<MyApp> {
     await prefs.setString('language_code', locale.languageCode);
   }
 
+  Future<void> _loadThemeMode() async {
+    final prefs = await SharedPreferences.getInstance();
+    final themeModeIndex = prefs.getInt('theme_mode');
+    if (themeModeIndex != null) {
+      final mode = ThemeMode.values[themeModeIndex];
+      setState(() => _themeMode = mode);
+      _updateStatusBar(mode);
+    }
+  }
+
+  Future<void> _saveThemeMode(ThemeMode mode) async {
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setInt('theme_mode', mode.index);
+  }
+
   @override
   void initState() {
     super.initState();
     _locale = _getDeviceLocale();
     _loadLocale();
+    _loadThemeMode();
   }
 
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(
-      debugShowCheckedModeBanner: false,
-      title: 'Rushang',
-      theme: AppTheme.lightTheme(context),
-      themeMode: ThemeMode.light,
-      onGenerateRoute: router.generateRoute,
-      initialRoute: authCheckScreenRoute,
-      localizationsDelegates: AppLocalizations.localizationsDelegates,
-      supportedLocales: AppLocalizations.supportedLocales,
-      locale: _locale,
+    final isDark = _themeMode == ThemeMode.dark;
+    return AnnotatedRegion<SystemUiOverlayStyle>(
+      value: SystemUiOverlayStyle(
+        statusBarColor: isDark ? Colors.white : Colors.transparent,
+        statusBarIconBrightness: isDark ? Brightness.dark : Brightness.light,
+        statusBarBrightness: isDark ? Brightness.dark : Brightness.light,
+        systemNavigationBarColor: isDark ? backgroundDarkColor : Colors.white,
+        systemNavigationBarIconBrightness: isDark ? Brightness.light : Brightness.dark,
+      ),
+      child: MaterialApp(
+        debugShowCheckedModeBanner: false,
+        title: 'Rushang',
+        theme: AppTheme.lightTheme(context, locale: _locale),
+        darkTheme: AppTheme.darkTheme(context, locale: _locale),
+        themeMode: _themeMode,
+        onGenerateRoute: router.generateRoute,
+        initialRoute: authCheckScreenRoute,
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
+        locale: _locale,
+      ),
     );
   }
 }

@@ -161,12 +161,15 @@ class _SkeletonBanner extends StatelessWidget {
 class _SkeletonCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
+    final isDark = Theme.of(context).brightness == Brightness.dark;
     return Container(
       width: 140,
       padding: const EdgeInsets.all(8),
       decoration: BoxDecoration(
+        color: isDark ? Theme.of(context).cardColor : Colors.white,
         border: Border.all(
-          color: Theme.of(context).dividerColor.withOpacity(0.2),
+          color: isDark ? Colors.grey[700]! : Colors.grey.shade300,
+          width: 1.0,
         ),
         borderRadius: BorderRadius.circular(defaultBorderRadious),
       ),
@@ -208,12 +211,15 @@ class _SkeletonCard extends StatelessWidget {
 class _SkeletonSecondaryCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
+    final isDark = Theme.of(context).brightness == Brightness.dark;
     return Container(
       width: 254,
       padding: const EdgeInsets.all(8),
       decoration: BoxDecoration(
+        color: isDark ? Theme.of(context).cardColor : Colors.white,
         border: Border.all(
-          color: Theme.of(context).dividerColor.withOpacity(0.2),
+          color: isDark ? Colors.grey[700]! : Colors.grey.shade300,
+          width: 1.0,
         ),
         borderRadius: BorderRadius.circular(defaultBorderRadious),
       ),

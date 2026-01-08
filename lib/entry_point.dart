@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:shop/l10n/app_localizations.dart';
 import 'package:shop/constants.dart';
@@ -13,13 +14,18 @@ import 'package:shop/components/location_picker.dart';
 import 'package:shop/utils/translation_service.dart';
 import 'package:shop/services/user_service.dart';
 import 'package:firebase_auth/firebase_auth.dart';
+import 'package:cloud_firestore/cloud_firestore.dart';
 import 'dart:async';
+import 'package:shop/components/logo.dart';
 
 class EntryPoint extends StatefulWidget {
   const EntryPoint({super.key});
 
   @override
   State<EntryPoint> createState() => _EntryPointState();
+
+  static _EntryPointState? of(BuildContext context) =>
+      context.findAncestorStateOfType<_EntryPointState>();
 }
 
 class _EntryPointState extends State<EntryPoint> {
@@ -30,10 +36,19 @@ class _EntryPointState extends State<EntryPoint> {
   bool _isLoadingLocation = true;
   double _scrollOffset = 0.0;
   StreamSubscription<User?>? _authStateSubscription;
+  StreamSubscription<QuerySnapshot>? _unreadMessagesSubscription;
   List<Widget>? _cachedPages;
   bool? _cachedIsBusiness;
+  int _unreadMessagesCount = 0;
 
-  // Pages for individual users: Home, Search, Messages, Bookings, Profile
+  void setCurrentIndex(int index) {
+    if (index != _currentIndex && index >= 0 && index < _pages.length) {
+      final isBusiness = AccountTypeManager.isBusiness();
+      if (isBusiness && index == 2) return;
+      setState(() => _currentIndex = index);
+    }
+  }
+
   List<Widget> get _individualPages => [
     const HomeScreen(),
     const DiscoverScreen(),
@@ -42,11 +57,10 @@ class _EntryPointState extends State<EntryPoint> {
     const ProfileScreen(),
   ];
 
-  // Pages for business users: Home, Messages, [placeholder for FAB], Offers, Profile
   List<Widget> get _businessPages => [
     const HomeScreen(),
     const ConversationsScreen(),
-    const SizedBox(), // Placeholder for FAB
+    const SizedBox(),
     const MyOffersScreen(),
     const ProfileScreen(),
   ];
@@ -56,31 +70,131 @@ class _EntryPointState extends State<EntryPoint> {
   @override
   void initState() {
     super.initState();
-    // Initialize pages cache
     _cachedIsBusiness = AccountTypeManager.isBusiness();
     _cachedPages = _cachedIsBusiness! ? _businessPages : _individualPages;
     _setupAuthListener();
     _loadLocation();
     _loadAccountType();
+    _setupUnreadMessagesListener();
+  }
+
+  void _setupUnreadMessagesListener() {
+    _unreadMessagesSubscription?.cancel();
+    _unreadMessagesSubscription = null;
+
+    final userId = FirebaseAuth.instance.currentUser?.uid;
+    if (userId == null) {
+      print('⚠️ Cannot setup unread messages listener: user is null');
+      return;
+    }
+
+    final isBusiness = AccountTypeManager.isBusiness();
+    final field = isBusiness ? 'businessOwnerId' : 'userId';
+    final unreadField = isBusiness ? 'unreadByBusiness' : 'unreadByUser';
+
+    print('📬 Setting up unread messages listener for user: $userId (isBusiness: $isBusiness, field: $field, unreadField: $unreadField)');
+
+    _fetchInitialUnreadCount(userId, field, unreadField);
+
+    _unreadMessagesSubscription = FirebaseFirestore.instance
+        .collection('chats')
+        .where(field, isEqualTo: userId)
+        .where('isActive', isEqualTo: true)
+        .snapshots()
+        .listen((snapshot) {
+      int totalUnread = 0;
+      print('📬 Snapshot received: ${snapshot.docs.length} chats');
+      for (var doc in snapshot.docs) {
+        final data = doc.data();
+        final unread = data[unreadField] as int? ?? 0;
+        print('📬 Chat ${doc.id}: $unreadField = $unread');
+        totalUnread += unread;
+      }
+      
+      if (snapshot.docs.isEmpty) {
+        totalUnread = _getSampleChatsUnreadCount(isBusiness);
+        print('📬 No real chats found, using sample chats unread count: $totalUnread');
+      }
+      
+      print('📬 Total unread messages count: $totalUnread');
+      if (mounted) {
+        setState(() {
+          _unreadMessagesCount = totalUnread;
+          print('📬 Updated _unreadMessagesCount to: $_unreadMessagesCount');
+        });
+      }
+    }, onError: (error) {
+      print('❌ Error in unread messages listener: $error');
+    });
+  }
+
+  Future<void> _fetchInitialUnreadCount(String userId, String field, String unreadField) async {
+    try {
+      final snapshot = await FirebaseFirestore.instance
+          .collection('chats')
+          .where(field, isEqualTo: userId)
+          .where('isActive', isEqualTo: true)
+          .get();
+      
+      int totalUnread = 0;
+      print('📬 Initial fetch: ${snapshot.docs.length} chats');
+      for (var doc in snapshot.docs) {
+        final data = doc.data();
+        final unread = data[unreadField] as int? ?? 0;
+        print('📬 Chat ${doc.id}: $unreadField = $unread');
+        totalUnread += unread;
+      }
+      
+      if (snapshot.docs.isEmpty) {
+        final isBusiness = AccountTypeManager.isBusiness();
+        totalUnread = _getSampleChatsUnreadCount(isBusiness);
+        print('📬 No real chats found, using sample chats unread count: $totalUnread');
+      }
+      
+      print('📬 Initial unread count: $totalUnread');
+      if (mounted) {
+        setState(() {
+          _unreadMessagesCount = totalUnread;
+          print('📬 Set initial _unreadMessagesCount to: $_unreadMessagesCount');
+        });
+      }
+    } catch (e) {
+      print('❌ Error fetching initial unread count: $e');
+    }
+  }
+
+  int _getSampleChatsUnreadCount(bool isBusiness) {
+    final sampleChats = [
+      {'unreadByBusiness': isBusiness ? 2 : 0, 'unreadByUser': isBusiness ? 0 : 1},
+      {'unreadByBusiness': 0, 'unreadByUser': 0},
+      {'unreadByBusiness': isBusiness ? 1 : 0, 'unreadByUser': 0},
+      {'unreadByBusiness': 0, 'unreadByUser': 0},
+      {'unreadByBusiness': 0, 'unreadByUser': 0},
+    ];
+    
+    final unreadField = isBusiness ? 'unreadByBusiness' : 'unreadByUser';
+    int total = 0;
+    for (var chat in sampleChats) {
+      total += chat[unreadField] as int? ?? 0;
+    }
+    return total;
   }
 
   @override
   void dispose() {
     _authStateSubscription?.cancel();
+    _unreadMessagesSubscription?.cancel();
     super.dispose();
   }
 
   void _setupAuthListener() {
-    // Listen for auth state changes (including user deletion)
     _authStateSubscription = FirebaseAuth.instance.authStateChanges().listen((user) {
       if (!mounted) return;
       
       if (user == null) {
-        // User was deleted or signed out
         print('⚠️ User authentication state changed - user is null');
         _handleUserDeleted();
       } else {
-        // Verify user still exists in Firestore
         _verifyUserExists(user.uid);
       }
     });
@@ -90,27 +204,24 @@ class _EntryPointState extends State<EntryPoint> {
     try {
       final userData = await UserService.getUserData();
       if (userData == null) {
-        // User doesn't exist in Firestore - sign them out
         print('⚠️ User $userId not found in Firestore - signing out');
         await _handleUserDeleted();
+      } else {
+        _setupUnreadMessagesListener();
       }
     } catch (e) {
       print('Error verifying user exists: $e');
-      // If we can't verify, sign out to be safe
       await _handleUserDeleted();
     }
   }
 
   Future<void> _handleUserDeleted() async {
     try {
-      // Clear local state
       AccountTypeManager.setAccountType(null);
       
-      // Sign out from Firebase Auth
       await FirebaseAuth.instance.signOut();
       
       if (mounted) {
-        // Navigate to onboarding
         Navigator.pushNamedAndRemoveUntil(
           context,
           onbordingScreenRoute,
@@ -131,10 +242,8 @@ class _EntryPointState extends State<EntryPoint> {
 
   Future<void> _loadAccountType() async {
     try {
-      // Verify user still exists
       final user = FirebaseAuth.instance.currentUser;
       if (user == null) {
-        // User was deleted - navigate to login
         if (mounted) {
           Navigator.pushNamedAndRemoveUntil(
             context,
@@ -147,7 +256,6 @@ class _EntryPointState extends State<EntryPoint> {
 
       final userData = await UserService.getUserData();
       if (userData == null) {
-        // User doesn't exist in Firestore - sign out
         print('⚠️ User ${user.uid} not found in Firestore - signing out');
         await FirebaseAuth.instance.signOut();
         AccountTypeManager.setAccountType(null);
@@ -166,7 +274,7 @@ class _EntryPointState extends State<EntryPoint> {
         final wasBusiness = AccountTypeManager.isBusiness();
         AccountTypeManager.setAccountType(accountType);
         final isNowBusiness = AccountTypeManager.isBusiness();
-        // Only rebuild if account type actually changed
+        _setupUnreadMessagesListener();
         if (wasBusiness != isNowBusiness) {
           _cachedPages = null; // Clear cache to force recreation
           if (mounted) {
@@ -176,10 +284,8 @@ class _EntryPointState extends State<EntryPoint> {
       }
     } catch (e) {
       print('Error loading account type: $e');
-      // If error, verify user still exists
       final user = FirebaseAuth.instance.currentUser;
       if (user == null || e.toString().contains('permission-denied') || e.toString().contains('not-found')) {
-        // User was deleted or doesn't have permission
         await FirebaseAuth.instance.signOut();
         AccountTypeManager.setAccountType(null);
         if (mounted) {
@@ -282,107 +388,108 @@ class _EntryPointState extends State<EntryPoint> {
 
     final headerOpacity = (_scrollOffset / 100).clamp(0.0, 0.9);
     final backgroundColor = Theme.of(context).scaffoldBackgroundColor;
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+    final isBusinessHome = isBusiness && _currentIndex == 0;
+    final isMessagesTab = (isBusiness && _currentIndex == 1) || (!isBusiness && _currentIndex == 2);
+    final isOffersTab = isBusiness && _currentIndex == 3;
+    final isProfileTab = _currentIndex == 4;
+    final appBarBackgroundColor = (isBusinessHome || isMessagesTab || isOffersTab || isProfileTab)
+        ? (isDark ? backgroundDarkColor : whiteColor)
+        : backgroundColor.withOpacity(1.0 - headerOpacity);
 
-    return Scaffold(
-      appBar: AppBar(
-        backgroundColor: backgroundColor.withOpacity(1.0 - headerOpacity),
-        leading: const SizedBox(),
-        leadingWidth: 0,
-        centerTitle: false,
-        toolbarHeight: 48,
-        title: Row(
-          children: [
-            Expanded(
-              child: isBusiness
-                  ? Text(
-                      l10n.myBusiness,
-                      style: Theme.of(context).textTheme.titleLarge?.copyWith(
-                            fontWeight: FontWeight.bold,
-                          ),
-                    )
-                  : Row(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        Container(
-                          width: 8,
-                          height: 8,
-                          decoration: BoxDecoration(
-                            color: primaryColor,
-                            shape: BoxShape.circle,
-                          ),
-                        ),
-                        const SizedBox(width: 4),
-                        Container(
-                          width: 8,
-                          height: 8,
-                          decoration: BoxDecoration(
-                            color: primaryColor.withOpacity(0.6),
-                            shape: BoxShape.circle,
-                          ),
-                        ),
-                        const SizedBox(width: 4),
-                        Container(
-                          width: 8,
-                          height: 8,
-                          decoration: BoxDecoration(
-                            color: primaryColor.withOpacity(0.3),
-                            shape: BoxShape.circle,
-                          ),
-                        ),
-                        const SizedBox(width: defaultPadding),
-                        Text(
-                          l10n.appName,
-                          style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                                fontWeight: FontWeight.bold,
-                              ),
-                        ),
-                      ],
-                    ),
-            ),
-          ],
-        ),
-        actions: [
-          InkWell(
-            onTap: _openLocationPicker,
-            child: Padding(
-              padding: const EdgeInsets.symmetric(
-                horizontal: defaultPadding / 2,
-                vertical: defaultPadding / 4,
-              ),
-              child: Row(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  Icon(Icons.location_on, size: 20, color: primaryColor),
-                  const SizedBox(width: defaultPadding / 4),
-                  if (_isLoadingLocation)
-                    const SizedBox(
-                      width: 12,
-                      height: 12,
-                      child: CircularProgressIndicator(strokeWidth: 2),
-                    )
-                  else
-                    Text(
-                      _translatedCity != null && _translatedCountry != null
-                          ? '$_translatedCity, $_translatedCountry'
-                          : _currentLocation?.displayName ?? 'Select',
-                      style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                            fontSize: 12,
-                            fontWeight: FontWeight.w500,
-                          ),
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                    ),
-                  const SizedBox(width: defaultPadding / 8),
-                  Icon(
-                    Icons.arrow_drop_down,
-                    size: 16,
-                    color: Theme.of(context).textTheme.bodyLarge?.color,
-                  ),
-                ],
+    return AnnotatedRegion<SystemUiOverlayStyle>(
+      value: SystemUiOverlayStyle(
+        statusBarColor: isDark ? Colors.white : Colors.transparent,
+        statusBarIconBrightness: isDark ? Brightness.dark : Brightness.light,
+        statusBarBrightness: isDark ? Brightness.dark : Brightness.light,
+        systemNavigationBarColor: isDark ? backgroundDarkColor : Colors.white,
+        systemNavigationBarIconBrightness: isDark ? Brightness.light : Brightness.dark,
+      ),
+      child: Scaffold(
+      appBar: PreferredSize(
+        preferredSize: const Size.fromHeight(48),
+        child: Container(
+          decoration: BoxDecoration(
+            color: appBarBackgroundColor,
+            border: Border(
+              bottom: BorderSide(
+                color: isDark ? Colors.grey[800]! : Colors.grey[300]!,
+                width: 0.5,
               ),
             ),
+            boxShadow: [
+              BoxShadow(
+                color: Colors.black.withOpacity(isDark ? 0.3 : 0.05),
+                blurRadius: 4,
+                offset: const Offset(0, 2),
+              ),
+            ],
           ),
-        ],
+          child: AppBar(
+            backgroundColor: Colors.transparent,
+            elevation: 0,
+            systemOverlayStyle: SystemUiOverlayStyle(
+              statusBarColor: isDark ? Colors.white : Colors.transparent,
+              statusBarIconBrightness: isDark ? Brightness.dark : Brightness.light,
+              statusBarBrightness: isDark ? Brightness.dark : Brightness.light,
+              systemNavigationBarColor: isDark ? backgroundDarkColor : Colors.white,
+              systemNavigationBarIconBrightness: isDark ? Brightness.light : Brightness.dark,
+            ),
+            leading: const SizedBox(),
+            leadingWidth: 0,
+            centerTitle: false,
+            toolbarHeight: 48,
+            title: Row(
+              children: [
+                Expanded(
+                child: Logo(),
+                ),
+              ],
+            ),
+            actions: [
+              InkWell(
+                onTap: _openLocationPicker,
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: defaultPadding / 2,
+                    vertical: defaultPadding / 4,
+                  ),
+                  child: Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Icon(Icons.location_on, size: 20, color: primaryColor),
+                      const SizedBox(width: defaultPadding / 4),
+                      if (_isLoadingLocation)
+                        const SizedBox(
+                          width: 12,
+                          height: 12,
+                          child: CircularProgressIndicator(strokeWidth: 2),
+                        )
+                      else
+                        Text(
+                          _translatedCity != null && _translatedCountry != null
+                              ? '$_translatedCity, $_translatedCountry'
+                              : _currentLocation?.displayName ?? 'Select',
+                          style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                                fontSize: 12,
+                                fontWeight: FontWeight.w500,
+                              ),
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                        ),
+                      const SizedBox(width: defaultPadding / 8),
+                      Icon(
+                        Icons.arrow_drop_down,
+                        size: 16,
+                        color: Theme.of(context).textTheme.bodyLarge?.color,
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+            ],
+          ),
+        ),
       ),
       body: IndexedStack(
         index: _currentIndex,
@@ -393,13 +500,27 @@ class _EntryPointState extends State<EntryPoint> {
         children: [
           Container(
             padding: const EdgeInsets.only(top: defaultPadding / 2),
-            color: Theme.of(context).brightness == Brightness.light
-                ? whiteColor
-                : backgroundDarkColor,
+            decoration: BoxDecoration(
+              color: Theme.of(context).brightness == Brightness.light
+                  ? whiteColor
+                  : backgroundDarkColor,
+              border: Border(
+                top: BorderSide(
+                  color: isDark ? Colors.grey[800]! : Colors.grey[300]!,
+                  width: 0.5,
+                ),
+              ),
+              boxShadow: [
+                BoxShadow(
+                  color: Colors.black.withOpacity(isDark ? 0.3 : 0.05),
+                  blurRadius: 4,
+                  offset: const Offset(0, -2),
+                ),
+              ],
+            ),
             child: BottomNavigationBar(
               currentIndex: _currentIndex,
               onTap: (index) {
-                // For business users, index 2 is the FAB placeholder - skip it
                 if (isBusiness && index == 2) return;
                 if (index != _currentIndex) {
                   setState(() => _currentIndex = index);
@@ -417,16 +538,15 @@ class _EntryPointState extends State<EntryPoint> {
                   : _buildIndividualNavItems(l10n, svgIcon),
             ),
           ),
-          // FAB for business users
           if (isBusiness)
             Positioned(
-              left: MediaQuery.of(context).size.width / 2 - 28,
-              top: 0,
+              left: MediaQuery.of(context).size.width / 2 - 20,
+              top: defaultPadding / 2 + 4, // Align with tab bar icons
               child: GestureDetector(
                 onTap: () => Navigator.pushNamed(context, businessPublishScreenRoute),
                 child: Container(
-                  width: 56,
-                  height: 56,
+                  width: 40,
+                  height: 40,
                   decoration: BoxDecoration(
                     color: primaryColor,
                     shape: BoxShape.circle,
@@ -438,16 +558,16 @@ class _EntryPointState extends State<EntryPoint> {
                       ),
                     ],
                   ),
-                  child: const Icon(Icons.add, color: whiteColor, size: 32),
+                  child: const Icon(Icons.add, color: whiteColor, size: 24),
                 ),
               ),
             ),
         ],
       ),
+      ),
     );
   }
 
-  /// Navigation items for individual users
   List<BottomNavigationBarItem> _buildIndividualNavItems(
     AppLocalizations l10n,
     SvgPicture Function(String, {Color? color}) svgIcon,
@@ -468,8 +588,84 @@ class _EntryPointState extends State<EntryPoint> {
         label: l10n.search,
       ),
       BottomNavigationBarItem(
-        icon: svgIcon("assets/icons/Chat.svg"),
-        activeIcon: svgIcon("assets/icons/Chat.svg", color: primaryColor),
+        icon: SizedBox(
+          width: 24,
+          height: 24,
+          child: Stack(
+            clipBehavior: Clip.none,
+            children: [
+              svgIcon("assets/icons/Chat.svg"),
+              if (_unreadMessagesCount > 0)
+                Positioned(
+                  right: -6,
+                  top: -6,
+                  child: Container(
+                    padding: _unreadMessagesCount > 9 
+                        ? const EdgeInsets.symmetric(horizontal: 4, vertical: 2)
+                        : const EdgeInsets.all(4),
+                    decoration: const BoxDecoration(
+                      color: Colors.red,
+                      shape: BoxShape.circle,
+                    ),
+                    constraints: const BoxConstraints(
+                      minWidth: 18,
+                      minHeight: 18,
+                    ),
+                    child: Center(
+                      child: Text(
+                        _unreadMessagesCount > 99 ? '99+' : '$_unreadMessagesCount',
+                        style: const TextStyle(
+                          color: Colors.white,
+                          fontSize: 10,
+                          fontWeight: FontWeight.bold,
+                        ),
+                        textAlign: TextAlign.center,
+                      ),
+                    ),
+                  ),
+                ),
+            ],
+          ),
+        ),
+        activeIcon: SizedBox(
+          width: 24,
+          height: 24,
+          child: Stack(
+            clipBehavior: Clip.none,
+            children: [
+              svgIcon("assets/icons/Chat.svg", color: primaryColor),
+              if (_unreadMessagesCount > 0)
+                Positioned(
+                  right: -6,
+                  top: -6,
+                  child: Container(
+                    padding: _unreadMessagesCount > 9 
+                        ? const EdgeInsets.symmetric(horizontal: 4, vertical: 2)
+                        : const EdgeInsets.all(4),
+                    decoration: const BoxDecoration(
+                      color: Colors.red,
+                      shape: BoxShape.circle,
+                    ),
+                    constraints: const BoxConstraints(
+                      minWidth: 18,
+                      minHeight: 18,
+                    ),
+                    child: Center(
+                      child: Text(
+                        _unreadMessagesCount > 99 ? '99+' : '$_unreadMessagesCount',
+                        style: const TextStyle(
+                          color: Colors.white,
+                          fontSize: 10,
+                          fontWeight: FontWeight.bold,
+                        ),
+                        textAlign: TextAlign.center,
+                      ),
+                    ),
+                  ),
+                ),
+            ],
+          ),
+        ),
         label: l10n.messages,
       ),
       BottomNavigationBarItem(
@@ -489,7 +685,6 @@ class _EntryPointState extends State<EntryPoint> {
     ];
   }
 
-  /// Navigation items for business users
   List<BottomNavigationBarItem> _buildBusinessNavItems(
     AppLocalizations l10n,
     SvgPicture Function(String, {Color? color}) svgIcon,
@@ -505,11 +700,86 @@ class _EntryPointState extends State<EntryPoint> {
         label: l10n.home,
       ),
       BottomNavigationBarItem(
-        icon: svgIcon("assets/icons/Chat.svg"),
-        activeIcon: svgIcon("assets/icons/Chat.svg", color: primaryColor),
+        icon: SizedBox(
+          width: 24,
+          height: 24,
+          child: Stack(
+            clipBehavior: Clip.none,
+            children: [
+              svgIcon("assets/icons/Chat.svg"),
+              if (_unreadMessagesCount > 0)
+                Positioned(
+                  right: -6,
+                  top: -6,
+                  child: Container(
+                    padding: _unreadMessagesCount > 9 
+                        ? const EdgeInsets.symmetric(horizontal: 4, vertical: 2)
+                        : const EdgeInsets.all(4),
+                    decoration: const BoxDecoration(
+                      color: Colors.red,
+                      shape: BoxShape.circle,
+                    ),
+                    constraints: const BoxConstraints(
+                      minWidth: 18,
+                      minHeight: 18,
+                    ),
+                    child: Center(
+                      child: Text(
+                        _unreadMessagesCount > 99 ? '99+' : '$_unreadMessagesCount',
+                        style: const TextStyle(
+                          color: Colors.white,
+                          fontSize: 10,
+                          fontWeight: FontWeight.bold,
+                        ),
+                        textAlign: TextAlign.center,
+                      ),
+                    ),
+                  ),
+                ),
+            ],
+          ),
+        ),
+        activeIcon: SizedBox(
+          width: 24,
+          height: 24,
+          child: Stack(
+            clipBehavior: Clip.none,
+            children: [
+              svgIcon("assets/icons/Chat.svg", color: primaryColor),
+              if (_unreadMessagesCount > 0)
+                Positioned(
+                  right: -6,
+                  top: -6,
+                  child: Container(
+                    padding: _unreadMessagesCount > 9 
+                        ? const EdgeInsets.symmetric(horizontal: 4, vertical: 2)
+                        : const EdgeInsets.all(4),
+                    decoration: const BoxDecoration(
+                      color: Colors.red,
+                      shape: BoxShape.circle,
+                    ),
+                    constraints: const BoxConstraints(
+                      minWidth: 18,
+                      minHeight: 18,
+                    ),
+                    child: Center(
+                      child: Text(
+                        _unreadMessagesCount > 99 ? '99+' : '$_unreadMessagesCount',
+                        style: const TextStyle(
+                          color: Colors.white,
+                          fontSize: 10,
+                          fontWeight: FontWeight.bold,
+                        ),
+                        textAlign: TextAlign.center,
+                      ),
+                    ),
+                  ),
+                ),
+            ],
+          ),
+        ),
         label: l10n.messages,
       ),
-      // Empty item for the FAB placeholder
       const BottomNavigationBarItem(
         icon: SizedBox(width: 24, height: 24),
         label: '',

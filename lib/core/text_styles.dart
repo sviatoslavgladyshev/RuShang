@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import '../constants.dart';
+import '../constants.dart' show defaultPadding, primaryColor;
 
 /// Standardized text styles for the app
 class AppTextStyles {
@@ -8,10 +8,12 @@ class AppTextStyles {
   /// Section title style - used for section headings throughout the app
   static TextStyle sectionTitle(BuildContext context) {
     return Theme.of(context).textTheme.titleLarge?.copyWith(
-          fontWeight: FontWeight.bold,
+          fontWeight: FontWeight.w700,
+          fontFamily: 'Inter',
         ) ?? const TextStyle(
-          fontSize: 20,
-          fontWeight: FontWeight.bold,
+          fontSize: 16,
+          fontWeight: FontWeight.w700,
+          fontFamily: 'Inter',
         );
   }
 
@@ -56,38 +58,55 @@ class AppTextStyles {
 
   /// Stat label style - used for statistics labels
   static TextStyle statLabel(BuildContext context) {
-    return Theme.of(context).textTheme.bodySmall ?? const TextStyle(
-          fontSize: 12,
+    return Theme.of(context).textTheme.bodySmall?.copyWith(
+          fontSize: 13,
+          fontWeight: FontWeight.w600,
+          color: Theme.of(context).textTheme.bodySmall?.color,
+          fontFamily: 'Inter',
+        ) ?? TextStyle(
+          fontSize: 13,
+          fontWeight: FontWeight.w600,
+          fontFamily: 'Inter',
+          color: Theme.of(context).textTheme.bodySmall?.color,
         );
   }
 }
 
-/// Standardized section title widget
+/// Standardized section title widget - matches the standard styling used throughout the app
 class SectionTitle extends StatelessWidget {
   const SectionTitle({
     super.key,
     required this.title,
-    this.padding,
     this.action,
+    this.icon,
+    this.textStyle,
+    this.padding,
   });
 
   final String title;
-  final EdgeInsets? padding;
   final Widget? action;
+  final IconData? icon;
+  final TextStyle? textStyle;
+  final EdgeInsets? padding;
 
   @override
   Widget build(BuildContext context) {
+    final style = textStyle ?? AppTextStyles.sectionTitle(context);
+    
     return Padding(
-      padding: padding ?? EdgeInsets.symmetric(
-        horizontal: defaultPadding,
-        vertical: defaultPadding / 2,
-      ),
+      padding: padding ?? const EdgeInsets.symmetric(horizontal: defaultPadding),
       child: Row(
-        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+        mainAxisAlignment: action != null 
+            ? MainAxisAlignment.spaceBetween 
+            : MainAxisAlignment.start,
         children: [
+          if (icon != null) ...[
+            Icon(icon, color: primaryColor, size: 20),
+            const SizedBox(width: defaultPadding / 2),
+          ],
           Text(
             title,
-            style: AppTextStyles.sectionTitle(context),
+            style: style,
           ),
           if (action != null) action!,
         ],

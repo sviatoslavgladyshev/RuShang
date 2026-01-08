@@ -15,6 +15,16 @@ class AccountScreen extends StatefulWidget {
 
   @override
   State<AccountScreen> createState() => _AccountScreenState();
+
+  /// Get cached user image URL (for use by other screens)
+  static String? getCachedUserImageUrl() {
+    if (_AccountScreenState._cachedUserData == null) return null;
+    final isBusiness = AccountTypeManager.isBusiness();
+    if (isBusiness && _AccountScreenState._cachedBusinessData != null) {
+      return _AccountScreenState._cachedBusinessData!.image;
+    }
+    return _AccountScreenState._cachedUserData!['profileImageUrl'] as String?;
+  }
 }
 
 class _AccountScreenState extends State<AccountScreen> {

@@ -196,6 +196,11 @@ Route<dynamic> generateRoute(RouteSettings settings) {
         child: const AllRecommendationsScreen(),
         settings: settings,
       );
+    case allPartnershipSuggestionsScreenRoute:
+      return createCustomPageRoute(
+        child: const AllPartnershipSuggestionsScreen(),
+        settings: settings,
+      );
     case onSaleScreenRoute:
       return createCustomPageRoute(
         child: const OnSaleScreen(),
@@ -244,6 +249,16 @@ Route<dynamic> generateRoute(RouteSettings settings) {
     case userInfoScreenRoute:
       return createCustomPageRoute(
         child: const UserInfoScreen(),
+        settings: settings,
+      );
+    case userProfileScreenRoute:
+      final args = settings.arguments as Map<String, dynamic>?;
+      return createCustomPageRoute(
+        child: UserProfileScreen(
+          userId: args?['userId'] as String? ?? '',
+          userName: args?['userName'] as String?,
+          userImage: args?['userImage'] as String?,
+        ),
         settings: settings,
       );
     // case currentPasswordScreenRoute:

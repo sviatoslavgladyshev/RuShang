@@ -4,7 +4,6 @@ import 'package:shop/l10n/app_localizations.dart';
 import 'package:shop/utils/translation_service.dart';
 
 import '../../../../constants.dart';
-import 'product_availability_tag.dart';
 
 class ProductInfo extends StatefulWidget {
   const ProductInfo({
@@ -15,12 +14,14 @@ class ProductInfo extends StatefulWidget {
     required this.rating,
     required this.numOfReviews,
     required this.isAvailable,
+    this.brandColor,
   });
 
   final String title, brand, description;
   final double rating;
   final int numOfReviews;
   final bool isAvailable;
+  final Color? brandColor;
 
   @override
   State<ProductInfo> createState() => _ProductInfoState();
@@ -143,7 +144,10 @@ class _ProductInfoState extends State<ProductInfo> {
           children: [
             Text(
               widget.brand.toUpperCase(),
-              style: const TextStyle(fontWeight: FontWeight.w500),
+              style: TextStyle(
+                fontWeight: FontWeight.w500,
+                color: widget.brandColor,
+              ),
             ),
             const SizedBox(height: defaultPadding / 2),
             Row(
@@ -158,20 +162,6 @@ class _ProductInfoState extends State<ProductInfo> {
                 ),
               ],
               ),
-            const SizedBox(height: defaultPadding),
-            Row(
-              children: [
-                ProductAvailabilityTag(isAvailable: widget.isAvailable),
-                const Spacer(),
-                SvgPicture.asset("assets/icons/Star_filled.svg"),
-                const SizedBox(width: defaultPadding / 4),
-                Text(
-                  "${widget.rating} ",
-                  style: Theme.of(context).textTheme.bodyLarge,
-                ),
-                Text(l10n.reviewsCount(widget.numOfReviews))
-              ],
-            ),
             const SizedBox(height: defaultPadding),
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
