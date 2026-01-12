@@ -102,38 +102,39 @@ class OfferCard extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
+                  // Title and days left row
                   Row(
+                    crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Expanded(
-                        child: Text(
-                          offer.title,
-                          style: Theme.of(context).textTheme.titleSmall?.copyWith(
-                                fontWeight: FontWeight.bold,
-                                color: Theme.of(context).textTheme.titleSmall?.color,
-                              ),
+                        child: Transform.translate(
+                          offset: const Offset(-4, -2),
+                          child: Text(
+                            offer.title,
+                            style: Theme.of(context).textTheme.titleSmall?.copyWith(
+                                  fontWeight: FontWeight.bold,
+                                  color: Theme.of(context).textTheme.titleSmall?.color,
+                                ),
+                          ),
                         ),
                       ),
-                      Transform.translate(
-                        offset: const Offset(0, -2),
-                        child: Container(
-                          padding: const EdgeInsets.symmetric(
-                            horizontal: 6,
-                            vertical: 3,
-                          ),
-                          decoration: BoxDecoration(
-                            color: isExpired ? errorColor : successColor,
-                            borderRadius: BorderRadius.circular(12),
-                          ),
-                          child: Text(
-                            isExpired ? l10n.expired : l10n.active,
-                            style: const TextStyle(
-                              color: Colors.white,
-                              fontSize: 9,
-                              fontWeight: FontWeight.bold,
+                      if (offer.expiresAt != null)
+                        Padding(
+                          padding: const EdgeInsets.only(right: defaultPadding / 2),
+                          child: Transform.translate(
+                            offset: const Offset(4, 2),
+                            child: Text(
+                              '${offer.daysRemaining} ${l10n.daysLeft}',
+                              style: TextStyle(
+                                color: offer.daysRemaining <= 3
+                                    ? errorColor
+                                    : Theme.of(context).textTheme.bodySmall?.color,
+                                fontWeight: FontWeight.w500,
+                                fontSize: 11,
+                              ),
                             ),
                           ),
                         ),
-                      ),
                     ],
                   ),
                   const SizedBox(height: defaultPadding / 4),
@@ -152,18 +153,6 @@ class OfferCard extends StatelessWidget {
                         value: offer.clicks.toString(),
                         label: l10n.clicks,
                       ),
-                      const Spacer(),
-                      if (offer.expiresAt != null)
-                        Text(
-                          '${offer.daysRemaining} ${l10n.daysLeft}',
-                          style: TextStyle(
-                            color: offer.daysRemaining <= 3
-                                ? errorColor
-                                : Theme.of(context).textTheme.bodySmall?.color,
-                            fontWeight: FontWeight.w500,
-                            fontSize: 11,
-                          ),
-                        ),
                     ],
                   ),
 

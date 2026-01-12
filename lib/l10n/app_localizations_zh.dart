@@ -825,6 +825,90 @@ class AppLocalizationsZh extends AppLocalizations {
   String get translating => '翻译中...';
 
   @override
+  String get createPost => '创建帖子';
+
+  @override
+  String get whatWouldYouLikeToPost => '您想发布什么？';
+
+  @override
+  String get chooseContentType => '选择内容类型';
+
+  @override
+  String get postTypeEvent => '活动';
+
+  @override
+  String get postTypeEventSubtitle => '发布活动信息';
+
+  @override
+  String get postTypeService => '服务';
+
+  @override
+  String get postTypeServiceSubtitle => '发布服务或服务信息';
+
+  @override
+  String get postTypeProduct => '商品';
+
+  @override
+  String get postTypeProductSubtitle => '发布商品信息';
+
+  @override
+  String get postTypeRequest => '请求';
+
+  @override
+  String get postTypeRequestSubtitle => '发布服务请求或帮助请求';
+
+  @override
+  String get pleaseSelectTypeFirst => '请先选择类型';
+
+  @override
+  String get requestFromBusiness => '来自商家的请求';
+
+  @override
+  String get whatDoYouNeed => '您需要什么？';
+
+  @override
+  String get whatDoYouNeedHint => '描述您需要的服务或商品';
+
+  @override
+  String get preferredDateRange => '首选日期范围';
+
+  @override
+  String get preferredTime => '首选时间';
+
+  @override
+  String get image_chooseFromGallery => '从相册选择';
+
+  @override
+  String get image_takePhoto => '拍照';
+
+  @override
+  String get image_removeImage => '删除图片';
+
+  @override
+  String get image_changeImage => '更改图片';
+
+  @override
+  String get image_uploadImage => '上传图片';
+
+  @override
+  String get image_tapToReplaceOrPreview => '点击替换或预览';
+
+  @override
+  String get image_chooseFromGalleryOrCamera => '从相册或相机选择';
+
+  @override
+  String get image_tapToUpload => '点击上传';
+
+  @override
+  String get image_uploading => '上传中...';
+
+  @override
+  String get upload => '上传';
+
+  @override
+  String get remove => '移除';
+
+  @override
   String get translationFailed => '翻译失败';
 
   @override
@@ -962,7 +1046,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get offerDetails => '优惠详情';
 
   @override
-  String get offerTitle => '输入报价标题';
+  String get offerTitle => '标题';
 
   @override
   String get enterOfferTitle => '请输入优惠标题';
@@ -1128,6 +1212,45 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get pleaseSelectTime => '请选择时间';
+
+  @override
+  String get pleaseSelectBusiness => '请选择商家';
+
+  @override
+  String get publishType => '发布类型';
+
+  @override
+  String get selectType => '选择类型';
+
+  @override
+  String get businessServiceProposal => '服务';
+
+  @override
+  String get request => '请求';
+
+  @override
+  String get serviceRequestInformation => '服务请求信息';
+
+  @override
+  String get loadingBusinesses => '正在加载商家...';
+
+  @override
+  String get selectBusiness => '选择商家';
+
+  @override
+  String get selectBusinessHint => '选择一个商家';
+
+  @override
+  String get serviceName => '服务名称';
+
+  @override
+  String get enterServiceName => '输入服务名称';
+
+  @override
+  String get pleaseEnterServiceName => '请输入服务名称';
+
+  @override
+  String get preferredDate => '首选日期';
 
   @override
   String get enterBookingDescription => '输入预约描述或特殊要求...';
@@ -1508,5 +1631,77 @@ class AppLocalizationsZh extends AppLocalizations {
   String get messageCopied => '消息已复制';
 
   @override
-  String get areYouSure => '您确定吗？';
+  String get areYouSure => '你确定吗?';
+
+  @override
+  String get selectDateRange => '选择日期范围';
+
+  @override
+  String get startDate => '开始日期';
+
+  @override
+  String get endDate => '结束日期';
+
+  @override
+  String get quickPresets => '快速预设';
+
+  @override
+  String get done => '完成';
+
+  @override
+  String get sundayShort => '周日';
+
+  @override
+  String get mondayShort => '周一';
+
+  @override
+  String get tuesdayShort => '周二';
+
+  @override
+  String get wednesdayShort => '周三';
+
+  @override
+  String get thursdayShort => '周四';
+
+  @override
+  String get fridayShort => '周五';
+
+  @override
+  String get saturdayShort => '周六';
+
+  @override
+  String get january => '一月';
+
+  @override
+  String get february => '二月';
+
+  @override
+  String get march => '三月';
+
+  @override
+  String get april => '四月';
+
+  @override
+  String get may => '五月';
+
+  @override
+  String get june => '六月';
+
+  @override
+  String get july => '七月';
+
+  @override
+  String get august => '八月';
+
+  @override
+  String get september => '九月';
+
+  @override
+  String get october => '十月';
+
+  @override
+  String get november => '十一月';
+
+  @override
+  String get december => '十二月';
 }

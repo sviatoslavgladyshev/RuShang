@@ -855,6 +855,93 @@ class AppLocalizationsRu extends AppLocalizations {
   String get translating => 'Перевод...';
 
   @override
+  String get createPost => 'Создать публикацию';
+
+  @override
+  String get whatWouldYouLikeToPost => 'Что вы хотите опубликовать?';
+
+  @override
+  String get chooseContentType =>
+      'Выберите тип контента, который хотите опубликовать';
+
+  @override
+  String get postTypeEvent => 'Событие';
+
+  @override
+  String get postTypeEventSubtitle => 'Мастерская, встреча, распродажа';
+
+  @override
+  String get postTypeService => 'Услуга';
+
+  @override
+  String get postTypeServiceSubtitle => 'Консультация, ремонт и т.д.';
+
+  @override
+  String get postTypeProduct => 'Товар';
+
+  @override
+  String get postTypeProductSubtitle => 'Продажа товаров и предметов';
+
+  @override
+  String get postTypeRequest => 'Запрос';
+
+  @override
+  String get postTypeRequestSubtitle => 'Запросите материалы/помощь';
+
+  @override
+  String get pleaseSelectTypeFirst => 'Пожалуйста, сначала выберите тип';
+
+  @override
+  String get requestFromBusiness => 'Запрос от (бизнеса) *';
+
+  @override
+  String get whatDoYouNeed => 'Что вам нужно? *';
+
+  @override
+  String get whatDoYouNeedHint => 'Напр., Ищу канцелярские товары';
+
+  @override
+  String get preferredDateRange => 'Предпочитаемый диапазон дат';
+
+  @override
+  String get preferredTime => 'Предпочтительное время';
+
+  @override
+  String get image_chooseFromGallery => 'Выбрать из галереи';
+
+  @override
+  String get image_takePhoto => 'Сделать фото';
+
+  @override
+  String get image_removeImage => 'Удалить изображение';
+
+  @override
+  String get image_changeImage => 'Изменить изображение';
+
+  @override
+  String get image_uploadImage => 'Загрузить изображение';
+
+  @override
+  String get image_tapToReplaceOrPreview =>
+      'Нажмите, чтобы заменить или просмотреть';
+
+  @override
+  String get image_chooseFromGalleryOrCamera =>
+      'Выберите из галереи или камеры';
+
+  @override
+  String get image_tapToUpload => 'Нажмите для загрузки';
+
+  @override
+  String get image_uploading => 'Загрузка...';
+
+  @override
+  String get upload => 'Загрузить';
+
+  @override
+  String get remove => 'Удалить';
+
+  @override
   String get translationFailed => 'Ошибка перевода';
 
   @override
@@ -996,7 +1083,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get offerDetails => 'Детали предложения';
 
   @override
-  String get offerTitle => 'Введите название предложения';
+  String get offerTitle => 'Название';
 
   @override
   String get enterOfferTitle => 'Введите название предложения';
@@ -1167,6 +1254,45 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get pleaseSelectTime => 'Пожалуйста, выберите время';
+
+  @override
+  String get pleaseSelectBusiness => 'Пожалуйста, выберите бизнес';
+
+  @override
+  String get publishType => 'Тип публикации';
+
+  @override
+  String get selectType => 'Выберите тип';
+
+  @override
+  String get businessServiceProposal => 'Услуга';
+
+  @override
+  String get request => 'Запрос';
+
+  @override
+  String get serviceRequestInformation => 'Информация о запросе на услугу';
+
+  @override
+  String get loadingBusinesses => 'Загрузка бизнесов...';
+
+  @override
+  String get selectBusiness => 'Выбрать бизнес';
+
+  @override
+  String get selectBusinessHint => 'Выберите бизнес';
+
+  @override
+  String get serviceName => 'Название услуги';
+
+  @override
+  String get enterServiceName => 'Введите название услуги';
+
+  @override
+  String get pleaseEnterServiceName => 'Пожалуйста, введите название услуги';
+
+  @override
+  String get preferredDate => 'Предпочтительная дата';
 
   @override
   String get enterBookingDescription =>
@@ -1554,4 +1680,76 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get areYouSure => 'Вы уверены?';
+
+  @override
+  String get selectDateRange => 'Выберите диапазон дат';
+
+  @override
+  String get startDate => 'Дата начала';
+
+  @override
+  String get endDate => 'Дата окончания';
+
+  @override
+  String get quickPresets => 'Быстрые предустановки';
+
+  @override
+  String get done => 'Готово';
+
+  @override
+  String get sundayShort => 'Вс';
+
+  @override
+  String get mondayShort => 'Пн';
+
+  @override
+  String get tuesdayShort => 'Вт';
+
+  @override
+  String get wednesdayShort => 'Ср';
+
+  @override
+  String get thursdayShort => 'Чт';
+
+  @override
+  String get fridayShort => 'Пт';
+
+  @override
+  String get saturdayShort => 'Сб';
+
+  @override
+  String get january => 'Январь';
+
+  @override
+  String get february => 'Февраль';
+
+  @override
+  String get march => 'Март';
+
+  @override
+  String get april => 'Апрель';
+
+  @override
+  String get may => 'Май';
+
+  @override
+  String get june => 'Июнь';
+
+  @override
+  String get july => 'Июль';
+
+  @override
+  String get august => 'Август';
+
+  @override
+  String get september => 'Сентябрь';
+
+  @override
+  String get october => 'Октябрь';
+
+  @override
+  String get november => 'Ноябрь';
+
+  @override
+  String get december => 'Декабрь';
 }

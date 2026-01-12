@@ -1072,7 +1072,7 @@ abstract class AppLocalizations {
   /// **'Опубликовать бизнес'**
   String get publishBusiness;
 
-  /// Заголовок раздела информации о бизнесе при регистрации
+  /// No description provided for @businessInformation.
   ///
   /// In ru, this message translates to:
   /// **'Информация о бизнесе'**
@@ -1240,7 +1240,7 @@ abstract class AppLocalizations {
   /// **'Настроить бизнес'**
   String get completeBusinessSetup;
 
-  /// No description provided for @publish.
+  /// Текст кнопки публикации
   ///
   /// In ru, this message translates to:
   /// **'Опубликовать'**
@@ -1690,6 +1690,174 @@ abstract class AppLocalizations {
   /// **'Перевод...'**
   String get translating;
 
+  /// No description provided for @createPost.
+  ///
+  /// In ru, this message translates to:
+  /// **'Создать публикацию'**
+  String get createPost;
+
+  /// No description provided for @whatWouldYouLikeToPost.
+  ///
+  /// In ru, this message translates to:
+  /// **'Что вы хотите опубликовать?'**
+  String get whatWouldYouLikeToPost;
+
+  /// No description provided for @chooseContentType.
+  ///
+  /// In ru, this message translates to:
+  /// **'Выберите тип контента, который хотите опубликовать'**
+  String get chooseContentType;
+
+  /// No description provided for @postTypeEvent.
+  ///
+  /// In ru, this message translates to:
+  /// **'Событие'**
+  String get postTypeEvent;
+
+  /// No description provided for @postTypeEventSubtitle.
+  ///
+  /// In ru, this message translates to:
+  /// **'Мастерская, встреча, распродажа'**
+  String get postTypeEventSubtitle;
+
+  /// No description provided for @postTypeService.
+  ///
+  /// In ru, this message translates to:
+  /// **'Услуга'**
+  String get postTypeService;
+
+  /// No description provided for @postTypeServiceSubtitle.
+  ///
+  /// In ru, this message translates to:
+  /// **'Консультация, ремонт и т.д.'**
+  String get postTypeServiceSubtitle;
+
+  /// No description provided for @postTypeProduct.
+  ///
+  /// In ru, this message translates to:
+  /// **'Товар'**
+  String get postTypeProduct;
+
+  /// No description provided for @postTypeProductSubtitle.
+  ///
+  /// In ru, this message translates to:
+  /// **'Продажа товаров и предметов'**
+  String get postTypeProductSubtitle;
+
+  /// No description provided for @postTypeRequest.
+  ///
+  /// In ru, this message translates to:
+  /// **'Запрос'**
+  String get postTypeRequest;
+
+  /// No description provided for @postTypeRequestSubtitle.
+  ///
+  /// In ru, this message translates to:
+  /// **'Запросите материалы/помощь'**
+  String get postTypeRequestSubtitle;
+
+  /// No description provided for @pleaseSelectTypeFirst.
+  ///
+  /// In ru, this message translates to:
+  /// **'Пожалуйста, сначала выберите тип'**
+  String get pleaseSelectTypeFirst;
+
+  /// No description provided for @requestFromBusiness.
+  ///
+  /// In ru, this message translates to:
+  /// **'Запрос от (бизнеса) *'**
+  String get requestFromBusiness;
+
+  /// No description provided for @whatDoYouNeed.
+  ///
+  /// In ru, this message translates to:
+  /// **'Что вам нужно? *'**
+  String get whatDoYouNeed;
+
+  /// No description provided for @whatDoYouNeedHint.
+  ///
+  /// In ru, this message translates to:
+  /// **'Напр., Ищу канцелярские товары'**
+  String get whatDoYouNeedHint;
+
+  /// No description provided for @preferredDateRange.
+  ///
+  /// In ru, this message translates to:
+  /// **'Предпочитаемый диапазон дат'**
+  String get preferredDateRange;
+
+  /// No description provided for @preferredTime.
+  ///
+  /// In ru, this message translates to:
+  /// **'Предпочтительное время'**
+  String get preferredTime;
+
+  /// No description provided for @image_chooseFromGallery.
+  ///
+  /// In ru, this message translates to:
+  /// **'Выбрать из галереи'**
+  String get image_chooseFromGallery;
+
+  /// No description provided for @image_takePhoto.
+  ///
+  /// In ru, this message translates to:
+  /// **'Сделать фото'**
+  String get image_takePhoto;
+
+  /// No description provided for @image_removeImage.
+  ///
+  /// In ru, this message translates to:
+  /// **'Удалить изображение'**
+  String get image_removeImage;
+
+  /// No description provided for @image_changeImage.
+  ///
+  /// In ru, this message translates to:
+  /// **'Изменить изображение'**
+  String get image_changeImage;
+
+  /// No description provided for @image_uploadImage.
+  ///
+  /// In ru, this message translates to:
+  /// **'Загрузить изображение'**
+  String get image_uploadImage;
+
+  /// No description provided for @image_tapToReplaceOrPreview.
+  ///
+  /// In ru, this message translates to:
+  /// **'Нажмите, чтобы заменить или просмотреть'**
+  String get image_tapToReplaceOrPreview;
+
+  /// No description provided for @image_chooseFromGalleryOrCamera.
+  ///
+  /// In ru, this message translates to:
+  /// **'Выберите из галереи или камеры'**
+  String get image_chooseFromGalleryOrCamera;
+
+  /// No description provided for @image_tapToUpload.
+  ///
+  /// In ru, this message translates to:
+  /// **'Нажмите для загрузки'**
+  String get image_tapToUpload;
+
+  /// No description provided for @image_uploading.
+  ///
+  /// In ru, this message translates to:
+  /// **'Загрузка...'**
+  String get image_uploading;
+
+  /// No description provided for @upload.
+  ///
+  /// In ru, this message translates to:
+  /// **'Загрузить'**
+  String get upload;
+
+  /// No description provided for @remove.
+  ///
+  /// In ru, this message translates to:
+  /// **'Удалить'**
+  String get remove;
+
   /// No description provided for @translationFailed.
   ///
   /// In ru, this message translates to:
@@ -1957,7 +2125,7 @@ abstract class AppLocalizations {
   /// No description provided for @offerTitle.
   ///
   /// In ru, this message translates to:
-  /// **'Введите название предложения'**
+  /// **'Название'**
   String get offerTitle;
 
   /// No description provided for @enterOfferTitle.
@@ -2289,6 +2457,84 @@ abstract class AppLocalizations {
   /// In ru, this message translates to:
   /// **'Пожалуйста, выберите время'**
   String get pleaseSelectTime;
+
+  /// No description provided for @pleaseSelectBusiness.
+  ///
+  /// In ru, this message translates to:
+  /// **'Пожалуйста, выберите бизнес'**
+  String get pleaseSelectBusiness;
+
+  /// No description provided for @publishType.
+  ///
+  /// In ru, this message translates to:
+  /// **'Тип публикации'**
+  String get publishType;
+
+  /// Метка для выпадающего списка выбора типа
+  ///
+  /// In ru, this message translates to:
+  /// **'Выберите тип'**
+  String get selectType;
+
+  /// No description provided for @businessServiceProposal.
+  ///
+  /// In ru, this message translates to:
+  /// **'Услуга'**
+  String get businessServiceProposal;
+
+  /// No description provided for @request.
+  ///
+  /// In ru, this message translates to:
+  /// **'Запрос'**
+  String get request;
+
+  /// No description provided for @serviceRequestInformation.
+  ///
+  /// In ru, this message translates to:
+  /// **'Информация о запросе на услугу'**
+  String get serviceRequestInformation;
+
+  /// No description provided for @loadingBusinesses.
+  ///
+  /// In ru, this message translates to:
+  /// **'Загрузка бизнесов...'**
+  String get loadingBusinesses;
+
+  /// No description provided for @selectBusiness.
+  ///
+  /// In ru, this message translates to:
+  /// **'Выбрать бизнес'**
+  String get selectBusiness;
+
+  /// No description provided for @selectBusinessHint.
+  ///
+  /// In ru, this message translates to:
+  /// **'Выберите бизнес'**
+  String get selectBusinessHint;
+
+  /// No description provided for @serviceName.
+  ///
+  /// In ru, this message translates to:
+  /// **'Название услуги'**
+  String get serviceName;
+
+  /// No description provided for @enterServiceName.
+  ///
+  /// In ru, this message translates to:
+  /// **'Введите название услуги'**
+  String get enterServiceName;
+
+  /// No description provided for @pleaseEnterServiceName.
+  ///
+  /// In ru, this message translates to:
+  /// **'Пожалуйста, введите название услуги'**
+  String get pleaseEnterServiceName;
+
+  /// No description provided for @preferredDate.
+  ///
+  /// In ru, this message translates to:
+  /// **'Предпочтительная дата'**
+  String get preferredDate;
 
   /// No description provided for @enterBookingDescription.
   ///
@@ -3051,6 +3297,150 @@ abstract class AppLocalizations {
   /// In ru, this message translates to:
   /// **'Вы уверены?'**
   String get areYouSure;
+
+  /// No description provided for @selectDateRange.
+  ///
+  /// In ru, this message translates to:
+  /// **'Выберите диапазон дат'**
+  String get selectDateRange;
+
+  /// No description provided for @startDate.
+  ///
+  /// In ru, this message translates to:
+  /// **'Дата начала'**
+  String get startDate;
+
+  /// No description provided for @endDate.
+  ///
+  /// In ru, this message translates to:
+  /// **'Дата окончания'**
+  String get endDate;
+
+  /// No description provided for @quickPresets.
+  ///
+  /// In ru, this message translates to:
+  /// **'Быстрые предустановки'**
+  String get quickPresets;
+
+  /// No description provided for @done.
+  ///
+  /// In ru, this message translates to:
+  /// **'Готово'**
+  String get done;
+
+  /// No description provided for @sundayShort.
+  ///
+  /// In ru, this message translates to:
+  /// **'Вс'**
+  String get sundayShort;
+
+  /// No description provided for @mondayShort.
+  ///
+  /// In ru, this message translates to:
+  /// **'Пн'**
+  String get mondayShort;
+
+  /// No description provided for @tuesdayShort.
+  ///
+  /// In ru, this message translates to:
+  /// **'Вт'**
+  String get tuesdayShort;
+
+  /// No description provided for @wednesdayShort.
+  ///
+  /// In ru, this message translates to:
+  /// **'Ср'**
+  String get wednesdayShort;
+
+  /// No description provided for @thursdayShort.
+  ///
+  /// In ru, this message translates to:
+  /// **'Чт'**
+  String get thursdayShort;
+
+  /// No description provided for @fridayShort.
+  ///
+  /// In ru, this message translates to:
+  /// **'Пт'**
+  String get fridayShort;
+
+  /// No description provided for @saturdayShort.
+  ///
+  /// In ru, this message translates to:
+  /// **'Сб'**
+  String get saturdayShort;
+
+  /// No description provided for @january.
+  ///
+  /// In ru, this message translates to:
+  /// **'Январь'**
+  String get january;
+
+  /// No description provided for @february.
+  ///
+  /// In ru, this message translates to:
+  /// **'Февраль'**
+  String get february;
+
+  /// No description provided for @march.
+  ///
+  /// In ru, this message translates to:
+  /// **'Март'**
+  String get march;
+
+  /// No description provided for @april.
+  ///
+  /// In ru, this message translates to:
+  /// **'Апрель'**
+  String get april;
+
+  /// No description provided for @may.
+  ///
+  /// In ru, this message translates to:
+  /// **'Май'**
+  String get may;
+
+  /// No description provided for @june.
+  ///
+  /// In ru, this message translates to:
+  /// **'Июнь'**
+  String get june;
+
+  /// No description provided for @july.
+  ///
+  /// In ru, this message translates to:
+  /// **'Июль'**
+  String get july;
+
+  /// No description provided for @august.
+  ///
+  /// In ru, this message translates to:
+  /// **'Август'**
+  String get august;
+
+  /// No description provided for @september.
+  ///
+  /// In ru, this message translates to:
+  /// **'Сентябрь'**
+  String get september;
+
+  /// No description provided for @october.
+  ///
+  /// In ru, this message translates to:
+  /// **'Октябрь'**
+  String get october;
+
+  /// No description provided for @november.
+  ///
+  /// In ru, this message translates to:
+  /// **'Ноябрь'**
+  String get november;
+
+  /// No description provided for @december.
+  ///
+  /// In ru, this message translates to:
+  /// **'Декабрь'**
+  String get december;
 }
 
 class _AppLocalizationsDelegate

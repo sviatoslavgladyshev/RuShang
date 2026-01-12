@@ -143,13 +143,14 @@ class _AuthCheckScreenState extends State<AuthCheckScreen> {
       }
       
       // User is authenticated in Firebase Auth and exists in Firestore, navigate to dashboard
+      // TEST: Navigate directly to business publish screen
       if (mounted) {
-      Navigator.pushReplacementNamed(context, entryPointScreenRoute);
+      Navigator.pushReplacementNamed(context, businessPublishScreenRoute);
       }
     } else {
-      // User is not authenticated in Firebase Auth, navigate to onboarding
+      // TEST: Navigate directly to business publish screen even if not authenticated
       if (mounted) {
-      Navigator.pushReplacementNamed(context, onbordingScreenRoute);
+      Navigator.pushReplacementNamed(context, businessPublishScreenRoute);
       }
     }
   }

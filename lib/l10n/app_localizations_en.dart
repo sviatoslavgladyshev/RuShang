@@ -851,6 +851,91 @@ class AppLocalizationsEn extends AppLocalizations {
   String get translating => 'Translating...';
 
   @override
+  String get createPost => 'Create Post';
+
+  @override
+  String get whatWouldYouLikeToPost => 'What would you like to post?';
+
+  @override
+  String get chooseContentType =>
+      'Choose the type of content you want to share';
+
+  @override
+  String get postTypeEvent => 'Event';
+
+  @override
+  String get postTypeEventSubtitle => 'Workshop, meetup, sale';
+
+  @override
+  String get postTypeService => 'Service';
+
+  @override
+  String get postTypeServiceSubtitle => 'Consulting, repair, etc.';
+
+  @override
+  String get postTypeProduct => 'Product';
+
+  @override
+  String get postTypeProductSubtitle => 'Sell goods & items';
+
+  @override
+  String get postTypeRequest => 'Request';
+
+  @override
+  String get postTypeRequestSubtitle => 'Ask for supplies/help';
+
+  @override
+  String get pleaseSelectTypeFirst => 'Please select a type first';
+
+  @override
+  String get requestFromBusiness => 'Request From (Business) *';
+
+  @override
+  String get whatDoYouNeed => 'What do you need? *';
+
+  @override
+  String get whatDoYouNeedHint => 'e.g., Looking for office supplies';
+
+  @override
+  String get preferredDateRange => 'Preferred Date Range';
+
+  @override
+  String get preferredTime => 'Preferred Time';
+
+  @override
+  String get image_chooseFromGallery => 'Choose from gallery';
+
+  @override
+  String get image_takePhoto => 'Take a photo';
+
+  @override
+  String get image_removeImage => 'Remove image';
+
+  @override
+  String get image_changeImage => 'Change image';
+
+  @override
+  String get image_uploadImage => 'Upload image';
+
+  @override
+  String get image_tapToReplaceOrPreview => 'Tap to replace or preview';
+
+  @override
+  String get image_chooseFromGalleryOrCamera => 'Choose from gallery or camera';
+
+  @override
+  String get image_tapToUpload => 'Tap to upload';
+
+  @override
+  String get image_uploading => 'Uploading...';
+
+  @override
+  String get upload => 'Upload';
+
+  @override
+  String get remove => 'Remove';
+
+  @override
   String get translationFailed => 'Translation failed';
 
   @override
@@ -990,7 +1075,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get offerDetails => 'Offer Details';
 
   @override
-  String get offerTitle => 'Enter offer title';
+  String get offerTitle => 'Title';
 
   @override
   String get enterOfferTitle => 'Enter offer title';
@@ -1160,6 +1245,45 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get pleaseSelectTime => 'Please select a time';
+
+  @override
+  String get pleaseSelectBusiness => 'Please select a business';
+
+  @override
+  String get publishType => 'Publish Type';
+
+  @override
+  String get selectType => 'Select Type';
+
+  @override
+  String get businessServiceProposal => 'Service';
+
+  @override
+  String get request => 'Request';
+
+  @override
+  String get serviceRequestInformation => 'Service Request Information';
+
+  @override
+  String get loadingBusinesses => 'Loading businesses...';
+
+  @override
+  String get selectBusiness => 'Select Business';
+
+  @override
+  String get selectBusinessHint => 'Select a business';
+
+  @override
+  String get serviceName => 'Service Name';
+
+  @override
+  String get enterServiceName => 'Enter service name';
+
+  @override
+  String get pleaseEnterServiceName => 'Please enter service name';
+
+  @override
+  String get preferredDate => 'Preferred Date';
 
   @override
   String get enterBookingDescription =>
@@ -1545,4 +1669,76 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get areYouSure => 'Are you sure?';
+
+  @override
+  String get selectDateRange => 'Select Date Range';
+
+  @override
+  String get startDate => 'Start Date';
+
+  @override
+  String get endDate => 'End Date';
+
+  @override
+  String get quickPresets => 'Quick Presets';
+
+  @override
+  String get done => 'Done';
+
+  @override
+  String get sundayShort => 'Sun';
+
+  @override
+  String get mondayShort => 'Mon';
+
+  @override
+  String get tuesdayShort => 'Tue';
+
+  @override
+  String get wednesdayShort => 'Wed';
+
+  @override
+  String get thursdayShort => 'Thu';
+
+  @override
+  String get fridayShort => 'Fri';
+
+  @override
+  String get saturdayShort => 'Sat';
+
+  @override
+  String get january => 'January';
+
+  @override
+  String get february => 'February';
+
+  @override
+  String get march => 'March';
+
+  @override
+  String get april => 'April';
+
+  @override
+  String get may => 'May';
+
+  @override
+  String get june => 'June';
+
+  @override
+  String get july => 'July';
+
+  @override
+  String get august => 'August';
+
+  @override
+  String get september => 'September';
+
+  @override
+  String get october => 'October';
+
+  @override
+  String get november => 'November';
+
+  @override
+  String get december => 'December';
 }

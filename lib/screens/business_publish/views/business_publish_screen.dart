@@ -1,9 +1,17 @@
 import 'package:flutter/material.dart';
 import 'package:shop/constants.dart';
 import 'package:shop/l10n/app_localizations.dart';
-import 'package:shop/models/category_model.dart';
 import 'package:shop/models/product_model.dart';
-import 'package:shop/services/api_service.dart';
+import 'package:shop/services/business_offer_service.dart';
+import 'package:shop/services/service_request_service.dart';
+import 'package:shop/services/business_service.dart';
+import 'package:shop/components/custom_text_field.dart';
+import 'package:shop/components/select_business_field.dart';
+import 'package:shop/components/image_uploader_field.dart';
+import 'package:shop/components/custom_date_picker.dart';
+import 'package:shop/components/custom_time_picker.dart';
+import 'package:shop/components/custom_date_range_picker.dart';
+import 'package:shop/models/publish_mode.dart';
 
 class BusinessPublishScreen extends StatefulWidget {
   const BusinessPublishScreen({super.key});
@@ -14,64 +22,459 @@ class BusinessPublishScreen extends StatefulWidget {
 
 class _BusinessPublishScreenState extends State<BusinessPublishScreen> {
   final _formKey = GlobalKey<FormState>();
-  final _businessNameController = TextEditingController();
-  final _descriptionController = TextEditingController();
-  final _addressController = TextEditingController();
-  final _phoneController = TextEditingController();
-  final _websiteController = TextEditingController();
-  String? _selectedCategory;
-  String? _selectedImageUrl;
+  final PageController _pageController = PageController();
+  
+  // Current step: 0 = type selection, 1 = details form
+  int _currentStep = 0;
+  
+  // Mode selection (null until user picks a type)
+  PublishMode? _selectedMode;
+  
+  // Validation errors
+  String? _offerTitleError;
+  String? _serviceNameError;
+  String? _businessSelectionError;
+  
+  // Business Service (Offer) fields
+  final _offerTitleController = TextEditingController();
+  final _offerDescriptionController = TextEditingController();
+  final _offerImageController = TextEditingController();
+  final _discountController = TextEditingController();
+  final _originalPriceController = TextEditingController();
+  final _offerPriceController = TextEditingController();
+  final _promoCodeController = TextEditingController();
+  final _termsController = TextEditingController();
+  final _priceController = TextEditingController(); // For events
+  DateTime? _expiresAt;
+  
+  // Request fields
+  final _requestServiceNameController = TextEditingController();
+  final _requestDescriptionController = TextEditingController();
+  String? _selectedBusinessId;
+  String? _selectedBusinessName;
+  List<BusinessModel> _availableBusinesses = [];
+  bool _isLoadingBusinesses = false;
+  DateTime? _preferredDateStart;
+  DateTime? _preferredDateEnd;
+  String? _preferredTime;
+
+  @override
+  void initState() {
+    super.initState();
+    _loadBusinesses();
+    // Default expiration: 30 days from now for offers
+    _expiresAt = DateTime.now().add(const Duration(days: 30));
+  }
 
   @override
   void dispose() {
-    _businessNameController.dispose();
-    _descriptionController.dispose();
-    _addressController.dispose();
-    _phoneController.dispose();
-    _websiteController.dispose();
+    _pageController.dispose();
+    _offerTitleController.dispose();
+    _offerDescriptionController.dispose();
+    _offerImageController.dispose();
+    _discountController.dispose();
+    _originalPriceController.dispose();
+    _offerPriceController.dispose();
+    _promoCodeController.dispose();
+    _termsController.dispose();
+    _priceController.dispose();
+    _requestServiceNameController.dispose();
+    _requestDescriptionController.dispose();
     super.dispose();
+  }
+
+  // Navigation methods for multi-step form
+  void _goToStep(int step) {
+    setState(() => _currentStep = step);
+    _pageController.animateToPage(
+      step,
+      duration: const Duration(milliseconds: 350),
+      curve: Curves.easeInOut,
+    );
+  }
+
+  void _selectType(PublishMode mode) {
+    setState(() => _selectedMode = mode);
+  }
+
+  void _goBack() {
+    if (_currentStep > 0) {
+      _goToStep(_currentStep - 1);
+    } else {
+      Navigator.pop(context);
+    }
+  }
+
+  // Darken a color by reducing its lightness in HSL space.
+  Color _darkenColor(Color color, [double amount = 0.12]) {
+    final hsl = HSLColor.fromColor(color);
+    final newLightness = (hsl.lightness - amount).clamp(0.0, 1.0) as double;
+    return hsl.withLightness(newLightness).toColor();
+  }
+
+  String _getStepTitle() {
+    final l10n = AppLocalizations.of(context)!;
+    switch (_selectedMode) {
+      case PublishMode.event:
+        return 'Create ${l10n.postTypeEvent}';
+      case PublishMode.service:
+        return 'Create ${l10n.postTypeService}';
+      case PublishMode.product:
+        return 'Create ${l10n.postTypeProduct}';
+      case PublishMode.request:
+        return 'New ${l10n.postTypeRequest}';
+      default:
+        return l10n.createPost;
+    }
+  }
+
+  Future<void> _loadBusinesses() async {
+    setState(() {
+      _isLoadingBusinesses = true;
+    });
+    try {
+      final businesses = await BusinessService.getBusinesses(limit: 100);
+      if (mounted) {
+        setState(() {
+          _availableBusinesses = businesses;
+          _isLoadingBusinesses = false;
+        });
+      }
+    } catch (e) {
+      print('Error loading businesses: $e');
+      if (mounted) {
+        setState(() {
+          _isLoadingBusinesses = false;
+        });
+      }
+    }
+  }
+
+  // Custom business selector
+  void _showBusinessSelector() {
+    final l10n = AppLocalizations.of(context)!;
+    showModalBottomSheet(
+      context: context,
+      backgroundColor: Colors.transparent,
+      isScrollControlled: true,
+      builder: (context) => Container(
+        height: MediaQuery.of(context).size.height * 0.7,
+        decoration: BoxDecoration(
+          color: Theme.of(context).scaffoldBackgroundColor,
+          borderRadius: const BorderRadius.vertical(
+            top: Radius.circular(24),
+          ),
+          boxShadow: [
+            BoxShadow(
+              color: Colors.black.withOpacity(0.1),
+              blurRadius: 16,
+              offset: const Offset(0, -4),
+            ),
+          ],
+        ),
+        child: Column(
+          children: [
+            // Handle bar
+            Container(
+              margin: const EdgeInsets.only(top: defaultPadding * 0.75),
+              width: 48,
+              height: 5,
+              decoration: BoxDecoration(
+                color: Theme.of(context).colorScheme.onSurface.withOpacity(0.2),
+                borderRadius: BorderRadius.circular(2.5),
+              ),
+            ),
+            Padding(
+              padding: const EdgeInsets.symmetric(
+                horizontal: defaultPadding,
+                vertical: defaultPadding * 0.75,
+              ),
+              child: Row(
+                children: [
+                  Text(
+                    l10n.selectBusiness,
+                    style: Theme.of(context).textTheme.titleLarge?.copyWith(
+                      fontWeight: FontWeight.w700,
+                      letterSpacing: 0.3,
+                    ),
+                  ),
+                  const Spacer(),
+                  GestureDetector(
+                    onTap: () => Navigator.pop(context),
+                    child: Container(
+                        width: 40,
+                        height: 40,
+                        decoration: BoxDecoration(
+                          color: Theme.of(context).colorScheme.surface,
+                          shape: BoxShape.circle,
+                        ),
+                        child: IconButton(
+                          padding: EdgeInsets.zero,
+                          iconSize: 20,
+                          onPressed: () => Navigator.pop(context),
+                          icon: const Icon(Icons.arrow_back),
+                        ),
+                      ),
+                  ),
+                ],
+              ),
+            ),
+            Expanded(
+              child: _isLoadingBusinesses
+                  ? Center(
+                      child: CircularProgressIndicator(
+                        color: Theme.of(context).colorScheme.primary,
+                        strokeWidth: 2.5,
+                      ),
+                    )
+                  : _availableBusinesses.isEmpty
+                      ? Center(
+                          child: Column(
+                            mainAxisAlignment: MainAxisAlignment.center,
+                            children: [
+                              Icon(
+                                Icons.business_center,
+                                size: 64,
+                                color: Theme.of(context).colorScheme.onSurface.withOpacity(0.2),
+                              ),
+                              const SizedBox(height: defaultPadding),
+                              Text(
+                                l10n.noResultsFound,
+                                style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                                  color: Theme.of(context).colorScheme.onSurface.withOpacity(0.5),
+                                ),
+                              ),
+                            ],
+                          ),
+                        )
+                      : ListView.builder(
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: defaultPadding,
+                            vertical: defaultPadding * 0.5,
+                          ),
+                          itemCount: _availableBusinesses.length,
+                          itemBuilder: (context, index) {
+                            final business = _availableBusinesses[index];
+                            final isSelected = _selectedBusinessId == business.id;
+
+                            return InkWell(
+                              onTap: () {
+                                setState(() {
+                                  _selectedBusinessId = business.id;
+                                  _selectedBusinessName = business.title;
+                                  _businessSelectionError = null;
+                                });
+                                Navigator.pop(context);
+                              },
+                              borderRadius: BorderRadius.circular(12),
+                              child: Container(
+                                padding: const EdgeInsets.symmetric(
+                                  horizontal: defaultPadding,
+                                  vertical: defaultPadding,
+                                ),
+                                margin: const EdgeInsets.only(bottom: defaultPadding * 0.75),
+                                decoration: BoxDecoration(
+                                  gradient: isSelected
+                                      ? LinearGradient(
+                                          colors: [
+                                            Theme.of(context).colorScheme.primary.withOpacity(0.1),
+                                            Theme.of(context).colorScheme.primary.withOpacity(0.05),
+                                          ],
+                                        )
+                                      : null,
+                                  color: isSelected ? null : Theme.of(context).colorScheme.surface,
+                                  border: Border.all(
+                                    color: isSelected
+                                        ? Theme.of(context).colorScheme.primary.withOpacity(0.6)
+                                        : greyColor.withOpacity(0.3),
+                                    width: isSelected ? 2 : 1.5,
+                                  ),
+                                  borderRadius: BorderRadius.circular(12),
+                                  boxShadow: isSelected
+                                      ? [
+                                          BoxShadow(
+                                            color: Theme.of(context).colorScheme.primary.withOpacity(0.15),
+                                            blurRadius: 8,
+                                            offset: const Offset(0, 2),
+                                          ),
+                                        ]
+                                      : [],
+                                ),
+                                child: Row(
+                                  children: [
+                                    Container(
+                                      width: 44,
+                                      height: 44,
+                                      decoration: BoxDecoration(
+                                        shape: BoxShape.circle,
+                                        color: Theme.of(context).colorScheme.primary.withOpacity(0.15),
+                                      ),
+                                      child: Icon(
+                                        Icons.business,
+                                        color: isSelected
+                                            ? Theme.of(context).colorScheme.primary
+                                            : Theme.of(context).colorScheme.onSurface.withOpacity(0.6),
+                                        size: 22,
+                                      ),
+                                    ),
+                                    const SizedBox(width: defaultPadding),
+                                    Expanded(
+                                      child: Text(
+                                        business.title,
+                                        style: Theme.of(context).textTheme.bodyLarge?.copyWith(
+                                          fontWeight: isSelected ? FontWeight.w700 : FontWeight.w600,
+                                          color: isSelected
+                                              ? Theme.of(context).colorScheme.primary
+                                              : Theme.of(context).colorScheme.onSurface,
+                                          letterSpacing: 0.2,
+                                        ),
+                                      ),
+                                    ),
+                                    if (isSelected)
+                                      Container(
+                                        width: 32,
+                                        height: 32,
+                                        decoration: BoxDecoration(
+                                          shape: BoxShape.circle,
+                                          color: Theme.of(context).colorScheme.primary.withOpacity(0.15),
+                                        ),
+                                        child: Icon(
+                                          Icons.check,
+                                          color: Theme.of(context).colorScheme.primary,
+                                          size: 18,
+                                        ),
+                                      ),
+                                  ],
+                                ),
+                              ),
+                            );
+                          },
+                        ),
+            ),
+            SizedBox(height: MediaQuery.of(context).padding.bottom),
+          ],
+        ),
+      ),
+    );
   }
 
   bool _isPublishing = false;
 
-  Future<void> _publishProductService() async {
-    if (!_formKey.currentState!.validate()) {
-      return;
+  Future<void> _publish() async {
+    final l10n = AppLocalizations.of(context)!;
+    
+    // Manual validation
+    bool isValid = true;
+    setState(() {
+      _offerTitleError = null;
+      _serviceNameError = null;
+      _businessSelectionError = null;
+    });
+
+    if (_selectedMode == PublishMode.service || _selectedMode == PublishMode.event || _selectedMode == PublishMode.product) {
+      if (_offerTitleController.text.isEmpty) {
+        setState(() {
+          _offerTitleError = l10n.pleaseEnterOfferTitle;
+        });
+        isValid = false;
+      }
+    } else {
+      if (_selectedBusinessId == null) {
+        setState(() {
+          _businessSelectionError = l10n.pleaseSelectBusiness;
+        });
+        isValid = false;
+      }
+      if (_requestServiceNameController.text.isEmpty) {
+        setState(() {
+          _serviceNameError = l10n.pleaseEnterServiceName;
+        });
+        isValid = false;
+      }
     }
 
-    final l10n = AppLocalizations.of(context)!;
+    if (!isValid) {
+      return;
+    }
 
     setState(() {
       _isPublishing = true;
     });
 
     try {
-      final response = await ApiService.post('/businesses', body: {
-        'title': _businessNameController.text,
-        'description': _descriptionController.text,
-        'category': _selectedCategory!,
-        'address': _addressController.text,
-        'phone': _phoneController.text,
-        'website': _websiteController.text.isNotEmpty ? _websiteController.text : null,
-        'image': _selectedImageUrl ?? "https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=800&q=80",
-      });
+      if (_selectedMode == PublishMode.service || _selectedMode == PublishMode.event || _selectedMode == PublishMode.product) {
+        // Publish Business Offer (Proposal)
+        final offer = await BusinessOfferService.create(
+          title: _offerTitleController.text,
+          description: _offerDescriptionController.text.isNotEmpty
+              ? _offerDescriptionController.text
+              : null,
+          image: _offerImageController.text.isNotEmpty ? _offerImageController.text : null,
+          discountPercent: _discountController.text.isNotEmpty
+              ? double.tryParse(_discountController.text)
+              : null,
+          originalPrice: _originalPriceController.text.isNotEmpty
+              ? double.tryParse(_originalPriceController.text)
+              : null,
+          offerPrice: _offerPriceController.text.isNotEmpty
+              ? double.tryParse(_offerPriceController.text)
+              : null,
+          promoCode: _promoCodeController.text.isNotEmpty
+              ? _promoCodeController.text
+              : null,
+          termsAndConditions: _termsController.text.isNotEmpty
+              ? _termsController.text
+              : null,
+          expiresAt: _expiresAt,
+        );
 
-      if (mounted) {
-        if (response['success'] == true) {
-          ScaffoldMessenger.of(context).showSnackBar(
-            SnackBar(
-              content: Text(l10n.businessPublishedSuccessfully),
-              backgroundColor: Colors.green,
-            ),
-          );
-          Navigator.pop(context, true); // Return true to indicate success
-        } else {
-          ScaffoldMessenger.of(context).showSnackBar(
-            SnackBar(
-              content: Text(response['error'] ?? l10n.failedToSaveUserData),
-              backgroundColor: Colors.red,
-            ),
-          );
+        if (mounted) {
+          if (offer != null) {
+            ScaffoldMessenger.of(context).showSnackBar(
+              SnackBar(
+                content: Text(l10n.offerCreated),
+                backgroundColor: Colors.green,
+              ),
+            );
+            Navigator.pop(context, true);
+          } else {
+            ScaffoldMessenger.of(context).showSnackBar(
+              SnackBar(
+                content: Text(l10n.failedToSaveUserData),
+                backgroundColor: Colors.red,
+              ),
+            );
+          }
+        }
+      } else {
+        // Publish Service Request
+        final request = await ServiceRequestService.create(
+          businessId: _selectedBusinessId!,
+          serviceName: _requestServiceNameController.text,
+          description: _requestDescriptionController.text.isNotEmpty
+              ? _requestDescriptionController.text
+              : null,
+          preferredDate: _preferredDateStart != null ? _preferredDateStart!.toIso8601String().split('T')[0] : null,
+          preferredTime: _preferredTime,
+        );
+
+        if (mounted) {
+          if (request != null) {
+            ScaffoldMessenger.of(context).showSnackBar(
+              SnackBar(
+                content: Text(l10n.bookingRequestSent),
+                backgroundColor: Colors.green,
+              ),
+            );
+            Navigator.pop(context, true);
+          } else {
+            ScaffoldMessenger.of(context).showSnackBar(
+              SnackBar(
+                content: Text(l10n.failedToSaveUserData),
+                backgroundColor: Colors.red,
+              ),
+            );
+          }
         }
       }
     } catch (e) {
@@ -95,198 +498,336 @@ class _BusinessPublishScreenState extends State<BusinessPublishScreen> {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
-    return Scaffold(
-      appBar: AppBar(
-        title: Text(l10n.publishProductService),
-      ),
-      body: SingleChildScrollView(
-        padding: const EdgeInsets.all(defaultPadding),
-        child: Form(
-          key: _formKey,
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(
-                l10n.productServiceInformation,
-                style: Theme.of(context).textTheme.titleLarge?.copyWith(
-                  fontWeight: FontWeight.bold,
-                ),
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+    final appBarBackgroundColor = isDark ? backgroundDarkColor : whiteColor;
+
+    return Container(
+      color: Theme.of(context).scaffoldBackgroundColor,
+      child: SafeArea(
+        bottom: false,
+        child: Column(
+          children: [
+            // Custom Header
+            Container(
+              padding: const EdgeInsets.symmetric(
+                horizontal: defaultPadding,
+                vertical: defaultPadding * 0.5,
               ),
-              const SizedBox(height: defaultPadding),
-              TextFormField(
-                controller: _businessNameController,
-                decoration: InputDecoration(
-                  labelText: l10n.productServiceName,
-                  hintText: l10n.enterProductServiceNameHint,
-                  border: const OutlineInputBorder(),
+              decoration: BoxDecoration(
+                color: appBarBackgroundColor,
+                border: Border(
+                  bottom: BorderSide(
+                    color: isDark ? Colors.grey[800]! : Colors.grey[300]!,
+                    width: 0.5,
+                  ),
                 ),
-                validator: (value) {
-                  if (value == null || value.isEmpty) {
-                    return l10n.pleaseEnterProductServiceName;
-                  }
-                  return null;
-                },
+                boxShadow: [
+                  BoxShadow(
+                    color: Colors.black.withOpacity(isDark ? 0.3 : 0.05),
+                    blurRadius: 4,
+                    offset: const Offset(0, 2),
+                  ),
+                ],
               ),
-              const SizedBox(height: defaultPadding),
-              DropdownButtonFormField<String>(
-                value: _selectedCategory,
-                decoration: InputDecoration(
-                  labelText: '${l10n.category} *',
-                  border: const OutlineInputBorder(),
-                ),
-                hint: Text(l10n.category),
-                items: getDemoCategoriesWithImage(context).map((category) {
-                  return DropdownMenuItem<String>(
-                    value: category.title,
-                    child: Text(category.title),
-                  );
-                }).toList(),
-                validator: (value) {
-                  if (value == null || value.isEmpty) {
-                    return l10n.pleaseSelectCategory;
-                  }
-                  return null;
-                },
-                onChanged: (value) {
-                  setState(() {
-                    _selectedCategory = value;
-                  });
-                },
-              ),
-              const SizedBox(height: defaultPadding),
-              TextFormField(
-                controller: _descriptionController,
-                maxLines: 4,
-                decoration: InputDecoration(
-                  labelText: l10n.descriptionLabel,
-                  hintText: l10n.describeBusinessHint,
-                  border: const OutlineInputBorder(),
-                ),
-                validator: (value) {
-                  if (value == null || value.isEmpty) {
-                    return l10n.pleaseEnterDescription;
-                  }
-                  return null;
-                },
-              ),
-              const SizedBox(height: defaultPadding),
-              Text(
-                l10n.contactInformation,
-                style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                  fontWeight: FontWeight.bold,
-                ),
-              ),
-              const SizedBox(height: defaultPadding),
-              TextFormField(
-                controller: _addressController,
-                decoration: InputDecoration(
-                  labelText: l10n.addressLabel,
-                  hintText: l10n.enterAddressHint,
-                  border: const OutlineInputBorder(),
-                  prefixIcon: const Icon(Icons.location_on),
-                ),
-                validator: (value) {
-                  if (value == null || value.isEmpty) {
-                    return l10n.pleaseEnterAddress;
-                  }
-                  return null;
-                },
-              ),
-              const SizedBox(height: defaultPadding),
-              TextFormField(
-                controller: _phoneController,
-                keyboardType: TextInputType.phone,
-                decoration: InputDecoration(
-                  labelText: l10n.phoneLabel,
-                  hintText: '+86 21 1234 5678',
-                  border: const OutlineInputBorder(),
-                  prefixIcon: const Icon(Icons.phone),
-                ),
-                validator: (value) {
-                  if (value == null || value.isEmpty) {
-                    return l10n.pleaseEnterPhone;
-                  }
-                  return null;
-                },
-              ),
-              const SizedBox(height: defaultPadding),
-              TextFormField(
-                controller: _websiteController,
-                keyboardType: TextInputType.url,
-                decoration: InputDecoration(
-                  labelText: l10n.websiteLabel,
-                  hintText: 'https://example.com',
-                  border: const OutlineInputBorder(),
-                  prefixIcon: const Icon(Icons.language),
-                ),
-              ),
-              const SizedBox(height: defaultPadding),
-              Text(
-                l10n.imageLabel,
-                style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                  fontWeight: FontWeight.bold,
-                ),
-              ),
-              const SizedBox(height: defaultPadding / 2),
-              TextFormField(
-                onChanged: (value) {
-                  setState(() {
-                    _selectedImageUrl = value;
-                  });
-                },
-                decoration: InputDecoration(
-                  labelText: l10n.imageUrlLabel,
-                  hintText: 'https://images.unsplash.com/...',
-                  border: const OutlineInputBorder(),
-                  prefixIcon: const Icon(Icons.image),
-                ),
-              ),
-              if (_selectedImageUrl != null && _selectedImageUrl!.isNotEmpty)
-                Padding(
-                  padding: const EdgeInsets.only(top: defaultPadding),
-                  child: ClipRRect(
-                    borderRadius: BorderRadius.circular(12),
-                    child: Image.network(
-                      _selectedImageUrl!,
-                      height: 200,
-                      width: double.infinity,
-                      fit: BoxFit.cover,
-                      errorBuilder: (context, error, stackTrace) {
-                        return Container(
-                          height: 200,
-                          color: Colors.grey[300],
-                          child: const Center(
-                            child: Icon(Icons.error, size: 50),
+              child: SizedBox(
+                height: 48,
+                child: Stack(
+                  alignment: Alignment.center,
+                  children: [
+                    // Left: back / close button
+                    Align(
+                      alignment: Alignment.centerLeft,
+                      child: GestureDetector(
+                        onTap: _goBack,
+                        child: Container(
+                          padding: const EdgeInsets.all(8),
+                          decoration: BoxDecoration(
+                            color: Theme.of(context).colorScheme.surface,
+                            shape: BoxShape.circle,
                           ),
-                        );
-                      },
-                    ),
-                  ),
-                ),
-              const SizedBox(height: defaultPadding * 2),
-              SizedBox(
-                width: double.infinity,
-                height: 50,
-                child: ElevatedButton(
-                  style: ElevatedButton.styleFrom(
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(12),
-                    ),
-                  ),
-                  onPressed: _isPublishing ? null : _publishProductService,
-                  child: _isPublishing
-                      ? const SizedBox(
-                          height: 20,
-                          width: 20,
-                          child: CircularProgressIndicator(
-                            strokeWidth: 2,
-                            valueColor: AlwaysStoppedAnimation<Color>(Colors.white),
+                          child: Icon(
+                            _currentStep == 0 ? Icons.close : Icons.arrow_back,
+                            color: Theme.of(context).colorScheme.onSurface,
+                            size: 22,
+                          ),
                         ),
-                        )
-                      : Text(
-                    l10n.publish,
-                    style: const TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
+                      ),
+                    ),
+
+                    // Center: title (always centered)
+                    Center(
+                      child: Text(
+                        _currentStep == 0 ? l10n.createPost : _getStepTitle(),
+                        style: Theme.of(context).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w700),
+                        textAlign: TextAlign.center,
+                      ),
+                    ),
+
+                    // Right: Next / Publish button (size to intrinsic width)
+                    Align(
+                      alignment: Alignment.centerRight,
+                      child: Padding(
+                        padding: const EdgeInsets.only(right: 0),
+                        child: IntrinsicWidth(
+                          child: _currentStep > 0
+                              ? GestureDetector(
+                                  onTap: _isPublishing ? null : _publish,
+                                  child: Container(
+                                    height: 36,
+                                    padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 4),
+                                    decoration: BoxDecoration(
+                                      color: Theme.of(context).colorScheme.primary,
+                                      border: Border.all(
+                                        color: Theme.of(context).colorScheme.primary,
+                                        width: 1.5,
+                                      ),
+                                      borderRadius: BorderRadius.circular(25),
+                                      boxShadow: [
+                                        BoxShadow(
+                                          color: Theme.of(context).colorScheme.primary.withOpacity(0.15),
+                                          blurRadius: 8,
+                                          offset: const Offset(0, 2),
+                                        ),
+                                      ],
+                                    ),
+                                    child: Center(
+                                      child: _isPublishing
+                                          ? SizedBox(
+                                              width: 20,
+                                              height: 20,
+                                              child: CircularProgressIndicator(
+                                                strokeWidth: 2,
+                                                valueColor: AlwaysStoppedAnimation<Color>(
+                                                  Theme.of(context).colorScheme.primary,
+                                                ),
+                                              ),
+                                            )
+                                          : Text(
+                                              l10n.publish,
+                                              style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                                                fontWeight: FontWeight.w700,
+                                                color: Colors.white,
+                                                fontSize: 12,
+                                              ),
+                                            ),
+                                    ),
+                                  ),
+                                )
+                              : GestureDetector(
+                                  onTap: _selectedMode == null ? null : () => _goToStep(1),
+                                  child: Container(
+                                    height: 36,
+                                    padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 4),
+                                    decoration: BoxDecoration(
+                                      color: _selectedMode == null ? Theme.of(context).disabledColor : Theme.of(context).colorScheme.primary,
+                                      border: _selectedMode == null
+                                          ? Border.all(color: Theme.of(context).dividerColor)
+                                          : null,
+                                      borderRadius: BorderRadius.circular(25),
+                                      boxShadow: _selectedMode == null
+                                          ? []
+                                          : [
+                                              BoxShadow(
+                                                color: Theme.of(context).colorScheme.primary.withOpacity(0.12),
+                                                blurRadius: 8,
+                                                offset: const Offset(0, 2),
+                                              ),
+                                            ],
+                                    ),
+                                    child: Center(
+                                      child: Text(
+                                        l10n.next,
+                                        style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                                          fontWeight: FontWeight.w700,
+                                          color: _selectedMode == null ? Theme.of(context).hintColor : Colors.white,
+                                          fontSize: 12,
+                                        ),
+                                      ),
+                                    ),
+                                  ),
+                                ),
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+            // Main Content
+            Expanded(
+              child: PageView(
+                controller: _pageController,
+                physics: const NeverScrollableScrollPhysics(),
+                children: [
+                  _buildTypeSelectionStep(),
+                  _buildDetailsStep(),
+                ],
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  // ============ STEP 0: TYPE SELECTION WITH BIG ICONS ============
+  Widget _buildTypeSelectionStep() {
+    final l10n = AppLocalizations.of(context)!;
+    return SingleChildScrollView(
+      padding: const EdgeInsets.all(defaultPadding),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            l10n.whatWouldYouLikeToPost,
+            style: Theme.of(context).textTheme.headlineSmall?.copyWith(fontWeight: FontWeight.w800),
+          ),
+          const SizedBox(height: 8),
+          Text(
+            l10n.chooseContentType,
+            style: Theme.of(context).textTheme.bodyMedium?.copyWith(color: Theme.of(context).hintColor),
+          ),
+          const SizedBox(height: defaultPadding * 1.5),
+
+          // Type cards grid with big icons
+          GridView.count(
+            shrinkWrap: true,
+            physics: const NeverScrollableScrollPhysics(),
+            crossAxisCount: 2,
+            mainAxisSpacing: defaultPadding,
+            crossAxisSpacing: defaultPadding,
+            childAspectRatio: 0.95,
+            children: [
+              _buildTypeCard(
+                mode: PublishMode.event,
+                icon: Icons.event,
+                title: l10n.postTypeEvent,
+                subtitle: l10n.postTypeEventSubtitle,
+                gradient: [const Color(0xFFFF6B6B), const Color(0xFFFF8E53)],
+              ),
+              _buildTypeCard(
+                mode: PublishMode.service,
+                icon: Icons.build_circle,
+                title: l10n.postTypeService,
+                subtitle: l10n.postTypeServiceSubtitle,
+                gradient: [const Color(0xFF4FACFE), const Color(0xFF00F2FE)],
+              ),
+              _buildTypeCard(
+                mode: PublishMode.product,
+                icon: Icons.shopping_bag,
+                title: l10n.postTypeProduct,
+                subtitle: l10n.postTypeProductSubtitle,
+                gradient: [const Color(0xFF43E97B), const Color(0xFF38F9D7)],
+              ),
+              _buildTypeCard(
+                mode: PublishMode.request,
+                icon: Icons.volunteer_activism,
+                title: l10n.postTypeRequest,
+                subtitle: l10n.postTypeRequestSubtitle,
+                gradient: [const Color(0xFFA18CD1), const Color(0xFFFBC2EB)],
+              ),
+            ],
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildTypeCard({
+    required PublishMode mode,
+    required IconData icon,
+    required String title,
+    required String subtitle,
+    required List<Color> gradient,
+  }) {
+    final isSelected = _selectedMode == mode;
+  // Unselected: white card with subtle shadow. Selected: use the icon gradient for the card.
+  final unselectedColor = Colors.white;
+  // Make the selected gradient much darker for stronger contrast.
+  final selectedGradient = gradient.map((c) => _darkenColor(c, 0.32)).toList();
+  final primary = gradient[0];
+  final darkPrimary = _darkenColor(primary, 0.36);
+  final boxShadowColor = isSelected ? _darkenColor(primary, 0.42).withOpacity(0.32) : darkPrimary.withOpacity(0.18);
+
+    return AnimatedContainer(
+      duration: const Duration(milliseconds: 250),
+      padding: const EdgeInsets.all(defaultPadding),
+      decoration: BoxDecoration(
+        color: isSelected ? null : unselectedColor,
+        gradient: isSelected
+            ? LinearGradient(
+                colors: selectedGradient,
+                begin: Alignment.topLeft,
+                end: Alignment.bottomRight,
+              )
+            : null,
+        borderRadius: BorderRadius.circular(20),
+        boxShadow: [
+          BoxShadow(
+            color: boxShadowColor,
+            blurRadius: isSelected ? 14 : 8,
+            offset: const Offset(0, 6),
+          ),
+        ],
+        border: isSelected
+            ? null
+            : Border.all(
+                color: darkPrimary.withOpacity(0.28),
+                width: 1.6,
+              ),
+      ),
+      child: Material(
+        color: Colors.transparent,
+        borderRadius: BorderRadius.circular(20),
+        child: InkWell(
+          borderRadius: BorderRadius.circular(20),
+          onTap: () => _selectType(mode),
+          splashColor: Colors.transparent,
+          highlightColor: Colors.transparent,
+          hoverColor: Colors.transparent,
+          splashFactory: NoSplash.splashFactory,
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              // colorful icon area always shows the provided gradient
+              Container(
+                width: 64,
+                height: 64,
+                decoration: BoxDecoration(
+                  gradient: LinearGradient(
+                    colors: gradient,
+                    begin: Alignment.topLeft,
+                    end: Alignment.bottomRight,
                   ),
+                  shape: BoxShape.circle,
+                  boxShadow: [
+                    BoxShadow(
+                      color: _darkenColor(gradient[0], 0.28).withOpacity(0.36),
+                      blurRadius: 8,
+                      offset: const Offset(0, 4),
+                    ),
+                  ],
+                ),
+                child: Icon(icon, size: 36, color: Colors.white),
+              ),
+              const SizedBox(height: defaultPadding * 0.75),
+              Text(
+                title,
+                style: TextStyle(
+                  color: isSelected ? Colors.white : Colors.black,
+                  fontSize: 18,
+                  fontWeight: FontWeight.w800,
+                  letterSpacing: 0.5,
+                ),
+              ),
+              const SizedBox(height: 4),
+              Text(
+                subtitle,
+                textAlign: TextAlign.center,
+                style: TextStyle(
+                  color: isSelected ? Colors.white.withOpacity(0.95) : Colors.black87,
+                  fontSize: 12,
+                  fontWeight: FontWeight.w500,
                 ),
               ),
             ],
@@ -295,5 +836,520 @@ class _BusinessPublishScreenState extends State<BusinessPublishScreen> {
       ),
     );
   }
-}
 
+  // ============ STEP 1: DETAILS FORM ============
+  Widget _buildDetailsStep() {
+    final l10n = AppLocalizations.of(context)!;
+    
+    if (_selectedMode == null) {
+      return Center(child: Text(l10n.pleaseSelectTypeFirst));
+    }
+
+    // Get gradient colors based on mode
+    final List<Color> modeGradient = _getModeGradient();
+    final Color accentColor = modeGradient[0];
+
+    return Material(
+      color: Colors.transparent,
+      child: SingleChildScrollView(
+        padding: const EdgeInsets.symmetric(horizontal: defaultPadding, vertical: defaultPadding * 0.5),
+        child: Form(
+          key: _formKey,
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              // Mode indicator intentionally hidden (don't show selected type in the form)
+              const SizedBox.shrink(),
+              
+              // Conditional form fields based on mode
+              if (_selectedMode == PublishMode.service || _selectedMode == PublishMode.event || _selectedMode == PublishMode.product) ...[
+                // ===== HERO IMAGE UPLOAD (no card wrapper - it's already beautiful) =====
+                ImageUploaderField(
+                  label: l10n.imageUrlLabel,
+                  value: _offerImageController.text.isNotEmpty ? _offerImageController.text : null,
+                  onChanged: (url) => setState(() => _offerImageController.text = url ?? ''),
+                  icon: Icons.image,
+                  storagePathPrefix: _selectedMode?.name ?? 'posts',
+                ),
+                const SizedBox(height: defaultPadding * 1.5),
+                
+                // ===== BASIC INFO SECTION =====
+                _buildFormSection(
+                  title: '✨ Basic Information',
+                  subtitle: 'Tell people what you\'re offering',
+                  accentColor: accentColor,
+                  child: Column(
+                    children: [
+                      CustomTextField(
+                        controller: _offerTitleController,
+                        label: _getTitleLabel(),
+                        hint: _getTitleHint(),
+                        icon: _getTitleIcon(),
+                        errorText: _offerTitleError,
+                        onChanged: (value) {
+                          if (_offerTitleError != null) {
+                            setState(() => _offerTitleError = null);
+                          }
+                        },
+                      ),
+                      const SizedBox(height: defaultPadding),
+                      CustomTextField(
+                        controller: _offerDescriptionController,
+                        label: l10n.descriptionLabel,
+                        hint: 'Describe your ${_selectedMode?.name ?? "post"}...',
+                        maxLines: 4,
+                      ),
+                    ],
+                  ),
+                ),
+                const SizedBox(height: defaultPadding * 1.25),
+                
+                // ===== DETAILS SECTION (Mode-specific) =====
+                ..._buildModeSpecificSections(accentColor, l10n),
+              ] else ...[
+                // ===== REQUEST FORM =====
+                _buildFormSection(
+                  title: '🏪 Select Business',
+                  subtitle: 'Choose which business you want to request from',
+                  accentColor: accentColor,
+                  child: SelectBusinessField(
+                    label: l10n.requestFromBusiness,
+                    selectedName: _selectedBusinessName,
+                    hint: l10n.selectBusiness,
+                    isLoading: _isLoadingBusinesses,
+                    errorText: _businessSelectionError,
+                    onTap: _showBusinessSelector,
+                  ),
+                ),
+                const SizedBox(height: defaultPadding * 1.25),
+                
+                _buildFormSection(
+                  title: '💭 Your Request',
+                  subtitle: 'Describe what you need from this business',
+                  accentColor: accentColor,
+                  child: Column(
+                    children: [
+                      CustomTextField(
+                        controller: _requestServiceNameController,
+                        label: l10n.whatDoYouNeed,
+                        hint: l10n.whatDoYouNeedHint,
+                        icon: Icons.help_outline,
+                        errorText: _serviceNameError,
+                        onChanged: (value) {
+                          if (_serviceNameError != null) {
+                            setState(() => _serviceNameError = null);
+                          }
+                        },
+                      ),
+                      const SizedBox(height: defaultPadding),
+                      CustomTextField(
+                        controller: _requestDescriptionController,
+                        label: l10n.descriptionLabel,
+                        hint: 'Describe what you need in detail...',
+                        maxLines: 4,
+                      ),
+                    ],
+                  ),
+                ),
+                const SizedBox(height: defaultPadding * 1.25),
+                
+                _buildFormSection(
+                  title: '📅 Scheduling',
+                  subtitle: 'When would you like this service?',
+                  accentColor: accentColor,
+                  child: Column(
+                    children: [
+                      CustomDateRangePicker(
+                        label: l10n.preferredDateRange,
+                        startValue: _preferredDateStart,
+                        endValue: _preferredDateEnd,
+                        firstDate: DateTime.now(),
+                        lastDate: DateTime.now().add(const Duration(days: 365)),
+                        onChanged: (range) {
+                          setState(() {
+                            _preferredDateStart = range.startDate;
+                            _preferredDateEnd = range.endDate;
+                          });
+                        },
+                      ),
+                      const SizedBox(height: defaultPadding),
+                      CustomTimePicker(
+                        label: l10n.preferredTime,
+                        value: _preferredTime != null
+                            ? TimeOfDay(hour: int.parse(_preferredTime!.split(':')[0]), minute: int.parse(_preferredTime!.split(':')[1]))
+                            : null,
+                        onChanged: (time) => setState(() => _preferredTime = '${time.hour.toString().padLeft(2, '0')}:${time.minute.toString().padLeft(2, '0')}'),
+                      ),
+                    ],
+                  ),
+                ),
+              ],
+              const SizedBox(height: defaultPadding * 2.5),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
+  // Get gradient colors based on selected mode
+  List<Color> _getModeGradient() {
+    switch (_selectedMode) {
+      case PublishMode.event:
+        return [const Color(0xFFFF6B6B), const Color(0xFFFF8E53)];
+      case PublishMode.service:
+        return [const Color(0xFF4FACFE), const Color(0xFF00F2FE)];
+      case PublishMode.product:
+        return [const Color(0xFF43E97B), const Color(0xFF38F9D7)];
+      case PublishMode.request:
+        return [const Color(0xFFA18CD1), const Color(0xFFFBC2EB)];
+      default:
+        return [Theme.of(context).colorScheme.primary, Theme.of(context).colorScheme.secondary];
+    }
+  }
+
+  // Mode indicator chip with icon and gradient
+  Widget _buildModeIndicatorChip(Color accentColor, List<Color> gradient) {
+    final l10n = AppLocalizations.of(context)!;
+    IconData modeIcon;
+    String modeLabel;
+    
+    switch (_selectedMode) {
+      case PublishMode.event:
+        modeIcon = Icons.event;
+        modeLabel = l10n.postTypeEvent;
+        break;
+      case PublishMode.service:
+        modeIcon = Icons.build_circle;
+        modeLabel = l10n.postTypeService;
+        break;
+      case PublishMode.product:
+        modeIcon = Icons.shopping_bag;
+        modeLabel = l10n.postTypeProduct;
+        break;
+      case PublishMode.request:
+        modeIcon = Icons.volunteer_activism;
+        modeLabel = l10n.postTypeRequest;
+        break;
+      default:
+        modeIcon = Icons.article;
+        modeLabel = 'Post';
+    }
+
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
+      decoration: BoxDecoration(
+        gradient: LinearGradient(
+          colors: [gradient[0].withValues(alpha: 0.15), gradient[1].withValues(alpha: 0.08)],
+          begin: Alignment.topLeft,
+          end: Alignment.bottomRight,
+        ),
+        borderRadius: BorderRadius.circular(30),
+        border: Border.all(
+          color: accentColor.withValues(alpha: 0.3),
+          width: 1.5,
+        ),
+      ),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Container(
+            width: 32,
+            height: 32,
+            decoration: BoxDecoration(
+              gradient: LinearGradient(colors: gradient),
+              shape: BoxShape.circle,
+            ),
+            child: Icon(modeIcon, color: Colors.white, size: 18),
+          ),
+          const SizedBox(width: 10),
+          Text(
+            modeLabel,
+            style: TextStyle(
+              color: _darkenColor(accentColor, 0.15),
+              fontWeight: FontWeight.w700,
+              fontSize: 14,
+              letterSpacing: 0.3,
+            ),
+          ),
+          const SizedBox(width: 6),
+          GestureDetector(
+            onTap: () => _goToStep(0),
+            child: Container(
+              padding: const EdgeInsets.all(4),
+              decoration: BoxDecoration(
+                color: accentColor.withValues(alpha: 0.1),
+                shape: BoxShape.circle,
+              ),
+              child: Icon(Icons.edit, size: 14, color: accentColor),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  // Reusable form section card
+  Widget _buildFormSection({
+    required String title,
+    required String subtitle,
+    required Color accentColor,
+    required Widget child,
+  }) {
+    return Container(
+      decoration: BoxDecoration(
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(20),
+        boxShadow: [
+          BoxShadow(
+            color: Colors.black.withValues(alpha: 0.06),
+            blurRadius: 16,
+            offset: const Offset(0, 4),
+          ),
+          BoxShadow(
+            color: accentColor.withValues(alpha: 0.08),
+            blurRadius: 20,
+            offset: const Offset(0, 2),
+          ),
+        ],
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          // Section header with gradient accent
+          Container(
+            padding: const EdgeInsets.all(defaultPadding),
+            decoration: BoxDecoration(
+              gradient: LinearGradient(
+                colors: [
+                  accentColor.withValues(alpha: 0.08),
+                  accentColor.withValues(alpha: 0.02),
+                ],
+                begin: Alignment.topLeft,
+                end: Alignment.bottomRight,
+              ),
+              borderRadius: const BorderRadius.only(
+                topLeft: Radius.circular(20),
+                topRight: Radius.circular(20),
+              ),
+              border: Border(
+                bottom: BorderSide(
+                  color: accentColor.withValues(alpha: 0.1),
+                  width: 1,
+                ),
+              ),
+            ),
+            child: Row(
+              children: [
+                Container(
+                  width: 4,
+                  height: 36,
+                  decoration: BoxDecoration(
+                    gradient: LinearGradient(
+                      colors: [accentColor, accentColor.withValues(alpha: 0.5)],
+                      begin: Alignment.topCenter,
+                      end: Alignment.bottomCenter,
+                    ),
+                    borderRadius: BorderRadius.circular(2),
+                  ),
+                ),
+                const SizedBox(width: 12),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        title,
+                        style: TextStyle(
+                          fontSize: 16,
+                          fontWeight: FontWeight.w800,
+                          color: Colors.grey[850],
+                          letterSpacing: 0.2,
+                        ),
+                      ),
+                      const SizedBox(height: 2),
+                      Text(
+                        subtitle,
+                        style: TextStyle(
+                          fontSize: 12,
+                          color: Colors.grey[600],
+                          fontWeight: FontWeight.w500,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ],
+            ),
+          ),
+          // Section content
+          Padding(
+            padding: const EdgeInsets.all(defaultPadding),
+            child: child,
+          ),
+        ],
+      ),
+    );
+  }
+
+  // Build mode-specific sections with better grouping
+  List<Widget> _buildModeSpecificSections(Color accentColor, AppLocalizations l10n) {
+    switch (_selectedMode) {
+      case PublishMode.event:
+        return [
+          _buildFormSection(
+            title: '🗓 Event Details',
+            subtitle: 'When is your event happening?',
+            accentColor: accentColor,
+            child: Column(
+              children: [
+                CustomDatePicker(
+                  label: 'Event Date',
+                  value: _expiresAt,
+                  firstDate: DateTime.now(),
+                  lastDate: DateTime.now().add(const Duration(days: 365)),
+                  onChanged: (date) => setState(() => _expiresAt = date),
+                ),
+                const SizedBox(height: defaultPadding),
+                CustomTextField(
+                  controller: _priceController,
+                  label: 'Ticket Price (optional)',
+                  hint: '0 for free events',
+                  keyboardType: TextInputType.number,
+                  prefixText: '¥ ',
+                  icon: Icons.confirmation_number_outlined,
+                ),
+              ],
+            ),
+          ),
+        ];
+      case PublishMode.service:
+      case PublishMode.product:
+        return [
+          _buildFormSection(
+            title: '💰 Pricing',
+            subtitle: 'Set your prices and discounts',
+            accentColor: accentColor,
+            child: Column(
+              children: [
+                // Price row with original and offer price side by side
+                Row(
+                  children: [
+                    Expanded(
+                      child: CustomTextField(
+                        controller: _originalPriceController,
+                        label: l10n.originalPrice,
+                        hint: '1000',
+                        keyboardType: TextInputType.number,
+                        prefixText: '¥ ',
+                      ),
+                    ),
+                    const SizedBox(width: defaultPadding),
+                    Expanded(
+                      child: CustomTextField(
+                        controller: _offerPriceController,
+                        label: l10n.offerPrice,
+                        hint: '800',
+                        keyboardType: TextInputType.number,
+                        prefixText: '¥ ',
+                      ),
+                    ),
+                  ],
+                ),
+                const SizedBox(height: defaultPadding),
+                Row(
+                  children: [
+                    Expanded(
+                      child: CustomTextField(
+                        controller: _discountController,
+                        label: l10n.discountPercent,
+                        hint: '20',
+                        keyboardType: TextInputType.number,
+                        suffixText: '%',
+                        icon: Icons.percent,
+                      ),
+                    ),
+                    const SizedBox(width: defaultPadding),
+                    Expanded(
+                      child: CustomTextField(
+                        controller: _promoCodeController,
+                        label: l10n.promoCode,
+                        hint: 'PROMO123',
+                        icon: Icons.local_offer_outlined,
+                      ),
+                    ),
+                  ],
+                ),
+              ],
+            ),
+          ),
+          const SizedBox(height: defaultPadding * 1.25),
+          _buildFormSection(
+            title: '📋 Terms & Validity',
+            subtitle: 'Set conditions and expiration',
+            accentColor: accentColor,
+            child: Column(
+              children: [
+                CustomTextField(
+                  controller: _termsController,
+                  label: l10n.termsAndConditions,
+                  hint: 'Any terms customers should know...',
+                  maxLines: 3,
+                  icon: Icons.description_outlined,
+                ),
+                const SizedBox(height: defaultPadding),
+                CustomDatePicker(
+                  label: l10n.expirationDate,
+                  value: _expiresAt,
+                  firstDate: DateTime.now(),
+                  lastDate: DateTime.now().add(const Duration(days: 365)),
+                  onChanged: (date) => setState(() => _expiresAt = date),
+                ),
+              ],
+            ),
+          ),
+        ];
+      default:
+        return [];
+    }
+  }
+
+  String _getTitleLabel() {
+    switch (_selectedMode) {
+      case PublishMode.event:
+        return 'Event Name *';
+      case PublishMode.service:
+        return 'Service Name *';
+      case PublishMode.product:
+        return 'Product Name *';
+      default:
+        return 'Title *';
+    }
+  }
+
+  String _getTitleHint() {
+    switch (_selectedMode) {
+      case PublishMode.event:
+        return 'e.g., Weekend Workshop';
+      case PublishMode.service:
+        return 'e.g., Web Design Services';
+      case PublishMode.product:
+        return 'e.g., Handmade Jewelry';
+      default:
+        return 'Enter title';
+    }
+  }
+
+  IconData _getTitleIcon() {
+    switch (_selectedMode) {
+      case PublishMode.event:
+        return Icons.event;
+      case PublishMode.service:
+        return Icons.build;
+      case PublishMode.product:
+        return Icons.shopping_bag;
+      default:
+        return Icons.title;
+    }
+  }
+}

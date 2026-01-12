@@ -187,7 +187,6 @@
   "myBusinesses": "Мои бизнесы",
   "myBusiness": "Мой бизнес",
   "businessAccount": "Бизнес аккаунт",
-  "account": "Аккаунт",
   "visits": "Посещения",
   "noResultsFound": "Ничего не найдено",
   "newPlaces": "Новые \nместа",
@@ -233,6 +232,10 @@
   "@publishProductService": {
     "description": "Заголовок экрана публикации товара или услуги"
   },
+  
+  "@publish": {
+    "description": "Текст кнопки публикации"
+  },
   "productServiceInformation": "Информация о товаре/услуге",
   "@productServiceInformation": {
     "description": "Заголовок раздела информации о товаре/услуге"
@@ -249,10 +252,7 @@
   "@enterProductServiceNameHint": {
     "description": "Подсказка для поля названия товара/услуги"
   },
-  "businessInformation": "Информация о бизнесе",
-  "@businessInformation": {
-    "description": "Заголовок раздела информации о бизнесе при регистрации"
-  },
+  
   "businessName": "Название бизнеса *",
   "@businessName": {
     "description": "Метка поля названия бизнеса при регистрации"
@@ -394,6 +394,36 @@
   "unexpectedError": "Произошла непредвиденная ошибка. Пожалуйста, попробуйте снова или свяжитесь со службой поддержки, если проблема сохраняется.",
   "translate": "Перевести",
   "translating": "Перевод...",
+  "createPost": "Создать публикацию",
+  "whatWouldYouLikeToPost": "Что вы хотите опубликовать?",
+  "chooseContentType": "Выберите тип контента, который хотите опубликовать",
+  "postTypeEvent": "Событие",
+  "postTypeEventSubtitle": "Мастерская, встреча, распродажа",
+  "postTypeService": "Услуга",
+  "postTypeServiceSubtitle": "Консультация, ремонт и т.д.",
+  "postTypeProduct": "Товар",
+  "postTypeProductSubtitle": "Продажа товаров и предметов",
+  "postTypeRequest": "Запрос",
+  "postTypeRequestSubtitle": "Запросите материалы/помощь",
+  "pleaseSelectTypeFirst": "Пожалуйста, сначала выберите тип",
+
+  "requestFromBusiness": "Запрос от (бизнеса) *",
+  "whatDoYouNeed": "Что вам нужно? *",
+  "whatDoYouNeedHint": "Напр., Ищу канцелярские товары",
+  "preferredDateRange": "Предпочитаемый диапазон дат",
+  "preferredTime": "Предпочитаемое время",
+
+  "image_chooseFromGallery": "Выбрать из галереи",
+  "image_takePhoto": "Сделать фото",
+  "image_removeImage": "Удалить изображение",
+  "image_changeImage": "Изменить изображение",
+  "image_uploadImage": "Загрузить изображение",
+  "image_tapToReplaceOrPreview": "Нажмите, чтобы заменить или просмотреть",
+  "image_chooseFromGalleryOrCamera": "Выберите из галереи или камеры",
+  "image_tapToUpload": "Нажмите для загрузки",
+  "image_uploading": "Загрузка...",
+  "upload": "Загрузить",
+  "remove": "Удалить",
   "translationFailed": "Ошибка перевода",
   "originalText": "Оригинальный текст",
   "translatedText": "Переведенный текст",
@@ -518,6 +548,23 @@
   "selectTime": "Выбрать время",
   "pleaseSelectDate": "Пожалуйста, выберите дату",
   "pleaseSelectTime": "Пожалуйста, выберите время",
+  "pleaseSelectBusiness": "Пожалуйста, выберите бизнес",
+  "publishType": "Тип публикации",
+  "selectType": "Выберите тип",
+  "@selectType": {
+    "description": "Метка для выпадающего списка выбора типа"
+  },
+  "businessServiceProposal": "Услуга",
+  "request": "Запрос",
+  "serviceRequestInformation": "Информация о запросе на услугу",
+  "loadingBusinesses": "Загрузка бизнесов...",
+  "selectBusiness": "Выбрать бизнес",
+  "selectBusinessHint": "Выберите бизнес",
+  "serviceName": "Название услуги",
+  "enterServiceName": "Введите название услуги",
+  "pleaseEnterServiceName": "Пожалуйста, введите название услуги",
+  "preferredDate": "Предпочтительная дата",
+  "preferredTime": "Предпочтительное время",
   "enterBookingDescription": "Введите описание бронирования или особые пожелания...",
   "submitBooking": "Отправить запрос",
   "bookingRequestSent": "Запрос на бронирование успешно отправлен!",
@@ -567,7 +614,7 @@
   "sendingTo": "Отправка для",
   "offerType": "Тип предложения",
   "title": "Название",
-  "offerTitle": "Введите название предложения",
+  "offerTitle": "Название",
   "pleaseEnterTitle": "Пожалуйста, введите название",
   "offerDescription": "Опишите ваше предложение...",
   "terms": "Условия",
@@ -773,6 +820,30 @@
   "areYouSure": "Вы уверены?",
   "@areYouSure": {
     "description": "Confirmation question"
-  }
+  },
+  "selectDateRange": "Выберите диапазон дат",
+  "startDate": "Дата начала",
+  "endDate": "Дата окончания",
+  "quickPresets": "Быстрые предустановки",
+  "done": "Готово",
+  "sundayShort": "Вс",
+  "mondayShort": "Пн",
+  "tuesdayShort": "Вт",
+  "wednesdayShort": "Ср",
+  "thursdayShort": "Чт",
+  "fridayShort": "Пт",
+  "saturdayShort": "Сб",
+  "january": "Январь",
+  "february": "Февраль",
+  "march": "Март",
+  "april": "Апрель",
+  "may": "Май",
+  "june": "Июнь",
+  "july": "Июль",
+  "august": "Август",
+  "september": "Сентябрь",
+  "october": "Октябрь",
+  "november": "Ноябрь",
+  "december": "Декабрь"
 }
 

@@ -187,7 +187,6 @@
   "myBusinesses": "My Businesses",
   "myBusiness": "My Business",
   "businessAccount": "Business Account",
-  "account": "Account",
   "visits": "Visits",
   "noResultsFound": "No results found",
   "newPlaces": "New \nplaces",
@@ -233,6 +232,10 @@
   "@publishProductService": {
     "description": "Title for publishing product or service screen"
   },
+  
+  "@publish": {
+    "description": "Publish button text"
+  },
   "productServiceInformation": "Product/Service Information",
   "@productServiceInformation": {
     "description": "Section title for product/service information"
@@ -249,10 +252,7 @@
   "@enterProductServiceNameHint": {
     "description": "Hint text for product/service name field"
   },
-  "businessInformation": "Business Information",
-  "@businessInformation": {
-    "description": "Section title for business information during signup"
-  },
+  
   "businessName": "Business Name *",
   "@businessName": {
     "description": "Label for business name field during signup"
@@ -394,6 +394,36 @@
   "unexpectedError": "An unexpected error occurred. Please try again or contact support if the problem persists.",
   "translate": "Translate",
   "translating": "Translating...",
+  "createPost": "Create Post",
+  "whatWouldYouLikeToPost": "What would you like to post?",
+  "chooseContentType": "Choose the type of content you want to share",
+  "postTypeEvent": "Event",
+  "postTypeEventSubtitle": "Workshop, meetup, sale",
+  "postTypeService": "Service",
+  "postTypeServiceSubtitle": "Consulting, repair, etc.",
+  "postTypeProduct": "Product",
+  "postTypeProductSubtitle": "Sell goods & items",
+  "postTypeRequest": "Request",
+  "postTypeRequestSubtitle": "Ask for supplies/help",
+  "pleaseSelectTypeFirst": "Please select a type first",
+
+  "requestFromBusiness": "Request From (Business) *",
+  "whatDoYouNeed": "What do you need? *",
+  "whatDoYouNeedHint": "e.g., Looking for office supplies",
+  "preferredDateRange": "Preferred Date Range",
+  "preferredTime": "Preferred Time",
+
+  "image_chooseFromGallery": "Choose from gallery",
+  "image_takePhoto": "Take a photo",
+  "image_removeImage": "Remove image",
+  "image_changeImage": "Change image",
+  "image_uploadImage": "Upload image",
+  "image_tapToReplaceOrPreview": "Tap to replace or preview",
+  "image_chooseFromGalleryOrCamera": "Choose from gallery or camera",
+  "image_tapToUpload": "Tap to upload",
+  "image_uploading": "Uploading...",
+  "upload": "Upload",
+  "remove": "Remove",
   "translationFailed": "Translation failed",
   "originalText": "Original text",
   "translatedText": "Translated text",
@@ -517,6 +547,23 @@
   "selectTime": "Select Time",
   "pleaseSelectDate": "Please select a date",
   "pleaseSelectTime": "Please select a time",
+  "pleaseSelectBusiness": "Please select a business",
+  "publishType": "Publish Type",
+  "selectType": "Select Type",
+  "@selectType": {
+    "description": "Label for type selection dropdown"
+  },
+  "businessServiceProposal": "Service",
+  "request": "Request",
+  "serviceRequestInformation": "Service Request Information",
+  "loadingBusinesses": "Loading businesses...",
+  "selectBusiness": "Select Business",
+  "selectBusinessHint": "Select a business",
+  "serviceName": "Service Name",
+  "enterServiceName": "Enter service name",
+  "pleaseEnterServiceName": "Please enter service name",
+  "preferredDate": "Preferred Date",
+  "preferredTime": "Preferred Time",
   "enterBookingDescription": "Enter booking description or special requests...",
   "submitBooking": "Submit Booking",
   "bookingRequestSent": "Booking request sent successfully!",
@@ -566,7 +613,7 @@
   "sendingTo": "Sending to",
   "offerType": "Offer Type",
   "title": "Title",
-  "offerTitle": "Enter offer title",
+  "offerTitle": "Title",
   "pleaseEnterTitle": "Please enter a title",
   "offerDescription": "Describe your offer...",
   "terms": "Terms",
@@ -772,6 +819,66 @@
   "areYouSure": "Are you sure?",
   "@areYouSure": {
     "description": "Confirmation question"
-  }
+  },
+  "selectDateRange": "Select Date Range",
+  "@selectDateRange": {
+    "description": "Title for date range picker modal"
+  },
+  "startDate": "Start Date",
+  "@startDate": {
+    "description": "Label for start date in range picker"
+  },
+  "endDate": "End Date",
+  "@endDate": {
+    "description": "Label for end date in range picker"
+  },
+  "quickPresets": "Quick Presets",
+  "@quickPresets": {
+    "description": "Header for quick preset date ranges"
+  },
+  "done": "Done",
+  "@done": {
+    "description": "Done button text"
+  },
+  "sundayShort": "Sun",
+  "@sundayShort": {
+    "description": "Short form of Sunday"
+  },
+  "mondayShort": "Mon",
+  "@mondayShort": {
+    "description": "Short form of Monday"
+  },
+  "tuesdayShort": "Tue",
+  "@tuesdayShort": {
+    "description": "Short form of Tuesday"
+  },
+  "wednesdayShort": "Wed",
+  "@wednesdayShort": {
+    "description": "Short form of Wednesday"
+  },
+  "thursdayShort": "Thu",
+  "@thursdayShort": {
+    "description": "Short form of Thursday"
+  },
+  "fridayShort": "Fri",
+  "@fridayShort": {
+    "description": "Short form of Friday"
+  },
+  "saturdayShort": "Sat",
+  "@saturdayShort": {
+    "description": "Short form of Saturday"
+  },
+  "january": "January",
+  "february": "February",
+  "march": "March",
+  "april": "April",
+  "may": "May",
+  "june": "June",
+  "july": "July",
+  "august": "August",
+  "september": "September",
+  "october": "October",
+  "november": "November",
+  "december": "December"
 }
 
