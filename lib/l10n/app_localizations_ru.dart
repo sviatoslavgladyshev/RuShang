@@ -910,6 +910,9 @@ class AppLocalizationsRu extends AppLocalizations {
   String get image_chooseFromGallery => 'Выбрать из галереи';
 
   @override
+  String get image_uploadFromFile => 'Загрузить файл';
+
+  @override
   String get image_takePhoto => 'Сделать фото';
 
   @override
@@ -1752,4 +1755,70 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get december => 'Декабрь';
+
+  @override
+  String get selectMonthYear => 'Выбрать месяц и год';
+
+  @override
+  String get today => 'Сегодня';
+
+  @override
+  String get tomorrow => 'Завтра';
+
+  @override
+  String get week => 'Неделя';
+
+  @override
+  String get weeks => 'Недели';
+
+  @override
+  String get month => 'Месяц';
+
+  @override
+  String get months => 'Месяцы';
+
+  @override
+  String get days => 'дней';
+
+  @override
+  String get morning => 'Утро';
+
+  @override
+  String get afternoon => 'День';
+
+  @override
+  String get evening => 'Вечер';
+
+  @override
+  String get night => 'Ночь';
+
+  @override
+  String get monday => 'Понедельник';
+
+  @override
+  String get tuesday => 'Вторник';
+
+  @override
+  String get wednesday => 'Среда';
+
+  @override
+  String get thursday => 'Четверг';
+
+  @override
+  String get friday => 'Пятница';
+
+  @override
+  String get saturday => 'Суббота';
+
+  @override
+  String get sunday => 'Воскресенье';
+
+  @override
+  String get startTime => 'Время начала';
+
+  @override
+  String get endTime => 'Время окончания';
+
+  @override
+  String get ticketPrice => 'Цена билета';
 }

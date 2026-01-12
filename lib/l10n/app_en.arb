@@ -414,6 +414,7 @@
   "preferredTime": "Preferred Time",
 
   "image_chooseFromGallery": "Choose from gallery",
+  "image_uploadFromFile": "Upload from file",
   "image_takePhoto": "Take a photo",
   "image_removeImage": "Remove image",
   "image_changeImage": "Change image",
@@ -879,6 +880,28 @@
   "september": "September",
   "october": "October",
   "november": "November",
-  "december": "December"
+  "december": "December",
+  "selectMonthYear": "Select Month & Year",
+  "today": "Today",
+  "tomorrow": "Tomorrow",
+  "week": "Week",
+  "weeks": "Weeks",
+  "month": "Month",
+  "months": "Months",
+  "days": "days",
+  "morning": "Morning",
+  "afternoon": "Afternoon",
+  "evening": "Evening",
+  "night": "Night",
+  "monday": "Monday",
+  "tuesday": "Tuesday",
+  "wednesday": "Wednesday",
+  "thursday": "Thursday",
+  "friday": "Friday",
+  "saturday": "Saturday",
+  "sunday": "Sunday",
+  "startTime": "Start Time",
+  "endTime": "End Time",
+  "ticketPrice": "Ticket Price"
 }
 

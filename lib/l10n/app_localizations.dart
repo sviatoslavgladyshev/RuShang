@@ -1798,6 +1798,12 @@ abstract class AppLocalizations {
   /// **'Выбрать из галереи'**
   String get image_chooseFromGallery;
 
+  /// No description provided for @image_uploadFromFile.
+  ///
+  /// In ru, this message translates to:
+  /// **'Загрузить файл'**
+  String get image_uploadFromFile;
+
   /// No description provided for @image_takePhoto.
   ///
   /// In ru, this message translates to:
@@ -3441,6 +3447,138 @@ abstract class AppLocalizations {
   /// In ru, this message translates to:
   /// **'Декабрь'**
   String get december;
+
+  /// No description provided for @selectMonthYear.
+  ///
+  /// In ru, this message translates to:
+  /// **'Выбрать месяц и год'**
+  String get selectMonthYear;
+
+  /// No description provided for @today.
+  ///
+  /// In ru, this message translates to:
+  /// **'Сегодня'**
+  String get today;
+
+  /// No description provided for @tomorrow.
+  ///
+  /// In ru, this message translates to:
+  /// **'Завтра'**
+  String get tomorrow;
+
+  /// No description provided for @week.
+  ///
+  /// In ru, this message translates to:
+  /// **'Неделя'**
+  String get week;
+
+  /// No description provided for @weeks.
+  ///
+  /// In ru, this message translates to:
+  /// **'Недели'**
+  String get weeks;
+
+  /// No description provided for @month.
+  ///
+  /// In ru, this message translates to:
+  /// **'Месяц'**
+  String get month;
+
+  /// No description provided for @months.
+  ///
+  /// In ru, this message translates to:
+  /// **'Месяцы'**
+  String get months;
+
+  /// No description provided for @days.
+  ///
+  /// In ru, this message translates to:
+  /// **'дней'**
+  String get days;
+
+  /// No description provided for @morning.
+  ///
+  /// In ru, this message translates to:
+  /// **'Утро'**
+  String get morning;
+
+  /// No description provided for @afternoon.
+  ///
+  /// In ru, this message translates to:
+  /// **'День'**
+  String get afternoon;
+
+  /// No description provided for @evening.
+  ///
+  /// In ru, this message translates to:
+  /// **'Вечер'**
+  String get evening;
+
+  /// No description provided for @night.
+  ///
+  /// In ru, this message translates to:
+  /// **'Ночь'**
+  String get night;
+
+  /// No description provided for @monday.
+  ///
+  /// In ru, this message translates to:
+  /// **'Понедельник'**
+  String get monday;
+
+  /// No description provided for @tuesday.
+  ///
+  /// In ru, this message translates to:
+  /// **'Вторник'**
+  String get tuesday;
+
+  /// No description provided for @wednesday.
+  ///
+  /// In ru, this message translates to:
+  /// **'Среда'**
+  String get wednesday;
+
+  /// No description provided for @thursday.
+  ///
+  /// In ru, this message translates to:
+  /// **'Четверг'**
+  String get thursday;
+
+  /// No description provided for @friday.
+  ///
+  /// In ru, this message translates to:
+  /// **'Пятница'**
+  String get friday;
+
+  /// No description provided for @saturday.
+  ///
+  /// In ru, this message translates to:
+  /// **'Суббота'**
+  String get saturday;
+
+  /// No description provided for @sunday.
+  ///
+  /// In ru, this message translates to:
+  /// **'Воскресенье'**
+  String get sunday;
+
+  /// No description provided for @startTime.
+  ///
+  /// In ru, this message translates to:
+  /// **'Время начала'**
+  String get startTime;
+
+  /// No description provided for @endTime.
+  ///
+  /// In ru, this message translates to:
+  /// **'Время окончания'**
+  String get endTime;
+
+  /// No description provided for @ticketPrice.
+  ///
+  /// In ru, this message translates to:
+  /// **'Цена билета'**
+  String get ticketPrice;
 }
 
 class _AppLocalizationsDelegate

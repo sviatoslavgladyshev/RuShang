@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:shop/constants.dart';
+import 'package:shop/l10n/app_localizations.dart';
 import 'text_styles.dart';
 
 class CustomDatePicker extends StatefulWidget {
@@ -28,269 +29,461 @@ class CustomDatePicker extends StatefulWidget {
 
 class _CustomDatePickerState extends State<CustomDatePicker> {
   late DateTime _displayMonth;
+  DateTime? _tempSelectedDate;
 
   @override
   void initState() {
     super.initState();
     _displayMonth = widget.value ?? DateTime.now();
+    _tempSelectedDate = widget.value;
   }
 
-  String _formatDate(DateTime date) {
+  String _formatDate(DateTime date, [AppLocalizations? l10n]) {
+    if (l10n != null && l10n.localeName == 'zh') {
+      return '${date.year}年${date.month}月${date.day}日';
+    } else if (l10n != null && l10n.localeName == 'ru') {
+      return '${date.day.toString().padLeft(2, '0')}.${date.month.toString().padLeft(2, '0')}.${date.year}';
+    }
     return '${date.year}-${date.month.toString().padLeft(2, '0')}-${date.day.toString().padLeft(2, '0')}';
   }
 
-  void _previousMonth() {
-    setState(() {
-      _displayMonth = DateTime(_displayMonth.year, _displayMonth.month - 1);
-    });
-  }
-
-  void _nextMonth() {
-    setState(() {
-      _displayMonth = DateTime(_displayMonth.year, _displayMonth.month + 1);
-    });
-  }
-
-  void _selectDate(DateTime date) {
-    widget.onChanged(date);
-    Navigator.pop(context);
+  String _getMonthName(int month, AppLocalizations l10n) {
+    switch (month) {
+      case 1: return l10n.january;
+      case 2: return l10n.february;
+      case 3: return l10n.march;
+      case 4: return l10n.april;
+      case 5: return l10n.may;
+      case 6: return l10n.june;
+      case 7: return l10n.july;
+      case 8: return l10n.august;
+      case 9: return l10n.september;
+      case 10: return l10n.october;
+      case 11: return l10n.november;
+      case 12: return l10n.december;
+      default: return '';
+    }
   }
 
   void _showCustomDatePicker() {
+    _tempSelectedDate = widget.value;
+    _displayMonth = widget.value ?? DateTime.now();
+    
     showModalBottomSheet(
       context: context,
       backgroundColor: Colors.transparent,
       isScrollControlled: true,
-      builder: (context) => StatefulBuilder(
-        builder: (context, setModalState) => Container(
-          decoration: BoxDecoration(
-            color: Theme.of(context).scaffoldBackgroundColor,
-            borderRadius: const BorderRadius.vertical(top: Radius.circular(32)),
-            boxShadow: [
-              BoxShadow(
-                color: Colors.black.withOpacity(0.1),
-                blurRadius: 16,
-                offset: const Offset(0, -4),
-              ),
-            ],
-          ),
-          child: SingleChildScrollView(
-            child: Padding(
-              padding: EdgeInsets.only(
-                bottom: MediaQuery.of(context).viewInsets.bottom,
-                left: defaultPadding,
-              right: defaultPadding,
-              top: defaultPadding,
-            ),
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                // Handle bar
-                Container(
-                  margin: const EdgeInsets.only(bottom: defaultPadding),
-                  width: 48,
-                  height: 5,
-                  decoration: BoxDecoration(
-                    color: Theme.of(context).colorScheme.onSurface.withOpacity(0.2),
-                    borderRadius: BorderRadius.circular(2.5),
+      builder: (context) {
+        final l10n = AppLocalizations.of(context)!;
+        return StatefulBuilder(
+          builder: (context, setModalState) {
+            return Container(
+              decoration: BoxDecoration(
+                color: Theme.of(context).scaffoldBackgroundColor,
+                borderRadius: const BorderRadius.vertical(top: Radius.circular(28)),
+                boxShadow: [
+                  BoxShadow(
+                    color: Colors.black.withValues(alpha: 0.15),
+                    blurRadius: 20,
+                    offset: const Offset(0, -6),
                   ),
-                ),
-                // Month/Year header
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
-                    IconButton(
-                      onPressed: _previousMonth,
-                      icon: const Icon(Icons.chevron_left),
-                    ),
-                    Text(
-                      '${_getMonthName(_displayMonth.month)} ${_displayMonth.year}',
-                      style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                            fontWeight: FontWeight.w700,
-                            letterSpacing: 0.3,
+                ],
+              ),
+              child: SingleChildScrollView(
+                child: Padding(
+                  padding: EdgeInsets.only(
+                    bottom: MediaQuery.of(context).viewInsets.bottom + defaultPadding * 2,
+                    left: defaultPadding * 1.25,
+                    right: defaultPadding * 1.25,
+                    top: defaultPadding,
+                  ),
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      // Handle bar
+                      Container(
+                        width: 40,
+                        height: 4,
+                        decoration: BoxDecoration(
+                          color: Theme.of(context).colorScheme.onSurface.withValues(alpha: 0.15),
+                          borderRadius: BorderRadius.circular(2),
+                        ),
+                      ),
+                      const SizedBox(height: defaultPadding * 1.25),
+                      
+                      // Title with icon
+                      Row(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: [
+                          Container(
+                            padding: const EdgeInsets.all(10),
+                            decoration: BoxDecoration(
+                              gradient: LinearGradient(
+                                colors: [
+                                  Theme.of(context).colorScheme.primary,
+                                  Theme.of(context).colorScheme.primary.withValues(alpha: 0.7),
+                                ],
+                              ),
+                              borderRadius: BorderRadius.circular(12),
+                            ),
+                            child: const Icon(Icons.calendar_month_rounded, color: Colors.white, size: 20),
                           ),
-                    ),
-                    IconButton(
-                      onPressed: _nextMonth,
-                      icon: const Icon(Icons.chevron_right),
-                    ),
-                  ],
-                ),
-                const SizedBox(height: defaultPadding * 0.75),
-                // Duration presets
-                Wrap(
-                  spacing: defaultPadding * 0.5,
-                  runSpacing: defaultPadding * 0.5,
-                  children: [
-                    _buildDurationButtonModal('1 Week', DateTime.now().add(const Duration(days: 7)), setModalState, context),
-                    _buildDurationButtonModal('2 Weeks', DateTime.now().add(const Duration(days: 14)), setModalState, context),
-                    _buildDurationButtonModal('1 Month', DateTime.now().add(const Duration(days: 30)), setModalState, context),
-                    _buildDurationButtonModal('2 Months', DateTime.now().add(const Duration(days: 60)), setModalState, context),
-                    _buildDurationButtonModal('3 Months', DateTime.now().add(const Duration(days: 90)), setModalState, context),
-                  ],
-                ),
-                const SizedBox(height: defaultPadding * 0.75),
-                // Weekday headers
-                Row(
-                  children: ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat']
-                      .map((day) => Expanded(
-                            child: Center(
-                              child: Text(
-                                day,
-                                style: Theme.of(context).textTheme.labelSmall?.copyWith(
-                                      fontWeight: FontWeight.w600,
-                                      color: Theme.of(context)
-                                          .colorScheme
-                                          .onSurface
-                                          .withOpacity(0.6),
+                          const SizedBox(width: 12),
+                          Text(
+                            l10n.selectDate,
+                            style: Theme.of(context).textTheme.titleLarge?.copyWith(
+                              fontWeight: FontWeight.w800,
+                              letterSpacing: 0.3,
+                            ),
+                          ),
+                        ],
+                      ),
+                      const SizedBox(height: defaultPadding * 1.5),
+                      
+                      // Selected date display
+                      if (_tempSelectedDate != null)
+                        Container(
+                          width: double.infinity,
+                          padding: const EdgeInsets.symmetric(vertical: defaultPadding, horizontal: defaultPadding * 1.25),
+                          decoration: BoxDecoration(
+                            gradient: LinearGradient(
+                              colors: [
+                                Theme.of(context).colorScheme.primary.withValues(alpha: 0.1),
+                                Theme.of(context).colorScheme.primary.withValues(alpha: 0.05),
+                              ],
+                            ),
+                            borderRadius: BorderRadius.circular(16),
+                            border: Border.all(
+                              color: Theme.of(context).colorScheme.primary.withValues(alpha: 0.2),
+                            ),
+                          ),
+                          child: Column(
+                            children: [
+                              Text(
+                                _formatDate(_tempSelectedDate!, l10n),
+                                style: Theme.of(context).textTheme.headlineSmall?.copyWith(
+                                  fontWeight: FontWeight.w800,
+                                  color: Theme.of(context).colorScheme.primary,
+                                ),
+                              ),
+                              const SizedBox(height: 4),
+                              Text(
+                                _getWeekdayName(_tempSelectedDate!.weekday, l10n),
+                                style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                                  color: Theme.of(context).colorScheme.onSurface.withValues(alpha: 0.6),
+                                  fontWeight: FontWeight.w500,
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                      const SizedBox(height: defaultPadding * 1.5),
+                      
+                      // Quick presets
+                      SingleChildScrollView(
+                        scrollDirection: Axis.horizontal,
+                        child: Row(
+                          children: [
+                            _buildPresetChip(l10n.today, DateTime.now(), setModalState, context, l10n),
+                            const SizedBox(width: 8),
+                            _buildPresetChip(l10n.tomorrow, DateTime.now().add(const Duration(days: 1)), setModalState, context, l10n),
+                            const SizedBox(width: 8),
+                            _buildPresetChip('1 ${l10n.week}', DateTime.now().add(const Duration(days: 7)), setModalState, context, l10n),
+                            const SizedBox(width: 8),
+                            _buildPresetChip('2 ${l10n.weeks}', DateTime.now().add(const Duration(days: 14)), setModalState, context, l10n),
+                            const SizedBox(width: 8),
+                            _buildPresetChip('1 ${l10n.month}', DateTime.now().add(const Duration(days: 30)), setModalState, context, l10n),
+                          ],
+                        ),
+                      ),
+                      const SizedBox(height: defaultPadding * 1.5),
+                      
+                      // Month navigation
+                      Container(
+                        padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 8),
+                        decoration: BoxDecoration(
+                          color: Theme.of(context).colorScheme.surface,
+                          borderRadius: BorderRadius.circular(16),
+                          border: Border.all(
+                            color: greyColor.withValues(alpha: 0.2),
+                          ),
+                        ),
+                        child: Row(
+                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                          children: [
+                            _buildNavButton(
+                              Icons.chevron_left_rounded,
+                              () => setModalState(() {
+                                _displayMonth = DateTime(_displayMonth.year, _displayMonth.month - 1);
+                              }),
+                              context,
+                            ),
+                            GestureDetector(
+                              onTap: () => _showYearMonthPicker(context, setModalState, l10n),
+                              child: Container(
+                                padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+                                decoration: BoxDecoration(
+                                  color: Theme.of(context).colorScheme.primary.withValues(alpha: 0.1),
+                                  borderRadius: BorderRadius.circular(20),
+                                ),
+                                child: Row(
+                                  mainAxisSize: MainAxisSize.min,
+                                  children: [
+                                    Text(
+                                      '${_getMonthName(_displayMonth.month, l10n)} ${_displayMonth.year}',
+                                      style: Theme.of(context).textTheme.titleMedium?.copyWith(
+                                        fontWeight: FontWeight.w700,
+                                        color: Theme.of(context).colorScheme.primary,
+                                      ),
                                     ),
+                                    const SizedBox(width: 4),
+                                    Icon(
+                                      Icons.keyboard_arrow_down_rounded,
+                                      size: 20,
+                                      color: Theme.of(context).colorScheme.primary,
+                                    ),
+                                  ],
+                                ),
                               ),
                             ),
-                          ))
-                      .toList(),
-                ),
-                const SizedBox(height: defaultPadding * 0.5),
-                // Calendar grid
-                _buildCalendarGrid(context),
-                const SizedBox(height: defaultPadding),
-                // Action buttons
-                Row(
-                  children: [
-                    Expanded(
-                      child: OutlinedButton(
-                        onPressed: () => Navigator.pop(context),
-                        child: Text('Cancel',
-                            style: Theme.of(context)
-                                .textTheme
-                                .bodyMedium
-                                ?.copyWith(fontWeight: FontWeight.w600)),
+                            _buildNavButton(
+                              Icons.chevron_right_rounded,
+                              () => setModalState(() {
+                                _displayMonth = DateTime(_displayMonth.year, _displayMonth.month + 1);
+                              }),
+                              context,
+                            ),
+                          ],
+                        ),
                       ),
-                    ),
-                    const SizedBox(width: defaultPadding),
-                    Expanded(
-                      child: ElevatedButton(
-                        onPressed: widget.value != null
-                            ? () => _selectDate(widget.value!)
-                            : null,
-                        child: Text('OK',
-                            style: Theme.of(context)
-                                .textTheme
-                                .bodyMedium
-                                ?.copyWith(
-                                  fontWeight: FontWeight.w600,
-                                  color: Colors.white,
-                                )),
+                      const SizedBox(height: defaultPadding),
+                      
+                      // Weekday headers
+                      _buildWeekdayHeaders(l10n, context),
+                      const SizedBox(height: 8),
+                      
+                      // Calendar grid
+                      _buildCalendarGrid(context, setModalState, l10n),
+                      const SizedBox(height: defaultPadding * 1.5),
+                      
+                      // Action buttons
+                      Row(
+                        children: [
+                          Expanded(
+                            child: _buildActionButton(
+                              l10n.cancel,
+                              false,
+                              () => Navigator.pop(context),
+                              context,
+                            ),
+                          ),
+                          const SizedBox(width: defaultPadding),
+                          Expanded(
+                            child: _buildActionButton(
+                              l10n.done,
+                              true,
+                              _tempSelectedDate != null
+                                  ? () {
+                                      widget.onChanged(_tempSelectedDate!);
+                                      Navigator.pop(context);
+                                    }
+                                  : null,
+                              context,
+                            ),
+                          ),
+                        ],
                       ),
-                    ),
-                  ],
+                    ],
+                  ),
                 ),
-                const SizedBox(height: defaultPadding * 3),
-              ],
-            ),
+              ),
+            );
+          },
+        );
+      },
+    );
+  }
+
+  Widget _buildNavButton(IconData icon, VoidCallback onTap, BuildContext context) {
+    return GestureDetector(
+      onTap: onTap,
+      child: Container(
+        width: 40,
+        height: 40,
+        decoration: BoxDecoration(
+          color: Theme.of(context).colorScheme.surface,
+          borderRadius: BorderRadius.circular(12),
+          border: Border.all(
+            color: greyColor.withValues(alpha: 0.3),
           ),
         ),
-        ),
+        child: Icon(icon, color: Theme.of(context).colorScheme.onSurface, size: 24),
       ),
     );
   }
 
-  Widget _buildDurationButtonModal(String label, DateTime endDate, StateSetter setModalState, BuildContext context) {
-    final isSelected = widget.value != null &&
-        widget.value!.year == endDate.year &&
-        widget.value!.month == endDate.month &&
-        widget.value!.day == endDate.day;
-
+  Widget _buildPresetChip(String label, DateTime date, StateSetter setModalState, BuildContext context, AppLocalizations l10n) {
+    final isSelected = _tempSelectedDate != null &&
+        _tempSelectedDate!.year == date.year &&
+        _tempSelectedDate!.month == date.month &&
+        _tempSelectedDate!.day == date.day;
+    
     return GestureDetector(
       onTap: () {
         setModalState(() {
-          widget.onChanged(endDate);
+          _tempSelectedDate = date;
+          _displayMonth = date;
         });
       },
-      child: Container(
-        padding: const EdgeInsets.symmetric(horizontal: defaultPadding, vertical: defaultPadding * 0.5),
+      child: AnimatedContainer(
+        duration: const Duration(milliseconds: 200),
+        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
         decoration: BoxDecoration(
-          color: isSelected ? Theme.of(context).colorScheme.primary : lightGreyColor,
-          borderRadius: BorderRadius.circular(12),
+          gradient: isSelected
+              ? LinearGradient(
+                  colors: [
+                    Theme.of(context).colorScheme.primary,
+                    Theme.of(context).colorScheme.primary.withValues(alpha: 0.8),
+                  ],
+                )
+              : null,
+          color: isSelected ? null : Theme.of(context).colorScheme.surface,
+          borderRadius: BorderRadius.circular(20),
           border: Border.all(
             color: isSelected
                 ? Theme.of(context).colorScheme.primary
-                : greyColor.withOpacity(0.5),
+                : greyColor.withValues(alpha: 0.3),
             width: 1.5,
           ),
+          boxShadow: isSelected
+              ? [
+                  BoxShadow(
+                    color: Theme.of(context).colorScheme.primary.withValues(alpha: 0.3),
+                    blurRadius: 8,
+                    offset: const Offset(0, 2),
+                  ),
+                ]
+              : [],
         ),
         child: Text(
           label,
-          style: Theme.of(context).textTheme.labelSmall?.copyWith(
-                fontWeight: FontWeight.w600,
-                color: isSelected
-                    ? Colors.white
-                    : Theme.of(context).colorScheme.onSurface,
-              ),
+          style: Theme.of(context).textTheme.bodySmall?.copyWith(
+            fontWeight: FontWeight.w600,
+            color: isSelected ? Colors.white : Theme.of(context).colorScheme.onSurface,
+          ),
         ),
       ),
     );
   }
 
-  Widget _buildCalendarGrid(BuildContext context) {
+  Widget _buildWeekdayHeaders(AppLocalizations l10n, BuildContext context) {
+    final weekdays = [
+      l10n.sundayShort,
+      l10n.mondayShort,
+      l10n.tuesdayShort,
+      l10n.wednesdayShort,
+      l10n.thursdayShort,
+      l10n.fridayShort,
+      l10n.saturdayShort,
+    ];
+    
+    return Row(
+      children: weekdays.map((day) => Expanded(
+        child: Center(
+          child: Text(
+            day,
+            style: Theme.of(context).textTheme.labelSmall?.copyWith(
+              fontWeight: FontWeight.w700,
+              color: Theme.of(context).colorScheme.onSurface.withValues(alpha: 0.5),
+              letterSpacing: 0.5,
+            ),
+          ),
+        ),
+      )).toList(),
+    );
+  }
+
+  Widget _buildCalendarGrid(BuildContext context, StateSetter setModalState, AppLocalizations l10n) {
     final firstDayOfMonth = DateTime(_displayMonth.year, _displayMonth.month, 1);
-    final lastDayOfMonth =
-        DateTime(_displayMonth.year, _displayMonth.month + 1, 0);
+    final lastDayOfMonth = DateTime(_displayMonth.year, _displayMonth.month + 1, 0);
     final daysInMonth = lastDayOfMonth.day;
-    final firstWeekday = firstDayOfMonth.weekday % 7; // 0 = Sunday
+    final firstWeekday = firstDayOfMonth.weekday % 7;
 
     final List<Widget> calendarDays = [];
 
-    // Empty cells for days before first day
     for (int i = 0; i < firstWeekday; i++) {
       calendarDays.add(const SizedBox.shrink());
     }
 
-    // Days of the month
+    final today = DateTime.now();
+    
     for (int day = 1; day <= daysInMonth; day++) {
       final date = DateTime(_displayMonth.year, _displayMonth.month, day);
-      final isSelected = widget.value != null &&
-          widget.value!.year == date.year &&
-          widget.value!.month == date.month &&
-          widget.value!.day == date.day;
-      final isToday = date.year == DateTime.now().year &&
-          date.month == DateTime.now().month &&
-          date.day == DateTime.now().day;
-      final isInRange =
-          date.isAfter(widget.firstDate) && date.isBefore(widget.lastDate) ||
-              date.isAtSameMomentAs(widget.firstDate) ||
-              date.isAtSameMomentAs(widget.lastDate);
+      final isSelected = _tempSelectedDate != null &&
+          _tempSelectedDate!.year == date.year &&
+          _tempSelectedDate!.month == date.month &&
+          _tempSelectedDate!.day == date.day;
+      final isToday = date.year == today.year &&
+          date.month == today.month &&
+          date.day == today.day;
+      final isInRange = (date.isAfter(widget.firstDate) || date.isAtSameMomentAs(widget.firstDate)) &&
+          (date.isBefore(widget.lastDate) || date.isAtSameMomentAs(widget.lastDate));
 
       calendarDays.add(
-        InkWell(
-          onTap: isInRange ? () {
-            setState(() {
-              widget.onChanged(date);
-            });
-          } : null,
-          child: Container(
+        GestureDetector(
+          onTap: isInRange
+              ? () {
+                  setModalState(() {
+                    _tempSelectedDate = date;
+                  });
+                }
+              : null,
+          child: AnimatedContainer(
+            duration: const Duration(milliseconds: 200),
             decoration: BoxDecoration(
+              gradient: isSelected
+                  ? LinearGradient(
+                      colors: [
+                        Theme.of(context).colorScheme.primary,
+                        Theme.of(context).colorScheme.primary.withValues(alpha: 0.8),
+                      ],
+                      begin: Alignment.topLeft,
+                      end: Alignment.bottomRight,
+                    )
+                  : null,
               color: isSelected
-                  ? Theme.of(context).colorScheme.primary
+                  ? null
                   : isToday
-                      ? Theme.of(context).colorScheme.primary.withOpacity(0.15)
+                      ? Theme.of(context).colorScheme.primary.withValues(alpha: 0.12)
                       : Colors.transparent,
               shape: BoxShape.circle,
+              boxShadow: isSelected
+                  ? [
+                      BoxShadow(
+                        color: Theme.of(context).colorScheme.primary.withValues(alpha: 0.4),
+                        blurRadius: 8,
+                        offset: const Offset(0, 2),
+                      ),
+                    ]
+                  : [],
+              border: isToday && !isSelected
+                  ? Border.all(
+                      color: Theme.of(context).colorScheme.primary,
+                      width: 2,
+                    )
+                  : null,
             ),
             child: Center(
               child: Text(
                 '$day',
                 style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                      fontWeight:
-                          isSelected || isToday ? FontWeight.w700 : FontWeight.w500,
-                      color: isSelected
-                          ? Colors.white
-                          : isInRange
-                              ? null
-                              : Theme.of(context)
-                                  .colorScheme
-                                  .onSurface
-                                  .withOpacity(0.3),
-                    ),
+                  fontWeight: isSelected || isToday ? FontWeight.w700 : FontWeight.w500,
+                  color: isSelected
+                      ? Colors.white
+                      : isInRange
+                          ? (isToday ? Theme.of(context).colorScheme.primary : null)
+                          : Theme.of(context).colorScheme.onSurface.withValues(alpha: 0.25),
+                ),
               ),
             ),
           ),
@@ -303,88 +496,235 @@ class _CustomDatePickerState extends State<CustomDatePicker> {
       shrinkWrap: true,
       physics: const NeverScrollableScrollPhysics(),
       childAspectRatio: 1.0,
-      mainAxisSpacing: 8,
-      crossAxisSpacing: 8,
+      mainAxisSpacing: 6,
+      crossAxisSpacing: 6,
       children: calendarDays,
     );
   }
 
-  String _getMonthName(int month) {
-    const months = [
-      'January',
-      'February',
-      'March',
-      'April',
-      'May',
-      'June',
-      'July',
-      'August',
-      'September',
-      'October',
-      'November',
-      'December'
-    ];
-    return months[month - 1];
-  }
-
-  Widget _buildDurationButton(String label, DateTime endDate) {
-    final isSelected = widget.value != null &&
-        widget.value!.year == endDate.year &&
-        widget.value!.month == endDate.month &&
-        widget.value!.day == endDate.day;
-
+  Widget _buildActionButton(String label, bool isPrimary, VoidCallback? onTap, BuildContext context) {
     return GestureDetector(
-      onTap: () {
-        setState(() {
-          widget.onChanged(endDate);
-        });
-      },
-      child: Container(
-        padding: const EdgeInsets.symmetric(horizontal: defaultPadding, vertical: defaultPadding * 0.5),
+      onTap: onTap,
+      child: AnimatedContainer(
+        duration: const Duration(milliseconds: 200),
+        height: 52,
         decoration: BoxDecoration(
-          color: isSelected ? Theme.of(context).colorScheme.primary : lightGreyColor,
-          borderRadius: BorderRadius.circular(12),
-          border: Border.all(
-            color: isSelected
-                ? Theme.of(context).colorScheme.primary
-                : greyColor.withOpacity(0.5),
-            width: 1.5,
-          ),
+          gradient: isPrimary && onTap != null
+              ? LinearGradient(
+                  colors: [
+                    Theme.of(context).colorScheme.primary,
+                    Theme.of(context).colorScheme.primary.withValues(alpha: 0.85),
+                  ],
+                )
+              : null,
+          color: isPrimary
+              ? (onTap == null ? Theme.of(context).disabledColor : null)
+              : Theme.of(context).colorScheme.surface,
+          borderRadius: BorderRadius.circular(16),
+          border: isPrimary
+              ? null
+              : Border.all(
+                  color: greyColor.withValues(alpha: 0.3),
+                  width: 1.5,
+                ),
+          boxShadow: isPrimary && onTap != null
+              ? [
+                  BoxShadow(
+                    color: Theme.of(context).colorScheme.primary.withValues(alpha: 0.3),
+                    blurRadius: 12,
+                    offset: const Offset(0, 4),
+                  ),
+                ]
+              : [],
         ),
-        child: Text(
-          label,
-          style: Theme.of(context).textTheme.labelSmall?.copyWith(
-                fontWeight: FontWeight.w600,
-                color: isSelected
-                    ? Colors.white
-                    : Theme.of(context).colorScheme.onSurface,
-              ),
+        child: Center(
+          child: Text(
+            label,
+            style: Theme.of(context).textTheme.bodyLarge?.copyWith(
+              fontWeight: FontWeight.w700,
+              color: isPrimary
+                  ? Colors.white
+                  : Theme.of(context).colorScheme.onSurface,
+            ),
+          ),
         ),
       ),
     );
   }
 
+  void _showYearMonthPicker(BuildContext context, StateSetter setModalState, AppLocalizations l10n) {
+    int selectedYear = _displayMonth.year;
+    int selectedMonth = _displayMonth.month;
+    
+    showModalBottomSheet(
+      context: context,
+      backgroundColor: Colors.transparent,
+      builder: (ctx) => StatefulBuilder(
+        builder: (ctx, setYearMonthState) => Container(
+          height: 350,
+          decoration: BoxDecoration(
+            color: Theme.of(context).scaffoldBackgroundColor,
+            borderRadius: const BorderRadius.vertical(top: Radius.circular(24)),
+          ),
+          child: Column(
+            children: [
+              Container(
+                margin: const EdgeInsets.only(top: 12),
+                width: 40,
+                height: 4,
+                decoration: BoxDecoration(
+                  color: Theme.of(context).colorScheme.onSurface.withValues(alpha: 0.15),
+                  borderRadius: BorderRadius.circular(2),
+                ),
+              ),
+              Padding(
+                padding: const EdgeInsets.all(defaultPadding),
+                child: Text(
+                  l10n.selectMonthYear,
+                  style: Theme.of(context).textTheme.titleMedium?.copyWith(
+                    fontWeight: FontWeight.w700,
+                  ),
+                ),
+              ),
+              Expanded(
+                child: Row(
+                  children: [
+                    // Year picker
+                    Expanded(
+                      child: _buildWheelPicker(
+                        items: List.generate(20, (i) => (DateTime.now().year - 5 + i).toString()),
+                        selectedIndex: selectedYear - (DateTime.now().year - 5),
+                        onChanged: (index) {
+                          setYearMonthState(() {
+                            selectedYear = DateTime.now().year - 5 + index;
+                          });
+                        },
+                        context: context,
+                      ),
+                    ),
+                    // Month picker
+                    Expanded(
+                      child: _buildWheelPicker(
+                        items: List.generate(12, (i) => _getMonthName(i + 1, l10n)),
+                        selectedIndex: selectedMonth - 1,
+                        onChanged: (index) {
+                          setYearMonthState(() {
+                            selectedMonth = index + 1;
+                          });
+                        },
+                        context: context,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+              Padding(
+                padding: const EdgeInsets.all(defaultPadding),
+                child: _buildActionButton(
+                  l10n.done,
+                  true,
+                  () {
+                    setModalState(() {
+                      _displayMonth = DateTime(selectedYear, selectedMonth);
+                    });
+                    Navigator.pop(ctx);
+                  },
+                  context,
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget _buildWheelPicker({
+    required List<String> items,
+    required int selectedIndex,
+    required ValueChanged<int> onChanged,
+    required BuildContext context,
+  }) {
+    final controller = FixedExtentScrollController(initialItem: selectedIndex);
+    
+    return ListWheelScrollView.useDelegate(
+      controller: controller,
+      itemExtent: 44,
+      perspective: 0.005,
+      diameterRatio: 1.5,
+      physics: const FixedExtentScrollPhysics(),
+      onSelectedItemChanged: onChanged,
+      childDelegate: ListWheelChildBuilderDelegate(
+        childCount: items.length,
+        builder: (context, index) {
+          final isSelected = index == selectedIndex;
+          return Center(
+            child: Text(
+              items[index],
+              style: Theme.of(context).textTheme.bodyLarge?.copyWith(
+                fontWeight: isSelected ? FontWeight.w700 : FontWeight.w500,
+                color: isSelected
+                    ? Theme.of(context).colorScheme.primary
+                    : Theme.of(context).colorScheme.onSurface.withValues(alpha: 0.5),
+                fontSize: isSelected ? 18 : 16,
+              ),
+            ),
+          );
+        },
+      ),
+    );
+  }
+
+  String _getWeekdayName(int weekday, AppLocalizations l10n) {
+    switch (weekday) {
+      case 1: return l10n.monday;
+      case 2: return l10n.tuesday;
+      case 3: return l10n.wednesday;
+      case 4: return l10n.thursday;
+      case 5: return l10n.friday;
+      case 6: return l10n.saturday;
+      case 7: return l10n.sunday;
+      default: return '';
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     final hasError = widget.errorText != null;
-    final formattedDate =
-        widget.value != null ? _formatDate(widget.value!) : null;
+    final l10n = AppLocalizations.of(context)!;
+    final formattedDate = widget.value != null ? _formatDate(widget.value!, l10n) : null;
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(
-          widget.label,
-          style: AppTextStyles.fieldLabel(
-            context,
-            color: hasError ? Theme.of(context).colorScheme.error : null,
-            weight: FontWeight.w700,
-          ),
+        Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Icon(widget.icon, size: 16, color: Theme.of(context).colorScheme.primary),
+            const SizedBox(width: 8),
+            Text(
+              widget.label,
+              style: AppTextStyles.fieldLabel(
+                context,
+                color: hasError ? Theme.of(context).colorScheme.error : null,
+                weight: FontWeight.w700,
+              ),
+            ),
+            if (formattedDate != null) ...[
+              const SizedBox(width: 10),
+              Text(
+                formattedDate,
+                style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                  color: Theme.of(context).colorScheme.primary,
+                  fontWeight: FontWeight.w700,
+                ),
+              ),
+            ],
+          ],
         ),
         const SizedBox(height: defaultPadding * 0.5),
-        InkWell(
+        GestureDetector(
           onTap: _showCustomDatePicker,
-          borderRadius: BorderRadius.circular(20),
           child: Container(
             padding: const EdgeInsets.symmetric(
               horizontal: defaultPadding,
@@ -395,13 +735,13 @@ class _CustomDatePickerState extends State<CustomDatePicker> {
               borderRadius: BorderRadius.circular(20),
               border: Border.all(
                 color: hasError
-                    ? Theme.of(context).colorScheme.error.withOpacity(0.5)
-                    : greyColor.withOpacity(0.5),
+                    ? Theme.of(context).colorScheme.error.withValues(alpha: 0.5)
+                    : greyColor.withValues(alpha: 0.5),
                 width: hasError ? 2 : 1,
               ),
               boxShadow: [
                 BoxShadow(
-                  color: Colors.black.withOpacity(0.08),
+                  color: Colors.black.withValues(alpha: 0.06),
                   blurRadius: 12,
                   offset: const Offset(0, 2),
                 ),
@@ -409,33 +749,20 @@ class _CustomDatePickerState extends State<CustomDatePicker> {
             ),
             child: Row(
               children: [
-                Icon(
-                  widget.icon,
-                  color: Theme.of(context).colorScheme.primary.withOpacity(0.7),
-                  size: 20,
-                ),
-                const SizedBox(width: defaultPadding * 0.75),
+                // Icon moved to the label; remove leading icon from the field body to save space.
                 Expanded(
                   child: Text(
-                    formattedDate ?? 'Select date',
+                    l10n.selectDate,
                     style: Theme.of(context).textTheme.bodyLarge?.copyWith(
-                          fontWeight: FontWeight.w500,
-                          color: formattedDate != null
-                              ? null
-                              : Theme.of(context)
-                                  .colorScheme
-                                  .onSurface
-                                  .withOpacity(0.4),
-                        ),
+                      fontWeight: FontWeight.w500,
+                      color: Theme.of(context).colorScheme.onSurface.withValues(alpha: 0.4),
+                    ),
                   ),
                 ),
                 Icon(
-                  Icons.keyboard_arrow_down,
-                  color: Theme.of(context)
-                      .colorScheme
-                      .onSurface
-                      .withOpacity(0.5),
-                  size: 20,
+                  Icons.keyboard_arrow_down_rounded,
+                  color: Theme.of(context).colorScheme.onSurface.withValues(alpha: 0.5),
+                  size: 22,
                 ),
               ],
             ),
@@ -446,9 +773,9 @@ class _CustomDatePickerState extends State<CustomDatePicker> {
           Text(
             widget.errorText!,
             style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                  color: Theme.of(context).colorScheme.error,
-                  fontWeight: FontWeight.w500,
-                ),
+              color: Theme.of(context).colorScheme.error,
+              fontWeight: FontWeight.w500,
+            ),
           ),
         ],
       ],

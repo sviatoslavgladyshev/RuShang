@@ -47,6 +47,12 @@ class _BusinessPublishScreenState extends State<BusinessPublishScreen> {
   final _priceController = TextEditingController(); // For events
   DateTime? _expiresAt;
   
+  // Event-specific fields
+  DateTime? _eventStartDate;
+  DateTime? _eventEndDate;
+  TimeOfDay? _eventStartTime;
+  TimeOfDay? _eventEndTime;
+  
   // Request fields
   final _requestServiceNameController = TextEditingController();
   final _requestDescriptionController = TextEditingController();
@@ -64,6 +70,11 @@ class _BusinessPublishScreenState extends State<BusinessPublishScreen> {
     _loadBusinesses();
     // Default expiration: 30 days from now for offers
     _expiresAt = DateTime.now().add(const Duration(days: 30));
+    // Default event dates
+    _eventStartDate = DateTime.now().add(const Duration(days: 7));
+    _eventEndDate = DateTime.now().add(const Duration(days: 7));
+    _eventStartTime = const TimeOfDay(hour: 10, minute: 0);
+    _eventEndTime = const TimeOfDay(hour: 18, minute: 0);
   }
 
   @override
@@ -108,7 +119,7 @@ class _BusinessPublishScreenState extends State<BusinessPublishScreen> {
   // Darken a color by reducing its lightness in HSL space.
   Color _darkenColor(Color color, [double amount = 0.12]) {
     final hsl = HSLColor.fromColor(color);
-    final newLightness = (hsl.lightness - amount).clamp(0.0, 1.0) as double;
+    final newLightness = (hsl.lightness - amount).clamp(0.0, 1.0);
     return hsl.withLightness(newLightness).toColor();
   }
 
@@ -141,7 +152,7 @@ class _BusinessPublishScreenState extends State<BusinessPublishScreen> {
         });
       }
     } catch (e) {
-      print('Error loading businesses: $e');
+      debugPrint('Error loading businesses: $e');
       if (mounted) {
         setState(() {
           _isLoadingBusinesses = false;
@@ -166,7 +177,7 @@ class _BusinessPublishScreenState extends State<BusinessPublishScreen> {
           ),
           boxShadow: [
             BoxShadow(
-              color: Colors.black.withOpacity(0.1),
+              color: Colors.black.withValues(alpha: 0.1),
               blurRadius: 16,
               offset: const Offset(0, -4),
             ),
@@ -180,7 +191,7 @@ class _BusinessPublishScreenState extends State<BusinessPublishScreen> {
               width: 48,
               height: 5,
               decoration: BoxDecoration(
-                color: Theme.of(context).colorScheme.onSurface.withOpacity(0.2),
+                color: Theme.of(context).colorScheme.onSurface.withValues(alpha: 0.2),
                 borderRadius: BorderRadius.circular(2.5),
               ),
             ),
@@ -235,13 +246,13 @@ class _BusinessPublishScreenState extends State<BusinessPublishScreen> {
                               Icon(
                                 Icons.business_center,
                                 size: 64,
-                                color: Theme.of(context).colorScheme.onSurface.withOpacity(0.2),
+                                color: Theme.of(context).colorScheme.onSurface.withValues(alpha: 0.2),
                               ),
                               const SizedBox(height: defaultPadding),
                               Text(
                                 l10n.noResultsFound,
                                 style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                                  color: Theme.of(context).colorScheme.onSurface.withOpacity(0.5),
+                                  color: Theme.of(context).colorScheme.onSurface.withValues(alpha: 0.5),
                                 ),
                               ),
                             ],
@@ -277,23 +288,23 @@ class _BusinessPublishScreenState extends State<BusinessPublishScreen> {
                                   gradient: isSelected
                                       ? LinearGradient(
                                           colors: [
-                                            Theme.of(context).colorScheme.primary.withOpacity(0.1),
-                                            Theme.of(context).colorScheme.primary.withOpacity(0.05),
+                                            Theme.of(context).colorScheme.primary.withValues(alpha: 0.1),
+                                            Theme.of(context).colorScheme.primary.withValues(alpha: 0.05),
                                           ],
                                         )
                                       : null,
                                   color: isSelected ? null : Theme.of(context).colorScheme.surface,
                                   border: Border.all(
                                     color: isSelected
-                                        ? Theme.of(context).colorScheme.primary.withOpacity(0.6)
-                                        : greyColor.withOpacity(0.3),
+                                        ? Theme.of(context).colorScheme.primary.withValues(alpha: 0.6)
+                                        : greyColor.withValues(alpha: 0.3),
                                     width: isSelected ? 2 : 1.5,
                                   ),
                                   borderRadius: BorderRadius.circular(12),
                                   boxShadow: isSelected
                                       ? [
                                           BoxShadow(
-                                            color: Theme.of(context).colorScheme.primary.withOpacity(0.15),
+                                            color: Theme.of(context).colorScheme.primary.withValues(alpha: 0.15),
                                             blurRadius: 8,
                                             offset: const Offset(0, 2),
                                           ),
@@ -307,13 +318,13 @@ class _BusinessPublishScreenState extends State<BusinessPublishScreen> {
                                       height: 44,
                                       decoration: BoxDecoration(
                                         shape: BoxShape.circle,
-                                        color: Theme.of(context).colorScheme.primary.withOpacity(0.15),
+                                        color: Theme.of(context).colorScheme.primary.withValues(alpha: 0.15),
                                       ),
                                       child: Icon(
                                         Icons.business,
                                         color: isSelected
                                             ? Theme.of(context).colorScheme.primary
-                                            : Theme.of(context).colorScheme.onSurface.withOpacity(0.6),
+                                            : Theme.of(context).colorScheme.onSurface.withValues(alpha: 0.6),
                                         size: 22,
                                       ),
                                     ),
@@ -336,7 +347,7 @@ class _BusinessPublishScreenState extends State<BusinessPublishScreen> {
                                         height: 32,
                                         decoration: BoxDecoration(
                                           shape: BoxShape.circle,
-                                          color: Theme.of(context).colorScheme.primary.withOpacity(0.15),
+                                          color: Theme.of(context).colorScheme.primary.withValues(alpha: 0.15),
                                         ),
                                         child: Icon(
                                           Icons.check,
@@ -523,7 +534,7 @@ class _BusinessPublishScreenState extends State<BusinessPublishScreen> {
                 ),
                 boxShadow: [
                   BoxShadow(
-                    color: Colors.black.withOpacity(isDark ? 0.3 : 0.05),
+                    color: Colors.black.withValues(alpha: isDark ? 0.3 : 0.05),
                     blurRadius: 4,
                     offset: const Offset(0, 2),
                   ),
@@ -584,7 +595,7 @@ class _BusinessPublishScreenState extends State<BusinessPublishScreen> {
                                       borderRadius: BorderRadius.circular(25),
                                       boxShadow: [
                                         BoxShadow(
-                                          color: Theme.of(context).colorScheme.primary.withOpacity(0.15),
+                                          color: Theme.of(context).colorScheme.primary.withValues(alpha: 0.15),
                                           blurRadius: 8,
                                           offset: const Offset(0, 2),
                                         ),
@@ -628,7 +639,7 @@ class _BusinessPublishScreenState extends State<BusinessPublishScreen> {
                                           ? []
                                           : [
                                               BoxShadow(
-                                                color: Theme.of(context).colorScheme.primary.withOpacity(0.12),
+                                                color: Theme.of(context).colorScheme.primary.withValues(alpha: 0.12),
                                                 blurRadius: 8,
                                                 offset: const Offset(0, 2),
                                               ),
@@ -742,12 +753,12 @@ class _BusinessPublishScreenState extends State<BusinessPublishScreen> {
   }) {
     final isSelected = _selectedMode == mode;
   // Unselected: white card with subtle shadow. Selected: use the icon gradient for the card.
-  final unselectedColor = Colors.white;
+  const unselectedColor = Colors.white;
   // Make the selected gradient much darker for stronger contrast.
   final selectedGradient = gradient.map((c) => _darkenColor(c, 0.32)).toList();
   final primary = gradient[0];
   final darkPrimary = _darkenColor(primary, 0.36);
-  final boxShadowColor = isSelected ? _darkenColor(primary, 0.42).withOpacity(0.32) : darkPrimary.withOpacity(0.18);
+  final boxShadowColor = isSelected ? _darkenColor(primary, 0.42).withValues(alpha: 0.32) : darkPrimary.withValues(alpha: 0.18);
 
     return AnimatedContainer(
       duration: const Duration(milliseconds: 250),
@@ -772,7 +783,7 @@ class _BusinessPublishScreenState extends State<BusinessPublishScreen> {
         border: isSelected
             ? null
             : Border.all(
-                color: darkPrimary.withOpacity(0.28),
+                color: darkPrimary.withValues(alpha: 0.28),
                 width: 1.6,
               ),
       ),
@@ -802,7 +813,7 @@ class _BusinessPublishScreenState extends State<BusinessPublishScreen> {
                   shape: BoxShape.circle,
                   boxShadow: [
                     BoxShadow(
-                      color: _darkenColor(gradient[0], 0.28).withOpacity(0.36),
+                      color: _darkenColor(gradient[0], 0.28).withValues(alpha: 0.36),
                       blurRadius: 8,
                       offset: const Offset(0, 4),
                     ),
@@ -825,7 +836,7 @@ class _BusinessPublishScreenState extends State<BusinessPublishScreen> {
                 subtitle,
                 textAlign: TextAlign.center,
                 style: TextStyle(
-                  color: isSelected ? Colors.white.withOpacity(0.95) : Colors.black87,
+                  color: isSelected ? Colors.white.withValues(alpha: 0.95) : Colors.black87,
                   fontSize: 12,
                   fontWeight: FontWeight.w500,
                 ),
@@ -1008,86 +1019,7 @@ class _BusinessPublishScreenState extends State<BusinessPublishScreen> {
     }
   }
 
-  // Mode indicator chip with icon and gradient
-  Widget _buildModeIndicatorChip(Color accentColor, List<Color> gradient) {
-    final l10n = AppLocalizations.of(context)!;
-    IconData modeIcon;
-    String modeLabel;
-    
-    switch (_selectedMode) {
-      case PublishMode.event:
-        modeIcon = Icons.event;
-        modeLabel = l10n.postTypeEvent;
-        break;
-      case PublishMode.service:
-        modeIcon = Icons.build_circle;
-        modeLabel = l10n.postTypeService;
-        break;
-      case PublishMode.product:
-        modeIcon = Icons.shopping_bag;
-        modeLabel = l10n.postTypeProduct;
-        break;
-      case PublishMode.request:
-        modeIcon = Icons.volunteer_activism;
-        modeLabel = l10n.postTypeRequest;
-        break;
-      default:
-        modeIcon = Icons.article;
-        modeLabel = 'Post';
-    }
-
-    return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
-      decoration: BoxDecoration(
-        gradient: LinearGradient(
-          colors: [gradient[0].withValues(alpha: 0.15), gradient[1].withValues(alpha: 0.08)],
-          begin: Alignment.topLeft,
-          end: Alignment.bottomRight,
-        ),
-        borderRadius: BorderRadius.circular(30),
-        border: Border.all(
-          color: accentColor.withValues(alpha: 0.3),
-          width: 1.5,
-        ),
-      ),
-      child: Row(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Container(
-            width: 32,
-            height: 32,
-            decoration: BoxDecoration(
-              gradient: LinearGradient(colors: gradient),
-              shape: BoxShape.circle,
-            ),
-            child: Icon(modeIcon, color: Colors.white, size: 18),
-          ),
-          const SizedBox(width: 10),
-          Text(
-            modeLabel,
-            style: TextStyle(
-              color: _darkenColor(accentColor, 0.15),
-              fontWeight: FontWeight.w700,
-              fontSize: 14,
-              letterSpacing: 0.3,
-            ),
-          ),
-          const SizedBox(width: 6),
-          GestureDetector(
-            onTap: () => _goToStep(0),
-            child: Container(
-              padding: const EdgeInsets.all(4),
-              decoration: BoxDecoration(
-                color: accentColor.withValues(alpha: 0.1),
-                shape: BoxShape.circle,
-              ),
-              child: Icon(Icons.edit, size: 14, color: accentColor),
-            ),
-          ),
-        ],
-      ),
-    );
-  }
+  
 
   // Reusable form section card
   Widget _buildFormSection({
@@ -1198,28 +1130,81 @@ class _BusinessPublishScreenState extends State<BusinessPublishScreen> {
       case PublishMode.event:
         return [
           _buildFormSection(
-            title: '🗓 Event Details',
-            subtitle: 'When is your event happening?',
+            title: '🗓 Event Schedule',
+            subtitle: 'When does your event start and end?',
             accentColor: accentColor,
             child: Column(
               children: [
-                CustomDatePicker(
-                  label: 'Event Date',
-                  value: _expiresAt,
-                  firstDate: DateTime.now(),
-                  lastDate: DateTime.now().add(const Duration(days: 365)),
-                  onChanged: (date) => setState(() => _expiresAt = date),
+                // Start Date & Time Row
+                Row(
+                  children: [
+                    Expanded(
+                      flex: 3,
+                      child: CustomDatePicker(
+                        label: l10n.startDate,
+                        value: _eventStartDate,
+                        firstDate: DateTime.now(),
+                        lastDate: DateTime.now().add(const Duration(days: 365)),
+                        onChanged: (date) => setState(() {
+                          _eventStartDate = date;
+                          // If end date is before start date, update it
+                          if (_eventEndDate != null && _eventEndDate!.isBefore(date)) {
+                            _eventEndDate = date;
+                          }
+                        }),
+                      ),
+                    ),
+                    const SizedBox(width: defaultPadding),
+                    Expanded(
+                      flex: 2,
+                      child: CustomTimePicker(
+                        label: l10n.startTime,
+                        value: _eventStartTime,
+                        onChanged: (time) => setState(() => _eventStartTime = time),
+                      ),
+                    ),
+                  ],
                 ),
                 const SizedBox(height: defaultPadding),
-                CustomTextField(
-                  controller: _priceController,
-                  label: 'Ticket Price (optional)',
-                  hint: '0 for free events',
-                  keyboardType: TextInputType.number,
-                  prefixText: '¥ ',
-                  icon: Icons.confirmation_number_outlined,
+                // End Date & Time Row
+                Row(
+                  children: [
+                    Expanded(
+                      flex: 3,
+                      child: CustomDatePicker(
+                        label: l10n.endDate,
+                        value: _eventEndDate,
+                        firstDate: _eventStartDate ?? DateTime.now(),
+                        lastDate: DateTime.now().add(const Duration(days: 365)),
+                        onChanged: (date) => setState(() => _eventEndDate = date),
+                      ),
+                    ),
+                    const SizedBox(width: defaultPadding),
+                    Expanded(
+                      flex: 2,
+                      child: CustomTimePicker(
+                        label: l10n.endTime,
+                        value: _eventEndTime,
+                        onChanged: (time) => setState(() => _eventEndTime = time),
+                      ),
+                    ),
+                  ],
                 ),
               ],
+            ),
+          ),
+          const SizedBox(height: defaultPadding * 1.25),
+          _buildFormSection(
+            title: '🎟️ Ticket Info',
+            subtitle: 'Set pricing for your event',
+            accentColor: accentColor,
+            child: CustomTextField(
+              controller: _priceController,
+              label: l10n.ticketPrice,
+              hint: '0 for free events',
+              keyboardType: TextInputType.number,
+              prefixText: '¥ ',
+              icon: Icons.confirmation_number_outlined,
             ),
           ),
         ];
@@ -1298,13 +1283,14 @@ class _BusinessPublishScreenState extends State<BusinessPublishScreen> {
                   icon: Icons.description_outlined,
                 ),
                 const SizedBox(height: defaultPadding),
-                CustomDatePicker(
-                  label: l10n.expirationDate,
-                  value: _expiresAt,
-                  firstDate: DateTime.now(),
-                  lastDate: DateTime.now().add(const Duration(days: 365)),
-                  onChanged: (date) => setState(() => _expiresAt = date),
-                ),
+                if (_selectedMode != PublishMode.service)
+                  CustomDatePicker(
+                    label: l10n.expirationDate,
+                    value: _expiresAt,
+                    firstDate: DateTime.now(),
+                    lastDate: DateTime.now().add(const Duration(days: 365)),
+                    onChanged: (date) => setState(() => _expiresAt = date),
+                  ),
               ],
             ),
           ),

@@ -879,6 +879,9 @@ class AppLocalizationsZh extends AppLocalizations {
   String get image_chooseFromGallery => '从相册选择';
 
   @override
+  String get image_uploadFromFile => '从文件上传';
+
+  @override
   String get image_takePhoto => '拍照';
 
   @override
@@ -1704,4 +1707,70 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get december => '十二月';
+
+  @override
+  String get selectMonthYear => '选择月份和年份';
+
+  @override
+  String get today => '今天';
+
+  @override
+  String get tomorrow => '明天';
+
+  @override
+  String get week => '周';
+
+  @override
+  String get weeks => '周';
+
+  @override
+  String get month => '月';
+
+  @override
+  String get months => '月';
+
+  @override
+  String get days => '天';
+
+  @override
+  String get morning => '上午';
+
+  @override
+  String get afternoon => '下午';
+
+  @override
+  String get evening => '傍晚';
+
+  @override
+  String get night => '夜晚';
+
+  @override
+  String get monday => '周一';
+
+  @override
+  String get tuesday => '周二';
+
+  @override
+  String get wednesday => '周三';
+
+  @override
+  String get thursday => '周四';
+
+  @override
+  String get friday => '周五';
+
+  @override
+  String get saturday => '周六';
+
+  @override
+  String get sunday => '周日';
+
+  @override
+  String get startTime => '开始时间';
+
+  @override
+  String get endTime => '结束时间';
+
+  @override
+  String get ticketPrice => '票价';
 }

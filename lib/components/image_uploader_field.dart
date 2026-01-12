@@ -2,6 +2,7 @@ import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 import 'package:image_picker/image_picker.dart';
+import 'package:file_picker/file_picker.dart';
 import 'package:firebase_storage/firebase_storage.dart';
 import 'package:shop/constants.dart';
 import 'package:shop/l10n/app_localizations.dart';
@@ -105,81 +106,148 @@ class _ImageUploaderFieldState extends State<ImageUploaderField>
   void _showPickerOptions(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
     final isDark = Theme.of(context).brightness == Brightness.dark;
-
     showModalBottomSheet(
       context: context,
+      isScrollControlled: true,
       backgroundColor: Colors.transparent,
-      builder: (ctx) => Container(
-        margin: const EdgeInsets.all(16),
-        decoration: BoxDecoration(
-          color: isDark ? const Color(0xFF1E1E1E) : Colors.white,
-          borderRadius: BorderRadius.circular(20),
-          boxShadow: [
-            BoxShadow(
-              color: Colors.black.withAlpha(40),
-              blurRadius: 20,
-              offset: const Offset(0, 10),
-            ),
-          ],
-        ),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Container(
-              margin: const EdgeInsets.only(top: 12),
-              width: 40,
-              height: 4,
-              decoration: BoxDecoration(
-                color: Colors.grey.shade300,
-                borderRadius: BorderRadius.circular(2),
+      builder: (ctx) {
+        // Use full-width container with no outer margin so sheet fills horizontally.
+        return Container(
+          decoration: BoxDecoration(
+            color: isDark ? const Color(0xFF1E1E1E) : Colors.white,
+            borderRadius: const BorderRadius.vertical(top: Radius.circular(20)),
+            boxShadow: [
+              BoxShadow(
+                color: Colors.black.withAlpha(40),
+                blurRadius: 20,
+                offset: const Offset(0, 10),
               ),
-            ),
-            const SizedBox(height: 20),
-            _buildOptionRow(
-              icon: Icons.camera_alt_rounded,
-              label: l10n.image_takePhoto,
-              color: const Color(0xFF6366F1),
-              onTap: () {
-                Navigator.pop(ctx);
-                _pickAndUpload(ImageSource.camera);
-              },
-            ),
-            Divider(height: 1, indent: 60, color: Colors.grey.shade200),
-            _buildOptionRow(
-              icon: Icons.photo_library_rounded,
-              label: l10n.image_chooseFromGallery,
-              color: const Color(0xFF10B981),
-              onTap: () {
-                Navigator.pop(ctx);
-                _pickAndUpload(ImageSource.gallery);
-              },
-            ),
-            const SizedBox(height: 16),
-            GestureDetector(
-              onTap: () => Navigator.pop(ctx),
-              child: Container(
-                margin: const EdgeInsets.fromLTRB(16, 0, 16, 16),
-                padding: const EdgeInsets.symmetric(vertical: 14),
-                decoration: BoxDecoration(
-                  color: Colors.grey.shade100,
-                  borderRadius: BorderRadius.circular(12),
+            ],
+          ),
+          // Remove margin so sheet touches screen edges horizontally and bottom.
+          margin: EdgeInsets.zero,
+          child: SafeArea(
+            top: false,
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Container(
+                  margin: const EdgeInsets.only(top: 12),
+                  width: 40,
+                  height: 4,
+                  decoration: BoxDecoration(
+                    color: Colors.grey.shade300,
+                    borderRadius: BorderRadius.circular(2),
+                  ),
                 ),
-                child: Center(
-                  child: Text(
-                    l10n.cancel,
-                    style: TextStyle(
-                      color: Colors.grey.shade700,
-                      fontWeight: FontWeight.w600,
-                      fontSize: 16,
+                const SizedBox(height: 20),
+                _buildOptionRow(
+                  icon: Icons.camera_alt_rounded,
+                  label: l10n.image_takePhoto,
+                  color: const Color(0xFF6366F1),
+                  onTap: () {
+                    Navigator.pop(ctx);
+                    _pickAndUpload(ImageSource.camera);
+                  },
+                ),
+                Divider(height: 1, indent: 60, color: Colors.grey.shade200),
+                _buildOptionRow(
+                  icon: Icons.photo_library_rounded,
+                  label: l10n.image_chooseFromGallery,
+                  color: const Color(0xFF10B981),
+                  onTap: () {
+                    Navigator.pop(ctx);
+                    _pickAndUpload(ImageSource.gallery);
+                  },
+                ),
+                Divider(height: 1, indent: 60, color: Colors.grey.shade200),
+                _buildOptionRow(
+                  icon: Icons.attach_file_rounded,
+                  label: l10n.image_uploadFromFile,
+                  color: const Color(0xFF8B5CF6),
+                  onTap: () {
+                    Navigator.pop(ctx);
+                    _pickAndUploadFile();
+                  },
+                ),
+                const SizedBox(height: 8),
+                // Cancel button without extra bottom margin — safe area will handle system insets.
+                GestureDetector(
+                  onTap: () => Navigator.pop(ctx),
+                  child: Container(
+                    margin: const EdgeInsets.fromLTRB(16, 0, 16, 8),
+                    padding: const EdgeInsets.symmetric(vertical: 14),
+                    decoration: BoxDecoration(
+                      color: Colors.grey.shade100,
+                      borderRadius: BorderRadius.circular(12),
+                    ),
+                    child: Center(
+                      child: Text(
+                        l10n.cancel,
+                        style: TextStyle(
+                          color: Colors.grey.shade700,
+                          fontWeight: FontWeight.w600,
+                          fontSize: 16,
+                        ),
+                      ),
                     ),
                   ),
                 ),
-              ),
+              ],
             ),
-          ],
-        ),
-      ),
+          ),
+        );
+      },
     );
+  }
+
+  Future<void> _pickAndUploadFile() async {
+    try {
+      final result = await FilePicker.platform.pickFiles(
+        withData: true,
+        type: FileType.custom,
+        allowedExtensions: ['jpg', 'jpeg', 'png', 'webp', 'heic'],
+      );
+      if (result == null) return;
+
+      final file = result.files.first;
+      final bytes = file.bytes;
+      if (bytes == null) return;
+
+      setState(() {
+        _isUploading = true;
+        _progress = 0.0;
+      });
+
+      final ext = (file.extension ?? 'jpg');
+      final fileName = '${DateTime.now().millisecondsSinceEpoch}.$ext';
+      final ref = FirebaseStorage.instance
+          .ref()
+          .child(widget.storagePathPrefix)
+          .child(fileName);
+
+      final uploadTask = ref.putData(bytes);
+      uploadTask.snapshotEvents.listen((snap) {
+        if (mounted) {
+          setState(() {
+            _progress = snap.bytesTransferred / snap.totalBytes;
+          });
+        }
+      });
+
+      await uploadTask;
+      final url = await ref.getDownloadURL();
+      widget.onChanged(url);
+    } catch (e) {
+      debugPrint('Upload error: $e');
+    } finally {
+      if (mounted) {
+        setState(() {
+          _isUploading = false;
+          _progress = 0.0;
+        });
+      }
+    }
   }
 
   Widget _buildOptionRow({

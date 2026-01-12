@@ -906,6 +906,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get image_chooseFromGallery => 'Choose from gallery';
 
   @override
+  String get image_uploadFromFile => 'Upload from file';
+
+  @override
   String get image_takePhoto => 'Take a photo';
 
   @override
@@ -1741,4 +1744,70 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get december => 'December';
+
+  @override
+  String get selectMonthYear => 'Select Month & Year';
+
+  @override
+  String get today => 'Today';
+
+  @override
+  String get tomorrow => 'Tomorrow';
+
+  @override
+  String get week => 'Week';
+
+  @override
+  String get weeks => 'Weeks';
+
+  @override
+  String get month => 'Month';
+
+  @override
+  String get months => 'Months';
+
+  @override
+  String get days => 'days';
+
+  @override
+  String get morning => 'Morning';
+
+  @override
+  String get afternoon => 'Afternoon';
+
+  @override
+  String get evening => 'Evening';
+
+  @override
+  String get night => 'Night';
+
+  @override
+  String get monday => 'Monday';
+
+  @override
+  String get tuesday => 'Tuesday';
+
+  @override
+  String get wednesday => 'Wednesday';
+
+  @override
+  String get thursday => 'Thursday';
+
+  @override
+  String get friday => 'Friday';
+
+  @override
+  String get saturday => 'Saturday';
+
+  @override
+  String get sunday => 'Sunday';
+
+  @override
+  String get startTime => 'Start Time';
+
+  @override
+  String get endTime => 'End Time';
+
+  @override
+  String get ticketPrice => 'Ticket Price';
 }

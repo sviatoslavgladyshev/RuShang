@@ -414,6 +414,7 @@
   "preferredTime": "Предпочитаемое время",
 
   "image_chooseFromGallery": "Выбрать из галереи",
+  "image_uploadFromFile": "Загрузить файл",
   "image_takePhoto": "Сделать фото",
   "image_removeImage": "Удалить изображение",
   "image_changeImage": "Изменить изображение",
@@ -844,6 +845,28 @@
   "september": "Сентябрь",
   "october": "Октябрь",
   "november": "Ноябрь",
-  "december": "Декабрь"
+  "december": "Декабрь",
+  "selectMonthYear": "Выбрать месяц и год",
+  "today": "Сегодня",
+  "tomorrow": "Завтра",
+  "week": "Неделя",
+  "weeks": "Недели",
+  "month": "Месяц",
+  "months": "Месяцы",
+  "days": "дней",
+  "morning": "Утро",
+  "afternoon": "День",
+  "evening": "Вечер",
+  "night": "Ночь",
+  "monday": "Понедельник",
+  "tuesday": "Вторник",
+  "wednesday": "Среда",
+  "thursday": "Четверг",
+  "friday": "Пятница",
+  "saturday": "Суббота",
+  "sunday": "Воскресенье",
+  "startTime": "Время начала",
+  "endTime": "Время окончания",
+  "ticketPrice": "Цена билета"
 }
 
