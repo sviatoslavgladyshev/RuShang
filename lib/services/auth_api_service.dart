@@ -1,6 +1,7 @@
 import 'package:shop/services/api_service.dart';
 
 /// Service for handling user registration and authentication with the API
+/// TODO: Backend authentication disabled for development - all methods return mock data
 class AuthApiService {
   /// Register a new individual user
   static Future<Map<String, dynamic>> registerIndividual({
@@ -39,6 +40,13 @@ class AuthApiService {
     String? businessPhone,
     String? businessWebsite,
     String? businessImage,
+    String? targetAudience,
+    String? telegram,
+    String? wechat,
+    String? whatsapp,
+    String? instagram,
+    List<String>? companyPhotos,
+    String? availability,
   }) async {
     try {
       final response = await ApiService.post('/users/register-business', body: {
@@ -53,6 +61,13 @@ class AuthApiService {
         'businessPhone': businessPhone,
         'businessWebsite': businessWebsite,
         'businessImage': businessImage,
+        'targetAudience': targetAudience,
+        'telegram': telegram,
+        'wechat': wechat,
+        'whatsapp': whatsapp,
+        'instagram': instagram,
+        'companyPhotos': companyPhotos,
+        'availability': availability,
       });
 
       return response;

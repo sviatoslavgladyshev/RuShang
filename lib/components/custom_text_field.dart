@@ -50,11 +50,11 @@ class _CustomTextFieldState extends State<CustomTextField>
       vsync: this,
     );
 
-    _borderWidthAnimation = Tween<double>(begin: 1.0, end: 2.0).animate(
+    _borderWidthAnimation = Tween<double>(begin: 1.0, end: 1.5).animate(
       CurvedAnimation(parent: _animationController, curve: Curves.easeOut),
     );
 
-    _shadowBlurAnimation = Tween<double>(begin: 12.0, end: 16.0).animate(
+    _shadowBlurAnimation = Tween<double>(begin: 6.0, end: 10.0).animate(
       CurvedAnimation(parent: _animationController, curve: Curves.easeOut),
     );
   }
@@ -94,35 +94,37 @@ class _CustomTextFieldState extends State<CustomTextField>
           builder: (context, child) {
             return Container(
               decoration: BoxDecoration(
-                color: Colors.white,
-                borderRadius: BorderRadius.circular(20),
+                color: Theme.of(context).colorScheme.surface,
+                borderRadius: BorderRadius.circular(12),
                 border: Border.all(
                   color: widget.errorText != null
-                      ? Theme.of(context).colorScheme.error.withOpacity(0.5)
+                      ? Theme.of(context).colorScheme.error.withOpacity(0.6)
                       : _focusNode.hasFocus
-                          ? Theme.of(context).colorScheme.primary.withOpacity(0.7)
-                          : greyColor.withOpacity(0.5),
+                        ? Theme.of(context).colorScheme.secondary.withOpacity(0.8)
+                        : Colors.grey.shade300,
                   width: widget.errorText != null ? 2 : _borderWidthAnimation.value,
                 ),
                 boxShadow: [
                   BoxShadow(
                     color: _focusNode.hasFocus
-                        ? Theme.of(context).colorScheme.primary.withOpacity(0.2)
-                        : Colors.black.withOpacity(0.08),
+                        ? Theme.of(context).colorScheme.secondary.withOpacity(0.08)
+                        : Colors.black.withOpacity(0.03),
                     blurRadius: _shadowBlurAnimation.value,
-                    offset: const Offset(0, 2),
+                    offset: const Offset(0, 1),
                   ),
                 ],
               ),
               child: ClipRRect(
-                borderRadius: BorderRadius.circular(20),
+                borderRadius: BorderRadius.circular(12),
                 child: TextField(
                   focusNode: _focusNode,
                   controller: widget.controller,
                   keyboardType: widget.keyboardType,
                   maxLines: widget.maxLines ?? 1,
+                  cursorColor: Theme.of(context).colorScheme.onSurface,
                   style: Theme.of(context).textTheme.bodyLarge?.copyWith(
                         fontWeight: FontWeight.w500,
+                        color: Theme.of(context).colorScheme.onSurface,
                       ),
                   onChanged: (value) => widget.onChanged?.call(value),
                   decoration: InputDecoration(
@@ -130,13 +132,7 @@ class _CustomTextFieldState extends State<CustomTextField>
                     hintStyle: Theme.of(context).textTheme.bodyMedium?.copyWith(
                           color: Theme.of(context).colorScheme.onSurface.withOpacity(0.4),
                         ),
-                    prefixIcon: widget.icon != null
-                        ? Icon(
-                            widget.icon,
-                            color: Theme.of(context).colorScheme.primary.withOpacity(0.7),
-                            size: 20,
-                          )
-                        : null,
+                    prefixIcon: null,
                     prefixText: widget.prefixText,
                     prefixStyle: Theme.of(context).textTheme.bodyLarge?.copyWith(
                           fontWeight: FontWeight.w600,
@@ -149,10 +145,11 @@ class _CustomTextFieldState extends State<CustomTextField>
                     border: InputBorder.none,
                     enabledBorder: InputBorder.none,
                     focusedBorder: InputBorder.none,
+                    filled: false,
                     isDense: true,
                     contentPadding: const EdgeInsets.symmetric(
                       horizontal: defaultPadding,
-                      vertical: defaultPadding * 0.875,
+                      vertical: defaultPadding * 0.6,
                     ),
                   ),
                 ),

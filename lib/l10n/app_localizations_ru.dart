@@ -142,7 +142,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get logOut => 'Выйти';
 
   @override
-  String get skip => 'Пропустить';
+  String get skip => 'Позже';
 
   @override
   String get wallet => 'Кошелек';
@@ -485,6 +485,9 @@ class AppLocalizationsRu extends AppLocalizations {
   String get selectCategory => 'Выбрать категорию';
 
   @override
+  String get select => 'Выбрать';
+
+  @override
   String get allLocations => 'Все местоположения';
 
   @override
@@ -521,7 +524,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get businessInformation => 'Информация о бизнесе';
 
   @override
-  String get businessNameLabel => 'Название бизнеса *';
+  String get businessNameLabel => 'Название бизнеса';
 
   @override
   String get enterBusinessNameHint => 'Введите название вашего бизнеса';
@@ -533,7 +536,11 @@ class AppLocalizationsRu extends AppLocalizations {
   String get pleaseSelectCategory => 'Пожалуйста, выберите категорию';
 
   @override
-  String get descriptionLabel => 'Описание *';
+  String get pleaseSelectTargetAudience =>
+      'Пожалуйста, выберите вашу целевую аудиторию';
+
+  @override
+  String get descriptionLabel => 'Описание';
 
   @override
   String get describeBusinessHint => 'Опишите ваш бизнес или услуги';
@@ -545,7 +552,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get contactInformation => 'Контактная информация';
 
   @override
-  String get addressLabel => 'Адрес *';
+  String get addressLabel => 'Адрес';
 
   @override
   String get enterAddressHint => 'Введите адрес вашего бизнеса';
@@ -554,13 +561,54 @@ class AppLocalizationsRu extends AppLocalizations {
   String get pleaseEnterAddress => 'Пожалуйста, введите адрес';
 
   @override
-  String get phoneLabel => 'Телефон *';
+  String get phoneLabel => 'Телефон';
 
   @override
   String get pleaseEnterPhone => 'Пожалуйста, введите телефон';
 
   @override
-  String get websiteLabel => 'Веб-сайт (необязательно)';
+  String get websiteLabel => 'Веб-сайт';
+
+  @override
+  String get stepBusinessDetailsDescription =>
+      'Расскажите о вашем бизнесе и кого вы обслуживаете';
+
+  @override
+  String get stepLogoDescription =>
+      'Добавьте визуальную идентичность с вашим логотипом и фотографиями';
+
+  @override
+  String get stepContactDescription =>
+      'Поделитесь тем, как клиенты могут связаться с вами';
+
+  @override
+  String get stepAvailabilityDescription =>
+      'Установите часы работы и доступность вашего бизнеса';
+
+  @override
+  String get hintBusinessName => 'Введите название вашего бизнеса';
+
+  @override
+  String get hintBusinessDescription => 'Опишите ваш бизнес';
+
+  @override
+  String get hintTargetAudience => 'Выберите вашу целевую аудиторию';
+
+  @override
+  String get hintWebsite => 'https://пример.com';
+
+  @override
+  String get hintTelegram =>
+      '@имяпользователя или https://t.me/имяпользователя';
+
+  @override
+  String get hintWeChat => 'ID WeChat или номер телефона';
+
+  @override
+  String get hintWhatsApp => '+1234567890';
+
+  @override
+  String get hintInstagram => '@имя_пользователя или URL профиля';
 
   @override
   String get imageLabel => 'Изображение';
@@ -604,6 +652,43 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get completeBusinessSetup => 'Настроить бизнес';
+
+  @override
+  String get businessSetupDescription =>
+      'Заполните профиль вашего бизнеса, чтобы начать привлекать клиентов и развивать свой бизнес.';
+
+  @override
+  String get targetAudience => 'Целевая аудитория';
+
+  @override
+  String get b2c => 'Бизнес для потребителя (B2C)';
+
+  @override
+  String get b2b => 'Бизнес для бизнеса (B2B)';
+
+  @override
+  String get both => 'Оба варианта (B2C и B2B)';
+
+  @override
+  String get telegram => 'Telegram';
+
+  @override
+  String get wechat => 'WeChat';
+
+  @override
+  String get companyPhotos => 'Фото компании';
+
+  @override
+  String get addCompanyPhoto => 'Добавить фото компании';
+
+  @override
+  String get availability => 'Время работы';
+
+  @override
+  String get previous => 'Назад';
+
+  @override
+  String get prev => 'Prev';
 
   @override
   String get publish => 'Опубликовать';
@@ -981,6 +1066,9 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get invalidImageFormat => 'Пожалуйста, выберите файл JPG или PNG.';
+
+  @override
+  String get imageFormatHint => 'JPG, PNG до 10 МБ';
 
   @override
   String get buyNow => 'Купить сейчас';
@@ -1452,12 +1540,6 @@ class AppLocalizationsRu extends AppLocalizations {
   String get terms => 'Условия';
 
   @override
-  String get offerTerms => 'Введите условия...';
-
-  @override
-  String get proposedValue => 'Предлагаемая сумма';
-
-  @override
   String get timeline => 'Временная шкала';
 
   @override
@@ -1480,6 +1562,12 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get businessId => 'ID бизнеса';
+
+  @override
+  String get offerTerms => 'Введите условия...';
+
+  @override
+  String get proposedValue => 'Предлагаемая сумма';
 
   @override
   String get trendingNow => 'В тренде';
@@ -1521,6 +1609,37 @@ class AppLocalizationsRu extends AppLocalizations {
   String get similarScale => 'Похожий масштаб';
 
   @override
+  String get partnerDetails => 'Детали партнера';
+
+  @override
+  String get whyRecommended => 'Почему рекомендуется';
+
+  @override
+  String get partnershipOpportunity => 'Возможность партнерства';
+
+  @override
+  String get considerCollaboration =>
+      'Эта компания может быть отличным партнером для сотрудничества';
+
+  @override
+  String get connect => 'Связаться';
+
+  @override
+  String get similarTargetMarket => 'Похожий целевой рынок';
+
+  @override
+  String get geographicProximity => 'Географическая близость';
+
+  @override
+  String get successfulPastCollaborations => 'Успешные прошлые сотрудничества';
+
+  @override
+  String get industryLeader => 'Лидер отрасли';
+
+  @override
+  String get growthPotential => 'Потенциал роста';
+
+  @override
   String get youMightAlsoLike => 'Вам также может понравиться';
 
   @override
@@ -1548,16 +1667,16 @@ class AppLocalizationsRu extends AppLocalizations {
   String get quickActions => 'Быстрые действия';
 
   @override
-  String get serviceRequests => 'Запросы на услуги';
-
-  @override
-  String get userNotFound => 'Аккаунт с этим email не найден.';
-
-  @override
   String get statistics => 'Метрики';
 
   @override
   String get partnershipSuggestions => 'Возможные партнеры';
+
+  @override
+  String get serviceRequests => 'Запросы на услуги';
+
+  @override
+  String get userNotFound => 'Аккаунт с этим email не найден.';
 
   @override
   String get wrongPassword => 'Неверный пароль.';
@@ -1721,6 +1840,12 @@ class AppLocalizationsRu extends AppLocalizations {
   String get saturdayShort => 'Сб';
 
   @override
+  String get applyToAllSelectedDays => 'Apply to all selected days';
+
+  @override
+  String get stepAdditionalDescription => 'Additional details';
+
+  @override
   String get january => 'Январь';
 
   @override
@@ -1820,5 +1945,51 @@ class AppLocalizationsRu extends AppLocalizations {
   String get endTime => 'Время окончания';
 
   @override
+  String get hour => 'Час';
+
+  @override
+  String get minute => 'Минута';
+
+  @override
+  String get confirm => 'Подтвердить';
+
+  @override
   String get ticketPrice => 'Цена билета';
+
+  @override
+  String get chooseCategoryDescription =>
+      'Выберите категорию, которая лучше всего описывает ваш бизнес.';
+
+  @override
+  String get provideBusinessDetails => 'Укажите детали вашего бизнеса.';
+
+  @override
+  String get uploadLogoDescription =>
+      'Загрузите логотип, чтобы выделить ваш бизнес.';
+
+  @override
+  String get tellUsAboutCustomers => 'Расскажите нам о ваших клиентах.';
+
+  @override
+  String get addContactInformation =>
+      'Добавьте контактную информацию, чтобы клиенты могли с вами связаться.';
+
+  @override
+  String get completeBusinessProfile =>
+      'Добавьте фотографии и укажите часы работы, чтобы завершить профиль бизнеса.';
+
+  @override
+  String get food => 'Еда';
+
+  @override
+  String get details => 'Details';
+
+  @override
+  String get bookings => 'Bookings';
+
+  @override
+  String get confirmed => 'Confirmed';
+
+  @override
+  String get visitors => 'Visitors';
 }

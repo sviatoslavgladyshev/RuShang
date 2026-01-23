@@ -200,6 +200,10 @@
   "@selectCategory": {
     "description": "类别选择对话框的标题"
   },
+    "select": "选择",
+    "@select": {
+      "description": "通用选择标签"
+    },
   "allCategories": "所有类别",
   "allLocations": "所有位置",
   "sortBy": "排序",
@@ -213,20 +217,33 @@
   "businessPublishedSuccessfully": "企业发布成功！",
   "publishBusiness": "发布企业",
   "businessInformation": "企业信息",
-  "businessNameLabel": "企业名称 *",
+  "businessNameLabel": "企业名称",
   "enterBusinessNameHint": "请输入您的企业名称",
   "pleaseEnterBusinessName": "请输入企业名称",
   "pleaseSelectCategory": "请选择类别",
-  "descriptionLabel": "描述 *",
+  "pleaseSelectTargetAudience": "请选择您的目标受众",
+  "descriptionLabel": "描述",
   "describeBusinessHint": "描述您的企业或服务",
   "pleaseEnterDescription": "请输入描述",
   "contactInformation": "联系信息",
-  "addressLabel": "地址 *",
+  "addressLabel": "地址",
   "enterAddressHint": "请输入您的企业地址",
   "pleaseEnterAddress": "请输入地址",
-  "phoneLabel": "电话 *",
+  "phoneLabel": "电话",
   "pleaseEnterPhone": "请输入电话",
-  "websiteLabel": "网站（可选）",
+  "websiteLabel": "网站",
+  "stepBusinessDetailsDescription": "告诉我们您的业务和您服务的对象",
+  "stepLogoDescription": "添加您的标志和照片来展现视觉形象",
+  "stepContactDescription": "分享客户如何联系您",
+  "stepAvailabilityDescription": "设置您的营业时间和可用性",
+  "hintBusinessName": "输入您的企业名称",
+  "hintBusinessDescription": "描述您的业务",
+  "hintTargetAudience": "选择您的目标受众",
+  "hintWebsite": "https://example.com",
+  "hintTelegram": "@用户名 或 https://t.me/用户名",
+  "hintWeChat": "微信号或电话号码",
+  "hintWhatsApp": "+1234567890",
+  "hintInstagram": "@用户名 或个人资料URL",
   "imageLabel": "图片",
   "imageUrlLabel": "图片URL（可选）",
   "createPost": "创建帖子",
@@ -309,6 +326,62 @@
   "completeBusinessSetup": "设置企业",
   "@completeBusinessSetup": {
     "description": "从个人资料完成企业设置的按钮文本"
+  },
+  "businessSetupDescription": "完善您的企业资料，开始与客户建立联系并发展您的业务。",
+  "@businessSetupDescription": {
+    "description": "企业设置表单上方的描述文本"
+  },
+  "targetAudience": "目标受众",
+  "@targetAudience": {
+    "description": "目标受众选择标签 (B2C, B2B, 两者都有)"
+  },
+  "b2c": "企业对消费者 (B2C)",
+  "@b2c": {
+    "description": "企业对消费者选项"
+  },
+  "b2b": "企业对企业 (B2B)",
+  "@b2b": {
+    "description": "企业对企业选项"
+  },
+  "both": "两者都有 (B2C 和 B2B)",
+  "@both": {
+    "description": "B2C 和 B2B 都有选项"
+  },
+  "telegram": "Telegram",
+  "@telegram": {
+    "description": "Telegram 用户名字段标签"
+  },
+  "wechat": "微信",
+  "@wechat": {
+    "description": "微信字段标签"
+  },
+  "companyPhotos": "公司照片",
+  "@companyPhotos": {
+    "description": "公司照片字段标签"
+  },
+  "addCompanyPhoto": "添加公司照片",
+  "@addCompanyPhoto": {
+    "description": "添加公司照片按钮标签"
+  },
+  "availability": "营业时间",
+  "@availability": {
+    "description": "营业时间字段标签"
+  },
+  "step": "步骤",
+  "@step": {
+    "description": "步骤指示器文本"
+  },
+  "stepOf": "/",
+  "@stepOf": {
+    "description": "步骤指示器分隔符"
+  },
+  "next": "下一步",
+  "@next": {
+    "description": "下一步按钮文本"
+  },
+  "previous": "上一步",
+  "@previous": {
+    "description": "上一步按钮文本"
   },
   "publish": "发布",
   "noRecommendations": "暂无推荐",
@@ -442,6 +515,7 @@
   "failedToPickImage": "无法选择图像。请重试。",
   "businessLogo": "企业标志",
   "invalidImageFormat": "请选择 JPG 或 PNG 文件。",
+  "imageFormatHint": "JPG、PNG 最大 10MB",
   "buyNow": "立即购买",
   "unitPrice": "单价",
   "totalPrice": "总价",
@@ -680,6 +754,16 @@
   "complementaryServices": "互补服务",
   "sameIndustry": "同行业",
   "similarScale": "规模相似",
+  "partnerDetails": "合作伙伴详情",
+  "whyRecommended": "推荐原因",
+  "partnershipOpportunity": "合作机会",
+  "considerCollaboration": "这家企业可能是很好的合作伙伴",
+  "connect": "联系",
+  "similarTargetMarket": "目标市场相似",
+  "geographicProximity": "地理位置接近",
+  "successfulPastCollaborations": "过往合作成功",
+  "industryLeader": "行业领先",
+  "growthPotential": "增长潜力",
   "youMightAlsoLike": "您可能还喜欢",
   "basedOnYourHistory": "根据您的历史",
   "similarBusinesses": "类似商家",
@@ -897,6 +981,16 @@
   "sunday": "周日",
   "startTime": "开始时间",
   "endTime": "结束时间",
-  "ticketPrice": "票价"
+  "hour": "小时",
+  "minute": "分钟",
+  "confirm": "确认",
+  "ticketPrice": "票价",
+  "chooseCategoryDescription": "选择最能描述您业务的类别。",
+  "provideBusinessDetails": "提供您的业务详细信息。",
+  "uploadLogoDescription": "上传徽标使您的业务脱颖而出。",
+  "tellUsAboutCustomers": "告诉我们您的客户。",
+  "addContactInformation": "添加联系信息以便客户联系您。",
+  "completeBusinessProfile": "添加照片并设置营业时间以完成业务资料。",
+  "food": "食品"
 }
 

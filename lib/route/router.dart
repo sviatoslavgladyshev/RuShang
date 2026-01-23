@@ -3,7 +3,9 @@ import 'package:shop/entry_point.dart';
 import 'package:shop/screens/messages/views/conversations_screen.dart';
 import 'package:shop/screens/offers/views/create_offer_screen.dart';
 import 'package:shop/screens/offers/views/my_offers_screen.dart';
+import 'package:shop/screens/offers/views/partner_details_screen.dart';
 import 'package:shop/screens/booking/views/booking_screen.dart';
+import 'package:shop/services/recommendation_service.dart';
 
 import 'screen_export.dart';
 import 'custom_page_route.dart';
@@ -72,6 +74,11 @@ Route<dynamic> generateRoute(RouteSettings settings) {
     case authCheckScreenRoute:
       return createCustomPageRoute(
         child: const AuthCheckScreen(),
+        settings: settings,
+      );
+    case appOnboardingScreenRoute:
+      return createCustomPageRoute(
+        child: const AppOnboardingScreen(),
         settings: settings,
       );
     case onbordingScreenRoute:
@@ -259,6 +266,12 @@ Route<dynamic> generateRoute(RouteSettings settings) {
           userName: args?['userName'] as String?,
           userImage: args?['userImage'] as String?,
         ),
+        settings: settings,
+      );
+    case partnerDetailsScreenRoute:
+      final partner = settings.arguments as RecommendedBusiness;
+      return createCustomPageRoute(
+        child: PartnerDetailsScreen(partner: partner),
         settings: settings,
       );
     // case currentPasswordScreenRoute:

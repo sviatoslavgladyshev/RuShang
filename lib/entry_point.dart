@@ -43,8 +43,6 @@ class _EntryPointState extends State<EntryPoint> {
 
   void setCurrentIndex(int index) {
     if (index != _currentIndex && index >= 0 && index < _pages.length) {
-      final isBusiness = AccountTypeManager.isBusiness();
-      if (isBusiness && index == 2) return;
       setState(() => _currentIndex = index);
     }
   }
@@ -52,15 +50,13 @@ class _EntryPointState extends State<EntryPoint> {
   List<Widget> get _individualPages => [
     const HomeScreen(),
     const DiscoverScreen(),
-    const ConversationsScreen(),
     const BookingsScreen(),
     const ProfileScreen(),
   ];
 
   List<Widget> get _businessPages => [
     const HomeScreen(),
-    const ConversationsScreen(),
-    const SizedBox(),
+    const BookingsScreen(),
     const MyOffersScreen(),
     const ProfileScreen(),
   ];
@@ -70,62 +66,12 @@ class _EntryPointState extends State<EntryPoint> {
   @override
   void initState() {
     super.initState();
-    _cachedIsBusiness = AccountTypeManager.isBusiness();
-    _cachedPages = _cachedIsBusiness! ? _businessPages : _individualPages;
-    _setupAuthListener();
-    _loadLocation();
-    _loadAccountType();
-    _setupUnreadMessagesListener();
-  }
-
-  void _setupUnreadMessagesListener() {
-    _unreadMessagesSubscription?.cancel();
-    _unreadMessagesSubscription = null;
-
-    final userId = FirebaseAuth.instance.currentUser?.uid;
-    if (userId == null) {
-      print('⚠️ Cannot setup unread messages listener: user is null');
-      return;
-    }
-
-    final isBusiness = AccountTypeManager.isBusiness();
-    final field = isBusiness ? 'businessOwnerId' : 'userId';
-    final unreadField = isBusiness ? 'unreadByBusiness' : 'unreadByUser';
-
-    print('📬 Setting up unread messages listener for user: $userId (isBusiness: $isBusiness, field: $field, unreadField: $unreadField)');
-
-    _fetchInitialUnreadCount(userId, field, unreadField);
-
-    _unreadMessagesSubscription = FirebaseFirestore.instance
-        .collection('chats')
-        .where(field, isEqualTo: userId)
-        .where('isActive', isEqualTo: true)
-        .snapshots()
-        .listen((snapshot) {
-      int totalUnread = 0;
-      print('📬 Snapshot received: ${snapshot.docs.length} chats');
-      for (var doc in snapshot.docs) {
-        final data = doc.data();
-        final unread = data[unreadField] as int? ?? 0;
-        print('📬 Chat ${doc.id}: $unreadField = $unread');
-        totalUnread += unread;
-      }
-      
-      if (snapshot.docs.isEmpty) {
-        totalUnread = _getSampleChatsUnreadCount(isBusiness);
-        print('📬 No real chats found, using sample chats unread count: $totalUnread');
-      }
-      
-      print('📬 Total unread messages count: $totalUnread');
-      if (mounted) {
-        setState(() {
-          _unreadMessagesCount = totalUnread;
-          print('📬 Updated _unreadMessagesCount to: $_unreadMessagesCount');
-        });
-      }
-    }, onError: (error) {
-      print('❌ Error in unread messages listener: $error');
-    });
+    // TODO: Remove after development - force business mode for testing
+    AccountTypeManager.setAccountType('business');
+    _cachedIsBusiness = true;
+    _cachedPages = _businessPages;
+    // TODO: Re-enable auth after development
+    // _setupAuthListener();
   }
 
   Future<void> _fetchInitialUnreadCount(String userId, String field, String unreadField) async {
@@ -215,18 +161,60 @@ class _EntryPointState extends State<EntryPoint> {
     }
   }
 
+  void _setupUnreadMessagesListener() {
+    _unreadMessagesSubscription?.cancel();
+
+    final user = FirebaseAuth.instance.currentUser;
+    if (user == null) return;
+
+    final isBusiness = AccountTypeManager.isBusiness();
+    final field = isBusiness ? 'businessId' : 'userId';
+    final unreadField = isBusiness ? 'unreadByBusiness' : 'unreadByUser';
+
+    _unreadMessagesSubscription = FirebaseFirestore.instance
+        .collection('chats')
+        .where(field, isEqualTo: user.uid)
+        .where('isActive', isEqualTo: true)
+        .snapshots()
+        .listen((snapshot) {
+      int totalUnread = 0;
+      for (var doc in snapshot.docs) {
+        final data = doc.data();
+        final unread = (data[unreadField] as int?) ?? 0;
+        totalUnread += unread;
+      }
+
+      if (snapshot.docs.isEmpty) {
+        totalUnread = _getSampleChatsUnreadCount(isBusiness);
+      }
+
+      if (mounted) {
+        setState(() => _unreadMessagesCount = totalUnread);
+      }
+    }, onError: (error) {
+      print('❌ Error in unread messages listener: $error');
+    });
+  }
+
   Future<void> _handleUserDeleted() async {
+    // TODO: Re-enable after development
+    print('🔧 [DEV] _handleUserDeleted called but disabled for development');
+    return;
+    /*
     try {
       AccountTypeManager.setAccountType(null);
       
       await FirebaseAuth.instance.signOut();
       
       if (mounted) {
-        Navigator.pushNamedAndRemoveUntil(
-          context,
-          onbordingScreenRoute,
-          (route) => false,
-        );
+        WidgetsBinding.instance.addPostFrameCallback((_) {
+          if (!mounted) return;
+          Navigator.pushNamedAndRemoveUntil(
+            context,
+            onbordingScreenRoute,
+            (route) => false,
+          );
+        });
       }
     } catch (e) {
       print('Error handling user deletion: $e');
@@ -238,6 +226,7 @@ class _EntryPointState extends State<EntryPoint> {
         );
       }
     }
+    */
   }
 
   Future<void> _loadAccountType() async {
@@ -245,11 +234,14 @@ class _EntryPointState extends State<EntryPoint> {
       final user = FirebaseAuth.instance.currentUser;
       if (user == null) {
         if (mounted) {
-          Navigator.pushNamedAndRemoveUntil(
-            context,
-            onbordingScreenRoute,
-            (route) => false,
-          );
+          WidgetsBinding.instance.addPostFrameCallback((_) {
+            if (!mounted) return;
+            Navigator.pushNamedAndRemoveUntil(
+              context,
+              onbordingScreenRoute,
+              (route) => false,
+            );
+          });
         }
         return;
       }
@@ -260,11 +252,14 @@ class _EntryPointState extends State<EntryPoint> {
         await FirebaseAuth.instance.signOut();
         AccountTypeManager.setAccountType(null);
         if (mounted) {
-          Navigator.pushNamedAndRemoveUntil(
-            context,
-            onbordingScreenRoute,
-            (route) => false,
-          );
+          WidgetsBinding.instance.addPostFrameCallback((_) {
+            if (!mounted) return;
+            Navigator.pushNamedAndRemoveUntil(
+              context,
+              onbordingScreenRoute,
+              (route) => false,
+            );
+          });
         }
         return;
       }
@@ -372,15 +367,15 @@ class _EntryPointState extends State<EntryPoint> {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
     final isBusiness = AccountTypeManager.isBusiness();
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+    final Color inactiveIconColor = isDark ? Colors.grey.shade400 : Colors.grey.shade600;
 
     SvgPicture svgIcon(String src, {Color? color}) {
       return SvgPicture.asset(
         src,
         height: 24,
         colorFilter: ColorFilter.mode(
-          color ??
-              Theme.of(context).iconTheme.color!.withOpacity(
-                  Theme.of(context).brightness == Brightness.dark ? 0.3 : 1),
+          color ?? inactiveIconColor,
           BlendMode.srcIn,
         ),
       );
@@ -388,10 +383,9 @@ class _EntryPointState extends State<EntryPoint> {
 
     final headerOpacity = (_scrollOffset / 100).clamp(0.0, 0.9);
     final backgroundColor = Theme.of(context).scaffoldBackgroundColor;
-    final isDark = Theme.of(context).brightness == Brightness.dark;
     final isBusinessHome = isBusiness && _currentIndex == 0;
     final isMessagesTab = (isBusiness && _currentIndex == 1) || (!isBusiness && _currentIndex == 2);
-    final isOffersTab = isBusiness && _currentIndex == 3;
+    final isOffersTab = isBusiness && _currentIndex == 2;
     final isProfileTab = _currentIndex == 4;
     final appBarBackgroundColor = (isBusinessHome || isMessagesTab || isOffersTab || isProfileTab)
         ? (isDark ? backgroundDarkColor : whiteColor)
@@ -447,46 +441,65 @@ class _EntryPointState extends State<EntryPoint> {
               ],
             ),
             actions: [
-              InkWell(
-                onTap: _openLocationPicker,
-                child: Padding(
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: defaultPadding / 2,
-                    vertical: defaultPadding / 4,
+              if (isOffersTab)
+                GestureDetector(
+                  onTap: () => Navigator.pushNamed(context, createOfferScreenRoute).then((_) {
+                    // Refresh offers if needed
+                    final offerState = context.findAncestorStateOfType<_EntryPointState>();
+                  }),
+                  child: Padding(
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: defaultPadding / 2,
+                      vertical: defaultPadding / 4,
+                    ),
+                    child: Icon(
+                      Icons.add_circle,
+                      size: 28,
+                      color: primaryColor,
+                    ),
                   ),
-                  child: Row(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      Icon(Icons.location_on, size: 20, color: primaryColor),
-                      const SizedBox(width: defaultPadding / 4),
-                      if (_isLoadingLocation)
-                        const SizedBox(
-                          width: 12,
-                          height: 12,
-                          child: CircularProgressIndicator(strokeWidth: 2),
-                        )
-                      else
-                        Text(
-                          _translatedCity != null && _translatedCountry != null
-                              ? '$_translatedCity, $_translatedCountry'
-                              : _currentLocation?.displayName ?? 'Select',
-                          style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                                fontSize: 12,
-                                fontWeight: FontWeight.w500,
-                              ),
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
+                )
+              else
+                InkWell(
+                  onTap: _openLocationPicker,
+                  child: Padding(
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: defaultPadding / 2,
+                      vertical: defaultPadding / 4,
+                    ),
+                    child: Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Icon(Icons.location_on, size: 20, color: primaryColor),
+                        const SizedBox(width: defaultPadding / 4),
+                        if (_isLoadingLocation)
+                          const SizedBox(
+                            width: 12,
+                            height: 12,
+                            child: CircularProgressIndicator(strokeWidth: 2),
+                          )
+                        else
+                          Text(
+                            _translatedCity != null && _translatedCountry != null
+                                ? '$_translatedCity, $_translatedCountry'
+                                : _currentLocation?.displayName ?? 'Select',
+                            style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                                  fontSize: 12,
+                                  fontWeight: FontWeight.w500,
+                                ),
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                          ),
+                        const SizedBox(width: defaultPadding / 8),
+                        Icon(
+                          Icons.arrow_drop_down,
+                          size: 16,
+                          color: Theme.of(context).textTheme.bodyLarge?.color,
                         ),
-                      const SizedBox(width: defaultPadding / 8),
-                      Icon(
-                        Icons.arrow_drop_down,
-                        size: 16,
-                        color: Theme.of(context).textTheme.bodyLarge?.color,
-                      ),
-                    ],
+                      ],
+                    ),
                   ),
                 ),
-              ),
             ],
           ),
         ),
@@ -507,7 +520,7 @@ class _EntryPointState extends State<EntryPoint> {
               border: Border(
                 top: BorderSide(
                   color: isDark ? Colors.grey[800]! : Colors.grey[300]!,
-                  width: 0.5,
+                  width: 1.0,
                 ),
               ),
               boxShadow: [
@@ -518,50 +531,19 @@ class _EntryPointState extends State<EntryPoint> {
                 ),
               ],
             ),
-            child: BottomNavigationBar(
-              currentIndex: _currentIndex,
-              onTap: (index) {
-                if (isBusiness && index == 2) return;
-                if (index != _currentIndex) {
-                  setState(() => _currentIndex = index);
-                }
-              },
-              backgroundColor: Theme.of(context).brightness == Brightness.light
-                  ? whiteColor
-                  : backgroundDarkColor,
-              type: BottomNavigationBarType.fixed,
-              selectedFontSize: 12,
-              selectedItemColor: primaryColor,
-              unselectedItemColor: Colors.transparent,
-              items: isBusiness
-                  ? _buildBusinessNavItems(l10n, svgIcon)
-                  : _buildIndividualNavItems(l10n, svgIcon),
-            ),
-          ),
-          if (isBusiness)
-            Positioned(
-              left: MediaQuery.of(context).size.width / 2 - 20,
-              top: defaultPadding / 2 + 4, // Align with tab bar icons
-              child: GestureDetector(
-                onTap: () => Navigator.pushNamed(context, businessPublishScreenRoute),
-                child: Container(
-                  width: 40,
-                  height: 40,
-                  decoration: BoxDecoration(
-                    color: primaryColor,
-                    shape: BoxShape.circle,
-                    boxShadow: [
-                      BoxShadow(
-                        color: primaryColor.withOpacity(0.3),
-                        blurRadius: defaultBorderRadious,
-                        offset: const Offset(0, defaultPadding / 4),
-                      ),
-                    ],
-                  ),
-                  child: const Icon(Icons.add, color: whiteColor, size: 24),
+                child: SafeArea(
+              top: false,
+              child: Padding(
+                padding: const EdgeInsets.symmetric(vertical: 2.0, horizontal: 8.0),
+                child: Row(
+                  crossAxisAlignment: CrossAxisAlignment.center,
+                  children: isBusiness
+                      ? _buildBusinessShadcnItems(l10n, svgIcon)
+                      : _buildIndividualShadcnItems(l10n, svgIcon),
                 ),
               ),
             ),
+          ),
         ],
       ),
       ),
@@ -574,112 +556,57 @@ class _EntryPointState extends State<EntryPoint> {
   ) {
     return [
       BottomNavigationBarItem(
-        icon: Icon(
-          Icons.home_outlined,
-          color: Theme.of(context).iconTheme.color?.withOpacity(
-              Theme.of(context).brightness == Brightness.dark ? 0.3 : 1),
+        icon: Padding(
+          padding: const EdgeInsets.only(bottom: 4),
+          child: Icon(
+            Icons.home_outlined,
+            color: Theme.of(context).brightness == Brightness.dark
+              ? Colors.grey.shade400
+              : Colors.grey.shade600,
+          ),
         ),
-        activeIcon: const Icon(Icons.home, color: primaryColor),
+        activeIcon: const Padding(
+          padding: EdgeInsets.only(bottom: 4),
+          child: Icon(Icons.home, color: primaryColor),
+        ),
         label: l10n.home,
       ),
       BottomNavigationBarItem(
-        icon: svgIcon("assets/icons/Search.svg"),
-        activeIcon: svgIcon("assets/icons/Search.svg", color: primaryColor),
+        icon: Padding(
+          padding: const EdgeInsets.only(bottom: 4),
+          child: svgIcon("assets/icons/Search.svg"),
+        ),
+        activeIcon: Padding(
+          padding: const EdgeInsets.only(bottom: 4),
+          child: svgIcon("assets/icons/Search.svg", color: primaryColor),
+        ),
         label: l10n.search,
       ),
       BottomNavigationBarItem(
-        icon: SizedBox(
-          width: 24,
-          height: 24,
-          child: Stack(
-            clipBehavior: Clip.none,
-            children: [
-              svgIcon("assets/icons/Chat.svg"),
-              if (_unreadMessagesCount > 0)
-                Positioned(
-                  right: -6,
-                  top: -6,
-                  child: Container(
-                    padding: _unreadMessagesCount > 9 
-                        ? const EdgeInsets.symmetric(horizontal: 4, vertical: 2)
-                        : const EdgeInsets.all(4),
-                    decoration: const BoxDecoration(
-                      color: Colors.red,
-                      shape: BoxShape.circle,
-                    ),
-                    constraints: const BoxConstraints(
-                      minWidth: 18,
-                      minHeight: 18,
-                    ),
-                    child: Center(
-                      child: Text(
-                        _unreadMessagesCount > 99 ? '99+' : '$_unreadMessagesCount',
-                        style: const TextStyle(
-                          color: Colors.white,
-                          fontSize: 10,
-                          fontWeight: FontWeight.bold,
-                        ),
-                        textAlign: TextAlign.center,
-                      ),
-                    ),
-                  ),
-                ),
-            ],
+        icon: Padding(
+          padding: const EdgeInsets.only(bottom: 4),
+          child: Icon(
+            Icons.calendar_today_outlined,
+            color: Theme.of(context).brightness == Brightness.dark
+              ? Colors.grey.shade400
+              : Colors.grey.shade600,
           ),
         ),
-        activeIcon: SizedBox(
-          width: 24,
-          height: 24,
-          child: Stack(
-            clipBehavior: Clip.none,
-            children: [
-              svgIcon("assets/icons/Chat.svg", color: primaryColor),
-              if (_unreadMessagesCount > 0)
-                Positioned(
-                  right: -6,
-                  top: -6,
-                  child: Container(
-                    padding: _unreadMessagesCount > 9 
-                        ? const EdgeInsets.symmetric(horizontal: 4, vertical: 2)
-                        : const EdgeInsets.all(4),
-                    decoration: const BoxDecoration(
-                      color: Colors.red,
-                      shape: BoxShape.circle,
-                    ),
-                    constraints: const BoxConstraints(
-                      minWidth: 18,
-                      minHeight: 18,
-                    ),
-                    child: Center(
-                      child: Text(
-                        _unreadMessagesCount > 99 ? '99+' : '$_unreadMessagesCount',
-                        style: const TextStyle(
-                          color: Colors.white,
-                          fontSize: 10,
-                          fontWeight: FontWeight.bold,
-                        ),
-                        textAlign: TextAlign.center,
-                      ),
-                    ),
-                  ),
-                ),
-            ],
-          ),
+        activeIcon: const Padding(
+          padding: EdgeInsets.only(bottom: 4),
+          child: Icon(Icons.calendar_today_outlined, color: primaryColor),
         ),
-        label: l10n.messages,
-      ),
-      BottomNavigationBarItem(
-        icon: Icon(
-          Icons.calendar_today_outlined,
-          color: Theme.of(context).iconTheme.color?.withOpacity(
-              Theme.of(context).brightness == Brightness.dark ? 0.3 : 1),
-        ),
-        activeIcon: const Icon(Icons.calendar_today_outlined, color: primaryColor),
         label: l10n.myBookings,
       ),
       BottomNavigationBarItem(
-        icon: svgIcon("assets/icons/Profile.svg"),
-        activeIcon: svgIcon("assets/icons/Profile.svg", color: primaryColor),
+        icon: Padding(
+          padding: const EdgeInsets.only(bottom: 4),
+          child: svgIcon("assets/icons/Profile.svg"),
+        ),
+        activeIcon: Padding(
+          padding: const EdgeInsets.only(bottom: 4),
+          child: svgIcon("assets/icons/Profile.svg", color: primaryColor),
+        ),
         label: l10n.profile,
       ),
     ];
@@ -691,109 +618,225 @@ class _EntryPointState extends State<EntryPoint> {
   ) {
     return [
       BottomNavigationBarItem(
-        icon: Icon(
-          Icons.home_outlined,
-          color: Theme.of(context).iconTheme.color?.withOpacity(
-              Theme.of(context).brightness == Brightness.dark ? 0.3 : 1),
+        icon: Padding(
+          padding: const EdgeInsets.only(bottom: 4),
+          child: Icon(
+            Icons.home_outlined,
+            color: Theme.of(context).iconTheme.color?.withOpacity(
+                Theme.of(context).brightness == Brightness.dark ? 0.3 : 1),
+          ),
         ),
-        activeIcon: const Icon(Icons.home, color: primaryColor),
+        activeIcon: const Padding(
+          padding: EdgeInsets.only(bottom: 4),
+          child: Icon(Icons.home, color: primaryColor),
+        ),
         label: l10n.home,
       ),
       BottomNavigationBarItem(
-        icon: SizedBox(
-          width: 24,
-          height: 24,
-          child: Stack(
-            clipBehavior: Clip.none,
-            children: [
-              svgIcon("assets/icons/Chat.svg"),
-              if (_unreadMessagesCount > 0)
-                Positioned(
-                  right: -6,
-                  top: -6,
-                  child: Container(
-                    padding: _unreadMessagesCount > 9 
-                        ? const EdgeInsets.symmetric(horizontal: 4, vertical: 2)
-                        : const EdgeInsets.all(4),
-                    decoration: const BoxDecoration(
-                      color: Colors.red,
-                      shape: BoxShape.circle,
-                    ),
-                    constraints: const BoxConstraints(
-                      minWidth: 18,
-                      minHeight: 18,
-                    ),
-                    child: Center(
-                      child: Text(
-                        _unreadMessagesCount > 99 ? '99+' : '$_unreadMessagesCount',
-                        style: const TextStyle(
-                          color: Colors.white,
-                          fontSize: 10,
-                          fontWeight: FontWeight.bold,
-                        ),
-                        textAlign: TextAlign.center,
-                      ),
-                    ),
-                  ),
-                ),
-            ],
+        icon: Padding(
+          padding: const EdgeInsets.only(bottom: 4),
+          child: Icon(
+            Icons.event_note_outlined,
+            color: Theme.of(context).iconTheme.color?.withOpacity(
+                Theme.of(context).brightness == Brightness.dark ? 0.3 : 1),
           ),
         ),
-        activeIcon: SizedBox(
-          width: 24,
-          height: 24,
-          child: Stack(
-            clipBehavior: Clip.none,
-            children: [
-              svgIcon("assets/icons/Chat.svg", color: primaryColor),
-              if (_unreadMessagesCount > 0)
-                Positioned(
-                  right: -6,
-                  top: -6,
-                  child: Container(
-                    padding: _unreadMessagesCount > 9 
-                        ? const EdgeInsets.symmetric(horizontal: 4, vertical: 2)
-                        : const EdgeInsets.all(4),
-                    decoration: const BoxDecoration(
-                      color: Colors.red,
-                      shape: BoxShape.circle,
-                    ),
-                    constraints: const BoxConstraints(
-                      minWidth: 18,
-                      minHeight: 18,
-                    ),
-                    child: Center(
-                      child: Text(
-                        _unreadMessagesCount > 99 ? '99+' : '$_unreadMessagesCount',
-                        style: const TextStyle(
-                          color: Colors.white,
-                          fontSize: 10,
-                          fontWeight: FontWeight.bold,
-                        ),
-                        textAlign: TextAlign.center,
-                      ),
-                    ),
-                  ),
-                ),
-            ],
-          ),
+        activeIcon: const Padding(
+          padding: EdgeInsets.only(bottom: 4),
+          child: Icon(Icons.event_note, color: primaryColor),
         ),
-        label: l10n.messages,
-      ),
-      const BottomNavigationBarItem(
-        icon: SizedBox(width: 24, height: 24),
-        label: '',
+        label: l10n.myBookings,
       ),
       BottomNavigationBarItem(
-        icon: svgIcon("assets/icons/Discount.svg"),
-        activeIcon: svgIcon("assets/icons/Discount.svg", color: primaryColor),
+        icon: Padding(
+          padding: const EdgeInsets.only(bottom: 4),
+          child: svgIcon("assets/icons/Discount.svg"),
+        ),
+        activeIcon: Padding(
+          padding: const EdgeInsets.only(bottom: 4),
+          child: svgIcon("assets/icons/Discount.svg", color: primaryColor),
+        ),
         label: l10n.offers,
       ),
       BottomNavigationBarItem(
-        icon: svgIcon("assets/icons/Profile.svg"),
-        activeIcon: svgIcon("assets/icons/Profile.svg", color: primaryColor),
+        icon: Padding(
+          padding: const EdgeInsets.only(bottom: 4),
+          child: svgIcon("assets/icons/Profile.svg"),
+        ),
+        activeIcon: Padding(
+          padding: const EdgeInsets.only(bottom: 4),
+          child: svgIcon("assets/icons/Profile.svg", color: primaryColor),
+        ),
         label: l10n.profile,
       ),
     ];
+  }
+
+  List<Widget> _buildIndividualShadcnItems(
+    AppLocalizations l10n,
+    SvgPicture Function(String, {Color? color}) svgIcon,
+  ) {
+    return [
+      _shadcnNavItem(
+        index: 0,
+        icon: Padding(
+          padding: const EdgeInsets.only(bottom: 2),
+          child: Icon(
+            Icons.home_sharp,
+            color: Theme.of(context).brightness == Brightness.dark
+                ? Colors.grey.shade400
+                : Colors.grey.shade600,
+          ),
+        ),
+        activeIcon: const Padding(
+          padding: EdgeInsets.only(bottom: 2),
+          child: Icon(Icons.home_rounded, color: primaryColor),
+        ),
+        label: l10n.home,
+      ),
+      _shadcnNavItem(
+        index: 1,
+        icon: Padding(
+          padding: const EdgeInsets.only(bottom: 2),
+          child: svgIcon("assets/icons/Search.svg"),
+        ),
+        activeIcon: Padding(
+          padding: const EdgeInsets.only(bottom: 2),
+          child: svgIcon("assets/icons/Search.svg", color: primaryColor),
+        ),
+        label: l10n.search,
+      ),
+      _shadcnNavItem(
+        index: 2,
+        icon: Padding(
+          padding: const EdgeInsets.only(bottom: 2),
+          child: Icon(
+            Icons.calendar_today_outlined,
+            color: Theme.of(context).brightness == Brightness.dark
+                ? Colors.grey.shade400
+                : Colors.grey.shade600,
+          ),
+        ),
+        activeIcon: const Padding(
+          padding: EdgeInsets.only(bottom: 2),
+          child: Icon(Icons.calendar_today_outlined, color: primaryColor),
+        ),
+        label: l10n.myBookings,
+      ),
+      _shadcnNavItem(
+        index: 3,
+        icon: Padding(
+          padding: const EdgeInsets.only(bottom: 2),
+          child: svgIcon("assets/icons/Profile.svg"),
+        ),
+        activeIcon: Padding(
+          padding: const EdgeInsets.only(bottom: 2),
+          child: svgIcon("assets/icons/Profile.svg", color: primaryColor),
+        ),
+        label: l10n.profile,
+      ),
+    ];
+  }
+
+  List<Widget> _buildBusinessShadcnItems(
+    AppLocalizations l10n,
+    SvgPicture Function(String, {Color? color}) svgIcon,
+  ) {
+    return [
+      _shadcnNavItem(
+        index: 0,
+        icon: Padding(
+          padding: const EdgeInsets.only(bottom: 2),
+          child: Icon(
+            Icons.home_sharp,
+            color: Theme.of(context).brightness == Brightness.dark
+              ? Colors.grey.shade400
+              : Colors.grey.shade600,
+          ),
+        ),
+        activeIcon: const Padding(
+          padding: EdgeInsets.only(bottom: 2),
+          child: Icon(Icons.home_rounded, color: primaryColor),
+        ),
+        label: l10n.home,
+      ),
+      _shadcnNavItem(
+        index: 1,
+        icon: Padding(
+          padding: const EdgeInsets.only(bottom: 2),
+          child: Icon(
+            Icons.event_note_outlined,
+            color: Theme.of(context).brightness == Brightness.dark
+              ? Colors.grey.shade400
+              : Colors.grey.shade600,
+          ),
+        ),
+        activeIcon: const Padding(
+          padding: EdgeInsets.only(bottom: 2),
+          child: Icon(Icons.event_note, color: primaryColor),
+        ),
+        label: l10n.myBookings,
+      ),
+      _shadcnNavItem(
+        index: 2,
+        icon: Padding(
+          padding: const EdgeInsets.only(bottom: 2),
+          child: svgIcon("assets/icons/Discount.svg"),
+        ),
+        activeIcon: Padding(
+          padding: const EdgeInsets.only(bottom: 2),
+          child: svgIcon("assets/icons/Discount.svg", color: primaryColor),
+        ),
+        label: l10n.offers,
+      ),
+      _shadcnNavItem(
+        index: 3,
+        icon: Padding(
+          padding: const EdgeInsets.only(bottom: 2),
+          child: svgIcon("assets/icons/Profile.svg"),
+        ),
+        activeIcon: Padding(
+          padding: const EdgeInsets.only(bottom: 2),
+          child: svgIcon("assets/icons/Profile.svg", color: primaryColor),
+        ),
+        label: l10n.profile,
+      ),
+    ];
+  }
+
+  Widget _shadcnNavItem({
+    required int index,
+    required Widget icon,
+    required Widget activeIcon,
+    required String label,
+  }) {
+    final bool active = _currentIndex == index;
+    final isDarkLocal = Theme.of(context).brightness == Brightness.dark;
+    final grayInactive = isDarkLocal ? Colors.grey.shade400 : Colors.grey.shade600;
+    final textColor = active ? primaryColor : grayInactive;
+
+    return Expanded(
+      child: InkWell(
+        onTap: () {
+          if (index != _currentIndex) setState(() => _currentIndex = index);
+        },
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            const SizedBox(height: 2),
+            active ? activeIcon : icon,
+            const SizedBox(height: 2),
+            Text(
+              label,
+              style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                    fontSize: 12,
+                    fontWeight: FontWeight.w500,
+                    color: textColor,
+                  ),
+            ),
+          ],
+        ),
+      ),
+    );
   }
 }

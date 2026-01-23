@@ -21,14 +21,26 @@ class ConversationsScreen extends StatefulWidget {
 }
 
 class _ConversationsScreenState extends State<ConversationsScreen> {
-  final FirebaseFirestore _firestore = FirebaseFirestore.instance;
-  final String? _currentUserId = FirebaseAuth.instance.currentUser?.uid;
+  FirebaseFirestore? _firestore;
+  String? _currentUserId;
   final Map<String, String> _translatedMessages = {};
   final Map<String, String> _messageSourceLang = {};
   List<dynamic>? _lastChats;
   String? _lastLocale;
   String _filterType = 'all'; // 'all' or 'unread'
   final Map<String, double> _swipeOffsets = {}; // Track swipe offsets for each chat
+
+  @override
+  void initState() {
+    super.initState();
+    try {
+      _firestore = FirebaseFirestore.instance;
+      _currentUserId = FirebaseAuth.instance.currentUser?.uid;
+    } catch (e) {
+      // Firebase not initialized - backend disabled
+      print('Firebase not available: $e');
+    }
+  }
 
   void _preloadChatImages(List<dynamic> chats) {
     // Preload all chat images in parallel
@@ -53,13 +65,13 @@ class _ConversationsScreenState extends State<ConversationsScreen> {
   }
 
   Stream<QuerySnapshot> _getChatsStream() {
-    if (_currentUserId == null) {
+    if (_currentUserId == null || _firestore == null) {
       return const Stream.empty();
     }
 
     if (AccountTypeManager.isBusiness()) {
       // Business user - get chats where they are the business owner
-      return _firestore
+      return _firestore!
           .collection('chats')
           .where('businessOwnerId', isEqualTo: _currentUserId)
           .where('isActive', isEqualTo: true)
@@ -67,7 +79,7 @@ class _ConversationsScreenState extends State<ConversationsScreen> {
           .snapshots();
     } else {
       // Individual user - get chats where they are the user
-      return _firestore
+      return _firestore!
           .collection('chats')
           .where('userId', isEqualTo: _currentUserId)
           .where('isActive', isEqualTo: true)
@@ -77,13 +89,13 @@ class _ConversationsScreenState extends State<ConversationsScreen> {
   }
 
   Stream<QuerySnapshot> _getHiddenChatsStream() {
-    if (_currentUserId == null) {
+    if (_currentUserId == null || _firestore == null) {
       return const Stream.empty();
     }
 
     if (AccountTypeManager.isBusiness()) {
       // Business user - get hidden chats where they are the business owner
-      return _firestore
+      return _firestore!
           .collection('chats')
           .where('businessOwnerId', isEqualTo: _currentUserId)
           .where('isActive', isEqualTo: true)
@@ -92,7 +104,7 @@ class _ConversationsScreenState extends State<ConversationsScreen> {
           .snapshots();
     } else {
       // Individual user - get hidden chats where they are the user
-      return _firestore
+      return _firestore!
           .collection('chats')
           .where('userId', isEqualTo: _currentUserId)
           .where('isActive', isEqualTo: true)
@@ -435,8 +447,10 @@ class _ConversationsScreenState extends State<ConversationsScreen> {
       return;
     }
     
+    if (_firestore == null) return;
+    
     final field = isBusiness ? 'unreadByBusiness' : 'unreadByUser';
-    _firestore.collection('chats').doc(chatId).update({
+    _firestore!.collection('chats').doc(chatId).update({
       [field]: FieldValue.increment(1),
     });
   }
@@ -449,8 +463,10 @@ class _ConversationsScreenState extends State<ConversationsScreen> {
       return;
     }
     
+    if (_firestore == null) return;
+    
     // Mark as hidden instead of inactive (so we can show in hidden section)
-    _firestore.collection('chats').doc(chatId).update({
+    _firestore!.collection('chats').doc(chatId).update({
       'isHidden': true,
       'hiddenAt': FieldValue.serverTimestamp(),
     });
@@ -464,7 +480,9 @@ class _ConversationsScreenState extends State<ConversationsScreen> {
       return;
     }
     
-    _firestore.collection('chats').doc(chatId).update({
+    if (_firestore == null) return;
+    
+    _firestore!.collection('chats').doc(chatId).update({
       'isActive': false,
     });
   }
@@ -477,7 +495,9 @@ class _ConversationsScreenState extends State<ConversationsScreen> {
       return;
     }
     
-    _firestore.collection('chats').doc(chatId).update({
+    if (_firestore == null) return;
+    
+    _firestore!.collection('chats').doc(chatId).update({
       'isHidden': false,
     });
   }

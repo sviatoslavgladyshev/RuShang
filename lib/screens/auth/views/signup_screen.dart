@@ -1285,7 +1285,12 @@ class _SignUpScreenState extends State<SignUpScreen> {
                                     print('📱 Rendering verification screen (step 2)');
                                     print('   - isEmail: $_isEmailAuth');
                                     print('   - contactInfo: ${_isEmailAuth ? (_email ?? '') : (_fullPhoneNumber ?? '')}');
-                                    print('   - verificationId: ${_verificationId != null ? "set (${_verificationId!.substring(0, 20)}...)" : "null"}');
+                                    final verIdPreview = _verificationId != null
+                                      ? (_verificationId!.length > 20
+                                        ? '${_verificationId!.substring(0, 20)}...'
+                                        : _verificationId!)
+                                      : 'null';
+                                    print('   - verificationId: ${_verificationId != null ? "set ($verIdPreview)" : "null"}');
                                     return const SizedBox.shrink();
                                   },
                                 ),

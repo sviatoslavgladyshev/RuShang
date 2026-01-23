@@ -29,13 +29,6 @@ class ConnectionRequestCard extends StatelessWidget {
           color: isDark ? Colors.grey[700]! : Colors.grey.shade300,
           width: 1.0,
         ),
-        boxShadow: [
-          BoxShadow(
-            color: Colors.black.withOpacity(0.05),
-            blurRadius: 4,
-            offset: const Offset(0, 2),
-          ),
-        ],
       ),
       clipBehavior: Clip.antiAlias,
       child: Padding(

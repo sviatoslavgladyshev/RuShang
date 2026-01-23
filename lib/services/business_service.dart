@@ -170,6 +170,13 @@ class BusinessService {
     String? phone,
     String? website,
     String? image,
+    String? targetAudience,
+    String? telegram,
+    String? wechat,
+    String? whatsapp,
+    String? instagram,
+    List<String>? companyPhotos,
+    String? availability,
   }) async {
     try {
       final body = <String, dynamic>{};
@@ -179,6 +186,13 @@ class BusinessService {
       if (phone != null) body['phone'] = phone;
       if (website != null) body['website'] = website;
       if (image != null) body['image'] = image;
+      if (targetAudience != null) body['targetAudience'] = targetAudience;
+      if (telegram != null) body['telegram'] = telegram;
+      if (wechat != null) body['wechat'] = wechat;
+      if (whatsapp != null) body['whatsapp'] = whatsapp;
+      if (instagram != null) body['instagram'] = instagram;
+      if (companyPhotos != null) body['companyPhotos'] = companyPhotos;
+      if (availability != null) body['availability'] = availability;
 
       final response = await ApiService.put('/businesses/$businessId', body: body);
       return response;

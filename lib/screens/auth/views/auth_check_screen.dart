@@ -5,6 +5,7 @@ import 'package:shop/components/custom_loader.dart';
 import 'package:shop/route/route_constants.dart';
 import 'package:shop/services/user_service.dart';
 import 'package:shop/utils/account_type_manager.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 class AuthCheckScreen extends StatefulWidget {
   const AuthCheckScreen({super.key});
@@ -19,8 +20,26 @@ class _AuthCheckScreenState extends State<AuthCheckScreen> {
   @override
   void initState() {
     super.initState();
-    _setupAuthListener();
-    _checkAuthStatus();
+    // Check if onboarding has been completed
+    _checkOnboardingStatus();
+  }
+
+  Future<void> _checkOnboardingStatus() async {
+    final prefs = await SharedPreferences.getInstance();
+    final appOnboardingCompleted = prefs.getBool('app_onboarding_completed') ?? false;
+
+    // TEMPORARILY FORCE SHOW ONBOARDING FOR DESIGN WORK
+    // if (!appOnboardingCompleted) {
+      // App onboarding not completed, show app onboarding first
+      if (mounted) {
+        Navigator.pushReplacementNamed(context, appOnboardingScreenRoute);
+      }
+    // } else {
+    //   // App onboarding completed, skip auth and go directly to main app
+    //   if (mounted) {
+    //     Navigator.pushReplacementNamed(context, entryPointScreenRoute);
+    //   }
+    // }
   }
 
   @override
@@ -143,14 +162,13 @@ class _AuthCheckScreenState extends State<AuthCheckScreen> {
       }
       
       // User is authenticated in Firebase Auth and exists in Firestore, navigate to dashboard
-      // TEST: Navigate directly to business publish screen
       if (mounted) {
-      Navigator.pushReplacementNamed(context, businessPublishScreenRoute);
+        Navigator.pushReplacementNamed(context, entryPointScreenRoute);
       }
     } else {
-      // TEST: Navigate directly to business publish screen even if not authenticated
+      // User is not authenticated, navigate to onboarding
       if (mounted) {
-      Navigator.pushReplacementNamed(context, businessPublishScreenRoute);
+        Navigator.pushReplacementNamed(context, onbordingScreenRoute);
       }
     }
   }

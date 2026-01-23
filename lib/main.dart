@@ -84,9 +84,10 @@ class _MyAppState extends State<MyApp> {
   }
 
   Future<void> _updateLanguageInFirestore(String languageCode) async {
-    try {
-      await UserService.updateUserLanguage(languageCode);
-    } catch (_) {}
+    // TODO: Firestore disabled for development
+    // try {
+    //   await UserService.updateUserLanguage(languageCode);
+    // } catch (_) {}
   }
 
   Locale _getDeviceLocale() {
@@ -160,7 +161,7 @@ class _MyAppState extends State<MyApp> {
         darkTheme: AppTheme.darkTheme(context, locale: _locale),
         themeMode: _themeMode,
         onGenerateRoute: router.generateRoute,
-        initialRoute: authCheckScreenRoute,
+        initialRoute: businessSetupTutorialScreenRoute, // TEMP: Direct to business form onboarding for design work
         localizationsDelegates: AppLocalizations.localizationsDelegates,
         supportedLocales: AppLocalizations.supportedLocales,
         locale: _locale,

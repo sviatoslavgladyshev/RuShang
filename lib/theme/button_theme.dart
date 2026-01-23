@@ -5,7 +5,7 @@ import '../constants.dart';
 ElevatedButtonThemeData elevatedButtonThemeData = ElevatedButtonThemeData(
   style: ElevatedButton.styleFrom(
     padding: const EdgeInsets.all(defaultPadding),
-    backgroundColor: primaryColor,
+    backgroundColor: successColor,
     foregroundColor: Colors.white,
     minimumSize: const Size(double.infinity, 32),
     shape: const RoundedRectangleBorder(
@@ -29,5 +29,5 @@ OutlinedButtonThemeData outlinedButtonTheme(
 }
 
 final textButtonThemeData = TextButtonThemeData(
-  style: TextButton.styleFrom(foregroundColor: primaryColor),
+  style: TextButton.styleFrom(foregroundColor: successColor),
 );

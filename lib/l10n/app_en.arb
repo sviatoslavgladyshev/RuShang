@@ -199,6 +199,10 @@
   "@selectCategory": {
     "description": "Title for category selection dialog"
   },
+  "select": "Select",
+  "@select": {
+    "description": "Generic select label"
+  },
   "allCategories": "All categories",
   "allLocations": "All locations",
   "sortBy": "Sort by",
@@ -212,20 +216,33 @@
   "businessPublishedSuccessfully": "Business published successfully!",
   "publishBusiness": "Publish Business",
   "businessInformation": "Business Information",
-  "businessNameLabel": "Business Name *",
+  "businessNameLabel": "Business Name",
   "enterBusinessNameHint": "Enter your business name",
   "pleaseEnterBusinessName": "Please enter business name",
   "pleaseSelectCategory": "Please select a category",
-  "descriptionLabel": "Description *",
+  "pleaseSelectTargetAudience": "Please select your target audience",
+  "descriptionLabel": "Description",
   "describeBusinessHint": "Describe your business or services",
   "pleaseEnterDescription": "Please enter description",
   "contactInformation": "Contact Information",
-  "addressLabel": "Address *",
+  "addressLabel": "Address",
   "enterAddressHint": "Enter your business address",
   "pleaseEnterAddress": "Please enter address",
-  "phoneLabel": "Phone *",
+  "phoneLabel": "Phone",
   "pleaseEnterPhone": "Please enter phone",
-  "websiteLabel": "Website (optional)",
+  "websiteLabel": "Website",
+  "stepBusinessDetailsDescription": "Tell us about your business and who you serve",
+  "stepLogoDescription": "Add visual identity with your logo and photos",
+  "stepContactDescription": "Share how customers can reach you",
+  "stepAvailabilityDescription": "Set your business hours and availability",
+  "hintBusinessName": "Enter your business name",
+  "hintBusinessDescription": "Describe your business",
+  "hintTargetAudience": "Select your target audience",
+  "hintWebsite": "https://example.com",
+  "hintTelegram": "@username or https://t.me/username",
+  "hintWeChat": "WeChat ID or phone number",
+  "hintWhatsApp": "+1234567890",
+  "hintInstagram": "@username or profile URL",
   "imageLabel": "Image",
   "imageUrlLabel": "Image URL (optional)",
   "publishProductService": "Publish Product/Service",
@@ -280,6 +297,62 @@
   "completeBusinessSetup": "Setup Business",
   "@completeBusinessSetup": {
     "description": "Button text to complete business setup from profile"
+  },
+  "businessSetupDescription": "Complete your business profile to start connecting with customers and growing your business.",
+  "@businessSetupDescription": {
+    "description": "Description text shown above the business setup form"
+  },
+  "targetAudience": "Target Audience",
+  "@targetAudience": {
+    "description": "Label for target audience selection (B2C, B2B, Both)"
+  },
+  "b2c": "Business to Consumer (B2C)",
+  "@b2c": {
+    "description": "Business to Consumer option"
+  },
+  "b2b": "Business to Business (B2B)",
+  "@b2b": {
+    "description": "Business to Business option"
+  },
+  "both": "Both (B2C and B2B)",
+  "@both": {
+    "description": "Both B2C and B2B option"
+  },
+  "telegram": "Telegram",
+  "@telegram": {
+    "description": "Telegram username field label"
+  },
+  "wechat": "WeChat",
+  "@wechat": {
+    "description": "WeChat field label"
+  },
+  "companyPhotos": "Company Photos",
+  "@companyPhotos": {
+    "description": "Company photos field label"
+  },
+  "addCompanyPhoto": "Add Company Photo",
+  "@addCompanyPhoto": {
+    "description": "Add company photo button label"
+  },
+  "availability": "Availability Times",
+  "@availability": {
+    "description": "Business availability times field label"
+  },
+  "step": "Step",
+  "@step": {
+    "description": "Step indicator text"
+  },
+  "next": "Next",
+  "@next": {
+    "description": "Next button text"
+  },
+  "previous": "Previous",
+  "@previous": {
+    "description": "Previous button text"
+  },
+  "prev": "Prev",
+  "@prev": {
+    "description": "Short previous button text"
   },
   "publish": "Publish",
   "noRecommendations": "No recommendations available",
@@ -444,6 +517,7 @@
   "failedToPickImage": "Unable to select image. Please try again.",
   "businessLogo": "Business Logo",
   "invalidImageFormat": "Please select a JPG or PNG file.",
+  "imageFormatHint": "JPG, PNG up to 10MB",
   "buyNow": "Buy Now",
   "unitPrice": "Unit price",
   "totalPrice": "Total price",
@@ -643,6 +717,16 @@
   "complementaryServices": "Complementary services",
   "sameIndustry": "Same industry",
   "similarScale": "Similar scale",
+  "partnerDetails": "Partner Details",
+  "whyRecommended": "Why Recommended",
+  "partnershipOpportunity": "Partnership Opportunity",
+  "considerCollaboration": "This business could be a great collaboration partner",
+  "connect": "Connect",
+  "similarTargetMarket": "Similar target market",
+  "geographicProximity": "Geographic proximity",
+  "successfulPastCollaborations": "Successful past collaborations",
+  "industryLeader": "Industry leader",
+  "growthPotential": "Growth potential",
   "youMightAlsoLike": "You Might Also Like",
   "basedOnYourHistory": "Based on your history",
   "similarBusinesses": "Similar Businesses",
@@ -869,6 +953,14 @@
   "@saturdayShort": {
     "description": "Short form of Saturday"
   },
+  "applyToAllSelectedDays": "Apply to all selected days",
+  "@applyToAllSelectedDays": {
+    "description": "Button text to apply chosen time to all selected days in availability modal"
+  },
+  "stepAdditionalDescription": "Additional details",
+  "@stepAdditionalDescription": {
+    "description": "Short description for the additional info step in the tutorial"
+  },
   "january": "January",
   "february": "February",
   "march": "March",
@@ -902,6 +994,21 @@
   "sunday": "Sunday",
   "startTime": "Start Time",
   "endTime": "End Time",
-  "ticketPrice": "Ticket Price"
+  "hour": "Hour",
+  "minute": "Minute",
+  "confirm": "Confirm",
+  "ticketPrice": "Ticket Price",
+  "chooseCategoryDescription": "Choose the category that best describes your business.",
+  "provideBusinessDetails": "Provide your business details.",
+  "uploadLogoDescription": "Upload a logo to make your business stand out.",
+  "tellUsAboutCustomers": "Tell us about your customers.",
+  "addContactInformation": "Add your contact information for customers to reach you.",
+  "completeBusinessProfile": "Add photos and set your availability to complete your business profile.",
+  "food": "Food",
+  "details": "Details",
+  "analytics": "Analytics",
+  "bookings": "Bookings",
+  "confirmed": "Confirmed",
+  "visitors": "Visitors"
 }
 

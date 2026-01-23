@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:firebase_auth/firebase_auth.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import 'package:shop/components/list_tile/divider_list_tile.dart';
 import 'package:shop/components/network_image_with_loader.dart';
 import 'package:shop/constants.dart';
@@ -31,6 +32,7 @@ class ProfileScreen extends StatefulWidget {
 class _ProfileScreenState extends State<ProfileScreen> {
   Map<String, dynamic>? _userData;
   bool _isLoading = true;
+  bool _tutorialCompleted = false;
   LocationData? _currentLocation;
   String? _translatedCity;
   String? _translatedCountry;
@@ -40,6 +42,18 @@ class _ProfileScreenState extends State<ProfileScreen> {
     super.initState();
     _loadUserData();
     _loadLocation();
+    _loadTutorialStatus();
+  }
+
+  Future<void> _loadTutorialStatus() async {
+    try {
+      final prefs = await SharedPreferences.getInstance();
+      setState(() {
+        _tutorialCompleted = prefs.getBool('tutorialCompleted') ?? false;
+      });
+    } catch (e) {
+      print('Error loading tutorial status: $e');
+    }
   }
 
   @override
@@ -303,8 +317,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
             },
           ),
           // Show "Complete Business Setup" button if tutorial is not completed
-          if (AccountTypeManager.isBusiness() && 
-              (_userData?['tutorialCompleted'] as bool? ?? false) == false) ...[
+          if (AccountTypeManager.isBusiness() && !_tutorialCompleted) ...[
             const SizedBox(height: defaultPadding / 2),
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: defaultPadding),
@@ -313,9 +326,10 @@ class _ProfileScreenState extends State<ProfileScreen> {
                 child: ElevatedButton.icon(
                   onPressed: () async {
                     final result = await Navigator.pushNamed(context, businessSetupTutorialScreenRoute);
-                    // Refresh user data after returning from tutorial
-                    if (result == true || mounted) {
+                    // Refresh tutorial status after returning from tutorial
+                    if (mounted) {
                       _refreshUserData();
+                      _loadTutorialStatus();
                     }
                   },
                   icon: const Icon(Icons.business_center),

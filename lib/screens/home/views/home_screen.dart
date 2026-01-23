@@ -55,7 +55,6 @@ class _HomeScreenState extends State<HomeScreen> {
         final results = await Future.wait([
           BusinessService.getBusinesses(limit: 10),
           AuthApiService.getStats(type: 'business'),
-          ServiceRequestService.getBusinessRequests(status: 'pending'),
           BusinessOfferService.getMyOffers(),
         ]);
         
@@ -67,8 +66,8 @@ class _HomeScreenState extends State<HomeScreen> {
         if (mounted) {
           setState(() {
             _businessStats = results[1] as Map<String, dynamic>?;
-            _businessRequests = results[2] as List<ServiceRequestModel>;
-            _myOffers = results[3] as List<BusinessOfferModel>;
+            _businessRequests = ServiceRequestService.getSampleRequests();
+            _myOffers = results[2] as List<BusinessOfferModel>;
             _partnershipSuggestions = partnershipSuggestions;
             _isLoading = false;
           });

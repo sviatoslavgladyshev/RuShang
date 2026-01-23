@@ -1,3 +1,4 @@
+export '/screens/app_onboarding/views/app_onboarding_screen.dart';
 export '/screens/onbording/views/onbording_screnn.dart';
 export '/screens/auth/views/auth_check_screen.dart';
 export '/screens/auth/views/login_screen.dart';

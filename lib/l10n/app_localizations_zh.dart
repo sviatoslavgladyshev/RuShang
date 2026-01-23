@@ -351,7 +351,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get step => '步骤';
 
   @override
-  String get stepOf => '共';
+  String get stepOf => '/';
 
   @override
   String get step1 => '基本信息';
@@ -474,6 +474,9 @@ class AppLocalizationsZh extends AppLocalizations {
   String get selectCategory => '选择类别';
 
   @override
+  String get select => '选择';
+
+  @override
   String get allLocations => '所有位置';
 
   @override
@@ -510,7 +513,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get businessInformation => '企业信息';
 
   @override
-  String get businessNameLabel => '企业名称 *';
+  String get businessNameLabel => '企业名称';
 
   @override
   String get enterBusinessNameHint => '请输入您的企业名称';
@@ -522,7 +525,10 @@ class AppLocalizationsZh extends AppLocalizations {
   String get pleaseSelectCategory => '请选择类别';
 
   @override
-  String get descriptionLabel => '描述 *';
+  String get pleaseSelectTargetAudience => '请选择您的目标受众';
+
+  @override
+  String get descriptionLabel => '描述';
 
   @override
   String get describeBusinessHint => '描述您的企业或服务';
@@ -534,7 +540,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get contactInformation => '联系信息';
 
   @override
-  String get addressLabel => '地址 *';
+  String get addressLabel => '地址';
 
   @override
   String get enterAddressHint => '请输入您的企业地址';
@@ -543,13 +549,49 @@ class AppLocalizationsZh extends AppLocalizations {
   String get pleaseEnterAddress => '请输入地址';
 
   @override
-  String get phoneLabel => '电话 *';
+  String get phoneLabel => '电话';
 
   @override
   String get pleaseEnterPhone => '请输入电话';
 
   @override
-  String get websiteLabel => '网站（可选）';
+  String get websiteLabel => '网站';
+
+  @override
+  String get stepBusinessDetailsDescription => '告诉我们您的业务和您服务的对象';
+
+  @override
+  String get stepLogoDescription => '添加您的标志和照片来展现视觉形象';
+
+  @override
+  String get stepContactDescription => '分享客户如何联系您';
+
+  @override
+  String get stepAvailabilityDescription => '设置您的营业时间和可用性';
+
+  @override
+  String get hintBusinessName => '输入您的企业名称';
+
+  @override
+  String get hintBusinessDescription => '描述您的业务';
+
+  @override
+  String get hintTargetAudience => '选择您的目标受众';
+
+  @override
+  String get hintWebsite => 'https://example.com';
+
+  @override
+  String get hintTelegram => '@用户名 或 https://t.me/用户名';
+
+  @override
+  String get hintWeChat => '微信号或电话号码';
+
+  @override
+  String get hintWhatsApp => '+1234567890';
+
+  @override
+  String get hintInstagram => '@用户名 或个人资料URL';
 
   @override
   String get imageLabel => '图片';
@@ -589,6 +631,42 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get completeBusinessSetup => '设置企业';
+
+  @override
+  String get businessSetupDescription => '完善您的企业资料，开始与客户建立联系并发展您的业务。';
+
+  @override
+  String get targetAudience => '目标受众';
+
+  @override
+  String get b2c => '企业对消费者 (B2C)';
+
+  @override
+  String get b2b => '企业对企业 (B2B)';
+
+  @override
+  String get both => '两者都有 (B2C 和 B2B)';
+
+  @override
+  String get telegram => 'Telegram';
+
+  @override
+  String get wechat => '微信';
+
+  @override
+  String get companyPhotos => '公司照片';
+
+  @override
+  String get addCompanyPhoto => '添加公司照片';
+
+  @override
+  String get availability => '营业时间';
+
+  @override
+  String get previous => '上一步';
+
+  @override
+  String get prev => 'Prev';
 
   @override
   String get publish => '发布';
@@ -945,6 +1023,9 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get invalidImageFormat => '请选择 JPG 或 PNG 文件。';
+
+  @override
+  String get imageFormatHint => 'JPG、PNG 最大 10MB';
 
   @override
   String get buyNow => '立即购买';
@@ -1409,12 +1490,6 @@ class AppLocalizationsZh extends AppLocalizations {
   String get terms => '条款';
 
   @override
-  String get offerTerms => '输入条款和条件...';
-
-  @override
-  String get proposedValue => '建议价值';
-
-  @override
   String get timeline => '时间线';
 
   @override
@@ -1437,6 +1512,12 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get businessId => '商家ID';
+
+  @override
+  String get offerTerms => '输入条款和条件...';
+
+  @override
+  String get proposedValue => '建议价值';
 
   @override
   String get trendingNow => '热门趋势';
@@ -1478,6 +1559,36 @@ class AppLocalizationsZh extends AppLocalizations {
   String get similarScale => '规模相似';
 
   @override
+  String get partnerDetails => '合作伙伴详情';
+
+  @override
+  String get whyRecommended => '推荐原因';
+
+  @override
+  String get partnershipOpportunity => '合作机会';
+
+  @override
+  String get considerCollaboration => '这家企业可能是很好的合作伙伴';
+
+  @override
+  String get connect => '联系';
+
+  @override
+  String get similarTargetMarket => '目标市场相似';
+
+  @override
+  String get geographicProximity => '地理位置接近';
+
+  @override
+  String get successfulPastCollaborations => '过往合作成功';
+
+  @override
+  String get industryLeader => '行业领先';
+
+  @override
+  String get growthPotential => '增长潜力';
+
+  @override
   String get youMightAlsoLike => '您可能还喜欢';
 
   @override
@@ -1505,16 +1616,16 @@ class AppLocalizationsZh extends AppLocalizations {
   String get quickActions => '快速操作';
 
   @override
-  String get serviceRequests => '服务请求';
-
-  @override
-  String get userNotFound => '未找到此电子邮件的账户。';
-
-  @override
   String get statistics => '指标';
 
   @override
   String get partnershipSuggestions => '可能的合作伙伴';
+
+  @override
+  String get serviceRequests => '服务请求';
+
+  @override
+  String get userNotFound => '未找到此电子邮件的账户。';
 
   @override
   String get wrongPassword => '密码不正确。';
@@ -1673,6 +1784,12 @@ class AppLocalizationsZh extends AppLocalizations {
   String get saturdayShort => '周六';
 
   @override
+  String get applyToAllSelectedDays => 'Apply to all selected days';
+
+  @override
+  String get stepAdditionalDescription => 'Additional details';
+
+  @override
   String get january => '一月';
 
   @override
@@ -1772,5 +1889,47 @@ class AppLocalizationsZh extends AppLocalizations {
   String get endTime => '结束时间';
 
   @override
+  String get hour => '小时';
+
+  @override
+  String get minute => '分钟';
+
+  @override
+  String get confirm => '确认';
+
+  @override
   String get ticketPrice => '票价';
+
+  @override
+  String get chooseCategoryDescription => '选择最能描述您业务的类别。';
+
+  @override
+  String get provideBusinessDetails => '提供您的业务详细信息。';
+
+  @override
+  String get uploadLogoDescription => '上传徽标使您的业务脱颖而出。';
+
+  @override
+  String get tellUsAboutCustomers => '告诉我们您的客户。';
+
+  @override
+  String get addContactInformation => '添加联系信息以便客户联系您。';
+
+  @override
+  String get completeBusinessProfile => '添加照片并设置营业时间以完成业务资料。';
+
+  @override
+  String get food => '食品';
+
+  @override
+  String get details => 'Details';
+
+  @override
+  String get bookings => 'Bookings';
+
+  @override
+  String get confirmed => 'Confirmed';
+
+  @override
+  String get visitors => 'Visitors';
 }

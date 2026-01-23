@@ -8,6 +8,7 @@ import 'package:shop/utils/business_storage.dart';
 import 'package:shop/services/business_service.dart';
 
 import '../../../constants.dart';
+import 'package:shop/components/shadcn_dropdown_field.dart';
 
 class BookmarkScreen extends StatefulWidget {
   const BookmarkScreen({super.key});
@@ -264,40 +265,15 @@ class _BookmarkScreenState extends State<BookmarkScreen> {
                 context,
                 AppLocalizations.of(context)!.category,
                 Icons.category,
-                DropdownButtonFormField<String>(
+                ShadcnDropdownField(
                   value: _selectedCategory,
-                  decoration: InputDecoration(
-                    filled: true,
-                    fillColor: Theme.of(context).cardColor,
-                    border: OutlineInputBorder(
-                      borderRadius: BorderRadius.circular(12),
-                      borderSide: BorderSide(
-                        color: Theme.of(context).dividerColor,
-                      ),
-                    ),
-                    enabledBorder: OutlineInputBorder(
-                      borderRadius: BorderRadius.circular(12),
-                      borderSide: BorderSide(
-                        color: Theme.of(context).dividerColor,
-                      ),
-                    ),
-                    focusedBorder: OutlineInputBorder(
-                      borderRadius: BorderRadius.circular(12),
-                      borderSide: const BorderSide(color: primaryColor, width: 2),
-                    ),
-                    contentPadding: const EdgeInsets.symmetric(
-                      horizontal: defaultPadding,
-                      vertical: defaultPadding,
-                    ),
-                  ),
-                  hint: Text(AppLocalizations.of(context)!.allCategories),
+                  hint: AppLocalizations.of(context)!.allCategories,
                   items: [
                     DropdownMenuItem<String>(
                       value: null,
                       child: Text(AppLocalizations.of(context)!.allCategories),
                     ),
-                    ..._availableCategories.map((category) =>
-                        DropdownMenuItem<String>(
+                    ..._availableCategories.map((category) => DropdownMenuItem<String>(
                           value: category,
                           child: Text(category),
                         )),
@@ -314,40 +290,15 @@ class _BookmarkScreenState extends State<BookmarkScreen> {
                 context,
                 AppLocalizations.of(context)!.location,
                 Icons.location_on,
-                DropdownButtonFormField<String>(
+                ShadcnDropdownField(
                   value: _selectedLocation,
-                  decoration: InputDecoration(
-                    filled: true,
-                    fillColor: Theme.of(context).cardColor,
-                    border: OutlineInputBorder(
-                      borderRadius: BorderRadius.circular(12),
-                      borderSide: BorderSide(
-                        color: Theme.of(context).dividerColor,
-                      ),
-                    ),
-                    enabledBorder: OutlineInputBorder(
-                      borderRadius: BorderRadius.circular(12),
-                      borderSide: BorderSide(
-                        color: Theme.of(context).dividerColor,
-                      ),
-                    ),
-                    focusedBorder: OutlineInputBorder(
-                      borderRadius: BorderRadius.circular(12),
-                      borderSide: const BorderSide(color: primaryColor, width: 2),
-                    ),
-                    contentPadding: const EdgeInsets.symmetric(
-                      horizontal: defaultPadding,
-                      vertical: defaultPadding,
-                    ),
-                  ),
-                  hint: Text(AppLocalizations.of(context)!.allLocations),
+                  hint: AppLocalizations.of(context)!.allLocations,
                   items: [
                     DropdownMenuItem<String>(
                       value: null,
                       child: Text(AppLocalizations.of(context)!.allLocations),
                     ),
-                    ..._availableLocations.map((location) =>
-                        DropdownMenuItem<String>(
+                    ..._availableLocations.map((location) => DropdownMenuItem<String>(
                           value: location,
                           child: Text(location),
                         )),
@@ -364,33 +315,9 @@ class _BookmarkScreenState extends State<BookmarkScreen> {
                 context,
                 AppLocalizations.of(context)!.sortBy,
                 Icons.sort,
-                DropdownButtonFormField<String>(
+                ShadcnDropdownField(
                   value: _sortBy,
-                  decoration: InputDecoration(
-                    filled: true,
-                    fillColor: Theme.of(context).cardColor,
-                    border: OutlineInputBorder(
-                      borderRadius: BorderRadius.circular(12),
-                      borderSide: BorderSide(
-                        color: Theme.of(context).dividerColor,
-                      ),
-                    ),
-                    enabledBorder: OutlineInputBorder(
-                      borderRadius: BorderRadius.circular(12),
-                      borderSide: BorderSide(
-                        color: Theme.of(context).dividerColor,
-                      ),
-                    ),
-                    focusedBorder: OutlineInputBorder(
-                      borderRadius: BorderRadius.circular(12),
-                      borderSide: const BorderSide(color: primaryColor, width: 2),
-                    ),
-                    contentPadding: const EdgeInsets.symmetric(
-                      horizontal: defaultPadding,
-                      vertical: defaultPadding,
-                    ),
-                  ),
-                  hint: Text(AppLocalizations.of(context)!.noSort),
+                  hint: AppLocalizations.of(context)!.noSort,
                   items: [
                     DropdownMenuItem<String>(
                       value: null,

@@ -4,6 +4,7 @@ import 'package:shop/l10n/app_localizations.dart';
 import 'package:shop/services/service_request_service.dart';
 import 'package:intl/intl.dart';
 import 'package:shop/utils/account_type_manager.dart';
+import 'package:shop/core/text_styles.dart';
 import 'booking_details_screen.dart';
 
 class BookingsScreen extends StatefulWidget {
@@ -13,15 +14,94 @@ class BookingsScreen extends StatefulWidget {
   State<BookingsScreen> createState() => _BookingsScreenState();
 }
 
+class _DateChip extends StatelessWidget {
+  const _DateChip({
+    required this.label,
+    required this.sublabel,
+    required this.isSelected,
+    required this.onTap,
+  });
+
+  final String label;
+  final String sublabel;
+  final bool isSelected;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    return GestureDetector(
+      onTap: onTap,
+      child: Container(
+        width: 64,
+        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+        decoration: BoxDecoration(
+          color: isSelected ? purpleColor : Theme.of(context).cardColor,
+          borderRadius: BorderRadius.circular(12),
+          border: Border.all(
+            color: isSelected ? purpleColor : Colors.grey[300]!,
+            width: 1,
+          ),
+        ),
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            Text(
+              label,
+              style: TextStyle(
+                color: isSelected ? Colors.white : Theme.of(context).textTheme.bodyLarge?.color,
+                fontWeight: FontWeight.w700,
+                fontSize: 12,
+              ),
+            ),
+            const SizedBox(height: 4),
+            Text(
+              sublabel,
+              textAlign: TextAlign.center,
+              style: TextStyle(
+                color: isSelected ? Colors.white70 : Colors.grey[600],
+                fontSize: 10,
+                fontWeight: FontWeight.w500,
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
 class _BookingsScreenState extends State<BookingsScreen> {
-  List<ServiceRequestModel> _requests = [];
+  List<ServiceRequestModel> _allRequests = [];
+  List<ServiceRequestModel> _visibleRequests = [];
+  List<ServiceRequestModel> _filteredBySearchDate = [];
   bool _isLoading = true;
   String? _selectedStatus;
+  DateTime? _selectedDate;
+  final TextEditingController _searchController = TextEditingController();
+
+  final List<String?> _statusOrder = [
+    null,
+    'pending',
+    'accepted',
+    'in_progress',
+    'completed',
+    'rejected',
+    'cancelled',
+  ];
 
   @override
   void initState() {
     super.initState();
+    final now = DateTime.now();
+    _selectedDate = DateTime(now.year, now.month, now.day);
+    _searchController.addListener(_filterRequests);
     _loadRequests();
+  }
+
+  @override
+  void dispose() {
+    _searchController.dispose();
+    super.dispose();
   }
 
   Future<void> _loadRequests() async {
@@ -40,9 +120,12 @@ class _BookingsScreenState extends State<BookingsScreen> {
 
       if (mounted) {
         setState(() {
-          _requests = requests;
+          _allRequests = requests.isNotEmpty
+              ? requests
+              : ServiceRequestService.getSampleRequests(status: _selectedStatus);
           _isLoading = false;
         });
+        _filterRequests();
       }
     } catch (e) {
       print('Error loading requests: $e');
@@ -95,6 +178,113 @@ class _BookingsScreenState extends State<BookingsScreen> {
     return locale.languageCode;
   }
 
+  void _filterRequests() {
+    final query = _searchController.text.trim().toLowerCase();
+
+    bool matchesStatus(ServiceRequestModel r) {
+      if (_selectedStatus == null) return true;
+      return r.status.value == _selectedStatus;
+    }
+
+    bool matchesDate(ServiceRequestModel r) {
+      if (_selectedDate == null) return true;
+
+      DateTime? dateToCheck;
+      // Prefer scheduledDate, fallback to preferredDate, then createdAt
+      dateToCheck = _parseDate(r.scheduledDate) ?? _parseDate(r.preferredDate) ?? r.createdAt;
+      if (dateToCheck == null) return false;
+      return dateToCheck.year == _selectedDate!.year &&
+          dateToCheck.month == _selectedDate!.month &&
+          dateToCheck.day == _selectedDate!.day;
+    }
+
+    setState(() {
+      _filteredBySearchDate = _allRequests.where((r) {
+        final matchesSearch = query.isEmpty ||
+            r.serviceName.toLowerCase().contains(query) ||
+            r.businessName.toLowerCase().contains(query) ||
+            r.userName.toLowerCase().contains(query) ||
+            (r.description?.toLowerCase().contains(query) ?? false);
+        return matchesSearch && matchesDate(r);
+      }).toList();
+
+      _visibleRequests = _filteredBySearchDate.where(matchesStatus).toList();
+    });
+  }
+
+  DateTime? _parseDate(String? value) {
+    if (value == null || value.isEmpty) return null;
+    try {
+      return DateTime.parse(value);
+    } catch (_) {
+      return null;
+    }
+  }
+
+  List<DateTime> _buildDateRange() {
+    final today = DateTime.now();
+    const pastDays = 7;
+    const futureDays = 14;
+
+    final List<DateTime> dates = [];
+    // Start with today
+    dates.add(DateTime(today.year, today.month, today.day));
+    // Add future days
+    for (int i = 1; i <= futureDays; i++) {
+      final d = today.add(Duration(days: i));
+      dates.add(DateTime(d.year, d.month, d.day));
+    }
+    // Add past days after, newest past first
+    for (int i = 1; i <= pastDays; i++) {
+      final d = today.subtract(Duration(days: i));
+      dates.add(DateTime(d.year, d.month, d.day));
+    }
+    return dates;
+  }
+
+  String _statusLabel(BuildContext context, String? value) {
+    final l10n = AppLocalizations.of(context)!;
+    switch (value) {
+      case 'pending':
+        return l10n.pending;
+      case 'accepted':
+        return l10n.accepted;
+      case 'in_progress':
+        return l10n.inProgress;
+      case 'completed':
+        return l10n.completed;
+      case 'rejected':
+        return l10n.rejected;
+      case 'cancelled':
+        return l10n.cancelled;
+      default:
+        return l10n.all;
+    }
+  }
+
+  int _statusCount(String? value) {
+    if (_filteredBySearchDate.isEmpty) return 0;
+    if (value == null) return _filteredBySearchDate.length;
+    return _filteredBySearchDate.where((r) => r.status.value == value).length;
+  }
+
+  Future<void> _openCalendarPicker(BuildContext context) async {
+    final picked = await showDatePicker(
+      context: context,
+      initialDate: _selectedDate ?? DateTime.now(),
+      firstDate: DateTime.now().subtract(const Duration(days: 365)),
+      lastDate: DateTime.now().add(const Duration(days: 365)),
+    );
+
+    if (picked != null) {
+      setState(() {
+        _selectedDate = DateTime(picked.year, picked.month, picked.day);
+      });
+      _filterRequests();
+    }
+  }
+
+
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
@@ -104,36 +294,182 @@ class _BookingsScreenState extends State<BookingsScreen> {
     return Scaffold(
       body: CustomScrollView(
         slivers: [
-          SliverAppBar(
-            floating: true,
-            pinned: false,
-            title: Text(l10n.myBookings),
-            actions: [
-              PopupMenuButton<String>(
-                icon: const Icon(Icons.filter_list),
-                onSelected: (value) {
-                  setState(() {
-                    _selectedStatus = value == 'all' ? null : value;
-                  });
-                  _loadRequests();
-                },
-                itemBuilder: (context) => [
-                  PopupMenuItem(value: 'all', child: Text(l10n.all)),
-                  PopupMenuItem(value: 'pending', child: Text(l10n.pending)),
-                  PopupMenuItem(value: 'accepted', child: Text(l10n.accepted)),
-                  PopupMenuItem(value: 'in_progress', child: Text(l10n.inProgress)),
-                  PopupMenuItem(value: 'completed', child: Text(l10n.completed)),
-                  PopupMenuItem(value: 'rejected', child: Text(l10n.rejected)),
-                  PopupMenuItem(value: 'cancelled', child: Text(l10n.cancelled)),
-                ],
-              ),
-            ],
+          // Header using SectionTitle with localized "Bookings" and calendar picker
+          SliverToBoxAdapter(
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                const SizedBox(height: defaultPadding),
+                SectionTitle(
+                  title: l10n.bookings,
+                  action: TextButton.icon(
+                    onPressed: () => _openCalendarPicker(context),
+                    icon: const Icon(Icons.calendar_month_outlined, size: 18),
+                    label: Text(l10n.selectDate),
+                    style: TextButton.styleFrom(
+                      foregroundColor: primaryColor,
+                      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+                      minimumSize: const Size(0, 0),
+                      tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                    ),
+                  ),
+                ),
+                const SizedBox(height: defaultPadding / 2),
+                Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: defaultPadding),
+                  child: Container
+                  (
+                    height: 40,
+                    decoration: BoxDecoration(
+                      color: Theme.of(context).scaffoldBackgroundColor,
+                      borderRadius: BorderRadius.circular(defaultBorderRadious),
+                      border: Border.all(
+                        color: Colors.grey[300]!,
+                        width: 1,
+                      ),
+                      boxShadow: [
+                        BoxShadow(
+                          color: Colors.black.withOpacity(0.05),
+                          blurRadius: 4,
+                          offset: const Offset(0, 2),
+                        ),
+                      ],
+                    ),
+                    child: TextField(
+                      controller: _searchController,
+                      style: const TextStyle(fontSize: 14),
+                      decoration: InputDecoration(
+                        hintText: l10n.search,
+                        prefixIcon: const Icon(Icons.search, size: 20),
+                        suffixIcon: _searchController.text.isNotEmpty
+                            ? IconButton(
+                                icon: const Icon(Icons.clear, size: 20),
+                                onPressed: () {
+                                  _searchController.clear();
+                                  _filterRequests();
+                                },
+                              )
+                            : null,
+                        border: InputBorder.none,
+                        contentPadding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+                        isDense: true,
+                      ),
+                    ),
+                  ),
+                ),
+                SizedBox(height: defaultPadding),
+                // Date carousel (first item is today)
+                SizedBox(
+                  height: 54,
+                  child: ListView.separated(
+                    padding: const EdgeInsets.symmetric(horizontal: defaultPadding),
+                    scrollDirection: Axis.horizontal,
+                    itemCount: _buildDateRange().length,
+                    separatorBuilder: (_, __) => const SizedBox(width: 8),
+                    itemBuilder: (context, index) {
+                      final date = _buildDateRange()[index];
+                      final isSelected = _selectedDate != null &&
+                          _selectedDate!.year == date.year &&
+                          _selectedDate!.month == date.month &&
+                          _selectedDate!.day == date.day;
+                      final dayLabel = DateFormat('E', localeStr).format(date);
+                      final dateLabel = DateFormat('d MMM', localeStr).format(date);
+
+                      return _DateChip(
+                        label: dayLabel,
+                        sublabel: dateLabel,
+                        isSelected: isSelected,
+                        onTap: () {
+                          setState(() {
+                            if (isSelected) {
+                              _selectedDate = null;
+                            } else {
+                              _selectedDate = date;
+                            }
+                          });
+                          _filterRequests();
+                        },
+                      );
+                    },
+                  ),
+                ),
+                SizedBox(height: defaultPadding),
+                // Status carousel
+                SizedBox(
+                  height: 32,
+                  child: ListView.separated(
+                    padding: const EdgeInsets.symmetric(horizontal: defaultPadding),
+                    scrollDirection: Axis.horizontal,
+                    itemBuilder: (context, index) {
+                      final value = _statusOrder[index];
+                      final isSelected = _selectedStatus == value;
+                      return GestureDetector(
+                        onTap: () {
+                          setState(() {
+                            _selectedStatus = value;
+                          });
+                          _filterRequests();
+                        },
+                        child: Container(
+                          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+                          decoration: BoxDecoration(
+                            color: isSelected ? primaryColor : Theme.of(context).cardColor,
+                            borderRadius: BorderRadius.circular(16),
+                            border: Border.all(
+                              color: isSelected ? primaryColor : Colors.grey[300]!,
+                              width: 1,
+                            ),
+                          ),
+                          child: Row(
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              Text(
+                                _statusLabel(context, value),
+                                style: TextStyle(
+                                  color: isSelected
+                                      ? Colors.white
+                                      : Theme.of(context).textTheme.bodyLarge?.color,
+                                  fontWeight: isSelected ? FontWeight.bold : FontWeight.normal,
+                                  fontSize: 12,
+                                ),
+                              ),
+                              const SizedBox(width: 6),
+                              Container(
+                                padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 1),
+                                decoration: BoxDecoration(
+                                  color: isSelected
+                                      ? Colors.white.withOpacity(0.3)
+                                      : primaryColor.withOpacity(0.1),
+                                  borderRadius: BorderRadius.circular(10),
+                                ),
+                                child: Text(
+                                  _statusCount(value).toString(),
+                                  style: TextStyle(
+                                    color: isSelected ? Colors.white : primaryColor,
+                                    fontSize: 10,
+                                    fontWeight: FontWeight.bold,
+                                  ),
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                      );
+                    },
+                    separatorBuilder: (_, __) => const SizedBox(width: defaultPadding / 2),
+                    itemCount: _statusOrder.length,
+                  ),
+                ),
+                const SizedBox(height: defaultPadding / 2),
+              ],
+            ),
           ),
+
           if (_isLoading)
             const SliverFillRemaining(
               child: Center(child: CircularProgressIndicator()),
             )
-          else if (_requests.isEmpty)
+          else if (_visibleRequests.isEmpty)
             SliverFillRemaining(
               child: Center(
                 child: Column(
@@ -161,8 +497,16 @@ class _BookingsScreenState extends State<BookingsScreen> {
               sliver: SliverList(
                 delegate: SliverChildBuilderDelegate(
                   (context, index) {
-                    final request = _requests[index];
+                    final request = _visibleRequests[index];
                     return Card(
+                      color: Colors.white,
+                      surfaceTintColor: Colors.white,
+                      elevation: 1,
+                      shadowColor: Colors.black.withOpacity(0.05),
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(12),
+                        side: BorderSide(color: Colors.grey[200]!),
+                      ),
                       margin: const EdgeInsets.only(bottom: defaultPadding),
                       child: InkWell(
                         onTap: () {
@@ -258,7 +602,7 @@ class _BookingsScreenState extends State<BookingsScreen> {
                       ),
                     );
                   },
-                  childCount: _requests.length,
+                  childCount: _visibleRequests.length,
                 ),
               ),
             ),

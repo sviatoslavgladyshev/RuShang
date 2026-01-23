@@ -8,11 +8,11 @@ import 'package:shop/models/product_model.dart';
 import 'package:shop/core/text_styles.dart';
 import 'package:shop/components/stats_card.dart';
 import 'package:shop/core/colors.dart';
-import 'package:shop/components/quick_actions_card.dart';
 import 'package:shop/route/screen_export.dart';
 import 'components/partnership_suggestions_cards.dart';
-import 'package:shop/components/messages_display_home.dart';
 import 'package:shop/entry_point.dart';
+import 'package:shop/screens/bookings/views/bookings_screen.dart';
+import 'components/recent_requests_section.dart';
 
 class BusinessHomeScreen extends StatelessWidget {
   const BusinessHomeScreen({
@@ -33,7 +33,35 @@ class BusinessHomeScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
-    final statsData = stats?['data'] as Map<String, dynamic>? ?? {};
+    final rawData = stats?['data'] as Map<dynamic, dynamic>? ?? {};
+    final statsData = rawData.cast<String, dynamic>();
+    final today = DateTime.now();
+    DateTime? _parseDate(String value) {
+      try {
+        return DateTime.parse(value);
+      } catch (_) {
+        return null;
+      }
+    }
+    DateTime? _extractDate(ServiceRequestModel r) {
+      DateTime? parsed;
+      if (r.scheduledDate != null && r.scheduledDate!.isNotEmpty) {
+        parsed = _parseDate(r.scheduledDate!);
+      } else if (r.preferredDate != null && r.preferredDate!.isNotEmpty) {
+        parsed = _parseDate(r.preferredDate!);
+      } else {
+        parsed = r.createdAt;
+      }
+      if (parsed == null) return null;
+      return DateTime(parsed.year, parsed.month, parsed.day);
+    }
+
+    final pendingTodayRequests = businessRequests.where((r) {
+      final date = _extractDate(r);
+      final isToday = date != null &&
+          date.year == today.year && date.month == today.month && date.day == today.day;
+      return r.status == ServiceRequestStatus.pending && isToday;
+    }).toList();
     
     return Scaffold(
       body: SafeArea(
@@ -82,51 +110,70 @@ class BusinessHomeScreen extends StatelessWidget {
               
               const SliverToBoxAdapter(child: SizedBox(height: defaultPadding)),
 
-              // Messages section title
+              // Bookings section (pending today only)
               SliverToBoxAdapter(
-                child: SectionTitle(
-                  title: l10n.messages,
-                  action: TextButton(
-                    onPressed: () {
-                      // Navigate to messages tab (index 1 for business users)
-                      final entryPointState = EntryPoint.of(context);
-                      if (entryPointState != null) {
-                        entryPointState.setCurrentIndex(1);
-                      } else {
-                        // Fallback: navigate to conversations screen
-                        Navigator.pushNamed(context, conversationsScreenRoute);
-                      }
-                    },
-                    child: Text(l10n.viewAll),
-                  ),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    SectionTitle(
+                      title: l10n.bookings,
+                      action: TextButton(
+                        onPressed: () {
+                          final entryPointState = EntryPoint.of(context);
+                          if (entryPointState != null) {
+                            entryPointState.setCurrentIndex(1);
+                          } else {
+                            Navigator.push(
+                              context,
+                              MaterialPageRoute(
+                                builder: (_) => const BookingsScreen(),
+                              ),
+                            );
+                          }
+                        },
+                        child: Text(l10n.viewAll),
+                      ),
+                    ),
+                    const SizedBox(height: defaultPadding / 2),
+                    if (pendingTodayRequests.isNotEmpty)
+                      Card(
+                        color: whiteColor,
+                        margin: const EdgeInsets.symmetric(horizontal: defaultPadding),
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(defaultBorderRadious),
+                          side: BorderSide(
+                            color: Colors.grey.withOpacity(0.2),
+                            width: 1,
+                          ),
+                        ),
+                        elevation: 0,
+                        child: Padding(
+                          padding: const EdgeInsets.all(defaultPadding),
+                          child: Column(
+                            children: pendingTodayRequests.map((request) {
+                              final isLast = identical(request, pendingTodayRequests.last);
+                              return Padding(
+                                padding: EdgeInsets.only(bottom: isLast ? 0 : defaultPadding / 1.5),
+                                child: _BookingRow(request: request),
+                              );
+                            }).toList(),
+                          ),
+                        ),
+                      )
+                    else
+                      Padding(
+                        padding: const EdgeInsets.symmetric(horizontal: defaultPadding),
+                        child: Text(
+                          l10n.noBookings,
+                          style: Theme.of(context).textTheme.bodySmall,
+                        ),
+                      ),
+                    const SizedBox(height: defaultPadding),
+                  ],
                 ),
-              ),
-
-              // Messages section
-              SliverToBoxAdapter(
-                child: MessagesDisplayHome(),
               ),
 
               const SliverToBoxAdapter(child: SizedBox(height: defaultPadding)),
-
-              // Pending requests
-              if (businessRequests.isNotEmpty)
-                SliverToBoxAdapter(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      SectionTitle(title: l10n.pendingRequests),
-                      Padding(
-                        padding: const EdgeInsets.symmetric(horizontal: defaultPadding),
-                        child: Column(
-                          children: businessRequests.take(5).map((request) => 
-                            _buildRequestCard(context, request)
-                          ).toList(),
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
               
               // My offers section
               if (myOffers.isNotEmpty)
@@ -287,6 +334,83 @@ class BusinessHomeScreen extends StatelessWidget {
           child: Text(l10n.viewAll),
         ),
       ),
+    );
+  }
+}
+
+class _BookingRow extends StatelessWidget {
+  final ServiceRequestModel request;
+
+  const _BookingRow({required this.request});
+
+  Color _statusColor(ServiceRequestStatus status) {
+    switch (status) {
+      case ServiceRequestStatus.pending:
+        return Colors.orange;
+      case ServiceRequestStatus.accepted:
+        return Colors.blue;
+      case ServiceRequestStatus.inProgress:
+        return Colors.purple;
+      case ServiceRequestStatus.completed:
+        return Colors.green;
+      case ServiceRequestStatus.rejected:
+        return Colors.red;
+      case ServiceRequestStatus.cancelled:
+        return Colors.grey;
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+    return Row(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        CircleAvatar(
+          radius: 18,
+          backgroundImage: request.userImage != null ? NetworkImage(request.userImage!) : null,
+          child: request.userImage == null
+              ? const Icon(Icons.person, size: 18)
+              : null,
+        ),
+        const SizedBox(width: defaultPadding / 2),
+        Expanded(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                request.userName,
+                style: Theme.of(context).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w600),
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+              ),
+              const SizedBox(height: 4),
+              Text(
+                request.serviceName,
+                style: Theme.of(context).textTheme.bodySmall,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+              ),
+            ],
+          ),
+        ),
+        const SizedBox(width: defaultPadding / 2),
+        Container(
+          padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+          decoration: BoxDecoration(
+            color: _statusColor(request.status).withOpacity(0.12),
+            borderRadius: BorderRadius.circular(12),
+          ),
+          child: Text(
+            l10n.pending,
+            style: TextStyle(
+              color: _statusColor(request.status),
+              fontSize: 12,
+              fontWeight: FontWeight.w700,
+            ),
+          ),
+        ),
+      ],
     );
   }
 }

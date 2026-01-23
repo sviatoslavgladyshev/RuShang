@@ -50,7 +50,7 @@
   "getHelp": "Получить помощь",
   "faq": "Часто задаваемые вопросы",
   "logOut": "Выйти",
-  "skip": "Пропустить",
+  "skip": "Позже",
   "wallet": "Кошелек",
   "walletHistory": "История кошелька",
   "returnText": "Возврат",
@@ -199,6 +199,10 @@
   "@selectCategory": {
     "description": "Заголовок диалога выбора категории"
   },
+  "select": "Выбрать",
+  "@select": {
+    "description": "Generic select label"
+  },
   "allCategories": "Все категории",
   "allLocations": "Все местоположения",
   "sortBy": "Сортировка",
@@ -212,21 +216,32 @@
   "businessPublishedSuccessfully": "Бизнес успешно опубликован!",
   "publishBusiness": "Опубликовать бизнес",
   "businessInformation": "Информация о бизнесе",
-  "businessNameLabel": "Название бизнеса *",
+  "businessNameLabel": "Название бизнеса",
   "enterBusinessNameHint": "Введите название вашего бизнеса",
   "pleaseEnterBusinessName": "Пожалуйста, введите название бизнеса",
   "pleaseSelectCategory": "Пожалуйста, выберите категорию",
-  "descriptionLabel": "Описание *",
+  "pleaseSelectTargetAudience": "Пожалуйста, выберите вашу целевую аудиторию",
+  "descriptionLabel": "Описание",
   "describeBusinessHint": "Опишите ваш бизнес или услуги",
   "pleaseEnterDescription": "Пожалуйста, введите описание",
   "contactInformation": "Контактная информация",
-  "addressLabel": "Адрес *",
+  "addressLabel": "Адрес",
   "enterAddressHint": "Введите адрес вашего бизнеса",
   "pleaseEnterAddress": "Пожалуйста, введите адрес",
-  "phoneLabel": "Телефон *",
+  "phoneLabel": "Телефон",
   "pleaseEnterPhone": "Пожалуйста, введите телефон",
-  "websiteLabel": "Веб-сайт (необязательно)",
-  "imageLabel": "Изображение",
+  "websiteLabel": "Веб-сайт",
+  "stepBusinessDetailsDescription": "Расскажите о вашем бизнесе и кого вы обслуживаете",
+  "stepLogoDescription": "Добавьте визуальную идентичность с вашим логотипом и фотографиями",
+  "stepContactDescription": "Поделитесь тем, как клиенты могут связаться с вами",
+  "stepAvailabilityDescription": "Установите часы работы и доступность вашего бизнеса",
+  "hintBusinessName": "Введите название вашего бизнеса",
+  "hintBusinessDescription": "Опишите ваш бизнес",
+  "hintTargetAudience": "Выберите вашу целевую аудиторию",
+  "hintWebsite": "https://пример.com",
+  "hintTelegram": "@имяпользователя или https://t.me/имяпользователя",
+  "hintWeChat": "ID WeChat или номер телефона",  "hintWhatsApp": "+1234567890",
+  "hintInstagram": "@имя_пользователя или URL профиля",  "imageLabel": "Изображение",
   "imageUrlLabel": "URL изображения (необязательно)",
   "publishProductService": "Опубликовать товар/услугу",
   "@publishProductService": {
@@ -280,6 +295,62 @@
   "completeBusinessSetup": "Настроить бизнес",
   "@completeBusinessSetup": {
     "description": "Текст кнопки для завершения настройки бизнеса из профиля"
+  },
+  "businessSetupDescription": "Заполните профиль вашего бизнеса, чтобы начать привлекать клиентов и развивать свой бизнес.",
+  "@businessSetupDescription": {
+    "description": "Описание формы настройки бизнеса"
+  },
+  "targetAudience": "Целевая аудитория",
+  "@targetAudience": {
+    "description": "Метка для выбора целевой аудитории (B2C, B2B, Оба)"
+  },
+  "b2c": "Бизнес для потребителя (B2C)",
+  "@b2c": {
+    "description": "Опция Бизнес для потребителя"
+  },
+  "b2b": "Бизнес для бизнеса (B2B)",
+  "@b2b": {
+    "description": "Опция Бизнес для бизнеса"
+  },
+  "both": "Оба варианта (B2C и B2B)",
+  "@both": {
+    "description": "Вариант И B2C и B2B"
+  },
+  "telegram": "Telegram",
+  "@telegram": {
+    "description": "Метка поля имени пользователя Telegram"
+  },
+  "wechat": "WeChat",
+  "@wechat": {
+    "description": "Метка поля WeChat"
+  },
+  "companyPhotos": "Фото компании",
+  "@companyPhotos": {
+    "description": "Метка поля фото компании"
+  },
+  "addCompanyPhoto": "Добавить фото компании",
+  "@addCompanyPhoto": {
+    "description": "Метка кнопки добавления фото компании"
+  },
+  "availability": "Время работы",
+  "@availability": {
+    "description": "Метка поля времени работы"
+  },
+  "step": "Шаг",
+  "@step": {
+    "description": "Текст индикатора шага"
+  },
+  "stepOf": "из",
+  "@stepOf": {
+    "description": "Разделитель индикатора шага"
+  },
+  "next": "Далее",
+  "@next": {
+    "description": "Текст кнопки Далее"
+  },
+  "previous": "Назад",
+  "@previous": {
+    "description": "Текст кнопки Назад"
   },
   "publish": "Опубликовать",
   "noRecommendations": "Рекомендации недоступны",
@@ -444,6 +515,7 @@
   "failedToPickImage": "Не удалось выбрать изображение. Пожалуйста, попробуйте снова.",
   "businessLogo": "Логотип бизнеса",
   "invalidImageFormat": "Пожалуйста, выберите файл JPG или PNG.",
+  "imageFormatHint": "JPG, PNG до 10 МБ",
   "buyNow": "Купить сейчас",
   "unitPrice": "Цена за единицу",
   "totalPrice": "Общая цена",
@@ -645,6 +717,16 @@
   "complementaryServices": "Дополнительные услуги",
   "sameIndustry": "Та же отрасль",
   "similarScale": "Похожий масштаб",
+  "partnerDetails": "Детали партнера",
+  "whyRecommended": "Почему рекомендуется",
+  "partnershipOpportunity": "Возможность партнерства",
+  "considerCollaboration": "Эта компания может быть отличным партнером для сотрудничества",
+  "connect": "Связаться",
+  "similarTargetMarket": "Похожий целевой рынок",
+  "geographicProximity": "Географическая близость",
+  "successfulPastCollaborations": "Успешные прошлые сотрудничества",
+  "industryLeader": "Лидер отрасли",
+  "growthPotential": "Потенциал роста",
   "youMightAlsoLike": "Вам также может понравиться",
   "basedOnYourHistory": "На основе вашей истории",
   "similarBusinesses": "Похожие компании",
@@ -867,6 +949,16 @@
   "sunday": "Воскресенье",
   "startTime": "Время начала",
   "endTime": "Время окончания",
-  "ticketPrice": "Цена билета"
+  "hour": "Час",
+  "minute": "Минута",
+  "confirm": "Подтвердить",
+  "ticketPrice": "Цена билета",
+  "chooseCategoryDescription": "Выберите категорию, которая лучше всего описывает ваш бизнес.",
+  "provideBusinessDetails": "Укажите детали вашего бизнеса.",
+  "uploadLogoDescription": "Загрузите логотип, чтобы выделить ваш бизнес.",
+  "tellUsAboutCustomers": "Расскажите нам о ваших клиентах.",
+  "addContactInformation": "Добавьте контактную информацию, чтобы клиенты могли с вами связаться.",
+  "completeBusinessProfile": "Добавьте фотографии и укажите часы работы, чтобы завершить профиль бизнеса.",
+  "food": "Еда"
 }
 

@@ -485,6 +485,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get selectCategory => 'Select Category';
 
   @override
+  String get select => 'Select';
+
+  @override
   String get allLocations => 'All locations';
 
   @override
@@ -522,7 +525,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get businessInformation => 'Business Information';
 
   @override
-  String get businessNameLabel => 'Business Name *';
+  String get businessNameLabel => 'Business Name';
 
   @override
   String get enterBusinessNameHint => 'Enter your business name';
@@ -534,7 +537,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get pleaseSelectCategory => 'Please select a category';
 
   @override
-  String get descriptionLabel => 'Description *';
+  String get pleaseSelectTargetAudience => 'Please select your target audience';
+
+  @override
+  String get descriptionLabel => 'Description';
 
   @override
   String get describeBusinessHint => 'Describe your business or services';
@@ -546,7 +552,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get contactInformation => 'Contact Information';
 
   @override
-  String get addressLabel => 'Address *';
+  String get addressLabel => 'Address';
 
   @override
   String get enterAddressHint => 'Enter your business address';
@@ -555,13 +561,52 @@ class AppLocalizationsEn extends AppLocalizations {
   String get pleaseEnterAddress => 'Please enter address';
 
   @override
-  String get phoneLabel => 'Phone *';
+  String get phoneLabel => 'Phone';
 
   @override
   String get pleaseEnterPhone => 'Please enter phone';
 
   @override
-  String get websiteLabel => 'Website (optional)';
+  String get websiteLabel => 'Website';
+
+  @override
+  String get stepBusinessDetailsDescription =>
+      'Tell us about your business and who you serve';
+
+  @override
+  String get stepLogoDescription =>
+      'Add visual identity with your logo and photos';
+
+  @override
+  String get stepContactDescription => 'Share how customers can reach you';
+
+  @override
+  String get stepAvailabilityDescription =>
+      'Set your business hours and availability';
+
+  @override
+  String get hintBusinessName => 'Enter your business name';
+
+  @override
+  String get hintBusinessDescription => 'Describe your business';
+
+  @override
+  String get hintTargetAudience => 'Select your target audience';
+
+  @override
+  String get hintWebsite => 'https://example.com';
+
+  @override
+  String get hintTelegram => '@username or https://t.me/username';
+
+  @override
+  String get hintWeChat => 'WeChat ID or phone number';
+
+  @override
+  String get hintWhatsApp => '+1234567890';
+
+  @override
+  String get hintInstagram => '@username or profile URL';
 
   @override
   String get imageLabel => 'Image';
@@ -603,6 +648,43 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get completeBusinessSetup => 'Setup Business';
+
+  @override
+  String get businessSetupDescription =>
+      'Complete your business profile to start connecting with customers and growing your business.';
+
+  @override
+  String get targetAudience => 'Target Audience';
+
+  @override
+  String get b2c => 'Business to Consumer (B2C)';
+
+  @override
+  String get b2b => 'Business to Business (B2B)';
+
+  @override
+  String get both => 'Both (B2C and B2B)';
+
+  @override
+  String get telegram => 'Telegram';
+
+  @override
+  String get wechat => 'WeChat';
+
+  @override
+  String get companyPhotos => 'Company Photos';
+
+  @override
+  String get addCompanyPhoto => 'Add Company Photo';
+
+  @override
+  String get availability => 'Availability Times';
+
+  @override
+  String get previous => 'Previous';
+
+  @override
+  String get prev => 'Prev';
 
   @override
   String get publish => 'Publish';
@@ -973,6 +1055,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get invalidImageFormat => 'Please select a JPG or PNG file.';
+
+  @override
+  String get imageFormatHint => 'JPG, PNG up to 10MB';
 
   @override
   String get buyNow => 'Buy Now';
@@ -1443,12 +1528,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get terms => 'Terms';
 
   @override
-  String get offerTerms => 'Enter terms and conditions...';
-
-  @override
-  String get proposedValue => 'Proposed Value';
-
-  @override
   String get timeline => 'Timeline';
 
   @override
@@ -1471,6 +1550,12 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get businessId => 'Business ID';
+
+  @override
+  String get offerTerms => 'Enter terms and conditions...';
+
+  @override
+  String get proposedValue => 'Proposed Value';
 
   @override
   String get trendingNow => 'Trending Now';
@@ -1512,6 +1597,37 @@ class AppLocalizationsEn extends AppLocalizations {
   String get similarScale => 'Similar scale';
 
   @override
+  String get partnerDetails => 'Partner Details';
+
+  @override
+  String get whyRecommended => 'Why Recommended';
+
+  @override
+  String get partnershipOpportunity => 'Partnership Opportunity';
+
+  @override
+  String get considerCollaboration =>
+      'This business could be a great collaboration partner';
+
+  @override
+  String get connect => 'Connect';
+
+  @override
+  String get similarTargetMarket => 'Similar target market';
+
+  @override
+  String get geographicProximity => 'Geographic proximity';
+
+  @override
+  String get successfulPastCollaborations => 'Successful past collaborations';
+
+  @override
+  String get industryLeader => 'Industry leader';
+
+  @override
+  String get growthPotential => 'Growth potential';
+
+  @override
   String get youMightAlsoLike => 'You Might Also Like';
 
   @override
@@ -1539,16 +1655,16 @@ class AppLocalizationsEn extends AppLocalizations {
   String get quickActions => 'Quick Actions';
 
   @override
-  String get serviceRequests => 'Service Requests';
-
-  @override
-  String get userNotFound => 'No account found with this email.';
-
-  @override
   String get statistics => 'Metrics';
 
   @override
   String get partnershipSuggestions => 'Possible Partners';
+
+  @override
+  String get serviceRequests => 'Service Requests';
+
+  @override
+  String get userNotFound => 'No account found with this email.';
 
   @override
   String get wrongPassword => 'Incorrect password.';
@@ -1710,6 +1826,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get saturdayShort => 'Sat';
 
   @override
+  String get applyToAllSelectedDays => 'Apply to all selected days';
+
+  @override
+  String get stepAdditionalDescription => 'Additional details';
+
+  @override
   String get january => 'January';
 
   @override
@@ -1809,5 +1931,51 @@ class AppLocalizationsEn extends AppLocalizations {
   String get endTime => 'End Time';
 
   @override
+  String get hour => 'Hour';
+
+  @override
+  String get minute => 'Minute';
+
+  @override
+  String get confirm => 'Confirm';
+
+  @override
   String get ticketPrice => 'Ticket Price';
+
+  @override
+  String get chooseCategoryDescription =>
+      'Choose the category that best describes your business.';
+
+  @override
+  String get provideBusinessDetails => 'Provide your business details.';
+
+  @override
+  String get uploadLogoDescription =>
+      'Upload a logo to make your business stand out.';
+
+  @override
+  String get tellUsAboutCustomers => 'Tell us about your customers.';
+
+  @override
+  String get addContactInformation =>
+      'Add your contact information for customers to reach you.';
+
+  @override
+  String get completeBusinessProfile =>
+      'Add photos and set your availability to complete your business profile.';
+
+  @override
+  String get food => 'Food';
+
+  @override
+  String get details => 'Details';
+
+  @override
+  String get bookings => 'Bookings';
+
+  @override
+  String get confirmed => 'Confirmed';
+
+  @override
+  String get visitors => 'Visitors';
 }

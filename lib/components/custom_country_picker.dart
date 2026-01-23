@@ -383,7 +383,7 @@ class _CustomCountryPickerState extends State<CustomCountryPicker> {
                     child: Container(
                       padding: const EdgeInsets.symmetric(
                         horizontal: defaultPadding,
-                        vertical: defaultPadding * 0.75,
+                        vertical: defaultPadding * 0.5,
                       ),
                       decoration: BoxDecoration(
                         color: isSelected
@@ -398,9 +398,6 @@ class _CustomCountryPickerState extends State<CustomCountryPicker> {
                             height: 24,
                             decoration: BoxDecoration(
                               borderRadius: BorderRadius.circular(4),
-                              border: Border.all(
-                                color: Theme.of(context).dividerColor.withOpacity(0.2),
-                              ),
                             ),
                             child: ClipRRect(
                               borderRadius: BorderRadius.circular(4),
@@ -424,6 +421,7 @@ class _CustomCountryPickerState extends State<CustomCountryPicker> {
                               country.name,
                               style: Theme.of(context).textTheme.bodyMedium?.copyWith(
                                     fontWeight: isSelected ? FontWeight.w600 : FontWeight.normal,
+                                    color: Colors.black,
                                   ),
                             ),
                           ),
@@ -431,7 +429,7 @@ class _CustomCountryPickerState extends State<CustomCountryPicker> {
                           Text(
                             country.dialCode,
                             style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                                  color: Theme.of(context).colorScheme.primary,
+                                  color: Colors.black,
                                   fontWeight: FontWeight.w600,
                                 ),
                           ),
@@ -461,21 +459,19 @@ class _CustomCountryPickerState extends State<CustomCountryPicker> {
   Widget build(BuildContext context) {
     return InkWell(
       onTap: _showCountryPicker,
-      borderRadius: BorderRadius.circular(defaultBorderRadious),
+      borderRadius: BorderRadius.circular(12),
       child: Container(
-        padding: const EdgeInsets.only(
-          left: 8,
-          right: 0,
-          top: defaultPadding * 0.75,
-          bottom: defaultPadding * 0.75,
+        padding: const EdgeInsets.symmetric(
+          horizontal: defaultPadding,
+          vertical: defaultPadding * 0.45,
         ),
         decoration: BoxDecoration(
-          color: Theme.of(context).inputDecorationTheme.fillColor ?? 
-              Theme.of(context).colorScheme.surfaceContainerHighest.withOpacity(0.5),
+          color: Colors.white,
+          borderRadius: BorderRadius.circular(12),
           border: Border.all(
-            color: Theme.of(context).dividerColor.withOpacity(0.3),
+            color: greyColor.withOpacity(0.5),
+            width: 1,
           ),
-          borderRadius: BorderRadius.circular(defaultBorderRadious),
         ),
         child: Row(
           mainAxisSize: MainAxisSize.min,
@@ -486,9 +482,6 @@ class _CustomCountryPickerState extends State<CustomCountryPicker> {
               height: 15,
               decoration: BoxDecoration(
                 borderRadius: BorderRadius.circular(3),
-                border: Border.all(
-                  color: Theme.of(context).dividerColor.withOpacity(0.2),
-                ),
               ),
               child: ClipRRect(
                 borderRadius: BorderRadius.circular(3),
@@ -501,22 +494,22 @@ class _CustomCountryPickerState extends State<CustomCountryPicker> {
                         placeholderBuilder: (context) => Container(
                           width: 20,
                           height: 15,
-                          color: Colors.grey[300],
+                          color: Colors.grey[900],
                         ),
                       )
                     : const SizedBox(),
               ),
             ),
-            const SizedBox(width: 4),
+            const SizedBox(width: 8),
             // Dial code
             Text(
               _selectedCountry?.dialCode ?? '+86',
-              style: Theme.of(context).textTheme.bodySmall?.copyWith(
+              style: Theme.of(context).textTheme.bodyMedium?.copyWith(
                     fontWeight: FontWeight.w600,
-                    fontSize: 12,
+                    color: Colors.black,
                   ),
             ),
-            const SizedBox(width: 2),
+            const SizedBox(width: 4),
             Icon(
               Icons.arrow_drop_down,
               size: 16,

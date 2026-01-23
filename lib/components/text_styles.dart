@@ -12,11 +12,14 @@ class AppTextStyles {
     Color? color,
     double? letterSpacing,
   }) {
-    final base = Theme.of(context).textTheme.titleSmall ?? const TextStyle();
+    // Shadcn-like field label: slightly smaller, medium weight, muted color
+    final base = Theme.of(context).textTheme.titleSmall ?? const TextStyle(fontSize: 13);
     return base.copyWith(
-      fontWeight: weight ?? FontWeight.w700,
-      color: color ?? Theme.of(context).colorScheme.onSurface,
-      letterSpacing: letterSpacing ?? 0.3,
+      fontSize: base.fontSize ?? 13,
+      fontWeight: weight ?? FontWeight.w600,
+      color: color ?? Theme.of(context).colorScheme.onSurface.withOpacity(0.9),
+      letterSpacing: letterSpacing ?? 0.2,
+      height: 1.1,
     );
   }
 }

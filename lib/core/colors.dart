@@ -3,23 +3,25 @@ import 'package:flutter/material.dart';
 class AppColors {
   AppColors._();
 
-  static const Color primary = Color(0xFF7B61FF);
+  // Default app primary color set to white to avoid purple surfaces.
+  static const Color primary = Colors.white;
   static const Color purple = Color(0xFF7B61FF);
   static const Color accent = Color(0xFF31B0D8);
 
+  // Provide a white MaterialColor so widgets that read shades don't get purple.
   static const MaterialColor primaryMaterial = MaterialColor(
-    0xFF9581FF,
+    0xFFFFFFFF,
     <int, Color>{
-      50: Color(0xFFEFECFF),
-      100: Color(0xFFD7D0FF),
-      200: Color(0xFFBDB0FF),
-      300: Color(0xFFA390FF),
-      400: Color(0xFF8F79FF),
-      500: Color(0xFF7B61FF),
-      600: Color(0xFF7359FF),
-      700: Color(0xFF684FFF),
-      800: Color(0xFF5E45FF),
-      900: Color(0xFF6C56DD),
+      50: Color(0xFFFFFFFF),
+      100: Color(0xFFFFFFFF),
+      200: Color(0xFFFFFFFF),
+      300: Color(0xFFFFFFFF),
+      400: Color(0xFFFFFFFF),
+      500: Color(0xFFFFFFFF),
+      600: Color(0xFFFFFFFF),
+      700: Color(0xFFFFFFFF),
+      800: Color(0xFFFFFFFF),
+      900: Color(0xFFFFFFFF),
     },
   );
 
@@ -43,7 +45,8 @@ class AppColors {
   static const Color greyLight = Color(0xFFF8F8F9);
   static const Color greyDark = Color(0xFF1C1C25);
 
-  static const Color success = Color(0xFF2ED573);
+  // Slightly lighter success green for better visibility
+  static const Color success = Color(0xFF006E5A);
   static const Color warning = Color(0xFFFFBE21);
   static const Color error = Color(0xFFEA5B5B);
 

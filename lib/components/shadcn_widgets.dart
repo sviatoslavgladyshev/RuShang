@@ -1,0 +1,217 @@
+import 'package:flutter/material.dart';
+
+// Small set of shadcn-style helper widgets used to gradually migrate UI.
+// These intentionally avoid depending on any external shadcn package APIs —
+// they provide shadcn-like visual tokens (rounded corners, subtle shadows,
+// muted grays) while staying compatible with the current codebase.
+
+class ShadcnPrimaryButton extends StatelessWidget {
+  final VoidCallback? onPressed;
+  final Widget child;
+  final bool loading;
+
+  const ShadcnPrimaryButton({super.key, required this.onPressed, required this.child, this.loading = false});
+
+  @override
+  Widget build(BuildContext context) {
+    final color = Theme.of(context).colorScheme.secondary ?? Theme.of(context).colorScheme.primary;
+    return GestureDetector(
+      onTap: onPressed,
+      child: AnimatedContainer(
+        duration: const Duration(milliseconds: 120),
+        padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 12),
+        decoration: BoxDecoration(
+          color: onPressed == null ? color.withOpacity(0.22) : color,
+          borderRadius: BorderRadius.circular(12),
+          boxShadow: onPressed == null
+              ? null
+              : [BoxShadow(color: Colors.black.withOpacity(0.06), blurRadius: 10, offset: Offset(0, 3))],
+        ),
+        child: DefaultTextStyle(
+          style: TextStyle(color: Theme.of(context).colorScheme.onSecondary ?? Theme.of(context).colorScheme.onPrimary, fontWeight: FontWeight.w700, fontSize: 14),
+          child: Center(child: loading ? SizedBox(width: 16, height: 16, child: CircularProgressIndicator(strokeWidth: 2, valueColor: AlwaysStoppedAnimation<Color>(Theme.of(context).colorScheme.onSecondary ?? Theme.of(context).colorScheme.onPrimary))) : child),
+        ),
+      ),
+    );
+  }
+}
+
+class ShadcnGhostButton extends StatelessWidget {
+  final VoidCallback? onPressed;
+  final Widget child;
+
+  const ShadcnGhostButton({super.key, required this.onPressed, required this.child});
+
+  @override
+  Widget build(BuildContext context) {
+    // Darker grey for ghost/skip button to improve visibility
+    final border = Theme.of(context).colorScheme.onSurface.withOpacity(0.28);
+    final textColor = Theme.of(context).colorScheme.onSurface.withOpacity(0.78);
+    return GestureDetector(
+      onTap: onPressed,
+      child: Container(
+        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
+        decoration: BoxDecoration(
+          color: Colors.transparent,
+          borderRadius: BorderRadius.circular(12),
+          border: Border.all(color: border),
+        ),
+        child: DefaultTextStyle(
+          style: TextStyle(color: textColor, fontWeight: FontWeight.w600, fontSize: 14),
+          child: Center(child: child),
+        ),
+      ),
+    );
+  }
+}
+
+class ShadProgress extends StatelessWidget {
+  final double value; // expected 0.0 - 1.0
+  final double height;
+  final Radius radius;
+
+  const ShadProgress({super.key, required this.value, this.height = 8.0, this.radius = const Radius.circular(8)});
+
+  @override
+  Widget build(BuildContext context) {
+    final clamped = value.isNaN ? 0.0 : value.clamp(0.0, 1.0);
+    final bg = Theme.of(context).colorScheme.onSurface.withOpacity(0.08);
+    final fg = Theme.of(context).colorScheme.secondary ?? Theme.of(context).colorScheme.primary;
+
+    return ClipRRect(
+      borderRadius: BorderRadius.all(radius),
+      child: LayoutBuilder(
+        builder: (context, constraints) {
+          final width = constraints.maxWidth;
+          return Container(
+            width: width,
+            height: height,
+            color: bg,
+            child: Stack(
+              children: [
+                AnimatedContainer(
+                  duration: const Duration(milliseconds: 200),
+                  width: width * clamped,
+                  height: height,
+                  decoration: BoxDecoration(
+                    color: fg,
+                    borderRadius: BorderRadius.all(radius),
+                  ),
+                ),
+              ],
+            ),
+          );
+        },
+      ),
+    );
+  }
+}
+
+class ShadInputFormField extends FormField<String> {
+  ShadInputFormField({
+    super.key,
+    required String id,
+    Widget? label,
+    Widget? placeholder,
+    Widget? description,
+    String? initialValue,
+    FormFieldValidator<String?>? validator,
+    ValueChanged<String?>? onChanged,
+    bool enabled = true,
+    TextInputType keyboardType = TextInputType.text,
+    bool obscureText = false,
+  }) : super(
+          initialValue: initialValue,
+          validator: (val) => validator != null ? validator(val ?? '') : null,
+          builder: (fieldState) {
+            final theme = Theme.of(fieldState.context);
+            final labelWidget = label != null
+                ? DefaultTextStyle(style: theme.textTheme.bodyLarge ?? const TextStyle(fontSize: 14, fontWeight: FontWeight.w600), child: label)
+                : const SizedBox.shrink();
+
+            final descriptionWidget = description != null
+                ? Padding(
+                    padding: const EdgeInsets.only(top: 6.0),
+                    child: DefaultTextStyle(
+                      style: theme.textTheme.bodySmall?.copyWith(color: theme.colorScheme.onSurface.withOpacity(0.7)) ?? const TextStyle(fontSize: 12, color: Colors.black54),
+                      child: description,
+                    ),
+                  )
+                : const SizedBox.shrink();
+
+            String? hintText;
+            if (placeholder is Text) hintText = placeholder.data;
+
+            return Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                labelWidget,
+                const SizedBox(height: 8),
+                TextFormField(
+                  initialValue: fieldState.value,
+                  onChanged: (v) {
+                    fieldState.didChange(v);
+                    if (onChanged != null) onChanged(v);
+                  },
+                  enabled: enabled,
+                  keyboardType: keyboardType,
+                  obscureText: obscureText,
+                  decoration: InputDecoration(
+                    hintText: hintText,
+                    filled: true,
+                    fillColor: theme.colorScheme.onSurface.withOpacity(0.03),
+                    contentPadding: const EdgeInsets.symmetric(horizontal: 12, vertical: 12),
+                    border: OutlineInputBorder(borderRadius: BorderRadius.circular(10), borderSide: BorderSide.none),
+                    errorText: fieldState.errorText,
+                  ),
+                ),
+                descriptionWidget,
+              ],
+            );
+          },
+        );
+}
+
+class ShadCheckbox extends StatelessWidget {
+  final bool value;
+  final ValueChanged<bool?>? onChanged;
+  final Widget? label;
+  final Widget? sublabel;
+
+  const ShadCheckbox({super.key, required this.value, this.onChanged, this.label, this.sublabel});
+
+  @override
+  Widget build(BuildContext context) {
+    final textColor = Theme.of(context).colorScheme.onSurface;
+    return InkWell(
+      onTap: onChanged == null ? null : () => onChanged?.call(!value),
+      borderRadius: BorderRadius.circular(8),
+      child: Padding(
+        padding: const EdgeInsets.symmetric(vertical: 8.0, horizontal: 4.0),
+        child: Row(
+          children: [
+            Checkbox(
+              value: value,
+              onChanged: onChanged,
+              activeColor: Theme.of(context).colorScheme.secondary,
+            ),
+            const SizedBox(width: 8),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  if (label != null)
+                    DefaultTextStyle(style: TextStyle(color: textColor, fontWeight: FontWeight.w600), child: label!),
+                  if (sublabel != null) ...[
+                    const SizedBox(height: 4),
+                    DefaultTextStyle(style: TextStyle(color: textColor.withOpacity(0.7), fontSize: 12), child: sublabel!),
+                  ]
+                ],
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}

@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:shop/constants.dart';
 import 'package:shop/l10n/app_localizations.dart';
 import 'package:shop/services/b2b_offer_service.dart';
+import 'package:shop/components/shadcn_dropdown_field.dart';
 import 'package:shop/models/product_model.dart';
 
 class CreateB2BOfferScreen extends StatefulWidget {
@@ -166,23 +167,17 @@ class _CreateB2BOfferScreenState extends State<CreateB2BOfferScreen> {
               style: Theme.of(context).textTheme.titleSmall,
             ),
             const SizedBox(height: defaultPadding / 2),
-            DropdownButtonFormField<String>(
+            ShadcnDropdownField(
               value: _selectedOfferType,
-              decoration: InputDecoration(
-                border: OutlineInputBorder(
-                  borderRadius: BorderRadius.circular(defaultBorderRadious),
-                ),
-              ),
+              hint: l10n.select,
               items: _offerTypes.map((type) {
-                return DropdownMenuItem(
+                return DropdownMenuItem<String>(
                   value: type,
                   child: Text(_getOfferTypeText(l10n, type)),
                 );
               }).toList(),
               onChanged: (value) {
-                if (value != null) {
-                  setState(() => _selectedOfferType = value);
-                }
+                if (value != null) setState(() => _selectedOfferType = value);
               },
             ),
             const SizedBox(height: defaultPadding * 1.5),

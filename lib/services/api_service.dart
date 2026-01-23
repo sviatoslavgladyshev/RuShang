@@ -3,8 +3,10 @@ import 'package:http/http.dart' as http;
 import 'package:firebase_auth/firebase_auth.dart';
 
 /// Base API service for making HTTP requests to the backend
+/// TODO: Backend API disabled for development - all methods return mock data
 class ApiService {
   // Update this with your Firebase Functions URL after deployment
+  // TODO: Disabled for development
   static const String baseUrl = 'https://us-central1-orienta-cn.cloudfunctions.net/api';
   
   // For local development with emulator:
@@ -38,173 +40,52 @@ class ApiService {
     }
   }
 
+  /// Determine if endpoint returns a single object or a list
+  static dynamic _getMockData(String endpoint) {
+    // Endpoints that return single objects (Map)
+    if (endpoint.contains('/messages/') || 
+        endpoint.contains('/service-requests/') ||
+        (endpoint.contains('/business-offers/') && !endpoint.endsWith('/my')) ||
+        (endpoint.contains('/b2b-offers/') && !endpoint.endsWith('/b2b-offers')) ||
+        endpoint.contains('/users/')) {
+      return {};
+    }
+    // Default: return empty list for collection endpoints
+    return [];
+  }
+
   /// Make a GET request
   static Future<Map<String, dynamic>> get(String endpoint, {Map<String, String>? queryParams}) async {
-    try {
-      final token = await _getAuthToken();
-      
-      var uri = Uri.parse('$baseUrl$endpoint');
-      if (queryParams != null && queryParams.isNotEmpty) {
-        uri = uri.replace(queryParameters: queryParams);
-      }
-
-      final response = await http.get(
-        uri,
-        headers: {
-          'Content-Type': 'application/json',
-          if (token != null) 'Authorization': 'Bearer $token',
-        },
-      );
-
-      return _handleResponse(response);
-    } catch (e) {
-      print('API GET error: $e');
-      return {'success': false, 'error': e.toString()};
-    }
+    // TODO: Backend disabled for development - returning empty response
+    print('⚠️ API GET disabled: $endpoint');
+    return {'success': true, 'data': _getMockData(endpoint)};
   }
 
   /// Make a POST request
   static Future<Map<String, dynamic>> post(String endpoint, {Map<String, dynamic>? body}) async {
-    try {
-      // Force token refresh for POST requests to ensure we have a valid token
-      final token = await _getAuthToken(forceRefresh: true);
-      if (token == null) {
-        return {
-          'success': false,
-          'error': 'Authentication required. Please log in again.',
-          'authError': true,
-        };
-      }
-      
-      final url = '$baseUrl$endpoint';
-      
-      print('API POST: $url');
-      if (body != null) {
-        print('API POST body: ${jsonEncode(body)}');
-      }
-
-      final response = await http.post(
-        Uri.parse(url),
-        headers: {
-          'Content-Type': 'application/json',
-          'Authorization': 'Bearer $token',
-        },
-        body: body != null ? jsonEncode(body) : null,
-      );
-
-      print('API POST response status: ${response.statusCode}');
-      
-      // If we get 401, try refreshing token once more
-      if (response.statusCode == 401) {
-        print('API: Got 401, attempting token refresh...');
-        final refreshedToken = await _getAuthToken(forceRefresh: true);
-        if (refreshedToken != null && refreshedToken != token) {
-          // Retry with new token
-          final retryResponse = await http.post(
-            Uri.parse(url),
-            headers: {
-              'Content-Type': 'application/json',
-              'Authorization': 'Bearer $refreshedToken',
-            },
-            body: body != null ? jsonEncode(body) : null,
-          );
-          return _handleResponse(retryResponse);
-        }
-      }
-
-      return _handleResponse(response);
-    } catch (e) {
-      print('API POST error: $e');
-      return {'success': false, 'error': e.toString()};
-    }
+    // TODO: Backend disabled for development - returning success
+    print('⚠️ API POST disabled: $endpoint');
+    return {'success': true, 'data': {}};
   }
 
   /// Make a PUT request
   static Future<Map<String, dynamic>> put(String endpoint, {Map<String, dynamic>? body}) async {
-    try {
-      final token = await _getAuthToken();
-
-      final response = await http.put(
-        Uri.parse('$baseUrl$endpoint'),
-        headers: {
-          'Content-Type': 'application/json',
-          if (token != null) 'Authorization': 'Bearer $token',
-        },
-        body: body != null ? jsonEncode(body) : null,
-      );
-
-      return _handleResponse(response);
-    } catch (e) {
-      print('API PUT error: $e');
-      return {'success': false, 'error': e.toString()};
-    }
+    // TODO: Backend disabled for development - returning success
+    print('⚠️ API PUT disabled: $endpoint');
+    return {'success': true, 'data': {}};
   }
 
   /// Make a DELETE request
   static Future<Map<String, dynamic>> delete(String endpoint) async {
-    try {
-      final token = await _getAuthToken();
-
-      final response = await http.delete(
-        Uri.parse('$baseUrl$endpoint'),
-        headers: {
-          'Content-Type': 'application/json',
-          if (token != null) 'Authorization': 'Bearer $token',
-        },
-      );
-
-      return _handleResponse(response);
-    } catch (e) {
-      print('API DELETE error: $e');
-      return {'success': false, 'error': e.toString()};
-    }
+    // TODO: Backend disabled for development - returning success
+    print('⚠️ API DELETE disabled: $endpoint');
+    return {'success': true, 'data': {}};
   }
 
-  /// Handle HTTP response
-  static Map<String, dynamic> _handleResponse(http.Response response) {
-    try {
-      // Check if response is HTML (likely an error page)
-      if (response.headers['content-type']?.contains('text/html') == true ||
-          response.body.trim().startsWith('<')) {
-        return {
-          'success': false,
-          'error': 'Server returned HTML instead of JSON. Status: ${response.statusCode}. URL may be incorrect or endpoint not found.',
-          'statusCode': response.statusCode,
-          'body': response.body.length > 200 ? response.body.substring(0, 200) : response.body,
-        };
-      }
-
-      final data = jsonDecode(response.body) as Map<String, dynamic>;
-      
-      if (response.statusCode >= 200 && response.statusCode < 300) {
-        return data;
-      } else {
-        // Check for authentication errors
-        if (response.statusCode == 401) {
-          // User token is invalid or user was deleted
-          // Sign out the user
-          FirebaseAuth.instance.signOut();
-          return {
-            'success': false,
-            'error': data['error'] ?? 'Authentication failed. Please log in again.',
-            'statusCode': response.statusCode,
-            'authError': true,
-          };
-        }
-        
-        return {
-          'success': false,
-          'error': data['error'] ?? 'Request failed with status ${response.statusCode}',
-          'statusCode': response.statusCode,
-        };
-      }
-    } catch (e) {
-      return {
-        'success': false,
-        'error': 'Failed to parse response: $e. Status: ${response.statusCode}. Body: ${response.body.length > 200 ? response.body.substring(0, 200) : response.body}',
-        'statusCode': response.statusCode,
-      };
-    }
-  }
+  // Original methods below (disabled)
+  /*
+  All HTTP methods and helpers disabled for development.
+  Backend API is not being called.
+  */
 }
 

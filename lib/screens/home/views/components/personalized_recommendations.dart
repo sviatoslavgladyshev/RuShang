@@ -128,20 +128,30 @@ class _RecommendationCard extends StatelessWidget {
   const _RecommendationCard({
     required this.recommendation,
     this.reasonText,
+    this.isPartnerCard = false,
   });
 
   final RecommendedBusiness recommendation;
   final String? reasonText;
+  final bool isPartnerCard;
 
   @override
   Widget build(BuildContext context) {
     return GestureDetector(
       onTap: () {
-        Navigator.pushNamed(
-          context,
-          productDetailsScreenRoute,
-          arguments: recommendation.id,
-        );
+        if (isPartnerCard) {
+          Navigator.pushNamed(
+            context,
+            partnerDetailsScreenRoute,
+            arguments: recommendation,
+          );
+        } else {
+          Navigator.pushNamed(
+            context,
+            productDetailsScreenRoute,
+            arguments: recommendation.id,
+          );
+        }
       },
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -155,11 +165,19 @@ class _RecommendationCard extends StatelessWidget {
               rating: recommendation.rating,
               reviewCount: recommendation.reviewCount,
               press: () {
-                Navigator.pushNamed(
-                  context,
-                  productDetailsScreenRoute,
-                  arguments: recommendation.id,
-                );
+                if (isPartnerCard) {
+                  Navigator.pushNamed(
+                    context,
+                    partnerDetailsScreenRoute,
+                    arguments: recommendation,
+                  );
+                } else {
+                  Navigator.pushNamed(
+                    context,
+                    productDetailsScreenRoute,
+                    arguments: recommendation.id,
+                  );
+                }
               },
             ),
           ),
@@ -397,6 +415,7 @@ class _B2BPartnerRecommendationsState extends State<B2BPartnerRecommendations> {
                     reasonText: partner.reasons.isNotEmpty
                         ? _getPartnerReasonText(l10n, partner.reasons.first)
                         : null,
+                    isPartnerCard: true,
                   ),
                 ),
               );

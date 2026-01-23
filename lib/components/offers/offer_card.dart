@@ -27,6 +27,9 @@ class OfferCard extends StatelessWidget {
       margin: const EdgeInsets.only(bottom: defaultPadding / 8),
       clipBehavior: Clip.antiAlias,
       color: isDark ? Theme.of(context).cardColor : Colors.white,
+      elevation: 0,
+      shadowColor: Colors.transparent,
+      surfaceTintColor: Colors.transparent,
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(defaultBorderRadious),
         side: BorderSide(

@@ -60,9 +60,8 @@ class BookingDetailsScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
     final localeStr = _getLocaleString(context);
-    final dateFormat = DateFormat.yMMMMEEEEd(localeStr);
-    final timeFormat = DateFormat.Hm(localeStr);
     final dateTimeFormat = DateFormat.yMMMMd(localeStr);
+    final isBusiness = AccountTypeManager.isBusiness();
 
     return Scaffold(
       appBar: AppBar(
@@ -73,288 +72,188 @@ class BookingDetailsScreen extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            // Status Card
-            Card(
-              child: Padding(
-                padding: const EdgeInsets.all(defaultPadding),
-                child: Row(
-                  children: [
-                    Expanded(
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Text(
-                            l10n.status,
-                            style: Theme.of(context).textTheme.bodySmall,
-                          ),
-                          const SizedBox(height: 4),
-                          Container(
-                            padding: const EdgeInsets.symmetric(
-                              horizontal: 12,
-                              vertical: 6,
-                            ),
-                            decoration: BoxDecoration(
-                              color: _getStatusColor(request.status).withOpacity(0.1),
-                              borderRadius: BorderRadius.circular(16),
-                            ),
-                            child: Text(
-                              _getStatusText(context, request.status),
-                              style: TextStyle(
-                                color: _getStatusColor(request.status),
-                                fontSize: 14,
-                                fontWeight: FontWeight.w600,
-                              ),
-                            ),
-                          ),
-                        ],
-                      ),
+            Row(
+              children: [
+                Container(
+                  padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+                  decoration: BoxDecoration(
+                    color: _getStatusColor(request.status).withOpacity(0.12),
+                    borderRadius: BorderRadius.circular(16),
+                  ),
+                  child: Text(
+                    _getStatusText(context, request.status),
+                    style: TextStyle(
+                      color: _getStatusColor(request.status),
+                      fontWeight: FontWeight.w700,
                     ),
-                    if (request.createdAt != null)
-                      Column(
-                        crossAxisAlignment: CrossAxisAlignment.end,
-                        children: [
-                          Text(
-                            l10n.created,
-                            style: Theme.of(context).textTheme.bodySmall,
-                          ),
-                          const SizedBox(height: 4),
-                          Text(
-                            dateTimeFormat.format(request.createdAt!),
-                            style: Theme.of(context).textTheme.bodyMedium,
-                          ),
-                        ],
-                      ),
-                  ],
+                  ),
                 ),
-              ),
+                const Spacer(),
+                if (request.createdAt != null)
+                  Column(
+                    crossAxisAlignment: CrossAxisAlignment.end,
+                    children: [
+                      Text(l10n.created, style: Theme.of(context).textTheme.bodySmall),
+                      const SizedBox(height: 4),
+                      Text(
+                        dateTimeFormat.format(request.createdAt!),
+                        style: Theme.of(context).textTheme.bodyMedium?.copyWith(fontWeight: FontWeight.w600),
+                      ),
+                    ],
+                  ),
+              ],
             ),
             const SizedBox(height: defaultPadding),
-
-            // Business/User Info
-            Card(
-              child: Padding(
-                padding: const EdgeInsets.all(defaultPadding),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      AccountTypeManager.isBusiness() ? l10n.customer : l10n.business,
-                      style: Theme.of(context).textTheme.titleSmall,
+            Row(
+              children: [
+                Icon(Icons.event_available, color: primaryColor),
+                const SizedBox(width: defaultPadding / 2),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(l10n.selectDate, style: Theme.of(context).textTheme.bodySmall),
+                      Text(
+                        request.scheduledDate ?? request.preferredDate ?? '- -',
+                        style: Theme.of(context).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w700),
+                      ),
+                    ],
+                  ),
+                ),
+                Icon(Icons.schedule, color: primaryColor),
+                const SizedBox(width: defaultPadding / 2),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(l10n.selectTime, style: Theme.of(context).textTheme.bodySmall),
+                      Text(
+                        request.scheduledTime ?? request.preferredTime ?? '--:--',
+                        style: Theme.of(context).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w700),
+                      ),
+                    ],
+                  ),
+                ),
+              ],
+            ),
+            const SizedBox(height: defaultPadding),
+            const Divider(),
+            const SizedBox(height: defaultPadding),
+            Row(
+              children: [
+                if (isBusiness && request.userImage != null)
+                  CircleAvatar(radius: 28, backgroundImage: NetworkImage(request.userImage!))
+                else if (!isBusiness && request.businessImage != null)
+                  ClipRRect(
+                    borderRadius: BorderRadius.circular(12),
+                    child: Image.network(request.businessImage!, width: 56, height: 56, fit: BoxFit.cover),
+                  )
+                else
+                  Container(
+                    width: 56,
+                    height: 56,
+                    decoration: BoxDecoration(
+                      color: primaryColor.withOpacity(0.08),
+                      borderRadius: BorderRadius.circular(14),
                     ),
-                    const SizedBox(height: defaultPadding / 2),
-                    Row(
-                      children: [
-                        if (AccountTypeManager.isBusiness() && request.userImage != null)
-                          CircleAvatar(
-                            radius: 24,
-                            backgroundImage: NetworkImage(request.userImage!),
-                          )
-                        else if (!AccountTypeManager.isBusiness() && request.businessImage != null)
-                          ClipRRect(
-                            borderRadius: BorderRadius.circular(8),
-                            child: Image.network(
-                              request.businessImage!,
-                              width: 48,
-                              height: 48,
-                              fit: BoxFit.cover,
-                            ),
-                          ),
-                        const SizedBox(width: defaultPadding / 2),
-                        Expanded(
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              Text(
-                                AccountTypeManager.isBusiness()
-                                    ? request.userName
-                                    : request.businessName,
-                                style: Theme.of(context).textTheme.titleMedium,
-                              ),
-                              if (AccountTypeManager.isBusiness() && request.userEmail != null)
-                                Text(
-                                  request.userEmail!,
-                                  style: Theme.of(context).textTheme.bodySmall,
-                                )
-                              else if (!AccountTypeManager.isBusiness() && request.businessName.isNotEmpty)
-                                Text(
-                                  request.serviceName,
-                                  style: Theme.of(context).textTheme.bodySmall,
-                                ),
-                            ],
-                          ),
+                    child: Icon(Icons.person, color: primaryColor),
+                  ),
+                const SizedBox(width: defaultPadding),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        isBusiness ? request.userName : request.businessName,
+                        style: Theme.of(context).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w700),
+                      ),
+                      const SizedBox(height: 4),
+                      if (isBusiness && request.userEmail != null)
+                        Text(request.userEmail!, style: Theme.of(context).textTheme.bodySmall)
+                      else if (!isBusiness && request.serviceName.isNotEmpty)
+                        Text(request.serviceName, style: Theme.of(context).textTheme.bodySmall),
+                      if (isBusiness && request.userPhone != null && request.userPhone!.isNotEmpty) ...[
+                        const SizedBox(height: 6),
+                        Row(
+                          children: [
+                            Icon(Icons.phone_outlined, size: 16, color: primaryColor),
+                            const SizedBox(width: 6),
+                            Text(request.userPhone!, style: Theme.of(context).textTheme.bodySmall),
+                          ],
                         ),
                       ],
-                    ),
-                  ],
+                    ],
+                  ),
                 ),
-              ),
+              ],
             ),
             const SizedBox(height: defaultPadding),
-
-            // Service Details
-            Card(
-              child: Padding(
-                padding: const EdgeInsets.all(defaultPadding),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      l10n.serviceDetails,
-                      style: Theme.of(context).textTheme.titleSmall,
-                    ),
-                    const SizedBox(height: defaultPadding / 2),
-                    _DetailRow(
-                      icon: Icons.work_outline,
-                      label: l10n.service,
-                      value: request.serviceName,
-                    ),
-                    if (request.preferredDate != null && request.preferredTime != null) ...[
-                      const SizedBox(height: defaultPadding / 2),
-                      _DetailRow(
-                        icon: Icons.calendar_today,
-                        label: l10n.selectDate,
-                        value: request.preferredDate!,
-                      ),
-                      const SizedBox(height: defaultPadding / 2),
-                      _DetailRow(
-                        icon: Icons.access_time,
-                        label: l10n.selectTime,
-                        value: request.preferredTime!,
-                      ),
-                    ],
-                    if (request.scheduledDate != null && request.scheduledTime != null) ...[
-                      const SizedBox(height: defaultPadding / 2),
-                      _DetailRow(
-                        icon: Icons.event_available,
-                        label: l10n.scheduledDate,
-                        value: request.scheduledDate!,
-                      ),
-                      const SizedBox(height: defaultPadding / 2),
-                      _DetailRow(
-                        icon: Icons.schedule,
-                        label: l10n.scheduledTime,
-                        value: request.scheduledTime!,
-                      ),
-                    ],
-                  ],
-                ),
-              ),
-            ),
+            const Divider(),
             const SizedBox(height: defaultPadding),
-
-            // Description
+            Text(l10n.serviceDetails, style: Theme.of(context).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w700)),
+            const SizedBox(height: defaultPadding / 1.5),
+            _DetailRow(icon: Icons.work_outline, label: l10n.service, value: request.serviceName),
+            if (request.preferredDate != null && request.preferredTime != null) ...[
+              const SizedBox(height: defaultPadding / 1.2),
+              _DetailRow(icon: Icons.calendar_today, label: l10n.selectDate, value: request.preferredDate!),
+              const SizedBox(height: defaultPadding / 1.5),
+              _DetailRow(icon: Icons.access_time, label: l10n.selectTime, value: request.preferredTime!),
+            ],
+            if (request.scheduledDate != null && request.scheduledTime != null) ...[
+              const SizedBox(height: defaultPadding / 1.2),
+              _DetailRow(icon: Icons.event_available, label: l10n.scheduledDate, value: request.scheduledDate!),
+              const SizedBox(height: defaultPadding / 1.5),
+              _DetailRow(icon: Icons.schedule, label: l10n.scheduledTime, value: request.scheduledTime!),
+            ],
             if (request.description != null && request.description!.isNotEmpty) ...[
-              Card(
-                child: Padding(
-                  padding: const EdgeInsets.all(defaultPadding),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        l10n.description,
-                        style: Theme.of(context).textTheme.titleSmall,
-                      ),
-                      const SizedBox(height: defaultPadding / 2),
-                      Text(
-                        request.description!,
-                        style: Theme.of(context).textTheme.bodyMedium,
-                      ),
-                    ],
-                  ),
-                ),
-              ),
               const SizedBox(height: defaultPadding),
-            ],
-
-            // Contact Information
-            if (AccountTypeManager.isBusiness() && (request.userEmail != null || request.userPhone != null)) ...[
-              Card(
-                child: Padding(
-                  padding: const EdgeInsets.all(defaultPadding),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        l10n.contactInformation,
-                        style: Theme.of(context).textTheme.titleSmall,
-                      ),
-                      const SizedBox(height: defaultPadding / 2),
-                      if (request.userEmail != null)
-                        _DetailRow(
-                          icon: Icons.email_outlined,
-                          label: l10n.emailAddress,
-                          value: request.userEmail!,
-                        ),
-                      if (request.userPhone != null && request.userPhone!.isNotEmpty) ...[
-                        const SizedBox(height: defaultPadding / 2),
-                        _DetailRow(
-                          icon: Icons.phone_outlined,
-                          label: l10n.phoneNumber,
-                          value: request.userPhone!,
-                        ),
-                      ],
-                    ],
-                  ),
-                ),
-              ),
+              const Divider(),
               const SizedBox(height: defaultPadding),
+              Text(l10n.description, style: Theme.of(context).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w700)),
+              const SizedBox(height: defaultPadding / 1.5),
+              Text(request.description!, style: Theme.of(context).textTheme.bodyMedium),
             ],
-
-            // Pricing
+            if (isBusiness && (request.userEmail != null || request.userPhone != null)) ...[
+              const SizedBox(height: defaultPadding),
+              const Divider(),
+              const SizedBox(height: defaultPadding),
+              Text(l10n.contactInformation, style: Theme.of(context).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w700)),
+              const SizedBox(height: defaultPadding / 1.5),
+              if (request.userEmail != null)
+                _DetailRow(icon: Icons.email_outlined, label: l10n.emailAddress, value: request.userEmail!),
+              if (request.userPhone != null && request.userPhone!.isNotEmpty) ...[
+                const SizedBox(height: defaultPadding / 1.5),
+                _DetailRow(icon: Icons.phone_outlined, label: l10n.phoneNumber, value: request.userPhone!),
+              ],
+            ],
             if (request.estimatedPrice != null || request.finalPrice != null) ...[
-              Card(
-                child: Padding(
-                  padding: const EdgeInsets.all(defaultPadding),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        l10n.pricing,
-                        style: Theme.of(context).textTheme.titleSmall,
-                      ),
-                      const SizedBox(height: defaultPadding / 2),
-                      if (request.estimatedPrice != null)
-                        _DetailRow(
-                          icon: Icons.attach_money,
-                          label: l10n.estimatedPrice,
-                          value: '${request.estimatedPrice} ${request.currency}',
-                        ),
-                      if (request.finalPrice != null) ...[
-                        const SizedBox(height: defaultPadding / 2),
-                        _DetailRow(
-                          icon: Icons.payments,
-                          label: l10n.finalPrice,
-                          value: '${request.finalPrice} ${request.currency}',
-                        ),
-                      ],
-                    ],
-                  ),
-                ),
-              ),
               const SizedBox(height: defaultPadding),
-            ],
-
-            // Business Notes
-            if (AccountTypeManager.isBusiness() && request.businessNotes != null && request.businessNotes!.isNotEmpty) ...[
-              Card(
-                child: Padding(
-                  padding: const EdgeInsets.all(defaultPadding),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        l10n.businessNotes,
-                        style: Theme.of(context).textTheme.titleSmall,
-                      ),
-                      const SizedBox(height: defaultPadding / 2),
-                      Text(
-                        request.businessNotes!,
-                        style: Theme.of(context).textTheme.bodyMedium,
-                      ),
-                    ],
-                  ),
+              const Divider(),
+              const SizedBox(height: defaultPadding),
+              Text(l10n.pricing, style: Theme.of(context).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w700)),
+              const SizedBox(height: defaultPadding / 1.5),
+              if (request.estimatedPrice != null)
+                _DetailRow(
+                  icon: Icons.attach_money,
+                  label: l10n.estimatedPrice,
+                  value: '${request.estimatedPrice} ${request.currency}',
                 ),
-              ),
+              if (request.finalPrice != null) ...[
+                const SizedBox(height: defaultPadding / 1.5),
+                _DetailRow(
+                  icon: Icons.payments,
+                  label: l10n.finalPrice,
+                  value: '${request.finalPrice} ${request.currency}',
+                ),
+              ],
+            ],
+            if (isBusiness && request.businessNotes != null && request.businessNotes!.isNotEmpty) ...[
+              const SizedBox(height: defaultPadding),
+              const Divider(),
+              const SizedBox(height: defaultPadding),
+              Text(l10n.businessNotes, style: Theme.of(context).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w700)),
+              const SizedBox(height: defaultPadding / 1.5),
+              Text(request.businessNotes!, style: Theme.of(context).textTheme.bodyMedium),
             ],
           ],
         ),

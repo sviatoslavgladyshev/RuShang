@@ -6,6 +6,7 @@ import 'package:shop/route/route_constants.dart';
 import 'package:shop/main.dart';
 import 'package:shop/l10n/app_localizations.dart';
 import 'package:shop/core/colors.dart';
+import 'package:shop/models/onbord_model.dart';
 import 'components/onbording_content.dart';
 
 class OnBordingScreen extends StatefulWidget {
@@ -415,16 +416,4 @@ class _LanguageOption extends StatelessWidget {
       ),
     );
   }
-}
-
-class Onbord {
-  final String image, title, description;
-  final String? imageDarkTheme;
-
-  Onbord({
-    required this.image,
-    required this.title,
-    this.description = "",
-    this.imageDarkTheme,
-  });
 }

@@ -1,4 +1,5 @@
 const String authCheckScreenRoute = "auth_check";
+const String appOnboardingScreenRoute = "app_onboarding";
 const String onbordingScreenRoute = "onbording";
 const String notificationPermissionScreenRoute = "notification_permission";
 const String preferredLanuageScreenRoute = "preferred_language";
@@ -74,3 +75,4 @@ const String allRecommendationsScreenRoute = "all_recommendations";
 const String allPartnershipSuggestionsScreenRoute = "all_partnership_suggestions";
 const String businessSetupTutorialScreenRoute = "business_setup_tutorial";
 const String userProfileScreenRoute = "user_profile";
+const String partnerDetailsScreenRoute = "partner_details";

@@ -9,15 +9,20 @@ import 'package:intl/intl.dart';
 
 class RecentRequestsSection extends StatelessWidget {
   final List<ServiceRequestModel> requests;
+  final String? title;
+  final VoidCallback? onViewAll;
 
   const RecentRequestsSection({
     super.key,
     required this.requests,
+    this.title,
+    this.onViewAll,
   });
 
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
+    final sectionTitle = title ?? l10n.myRecentBookings;
 
     if (requests.isEmpty) {
       return const SizedBox.shrink();
@@ -27,9 +32,9 @@ class RecentRequestsSection extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         SectionTitle(
-          title: l10n.myRecentBookings,
+          title: sectionTitle,
           action: TextButton(
-            onPressed: () {
+            onPressed: onViewAll ?? () {
               Navigator.push(
                 context,
                 MaterialPageRoute(

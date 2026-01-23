@@ -62,20 +62,18 @@ class SelectBusinessField extends StatelessWidget {
               children: [
                 Icon(
                   Icons.business,
-                  color: Theme.of(context).colorScheme.primary.withOpacity(0.7),
+                  color: Theme.of(context).colorScheme.secondary.withOpacity(0.9),
                   size: 20,
                 ),
                 const SizedBox(width: defaultPadding * 0.75),
                 Expanded(
-                  child: Text(
-                    selectedName ?? (isLoading ? (hint ?? 'Loading...') : (hint ?? 'Select')),
-                    style: Theme.of(context).textTheme.bodyLarge?.copyWith(
-                          fontWeight: FontWeight.w500,
-                          color: selectedName != null
-                              ? null
-                              : Theme.of(context).colorScheme.onSurface.withOpacity(0.4),
-                        ),
-                  ),
+                      child: Text(
+                      selectedName ?? (isLoading ? (hint ?? 'Loading...') : (hint ?? 'Select')),
+                      style: Theme.of(context).textTheme.bodyLarge?.copyWith(
+                        fontWeight: FontWeight.w500,
+                        color: selectedName != null ? Colors.black : Theme.of(context).colorScheme.onSurface.withOpacity(0.4),
+                      ),
+                    ),
                 ),
                 Icon(
                   Icons.keyboard_arrow_down,

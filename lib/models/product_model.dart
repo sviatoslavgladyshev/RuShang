@@ -5,6 +5,7 @@ class BusinessModel {
   final String? id;
   final String image, category, title, description;
   final String? address, phone, website, ownerId;
+  final String? targetAudience, telegram, wechat, whatsapp, instagram, availability;
   final double? rating;
   final int? reviewCount;
   final bool isPopular;
@@ -21,6 +22,12 @@ class BusinessModel {
     this.phone,
     this.website,
     this.ownerId,
+    this.targetAudience,
+    this.telegram,
+    this.wechat,
+    this.whatsapp,
+    this.instagram,
+    this.availability,
     this.rating,
     this.reviewCount,
     this.isPopular = false,
@@ -39,6 +46,12 @@ class BusinessModel {
       phone: map['phone'] as String?,
       website: map['website'] as String?,
       ownerId: map['ownerId'] as String?,
+      targetAudience: map['targetAudience'] as String?,
+      telegram: map['telegram'] as String?,
+      wechat: map['wechat'] as String?,
+      whatsapp: map['whatsapp'] as String?,
+      instagram: map['instagram'] as String?,
+      availability: map['availability'] as String?,
       rating: (map['rating'] as num?)?.toDouble(),
       reviewCount: map['reviewCount'] as int?,
       isPopular: map['isPopular'] as bool? ?? false,
@@ -57,6 +70,12 @@ class BusinessModel {
       'phone': phone,
       'website': website,
       'ownerId': ownerId,
+      'targetAudience': targetAudience,
+      'telegram': telegram,
+      'wechat': wechat,
+      'whatsapp': whatsapp,
+      'instagram': instagram,
+      'availability': availability,
       'rating': rating,
       'reviewCount': reviewCount,
       'isPopular': isPopular,

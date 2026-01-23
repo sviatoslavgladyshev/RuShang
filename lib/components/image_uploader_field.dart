@@ -6,6 +6,7 @@ import 'package:file_picker/file_picker.dart';
 import 'package:firebase_storage/firebase_storage.dart';
 import 'package:shop/constants.dart';
 import 'package:shop/l10n/app_localizations.dart';
+import 'text_styles.dart';
 
 /// A fully custom, beautiful image uploader field.
 class ImageUploaderField extends StatefulWidget {
@@ -111,6 +112,7 @@ class _ImageUploaderFieldState extends State<ImageUploaderField>
       isScrollControlled: true,
       backgroundColor: Colors.transparent,
       builder: (ctx) {
+        final accent = Theme.of(ctx).colorScheme.secondary;
         // Use full-width container with no outer margin so sheet fills horizontally.
         return Container(
           decoration: BoxDecoration(
@@ -144,7 +146,7 @@ class _ImageUploaderFieldState extends State<ImageUploaderField>
                 _buildOptionRow(
                   icon: Icons.camera_alt_rounded,
                   label: l10n.image_takePhoto,
-                  color: const Color(0xFF6366F1),
+                  color: accent,
                   onTap: () {
                     Navigator.pop(ctx);
                     _pickAndUpload(ImageSource.camera);
@@ -154,7 +156,7 @@ class _ImageUploaderFieldState extends State<ImageUploaderField>
                 _buildOptionRow(
                   icon: Icons.photo_library_rounded,
                   label: l10n.image_chooseFromGallery,
-                  color: const Color(0xFF10B981),
+                  color: accent,
                   onTap: () {
                     Navigator.pop(ctx);
                     _pickAndUpload(ImageSource.gallery);
@@ -164,7 +166,7 @@ class _ImageUploaderFieldState extends State<ImageUploaderField>
                 _buildOptionRow(
                   icon: Icons.attach_file_rounded,
                   label: l10n.image_uploadFromFile,
-                  color: const Color(0xFF8B5CF6),
+                  color: accent,
                   onTap: () {
                     Navigator.pop(ctx);
                     _pickAndUploadFile();
@@ -361,6 +363,17 @@ class _ImageUploaderFieldState extends State<ImageUploaderField>
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
+        if (widget.label.isNotEmpty) ...[
+          Text(
+            widget.label,
+            style: AppTextStyles.fieldLabel(
+              context,
+              color: widget.errorText != null ? Theme.of(context).colorScheme.error : null,
+              weight: FontWeight.w700,
+            ),
+          ),
+          const SizedBox(height: defaultPadding * 0.5),
+        ],
         MouseRegion(
           onEnter: (_) => setState(() => _isHovering = true),
           onExit: (_) => setState(() => _isHovering = false),
@@ -475,6 +488,7 @@ class _ImageUploaderFieldState extends State<ImageUploaderField>
                       ? loadingProgress.cumulativeBytesLoaded /
                           loadingProgress.expectedTotalBytes!
                       : null,
+                  color: Theme.of(context).colorScheme.secondary,
                 ),
               ),
             );
@@ -577,13 +591,13 @@ class _ImageUploaderFieldState extends State<ImageUploaderField>
                         begin: Alignment.topLeft,
                         end: Alignment.bottomRight,
                         colors: [
-                          primaryColor.withAlpha(180),
-                          primaryColor,
+                              Theme.of(context).colorScheme.secondary.withAlpha(180),
+                              Theme.of(context).colorScheme.secondary,
                         ],
                       ),
                       boxShadow: [
                         BoxShadow(
-                          color: primaryColor.withAlpha(77),
+                          color: Theme.of(context).colorScheme.secondary.withAlpha(77),
                           blurRadius: 16,
                           offset: const Offset(0, 6),
                         ),
@@ -607,7 +621,7 @@ class _ImageUploaderFieldState extends State<ImageUploaderField>
                   ),
                   const SizedBox(height: 4),
                   Text(
-                    'JPG, PNG up to 10MB',
+                    l10n.imageFormatHint ?? 'JPG, PNG up to 10MB',
                     style: TextStyle(
                       color: isDark ? Colors.white38 : Colors.grey.shade400,
                       fontSize: 12,
@@ -629,9 +643,9 @@ class _ImageUploaderFieldState extends State<ImageUploaderField>
         gradient: LinearGradient(
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
-          colors: [
-            primaryColor.withAlpha(25),
-            primaryColor.withAlpha(51),
+            colors: [
+            Theme.of(context).colorScheme.secondary.withAlpha(25),
+            Theme.of(context).colorScheme.secondary.withAlpha(51),
           ],
         ),
       ),
@@ -639,12 +653,12 @@ class _ImageUploaderFieldState extends State<ImageUploaderField>
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            _CustomProgressRing(progress: _progress),
+            _CustomProgressRing(progress: _progress, color: Theme.of(context).colorScheme.secondary),
             const SizedBox(height: 16),
             Text(
               '\${(_progress * 100).toInt()}%',
               style: TextStyle(
-                color: isDark ? Colors.white : primaryColor,
+                color: isDark ? Colors.white : Theme.of(context).colorScheme.secondary,
                 fontSize: 18,
                 fontWeight: FontWeight.w700,
               ),
@@ -703,7 +717,8 @@ class _ImageUploaderFieldState extends State<ImageUploaderField>
 
 class _CustomProgressRing extends StatefulWidget {
   final double? progress;
-  const _CustomProgressRing({this.progress});
+  final Color? color;
+  const _CustomProgressRing({this.progress, this.color});
 
   @override
   State<_CustomProgressRing> createState() => _CustomProgressRingState();
@@ -753,7 +768,7 @@ class _CustomProgressRingState extends State<_CustomProgressRing>
             painter: _ProgressRingPainter(
               progress: widget.progress,
               rotation: _controller.value * 2 * math.pi,
-              color: primaryColor,
+              color: widget.color ?? Theme.of(context).colorScheme.secondary,
             ),
           );
         },
