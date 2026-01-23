@@ -75,7 +75,7 @@ class _BusinessSetupTutorialScreenState extends State<BusinessSetupTutorialScree
   static const TextStyle _appBarButtonTextStyle = TextStyle(
     fontSize: 14,
     height: 1.0,
-  );
+   );
 
   @override
   void initState() {
@@ -1483,32 +1483,23 @@ class _BusinessSetupTutorialScreenState extends State<BusinessSetupTutorialScree
                 ),
               ),
 
-              // RIGHT — Next / Done (shadcn primary)
+              // RIGHT — Next / Done (compact TextButton to avoid extra vertical padding)
               SizedBox(
                 height: _appBarButtonHeight,
-                child: ShadcnPrimaryButton(
+                child: TextButton(
+                  style: _rightButtonStyle(context),
                   onPressed: _isLoading ? null : _onNextOrDone,
-                  loading: _isLoading,
                   child: _isLoading
                       ? SizedBox(
                           height: 18,
                           width: 18,
                           child: CircularProgressIndicator(
                             strokeWidth: 2,
-                            valueColor: AlwaysStoppedAnimation<Color>(Theme.of(context).colorScheme.onPrimary),
+                            valueColor: AlwaysStoppedAnimation<Color>(Theme.of(context).colorScheme.onSecondary),
                           ),
                         )
-                        : (_currentStep == _totalSteps - 1
-                          ? SizedBox(
-                              height: _appBarButtonHeight,
-                              child: Center(
-                                child: Icon(
-                                  Icons.check,
-                                  color: Theme.of(context).colorScheme.onSecondary,
-                                  size: 20,
-                                ),
-                              ),
-                            )
+                      : (_currentStep == _totalSteps - 1
+                          ? const Icon(Icons.check, size: 20)
                           : Text(
                               l10n.next ?? 'Next',
                               maxLines: 1,
