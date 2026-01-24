@@ -10,6 +10,7 @@ import 'package:shop/components/stats_card.dart';
 import 'package:shop/core/colors.dart';
 import 'package:shop/route/screen_export.dart';
 import 'components/partnership_suggestions_cards.dart';
+import 'components/metric_detail_screen.dart';
 import 'package:shop/entry_point.dart';
 import 'package:shop/screens/bookings/views/bookings_screen.dart';
 import 'components/recent_requests_section.dart';
@@ -88,10 +89,10 @@ class BusinessHomeScreen extends StatelessWidget {
               
               const SliverToBoxAdapter(child: SizedBox(height: defaultPadding)),
 
-              // Partnership suggestions section title
+              // Recommendation section title
               SliverToBoxAdapter(
                 child: SectionTitle(
-                  title: l10n.partnershipSuggestions,
+                  title: l10n.recommendation,
                   action: TextButton(
                     onPressed: () {
                       Navigator.pushNamed(context, allPartnershipSuggestionsScreenRoute);
@@ -100,8 +101,8 @@ class BusinessHomeScreen extends StatelessWidget {
                   ),
                 ),
               ),
-              
-              // Partnership suggestions
+
+              // Recommendation cards
               SliverToBoxAdapter(
                 child: PartnershipSuggestionsCards(
                   businesses: partnershipSuggestions,
@@ -258,7 +259,25 @@ class BusinessHomeScreen extends StatelessWidget {
 
   Widget _buildStatsGrid(BuildContext context, Map<String, dynamic> stats) {
     final l10n = AppLocalizations.of(context)!;
-    
+    String fmtConversion(dynamic v) {
+      if (v == null) return '0%';
+      if (v is num) return '${v}%';
+      final s = v.toString();
+      if (s.contains('%')) return s;
+      return '$s%';
+    }
+
+    String fmtTime(dynamic v) {
+      if (v == null) return '0m';
+      if (v is num) return '${v}m';
+      return v.toString();
+    }
+
+    final conversion = stats['conversionRate'] ?? stats['conversion'] ?? stats['conversion_rate'];
+    final visitors = stats['visitors'] ?? stats['visits'] ?? stats['uniqueVisitors'] ?? 0;
+    final avgTime = stats['avgSessionTime'] ?? stats['averageTime'] ?? stats['avg_time'];
+    final rating = stats['averageRating'] ?? stats['rating'] ?? '0.0';
+
     return GridView.count(
       crossAxisCount: 2,
       shrinkWrap: true,
@@ -267,33 +286,73 @@ class BusinessHomeScreen extends StatelessWidget {
       mainAxisSpacing: defaultPadding / 2,
       childAspectRatio: 2.05,
       children: [
-        buildStatCard(
-          context,
-          l10n.activeOffers,
-          '${stats['activeOffers'] ?? 0}',
-          Icons.local_offer,
-          statCardPrimaryColor,
+        GestureDetector(
+          onTap: () {
+            Navigator.push(
+              context,
+              MaterialPageRoute(
+                builder: (_) => MetricDetailScreen(title: l10n.conversion, value: fmtConversion(conversion), color: statCardPrimaryColor),
+              ),
+            );
+          },
+          child: buildStatCard(
+            context,
+            l10n.conversion,
+            fmtConversion(conversion),
+            Icons.show_chart,
+            statCardPrimaryColor,
+          ),
         ),
-        buildStatCard(
-          context,
-          l10n.pendingRequests,
-          '${stats['pendingRequests'] ?? 0}',
-          Icons.pending_actions,
-          statCardOrangeColor,
+        GestureDetector(
+          onTap: () {
+            Navigator.push(
+              context,
+              MaterialPageRoute(
+                builder: (_) => MetricDetailScreen(title: l10n.visitors, value: '${visitors ?? 0}', color: statCardBlueColor),
+              ),
+            );
+          },
+          child: buildStatCard(
+            context,
+            l10n.visitors,
+            '${visitors ?? 0}',
+            Icons.group,
+            statCardBlueColor,
+          ),
         ),
-        buildStatCard(
-          context,
-          l10n.totalRequests,
-          '${stats['totalRequests'] ?? 0}',
-          Icons.request_quote,
-          statCardBlueColor,
+        GestureDetector(
+          onTap: () {
+            Navigator.push(
+              context,
+              MaterialPageRoute(
+                builder: (_) => MetricDetailScreen(title: l10n.time, value: fmtTime(avgTime), color: statCardOrangeColor),
+              ),
+            );
+          },
+          child: buildStatCard(
+            context,
+            l10n.time,
+            fmtTime(avgTime),
+            Icons.access_time,
+            statCardOrangeColor,
+          ),
         ),
-        buildStatCard(
-          context,
-          l10n.rating,
-          '${stats['averageRating'] ?? '0.0'}',
-          Icons.star,
-          statCardAmberColor,
+        GestureDetector(
+          onTap: () {
+            Navigator.push(
+              context,
+              MaterialPageRoute(
+                builder: (_) => MetricDetailScreen(title: l10n.rating, value: '${rating}', color: statCardAmberColor),
+              ),
+            );
+          },
+          child: buildStatCard(
+            context,
+            l10n.rating,
+            '${rating}',
+            Icons.star,
+            statCardAmberColor,
+          ),
         ),
       ],
     );

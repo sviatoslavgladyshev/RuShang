@@ -188,6 +188,9 @@
   "myBusiness": "My Business",
   "businessAccount": "Business Account",
   "visits": "Visits",
+  "conversion": "Conversion",
+  "visitors": "Visitors",
+  "time": "Time",
   "noResultsFound": "No results found",
   "newPlaces": "New \nplaces",
   "recommended": "RECOMMENDED",
@@ -198,10 +201,6 @@
   "selectCategory": "Select Category",
   "@selectCategory": {
     "description": "Title for category selection dialog"
-  },
-  "select": "Select",
-  "@select": {
-    "description": "Generic select label"
   },
   "allCategories": "All categories",
   "allLocations": "All locations",
@@ -349,10 +348,6 @@
   "previous": "Previous",
   "@previous": {
     "description": "Previous button text"
-  },
-  "prev": "Prev",
-  "@prev": {
-    "description": "Short previous button text"
   },
   "publish": "Publish",
   "noRecommendations": "No recommendations available",
@@ -739,6 +734,30 @@
   "quickActions": "Quick Actions",
   "statistics": "Metrics",
   "partnershipSuggestions": "Possible Partners",
+  "recommendation": "Recommendation",
+  "metricDetailDescription": "Detailed view and trends for {metric}. Use the timeframe selector to inspect historical data and key summary metrics below.",
+  "@metricDetailDescription": {
+    "description": "Description text for metric detail screen",
+    "placeholders": {
+      "metric": { "type": "String" }
+    }
+  },
+  "timeframe7": "7d",
+  "timeframe30": "30d",
+  "timeframe90": "90d",
+  "lastPoints": "Last {count} points",
+  "@lastPoints": {
+    "description": "Label showing how many points are displayed",
+    "placeholders": { "count": { "type": "int" } }
+  },
+  "updatedJustNow": "Updated just now",
+  "minLabel": "Min",
+  "avgLabel": "Avg",
+  "maxLabel": "Max",
+  "periodLabel": "Period",
+  "changeLabel": "Change",
+  "peakLabel": "Peak",
+  "lowestLabel": "Lowest",
   "messages": "Messages",
   "serviceRequests": "Service Requests",
   "userNotFound": "No account found with this email.",
@@ -953,14 +972,6 @@
   "@saturdayShort": {
     "description": "Short form of Saturday"
   },
-  "applyToAllSelectedDays": "Apply to all selected days",
-  "@applyToAllSelectedDays": {
-    "description": "Button text to apply chosen time to all selected days in availability modal"
-  },
-  "stepAdditionalDescription": "Additional details",
-  "@stepAdditionalDescription": {
-    "description": "Short description for the additional info step in the tutorial"
-  },
   "january": "January",
   "february": "February",
   "march": "March",
@@ -1005,10 +1016,33 @@
   "addContactInformation": "Add your contact information for customers to reach you.",
   "completeBusinessProfile": "Add photos and set your availability to complete your business profile.",
   "food": "Food",
-  "details": "Details",
-  "analytics": "Analytics",
+  "business": "Business",
+  "@business": {
+    "description": "Business tab label"
+  },
   "bookings": "Bookings",
+  "@bookings": {
+    "description": "Bookings label"
+  },
   "confirmed": "Confirmed",
-  "visitors": "Visitors"
+  "@confirmed": {
+    "description": "Confirmed status label"
+  },
+  "details": "Details",
+  "@details": {
+    "description": "Details tab label"
+  },
+  "applyToAllSelectedDays": "Apply to all selected days",
+  "@applyToAllSelectedDays": {
+    "description": "Apply settings to all selected days"
+  },
+  "prev": "Prev",
+  "@prev": {
+    "description": "Previous button label"
+  },
+  "select": "Select",
+  "@select": {
+    "description": "Select option label"
+  }
 }
 

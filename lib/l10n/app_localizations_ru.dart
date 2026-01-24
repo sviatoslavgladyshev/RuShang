@@ -461,6 +461,15 @@ class AppLocalizationsRu extends AppLocalizations {
   String get visits => 'Посещения';
 
   @override
+  String get conversion => 'Конверсия';
+
+  @override
+  String get visitors => 'Посетители';
+
+  @override
+  String get time => 'Время';
+
+  @override
   String get noResultsFound => 'Ничего не найдено';
 
   @override
@@ -483,9 +492,6 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get selectCategory => 'Выбрать категорию';
-
-  @override
-  String get select => 'Выбрать';
 
   @override
   String get allLocations => 'Все местоположения';
@@ -686,9 +692,6 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get previous => 'Назад';
-
-  @override
-  String get prev => 'Prev';
 
   @override
   String get publish => 'Опубликовать';
@@ -1673,6 +1676,52 @@ class AppLocalizationsRu extends AppLocalizations {
   String get partnershipSuggestions => 'Возможные партнеры';
 
   @override
+  String get recommendation => 'Рекомендации';
+
+  @override
+  String metricDetailDescription(String metric) {
+    return 'Подробный обзор и тенденции для $metric. Используйте выбор периода для просмотра исторических данных и ключевых метрик ниже.';
+  }
+
+  @override
+  String get timeframe7 => '7д';
+
+  @override
+  String get timeframe30 => '30д';
+
+  @override
+  String get timeframe90 => '90д';
+
+  @override
+  String lastPoints(int count) {
+    return 'Последние $count точек';
+  }
+
+  @override
+  String get updatedJustNow => 'Обновлено только что';
+
+  @override
+  String get minLabel => 'Мин';
+
+  @override
+  String get avgLabel => 'Среднее';
+
+  @override
+  String get maxLabel => 'Макс';
+
+  @override
+  String get periodLabel => 'Период';
+
+  @override
+  String get changeLabel => 'Изменение';
+
+  @override
+  String get peakLabel => 'Пик';
+
+  @override
+  String get lowestLabel => 'Минимум';
+
+  @override
   String get serviceRequests => 'Запросы на услуги';
 
   @override
@@ -1840,12 +1889,6 @@ class AppLocalizationsRu extends AppLocalizations {
   String get saturdayShort => 'Сб';
 
   @override
-  String get applyToAllSelectedDays => 'Apply to all selected days';
-
-  @override
-  String get stepAdditionalDescription => 'Additional details';
-
-  @override
   String get january => 'Январь';
 
   @override
@@ -1982,14 +2025,20 @@ class AppLocalizationsRu extends AppLocalizations {
   String get food => 'Еда';
 
   @override
-  String get details => 'Details';
+  String get bookings => 'Бронирования';
 
   @override
-  String get bookings => 'Bookings';
+  String get confirmed => 'Подтверждено';
 
   @override
-  String get confirmed => 'Confirmed';
+  String get details => 'Детали';
 
   @override
-  String get visitors => 'Visitors';
+  String get applyToAllSelectedDays => 'Применить ко всем выбранным дням';
+
+  @override
+  String get prev => 'Назад';
+
+  @override
+  String get select => 'Выбрать';
 }

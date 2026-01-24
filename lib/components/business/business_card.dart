@@ -139,13 +139,13 @@ class BusinessCard extends StatelessWidget {
                         width: 100,
                         height: 24, // Fixed height for button
                         margin: const EdgeInsets.only(bottom: 10), // Slightly reduced to prevent overflow
-                        child: ElevatedButton(
+                          child: ElevatedButton(
                           onPressed: press,
                           style: ElevatedButton.styleFrom(
                             padding: EdgeInsets.zero,
                             minimumSize: Size.zero,
                             tapTargetSize: MaterialTapTargetSize.shrinkWrap,
-                            backgroundColor: Theme.of(context).primaryColor,
+                            backgroundColor: Theme.of(context).colorScheme.secondary,
                             foregroundColor: Colors.white,
                             elevation: 0,
                             shape: RoundedRectangleBorder(

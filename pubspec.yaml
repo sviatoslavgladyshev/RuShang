@@ -45,6 +45,7 @@ dependencies:
   
   # shadcn_ui
   shadcn_ui: 0.43.4
+  hugeicons: any
 
 dev_dependencies:
   flutter_test:

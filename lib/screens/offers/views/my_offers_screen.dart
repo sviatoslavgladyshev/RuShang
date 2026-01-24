@@ -871,14 +871,14 @@ class _MyOffersScreenState extends State<MyOffersScreen> {
                       Text(
                         l10n.viewAll,
                         style: TextStyle(
-                          color: primaryColor,
+                          color: Theme.of(context).colorScheme.secondary,
                           fontWeight: FontWeight.w600,
                         ),
                       ),
                       const SizedBox(width: 4),
                       Icon(
                         Icons.chevron_right,
-                        color: primaryColor,
+                        color: Theme.of(context).colorScheme.secondary,
                         size: 18,
                       ),
                     ],
@@ -1360,13 +1360,13 @@ class _FilterPill extends StatelessWidget {
   Widget build(BuildContext context) {
     return GestureDetector(
       onTap: onTap,
-      child: Container(
+        child: Container(
         padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
         decoration: BoxDecoration(
-          color: isSelected ? primaryColor : Theme.of(context).cardColor,
+          color: isSelected ? Theme.of(context).colorScheme.secondary : Theme.of(context).cardColor,
           borderRadius: BorderRadius.circular(16),
           border: Border.all(
-            color: isSelected ? primaryColor : Colors.grey[300]!,
+            color: isSelected ? Theme.of(context).colorScheme.secondary : Colors.grey[300]!,
             width: 1,
           ),
         ),
@@ -1388,13 +1388,13 @@ class _FilterPill extends StatelessWidget {
                 decoration: BoxDecoration(
                   color: isSelected 
                       ? Colors.white.withOpacity(0.3)
-                      : primaryColor.withOpacity(0.1),
+                      : Theme.of(context).colorScheme.secondary.withOpacity(0.1),
                   borderRadius: BorderRadius.circular(8),
                 ),
                 child: Text(
                   count > 99 ? '99+' : '$count',
                   style: TextStyle(
-                    color: isSelected ? Colors.white : primaryColor,
+                    color: isSelected ? Colors.white : Theme.of(context).colorScheme.secondary,
                     fontSize: 10,
                     fontWeight: FontWeight.bold,
                   ),

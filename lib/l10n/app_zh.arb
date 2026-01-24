@@ -189,6 +189,9 @@
   "myBusiness": "我的企业",
   "businessAccount": "企业账户",
   "visits": "访问",
+  "conversion": "转化率",
+  "visitors": "访客",
+  "time": "时长",
   "noResultsFound": "未找到结果",
   "newPlaces": "新 \n地点",
   "recommended": "推荐",
@@ -794,6 +797,28 @@
     "description": "登录屏幕不支持手机登录时的消息"
   },
   "partnershipSuggestions": "可能的合作伙伴",
+  "recommendation": "推荐",
+  "metricDetailDescription": "{metric} 的详细视图和趋势。使用时间范围选择查看历史数据和关键摘要指标。",
+  "@metricDetailDescription": {
+    "description": "Metric detail screen description in Chinese",
+    "placeholders": { "metric": { "type": "String" } }
+  },
+  "timeframe7": "7天",
+  "timeframe30": "30天",
+  "timeframe90": "90天",
+  "lastPoints": "最近 {count} 个点",
+  "@lastPoints": {
+    "description": "Label showing how many points are displayed",
+    "placeholders": { "count": { "type": "int" } }
+  },
+  "updatedJustNow": "刚刚更新",
+  "minLabel": "最小",
+  "avgLabel": "平均",
+  "maxLabel": "最大",
+  "periodLabel": "周期",
+  "changeLabel": "变化",
+  "peakLabel": "峰值",
+  "lowestLabel": "最低",
   "pendingRequests": "待处理",
   "totalRequests": "总请求数",
   "rating": "评分",
@@ -991,6 +1016,16 @@
   "tellUsAboutCustomers": "告诉我们您的客户。",
   "addContactInformation": "添加联系信息以便客户联系您。",
   "completeBusinessProfile": "添加照片并设置营业时间以完成业务资料。",
-  "food": "食品"
+  "food": "食品",
+  "business": "企业",
+  "@business": {
+    "description": "Business tab label"
+  },
+  "bookings": "预订",
+  "confirmed": "已确认",
+  "details": "详细信息",
+  "applyToAllSelectedDays": "应用于所有选定的日期",
+  "prev": "上一步",
+  "select": "选择"
 }
 

@@ -188,6 +188,9 @@
   "myBusiness": "Мой бизнес",
   "businessAccount": "Бизнес аккаунт",
   "visits": "Посещения",
+  "conversion": "Конверсия",
+  "visitors": "Посетители",
+  "time": "Время",
   "noResultsFound": "Ничего не найдено",
   "newPlaces": "Новые \nместа",
   "recommended": "РЕКОМЕНДУЕМ",
@@ -741,6 +744,28 @@
   "userNotFound": "Аккаунт с этим email не найден.",
   "statistics": "Метрики",
   "partnershipSuggestions": "Возможные партнеры",
+  "recommendation": "Рекомендации",
+  "metricDetailDescription": "Подробный обзор и тенденции для {metric}. Используйте выбор периода для просмотра исторических данных и ключевых метрик ниже.",
+  "@metricDetailDescription": {
+    "description": "Описание для экрана подробной метрики",
+    "placeholders": { "metric": { "type": "String" } }
+  },
+  "timeframe7": "7д",
+  "timeframe30": "30д",
+  "timeframe90": "90д",
+  "lastPoints": "Последние {count} точек",
+  "@lastPoints": {
+    "description": "Подпись, показывающая количество точек",
+    "placeholders": { "count": { "type": "int" } }
+  },
+  "updatedJustNow": "Обновлено только что",
+  "minLabel": "Мин",
+  "avgLabel": "Среднее",
+  "maxLabel": "Макс",
+  "periodLabel": "Период",
+  "changeLabel": "Изменение",
+  "peakLabel": "Пик",
+  "lowestLabel": "Минимум",
   "@userNotFound": {
     "description": "Сообщение об ошибке, когда аккаунт пользователя не найден"
   },
@@ -959,6 +984,16 @@
   "tellUsAboutCustomers": "Расскажите нам о ваших клиентах.",
   "addContactInformation": "Добавьте контактную информацию, чтобы клиенты могли с вами связаться.",
   "completeBusinessProfile": "Добавьте фотографии и укажите часы работы, чтобы завершить профиль бизнеса.",
-  "food": "Еда"
+  "food": "Еда",
+  "business": "Бизнес",
+  "@business": {
+    "description": "Business tab label"
+  },
+  "bookings": "Бронирования",
+  "confirmed": "Подтверждено",
+  "details": "Детали",
+  "applyToAllSelectedDays": "Применить ко всем выбранным дням",
+  "prev": "Назад",
+  "select": "Выбрать"
 }
 

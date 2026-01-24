@@ -604,7 +604,7 @@ abstract class AppLocalizations {
   /// **'Individual'**
   String get individual;
 
-  /// No description provided for @business.
+  /// Business tab label
   ///
   /// In en, this message translates to:
   /// **'Business'**
@@ -958,6 +958,24 @@ abstract class AppLocalizations {
   /// **'Visits'**
   String get visits;
 
+  /// No description provided for @conversion.
+  ///
+  /// In en, this message translates to:
+  /// **'Conversion'**
+  String get conversion;
+
+  /// No description provided for @visitors.
+  ///
+  /// In en, this message translates to:
+  /// **'Visitors'**
+  String get visitors;
+
+  /// No description provided for @time.
+  ///
+  /// In en, this message translates to:
+  /// **'Time'**
+  String get time;
+
   /// No description provided for @noResultsFound.
   ///
   /// In en, this message translates to:
@@ -1005,12 +1023,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Select Category'**
   String get selectCategory;
-
-  /// Generic select label
-  ///
-  /// In en, this message translates to:
-  /// **'Select'**
-  String get select;
 
   /// No description provided for @allLocations.
   ///
@@ -1389,12 +1401,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Previous'**
   String get previous;
-
-  /// Short previous button text
-  ///
-  /// In en, this message translates to:
-  /// **'Prev'**
-  String get prev;
 
   /// Publish button text
   ///
@@ -3274,6 +3280,90 @@ abstract class AppLocalizations {
   /// **'Possible Partners'**
   String get partnershipSuggestions;
 
+  /// No description provided for @recommendation.
+  ///
+  /// In en, this message translates to:
+  /// **'Recommendation'**
+  String get recommendation;
+
+  /// Description text for metric detail screen
+  ///
+  /// In en, this message translates to:
+  /// **'Detailed view and trends for {metric}. Use the timeframe selector to inspect historical data and key summary metrics below.'**
+  String metricDetailDescription(String metric);
+
+  /// No description provided for @timeframe7.
+  ///
+  /// In en, this message translates to:
+  /// **'7d'**
+  String get timeframe7;
+
+  /// No description provided for @timeframe30.
+  ///
+  /// In en, this message translates to:
+  /// **'30d'**
+  String get timeframe30;
+
+  /// No description provided for @timeframe90.
+  ///
+  /// In en, this message translates to:
+  /// **'90d'**
+  String get timeframe90;
+
+  /// Label showing how many points are displayed
+  ///
+  /// In en, this message translates to:
+  /// **'Last {count} points'**
+  String lastPoints(int count);
+
+  /// No description provided for @updatedJustNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Updated just now'**
+  String get updatedJustNow;
+
+  /// No description provided for @minLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Min'**
+  String get minLabel;
+
+  /// No description provided for @avgLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Avg'**
+  String get avgLabel;
+
+  /// No description provided for @maxLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Max'**
+  String get maxLabel;
+
+  /// No description provided for @periodLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Period'**
+  String get periodLabel;
+
+  /// No description provided for @changeLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Change'**
+  String get changeLabel;
+
+  /// No description provided for @peakLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Peak'**
+  String get peakLabel;
+
+  /// No description provided for @lowestLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Lowest'**
+  String get lowestLabel;
+
   /// No description provided for @serviceRequests.
   ///
   /// In en, this message translates to:
@@ -3598,18 +3688,6 @@ abstract class AppLocalizations {
   /// **'Sat'**
   String get saturdayShort;
 
-  /// Button text to apply chosen time to all selected days in availability modal
-  ///
-  /// In en, this message translates to:
-  /// **'Apply to all selected days'**
-  String get applyToAllSelectedDays;
-
-  /// Short description for the additional info step in the tutorial
-  ///
-  /// In en, this message translates to:
-  /// **'Additional details'**
-  String get stepAdditionalDescription;
-
   /// No description provided for @january.
   ///
   /// In en, this message translates to:
@@ -3874,29 +3952,41 @@ abstract class AppLocalizations {
   /// **'Food'**
   String get food;
 
-  /// No description provided for @details.
-  ///
-  /// In en, this message translates to:
-  /// **'Details'**
-  String get details;
-
-  /// No description provided for @bookings.
+  /// Bookings label
   ///
   /// In en, this message translates to:
   /// **'Bookings'**
   String get bookings;
 
-  /// No description provided for @confirmed.
+  /// Confirmed status label
   ///
   /// In en, this message translates to:
   /// **'Confirmed'**
   String get confirmed;
 
-  /// No description provided for @visitors.
+  /// Details tab label
   ///
   /// In en, this message translates to:
-  /// **'Visitors'**
-  String get visitors;
+  /// **'Details'**
+  String get details;
+
+  /// Apply settings to all selected days
+  ///
+  /// In en, this message translates to:
+  /// **'Apply to all selected days'**
+  String get applyToAllSelectedDays;
+
+  /// Previous button label
+  ///
+  /// In en, this message translates to:
+  /// **'Prev'**
+  String get prev;
+
+  /// Select option label
+  ///
+  /// In en, this message translates to:
+  /// **'Select'**
+  String get select;
 }
 
 class _AppLocalizationsDelegate

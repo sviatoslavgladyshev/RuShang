@@ -461,6 +461,15 @@ class AppLocalizationsEn extends AppLocalizations {
   String get visits => 'Visits';
 
   @override
+  String get conversion => 'Conversion';
+
+  @override
+  String get visitors => 'Visitors';
+
+  @override
+  String get time => 'Time';
+
+  @override
   String get noResultsFound => 'No results found';
 
   @override
@@ -483,9 +492,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get selectCategory => 'Select Category';
-
-  @override
-  String get select => 'Select';
 
   @override
   String get allLocations => 'All locations';
@@ -682,9 +688,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get previous => 'Previous';
-
-  @override
-  String get prev => 'Prev';
 
   @override
   String get publish => 'Publish';
@@ -1661,6 +1664,52 @@ class AppLocalizationsEn extends AppLocalizations {
   String get partnershipSuggestions => 'Possible Partners';
 
   @override
+  String get recommendation => 'Recommendation';
+
+  @override
+  String metricDetailDescription(String metric) {
+    return 'Detailed view and trends for $metric. Use the timeframe selector to inspect historical data and key summary metrics below.';
+  }
+
+  @override
+  String get timeframe7 => '7d';
+
+  @override
+  String get timeframe30 => '30d';
+
+  @override
+  String get timeframe90 => '90d';
+
+  @override
+  String lastPoints(int count) {
+    return 'Last $count points';
+  }
+
+  @override
+  String get updatedJustNow => 'Updated just now';
+
+  @override
+  String get minLabel => 'Min';
+
+  @override
+  String get avgLabel => 'Avg';
+
+  @override
+  String get maxLabel => 'Max';
+
+  @override
+  String get periodLabel => 'Period';
+
+  @override
+  String get changeLabel => 'Change';
+
+  @override
+  String get peakLabel => 'Peak';
+
+  @override
+  String get lowestLabel => 'Lowest';
+
+  @override
   String get serviceRequests => 'Service Requests';
 
   @override
@@ -1826,12 +1875,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get saturdayShort => 'Sat';
 
   @override
-  String get applyToAllSelectedDays => 'Apply to all selected days';
-
-  @override
-  String get stepAdditionalDescription => 'Additional details';
-
-  @override
   String get january => 'January';
 
   @override
@@ -1968,14 +2011,20 @@ class AppLocalizationsEn extends AppLocalizations {
   String get food => 'Food';
 
   @override
-  String get details => 'Details';
-
-  @override
   String get bookings => 'Bookings';
 
   @override
   String get confirmed => 'Confirmed';
 
   @override
-  String get visitors => 'Visitors';
+  String get details => 'Details';
+
+  @override
+  String get applyToAllSelectedDays => 'Apply to all selected days';
+
+  @override
+  String get prev => 'Prev';
+
+  @override
+  String get select => 'Select';
 }

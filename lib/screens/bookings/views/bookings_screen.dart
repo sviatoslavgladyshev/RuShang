@@ -35,10 +35,10 @@ class _DateChip extends StatelessWidget {
         width: 64,
         padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
         decoration: BoxDecoration(
-          color: isSelected ? purpleColor : Theme.of(context).cardColor,
+          color: isSelected ? Theme.of(context).colorScheme.secondary : Theme.of(context).cardColor,
           borderRadius: BorderRadius.circular(12),
           border: Border.all(
-            color: isSelected ? purpleColor : Colors.grey[300]!,
+            color: isSelected ? Theme.of(context).colorScheme.secondary : Colors.grey[300]!,
             width: 1,
           ),
         ),
@@ -57,7 +57,7 @@ class _DateChip extends StatelessWidget {
             Text(
               sublabel,
               textAlign: TextAlign.center,
-              style: TextStyle(
+                style: TextStyle(
                 color: isSelected ? Colors.white70 : Colors.grey[600],
                 fontSize: 10,
                 fontWeight: FontWeight.w500,
@@ -307,7 +307,7 @@ class _BookingsScreenState extends State<BookingsScreen> {
                     icon: const Icon(Icons.calendar_month_outlined, size: 18),
                     label: Text(l10n.selectDate),
                     style: TextButton.styleFrom(
-                      foregroundColor: primaryColor,
+                        foregroundColor: Theme.of(context).colorScheme.secondary,
                       padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
                       minimumSize: const Size(0, 0),
                       tapTargetSize: MaterialTapTargetSize.shrinkWrap,
@@ -413,10 +413,10 @@ class _BookingsScreenState extends State<BookingsScreen> {
                         child: Container(
                           padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
                           decoration: BoxDecoration(
-                            color: isSelected ? primaryColor : Theme.of(context).cardColor,
+                            color: isSelected ? Theme.of(context).colorScheme.secondary : Theme.of(context).cardColor,
                             borderRadius: BorderRadius.circular(16),
                             border: Border.all(
-                              color: isSelected ? primaryColor : Colors.grey[300]!,
+                              color: isSelected ? Theme.of(context).colorScheme.secondary : Colors.grey[300]!,
                               width: 1,
                             ),
                           ),

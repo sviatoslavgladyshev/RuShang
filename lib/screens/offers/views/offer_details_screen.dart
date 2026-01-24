@@ -196,7 +196,7 @@ class _OfferDetailsScreenState extends State<OfferDetailsScreen> with TickerProv
       case 'completed':
         return successColor;
       case 'confirmed':
-        return primaryColor;
+        return Theme.of(context).colorScheme.secondary;
       case 'pending':
         return Colors.orange;
       case 'cancelled':
@@ -243,9 +243,9 @@ class _OfferDetailsScreenState extends State<OfferDetailsScreen> with TickerProv
         ),
         bottom: TabBar(
           controller: _tabController,
-          labelColor: primaryColor,
+          labelColor: Theme.of(context).colorScheme.secondary,
           unselectedLabelColor: Theme.of(context).textTheme.bodySmall?.color,
-          indicatorColor: primaryColor,
+          indicatorColor: Theme.of(context).colorScheme.secondary,
           overlayColor: MaterialStateProperty.all(Colors.transparent),
           splashFactory: NoSplash.splashFactory,
           tabs: [

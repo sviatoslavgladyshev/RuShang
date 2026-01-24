@@ -371,8 +371,8 @@ class PartnerDetailsScreen extends StatelessWidget {
                             // Navigator.pushNamed(context, productDetailsScreenRoute, arguments: partner.id);
                           },
                           style: OutlinedButton.styleFrom(
-                            foregroundColor: primaryColor,
-                            side: BorderSide(color: primaryColor),
+                            foregroundColor: Theme.of(context).colorScheme.secondary,
+                            side: BorderSide(color: Theme.of(context).colorScheme.secondary),
                             padding: const EdgeInsets.symmetric(vertical: 12),
                             minimumSize: const Size(0, 48),
                           ),
@@ -388,7 +388,7 @@ class PartnerDetailsScreen extends StatelessWidget {
                             // Navigator.pushNamed(context, createB2BOfferScreenRoute, arguments: partner.id);
                           },
                           style: ElevatedButton.styleFrom(
-                            backgroundColor: primaryColor,
+                            backgroundColor: Theme.of(context).colorScheme.secondary,
                             foregroundColor: Colors.white,
                             padding: const EdgeInsets.symmetric(vertical: 12),
                             minimumSize: const Size(0, 48),

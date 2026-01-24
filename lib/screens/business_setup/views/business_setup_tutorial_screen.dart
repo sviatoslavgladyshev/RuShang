@@ -14,6 +14,7 @@ import 'package:shop/components/custom_country_picker.dart';
 import 'package:shop/utils/phone_formatter.dart';
 import 'package:shop/route/route_constants.dart';
 import 'package:shop/models/category_model.dart';
+import 'package:shop/entry_point.dart';
 import 'package:shop/components/custom_text_field.dart';
 import 'package:shop/components/custom_address_field.dart';
 import 'package:shop/components/custom_select_field.dart';
@@ -80,7 +81,8 @@ class _BusinessSetupTutorialScreenState extends State<BusinessSetupTutorialScree
   @override
   void initState() {
     super.initState();
-    _loadSavedData();
+    // Do not load saved tutorial data here to ensure a fresh, empty tutorial
+    // experience for users visiting the tutorial screen.
     // Precache tutorial images after first frame to avoid first-step image load delay
     WidgetsBinding.instance.addPostFrameCallback((_) {
       _precacheTutorialImages();
@@ -105,30 +107,10 @@ class _BusinessSetupTutorialScreenState extends State<BusinessSetupTutorialScree
   }
 
   Future<void> _loadSavedData() async {
-    try {
-      final prefs = await SharedPreferences.getInstance();
-      final tutorialCompleted = prefs.getBool('tutorialCompleted') ?? false;
-      
-      if (tutorialCompleted) {
-        // Load saved data
-        setState(() {
-          _businessNameController.text = prefs.getString('tutorial_businessName') ?? '';
-          _businessCategory = prefs.getString('tutorial_businessCategory');
-          _businessDescriptionController.text = prefs.getString('tutorial_businessDescription') ?? '';
-          _targetAudience = prefs.getString('tutorial_targetAudience');
-          _businessWebsiteController.text = prefs.getString('tutorial_businessWebsite') ?? '';
-          _businessPhoneController.text = prefs.getString('tutorial_businessPhone') ?? '';
-          _telegramController.text = prefs.getString('tutorial_telegram') ?? '';
-          _wechatController.text = prefs.getString('tutorial_wechat') ?? '';
-          _whatsappController.text = prefs.getString('tutorial_whatsapp') ?? '';
-          _instagramController.text = prefs.getString('tutorial_instagram') ?? '';
-          _availabilityController.text = prefs.getString('tutorial_availability') ?? '';
-          _businessImageUrl = prefs.getString('tutorial_businessImageUrl');
-        });
-      }
-    } catch (e) {
-      print('Error loading saved tutorial data: $e');
-    }
+    // Intentionally do not load saved tutorial fields from SharedPreferences.
+    // The tutorial should always start with empty fields for a first-time
+    // (and repeatable) experience.
+    return;
   }
 
   // Tutorial category images to precache for instant display on step 1
@@ -236,25 +218,25 @@ class _BusinessSetupTutorialScreenState extends State<BusinessSetupTutorialScree
       if (mounted) {
         try {
           final prefs = await SharedPreferences.getInstance();
+          // Keep the completed flag but do NOT save personal/business fields.
           await prefs.setBool('tutorialCompleted', true);
-          
-          // Save tutorial data locally for testing
-          await prefs.setString('tutorial_businessName', _businessNameController.text);
-          await prefs.setString('tutorial_businessCategory', _businessCategory ?? '');
-          await prefs.setString('tutorial_businessDescription', _businessDescriptionController.text);
-          await prefs.setString('tutorial_targetAudience', _targetAudience ?? '');
-          await prefs.setString('tutorial_businessWebsite', _businessWebsiteController.text);
-          await prefs.setString('tutorial_businessPhone', _businessPhoneController.text);
-          await prefs.setString('tutorial_telegram', _telegramController.text);
-          await prefs.setString('tutorial_wechat', _wechatController.text);
-          await prefs.setString('tutorial_whatsapp', _whatsappController.text);
-          await prefs.setString('tutorial_instagram', _instagramController.text);
-          await prefs.setString('tutorial_availability', _availabilityController.text);
-          if (_businessImageUrl != null) {
-            await prefs.setString('tutorial_businessImageUrl', _businessImageUrl!);
-          }
+
+          // Remove any previously stored tutorial data to avoid pre-filling
+          // tutorial fields on subsequent visits.
+          await prefs.remove('tutorial_businessName');
+          await prefs.remove('tutorial_businessCategory');
+          await prefs.remove('tutorial_businessDescription');
+          await prefs.remove('tutorial_targetAudience');
+          await prefs.remove('tutorial_businessWebsite');
+          await prefs.remove('tutorial_businessPhone');
+          await prefs.remove('tutorial_telegram');
+          await prefs.remove('tutorial_wechat');
+          await prefs.remove('tutorial_whatsapp');
+          await prefs.remove('tutorial_instagram');
+          await prefs.remove('tutorial_availability');
+          await prefs.remove('tutorial_businessImageUrl');
         } catch (e) {
-          print('Could not save tutorialCompleted: $e');
+          print('Could not update tutorial completion flag: $e');
         }
       }
 
@@ -263,8 +245,19 @@ class _BusinessSetupTutorialScreenState extends State<BusinessSetupTutorialScree
           _isLoading = false;
         });
 
-        // Go directly to app like skip does
-        Navigator.pushNamedAndRemoveUntil(context, entryPointScreenRoute, (route) => false);
+        // Go directly to app like skip does — use a pure fade transition.
+        Navigator.of(context).pushAndRemoveUntil(
+          PageRouteBuilder(
+            pageBuilder: (context, animation, secondaryAnimation) => const EntryPoint(),
+            transitionsBuilder: (context, animation, secondaryAnimation, child) {
+              final curved = CurvedAnimation(parent: animation, curve: Curves.easeInOutCubic);
+              return FadeTransition(opacity: curved, child: child);
+            },
+            transitionDuration: const Duration(milliseconds: 450),
+            reverseTransitionDuration: const Duration(milliseconds: 300),
+          ),
+          (route) => false,
+        );
       }
     } catch (e) {
       if (mounted) {
@@ -280,8 +273,19 @@ class _BusinessSetupTutorialScreenState extends State<BusinessSetupTutorialScree
           print('Could not save tutorialCompleted: $saveError');
         }
         
-        // Still go to app even if there's an error
-        Navigator.pushNamedAndRemoveUntil(context, entryPointScreenRoute, (route) => false);
+        // Still go to app even if there's an error — fade-only transition.
+        Navigator.of(context).pushAndRemoveUntil(
+          PageRouteBuilder(
+            pageBuilder: (context, animation, secondaryAnimation) => const EntryPoint(),
+            transitionsBuilder: (context, animation, secondaryAnimation, child) {
+              final curved = CurvedAnimation(parent: animation, curve: Curves.easeInOutCubic);
+              return FadeTransition(opacity: curved, child: child);
+            },
+            transitionDuration: const Duration(milliseconds: 450),
+            reverseTransitionDuration: const Duration(milliseconds: 300),
+          ),
+          (route) => false,
+        );
       }
     }
   }
@@ -1163,9 +1167,16 @@ class _BusinessSetupTutorialScreenState extends State<BusinessSetupTutorialScree
                   ? null
                   : () {
                       if (_currentStep == 0) {
-                        Navigator.pushNamedAndRemoveUntil(
-                          context,
-                          entryPointScreenRoute,
+                        Navigator.of(context).pushAndRemoveUntil(
+                          PageRouteBuilder(
+                            pageBuilder: (context, animation, secondaryAnimation) => const EntryPoint(),
+                            transitionsBuilder: (context, animation, secondaryAnimation, child) {
+                              final curved = CurvedAnimation(parent: animation, curve: Curves.easeInOutCubic);
+                              return FadeTransition(opacity: curved, child: child);
+                            },
+                            transitionDuration: const Duration(milliseconds: 450),
+                            reverseTransitionDuration: const Duration(milliseconds: 300),
+                          ),
                           (route) => false,
                         );
                       } else {
@@ -1376,9 +1387,16 @@ class _BusinessSetupTutorialScreenState extends State<BusinessSetupTutorialScree
 
   void _onSkipOrBack() {
     if (_currentStep == 0) {
-      Navigator.pushNamedAndRemoveUntil(
-        context,
-        entryPointScreenRoute,
+      Navigator.of(context).pushAndRemoveUntil(
+        PageRouteBuilder(
+          pageBuilder: (context, animation, secondaryAnimation) => const EntryPoint(),
+          transitionsBuilder: (context, animation, secondaryAnimation, child) {
+            final curved = CurvedAnimation(parent: animation, curve: Curves.easeInOutCubic);
+            return FadeTransition(opacity: curved, child: child);
+          },
+          transitionDuration: const Duration(milliseconds: 450),
+          reverseTransitionDuration: const Duration(milliseconds: 300),
+        ),
         (route) => false,
       );
     } else {
@@ -1528,35 +1546,36 @@ class _BusinessSetupTutorialScreenState extends State<BusinessSetupTutorialScree
           _buildStepIndicator(l10n),
           // Form Content
           Expanded(
-            child: AnimatedSwitcher(
-                duration: const Duration(milliseconds: 220),
-                switchInCurve: Curves.easeInOut,
-                switchOutCurve: Curves.easeInOut,
-                // Keep previous children stacked to avoid layout shifts when content sizes differ
-                layoutBuilder: (Widget? currentChild, List<Widget> previousChildren) {
-                  return Stack(
-                    alignment: Alignment.topCenter,
-                    children: <Widget>[
-                      ...previousChildren,
-                      if (currentChild != null) currentChild,
-                    ],
-                  );
-                },
-                // Simple fade transition only (no sliding)
-                transitionBuilder: (Widget child, Animation<double> animation) {
-                  return FadeTransition(opacity: animation, child: child);
-                },
-              child: SingleChildScrollView(
-                key: ValueKey<int>(_currentStep),
-                padding: const EdgeInsets.only(
-                  left: defaultPadding,
-                  right: defaultPadding,
-                  top: defaultPadding,
-                  bottom: defaultPadding * 4,
+                child: AnimatedSwitcher(
+                  duration: const Duration(milliseconds: 450),
+                  switchInCurve: Curves.easeInOut,
+                  switchOutCurve: Curves.easeInOut,
+                  // Keep previous children stacked to avoid layout shifts when content sizes differ
+                  layoutBuilder: (Widget? currentChild, List<Widget> previousChildren) {
+                    return Stack(
+                      alignment: Alignment.topCenter,
+                      children: <Widget>[
+                        ...previousChildren,
+                        if (currentChild != null) currentChild,
+                      ],
+                    );
+                  },
+                  // Smooth fade-only transition between steps.
+                  transitionBuilder: (Widget child, Animation<double> animation) {
+                    final curved = CurvedAnimation(parent: animation, curve: Curves.easeInOutCubic);
+                    return FadeTransition(opacity: curved, child: child);
+                  },
+                child: SingleChildScrollView(
+                  key: ValueKey<int>(_currentStep),
+                  padding: const EdgeInsets.only(
+                    left: defaultPadding,
+                    right: defaultPadding,
+                    top: defaultPadding,
+                    bottom: defaultPadding * 4,
+                  ),
+                  child: _buildCurrentStepContent(l10n),
                 ),
-                child: _buildCurrentStepContent(l10n),
               ),
-            ),
           ),
           // bottom nav removed; controls are in AppBar
         ],

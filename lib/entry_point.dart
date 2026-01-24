@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:hugeicons/hugeicons.dart';
 import 'package:shop/l10n/app_localizations.dart';
+
 import 'package:shop/constants.dart';
 import 'package:shop/route/screen_export.dart';
 import 'package:shop/screens/messages/views/conversations_screen.dart';
@@ -72,6 +74,10 @@ class _EntryPointState extends State<EntryPoint> {
     _cachedPages = _businessPages;
     // TODO: Re-enable auth after development
     // _setupAuthListener();
+    // Load device/location info so the home screen doesn't stay in loading state
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) _loadLocation();
+    });
   }
 
   Future<void> _fetchInitialUnreadCount(String userId, String field, String unreadField) async {
@@ -455,7 +461,7 @@ class _EntryPointState extends State<EntryPoint> {
                     child: Icon(
                       Icons.add_circle,
                       size: 28,
-                      color: primaryColor,
+                      color: Theme.of(context).colorScheme.secondary,
                     ),
                   ),
                 )
@@ -470,7 +476,7 @@ class _EntryPointState extends State<EntryPoint> {
                     child: Row(
                       mainAxisSize: MainAxisSize.min,
                       children: [
-                        Icon(Icons.location_on, size: 20, color: primaryColor),
+                        Icon(Icons.location_on, size: 20, color: Theme.of(context).colorScheme.secondary),
                         const SizedBox(width: defaultPadding / 4),
                         if (_isLoadingLocation)
                           const SizedBox(
@@ -555,22 +561,23 @@ class _EntryPointState extends State<EntryPoint> {
     SvgPicture Function(String, {Color? color}) svgIcon,
   ) {
     return [
-      BottomNavigationBarItem(
-        icon: Padding(
-          padding: const EdgeInsets.only(bottom: 4),
-          child: Icon(
-            Icons.home_outlined,
-            color: Theme.of(context).brightness == Brightness.dark
-              ? Colors.grey.shade400
-              : Colors.grey.shade600,
+          BottomNavigationBarItem(
+            icon: Padding(
+              padding: const EdgeInsets.only(bottom: 4),
+              child: HugeIcon(
+                icon: HugeIcons.strokeRoundedHome04,
+                size: 22,
+                color: Theme.of(context).brightness == Brightness.dark
+                    ? Colors.grey.shade400
+                    : Colors.grey.shade600,
+              ),
+            ),
+            activeIcon: Padding(
+              padding: const EdgeInsets.only(bottom: 4),
+              child: HugeIcon(icon: HugeIcons.strokeRoundedHome04, size: 22, color: Theme.of(context).colorScheme.secondary),
+            ),
+            label: l10n.home,
           ),
-        ),
-        activeIcon: const Padding(
-          padding: EdgeInsets.only(bottom: 4),
-          child: Icon(Icons.home, color: primaryColor),
-        ),
-        label: l10n.home,
-      ),
       BottomNavigationBarItem(
         icon: Padding(
           padding: const EdgeInsets.only(bottom: 4),
@@ -578,34 +585,29 @@ class _EntryPointState extends State<EntryPoint> {
         ),
         activeIcon: Padding(
           padding: const EdgeInsets.only(bottom: 4),
-          child: svgIcon("assets/icons/Search.svg", color: primaryColor),
+          child: svgIcon("assets/icons/Search.svg", color: Theme.of(context).colorScheme.secondary),
         ),
         label: l10n.search,
       ),
       BottomNavigationBarItem(
         icon: Padding(
           padding: const EdgeInsets.only(bottom: 4),
-          child: Icon(
-            Icons.calendar_today_outlined,
-            color: Theme.of(context).brightness == Brightness.dark
-              ? Colors.grey.shade400
-              : Colors.grey.shade600,
-          ),
+          child: HugeIcon(icon: HugeIcons.strokeRoundedNotebook, size: 20, color: Theme.of(context).brightness == Brightness.dark ? Colors.grey.shade400 : Colors.grey.shade600),
         ),
-        activeIcon: const Padding(
-          padding: EdgeInsets.only(bottom: 4),
-          child: Icon(Icons.calendar_today_outlined, color: primaryColor),
+        activeIcon: Padding(
+          padding: const EdgeInsets.only(bottom: 4),
+          child: HugeIcon(icon: HugeIcons.strokeRoundedNotebook, size: 20, color: Theme.of(context).colorScheme.secondary),
         ),
         label: l10n.myBookings,
       ),
       BottomNavigationBarItem(
         icon: Padding(
           padding: const EdgeInsets.only(bottom: 4),
-          child: svgIcon("assets/icons/Profile.svg"),
+          child: HugeIcon(icon: HugeIcons.strokeRoundedUserCircle, size: 20, color: Theme.of(context).brightness == Brightness.dark ? Colors.grey.shade400 : Colors.grey.shade600),
         ),
         activeIcon: Padding(
           padding: const EdgeInsets.only(bottom: 4),
-          child: svgIcon("assets/icons/Profile.svg", color: primaryColor),
+          child: HugeIcon(icon: HugeIcons.strokeRoundedUserCircle, size: 20, color: Theme.of(context).colorScheme.secondary),
         ),
         label: l10n.profile,
       ),
@@ -620,52 +622,44 @@ class _EntryPointState extends State<EntryPoint> {
       BottomNavigationBarItem(
         icon: Padding(
           padding: const EdgeInsets.only(bottom: 4),
-          child: Icon(
-            Icons.home_outlined,
-            color: Theme.of(context).iconTheme.color?.withOpacity(
-                Theme.of(context).brightness == Brightness.dark ? 0.3 : 1),
-          ),
+          child: HugeIcon(icon: HugeIcons.strokeRoundedHome04, size: 22, color: Theme.of(context).brightness == Brightness.dark ? Colors.grey.shade400.withOpacity(0.3) : Colors.grey.shade600.withOpacity(1)),
         ),
-        activeIcon: const Padding(
-          padding: EdgeInsets.only(bottom: 4),
-          child: Icon(Icons.home, color: primaryColor),
+        activeIcon: Padding(
+          padding: const EdgeInsets.only(bottom: 4),
+          child: HugeIcon(icon: HugeIcons.strokeRoundedHome04, size: 22, color: Theme.of(context).colorScheme.secondary),
         ),
         label: l10n.home,
       ),
       BottomNavigationBarItem(
         icon: Padding(
           padding: const EdgeInsets.only(bottom: 4),
-          child: Icon(
-            Icons.event_note_outlined,
-            color: Theme.of(context).iconTheme.color?.withOpacity(
-                Theme.of(context).brightness == Brightness.dark ? 0.3 : 1),
-          ),
+          child: HugeIcon(icon: HugeIcons.strokeRoundedNotebook, size: 22, color: Theme.of(context).brightness == Brightness.dark ? Colors.grey.shade400.withOpacity(0.3) : Colors.grey.shade600.withOpacity(1)),
         ),
-        activeIcon: const Padding(
-          padding: EdgeInsets.only(bottom: 4),
-          child: Icon(Icons.event_note, color: primaryColor),
+        activeIcon: Padding(
+          padding: const EdgeInsets.only(bottom: 4),
+          child: HugeIcon(icon: HugeIcons.strokeRoundedNotebook, size: 22, color: Theme.of(context).colorScheme.secondary),
         ),
         label: l10n.myBookings,
       ),
       BottomNavigationBarItem(
         icon: Padding(
           padding: const EdgeInsets.only(bottom: 4),
-          child: svgIcon("assets/icons/Discount.svg"),
+          child: HugeIcon(icon: HugeIcons.strokeRoundedBriefcase01, size: 22, color: Theme.of(context).brightness == Brightness.dark ? Colors.grey.shade400 : Colors.grey.shade600),
         ),
         activeIcon: Padding(
           padding: const EdgeInsets.only(bottom: 4),
-          child: svgIcon("assets/icons/Discount.svg", color: primaryColor),
+          child: HugeIcon(icon: HugeIcons.strokeRoundedBriefcase01, size: 22, color: Theme.of(context).colorScheme.secondary),
         ),
-        label: l10n.offers,
+        label: l10n.business,
       ),
       BottomNavigationBarItem(
         icon: Padding(
           padding: const EdgeInsets.only(bottom: 4),
-          child: svgIcon("assets/icons/Profile.svg"),
+          child: HugeIcon(icon: HugeIcons.strokeRoundedUserCircle, size: 22, color: Theme.of(context).brightness == Brightness.dark ? Colors.grey.shade400.withOpacity(0.3) : Colors.grey.shade600.withOpacity(1)),
         ),
         activeIcon: Padding(
           padding: const EdgeInsets.only(bottom: 4),
-          child: svgIcon("assets/icons/Profile.svg", color: primaryColor),
+          child: HugeIcon(icon: HugeIcons.strokeRoundedUserCircle, size: 22, color: Theme.of(context).colorScheme.secondary),
         ),
         label: l10n.profile,
       ),
@@ -681,16 +675,17 @@ class _EntryPointState extends State<EntryPoint> {
         index: 0,
         icon: Padding(
           padding: const EdgeInsets.only(bottom: 2),
-          child: Icon(
-            Icons.home_sharp,
+          child: HugeIcon(
+            icon: HugeIcons.strokeRoundedHome04,
+            size: 22,
             color: Theme.of(context).brightness == Brightness.dark
                 ? Colors.grey.shade400
                 : Colors.grey.shade600,
           ),
         ),
-        activeIcon: const Padding(
-          padding: EdgeInsets.only(bottom: 2),
-          child: Icon(Icons.home_rounded, color: primaryColor),
+        activeIcon: Padding(
+          padding: const EdgeInsets.only(bottom: 2),
+          child: HugeIcon(icon: HugeIcons.strokeRoundedHome04, size: 22, color: Theme.of(context).colorScheme.secondary),
         ),
         label: l10n.home,
       ),
@@ -702,7 +697,7 @@ class _EntryPointState extends State<EntryPoint> {
         ),
         activeIcon: Padding(
           padding: const EdgeInsets.only(bottom: 2),
-          child: svgIcon("assets/icons/Search.svg", color: primaryColor),
+          child: svgIcon("assets/icons/Search.svg", color: Theme.of(context).colorScheme.secondary),
         ),
         label: l10n.search,
       ),
@@ -710,16 +705,11 @@ class _EntryPointState extends State<EntryPoint> {
         index: 2,
         icon: Padding(
           padding: const EdgeInsets.only(bottom: 2),
-          child: Icon(
-            Icons.calendar_today_outlined,
-            color: Theme.of(context).brightness == Brightness.dark
-                ? Colors.grey.shade400
-                : Colors.grey.shade600,
-          ),
+          child: HugeIcon(icon: HugeIcons.strokeRoundedNotebook, size: 20, color: Theme.of(context).brightness == Brightness.dark ? Colors.grey.shade400 : Colors.grey.shade600),
         ),
-        activeIcon: const Padding(
-          padding: EdgeInsets.only(bottom: 2),
-          child: Icon(Icons.calendar_today_outlined, color: primaryColor),
+        activeIcon: Padding(
+          padding: const EdgeInsets.only(bottom: 2),
+          child: HugeIcon(icon: HugeIcons.strokeRoundedNotebook, size: 20, color: Theme.of(context).colorScheme.secondary),
         ),
         label: l10n.myBookings,
       ),
@@ -727,11 +717,11 @@ class _EntryPointState extends State<EntryPoint> {
         index: 3,
         icon: Padding(
           padding: const EdgeInsets.only(bottom: 2),
-          child: svgIcon("assets/icons/Profile.svg"),
+          child: HugeIcon(icon: HugeIcons.strokeRoundedUserCircle, size: 20, color: Theme.of(context).brightness == Brightness.dark ? Colors.grey.shade400 : Colors.grey.shade600),
         ),
         activeIcon: Padding(
           padding: const EdgeInsets.only(bottom: 2),
-          child: svgIcon("assets/icons/Profile.svg", color: primaryColor),
+          child: HugeIcon(icon: HugeIcons.strokeRoundedUserCircle, size: 20, color: Theme.of(context).colorScheme.secondary),
         ),
         label: l10n.profile,
       ),
@@ -747,16 +737,11 @@ class _EntryPointState extends State<EntryPoint> {
         index: 0,
         icon: Padding(
           padding: const EdgeInsets.only(bottom: 2),
-          child: Icon(
-            Icons.home_sharp,
-            color: Theme.of(context).brightness == Brightness.dark
-              ? Colors.grey.shade400
-              : Colors.grey.shade600,
-          ),
+          child: HugeIcon(icon: HugeIcons.strokeRoundedHome04, size: 20, color: Theme.of(context).brightness == Brightness.dark ? Colors.grey.shade400 : Colors.grey.shade600),
         ),
-        activeIcon: const Padding(
-          padding: EdgeInsets.only(bottom: 2),
-          child: Icon(Icons.home_rounded, color: primaryColor),
+        activeIcon: Padding(
+          padding: const EdgeInsets.only(bottom: 2),
+          child: HugeIcon(icon: HugeIcons.strokeRoundedHome04, size: 20, color: Theme.of(context).colorScheme.secondary),
         ),
         label: l10n.home,
       ),
@@ -764,16 +749,11 @@ class _EntryPointState extends State<EntryPoint> {
         index: 1,
         icon: Padding(
           padding: const EdgeInsets.only(bottom: 2),
-          child: Icon(
-            Icons.event_note_outlined,
-            color: Theme.of(context).brightness == Brightness.dark
-              ? Colors.grey.shade400
-              : Colors.grey.shade600,
-          ),
+          child: HugeIcon(icon: HugeIcons.strokeRoundedNotebook, size: 20, color: Theme.of(context).brightness == Brightness.dark ? Colors.grey.shade400 : Colors.grey.shade600),
         ),
-        activeIcon: const Padding(
-          padding: EdgeInsets.only(bottom: 2),
-          child: Icon(Icons.event_note, color: primaryColor),
+        activeIcon: Padding(
+          padding: const EdgeInsets.only(bottom: 2),
+          child: HugeIcon(icon: HugeIcons.strokeRoundedNotebook, size: 20, color: Theme.of(context).colorScheme.secondary),
         ),
         label: l10n.myBookings,
       ),
@@ -781,23 +761,23 @@ class _EntryPointState extends State<EntryPoint> {
         index: 2,
         icon: Padding(
           padding: const EdgeInsets.only(bottom: 2),
-          child: svgIcon("assets/icons/Discount.svg"),
+          child: HugeIcon(icon: HugeIcons.strokeRoundedBriefcase01, size: 20, color: Theme.of(context).brightness == Brightness.dark ? Colors.grey.shade400 : Colors.grey.shade600),
         ),
         activeIcon: Padding(
           padding: const EdgeInsets.only(bottom: 2),
-          child: svgIcon("assets/icons/Discount.svg", color: primaryColor),
+          child: HugeIcon(icon: HugeIcons.strokeRoundedBriefcase01, size: 20, color: Theme.of(context).colorScheme.secondary),
         ),
-        label: l10n.offers,
+        label: l10n.business,
       ),
       _shadcnNavItem(
         index: 3,
         icon: Padding(
           padding: const EdgeInsets.only(bottom: 2),
-          child: svgIcon("assets/icons/Profile.svg"),
+          child: HugeIcon(icon: HugeIcons.strokeRoundedUserCircle, size: 20, color: Theme.of(context).brightness == Brightness.dark ? Colors.grey.shade400 : Colors.grey.shade600),
         ),
         activeIcon: Padding(
           padding: const EdgeInsets.only(bottom: 2),
-          child: svgIcon("assets/icons/Profile.svg", color: primaryColor),
+          child: HugeIcon(icon: HugeIcons.strokeRoundedUserCircle, size: 20, color: Theme.of(context).colorScheme.secondary),
         ),
         label: l10n.profile,
       ),
@@ -813,7 +793,7 @@ class _EntryPointState extends State<EntryPoint> {
     final bool active = _currentIndex == index;
     final isDarkLocal = Theme.of(context).brightness == Brightness.dark;
     final grayInactive = isDarkLocal ? Colors.grey.shade400 : Colors.grey.shade600;
-    final textColor = active ? primaryColor : grayInactive;
+    final textColor = active ? Theme.of(context).colorScheme.secondary : grayInactive;
 
     return Expanded(
       child: InkWell(

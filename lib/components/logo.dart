@@ -11,7 +11,7 @@ Widget buildLogo(BuildContext context) {
         width: 8,
         height: 8,
         decoration: BoxDecoration(
-          color: primaryColor,
+          color: Theme.of(context).colorScheme.secondary,
           shape: BoxShape.circle,
         ),
       ),
@@ -20,7 +20,7 @@ Widget buildLogo(BuildContext context) {
         width: 8,
         height: 8,
         decoration: BoxDecoration(
-          color: primaryColor.withOpacity(0.6),
+          color: Theme.of(context).colorScheme.secondary.withOpacity(0.6),
           shape: BoxShape.circle,
         ),
       ),
@@ -29,7 +29,7 @@ Widget buildLogo(BuildContext context) {
         width: 8,
         height: 8,
         decoration: BoxDecoration(
-          color: primaryColor.withOpacity(0.3),
+          color: Theme.of(context).colorScheme.secondary.withOpacity(0.3),
           shape: BoxShape.circle,
         ),
       ),

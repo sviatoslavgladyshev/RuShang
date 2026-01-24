@@ -450,6 +450,15 @@ class AppLocalizationsZh extends AppLocalizations {
   String get visits => '访问';
 
   @override
+  String get conversion => '转化率';
+
+  @override
+  String get visitors => '访客';
+
+  @override
+  String get time => '时长';
+
+  @override
   String get noResultsFound => '未找到结果';
 
   @override
@@ -472,9 +481,6 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get selectCategory => '选择类别';
-
-  @override
-  String get select => '选择';
 
   @override
   String get allLocations => '所有位置';
@@ -664,9 +670,6 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get previous => '上一步';
-
-  @override
-  String get prev => 'Prev';
 
   @override
   String get publish => '发布';
@@ -1622,6 +1625,52 @@ class AppLocalizationsZh extends AppLocalizations {
   String get partnershipSuggestions => '可能的合作伙伴';
 
   @override
+  String get recommendation => '推荐';
+
+  @override
+  String metricDetailDescription(String metric) {
+    return '$metric 的详细视图和趋势。使用时间范围选择查看历史数据和关键摘要指标。';
+  }
+
+  @override
+  String get timeframe7 => '7天';
+
+  @override
+  String get timeframe30 => '30天';
+
+  @override
+  String get timeframe90 => '90天';
+
+  @override
+  String lastPoints(int count) {
+    return '最近 $count 个点';
+  }
+
+  @override
+  String get updatedJustNow => '刚刚更新';
+
+  @override
+  String get minLabel => '最小';
+
+  @override
+  String get avgLabel => '平均';
+
+  @override
+  String get maxLabel => '最大';
+
+  @override
+  String get periodLabel => '周期';
+
+  @override
+  String get changeLabel => '变化';
+
+  @override
+  String get peakLabel => '峰值';
+
+  @override
+  String get lowestLabel => '最低';
+
+  @override
   String get serviceRequests => '服务请求';
 
   @override
@@ -1784,12 +1833,6 @@ class AppLocalizationsZh extends AppLocalizations {
   String get saturdayShort => '周六';
 
   @override
-  String get applyToAllSelectedDays => 'Apply to all selected days';
-
-  @override
-  String get stepAdditionalDescription => 'Additional details';
-
-  @override
   String get january => '一月';
 
   @override
@@ -1922,14 +1965,20 @@ class AppLocalizationsZh extends AppLocalizations {
   String get food => '食品';
 
   @override
-  String get details => 'Details';
+  String get bookings => '预订';
 
   @override
-  String get bookings => 'Bookings';
+  String get confirmed => '已确认';
 
   @override
-  String get confirmed => 'Confirmed';
+  String get details => '详细信息';
 
   @override
-  String get visitors => 'Visitors';
+  String get applyToAllSelectedDays => '应用于所有选定的日期';
+
+  @override
+  String get prev => '上一步';
+
+  @override
+  String get select => '选择';
 }
