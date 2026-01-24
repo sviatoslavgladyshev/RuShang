@@ -1928,6 +1928,12 @@ class AppLocalizationsRu extends AppLocalizations {
   String get selectMonthYear => 'Выбрать месяц и год';
 
   @override
+  String get selectMonth => 'Выбрать месяц';
+
+  @override
+  String get selectYear => 'Выбрать год';
+
+  @override
   String get today => 'Сегодня';
 
   @override

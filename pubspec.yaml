@@ -46,6 +46,8 @@ dependencies:
   # shadcn_ui
   shadcn_ui: 0.43.4
   hugeicons: any
+  flutter_customizable_calendar:
+    path: packages/flutter_customizable_calendar
 
 dev_dependencies:
   flutter_test:

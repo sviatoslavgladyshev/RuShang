@@ -1872,6 +1872,12 @@ class AppLocalizationsZh extends AppLocalizations {
   String get selectMonthYear => '选择月份和年份';
 
   @override
+  String get selectMonth => '选择月份';
+
+  @override
+  String get selectYear => '选择年份';
+
+  @override
   String get today => '今天';
 
   @override

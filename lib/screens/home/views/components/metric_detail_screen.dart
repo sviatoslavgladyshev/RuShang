@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:shop/constants.dart';
 import 'package:shop/l10n/app_localizations.dart';
 import 'package:shop/components/shadcn_widgets.dart';
+import 'package:flutter_customizable_calendar/flutter_customizable_calendar.dart';
 
 // NOTE: using a fixed readable horizontal spacing for points so the chart
 // can be rendered wider than the viewport and scrolled horizontally.
@@ -96,7 +97,7 @@ class _MetricDetailScreenState extends State<MetricDetailScreen> {
                         builder: (ctx) => Dialog(
                           shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
                           child: Padding(
-                            padding: EdgeInsets.zero,
+                            padding: const EdgeInsets.all(defaultPadding),
                             child: SingleCalendar(highlightColor: color),
                           ),
                         ),
@@ -688,58 +689,36 @@ class ShadCalendar extends StatelessWidget {
         decoration: BoxDecoration(borderRadius: BorderRadius.circular(12), color: bg),
         child: Column(mainAxisSize: MainAxisSize.min, children: [
           Text('Select range', style: Theme.of(context).textTheme.titleMedium),
-          const SizedBox(height: 8),
+          SizedBox(height: defaultPadding),
           Text('Range picker not yet implemented', style: Theme.of(context).textTheme.bodySmall),
         ]),
       );
     }
 
     // Single-date calendar
-    // wrap CalendarDatePicker in a Theme that applies the highlight color
+    // wrap the vendored `CustomizableCalendar` in a Theme that applies the highlight color
     final effectivePrimary = highlightColor ?? Theme.of(context).colorScheme.primary;
-    // ensure selected/today text is white by setting onPrimary
     final effectiveColorScheme = Theme.of(context).colorScheme.copyWith(primary: effectivePrimary, onPrimary: Colors.white);
+
+    // Return only the custom calendar grid (no Material header, no translation/overlay).
+    // The parent (`SingleCalendar`) supplies a custom header above this widget
+    // and buttons below it, so we keep this widget lean and flexible.
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 0),
       decoration: BoxDecoration(borderRadius: BorderRadius.circular(12), color: bg),
-      child: SizedBox(
-        width: 340,
-        height: 250,
-        child: Stack(
-          children: [
-             Theme(
-               data: Theme.of(context).copyWith(colorScheme: effectiveColorScheme),
-               child: Transform.translate(
-                offset: const Offset(0, -26),
-                 child: CalendarDatePicker(
-                   key: ValueKey(selected?.toIso8601String() ?? 'initial'),
-                   initialDate: selected ?? initial,
-                   firstDate: firstDateFinal,
-                   lastDate: lastDateFinal,
-                   onDateChanged: (d) {
-                     if (onDateChanged != null) onDateChanged!(d);
-                   },
-                 ),
-               ),
-             ),
-            // overlay top header area to hide CalendarDatePicker's built-in
-            // month/year selector and arrows since we provide a custom header
-            Positioned(
-              top: 0,
-              left: 0,
-              right: 0,
-              height: 8,
-              child: GestureDetector(
-                onTap: () {}, // consume taps so internal header is inert
-                child: Container(
-                  decoration: BoxDecoration(
-                    color: bg,
-                    borderRadius: const BorderRadius.vertical(top: Radius.circular(8)),
-                  ),
-                ),
-              ),
+      child: Theme(
+        data: Theme.of(context).copyWith(colorScheme: effectiveColorScheme),
+        child: Center(
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(maxWidth: 340),
+            child: CustomizableCalendar(
+              initialDate: selected ?? initial,
+              firstDate: firstDateFinal,
+              lastDate: lastDateFinal,
+              onDateChanged: onDateChanged,
+              highlightColor: effectivePrimary,
             ),
-          ],
+          ),
         ),
       ),
     );
@@ -758,6 +737,11 @@ class _SingleCalendarState extends State<SingleCalendar> {
   final today = DateTime.now();
   late DateTime _selected = today;
 
+  String _capitalize(String s) {
+    if (s.isEmpty) return s;
+    return s[0].toUpperCase() + s.substring(1);
+  }
+
   List<String> _shortMonthNames(BuildContext context) {
     final locale = Localizations.localeOf(context).toString();
     // DateFormat.MMM gives abbreviated month names for the locale
@@ -775,16 +759,28 @@ class _SingleCalendarState extends State<SingleCalendar> {
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              ShadcnGhostButton(
-                onPressed: () {
-                  setState(() {
-                    final tmp = DateTime(_selected.year, _selected.month - 1, 1);
-                    final maxDay = DateTime(tmp.year, tmp.month + 1, 0).day;
-                    final day = math.min(_selected.day, maxDay);
-                    _selected = DateTime(tmp.year, tmp.month, day);
-                  });
-                },
-                child: Icon(Icons.chevron_left, size: 20, color: widget.highlightColor ?? Theme.of(context).colorScheme.onBackground),
+              Material(
+                color: Colors.transparent,
+                child: InkWell(
+                  borderRadius: BorderRadius.circular(10),
+                  onTap: () {
+                    setState(() {
+                      final tmp = DateTime(_selected.year, _selected.month - 1, 1);
+                      final maxDay = DateTime(tmp.year, tmp.month + 1, 0).day;
+                      final day = math.min(_selected.day, maxDay);
+                      _selected = DateTime(tmp.year, tmp.month, day);
+                    });
+                  },
+                  child: Container(
+                    padding: const EdgeInsets.all(6),
+                    decoration: BoxDecoration(
+                      color: Colors.transparent,
+                      borderRadius: BorderRadius.circular(10),
+                      border: Border.all(color: Theme.of(context).colorScheme.onSurface.withOpacity(0.18)),
+                    ),
+                    child: Icon(Icons.chevron_left, size: 20, color: Colors.black),
+                  ),
+                ),
               ),
               // month and year are clickable to open pickers
               Row(
@@ -803,7 +799,7 @@ class _SingleCalendarState extends State<SingleCalendar> {
                     },
                     child: Padding(
                       padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 4),
-                      child: Text(_shortMonthNames(context)[_selected.month - 1], style: Theme.of(context).textTheme.titleMedium),
+                      child: Text(_capitalize(_shortMonthNames(context)[_selected.month - 1]), style: Theme.of(context).textTheme.titleMedium),
                     ),
                   ),
                   GestureDetector(
@@ -824,16 +820,28 @@ class _SingleCalendarState extends State<SingleCalendar> {
                   ),
                 ],
               ),
-              ShadcnGhostButton(
-                onPressed: () {
-                  setState(() {
-                    final tmp = DateTime(_selected.year, _selected.month + 1, 1);
-                    final maxDay = DateTime(tmp.year, tmp.month + 1, 0).day;
-                    final day = math.min(_selected.day, maxDay);
-                    _selected = DateTime(tmp.year, tmp.month, day);
-                  });
-                },
-                child: Icon(Icons.chevron_right, size: 20, color: widget.highlightColor ?? Theme.of(context).colorScheme.onBackground),
+              Material(
+                color: Colors.transparent,
+                child: InkWell(
+                  borderRadius: BorderRadius.circular(10),
+                  onTap: () {
+                    setState(() {
+                      final tmp = DateTime(_selected.year, _selected.month + 1, 1);
+                      final maxDay = DateTime(tmp.year, tmp.month + 1, 0).day;
+                      final day = math.min(_selected.day, maxDay);
+                      _selected = DateTime(tmp.year, tmp.month, day);
+                    });
+                  },
+                  child: Container(
+                    padding: const EdgeInsets.all(6),
+                    decoration: BoxDecoration(
+                      color: Colors.transparent,
+                      borderRadius: BorderRadius.circular(10),
+                      border: Border.all(color: Theme.of(context).colorScheme.onSurface.withOpacity(0.18)),
+                    ),
+                    child: Icon(Icons.chevron_right, size: 20, color: Colors.black),
+                  ),
+                ),
               ),
             ],
           ),
@@ -845,27 +853,48 @@ class _SingleCalendarState extends State<SingleCalendar> {
             highlightColor: widget.highlightColor,
             onDateChanged: (d) => setState(() => _selected = d),
           ),
-          const SizedBox(height: 8),
-          Align(
-            alignment: Alignment.centerRight,
-            child: Row(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                SizedBox(
-                    width: 84,
-                    child: ShadcnGhostButton(
-                      onPressed: () => Navigator.of(context).pop(),
-                      child: const Text('Cancel'),
-                    )),
-                const SizedBox(width: 8),
-                SizedBox(
-                    width: 84,
-                    child: ShadcnPrimaryButton(
-                      onPressed: () => Navigator.of(context).pop(_selected),
-                      child: const Text('OK'),
-                    )),
-              ],
-            ),
+          SizedBox(height: defaultPadding),
+          Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              SizedBox(
+                width: 68,
+                child: Material(
+                  color: Colors.transparent,
+                  child: InkWell(
+                    borderRadius: BorderRadius.circular(10),
+                    onTap: () => Navigator.of(context).pop(),
+                    child: Container(
+                      padding: const EdgeInsets.symmetric(vertical: 8, horizontal: 6),
+                      decoration: BoxDecoration(
+                        color: Colors.transparent,
+                        borderRadius: BorderRadius.circular(10),
+                        border: Border.all(color: Theme.of(context).colorScheme.onSurface.withOpacity(0.12)),
+                      ),
+                      child: Center(child: Text(AppLocalizations.of(context)!.cancel)),
+                    ),
+                  ),
+                ),
+              ),
+              SizedBox(
+                width: 68,
+                child: Material(
+                  color: Colors.transparent,
+                  child: InkWell(
+                    borderRadius: BorderRadius.circular(10),
+                    onTap: () => Navigator.of(context).pop(_selected),
+                    child: Container(
+                      padding: const EdgeInsets.symmetric(vertical: 8, horizontal: 6),
+                      decoration: BoxDecoration(
+                        color: Colors.black,
+                        borderRadius: BorderRadius.circular(10),
+                      ),
+                      child: Center(child: Text('OK', style: TextStyle(color: Colors.white, fontWeight: FontWeight.w700))),
+                    ),
+                  ),
+                ),
+              ),
+            ],
           ),
         ],
       ),
@@ -875,6 +904,7 @@ class _SingleCalendarState extends State<SingleCalendar> {
   Future<int?> _showYearPicker(BuildContext ctx) {
     final start = today.year - 5;
     final end = today.year; // do not allow future years
+    final l10n = AppLocalizations.of(ctx)!;
     return showDialog<int>(
       context: ctx,
       builder: (c) => Dialog(
@@ -883,11 +913,11 @@ class _SingleCalendarState extends State<SingleCalendar> {
           width: 200,
           height: 320,
           child: Padding(
-            padding: const EdgeInsets.all(12.0),
+            padding: EdgeInsets.all(defaultPadding),
             child: Column(
               children: [
-                Text('Select year', style: Theme.of(context).textTheme.titleMedium),
-                const SizedBox(height: 8),
+                Text(l10n.selectYear, style: Theme.of(context).textTheme.titleMedium),
+                const SizedBox(height: 12),
                 Expanded(
                   child: ListView.builder(
                     itemCount: end - start + 1,
@@ -916,43 +946,62 @@ class _SingleCalendarState extends State<SingleCalendar> {
   }
 
   Future<int?> _showMonthPicker(BuildContext ctx) {
+    final l10n = AppLocalizations.of(ctx)!;
     return showDialog<int>(
       context: ctx,
       builder: (c) => Dialog(
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
-        child: SizedBox(
-          width: 280,
-          height: 420,
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(maxWidth: 280),
           child: Padding(
-            padding: const EdgeInsets.all(12.0),
+            padding: EdgeInsets.all(defaultPadding),
             child: Column(
+              mainAxisSize: MainAxisSize.min,
               children: [
-                Text('Select month', style: Theme.of(context).textTheme.titleMedium),
-                const SizedBox(height: 8),
-                Expanded(
-                  child: GridView.count(
-                    crossAxisCount: 3,
-                    childAspectRatio: 1.6,
-                    mainAxisSpacing: 12,
-                    crossAxisSpacing: 12,
-                    children: List.generate(12, (i) {
-                      final m = i + 1;
-                      // only allow historic months (no future month in current year)
-                      final monthCandidate = DateTime(_selected.year, m, 1);
-                      final allowedCutoff = DateTime(today.year, today.month, 1);
-                      final enabled = !monthCandidate.isAfter(allowedCutoff);
-                      return Opacity(
-                        opacity: enabled ? 1.0 : 0.32,
-                        child: SizedBox(
-                          height: 48,
-                          child: ShadcnGhostButton(
-                            onPressed: enabled ? () => Navigator.of(context).pop(m) : null,
-                            child: Text(_shortMonthNames(context)[i], textAlign: TextAlign.center),
+                Text(l10n.selectMonth, style: Theme.of(context).textTheme.titleMedium),
+                const SizedBox(height: 12),
+                GridView.count(
+                  shrinkWrap: true,
+                  physics: const NeverScrollableScrollPhysics(),
+                  crossAxisCount: 3,
+                  // slightly taller cells so text isn't clipped after modal height changes
+                  childAspectRatio: 1.6,
+                  mainAxisSpacing: 10,
+                  crossAxisSpacing: 10,
+                  children: List.generate(12, (i) {
+                    final m = i + 1;
+                    // only allow historic months (no future month in current year)
+                    final monthCandidate = DateTime(_selected.year, m, 1);
+                    final allowedCutoff = DateTime(today.year, today.month, 1);
+                    final enabled = !monthCandidate.isAfter(allowedCutoff);
+                    return Opacity(
+                      opacity: enabled ? 1.0 : 0.32,
+                      child: Material(
+                        color: Colors.transparent,
+                        child: InkWell(
+                          borderRadius: BorderRadius.circular(12),
+                          onTap: enabled ? () => Navigator.of(context).pop(m) : null,
+                          child: Container(
+                            padding: const EdgeInsets.symmetric(vertical: 4, horizontal: 6),
+                            decoration: BoxDecoration(
+                              color: Theme.of(context).colorScheme.onSurface.withOpacity(0.7),
+                              borderRadius: BorderRadius.circular(10),
+                              border: Border.all(color: Theme.of(context).colorScheme.onSurface.withOpacity(0.12)),
+                            ),
+                            child: Center(
+                              child: Text(
+                                _capitalize(_shortMonthNames(context)[i]),
+                                textAlign: TextAlign.center,
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
+                                style: Theme.of(context).textTheme.bodyMedium?.copyWith(color: Theme.of(context).colorScheme.onBackground),
+                              ),
+                            ),
                           ),
                         ),
-                      );
-                    }),
-                  ),
+                      ),
+                    );
+                  }),
                 ),
               ],
             ),

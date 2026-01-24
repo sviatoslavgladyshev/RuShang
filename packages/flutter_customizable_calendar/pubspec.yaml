@@ -1,0 +1,14 @@
+name: flutter_customizable_calendar
+description: Local vendored shim of flutter_customizable_calendar (patched for intl)
+version: 0.3.8
+
+environment:
+  sdk: ">=3.2.0 <4.0.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  intl: ^0.20.2
+
+flutter:
+  uses-material-design: true

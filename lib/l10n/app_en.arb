@@ -985,6 +985,8 @@
   "november": "November",
   "december": "December",
   "selectMonthYear": "Select Month & Year",
+  "selectMonth": "Select Month",
+  "selectYear": "Select Year",
   "today": "Today",
   "tomorrow": "Tomorrow",
   "week": "Week",

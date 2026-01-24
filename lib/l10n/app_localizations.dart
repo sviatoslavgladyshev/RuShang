@@ -3766,6 +3766,18 @@ abstract class AppLocalizations {
   /// **'Select Month & Year'**
   String get selectMonthYear;
 
+  /// No description provided for @selectMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'Select Month'**
+  String get selectMonth;
+
+  /// No description provided for @selectYear.
+  ///
+  /// In en, this message translates to:
+  /// **'Select Year'**
+  String get selectYear;
+
   /// No description provided for @today.
   ///
   /// In en, this message translates to:

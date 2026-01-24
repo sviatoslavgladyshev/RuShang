@@ -65,25 +65,28 @@ class ShadBadge extends StatelessWidget {
 class ShadcnGhostButton extends StatelessWidget {
   final VoidCallback? onPressed;
   final Widget child;
+  final Color? backgroundColor;
+  final EdgeInsets? padding;
+  final Color? textColor;
 
-  const ShadcnGhostButton({super.key, required this.onPressed, required this.child});
+  const ShadcnGhostButton({super.key, required this.onPressed, required this.child, this.backgroundColor, this.padding, this.textColor});
 
   @override
   Widget build(BuildContext context) {
     // Darker grey for ghost/skip button to improve visibility
     final border = Theme.of(context).colorScheme.onSurface.withOpacity(0.28);
-    final textColor = Theme.of(context).colorScheme.onSurface.withOpacity(0.78);
+    final defaultTextColor = Theme.of(context).colorScheme.onSurface.withOpacity(0.78);
     return GestureDetector(
       onTap: onPressed,
       child: Container(
-        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
+        padding: padding ?? const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
         decoration: BoxDecoration(
-          color: Colors.transparent,
+          color: backgroundColor ?? Colors.transparent,
           borderRadius: BorderRadius.circular(12),
           border: Border.all(color: border),
         ),
         child: DefaultTextStyle(
-          style: TextStyle(color: textColor, fontWeight: FontWeight.w600, fontSize: 14),
+          style: TextStyle(color: textColor ?? defaultTextColor, fontWeight: FontWeight.w600, fontSize: 14),
           child: Center(child: child),
         ),
       ),

@@ -1914,6 +1914,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get selectMonthYear => 'Select Month & Year';
 
   @override
+  String get selectMonth => 'Select Month';
+
+  @override
+  String get selectYear => 'Select Year';
+
+  @override
   String get today => 'Today';
 
   @override

@@ -986,6 +986,8 @@
   "november": "十一月",
   "december": "十二月",
   "selectMonthYear": "选择月份和年份",
+  "selectMonth": "选择月份",
+  "selectYear": "选择年份",
   "today": "今天",
   "tomorrow": "明天",
   "week": "周",
