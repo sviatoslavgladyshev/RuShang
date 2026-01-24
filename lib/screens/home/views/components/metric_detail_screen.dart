@@ -649,16 +649,18 @@ enum ShadCalendarCaptionLayout { dropdownYears }
 /// you add a dedicated range calendar package.
 class ShadCalendar extends StatelessWidget {
   final DateTime? selected;
+  final DateTime? initialDate;
   final DateTime? fromMonth;
   final DateTime? toMonth;
   final ShadCalendarCaptionLayout? captionLayout;
   final Color? highlightColor;
   final ValueChanged<DateTime>? onDateChanged;
 
-  const ShadCalendar({super.key, this.selected, this.fromMonth, this.toMonth, this.captionLayout, this.highlightColor, this.onDateChanged});
+  const ShadCalendar({super.key, this.selected, this.initialDate, this.fromMonth, this.toMonth, this.captionLayout, this.highlightColor, this.onDateChanged});
 
   const ShadCalendar.range({super.key, required int min, required int max})
       : selected = null,
+        initialDate = null,
         fromMonth = null,
         toMonth = null,
         captionLayout = null,
@@ -670,7 +672,7 @@ class ShadCalendar extends StatelessWidget {
     final brightness = Theme.of(context).brightness;
     final bg = Theme.of(context).cardColor;
     final border = brightness == Brightness.dark ? Colors.grey[700]! : Colors.grey[300]!;
-    final initial = selected ?? DateTime.now();
+    final initial = initialDate ?? selected ?? DateTime.now();
     // ensure the date bounds include the selected date to avoid CalendarDatePicker assertion
     DateTime firstDateFinal = fromMonth ?? DateTime(initial.year - 1);
     if (selected != null && selected!.isBefore(firstDateFinal)) {
@@ -704,7 +706,7 @@ class ShadCalendar extends StatelessWidget {
     // The parent (`SingleCalendar`) supplies a custom header above this widget
     // and buttons below it, so we keep this widget lean and flexible.
     return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 0),
+      padding: const EdgeInsets.fromLTRB(4, 0, 4, 0),
       decoration: BoxDecoration(borderRadius: BorderRadius.circular(12), color: bg),
       child: Theme(
         data: Theme.of(context).copyWith(colorScheme: effectiveColorScheme),
@@ -712,7 +714,7 @@ class ShadCalendar extends StatelessWidget {
           child: ConstrainedBox(
             constraints: const BoxConstraints(maxWidth: 340),
             child: CustomizableCalendar(
-              initialDate: selected ?? initial,
+              initialDate: initial,
               firstDate: firstDateFinal,
               lastDate: lastDateFinal,
               onDateChanged: onDateChanged,
@@ -736,6 +738,8 @@ class SingleCalendar extends StatefulWidget {
 class _SingleCalendarState extends State<SingleCalendar> {
   final today = DateTime.now();
   late DateTime _selected = today;
+  // visible month controls which month grid is shown — selection only set when user taps
+  late DateTime _visibleMonth = DateTime(today.year, today.month, 1);
 
   String _capitalize(String s) {
     if (s.isEmpty) return s;
@@ -750,6 +754,9 @@ class _SingleCalendarState extends State<SingleCalendar> {
 
   @override
   Widget build(BuildContext context) {
+    const double sectionGap = 12.0;
+    const double calendarHeight = 260.0;
+
     return SizedBox(
       width: 360,
       child: Column(
@@ -765,10 +772,7 @@ class _SingleCalendarState extends State<SingleCalendar> {
                   borderRadius: BorderRadius.circular(10),
                   onTap: () {
                     setState(() {
-                      final tmp = DateTime(_selected.year, _selected.month - 1, 1);
-                      final maxDay = DateTime(tmp.year, tmp.month + 1, 0).day;
-                      final day = math.min(_selected.day, maxDay);
-                      _selected = DateTime(tmp.year, tmp.month, day);
+                      _visibleMonth = DateTime(_visibleMonth.year, _visibleMonth.month - 1, 1);
                     });
                   },
                   child: Container(
@@ -791,15 +795,13 @@ class _SingleCalendarState extends State<SingleCalendar> {
                       final picked = await _showMonthPicker(context);
                       if (picked != null) {
                         setState(() {
-                          final maxDay = DateTime(_selected.year, picked + 1, 0).day;
-                          final day = math.min(_selected.day, maxDay);
-                          _selected = DateTime(_selected.year, picked, day);
+                          _visibleMonth = DateTime(_visibleMonth.year, picked, 1);
                         });
                       }
                     },
                     child: Padding(
                       padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 4),
-                      child: Text(_capitalize(_shortMonthNames(context)[_selected.month - 1]), style: Theme.of(context).textTheme.titleMedium),
+                      child: Text(_capitalize(_shortMonthNames(context)[_visibleMonth.month - 1]), style: Theme.of(context).textTheme.titleMedium),
                     ),
                   ),
                   GestureDetector(
@@ -807,15 +809,13 @@ class _SingleCalendarState extends State<SingleCalendar> {
                       final picked = await _showYearPicker(context);
                       if (picked != null) {
                         setState(() {
-                          final maxDay = DateTime(picked, _selected.month + 1, 0).day;
-                          final day = math.min(_selected.day, maxDay);
-                          _selected = DateTime(picked, _selected.month, day);
+                          _visibleMonth = DateTime(picked, _visibleMonth.month, 1);
                         });
                       }
                     },
                       child: Padding(
                       padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 4),
-                      child: Text('${_selected.year}', style: Theme.of(context).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w600)),
+                      child: Text('${_visibleMonth.year}', style: Theme.of(context).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w600)),
                     ),
                   ),
                 ],
@@ -826,10 +826,7 @@ class _SingleCalendarState extends State<SingleCalendar> {
                   borderRadius: BorderRadius.circular(10),
                   onTap: () {
                     setState(() {
-                      final tmp = DateTime(_selected.year, _selected.month + 1, 1);
-                      final maxDay = DateTime(tmp.year, tmp.month + 1, 0).day;
-                      final day = math.min(_selected.day, maxDay);
-                      _selected = DateTime(tmp.year, tmp.month, day);
+                      _visibleMonth = DateTime(_visibleMonth.year, _visibleMonth.month + 1, 1);
                     });
                   },
                   child: Container(
@@ -845,23 +842,45 @@ class _SingleCalendarState extends State<SingleCalendar> {
               ),
             ],
           ),
-          const SizedBox(height: 8),
-          ShadCalendar(
-            selected: _selected,
-            fromMonth: DateTime(today.year - 1),
-            toMonth: DateTime(today.year, 12),
-            highlightColor: widget.highlightColor,
-            onDateChanged: (d) => setState(() => _selected = d),
+          SizedBox(height: sectionGap),
+          AnimatedSwitcher(
+            duration: const Duration(milliseconds: 220),
+            transitionBuilder: (child, animation) {
+              return SlideTransition(
+                position: Tween<Offset>(begin: const Offset(0.08, 0), end: Offset.zero).animate(CurvedAnimation(parent: animation, curve: Curves.easeOutCubic)),
+                child: FadeTransition(opacity: animation, child: child),
+              );
+            },
+            child: SizedBox(
+              height: calendarHeight,
+              child: ShadCalendar(
+              key: ValueKey('${_visibleMonth.year}-${_visibleMonth.month}'),
+              selected: _selected,
+              fromMonth: DateTime(today.year - 1),
+              toMonth: DateTime(today.year, 12),
+              highlightColor: widget.highlightColor,
+              initialDate: DateTime(_visibleMonth.year, _visibleMonth.month, 1),
+              onDateChanged: (d) => setState(() {
+                _selected = d;
+                _visibleMonth = DateTime(d.year, d.month, 1);
+              }),
+              ),
+            ),
           ),
-          SizedBox(height: defaultPadding),
+          SizedBox(height: sectionGap),
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
               SizedBox(
-                width: 68,
+                width: 80,
                 child: Material(
                   color: Colors.transparent,
                   child: InkWell(
+                    // 🚫 remove Material ripple / animation
+                    splashFactory: NoSplash.splashFactory,
+                    highlightColor: Colors.transparent,
+                    hoverColor: Colors.transparent,
+
                     borderRadius: BorderRadius.circular(10),
                     onTap: () => Navigator.of(context).pop(),
                     child: Container(
@@ -869,9 +888,27 @@ class _SingleCalendarState extends State<SingleCalendar> {
                       decoration: BoxDecoration(
                         color: Colors.transparent,
                         borderRadius: BorderRadius.circular(10),
-                        border: Border.all(color: Theme.of(context).colorScheme.onSurface.withOpacity(0.12)),
+
+                        // slightly lighter grey border (less dark)
+                        border: Border.all(
+                          color: Theme.of(context).brightness == Brightness.dark
+                              ? Colors.grey.shade400
+                              : Colors.grey.shade600,
+                          width: 1.2,
+                        ),
                       ),
-                      child: Center(child: Text(AppLocalizations.of(context)!.cancel)),
+                      child: Center(
+                        child: Text(
+                          AppLocalizations.of(context)!.cancel,
+                          style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                            // ⬛ darker text
+                            fontWeight: FontWeight.w600,
+                            color: Theme.of(context).brightness == Brightness.dark
+                              ? Colors.grey.shade200
+                              : Colors.grey.shade700,
+                          ),
+                        ),
+                      ),
                     ),
                   ),
                 ),
@@ -909,33 +946,53 @@ class _SingleCalendarState extends State<SingleCalendar> {
       context: ctx,
       builder: (c) => Dialog(
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
-        child: SizedBox(
+        child: Container(
           width: 200,
           height: 320,
+          decoration: BoxDecoration(
+            color: Colors.white,
+            borderRadius: BorderRadius.circular(12),
+            border: Border.all(color: Colors.grey.shade300),
+          ),
           child: Padding(
             padding: EdgeInsets.all(defaultPadding),
             child: Column(
               children: [
                 Text(l10n.selectYear, style: Theme.of(context).textTheme.titleMedium),
                 const SizedBox(height: 12),
-                Expanded(
-                  child: ListView.builder(
-                    itemCount: end - start + 1,
-                    itemBuilder: (context, i) {
-                      final year = start + i;
-                      final enabled = year <= today.year; // historic only
-                      return Padding(
-                        padding: const EdgeInsets.symmetric(vertical: 6.0),
-                        child: ShadcnGhostButton(
-                          onPressed: enabled ? () => Navigator.of(context).pop(year) : null,
-                          child: DefaultTextStyle(
-                            style: TextStyle(color: enabled ? Theme.of(context).textTheme.bodyMedium?.color : Theme.of(context).textTheme.bodyMedium?.color?.withOpacity(0.32)),
-                            child: Text(year.toString()),
+                // Grid of years (3 columns) to match the month picker layout
+                GridView.count(
+                  shrinkWrap: true,
+                  physics: const NeverScrollableScrollPhysics(),
+                  crossAxisCount: 3,
+                  mainAxisSpacing: 10,
+                  crossAxisSpacing: 10,
+                  childAspectRatio: 1.6,
+                  children: List.generate(end - start + 1, (i) {
+                    final year = start + i;
+                    final enabled = year <= today.year; // historic only
+                    return Material(
+                      color: Colors.transparent,
+                      child: InkWell(
+                        borderRadius: BorderRadius.circular(8),
+                        onTap: enabled ? () => Navigator.of(context).pop(year) : null,
+                        child: Container(
+                          padding: const EdgeInsets.symmetric(vertical: 6, horizontal: 8),
+                          decoration: BoxDecoration(
+                            color: Colors.transparent,
+                            borderRadius: BorderRadius.circular(8),
+                            border: Border.all(color: Colors.grey.shade300),
+                          ),
+                          child: Center(
+                            child: Text(
+                              year.toString(),
+                              style: TextStyle(color: enabled ? Colors.black87 : Colors.black26),
+                            ),
                           ),
                         ),
-                      );
-                    },
-                  ),
+                      ),
+                    );
+                  }),
                 ),
               ],
             ),
@@ -951,8 +1008,13 @@ class _SingleCalendarState extends State<SingleCalendar> {
       context: ctx,
       builder: (c) => Dialog(
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
-        child: ConstrainedBox(
+        child: Container(
           constraints: const BoxConstraints(maxWidth: 280),
+          decoration: BoxDecoration(
+            color: Colors.white,
+            borderRadius: BorderRadius.circular(12),
+            border: Border.all(color: Colors.grey.shade300),
+          ),
           child: Padding(
             padding: EdgeInsets.all(defaultPadding),
             child: Column(
@@ -971,31 +1033,28 @@ class _SingleCalendarState extends State<SingleCalendar> {
                   children: List.generate(12, (i) {
                     final m = i + 1;
                     // only allow historic months (no future month in current year)
-                    final monthCandidate = DateTime(_selected.year, m, 1);
+                    final monthCandidate = DateTime(_visibleMonth.year, m, 1);
                     final allowedCutoff = DateTime(today.year, today.month, 1);
                     final enabled = !monthCandidate.isAfter(allowedCutoff);
-                    return Opacity(
-                      opacity: enabled ? 1.0 : 0.32,
-                      child: Material(
-                        color: Colors.transparent,
-                        child: InkWell(
-                          borderRadius: BorderRadius.circular(12),
-                          onTap: enabled ? () => Navigator.of(context).pop(m) : null,
-                          child: Container(
-                            padding: const EdgeInsets.symmetric(vertical: 4, horizontal: 6),
-                            decoration: BoxDecoration(
-                              color: Theme.of(context).colorScheme.onSurface.withOpacity(0.7),
-                              borderRadius: BorderRadius.circular(10),
-                              border: Border.all(color: Theme.of(context).colorScheme.onSurface.withOpacity(0.12)),
-                            ),
-                            child: Center(
-                              child: Text(
-                                _capitalize(_shortMonthNames(context)[i]),
-                                textAlign: TextAlign.center,
-                                maxLines: 1,
-                                overflow: TextOverflow.ellipsis,
-                                style: Theme.of(context).textTheme.bodyMedium?.copyWith(color: Theme.of(context).colorScheme.onBackground),
-                              ),
+                    return Material(
+                      color: Colors.transparent,
+                      child: InkWell(
+                        borderRadius: BorderRadius.circular(12),
+                        onTap: enabled ? () => Navigator.of(context).pop(m) : null,
+                        child: Container(
+                          padding: const EdgeInsets.symmetric(vertical: 6, horizontal: 8),
+                          decoration: BoxDecoration(
+                            color: Colors.transparent,
+                            borderRadius: BorderRadius.circular(10),
+                            border: Border.all(color: Colors.grey.shade300),
+                          ),
+                          child: Center(
+                            child: Text(
+                              _capitalize(_shortMonthNames(context)[i]),
+                              textAlign: TextAlign.center,
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                              style: TextStyle(color: enabled ? Colors.black87 : Colors.black26),
                             ),
                           ),
                         ),

@@ -35,7 +35,20 @@ class _CustomizableCalendarState extends State<CustomizableCalendar> {
     super.initState();
     final init = widget.initialDate ?? DateTime.now();
     _visibleMonth = DateTime(init.year, init.month, 1);
-    _selected = widget.initialDate;
+    _selected = null;
+  }
+
+  @override
+  void didUpdateWidget(covariant CustomizableCalendar oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    // If the parent changed the initialDate/selected, update the visible
+    // month so the grid follows the external selection (e.g. header arrows).
+    if (oldWidget.initialDate != widget.initialDate) {
+      final init = widget.initialDate ?? DateTime.now();
+      setState(() {
+        _visibleMonth = DateTime(init.year, init.month, 1);
+      });
+    }
   }
 
   void _onDayTap(DateTime day) {
@@ -56,7 +69,8 @@ class _CustomizableCalendarState extends State<CustomizableCalendar> {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final color = widget.highlightColor ?? theme.colorScheme.primary;
-    final textStyle = theme.textTheme.bodySmall;
+    // Use a slightly larger, clearer text style for date numbers
+    final textStyle = theme.textTheme.bodyMedium?.copyWith(fontSize: 14);
     final localeName = widget.locale?.toLanguageTag() ?? Localizations.localeOf(context).toLanguageTag();
 
     final weekdayLabels = _weekdayLabels(localeName);
@@ -133,14 +147,17 @@ class _CustomizableCalendarState extends State<CustomizableCalendar> {
         final day = cells[index];
         final inMonth = day.month == _visibleMonth.month;
         final disabled = day.isBefore(_stripTime(widget.firstDate)) || day.isAfter(_stripTime(widget.lastDate));
-        final selected = _selected != null && _isSameDay(day, _selected!);
-        final isToday = _isSameDay(day, DateTime.now());
 
-        final textColor = disabled
-            ? Theme.of(context).disabledColor
-            : inMonth
-                ? Theme.of(context).textTheme.bodyMedium?.color
-                : Theme.of(context).textTheme.bodySmall?.color?.withOpacity(0.6);
+        // Do not render days that belong to previous/next month — leave the
+        // grid cell empty so only current-month dates are shown.
+        if (!inMonth) {
+          return Container();
+        }
+        final selected = _selected != null && _isSameDay(day, _selected!);
+        // only mark "today" when the day belongs to the currently visible month
+        final isToday = inMonth && _isSameDay(day, DateTime.now());
+
+        final textColor = disabled ? Theme.of(context).disabledColor : Colors.black;
 
         return GestureDetector(
           onTap: disabled || !inMonth ? null : () => _onDayTap(day),
