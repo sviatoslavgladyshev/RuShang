@@ -1,7 +1,9 @@
 import 'dart:math' as math;
+import 'package:intl/intl.dart' as intl;
 import 'package:flutter/material.dart';
 import 'package:shop/constants.dart';
 import 'package:shop/l10n/app_localizations.dart';
+import 'package:shop/components/shadcn_widgets.dart';
 
 // NOTE: using a fixed readable horizontal spacing for points so the chart
 // can be rendered wider than the viewport and scrolled horizontally.
@@ -67,7 +69,7 @@ class _MetricDetailScreenState extends State<MetricDetailScreen> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              // Timeframe selector
+              // Timeframe selector + Calendar badge on the same row (shadcn-styled)
               Row(
                 children: [
                   _TimeframeButton(label: '24h', selected: _timeframe == '24h', onTap: () => setState(() => _timeframe = '24h')),
@@ -77,6 +79,30 @@ class _MetricDetailScreenState extends State<MetricDetailScreen> {
                   _TimeframeButton(label: '30d', selected: _timeframe == '30d', onTap: () => setState(() => _timeframe = '30d')),
                   const SizedBox(width: 8),
                   _TimeframeButton(label: '90d', selected: _timeframe == '90d', onTap: () => setState(() => _timeframe = '90d')),
+                  const SizedBox(width: 12),
+                  // Shadcn-styled badge with icon + text
+                  ShadBadge(
+                    child: Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Icon(Icons.calendar_today, size: 16, color: Theme.of(context).colorScheme.onBackground),
+                        const SizedBox(width: 8),
+                        Text('Calendar', style: Theme.of(context).textTheme.bodyMedium?.copyWith(fontWeight: FontWeight.w700)),
+                      ],
+                    ),
+                    onTap: () {
+                      showDialog(
+                        context: context,
+                        builder: (ctx) => Dialog(
+                          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+                          child: Padding(
+                            padding: EdgeInsets.zero,
+                            child: SingleCalendar(highlightColor: color),
+                          ),
+                        ),
+                      );
+                    },
+                  ),
                 ],
               ),
               const SizedBox(height: defaultPadding),
@@ -204,18 +230,60 @@ class _DetailRow extends StatelessWidget {
   }
 }
 
-class _SimpleSparkline extends StatelessWidget {
+class _SimpleSparkline extends StatefulWidget {
   final Color color;
   final List<double> data;
   final List<DateTime>? dates;
   const _SimpleSparkline({required this.color, required this.data, this.dates});
 
   @override
+  State<_SimpleSparkline> createState() => _SimpleSparklineState();
+}
+
+class _SimpleSparklineState extends State<_SimpleSparkline> {
+  final ScrollController _scrollController = ScrollController();
+
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (_scrollController.hasClients) {
+        _scrollController.jumpTo(_scrollController.position.maxScrollExtent);
+      }
+    });
+  }
+
+  @override
+  void didUpdateWidget(covariant _SimpleSparkline oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    // if the data set changes, ensure we stay scrolled to the end (today)
+    if (oldWidget.data.length != widget.data.length) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (_scrollController.hasClients) {
+          _scrollController.jumpTo(_scrollController.position.maxScrollExtent);
+        }
+      });
+    }
+  }
+
+  @override
+  void dispose() {
+    _scrollController.dispose();
+    super.dispose();
+  }
+
+  @override
   Widget build(BuildContext context) {
     // fixed readable spacing per point — adjust this for density
-    // increase left padding so X-axis labels don't butt up against Y labels
-    final leftPadding = 14.0; // padding inside chart before first point (inside the scrollable area)
+    // base left padding before we enforce safe horizontal label padding
+    const baseLeftPadding = 14.0; // padding inside chart before first point (inside the scrollable area)
     const stepX = 32.0;
+    // fade overlay width (kept in sync with the Positioned fade widgets below)
+    const fadeWidth = 18.0;
+    // ensure X labels sit clear of the left/right fades by enforcing
+    // a minimum horizontal label padding (fade + small margin)
+    const xLabelHorizontalPadding = fadeWidth + 12.0;
+    final leftPadding = math.max(baseLeftPadding, xLabelHorizontalPadding);
 
     return SizedBox(
       width: double.infinity,
@@ -227,12 +295,12 @@ class _SimpleSparkline extends StatelessWidget {
           // reserve extra bottom space for X-axis labels so they're not clipped
           // reduce this so labels sit closer to the chart
           const xLabelHeight = 12.0;
-          final chartInnerWidth = leftPadding + stepX * (data.length > 1 ? data.length - 1 : 1) + leftPadding;
+          final chartInnerWidth = leftPadding + stepX * (widget.data.length > 1 ? widget.data.length - 1 : 1) + leftPadding;
           final chartWidth = chartInnerWidth; // width of the scrollable chart area
 
           // scale large values to readable units (K, M, B) so labels don't overflow
-          final rawMax = data.isNotEmpty ? data.reduce((a, b) => a > b ? a : b) : 0.0;
-          final rawMin = data.isNotEmpty ? data.reduce((a, b) => a < b ? a : b) : 0.0;
+          final rawMax = widget.data.isNotEmpty ? widget.data.reduce((a, b) => a > b ? a : b) : 0.0;
+          final rawMin = widget.data.isNotEmpty ? widget.data.reduce((a, b) => a < b ? a : b) : 0.0;
           final maxAbs = [rawMax.abs(), rawMin.abs()].reduce((a, b) => a > b ? a : b);
           String valueSuffix = '';
           double valueScale = 1.0;
@@ -248,7 +316,7 @@ class _SimpleSparkline extends StatelessWidget {
           }
 
           // scaled data used by painter so the visual range matches the scaled labels
-          final scaledData = data.map((v) => v / valueScale).toList();
+          final scaledData = widget.data.map((v) => v / valueScale).toList();
 
           // compute Y labels based on scaled range; always include 0 in the range
           double scaledMax = scaledData.isNotEmpty ? scaledData.reduce((a, b) => a > b ? a : b) : 0.0;
@@ -295,7 +363,8 @@ class _SimpleSparkline extends StatelessWidget {
             tp.layout();
             if (tp.width > maxLabelWidth) maxLabelWidth = tp.width;
           }
-          final labelArea = (maxLabelWidth + 6).clamp(36.0, 88.0);
+          // tighten Y-label column so there's less dead space between labels and chart
+          final labelArea = (maxLabelWidth + 4).clamp(32.0, 64.0);
 
           return Row(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -311,8 +380,10 @@ class _SimpleSparkline extends StatelessWidget {
                     final tp = TextPainter(text: TextSpan(text: lbl, style: labelStyle), textDirection: TextDirection.ltr);
                     tp.layout();
                     final topPos = (y - tp.height / 2).clamp(0.0, chartHeight - tp.height);
+                    // center label horizontally inside the labelArea (between card border and fade)
+                    final leftPos = math.max(0.0, math.min((labelArea - tp.width) / 2, labelArea - tp.width));
                     return Positioned(
-                      left: 4,
+                      left: leftPos,
                       top: topPos,
                       child: Text(lbl, style: labelStyle),
                     );
@@ -323,6 +394,7 @@ class _SimpleSparkline extends StatelessWidget {
                 child: Stack(
                   children: [
                     SingleChildScrollView(
+                      controller: _scrollController,
                       scrollDirection: Axis.horizontal,
                       physics: const BouncingScrollPhysics(),
                       child: SizedBox(
@@ -332,12 +404,12 @@ class _SimpleSparkline extends StatelessWidget {
                         child: CustomPaint(
                           size: Size(chartWidth, chartHeight + xLabelHeight),
                           painter: _SparklinePainter(
-                            color,
+                            widget.color,
                             scaledData,
                             Theme.of(context),
                             yMin: finalMin,
                             yMax: finalMax,
-                            dates: dates,
+                            dates: widget.dates,
                             xLabelHeight: xLabelHeight,
                             leftPadding: leftPadding,
                           ),
@@ -352,7 +424,7 @@ class _SimpleSparkline extends StatelessWidget {
                       bottom: 0,
                       child: IgnorePointer(
                         child: Container(
-                          width: 18,
+                          width: fadeWidth,
                           decoration: BoxDecoration(
                             gradient: LinearGradient(
                               begin: Alignment.centerLeft,
@@ -360,6 +432,27 @@ class _SimpleSparkline extends StatelessWidget {
                               colors: [
                                 Theme.of(context).cardColor,
                                 Theme.of(context).cardColor.withOpacity(0.0),
+                              ],
+                            ),
+                          ),
+                        ),
+                      ),
+                    ),
+                    // right-edge fade to match left fade, so chart fades into card on both sides
+                    Positioned(
+                      right: 0,
+                      top: 0,
+                      bottom: 0,
+                      child: IgnorePointer(
+                        child: Container(
+                          width: fadeWidth,
+                          decoration: BoxDecoration(
+                            gradient: LinearGradient(
+                              begin: Alignment.centerLeft,
+                              end: Alignment.centerRight,
+                              colors: [
+                                Theme.of(context).cardColor.withOpacity(0.0),
+                                Theme.of(context).cardColor,
                               ],
                             ),
                           ),
@@ -540,3 +633,352 @@ class _SparklinePainter extends CustomPainter {
   @override
   bool shouldRepaint(covariant CustomPainter oldDelegate) => true;
 }
+
+// Simple calendar widgets added for date / range selection. They rely on
+// `ShadCalendar` being available in the project.
+// NOTE: Provide a tiny local shim for `ShadCalendar` so the app compiles
+// even if the external package isn't yet added. Remove these shims when
+// using the real `ShadCalendar` package.
+enum ShadCalendarCaptionLayout { dropdownYears }
+
+/// Shadcn-styled calendar wrapper. Uses [CalendarDatePicker] under the hood
+/// but applies shadcn tokens (rounded card, soft background) so it looks
+/// consistent with the rest of the UI. Supports a simple `.range` factory
+/// which currently shows a placeholder; replace with a full range-picker if
+/// you add a dedicated range calendar package.
+class ShadCalendar extends StatelessWidget {
+  final DateTime? selected;
+  final DateTime? fromMonth;
+  final DateTime? toMonth;
+  final ShadCalendarCaptionLayout? captionLayout;
+  final Color? highlightColor;
+  final ValueChanged<DateTime>? onDateChanged;
+
+  const ShadCalendar({super.key, this.selected, this.fromMonth, this.toMonth, this.captionLayout, this.highlightColor, this.onDateChanged});
+
+  const ShadCalendar.range({super.key, required int min, required int max})
+      : selected = null,
+        fromMonth = null,
+        toMonth = null,
+        captionLayout = null,
+        highlightColor = null,
+        onDateChanged = null;
+
+  @override
+  Widget build(BuildContext context) {
+    final brightness = Theme.of(context).brightness;
+    final bg = Theme.of(context).cardColor;
+    final border = brightness == Brightness.dark ? Colors.grey[700]! : Colors.grey[300]!;
+    final initial = selected ?? DateTime.now();
+    // ensure the date bounds include the selected date to avoid CalendarDatePicker assertion
+    DateTime firstDateFinal = fromMonth ?? DateTime(initial.year - 1);
+    if (selected != null && selected!.isBefore(firstDateFinal)) {
+      firstDateFinal = DateTime(selected!.year - 1);
+    }
+    DateTime lastDateFinal = toMonth ?? DateTime(initial.year, 12, 31);
+    if (selected != null && selected!.isAfter(lastDateFinal)) {
+      lastDateFinal = DateTime(selected!.year, 12, 31);
+    }
+    // If the consumer used the `.range` constructor we show a compact
+    // placeholder for now — the real range UI can be implemented later.
+    final isRange = selected == null && fromMonth == null && toMonth == null;
+    if (isRange) {
+      return Container(
+        padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 0),
+        decoration: BoxDecoration(borderRadius: BorderRadius.circular(12), color: bg),
+        child: Column(mainAxisSize: MainAxisSize.min, children: [
+          Text('Select range', style: Theme.of(context).textTheme.titleMedium),
+          const SizedBox(height: 8),
+          Text('Range picker not yet implemented', style: Theme.of(context).textTheme.bodySmall),
+        ]),
+      );
+    }
+
+    // Single-date calendar
+    // wrap CalendarDatePicker in a Theme that applies the highlight color
+    final effectivePrimary = highlightColor ?? Theme.of(context).colorScheme.primary;
+    // ensure selected/today text is white by setting onPrimary
+    final effectiveColorScheme = Theme.of(context).colorScheme.copyWith(primary: effectivePrimary, onPrimary: Colors.white);
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 0),
+      decoration: BoxDecoration(borderRadius: BorderRadius.circular(12), color: bg),
+      child: SizedBox(
+        width: 340,
+        height: 250,
+        child: Stack(
+          children: [
+             Theme(
+               data: Theme.of(context).copyWith(colorScheme: effectiveColorScheme),
+               child: Transform.translate(
+                offset: const Offset(0, -26),
+                 child: CalendarDatePicker(
+                   key: ValueKey(selected?.toIso8601String() ?? 'initial'),
+                   initialDate: selected ?? initial,
+                   firstDate: firstDateFinal,
+                   lastDate: lastDateFinal,
+                   onDateChanged: (d) {
+                     if (onDateChanged != null) onDateChanged!(d);
+                   },
+                 ),
+               ),
+             ),
+            // overlay top header area to hide CalendarDatePicker's built-in
+            // month/year selector and arrows since we provide a custom header
+            Positioned(
+              top: 0,
+              left: 0,
+              right: 0,
+              height: 8,
+              child: GestureDetector(
+                onTap: () {}, // consume taps so internal header is inert
+                child: Container(
+                  decoration: BoxDecoration(
+                    color: bg,
+                    borderRadius: const BorderRadius.vertical(top: Radius.circular(8)),
+                  ),
+                ),
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class SingleCalendar extends StatefulWidget {
+  final Color? highlightColor;
+  const SingleCalendar({super.key, this.highlightColor});
+
+  @override
+  State<SingleCalendar> createState() => _SingleCalendarState();
+}
+
+class _SingleCalendarState extends State<SingleCalendar> {
+  final today = DateTime.now();
+  late DateTime _selected = today;
+
+  List<String> _shortMonthNames(BuildContext context) {
+    final locale = Localizations.localeOf(context).toString();
+    // DateFormat.MMM gives abbreviated month names for the locale
+    return List.generate(12, (i) => intl.DateFormat.MMM(locale).format(DateTime(2000, i + 1)));
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return SizedBox(
+      width: 360,
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          // custom shadcn-styled header: arrows + month/year centered
+          Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              ShadcnGhostButton(
+                onPressed: () {
+                  setState(() {
+                    final tmp = DateTime(_selected.year, _selected.month - 1, 1);
+                    final maxDay = DateTime(tmp.year, tmp.month + 1, 0).day;
+                    final day = math.min(_selected.day, maxDay);
+                    _selected = DateTime(tmp.year, tmp.month, day);
+                  });
+                },
+                child: Icon(Icons.chevron_left, size: 20, color: widget.highlightColor ?? Theme.of(context).colorScheme.onBackground),
+              ),
+              // month and year are clickable to open pickers
+              Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  GestureDetector(
+                    onTap: () async {
+                      final picked = await _showMonthPicker(context);
+                      if (picked != null) {
+                        setState(() {
+                          final maxDay = DateTime(_selected.year, picked + 1, 0).day;
+                          final day = math.min(_selected.day, maxDay);
+                          _selected = DateTime(_selected.year, picked, day);
+                        });
+                      }
+                    },
+                    child: Padding(
+                      padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 4),
+                      child: Text(_shortMonthNames(context)[_selected.month - 1], style: Theme.of(context).textTheme.titleMedium),
+                    ),
+                  ),
+                  GestureDetector(
+                    onTap: () async {
+                      final picked = await _showYearPicker(context);
+                      if (picked != null) {
+                        setState(() {
+                          final maxDay = DateTime(picked, _selected.month + 1, 0).day;
+                          final day = math.min(_selected.day, maxDay);
+                          _selected = DateTime(picked, _selected.month, day);
+                        });
+                      }
+                    },
+                      child: Padding(
+                      padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 4),
+                      child: Text('${_selected.year}', style: Theme.of(context).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w600)),
+                    ),
+                  ),
+                ],
+              ),
+              ShadcnGhostButton(
+                onPressed: () {
+                  setState(() {
+                    final tmp = DateTime(_selected.year, _selected.month + 1, 1);
+                    final maxDay = DateTime(tmp.year, tmp.month + 1, 0).day;
+                    final day = math.min(_selected.day, maxDay);
+                    _selected = DateTime(tmp.year, tmp.month, day);
+                  });
+                },
+                child: Icon(Icons.chevron_right, size: 20, color: widget.highlightColor ?? Theme.of(context).colorScheme.onBackground),
+              ),
+            ],
+          ),
+          const SizedBox(height: 8),
+          ShadCalendar(
+            selected: _selected,
+            fromMonth: DateTime(today.year - 1),
+            toMonth: DateTime(today.year, 12),
+            highlightColor: widget.highlightColor,
+            onDateChanged: (d) => setState(() => _selected = d),
+          ),
+          const SizedBox(height: 8),
+          Align(
+            alignment: Alignment.centerRight,
+            child: Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                SizedBox(
+                    width: 84,
+                    child: ShadcnGhostButton(
+                      onPressed: () => Navigator.of(context).pop(),
+                      child: const Text('Cancel'),
+                    )),
+                const SizedBox(width: 8),
+                SizedBox(
+                    width: 84,
+                    child: ShadcnPrimaryButton(
+                      onPressed: () => Navigator.of(context).pop(_selected),
+                      child: const Text('OK'),
+                    )),
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Future<int?> _showYearPicker(BuildContext ctx) {
+    final start = today.year - 5;
+    final end = today.year; // do not allow future years
+    return showDialog<int>(
+      context: ctx,
+      builder: (c) => Dialog(
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+        child: SizedBox(
+          width: 200,
+          height: 320,
+          child: Padding(
+            padding: const EdgeInsets.all(12.0),
+            child: Column(
+              children: [
+                Text('Select year', style: Theme.of(context).textTheme.titleMedium),
+                const SizedBox(height: 8),
+                Expanded(
+                  child: ListView.builder(
+                    itemCount: end - start + 1,
+                    itemBuilder: (context, i) {
+                      final year = start + i;
+                      final enabled = year <= today.year; // historic only
+                      return Padding(
+                        padding: const EdgeInsets.symmetric(vertical: 6.0),
+                        child: ShadcnGhostButton(
+                          onPressed: enabled ? () => Navigator.of(context).pop(year) : null,
+                          child: DefaultTextStyle(
+                            style: TextStyle(color: enabled ? Theme.of(context).textTheme.bodyMedium?.color : Theme.of(context).textTheme.bodyMedium?.color?.withOpacity(0.32)),
+                            child: Text(year.toString()),
+                          ),
+                        ),
+                      );
+                    },
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+
+  Future<int?> _showMonthPicker(BuildContext ctx) {
+    return showDialog<int>(
+      context: ctx,
+      builder: (c) => Dialog(
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+        child: SizedBox(
+          width: 280,
+          height: 420,
+          child: Padding(
+            padding: const EdgeInsets.all(12.0),
+            child: Column(
+              children: [
+                Text('Select month', style: Theme.of(context).textTheme.titleMedium),
+                const SizedBox(height: 8),
+                Expanded(
+                  child: GridView.count(
+                    crossAxisCount: 3,
+                    childAspectRatio: 1.6,
+                    mainAxisSpacing: 12,
+                    crossAxisSpacing: 12,
+                    children: List.generate(12, (i) {
+                      final m = i + 1;
+                      // only allow historic months (no future month in current year)
+                      final monthCandidate = DateTime(_selected.year, m, 1);
+                      final allowedCutoff = DateTime(today.year, today.month, 1);
+                      final enabled = !monthCandidate.isAfter(allowedCutoff);
+                      return Opacity(
+                        opacity: enabled ? 1.0 : 0.32,
+                        child: SizedBox(
+                          height: 48,
+                          child: ShadcnGhostButton(
+                            onPressed: enabled ? () => Navigator.of(context).pop(m) : null,
+                            child: Text(_shortMonthNames(context)[i], textAlign: TextAlign.center),
+                          ),
+                        ),
+                      );
+                    }),
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class RangeCalendar extends StatelessWidget {
+  const RangeCalendar({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return const ShadCalendar.range(
+      min: 2,
+      max: 5,
+    );
+  }
+}
+
+// Example usages (optional):
+// ShadCalendar(
+//   captionLayout: ShadCalendarCaptionLayout.dropdownYears,
+// );
+// ShadCalendar(
+//   captionLayout: ShadCalendarCaptionLayout.dropdownYears,
+// );

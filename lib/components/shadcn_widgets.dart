@@ -36,6 +36,32 @@ class ShadcnPrimaryButton extends StatelessWidget {
   }
 }
 
+class ShadBadge extends StatelessWidget {
+  final Widget child;
+  final VoidCallback? onTap;
+  const ShadBadge({super.key, required this.child, this.onTap});
+
+  @override
+  Widget build(BuildContext context) {
+    final bg = Theme.of(context).colorScheme.primary.withOpacity(0.10);
+    final textColor = Theme.of(context).colorScheme.onBackground;
+    return GestureDetector(
+      onTap: onTap,
+      child: Container(
+        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
+        decoration: BoxDecoration(
+          color: bg,
+          borderRadius: BorderRadius.circular(10),
+        ),
+        child: DefaultTextStyle(
+          style: TextStyle(color: textColor, fontWeight: FontWeight.w600, fontSize: 13),
+          child: child,
+        ),
+      ),
+    );
+  }
+}
+
 class ShadcnGhostButton extends StatelessWidget {
   final VoidCallback? onPressed;
   final Widget child;
