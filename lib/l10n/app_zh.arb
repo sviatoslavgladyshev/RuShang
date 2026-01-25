@@ -631,6 +631,7 @@
   "validity": "有效期",
   "expirationDate": "过期日期",
   "selectDate": "选择日期",
+  "dateLabel": "日期",
   "enterTerms": "输入条款和条件",
   "updateOffer": "更新优惠",
   "offerCreated": "优惠创建成功！",
@@ -1028,6 +1029,24 @@
   "details": "详细信息",
   "applyToAllSelectedDays": "应用于所有选定的日期",
   "prev": "上一步",
-  "select": "选择"
+  "select": "选择",
+  "timeframe24h": "24小时",
+  "@timeframe24h": { "description": "24 hour label" },
+  "timeframe7d": "7天",
+  "@timeframe7d": { "description": "7 day label" },
+  "timeframe30": "30天",
+  "@timeframe30": { "description": "30 day label" },
+  "timeframe30d": "30天",
+  "@timeframe30d": { "description": "30 day label (duplicate key for compatibility)" },
+  "timeframe90": "90天",
+  "@timeframe90": { "description": "90 day label" },
+  "timeframe90d": "90天",
+  "@timeframe90d": { "description": "90 day label (duplicate key for compatibility)" },
+  "calendar": "日历",
+  "@calendar": { "description": "Calendar barrier label" },
+  "custom": "自定义",
+  "@custom": { "description": "Custom label" },
+  "ok": "确定",
+  "@ok": { "description": "OK button text" }
 }
 

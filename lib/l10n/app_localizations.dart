@@ -2368,6 +2368,12 @@ abstract class AppLocalizations {
   /// **'Select Date'**
   String get selectDate;
 
+  /// No description provided for @dateLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Date'**
+  String get dateLabel;
+
   /// No description provided for @termsAndConditions.
   ///
   /// In en, this message translates to:
@@ -3298,13 +3304,13 @@ abstract class AppLocalizations {
   /// **'7d'**
   String get timeframe7;
 
-  /// No description provided for @timeframe30.
+  /// 30 day label
   ///
   /// In en, this message translates to:
   /// **'30d'**
   String get timeframe30;
 
-  /// No description provided for @timeframe90.
+  /// 90 day label
   ///
   /// In en, this message translates to:
   /// **'90d'**
@@ -3999,6 +4005,48 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Select'**
   String get select;
+
+  /// 24 hour label
+  ///
+  /// In en, this message translates to:
+  /// **'24h'**
+  String get timeframe24h;
+
+  /// 7 day label
+  ///
+  /// In en, this message translates to:
+  /// **'7d'**
+  String get timeframe7d;
+
+  /// 30 day label (duplicate key for compatibility)
+  ///
+  /// In en, this message translates to:
+  /// **'30d'**
+  String get timeframe30d;
+
+  /// 90 day label (duplicate key for compatibility)
+  ///
+  /// In en, this message translates to:
+  /// **'90d'**
+  String get timeframe90d;
+
+  /// Calendar barrier label
+  ///
+  /// In en, this message translates to:
+  /// **'Calendar'**
+  String get calendar;
+
+  /// Custom label
+  ///
+  /// In en, this message translates to:
+  /// **'Custom'**
+  String get custom;
+
+  /// OK button text
+  ///
+  /// In en, this message translates to:
+  /// **'OK'**
+  String get ok;
 }
 
 class _AppLocalizationsDelegate

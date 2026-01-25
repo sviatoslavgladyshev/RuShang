@@ -1169,6 +1169,9 @@ class AppLocalizationsZh extends AppLocalizations {
   String get selectDate => '选择日期';
 
   @override
+  String get dateLabel => '日期';
+
+  @override
   String get termsAndConditions => '条款和条件';
 
   @override
@@ -1987,4 +1990,25 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get select => '选择';
+
+  @override
+  String get timeframe24h => '24小时';
+
+  @override
+  String get timeframe7d => '7天';
+
+  @override
+  String get timeframe30d => '30天';
+
+  @override
+  String get timeframe90d => '90天';
+
+  @override
+  String get calendar => '日历';
+
+  @override
+  String get custom => '自定义';
+
+  @override
+  String get ok => '确定';
 }

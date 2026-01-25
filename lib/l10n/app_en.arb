@@ -570,6 +570,7 @@
   "validity": "Validity",
   "expirationDate": "Expiration Date",
   "selectDate": "Select date",
+  "dateLabel": "Date",
   "termsAndConditions": "Terms & Conditions",
   "enterTerms": "Enter terms and conditions",
   "publishOffer": "Publish Offer",
@@ -1046,5 +1047,24 @@
   "@select": {
     "description": "Select option label"
   }
+  ,
+  "timeframe24h": "24h",
+  "@timeframe24h": { "description": "24 hour label" },
+  "timeframe7d": "7d",
+  "@timeframe7d": { "description": "7 day label" },
+  "timeframe30": "30d",
+  "@timeframe30": { "description": "30 day label" },
+  "timeframe30d": "30d",
+  "@timeframe30d": { "description": "30 day label (duplicate key for compatibility)" },
+  "timeframe90": "90d",
+  "@timeframe90": { "description": "90 day label" },
+  "timeframe90d": "90d",
+  "@timeframe90d": { "description": "90 day label (duplicate key for compatibility)" },
+  "calendar": "Calendar",
+  "@calendar": { "description": "Calendar barrier label" },
+  "custom": "Custom",
+  "@custom": { "description": "Custom label" },
+  "ok": "OK",
+  "@ok": { "description": "OK button text" }
 }
 

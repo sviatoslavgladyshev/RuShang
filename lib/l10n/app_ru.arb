@@ -577,6 +577,7 @@
   "validity": "Срок действия",
   "expirationDate": "Дата окончания",
   "selectDate": "Выберите дату",
+  "dateLabel": "Дата",
   "termsAndConditions": "Условия и правила",
   "enterTerms": "Введите условия и правила",
   "publishOffer": "Опубликовать предложение",
@@ -996,6 +997,24 @@
   "details": "Детали",
   "applyToAllSelectedDays": "Применить ко всем выбранным дням",
   "prev": "Назад",
-  "select": "Выбрать"
+  "select": "Выбрать",
+  "timeframe24h": "24ч",
+  "@timeframe24h": { "description": "24 hour label" },
+  "timeframe7d": "7д",
+  "@timeframe7d": { "description": "7 day label" },
+  "timeframe30": "30д",
+  "@timeframe30": { "description": "30 day label" },
+  "timeframe30d": "30д",
+  "@timeframe30d": { "description": "30 day label (duplicate key for compatibility)" },
+  "timeframe90": "90д",
+  "@timeframe90": { "description": "90 day label" },
+  "timeframe90d": "90д",
+  "@timeframe90d": { "description": "90 day label (duplicate key for compatibility)" },
+  "calendar": "Календарь",
+  "@calendar": { "description": "Calendar barrier label" },
+  "custom": "Пользовательский",
+  "@custom": { "description": "Custom label" },
+  "ok": "ОК",
+  "@ok": { "description": "OK button text" }
 }
 

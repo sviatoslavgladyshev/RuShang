@@ -1214,6 +1214,9 @@ class AppLocalizationsRu extends AppLocalizations {
   String get selectDate => 'Выбрать дату';
 
   @override
+  String get dateLabel => 'Дата';
+
+  @override
   String get termsAndConditions => 'Условия и правила';
 
   @override
@@ -2047,4 +2050,25 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get select => 'Выбрать';
+
+  @override
+  String get timeframe24h => '24ч';
+
+  @override
+  String get timeframe7d => '7д';
+
+  @override
+  String get timeframe30d => '30д';
+
+  @override
+  String get timeframe90d => '90д';
+
+  @override
+  String get calendar => 'Календарь';
+
+  @override
+  String get custom => 'Пользовательский';
+
+  @override
+  String get ok => 'ОК';
 }

@@ -1202,6 +1202,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get selectDate => 'Select Date';
 
   @override
+  String get dateLabel => 'Date';
+
+  @override
   String get termsAndConditions => 'Terms & Conditions';
 
   @override
@@ -2033,4 +2036,25 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get select => 'Select';
+
+  @override
+  String get timeframe24h => '24h';
+
+  @override
+  String get timeframe7d => '7d';
+
+  @override
+  String get timeframe30d => '30d';
+
+  @override
+  String get timeframe90d => '90d';
+
+  @override
+  String get calendar => 'Calendar';
+
+  @override
+  String get custom => 'Custom';
+
+  @override
+  String get ok => 'OK';
 }
