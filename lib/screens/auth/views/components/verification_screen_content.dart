@@ -1,10 +1,9 @@
 import 'dart:async';
 import 'dart:convert';
 import 'package:flutter/material.dart';
-import 'package:firebase_auth/firebase_auth.dart';
-import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:shop/l10n/app_localizations.dart';
 import 'package:shop/constants.dart';
+import 'package:shop/services/auth_service.dart';
 import 'verification_code_input.dart';
 
 class VerificationScreenContent extends StatefulWidget {
@@ -93,102 +92,27 @@ class _VerificationScreenContentState extends State<VerificationScreenContent> {
 
   Future<void> _verifyCode() async {
     if (_enteredCode.length != 6) return;
-    
-    // For email verification, verify against Firestore
+
+    // Email verification via in-app code is deprecated in this build —
+    // signup/login for email uses backend endpoints. For email flows
+    // just proceed (backend already handled registration).
     if (widget.isEmail) {
-      setState(() {
-        _isVerifying = true;
-      });
-      
-      try {
-        // Encode email for document ID lookup (must match encoding used when storing)
-        String emailDocId = widget.contactInfo;
-        try {
-          // Try to encode if it looks like an email (contains @)
-          if (widget.contactInfo.contains('@')) {
-            final bytes = utf8.encode(widget.contactInfo);
-            emailDocId = base64Url.encode(bytes).replaceAll('=', '');
-          }
-        } catch (e) {
-          // If encoding fails, use original
-          emailDocId = widget.contactInfo;
-        }
-        
-        // Check code in Firestore
-        final doc = await FirebaseFirestore.instance
-            .collection('email_verification_codes')
-            .doc(emailDocId)
-            .get();
-        
-        if (!doc.exists) {
-          throw Exception('code_expired');
-        }
-        
-        final data = doc.data()!;
-        final storedCode = data['code'] as String;
-        final expiresAt = (data['expiresAt'] as Timestamp).toDate();
-        
-        // Check if expired
-        if (DateTime.now().isAfter(expiresAt)) {
-          await doc.reference.delete();
-          throw Exception('code_expired');
-        }
-        
-        // Verify code
-        if (_enteredCode != storedCode) {
-          throw Exception('invalid_code');
-        }
-        
-        // Code is valid - delete it
-        await doc.reference.delete();
-        
-        print('✅ Email verification code verified successfully');
-        
-        if (mounted) {
-          setState(() {
-            _isVerifying = false;
-          });
-          widget.onVerified?.call();
-        }
-      } catch (e) {
-        print('❌ Email verification failed: $e');
-        if (mounted) {
-          setState(() {
-            _isVerifying = false;
-          });
-          ScaffoldMessenger.of(context).showSnackBar(
-            SnackBar(
-              content: Text(
-                _getUserFriendlyErrorMessage(e),
-              ),
-              backgroundColor: Theme.of(context).colorScheme.error,
-              duration: const Duration(seconds: 4),
-            ),
-          );
-        }
+      if (mounted) {
+        widget.onVerified?.call();
       }
       return;
     }
     
-    // Phone verification
+    // Phone verification using backend OTP (Alibaba SMS)
 
     setState(() {
       _isVerifying = true;
     });
 
     try {
-      // Phone verification with Firebase
-      if (widget.verificationId == null) {
-        throw Exception('missing_verification');
-      }
-
-      final credential = PhoneAuthProvider.credential(
-        verificationId: widget.verificationId!,
-        smsCode: _enteredCode,
-      );
-
-      // Sign in with the credential (this verifies the code)
-      await FirebaseAuth.instance.signInWithCredential(credential);
+      // Call backend to verify OTP and receive JWT (AuthService handles storage)
+      final success = await AuthService.verifyOtp(widget.contactInfo, _enteredCode);
+      if (!success) throw Exception('invalid_code');
 
       if (mounted) {
         setState(() {
@@ -214,68 +138,16 @@ class _VerificationScreenContentState extends State<VerificationScreenContent> {
   }
 
   Future<void> _checkEmailVerification() async {
-    setState(() {
-      _isVerifying = true;
-    });
-
-    try {
-      // Reload user to get latest email verification status
-      await FirebaseAuth.instance.currentUser?.reload();
-      final user = FirebaseAuth.instance.currentUser;
-      
-      if (user != null && user.emailVerified) {
-        // Email is verified
-        if (mounted) {
-          setState(() {
-            _isVerifying = false;
-          });
-          widget.onVerified?.call();
-        }
-      } else {
-        // Email not verified yet
-        if (mounted) {
-          setState(() {
-            _isVerifying = false;
-          });
-          ScaffoldMessenger.of(context).showSnackBar(
-            SnackBar(
-              content: Column(
-                mainAxisSize: MainAxisSize.min,
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    AppLocalizations.of(context)!.emailNotVerifiedYet,
-                    style: const TextStyle(fontWeight: FontWeight.bold),
-                  ),
-                  const SizedBox(height: 4),
-                  Text(
-                    AppLocalizations.of(context)!.emailVerificationInstructions(widget.contactInfo),
-                    style: const TextStyle(fontSize: 14),
-                  ),
-                ],
-              ),
-              backgroundColor: Colors.orange,
-              duration: const Duration(seconds: 6),
-              behavior: SnackBarBehavior.floating,
-              margin: const EdgeInsets.all(16),
-            ),
-          );
-        }
-      }
-    } catch (e) {
-      if (mounted) {
-        setState(() {
-          _isVerifying = false;
-        });
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(
-            content: Text(
-              AppLocalizations.of(context)!.unexpectedError,
-            ),
-            backgroundColor: Theme.of(context).colorScheme.error,
-          ),
-        );
-      }
+    // Email verification should be handled by the backend. Show a reminder
+    // to the user and allow them to continue.
+    if (mounted) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text(AppLocalizations.of(context)!.emailVerificationInstructions(widget.contactInfo)),
+          backgroundColor: Colors.orange,
+          duration: const Duration(seconds: 4),
+        ),
+      );
     }
   }
 

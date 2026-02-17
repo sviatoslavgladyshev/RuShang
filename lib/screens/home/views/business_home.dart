@@ -93,12 +93,13 @@ class BusinessHomeScreen extends StatelessWidget {
               SliverToBoxAdapter(
                 child: SectionTitle(
                   title: l10n.recommendation,
-                  action: TextButton(
-                    onPressed: () {
-                      Navigator.pushNamed(context, allPartnershipSuggestionsScreenRoute);
-                    },
-                    child: Text(l10n.viewAll),
-                  ),
+                    action: TextButton(
+                      style: TextButton.styleFrom(foregroundColor: Colors.black),
+                      onPressed: () {
+                        Navigator.pushNamed(context, allPartnershipSuggestionsScreenRoute);
+                      },
+                      child: Text(l10n.viewAll),
+                    ),
                 ),
               ),
 
@@ -118,22 +119,23 @@ class BusinessHomeScreen extends StatelessWidget {
                   children: [
                     SectionTitle(
                       title: l10n.bookings,
-                      action: TextButton(
-                        onPressed: () {
-                          final entryPointState = EntryPoint.of(context);
-                          if (entryPointState != null) {
-                            entryPointState.setCurrentIndex(1);
-                          } else {
-                            Navigator.push(
-                              context,
-                              MaterialPageRoute(
-                                builder: (_) => const BookingsScreen(),
-                              ),
-                            );
-                          }
-                        },
-                        child: Text(l10n.viewAll),
-                      ),
+                        action: TextButton(
+                          style: TextButton.styleFrom(foregroundColor: Colors.black),
+                          onPressed: () {
+                            final entryPointState = EntryPoint.of(context);
+                            if (entryPointState != null) {
+                              entryPointState.setCurrentIndex(1);
+                            } else {
+                              Navigator.push(
+                                context,
+                                MaterialPageRoute(
+                                  builder: (_) => const BookingsScreen(),
+                                ),
+                              );
+                            }
+                          },
+                          child: Text(l10n.viewAll),
+                        ),
                     ),
                     const SizedBox(height: defaultPadding / 2),
                     if (pendingTodayRequests.isNotEmpty)
@@ -184,12 +186,13 @@ class BusinessHomeScreen extends StatelessWidget {
                     children: [
                       SectionTitle(
                         title: l10n.myOffers,
-                        action: TextButton(
-                          onPressed: () {
-                            Navigator.pushNamed(context, myOffersScreenRoute);
-                          },
-                          child: Text(l10n.viewAll),
-                        ),
+                          action: TextButton(
+                            style: TextButton.styleFrom(foregroundColor: Colors.black),
+                            onPressed: () {
+                              Navigator.pushNamed(context, myOffersScreenRoute);
+                            },
+                            child: Text(l10n.viewAll),
+                          ),
                       ),
                       Padding(
                         padding: const EdgeInsets.symmetric(horizontal: defaultPadding),
@@ -387,11 +390,12 @@ class BusinessHomeScreen extends StatelessWidget {
           ],
         ),
         trailing: TextButton(
-          onPressed: () {
-            Navigator.pushNamed(context, ordersScreenRoute);
-          },
-          child: Text(l10n.viewAll),
-        ),
+            style: TextButton.styleFrom(foregroundColor: Colors.black),
+            onPressed: () {
+              Navigator.pushNamed(context, ordersScreenRoute);
+            },
+            child: Text(l10n.viewAll),
+          ),
       ),
     );
   }

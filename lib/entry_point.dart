@@ -15,10 +15,11 @@ import 'package:shop/services/location_service.dart';
 import 'package:shop/components/location_picker.dart';
 import 'package:shop/utils/translation_service.dart';
 import 'package:shop/services/user_service.dart';
-import 'package:firebase_auth/firebase_auth.dart';
-import 'package:cloud_firestore/cloud_firestore.dart';
 import 'dart:async';
 import 'package:shop/components/logo.dart';
+import 'package:shop/services/auth_service.dart';
+import 'package:shop/services/chat_service.dart';
+import 'package:shop/services/user_service.dart';
 
 class EntryPoint extends StatefulWidget {
   const EntryPoint({super.key});
@@ -37,8 +38,8 @@ class _EntryPointState extends State<EntryPoint> {
   String? _translatedCountry;
   bool _isLoadingLocation = true;
   double _scrollOffset = 0.0;
-  StreamSubscription<User?>? _authStateSubscription;
-  StreamSubscription<QuerySnapshot>? _unreadMessagesSubscription;
+  StreamSubscription<bool>? _authStateSubscription;
+  StreamSubscription<int>? _unreadMessagesSubscription;
   List<Widget>? _cachedPages;
   bool? _cachedIsBusiness;
   int _unreadMessagesCount = 0;
@@ -82,32 +83,17 @@ class _EntryPointState extends State<EntryPoint> {
 
   Future<void> _fetchInitialUnreadCount(String userId, String field, String unreadField) async {
     try {
-      final snapshot = await FirebaseFirestore.instance
-          .collection('chats')
-          .where(field, isEqualTo: userId)
-          .where('isActive', isEqualTo: true)
-          .get();
-      
-      int totalUnread = 0;
-      print('📬 Initial fetch: ${snapshot.docs.length} chats');
-      for (var doc in snapshot.docs) {
-        final data = doc.data();
-        final unread = data[unreadField] as int? ?? 0;
-        print('📬 Chat ${doc.id}: $unreadField = $unread');
-        totalUnread += unread;
-      }
-      
-      if (snapshot.docs.isEmpty) {
-        final isBusiness = AccountTypeManager.isBusiness();
+      final isBusiness = AccountTypeManager.isBusiness();
+      final count = await ChatService.getUnreadCount(type: isBusiness ? 'business' : 'user');
+      int totalUnread = count;
+
+      if (totalUnread == 0) {
         totalUnread = _getSampleChatsUnreadCount(isBusiness);
-        print('📬 No real chats found, using sample chats unread count: $totalUnread');
       }
-      
-      print('📬 Initial unread count: $totalUnread');
+
       if (mounted) {
         setState(() {
           _unreadMessagesCount = totalUnread;
-          print('📬 Set initial _unreadMessagesCount to: $_unreadMessagesCount');
         });
       }
     } catch (e) {
@@ -140,14 +126,19 @@ class _EntryPointState extends State<EntryPoint> {
   }
 
   void _setupAuthListener() {
-    _authStateSubscription = FirebaseAuth.instance.authStateChanges().listen((user) {
+    // Poll local AuthService for token presence (JWT-based auth)
+    _authStateSubscription = Stream.periodic(const Duration(seconds: 5))
+        .asyncMap((_) => AuthService.isLoggedIn())
+        .listen((loggedIn) async {
       if (!mounted) return;
-      
-      if (user == null) {
-        print('⚠️ User authentication state changed - user is null');
-        _handleUserDeleted();
+      if (!loggedIn) {
+        print('⚠️ User authentication state changed - not logged in');
+        await _handleUserDeleted();
       } else {
-        _verifyUserExists(user.uid);
+        final userId = await AuthService.currentUserId();
+        if (userId != null) {
+          await _verifyUserExists(userId);
+        }
       }
     });
   }
@@ -170,33 +161,11 @@ class _EntryPointState extends State<EntryPoint> {
   void _setupUnreadMessagesListener() {
     _unreadMessagesSubscription?.cancel();
 
-    final user = FirebaseAuth.instance.currentUser;
-    if (user == null) return;
-
     final isBusiness = AccountTypeManager.isBusiness();
-    final field = isBusiness ? 'businessId' : 'userId';
-    final unreadField = isBusiness ? 'unreadByBusiness' : 'unreadByUser';
-
-    _unreadMessagesSubscription = FirebaseFirestore.instance
-        .collection('chats')
-        .where(field, isEqualTo: user.uid)
-        .where('isActive', isEqualTo: true)
-        .snapshots()
-        .listen((snapshot) {
-      int totalUnread = 0;
-      for (var doc in snapshot.docs) {
-        final data = doc.data();
-        final unread = (data[unreadField] as int?) ?? 0;
-        totalUnread += unread;
-      }
-
-      if (snapshot.docs.isEmpty) {
-        totalUnread = _getSampleChatsUnreadCount(isBusiness);
-      }
-
-      if (mounted) {
-        setState(() => _unreadMessagesCount = totalUnread);
-      }
+    _unreadMessagesSubscription = Stream.periodic(const Duration(seconds: 5))
+        .asyncMap((_) => ChatService.getUnreadCount(type: isBusiness ? 'business' : 'user'))
+        .listen((totalUnread) {
+      if (mounted) setState(() => _unreadMessagesCount = totalUnread);
     }, onError: (error) {
       print('❌ Error in unread messages listener: $error');
     });
@@ -210,7 +179,7 @@ class _EntryPointState extends State<EntryPoint> {
     try {
       AccountTypeManager.setAccountType(null);
       
-      await FirebaseAuth.instance.signOut();
+      await AuthService.signOut();
       
       if (mounted) {
         WidgetsBinding.instance.addPostFrameCallback((_) {
@@ -237,8 +206,8 @@ class _EntryPointState extends State<EntryPoint> {
 
   Future<void> _loadAccountType() async {
     try {
-      final user = FirebaseAuth.instance.currentUser;
-      if (user == null) {
+      final userId = await AuthService.currentUserId();
+      if (userId == null) {
         if (mounted) {
           WidgetsBinding.instance.addPostFrameCallback((_) {
             if (!mounted) return;
@@ -254,8 +223,7 @@ class _EntryPointState extends State<EntryPoint> {
 
       final userData = await UserService.getUserData();
       if (userData == null) {
-        print('⚠️ User ${user.uid} not found in Firestore - signing out');
-        await FirebaseAuth.instance.signOut();
+        print('⚠️ User $userId not found on backend - signing out');
         AccountTypeManager.setAccountType(null);
         if (mounted) {
           WidgetsBinding.instance.addPostFrameCallback((_) {
@@ -285,9 +253,8 @@ class _EntryPointState extends State<EntryPoint> {
       }
     } catch (e) {
       print('Error loading account type: $e');
-      final user = FirebaseAuth.instance.currentUser;
-      if (user == null || e.toString().contains('permission-denied') || e.toString().contains('not-found')) {
-        await FirebaseAuth.instance.signOut();
+      final userId = await AuthService.currentUserId();
+      if (userId == null || e.toString().contains('permission-denied') || e.toString().contains('not-found')) {
         AccountTypeManager.setAccountType(null);
         if (mounted) {
           Navigator.pushNamedAndRemoveUntil(
@@ -461,7 +428,7 @@ class _EntryPointState extends State<EntryPoint> {
                     child: Icon(
                       Icons.add_circle,
                       size: 28,
-                      color: Theme.of(context).colorScheme.secondary,
+                      color: Colors.black,
                     ),
                   ),
                 )
@@ -476,7 +443,7 @@ class _EntryPointState extends State<EntryPoint> {
                     child: Row(
                       mainAxisSize: MainAxisSize.min,
                       children: [
-                        Icon(Icons.location_on, size: 20, color: Theme.of(context).colorScheme.secondary),
+                        Icon(Icons.location_on, size: 20, color: Colors.black),
                         const SizedBox(width: defaultPadding / 4),
                         if (_isLoadingLocation)
                           const SizedBox(
@@ -574,7 +541,7 @@ class _EntryPointState extends State<EntryPoint> {
             ),
             activeIcon: Padding(
               padding: const EdgeInsets.only(bottom: 4),
-              child: HugeIcon(icon: HugeIcons.strokeRoundedHome04, size: 22, color: Theme.of(context).colorScheme.secondary),
+              child: HugeIcon(icon: HugeIcons.strokeRoundedHome04, size: 22, color: Colors.white),
             ),
             label: l10n.home,
           ),
@@ -585,7 +552,7 @@ class _EntryPointState extends State<EntryPoint> {
         ),
         activeIcon: Padding(
           padding: const EdgeInsets.only(bottom: 4),
-          child: svgIcon("assets/icons/Search.svg", color: Theme.of(context).colorScheme.secondary),
+          child: svgIcon("assets/icons/Search.svg", color: Colors.white),
         ),
         label: l10n.search,
       ),
@@ -596,7 +563,7 @@ class _EntryPointState extends State<EntryPoint> {
         ),
         activeIcon: Padding(
           padding: const EdgeInsets.only(bottom: 4),
-          child: HugeIcon(icon: HugeIcons.strokeRoundedNotebook, size: 20, color: Theme.of(context).colorScheme.secondary),
+          child: HugeIcon(icon: HugeIcons.strokeRoundedNotebook, size: 20, color: Colors.white),
         ),
         label: l10n.myBookings,
       ),
@@ -607,7 +574,7 @@ class _EntryPointState extends State<EntryPoint> {
         ),
         activeIcon: Padding(
           padding: const EdgeInsets.only(bottom: 4),
-          child: HugeIcon(icon: HugeIcons.strokeRoundedUserCircle, size: 20, color: Theme.of(context).colorScheme.secondary),
+          child: HugeIcon(icon: HugeIcons.strokeRoundedUserCircle, size: 20, color: Colors.white),
         ),
         label: l10n.profile,
       ),
@@ -626,7 +593,7 @@ class _EntryPointState extends State<EntryPoint> {
         ),
         activeIcon: Padding(
           padding: const EdgeInsets.only(bottom: 4),
-          child: HugeIcon(icon: HugeIcons.strokeRoundedHome04, size: 22, color: Theme.of(context).colorScheme.secondary),
+          child: HugeIcon(icon: HugeIcons.strokeRoundedHome04, size: 22, color: Colors.white),
         ),
         label: l10n.home,
       ),
@@ -637,7 +604,7 @@ class _EntryPointState extends State<EntryPoint> {
         ),
         activeIcon: Padding(
           padding: const EdgeInsets.only(bottom: 4),
-          child: HugeIcon(icon: HugeIcons.strokeRoundedNotebook, size: 22, color: Theme.of(context).colorScheme.secondary),
+          child: HugeIcon(icon: HugeIcons.strokeRoundedNotebook, size: 22, color: Colors.white),
         ),
         label: l10n.myBookings,
       ),
@@ -648,7 +615,7 @@ class _EntryPointState extends State<EntryPoint> {
         ),
         activeIcon: Padding(
           padding: const EdgeInsets.only(bottom: 4),
-          child: HugeIcon(icon: HugeIcons.strokeRoundedBriefcase01, size: 22, color: Theme.of(context).colorScheme.secondary),
+          child: HugeIcon(icon: HugeIcons.strokeRoundedBriefcase01, size: 22, color: Colors.white),
         ),
         label: l10n.business,
       ),
@@ -659,7 +626,7 @@ class _EntryPointState extends State<EntryPoint> {
         ),
         activeIcon: Padding(
           padding: const EdgeInsets.only(bottom: 4),
-          child: HugeIcon(icon: HugeIcons.strokeRoundedUserCircle, size: 22, color: Theme.of(context).colorScheme.secondary),
+          child: HugeIcon(icon: HugeIcons.strokeRoundedUserCircle, size: 22, color: Colors.white),
         ),
         label: l10n.profile,
       ),
@@ -685,7 +652,7 @@ class _EntryPointState extends State<EntryPoint> {
         ),
         activeIcon: Padding(
           padding: const EdgeInsets.only(bottom: 2),
-          child: HugeIcon(icon: HugeIcons.strokeRoundedHome04, size: 22, color: Theme.of(context).colorScheme.secondary),
+          child: HugeIcon(icon: HugeIcons.strokeRoundedHome04, size: 22, color: Colors.white),
         ),
         label: l10n.home,
       ),
@@ -697,7 +664,7 @@ class _EntryPointState extends State<EntryPoint> {
         ),
         activeIcon: Padding(
           padding: const EdgeInsets.only(bottom: 2),
-          child: svgIcon("assets/icons/Search.svg", color: Theme.of(context).colorScheme.secondary),
+          child: svgIcon("assets/icons/Search.svg", color: Colors.white),
         ),
         label: l10n.search,
       ),
@@ -709,7 +676,7 @@ class _EntryPointState extends State<EntryPoint> {
         ),
         activeIcon: Padding(
           padding: const EdgeInsets.only(bottom: 2),
-          child: HugeIcon(icon: HugeIcons.strokeRoundedNotebook, size: 20, color: Theme.of(context).colorScheme.secondary),
+          child: HugeIcon(icon: HugeIcons.strokeRoundedNotebook, size: 20, color: Colors.white),
         ),
         label: l10n.myBookings,
       ),
@@ -721,7 +688,7 @@ class _EntryPointState extends State<EntryPoint> {
         ),
         activeIcon: Padding(
           padding: const EdgeInsets.only(bottom: 2),
-          child: HugeIcon(icon: HugeIcons.strokeRoundedUserCircle, size: 20, color: Theme.of(context).colorScheme.secondary),
+          child: HugeIcon(icon: HugeIcons.strokeRoundedUserCircle, size: 20, color: Colors.white),
         ),
         label: l10n.profile,
       ),
@@ -741,7 +708,7 @@ class _EntryPointState extends State<EntryPoint> {
         ),
         activeIcon: Padding(
           padding: const EdgeInsets.only(bottom: 2),
-          child: HugeIcon(icon: HugeIcons.strokeRoundedHome04, size: 20, color: Theme.of(context).colorScheme.secondary),
+          child: HugeIcon(icon: HugeIcons.strokeRoundedHome04, size: 20, color: Colors.white),
         ),
         label: l10n.home,
       ),
@@ -753,7 +720,7 @@ class _EntryPointState extends State<EntryPoint> {
         ),
         activeIcon: Padding(
           padding: const EdgeInsets.only(bottom: 2),
-          child: HugeIcon(icon: HugeIcons.strokeRoundedNotebook, size: 20, color: Theme.of(context).colorScheme.secondary),
+          child: HugeIcon(icon: HugeIcons.strokeRoundedNotebook, size: 20, color: Colors.white),
         ),
         label: l10n.myBookings,
       ),
@@ -765,7 +732,7 @@ class _EntryPointState extends State<EntryPoint> {
         ),
         activeIcon: Padding(
           padding: const EdgeInsets.only(bottom: 2),
-          child: HugeIcon(icon: HugeIcons.strokeRoundedBriefcase01, size: 20, color: Theme.of(context).colorScheme.secondary),
+          child: HugeIcon(icon: HugeIcons.strokeRoundedBriefcase01, size: 20, color: Colors.white),
         ),
         label: l10n.business,
       ),
@@ -777,7 +744,7 @@ class _EntryPointState extends State<EntryPoint> {
         ),
         activeIcon: Padding(
           padding: const EdgeInsets.only(bottom: 2),
-          child: HugeIcon(icon: HugeIcons.strokeRoundedUserCircle, size: 20, color: Theme.of(context).colorScheme.secondary),
+          child: HugeIcon(icon: HugeIcons.strokeRoundedUserCircle, size: 20, color: Colors.white),
         ),
         label: l10n.profile,
       ),
@@ -793,7 +760,7 @@ class _EntryPointState extends State<EntryPoint> {
     final bool active = _currentIndex == index;
     final isDarkLocal = Theme.of(context).brightness == Brightness.dark;
     final grayInactive = isDarkLocal ? Colors.grey.shade400 : Colors.grey.shade600;
-    final textColor = active ? Theme.of(context).colorScheme.secondary : grayInactive;
+    final textColor = active ? Colors.black : grayInactive;
 
     return Expanded(
       child: InkWell(
@@ -804,16 +771,25 @@ class _EntryPointState extends State<EntryPoint> {
           mainAxisSize: MainAxisSize.min,
           children: [
             const SizedBox(height: 2),
-            active ? activeIcon : icon,
+            active
+                ? Container(
+                    height: 36,
+                    width: 36,
+                    decoration: const BoxDecoration(
+                      color: Colors.black,
+                      shape: BoxShape.circle,
+                    ),
+                    alignment: Alignment.center,
+                    child: Padding(
+                      padding: const EdgeInsets.only(bottom: 0),
+                      child: IconTheme(
+                        data: const IconThemeData(color: Colors.white),
+                        child: activeIcon,
+                      ),
+                    ),
+                  )
+                : icon,
             const SizedBox(height: 2),
-            Text(
-              label,
-              style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                    fontSize: 12,
-                    fontWeight: FontWeight.w500,
-                    color: textColor,
-                  ),
-            ),
           ],
         ),
       ),

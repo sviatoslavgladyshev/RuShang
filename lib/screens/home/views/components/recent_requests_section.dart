@@ -34,6 +34,7 @@ class RecentRequestsSection extends StatelessWidget {
         SectionTitle(
           title: sectionTitle,
           action: TextButton(
+            style: TextButton.styleFrom(foregroundColor: Colors.black),
             onPressed: onViewAll ?? () {
               Navigator.push(
                 context,

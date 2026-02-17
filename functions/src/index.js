@@ -21,6 +21,9 @@ const userRoutes = require("./routes/userRoutes");
 const businessOfferRoutes = require("./routes/businessOfferRoutes");
 const b2bOfferRoutes = require("./routes/b2bOfferRoutes");
 const recommendationRoutes = require("./routes/recommendationRoutes");
+const ossRoutes = require("./routes/ossRoutes");
+const dbRoutes = require("./routes/dbRoutes");
+const authRoutes = require("./routes/authRoutes");
 
 // Import triggers
 const chatTriggers = require("./triggers/chatTriggers");
@@ -45,6 +48,9 @@ app.use("/users", userRoutes);
 app.use("/business-offers", businessOfferRoutes);
 app.use("/b2b-offers", b2bOfferRoutes);
 app.use("/recommendations", recommendationRoutes);
+app.use("/oss", ossRoutes);
+app.use("/db", dbRoutes);
+app.use("/auth", authRoutes);
 
 // Health check
 app.get("/health", (req, res) => {

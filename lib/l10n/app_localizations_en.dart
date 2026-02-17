@@ -431,7 +431,7 @@ class AppLocalizationsEn extends AppLocalizations {
       'Analytics cookies help us improve our application by collecting and reporting info on how you use it. They collect information in a way that does not directly identify anyone.';
 
   @override
-  String get personalizationDescription =>
+  String get settingsDescription =>
       'Personalization cookies collect information about your use of this app in order to display content and experience that are relevant to you.';
 
   @override

@@ -100,15 +100,15 @@ class _CustomTextFieldState extends State<CustomTextField>
                   color: widget.errorText != null
                       ? Theme.of(context).colorScheme.error.withOpacity(0.6)
                       : _focusNode.hasFocus
-                        ? Theme.of(context).colorScheme.secondary.withOpacity(0.8)
+                        ? Colors.black.withOpacity(0.8)
                         : Colors.grey.shade300,
                   width: widget.errorText != null ? 2 : _borderWidthAnimation.value,
                 ),
                 boxShadow: [
                   BoxShadow(
                     color: _focusNode.hasFocus
-                        ? Theme.of(context).colorScheme.secondary.withOpacity(0.08)
-                        : Colors.black.withOpacity(0.03),
+                      ? Colors.black.withOpacity(0.08)
+                      : Colors.black.withOpacity(0.03),
                     blurRadius: _shadowBlurAnimation.value,
                     offset: const Offset(0, 1),
                   ),

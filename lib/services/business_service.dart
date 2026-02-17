@@ -1,36 +1,20 @@
-import 'package:cloud_firestore/cloud_firestore.dart';
-import 'package:firebase_auth/firebase_auth.dart';
 import 'package:shop/models/product_model.dart';
 import 'package:shop/services/api_service.dart';
 
 class BusinessService {
-  static final FirebaseFirestore _firestore = FirebaseFirestore.instance;
-  static const String _businessesCollection = 'businesses';
-
   /// Fetch all businesses
-  static Future<List<BusinessModel>> getBusinesses({
-    String? category,
-    int? limit,
-  }) async {
+  static Future<List<BusinessModel>> getBusinesses({String? category, int? limit}) async {
     try {
-      Query<Map<String, dynamic>> query = _firestore.collection(_businessesCollection);
+      final queryParams = <String, String>{};
+      if (category != null) queryParams['category'] = category;
+      if (limit != null) queryParams['limit'] = limit.toString();
 
-      if (category != null) {
-        query = query.where('category', isEqualTo: category);
+      final response = await ApiService.get('/businesses', queryParams: queryParams);
+      if (response['success'] == true && response['data'] != null) {
+        final List<dynamic> items = response['data'];
+        return items.map((i) => BusinessModel.fromMap(i as Map<String, dynamic>, i['id'] ?? '')).toList();
       }
-
-      query = query.orderBy('rating', descending: true);
-
-      if (limit != null) {
-        query = query.limit(limit);
-      }
-
-      final snapshot = await query.get();
-
-      return snapshot.docs.map((doc) {
-        final data = doc.data();
-        return BusinessModel.fromMap(data, doc.id);
-      }).toList();
+      return [];
     } catch (e) {
       print('Error fetching businesses: $e');
       return [];
@@ -40,17 +24,12 @@ class BusinessService {
   /// Fetch popular businesses
   static Future<List<BusinessModel>> getPopularBusinesses({int limit = 10}) async {
     try {
-      final snapshot = await _firestore
-          .collection(_businessesCollection)
-          .where('isPopular', isEqualTo: true)
-          .orderBy('rating', descending: true)
-          .limit(limit)
-          .get();
-
-      return snapshot.docs.map((doc) {
-        final data = doc.data();
-        return BusinessModel.fromMap(data, doc.id);
-      }).toList();
+      final response = await ApiService.get('/businesses', queryParams: {'isPopular': 'true', 'limit': limit.toString()});
+      if (response['success'] == true && response['data'] != null) {
+        final List<dynamic> items = response['data'];
+        return items.map((i) => BusinessModel.fromMap(i as Map<String, dynamic>, i['id'] ?? '')).toList();
+      }
+      return [];
     } catch (e) {
       print('Error fetching popular businesses: $e');
       return [];
@@ -60,17 +39,12 @@ class BusinessService {
   /// Fetch featured businesses
   static Future<List<BusinessModel>> getFeaturedBusinesses({int limit = 10}) async {
     try {
-      final snapshot = await _firestore
-          .collection(_businessesCollection)
-          .where('isFeatured', isEqualTo: true)
-          .orderBy('rating', descending: true)
-          .limit(limit)
-          .get();
-
-      return snapshot.docs.map((doc) {
-        final data = doc.data();
-        return BusinessModel.fromMap(data, doc.id);
-      }).toList();
+      final response = await ApiService.get('/businesses', queryParams: {'isFeatured': 'true', 'limit': limit.toString()});
+      if (response['success'] == true && response['data'] != null) {
+        final List<dynamic> items = response['data'];
+        return items.map((i) => BusinessModel.fromMap(i as Map<String, dynamic>, i['id'] ?? '')).toList();
+      }
+      return [];
     } catch (e) {
       print('Error fetching featured businesses: $e');
       return [];
@@ -80,17 +54,12 @@ class BusinessService {
   /// Fetch recommended businesses
   static Future<List<BusinessModel>> getRecommendedBusinesses({int limit = 10}) async {
     try {
-      final snapshot = await _firestore
-          .collection(_businessesCollection)
-          .where('isRecommended', isEqualTo: true)
-          .orderBy('rating', descending: true)
-          .limit(limit)
-          .get();
-
-      return snapshot.docs.map((doc) {
-        final data = doc.data();
-        return BusinessModel.fromMap(data, doc.id);
-      }).toList();
+      final response = await ApiService.get('/businesses', queryParams: {'isRecommended': 'true', 'limit': limit.toString()});
+      if (response['success'] == true && response['data'] != null) {
+        final List<dynamic> items = response['data'];
+        return items.map((i) => BusinessModel.fromMap(i as Map<String, dynamic>, i['id'] ?? '')).toList();
+      }
+      return [];
     } catch (e) {
       print('Error fetching recommended businesses: $e');
       return [];
@@ -100,13 +69,9 @@ class BusinessService {
   /// Fetch a single business by ID
   static Future<BusinessModel?> getBusinessById(String businessId) async {
     try {
-      final doc = await _firestore
-          .collection(_businessesCollection)
-          .doc(businessId)
-          .get();
-
-      if (doc.exists) {
-        return BusinessModel.fromMap(doc.data()!, doc.id);
+      final response = await ApiService.get('/businesses/$businessId');
+      if (response['success'] == true && response['data'] != null) {
+        return BusinessModel.fromMap(response['data'] as Map<String, dynamic>, response['data']['id'] ?? businessId);
       }
       return null;
     } catch (e) {
@@ -118,21 +83,12 @@ class BusinessService {
   /// Search businesses by title or description
   static Future<List<BusinessModel>> searchBusinesses(String query) async {
     try {
-      final snapshot = await _firestore
-          .collection(_businessesCollection)
-          .get();
-
-      final allBusinesses = snapshot.docs.map((doc) {
-        final data = doc.data();
-        return BusinessModel.fromMap(data, doc.id);
-      }).toList();
-
-      final lowerQuery = query.toLowerCase();
-      return allBusinesses.where((business) {
-        return business.title.toLowerCase().contains(lowerQuery) ||
-            business.description.toLowerCase().contains(lowerQuery) ||
-            business.category.toLowerCase().contains(lowerQuery);
-      }).toList();
+      final response = await ApiService.get('/businesses/search', queryParams: {'q': query});
+      if (response['success'] == true && response['data'] != null) {
+        final List<dynamic> items = response['data'];
+        return items.map((i) => BusinessModel.fromMap(i as Map<String, dynamic>, i['id'] ?? '')).toList();
+      }
+      return [];
     } catch (e) {
       print('Error searching businesses: $e');
       return [];
@@ -142,19 +98,12 @@ class BusinessService {
   /// Get businesses owned by the current user
   static Future<List<BusinessModel>> getMyBusinesses() async {
     try {
-      final userId = FirebaseAuth.instance.currentUser?.uid;
-      if (userId == null) return [];
-
-      final snapshot = await _firestore
-          .collection(_businessesCollection)
-          .where('ownerId', isEqualTo: userId)
-          .orderBy('createdAt', descending: true)
-          .get();
-
-      return snapshot.docs.map((doc) {
-        final data = doc.data();
-        return BusinessModel.fromMap(data, doc.id);
-      }).toList();
+      final response = await ApiService.get('/businesses/my');
+      if (response['success'] == true && response['data'] != null) {
+        final List<dynamic> items = response['data'];
+        return items.map((i) => BusinessModel.fromMap(i as Map<String, dynamic>, i['id'] ?? '')).toList();
+      }
+      return [];
     } catch (e) {
       print('Error fetching my businesses: $e');
       return [];

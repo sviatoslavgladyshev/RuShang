@@ -1,6 +1,6 @@
-import 'package:cloud_firestore/cloud_firestore.dart';
-import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
+import 'package:shop/services/auth_service.dart';
+import 'package:shop/services/chat_service.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:shop/components/online_status_indicator.dart';
@@ -33,13 +33,10 @@ class _ConversationsScreenState extends State<ConversationsScreen> {
   @override
   void initState() {
     super.initState();
-    try {
-      _firestore = FirebaseFirestore.instance;
-      _currentUserId = FirebaseAuth.instance.currentUser?.uid;
-    } catch (e) {
-      // Firebase not initialized - backend disabled
-      print('Firebase not available: $e');
-    }
+    // Get current user id from stored JWT
+    AuthService.currentUserId().then((id) {
+      if (mounted) setState(() => _currentUserId = id);
+    });
   }
 
   void _preloadChatImages(List<dynamic> chats) {
@@ -64,55 +61,7 @@ class _ConversationsScreenState extends State<ConversationsScreen> {
     }
   }
 
-  Stream<QuerySnapshot> _getChatsStream() {
-    if (_currentUserId == null || _firestore == null) {
-      return const Stream.empty();
-    }
 
-    if (AccountTypeManager.isBusiness()) {
-      // Business user - get chats where they are the business owner
-      return _firestore!
-          .collection('chats')
-          .where('businessOwnerId', isEqualTo: _currentUserId)
-          .where('isActive', isEqualTo: true)
-          .orderBy('lastMessageAt', descending: true)
-          .snapshots();
-    } else {
-      // Individual user - get chats where they are the user
-      return _firestore!
-          .collection('chats')
-          .where('userId', isEqualTo: _currentUserId)
-          .where('isActive', isEqualTo: true)
-          .orderBy('lastMessageAt', descending: true)
-          .snapshots();
-    }
-  }
-
-  Stream<QuerySnapshot> _getHiddenChatsStream() {
-    if (_currentUserId == null || _firestore == null) {
-      return const Stream.empty();
-    }
-
-    if (AccountTypeManager.isBusiness()) {
-      // Business user - get hidden chats where they are the business owner
-      return _firestore!
-          .collection('chats')
-          .where('businessOwnerId', isEqualTo: _currentUserId)
-          .where('isActive', isEqualTo: true)
-          .where('isHidden', isEqualTo: true)
-          .orderBy('hiddenAt', descending: true)
-          .snapshots();
-    } else {
-      // Individual user - get hidden chats where they are the user
-      return _firestore!
-          .collection('chats')
-          .where('userId', isEqualTo: _currentUserId)
-          .where('isActive', isEqualTo: true)
-          .where('isHidden', isEqualTo: true)
-          .orderBy('hiddenAt', descending: true)
-          .snapshots();
-    }
-  }
 
   List<dynamic> _getSampleChats(bool isBusiness) {
     final now = DateTime.now();
@@ -222,142 +171,145 @@ class _ConversationsScreenState extends State<ConversationsScreen> {
                       children: [
                         // Regular chats
                         Expanded(
-                          child: StreamBuilder<QuerySnapshot>(
-                            stream: _getChatsStream(),
+                          child: FutureBuilder<List<ChatModel>>(
+                            future: isBusiness ? ChatService.getBusinessChats() : ChatService.getUserChats(),
                             builder: (context, snapshot) {
-                        if (snapshot.connectionState == ConnectionState.waiting) {
-                          return const Center(child: CircularProgressIndicator());
-                        }
+                              if (snapshot.connectionState == ConnectionState.waiting) {
+                                return const Center(child: CircularProgressIndicator());
+                              }
 
-                        if (snapshot.hasError) {
-                          return Center(
-                            child: Text('Error: ${snapshot.error}'),
-                          );
-                        }
+                              if (snapshot.hasError) {
+                                return Center(
+                                  child: Text('Error: ${snapshot.error}'),
+                                );
+                              }
 
-                        final chats = snapshot.data?.docs ?? [];
-                        
-                        // Filter out hidden chats (chats where isHidden is true)
-                        final visibleChats = chats.where((doc) {
-                          final data = doc.data() as Map<String, dynamic>;
-                          return (data['isHidden'] as bool? ?? false) == false;
-                        }).toList();
+                              final chats = snapshot.data ?? [];
 
-                        // Use sample data if no real chats
-                        var displayChats = visibleChats.isEmpty ? _getSampleChats(isBusiness) : visibleChats;
-                        
-                        // Apply filter
-                        if (_filterType == 'unread') {
-                          displayChats = displayChats.where((chat) {
-                            final chatData = chat is DocumentSnapshot
-                                ? chat.data() as Map<String, dynamic>
-                                : chat as Map<String, dynamic>;
-                            final unreadCount = isBusiness
-                                ? (chatData['unreadByBusiness'] ?? 0)
-                                : (chatData['unreadByUser'] ?? 0);
-                            return unreadCount > 0;
-                          }).toList();
-                        }
+                              // Convert ChatModel -> Map<String,dynamic> for existing UI helpers
+                              final mappedChats = chats.map((c) => {
+                                'id': c.id,
+                                'userName': c.userName,
+                                'businessName': c.businessName,
+                                'userImage': c.userImage,
+                                'businessImage': c.businessImage,
+                                'userId': c.userId,
+                                'businessId': c.businessId,
+                                'lastMessage': c.lastMessage,
+                                'lastMessageSender': c.lastMessageSenderType,
+                                'lastMessageAt': c.lastMessageAt?.toIso8601String(),
+                                'unreadByBusiness': c.unreadByBusiness,
+                                'unreadByUser': c.unreadByUser,
+                                'isHidden': false,
+                              }).toList();
 
-                        // Preload images immediately
-                        WidgetsBinding.instance.addPostFrameCallback((_) {
-                          if (mounted) {
-                            _preloadChatImages(displayChats);
-                          }
-                        });
+                              // Use sample data if no real chats
+                              var displayChats = mappedChats.isEmpty ? _getSampleChats(isBusiness) : mappedChats;
 
-                        // Translate messages
-                        final chatsChanged = _lastChats == null || 
-                            _lastChats!.length != displayChats.length ||
-                            !_areChatsEqual(_lastChats!, displayChats);
-                        
-                        if (chatsChanged) {
-                          _lastChats = displayChats;
-                          _translateChats(displayChats);
-                        }
+                              // Apply filter
+                              if (_filterType == 'unread') {
+                                displayChats = displayChats.where((chat) {
+                                  final chatData = chat as Map<String, dynamic>;
+                                  final unreadCount = isBusiness
+                                      ? (chatData['unreadByBusiness'] ?? 0)
+                                      : (chatData['unreadByUser'] ?? 0);
+                                  return unreadCount > 0;
+                                }).toList();
+                              }
 
-                        if (displayChats.isEmpty) {
-                          return Center(
-                            child: Column(
-                              mainAxisAlignment: MainAxisAlignment.center,
-                              children: [
-                                Icon(
-                                  Icons.chat_bubble_outline,
-                                  size: 80,
-                                  color: Colors.grey[400],
-                                ),
-                                const SizedBox(height: defaultPadding),
-                                Text(
-                                  l10n.noMessages,
-                                  style:
-                                      Theme.of(context).textTheme.titleLarge?.copyWith(
-                                            color: Colors.grey[600],
-                                          ),
-                                ),
-                                const SizedBox(height: defaultPadding / 2),
-                                Text(
-                                  isBusiness
-                                      ? l10n.noMessagesBusinessDescription
-                                      : l10n.noMessagesUserDescription,
-                                  textAlign: TextAlign.center,
-                                  style:
-                                      Theme.of(context).textTheme.bodyMedium?.copyWith(
-                                            color: Colors.grey[500],
-                                          ),
-                                ),
-                              ],
-                            ),
-                          );
-                        }
+                              // Preload images immediately
+                              WidgetsBinding.instance.addPostFrameCallback((_) {
+                                if (mounted) {
+                                  _preloadChatImages(displayChats);
+                                }
+                              });
 
-                        return ListView.builder(
-                          itemCount: displayChats.length,
-                          itemBuilder: (context, index) {
-                            final chatData = displayChats[index] is DocumentSnapshot
-                                ? (displayChats[index] as DocumentSnapshot).data() as Map<String, dynamic>
-                                : displayChats[index] as Map<String, dynamic>;
-                            final chatId = displayChats[index] is DocumentSnapshot
-                                ? (displayChats[index] as DocumentSnapshot).id
-                                : chatData['id'] as String? ?? 'sample_$index';
+                              // Translate messages
+                              final chatsChanged = _lastChats == null ||
+                                  _lastChats!.length != displayChats.length ||
+                                  !_areChatsEqual(_lastChats!, displayChats);
 
-                            return _SwipeableChatTile(
-                              key: Key(chatId),
-                              chatId: chatId,
-                              chatData: chatData,
-                              isBusiness: isBusiness,
-                              currentUserId: _currentUserId!,
-                              translatedMessage: _translatedMessages[chatId],
-                              sourceLang: _messageSourceLang[chatId],
-                              swipeOffset: _swipeOffsets[chatId] ?? 0.0,
-                              onSwipeUpdate: (offset) {
-                                setState(() {
-                                  _swipeOffsets[chatId] = offset;
-                                });
-                              },
-                              onSwipeEnd: () {
-                                setState(() {
-                                  _swipeOffsets[chatId] = 0.0;
-                                });
-                              },
-                              onMarkAsUnread: () => _markAsUnread(chatId, chatData, isBusiness),
-                              onHide: () => _hideChat(chatId),
-                              onDelete: () => _deleteChat(chatId),
-                              showDivider: index < displayChats.length - 1,
-                            );
-                          },
-                        );
+                              if (chatsChanged) {
+                                _lastChats = displayChats;
+                                _translateChats(displayChats);
+                              }
+
+                              if (displayChats.isEmpty) {
+                                return Center(
+                                  child: Column(
+                                    mainAxisAlignment: MainAxisAlignment.center,
+                                    children: [
+                                      Icon(
+                                        Icons.chat_bubble_outline,
+                                        size: 80,
+                                        color: Colors.grey[400],
+                                      ),
+                                      const SizedBox(height: defaultPadding),
+                                      Text(
+                                        l10n.noMessages,
+                                        style: Theme.of(context).textTheme.titleLarge?.copyWith(
+                                              color: Colors.grey[600],
+                                            ),
+                                      ),
+                                      const SizedBox(height: defaultPadding / 2),
+                                      Text(
+                                        isBusiness
+                                            ? l10n.noMessagesBusinessDescription
+                                            : l10n.noMessagesUserDescription,
+                                        textAlign: TextAlign.center,
+                                        style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                                              color: Colors.grey[500],
+                                            ),
+                                      ),
+                                    ],
+                                  ),
+                                );
+                              }
+
+                              return ListView.builder(
+                                itemCount: displayChats.length,
+                                itemBuilder: (context, index) {
+                                  final chatData = displayChats[index] as Map<String, dynamic>;
+                                  final chatId = chatData['id'] as String? ?? 'sample_$index';
+
+                                  return _SwipeableChatTile(
+                                    key: Key(chatId),
+                                    chatId: chatId,
+                                    chatData: chatData,
+                                    isBusiness: isBusiness,
+                                    currentUserId: _currentUserId ?? '',
+                                    translatedMessage: _translatedMessages[chatId],
+                                    sourceLang: _messageSourceLang[chatId],
+                                    swipeOffset: _swipeOffsets[chatId] ?? 0.0,
+                                    onSwipeUpdate: (offset) {
+                                      setState(() {
+                                        _swipeOffsets[chatId] = offset;
+                                      });
+                                    },
+                                    onSwipeEnd: () {
+                                      setState(() {
+                                        _swipeOffsets[chatId] = 0.0;
+                                      });
+                                    },
+                                    onMarkAsUnread: () => _markAsUnread(chatId, chatData, isBusiness),
+                                    onHide: () => _hideChat(chatId),
+                                    onDelete: () => _deleteChat(chatId),
+                                    showDivider: index < displayChats.length - 1,
+                                  );
+                                },
+                              );
                             },
                           ),
                         ),
-                        // Hidden messages section
-                        StreamBuilder<QuerySnapshot>(
-                          stream: _getHiddenChatsStream(),
+                        // Hidden messages section (backend does not currently return hidden chats via API)
+                        FutureBuilder<List<ChatModel>>(
+                          future: isBusiness ? ChatService.getBusinessChats() : ChatService.getUserChats(),
                           builder: (context, hiddenSnapshot) {
                             if (hiddenSnapshot.connectionState == ConnectionState.waiting) {
                               return const SizedBox.shrink();
                             }
 
-                            final hiddenChats = hiddenSnapshot.data?.docs ?? [];
+                            final hiddenChats = <dynamic>[]; // no hidden chats returned by backend currently
                             if (hiddenChats.isEmpty) {
                               return const SizedBox.shrink();
                             }

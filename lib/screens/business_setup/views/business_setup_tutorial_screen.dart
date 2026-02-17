@@ -1,7 +1,6 @@
 import 'dart:async';
 import 'dart:math' as math;
 import 'package:flutter/material.dart';
-import 'package:firebase_auth/firebase_auth.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:shop/constants.dart';
 import 'package:shop/l10n/app_localizations.dart';
@@ -78,6 +77,26 @@ class _BusinessSetupTutorialScreenState extends State<BusinessSetupTutorialScree
     height: 1.0,
    );
 
+  // Tutorial category images to precache for instant display on step 1
+  final List<String> _tutorialCategoryImages = [
+    "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=400&q=80",
+    "https://images.unsplash.com/photo-1470229722913-7c0e2dbbafd3?w=400&q=80",
+    "https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=400&q=80",
+    "https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?w=400&q=80",
+    "https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?w=400&q=80",
+  ];
+
+  void _precacheTutorialImages() {
+    try {
+      for (final url in _tutorialCategoryImages) {
+        if (url.isEmpty) continue;
+        precacheImage(NetworkImage(url), context);
+      }
+    } catch (e) {
+      debugPrint('Error precaching tutorial images: $e');
+    }
+  }
+
   @override
   void initState() {
     super.initState();
@@ -106,174 +125,31 @@ class _BusinessSetupTutorialScreenState extends State<BusinessSetupTutorialScree
     super.dispose();
   }
 
-  Future<void> _loadSavedData() async {
-    // Intentionally do not load saved tutorial fields from SharedPreferences.
-    // The tutorial should always start with empty fields for a first-time
-    // (and repeatable) experience.
-    return;
-  }
-
-  // Tutorial category images to precache for instant display on step 1
-  final List<String> _tutorialCategoryImages = [
-    "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=400&q=80",
-    "https://images.unsplash.com/photo-1470229722913-7c0e2dbbafd3?w=400&q=80",
-    "https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=400&q=80",
-    "https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?w=400&q=80",
-    "https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?w=400&q=80",
-  ];
-
-  void _precacheTutorialImages() {
-    try {
-      for (final url in _tutorialCategoryImages) {
-        if (url.isEmpty) continue;
-        precacheImage(NetworkImage(url), context);
-      }
-    } catch (e) {
-      // Ignore precache errors; do not block the UI
-      debugPrint('Error precaching tutorial images: $e');
-    }
-  }
-
-  
-
-  void _onAddressChanged(String query) {
-    // Address input changed - CustomAddressField handles autocomplete internally
-  }
-
-  void _selectAddress(PlacePrediction prediction) {
-    // Address selected from autocomplete - CustomAddressField handles the UI updates
-    // Any additional business logic can go here if needed
-  }
-
-
-
-
   Future<void> _handleComplete() async {
     if (_isLoading) return;
-
-    final l10n = AppLocalizations.of(context);
-
-    setState(() {
-      _isLoading = true;
-    });
+    setState(() => _isLoading = true);
 
     try {
-      final user = FirebaseAuth.instance.currentUser;
-      if (user != null) {
-        final userData = await UserService.getUserData();
-        final businessName = userData?['businessName'] as String? ?? '';
-        final email = userData?['email'] as String? ?? user.email ?? '';
-        final phone = userData?['phone'] as String?;
-        final uploadedImageUrl = _businessImageUrl;
-        final businessId = userData?['businessId'] as String?;
-
-        Map<String, dynamic> response;
-
-        if (businessId != null && businessId.isNotEmpty) {
-          response = await BusinessService.updateBusiness(
-            businessId: businessId,
-            category: _businessCategory ?? '',
-            description: null,
-            address: _businessAddressController.text.isNotEmpty ? _businessAddressController.text : null,
-            phone: _businessPhoneController.text.isNotEmpty
-                ? (_businessPhoneCountryCode != null ? '$_businessPhoneCountryCode${PhoneFormatter.unformatPhoneNumber(_businessPhoneController.text)}' : _businessPhoneController.text)
-                : null,
-            website: _businessWebsiteController.text.isNotEmpty ? _businessWebsiteController.text : null,
-            image: uploadedImageUrl,
-            targetAudience: _targetAudience,
-            telegram: _telegramController.text.isNotEmpty ? _telegramController.text : null,
-            wechat: _wechatController.text.isNotEmpty ? _wechatController.text : null,
-            whatsapp: _whatsappController.text.isNotEmpty ? _whatsappController.text : null,
-            instagram: _instagramController.text.isNotEmpty ? _instagramController.text : null,
-            companyPhotos: _companyPhotos.isNotEmpty ? _companyPhotos : null,
-            availability: _availabilityController.text.isNotEmpty ? _availabilityController.text : null,
-          );
-        } else if (businessName.isNotEmpty) {
-          response = await AuthApiService.registerBusiness(
-            email: email,
-            firstName: businessName,
-            lastName: null,
-            phone: phone,
-            businessName: businessName,
-            businessCategory: _businessCategory ?? '',
-            businessDescription: null,
-            businessAddress: _businessAddressController.text.isNotEmpty ? _businessAddressController.text : null,
-            businessPhone: _businessPhoneController.text.isNotEmpty
-                ? (_businessPhoneCountryCode != null ? '$_businessPhoneCountryCode${PhoneFormatter.unformatPhoneNumber(_businessPhoneController.text)}' : _businessPhoneController.text)
-                : null,
-            businessWebsite: _businessWebsiteController.text.isNotEmpty ? _businessWebsiteController.text : null,
-            businessImage: uploadedImageUrl,
-            targetAudience: _targetAudience,
-            telegram: _telegramController.text.isNotEmpty ? _telegramController.text : null,
-            wechat: _wechatController.text.isNotEmpty ? _wechatController.text : null,
-            whatsapp: _whatsappController.text.isNotEmpty ? _whatsappController.text : null,
-            instagram: _instagramController.text.isNotEmpty ? _instagramController.text : null,
-            companyPhotos: _companyPhotos.isNotEmpty ? _companyPhotos : null,
-            availability: _availabilityController.text.isNotEmpty ? _availabilityController.text : null,
-          );
-        }
-      }
-
-      // Always mark tutorial as completed locally before navigating away
-      if (mounted) {
-        try {
-          final prefs = await SharedPreferences.getInstance();
-          // Keep the completed flag but do NOT save personal/business fields.
-          await prefs.setBool('tutorialCompleted', true);
-
-          // Remove any previously stored tutorial data to avoid pre-filling
-          // tutorial fields on subsequent visits.
-          await prefs.remove('tutorial_businessName');
-          await prefs.remove('tutorial_businessCategory');
-          await prefs.remove('tutorial_businessDescription');
-          await prefs.remove('tutorial_targetAudience');
-          await prefs.remove('tutorial_businessWebsite');
-          await prefs.remove('tutorial_businessPhone');
-          await prefs.remove('tutorial_telegram');
-          await prefs.remove('tutorial_wechat');
-          await prefs.remove('tutorial_whatsapp');
-          await prefs.remove('tutorial_instagram');
-          await prefs.remove('tutorial_availability');
-          await prefs.remove('tutorial_businessImageUrl');
-        } catch (e) {
-          print('Could not update tutorial completion flag: $e');
-        }
-      }
-
-      if (mounted) {
-        setState(() {
-          _isLoading = false;
-        });
-
-        // Go directly to app like skip does — use a pure fade transition.
-        Navigator.of(context).pushAndRemoveUntil(
-          PageRouteBuilder(
-            pageBuilder: (context, animation, secondaryAnimation) => const EntryPoint(),
-            transitionsBuilder: (context, animation, secondaryAnimation, child) {
-              final curved = CurvedAnimation(parent: animation, curve: Curves.easeInOutCubic);
-              return FadeTransition(opacity: curved, child: child);
-            },
-            transitionDuration: const Duration(milliseconds: 450),
-            reverseTransitionDuration: const Duration(milliseconds: 300),
-          ),
-          (route) => false,
-        );
-      }
+      final prefs = await SharedPreferences.getInstance();
+      // Persist tutorial data so Account screen can display user's selections
+      await prefs.setString('tutorial_businessName', _businessNameController.text.trim());
+      if (_businessCategory != null) await prefs.setString('tutorial_businessCategory', _businessCategory!);
+      await prefs.setString('tutorial_businessDescription', _businessDescriptionController.text.trim());
+      if (_targetAudience != null) await prefs.setString('tutorial_targetAudience', _targetAudience!);
+      await prefs.setString('tutorial_businessWebsite', _businessWebsiteController.text.trim());
+      await prefs.setString('tutorial_businessPhone', _businessPhoneController.text.trim());
+      await prefs.setString('tutorial_telegram', _telegramController.text.trim());
+      await prefs.setString('tutorial_wechat', _wechatController.text.trim());
+      await prefs.setString('tutorial_whatsapp', _whatsappController.text.trim());
+      await prefs.setString('tutorial_instagram', _instagramController.text.trim());
+      await prefs.setString('tutorial_availability', _availabilityController.text.trim());
+      if (_businessImageUrl != null) await prefs.setString('tutorial_businessImageUrl', _businessImageUrl!);
+      await prefs.setBool('tutorialCompleted', true);
     } catch (e) {
+      debugPrint('Could not update tutorialCompleted flag: $e');
+    } finally {
       if (mounted) {
-        setState(() {
-          _isLoading = false;
-        });
-        
-        // Try to mark as completed locally, but proceed regardless
-        try {
-          final prefs = await SharedPreferences.getInstance();
-          await prefs.setBool('tutorialCompleted', true);
-        } catch (saveError) {
-          print('Could not save tutorialCompleted: $saveError');
-        }
-        
-        // Still go to app even if there's an error — fade-only transition.
+        setState(() => _isLoading = false);
         Navigator.of(context).pushAndRemoveUntil(
           PageRouteBuilder(
             pageBuilder: (context, animation, secondaryAnimation) => const EntryPoint(),
@@ -313,7 +189,7 @@ class _BusinessSetupTutorialScreenState extends State<BusinessSetupTutorialScree
               constraints: BoxConstraints(
                 maxWidth: MediaQuery.sizeOf(context).width * 0.9,
               ),
-              child: ShadProgress(value: progressValue),
+              child: ShadProgress(value: progressValue, color: Colors.black),
             ),
           ),
         ),
@@ -461,8 +337,8 @@ class _BusinessSetupTutorialScreenState extends State<BusinessSetupTutorialScree
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(defaultBorderRadious),
             border: isSelected
-                ? Border.all(color: Theme.of(context).colorScheme.secondary, width: 2.5)
-                : Border.all(color: Theme.of(context).colorScheme.onSurface.withOpacity(0.14), width: 1.5),
+              ? Border.all(color: Colors.black, width: 2.5)
+              : Border.all(color: Theme.of(context).colorScheme.onSurface.withOpacity(0.14), width: 1.5),
             boxShadow: [
               BoxShadow(
                 color: Colors.black.withOpacity(isSelected ? 0.14 : 0.08),
@@ -475,6 +351,15 @@ class _BusinessSetupTutorialScreenState extends State<BusinessSetupTutorialScree
                 ? DecorationImage(
                     image: NetworkImage(category.image!),
                     fit: BoxFit.cover,
+                    // Apply grayscale filter when NOT selected; keep color for selected item
+                    colorFilter: isSelected
+                        ? null
+                        : const ColorFilter.matrix(<double>[
+                            0.2126, 0.7152, 0.0722, 0, 0,
+                            0.2126, 0.7152, 0.0722, 0, 0,
+                            0.2126, 0.7152, 0.0722, 0, 0,
+                            0, 0, 0, 1, 0,
+                          ]),
                   )
                 : null,
           ),
@@ -521,8 +406,8 @@ class _BusinessSetupTutorialScreenState extends State<BusinessSetupTutorialScree
                       fontSize: 12,
                       fontWeight: FontWeight.w700,
                       height: 1.0,
-                      color: isSelected
-                          ? Theme.of(context).colorScheme.secondary
+                        color: isSelected
+                          ? Colors.black
                           : Theme.of(context).colorScheme.onSurface.withOpacity(0.95),
                     ),
                     textAlign: TextAlign.center,
@@ -569,7 +454,7 @@ class _BusinessSetupTutorialScreenState extends State<BusinessSetupTutorialScree
                 width: 16,
                 height: 16,
                 decoration: BoxDecoration(
-                  color: Theme.of(ctx).colorScheme.secondary,
+                  color: Colors.black,
                   shape: BoxShape.circle,
                 ),
                 child: Center(
@@ -792,14 +677,14 @@ class _BusinessSetupTutorialScreenState extends State<BusinessSetupTutorialScree
                         padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 10),
                         alignment: Alignment.center,
                         decoration: BoxDecoration(
-                          color: isSelected
-                              ? Theme.of(context).colorScheme.secondary.withOpacity(0.08)
+                            color: isSelected
+                              ? Colors.black.withOpacity(0.08)
                               : Colors.white,
                           borderRadius: BorderRadius.circular(12),
                           border: Border.all(
-                            color: isSelected
-                                ? Theme.of(context).colorScheme.secondary
-                                : Theme.of(context).colorScheme.outline.withOpacity(0.3),
+                          color: isSelected
+                            ? Colors.black
+                            : Theme.of(context).colorScheme.outline.withOpacity(0.3),
                             width: 1.5,
                           ),
                         ),
@@ -807,9 +692,9 @@ class _BusinessSetupTutorialScreenState extends State<BusinessSetupTutorialScree
                           day['label'] as String,
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
-                          style: TextStyle(
+                            style: TextStyle(
                             color: isSelected
-                              ? Theme.of(context).colorScheme.secondary
+                              ? Colors.black
                               : Theme.of(context).colorScheme.onSurface,
                             fontWeight: isSelected ? FontWeight.w600 : FontWeight.w500,
                             fontSize: 13,
@@ -875,8 +760,8 @@ class _BusinessSetupTutorialScreenState extends State<BusinessSetupTutorialScree
           borderRadius: BorderRadius.circular(10),
           border: Border.all(
             color: enabled
-                ? Theme.of(context).colorScheme.secondary.withOpacity(0.25)
-                : Theme.of(context).colorScheme.outline.withOpacity(0.3),
+              ? Colors.black.withOpacity(0.25)
+              : Theme.of(context).colorScheme.outline.withOpacity(0.3),
             width: 1,
           ),
         ),
@@ -888,7 +773,7 @@ class _BusinessSetupTutorialScreenState extends State<BusinessSetupTutorialScree
               Icons.access_time,
               size: 14,
               color: enabled
-                  ? Theme.of(context).colorScheme.secondary
+                  ? Colors.black
                   : Theme.of(context).colorScheme.onSurface.withOpacity(0.3),
             ),
             const SizedBox(width: 6),
@@ -1032,7 +917,7 @@ class _BusinessSetupTutorialScreenState extends State<BusinessSetupTutorialScree
                                               fontSize: isSelected ? 28 : 20,
                                               fontWeight: isSelected ? FontWeight.w600 : FontWeight.w400,
                                                 color: isSelected
-                                                  ? Theme.of(context).colorScheme.secondary
+                                                  ? Colors.black
                                                   : Theme.of(context).colorScheme.onSurface.withOpacity(0.5),
                                             ),
                                           ),
@@ -1085,7 +970,7 @@ class _BusinessSetupTutorialScreenState extends State<BusinessSetupTutorialScree
                                               fontSize: isSelected ? 28 : 20,
                                               fontWeight: isSelected ? FontWeight.w600 : FontWeight.w400,
                                                 color: isSelected
-                                                  ? Theme.of(context).colorScheme.secondary
+                                                  ? Colors.black
                                                   : Theme.of(context).colorScheme.onSurface.withOpacity(0.5),
                                             ),
                                           ),
@@ -1115,6 +1000,7 @@ class _BusinessSetupTutorialScreenState extends State<BusinessSetupTutorialScree
                       SizedBox(
                         width: double.infinity,
                         child: ShadcnPrimaryButton(
+                          color: Colors.black,
                           onPressed: () {
                             setState(() {
                               if (isStartTime) {
@@ -1273,7 +1159,7 @@ class _BusinessSetupTutorialScreenState extends State<BusinessSetupTutorialScree
                       margin: const EdgeInsets.only(bottom: 8),
                       decoration: BoxDecoration(
                         color: _targetAudience == 'b2c'
-                            ? Theme.of(context).colorScheme.secondary.withOpacity(0.08)
+                            ? Colors.black.withOpacity(0.08)
                             : Colors.transparent,
                         borderRadius: BorderRadius.circular(12),
                       ),
@@ -1288,7 +1174,7 @@ class _BusinessSetupTutorialScreenState extends State<BusinessSetupTutorialScree
                             ),
                           ),
                           if (_targetAudience == 'b2c')
-                            Icon(Icons.check, color: Theme.of(context).colorScheme.secondary)
+                            Icon(Icons.check, color: Colors.black)
                         ],
                       ),
                     ),
@@ -1305,9 +1191,9 @@ class _BusinessSetupTutorialScreenState extends State<BusinessSetupTutorialScree
                       padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 14),
                       margin: const EdgeInsets.only(bottom: 8),
                       decoration: BoxDecoration(
-                        color: _targetAudience == 'b2b'
-                            ? Theme.of(context).colorScheme.secondary.withOpacity(0.08)
-                            : Colors.transparent,
+                      color: _targetAudience == 'b2b'
+                        ? Colors.black.withOpacity(0.08)
+                        : Colors.transparent,
                         borderRadius: BorderRadius.circular(12),
                       ),
                       child: Row(
@@ -1321,7 +1207,7 @@ class _BusinessSetupTutorialScreenState extends State<BusinessSetupTutorialScree
                             ),
                           ),
                           if (_targetAudience == 'b2b')
-                            Icon(Icons.check, color: Theme.of(context).colorScheme.secondary)
+                            Icon(Icons.check, color: Colors.black)
                         ],
                       ),
                     ),
@@ -1337,9 +1223,9 @@ class _BusinessSetupTutorialScreenState extends State<BusinessSetupTutorialScree
                       width: double.infinity,
                       padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 14),
                       decoration: BoxDecoration(
-                        color: _targetAudience == 'both'
-                            ? Theme.of(context).colorScheme.secondary.withOpacity(0.08)
-                            : Colors.transparent,
+                      color: _targetAudience == 'both'
+                        ? Colors.black.withOpacity(0.08)
+                        : Colors.transparent,
                         borderRadius: BorderRadius.circular(12),
                       ),
                       child: Row(
@@ -1353,7 +1239,7 @@ class _BusinessSetupTutorialScreenState extends State<BusinessSetupTutorialScree
                             ),
                           ),
                           if (_targetAudience == 'both')
-                            Icon(Icons.check, color: Theme.of(context).colorScheme.secondary)
+                            Icon(Icons.check, color: Colors.black)
                         ],
                       ),
                     ),
@@ -1415,7 +1301,7 @@ class _BusinessSetupTutorialScreenState extends State<BusinessSetupTutorialScree
   ButtonStyle _leftButtonStyle(BuildContext context) {
     return TextButton.styleFrom(
       backgroundColor: Colors.white,
-      foregroundColor: Theme.of(context).colorScheme.secondary,
+      foregroundColor: Colors.black,
       overlayColor: Colors.transparent,
       padding: const EdgeInsets.symmetric(horizontal: 10),
       minimumSize: const Size(0, _appBarButtonHeight),
@@ -1423,7 +1309,7 @@ class _BusinessSetupTutorialScreenState extends State<BusinessSetupTutorialScree
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(10),
         side: BorderSide(
-          color: Theme.of(context).colorScheme.secondary,
+          color: Colors.black,
           width: 1.5,
         ),
       ),
@@ -1436,7 +1322,7 @@ class _BusinessSetupTutorialScreenState extends State<BusinessSetupTutorialScree
 
   ButtonStyle _rightButtonStyle(BuildContext context) {
     return TextButton.styleFrom(
-      backgroundColor: Theme.of(context).colorScheme.secondary,
+      backgroundColor: Colors.black,
       foregroundColor: Colors.white,
       overlayColor: Colors.transparent,
       padding: const EdgeInsets.symmetric(horizontal: 14),

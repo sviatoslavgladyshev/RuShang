@@ -179,7 +179,7 @@
   "analytics": "Analytics",
   "analyticsDescription": "Analytics cookies help us improve our application by collecting and reporting info on how you use it. They collect information in a way that does not directly identify anyone.",
   "personalization": "Personalization",
-  "personalizationDescription": "Personalization cookies collect information about your use of this app in order to display content and experience that are relevant to you.",
+  "settingsDescription": "Personalization cookies collect information about your use of this app in order to display content and experience that are relevant to you.",
   "marketing": "Marketing",
   "marketingDescription": "Marketing cookies collect information about your use of this and other apps to enable display ads and other marketing that is more relevant to you.",
   "socialMediaCookies": "Social media cookies",

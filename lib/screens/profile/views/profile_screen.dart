@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
-import 'package:firebase_auth/firebase_auth.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:shop/components/list_tile/divider_list_tile.dart';
 import 'package:shop/components/network_image_with_loader.dart';
@@ -18,6 +17,7 @@ import 'package:shop/utils/translation_service.dart';
 import 'package:shop/route/route_constants.dart';
 import 'package:shop/main.dart';
 import 'account_screen.dart';
+import 'package:shop/components/shadcn_separator.dart';
 
 import 'components/profile_card.dart';
 import 'components/profile_menu_item_list_tile.dart';
@@ -178,7 +178,10 @@ class _ProfileScreenState extends State<ProfileScreen> {
             },
           ),
         ),
-        const Divider(height: 1),
+        // ShadSeparator.horizontal(
+        //   thickness: 1,
+        //   margin: const EdgeInsets.symmetric(horizontal: defaultPadding),
+        // ),
       ],
     );
   }
@@ -197,7 +200,6 @@ class _ProfileScreenState extends State<ProfileScreen> {
   Future<void> _loadUserData() async {
     try {
       final userData = await UserService.getUserData();
-      final user = FirebaseAuth.instance.currentUser;
       final isBusiness = userData?['accountType'] == 'business' || AccountTypeManager.isBusiness();
       
       // For business accounts, fetch the business logo
@@ -237,13 +239,12 @@ class _ProfileScreenState extends State<ProfileScreen> {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
-    final user = FirebaseAuth.instance.currentUser;
-    final isBusiness = _userData?['accountType'] == 'business' || AccountTypeManager.isBusiness();
+final isBusiness = _userData?['accountType'] == 'business' || AccountTypeManager.isBusiness();
     // For business accounts, use businessName; for individual, use firstName
-    final displayName = isBusiness 
+    final displayName = isBusiness
         ? (_userData?['businessName'] as String? ?? l10n.businessAccount)
         : (_userData?['firstName'] as String? ?? 'User');
-    final email = _userData?['email'] as String? ?? user?.email ?? 'user@example.com';
+    final email = _userData?['email'] as String? ?? 'user@example.com';
     final profileImageUrl = _userData?['profileImageUrl'] as String? ?? '';
     
     return Scaffold(
@@ -265,14 +266,25 @@ class _ProfileScreenState extends State<ProfileScreen> {
                   proLableText: isBusiness ? l10n.business : "",
                   isPro: isBusiness,
                   isShowHi: false,
-                  press: () async {
-                    final result = await Navigator.pushNamed(context, userInfoScreenRoute);
-                    // Refresh user data after returning from user info screen
-                    if (result == true) {
-                      _refreshUserData();
-                    }
-                  },
+                          press: () async {
+                            if (isBusiness) {
+                              final result = await Navigator.push(
+                                context,
+                                MaterialPageRoute(builder: (context) => const AccountScreen()),
+                              );
+                              if (result == true) {
+                                _refreshUserData();
+                              }
+                            } else {
+                              final result = await Navigator.pushNamed(context, userInfoScreenRoute);
+                              // Refresh user data after returning from user info screen
+                              if (result == true) {
+                                _refreshUserData();
+                              }
+                            }
+                          },
                 ),
+                        
           // Starter plan banner - commented out
           // Padding(
           //   padding: const EdgeInsets.symmetric(
@@ -287,104 +299,12 @@ class _ProfileScreenState extends State<ProfileScreen> {
           //   ),
           // ),
 
-          const SizedBox(height: defaultPadding * 1.5),
-          Padding(
-            padding: const EdgeInsets.symmetric(horizontal: defaultPadding),
-            child: Text(
-              l10n.account,
-              style: Theme.of(context).textTheme.titleSmall,
-            ),
-          ),
-          const SizedBox(height: defaultPadding / 2),
-          ProfileMenuListTile(
-            text: l10n.account,
-            svgSrc: "assets/icons/Profile.svg",
-            press: () {
-              Navigator.push(
-                context,
-                PageRouteBuilder(
-                  pageBuilder: (context, animation, secondaryAnimation) => const AccountScreen(),
-                  transitionsBuilder: (context, animation, secondaryAnimation, child) {
-                    return FadeTransition(
-                      opacity: animation,
-                      child: child,
-                    );
-                  },
-                  transitionDuration: const Duration(milliseconds: 200),
-                  reverseTransitionDuration: const Duration(milliseconds: 200),
-                ),
-              );
-            },
-          ),
-          // Show "Complete Business Setup" button if tutorial is not completed
-          if (AccountTypeManager.isBusiness() && !_tutorialCompleted) ...[
-            const SizedBox(height: defaultPadding / 2),
-            Padding(
-              padding: const EdgeInsets.symmetric(horizontal: defaultPadding),
-              child: SizedBox(
-                width: double.infinity,
-                child: ElevatedButton.icon(
-                  onPressed: () async {
-                    final result = await Navigator.pushNamed(context, businessSetupTutorialScreenRoute);
-                    // Refresh tutorial status after returning from tutorial
-                    if (mounted) {
-                      _refreshUserData();
-                      _loadTutorialStatus();
-                    }
-                  },
-                  icon: const Icon(Icons.business_center),
-                  label: Text(l10n.completeBusinessSetup),
-                ),
-              ),
-            ),
-            const SizedBox(height: defaultPadding / 2),
-          ],
-          if (AccountTypeManager.isBusiness()) ...[
-            ProfileMenuListTile(
-              text: l10n.myOffers,
-              svgSrc: "assets/icons/Discount.svg",
-              press: () {
-                Navigator.pushNamed(context, myOffersScreenRoute);
-              },
-            ),
-            ProfileMenuListTile(
-              text: l10n.b2bOffers,
-              svgSrc: "assets/icons/Discount.svg",
-              press: () {
-                Navigator.push(
-                  context,
-                  MaterialPageRoute(
-                    builder: (_) => const B2BOffersScreen(),
-                  ),
-                );
-              },
-            ),
-          ],
-          ProfileMenuListTile(
-            text: AccountTypeManager.isBusiness() ? l10n.visits : l10n.myPlaces,
-            svgSrc: "assets/icons/Order.svg",
-            press: () {
-              Navigator.pushNamed(context, ordersScreenRoute);
-            },
-          ),
-          ProfileMenuListTile(
-            text: l10n.myBookings,
-            svgSrc: "assets/icons/Order.svg",
-            press: () {
-              Navigator.push(
-                context,
-                MaterialPageRoute(
-                  builder: (_) => const BookingsScreen(),
-                ),
-              );
-            },
-          ),
           const SizedBox(height: defaultPadding),
           Padding(
             padding: const EdgeInsets.symmetric(
                 horizontal: defaultPadding, vertical: defaultPadding / 2),
             child: Text(
-              l10n.personalization,
+              l10n.settings,
               style: Theme.of(context).textTheme.titleSmall,
             ),
           ),
@@ -395,6 +315,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
             press: () {
               Navigator.pushNamed(context, enableNotificationScreenRoute);
             },
+            isShowArrow: false,
           ),
           DividerListTileWithTrilingText(
             svgSrc: "assets/icons/Language.svg",
@@ -410,12 +331,14 @@ class _ProfileScreenState extends State<ProfileScreen> {
                 _translateLocationNames();
               });
             },
+            isShowArrow: false,
           ),
           DividerListTileWithTrilingText(
             svgSrc: "assets/icons/Location.svg",
             title: l10n.location,
             trilingText: _getLocationDisplayName(),
             press: _openLocationPicker,
+            isShowArrow: false,
           ),
           _buildThemeToggleTile(context),
           DividerListTileWithTrilingText(
@@ -425,6 +348,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
             press: () {
               Navigator.pushNamed(context, termsOfServicesScreenRoute);
             },
+            isShowArrow: false,
           ),
           DividerListTileWithTrilingText(
             svgSrc: "assets/icons/FAQ.svg",
@@ -433,6 +357,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
             press: () {
               Navigator.pushNamed(context, termsOfServicesScreenRoute);
             },
+            isShowArrow: false,
           ),
           const SizedBox(height: defaultPadding),
           Padding(
@@ -449,6 +374,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
             press: () {
               Navigator.pushNamed(context, getHelpScreenRoute);
             },
+            isShowDivider: false,
           ),
           ProfileMenuListTile(
             text: l10n.faq,
@@ -458,24 +384,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
           ),
           const SizedBox(height: defaultPadding),
 
-          // Log Out
-          ListTile(
-            onTap: () {},
-            minLeadingWidth: 24,
-            leading: SvgPicture.asset(
-              "assets/icons/Logout.svg",
-              height: 24,
-              width: 24,
-              colorFilter: const ColorFilter.mode(
-                errorColor,
-                BlendMode.srcIn,
-              ),
-            ),
-            title: Text(
-              l10n.logOut,
-              style: const TextStyle(color: errorColor, fontSize: 14, height: 1),
-            ),
-          )
+          // (Log out moved into Account screen for business users)
                       ],
                     ),
                   ),

@@ -20,180 +20,170 @@ class ConnectionRequestCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final isDark = Theme.of(context).brightness == Brightness.dark;
+
+    // --- Shadcn Color Palette (Zinc/Slate feel) ---
+    final bgPrimary = isDark ? const Color(0xFF09090B) : Colors.white;
+    final bgSecondary = isDark ? const Color(0xFF27272A) : const Color(0xFFF4F4F5);
+    final border = isDark ? const Color(0xFF27272A) : const Color(0xFFE4E4E7);
+    final textMain = isDark ? const Color(0xFFFAFAFA) : const Color(0xFF09090B);
+    final textMuted = isDark ? const Color(0xFFA1A1AA) : const Color(0xFF71717A);
+
     Widget card = Container(
+      // Shadcn cards usually have no margin by default, handled by parent, 
+      // but we keep zero here as requested.
       margin: EdgeInsets.zero,
       decoration: BoxDecoration(
-        color: isDark ? Theme.of(context).cardColor : Colors.white,
-        borderRadius: BorderRadius.circular(12),
-        border: Border.all(
-          color: isDark ? Colors.grey[700]! : Colors.grey.shade300,
-          width: 1.0,
-        ),
+        color: bgPrimary,
+        borderRadius: BorderRadius.circular(12), // radius-xl
+        border: Border.all(color: border, width: 1),
+        boxShadow: isDark
+            ? []
+            : [
+                BoxShadow(
+                  color: Colors.black.withOpacity(0.04),
+                  blurRadius: 2,
+                  offset: const Offset(0, 1),
+                ),
+              ],
       ),
-      clipBehavior: Clip.antiAlias,
       child: Padding(
-        padding: const EdgeInsets.all(defaultPadding / 2),
+        padding: const EdgeInsets.all(16), // p-4
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
+          mainAxisSize: MainAxisSize.min,
           children: [
             Row(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                // Column 1: Icon (circular)
-                ClipOval(
+                // --- Avatar Section ---
+                Container(
+                  width: 40,
+                  height: 40,
+                  decoration: BoxDecoration(
+                    shape: BoxShape.circle,
+                    border: Border.all(color: border),
+                    color: bgSecondary,
+                  ),
+                  clipBehavior: Clip.antiAlias,
                   child: request.senderBusinessImage != null
-                      ? SizedBox(
-                          width: 40,
-                          height: 40,
-                          child: NetworkImageWithLoader(
-                            request.senderBusinessImage!,
-                            fit: BoxFit.cover,
-                          ),
+                      ? NetworkImageWithLoader(
+                          request.senderBusinessImage!,
+                          fit: BoxFit.cover,
                         )
-                      : Container(
-                          width: 40,
-                          height: 40,
-                          color: isDark ? Colors.grey[700] : Colors.grey[300],
+                      : Center(
                           child: Icon(
                             Icons.business,
-                            size: 24,
-                            color: Theme.of(context).textTheme.bodySmall?.color,
+                            size: 20,
+                            color: textMuted,
                           ),
                         ),
                 ),
-                const SizedBox(width: defaultPadding / 2),
-                // Column 2: Company title and label
+                
+                const SizedBox(width: 12), // gap-3
+                
+                // --- Info Section ---
                 Expanded(
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
-                    mainAxisSize: MainAxisSize.min,
                     children: [
-                      // Company title
-                      Text(
-                        request.senderBusinessName,
-                        style: Theme.of(context).textTheme.titleSmall?.copyWith(
-                              fontWeight: FontWeight.bold,
-                              color: Theme.of(context).textTheme.titleSmall?.color,
-                            ),
-                      ),
-                      // Location
+                      // Header Row with Title and Actions
                       Row(
-                        mainAxisSize: MainAxisSize.min,
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          Icon(
-                            Icons.location_on,
-                            size: 12,
-                            color: Theme.of(context).textTheme.bodySmall?.color,
-                          ),
-                          const SizedBox(width: 4),
-                          Text(
-                            'Shanghai, China', // TODO: Replace with actual location from sender business
-                            style: TextStyle(
-                              fontSize: 11,
-                              color: Theme.of(context).textTheme.bodySmall?.color,
+                          Expanded(
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Text(
+                                  request.senderBusinessName,
+                                  style: TextStyle(
+                                    fontSize: 14,
+                                    fontWeight: FontWeight.w600, // font-semibold
+                                    color: textMain,
+                                    height: 1.2,
+                                  ),
+                                ),
+                                const SizedBox(height: 2),
+                                Row(
+                                  children: [
+                                    Icon(Icons.location_on, 
+                                      size: 12, color: textMuted),
+                                    const SizedBox(width: 4),
+                                    Text(
+                                      'Shanghai, China', // Placeholder
+                                      style: TextStyle(
+                                        fontSize: 12,
+                                        color: textMuted,
+                                        fontWeight: FontWeight.w400,
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                              ],
                             ),
                           ),
+                          // Actions (moved to top-right for cleaner alignment, 
+                          // or keep inline. Here we keep them compact).
+                          Row(
+                            children: [
+                              _ShadcnIconButton(
+                                icon: Icons.close,
+                                color: textMain, // Standard foreground
+                                hoverColor: errorColor.withOpacity(0.1),
+                                iconColor: errorColor, // Destructive accent
+                                borderColor: border,
+                                onPressed: onReject,
+                              ),
+                              const SizedBox(width: 8),
+                              _ShadcnIconButton(
+                                icon: Icons.check,
+                                // Using the app's purpleColor for the primary action
+                                color: isDark ? purpleColor.withOpacity(0.2) : purpleColor.withOpacity(0.1),
+                                hoverColor: purpleColor.withOpacity(0.2),
+                                iconColor: purpleColor, 
+                                borderColor: purpleColor.withOpacity(0.3),
+                                onPressed: onAccept,
+                              ),
+                            ],
+                          )
                         ],
                       ),
                     ],
                   ),
                 ),
-                const SizedBox(width: defaultPadding / 2),
-                // Column 3: Reject/Accept buttons
-                Row(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    // Reject button (circular) - on the left
-                    Material(
-                      color: isDark ? Theme.of(context).cardColor : Colors.white,
-                      shape: const CircleBorder(),
-                      child: InkWell(
-                        onTap: onReject,
-                        customBorder: const CircleBorder(),
-                        child: Container(
-                          width: 32,
-                          height: 32,
-                          decoration: BoxDecoration(
-                            shape: BoxShape.circle,
-                            border: Border.all(
-                              color: errorColor,
-                              width: 1,
-                            ),
-                          ),
-                          child: const Icon(
-                            Icons.close,
-                            color: errorColor,
-                            size: 16,
-                          ),
-                        ),
-                      ),
-                    ),
-                    const SizedBox(width: defaultPadding / 2),
-                    // Accept button (circular) - on the right
-                    Material(
-                      color: isDark ? Theme.of(context).cardColor : Colors.white,
-                      shape: const CircleBorder(),
-                      child: InkWell(
-                        onTap: onAccept,
-                        customBorder: const CircleBorder(),
-                        child: Container(
-                          width: 32,
-                          height: 32,
-                          decoration: BoxDecoration(
-                            shape: BoxShape.circle,
-                            border: Border.all(
-                              color: purpleColor,
-                              width: 1,
-                            ),
-                          ),
-                          child: const Icon(
-                            Icons.check,
-                            color: purpleColor,
-                            size: 16,
-                          ),
-                        ),
-                      ),
-                    ),
-                  ],
-                ),
               ],
             ),
-            // Note under the buttons (aligned with company title column, not under icon)
+
+            // --- Description / Note Section ---
             if (request.description != null && request.description!.isNotEmpty) ...[
-              const SizedBox(height: 1),
+              const SizedBox(height: 12),
+              // Indented to align with text start (40px avatar + 12px gap)
               Padding(
-                padding: EdgeInsets.only(
-                  left: 40 + defaultPadding / 2, // Align with company title column
-                  bottom: defaultPadding / 8,
-                ),
+                padding: const EdgeInsets.only(left: 52), 
                 child: Container(
                   width: double.infinity,
-                  padding: const EdgeInsets.all(8),
+                  padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
                   decoration: BoxDecoration(
-                    color: isDark
-                        ? Colors.grey[800]
-                        : Colors.white,
-                    borderRadius: BorderRadius.circular(8),
-                    border: Border.all(
-                      color: isDark
-                          ? Colors.grey[700]!
-                          : Colors.grey[200]!,
-                    ),
+                    color: bgSecondary, // muted background
+                    borderRadius: BorderRadius.circular(6), // radius-md
+                    border: Border.all(color: border.withOpacity(0.5)),
                   ),
                   child: Row(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Icon(Icons.note_outlined, size: 20, color: Theme.of(context).textTheme.bodySmall?.color),
+                      Padding(
+                        padding: const EdgeInsets.only(top: 2),
+                        child: Icon(Icons.info_outline, size: 14, color: textMuted),
+                      ),
                       const SizedBox(width: 8),
                       Expanded(
                         child: Text(
                           request.description!,
                           style: TextStyle(
-                            fontSize: 11,
-                            color: Theme.of(context).brightness == Brightness.dark
-                                ? Theme.of(context).textTheme.bodyLarge?.color
-                                : Colors.grey[800],
-                            fontWeight: FontWeight.w500,
+                            fontSize: 12, // text-xs/sm
+                            color: textMain.withOpacity(0.8),
+                            height: 1.4,
                           ),
                           maxLines: 2,
                           overflow: TextOverflow.ellipsis,
@@ -209,6 +199,7 @@ class ConnectionRequestCard extends StatelessWidget {
       ),
     );
 
+    // Overlap Logic
     if (overlapPrevious) {
       return Transform.translate(
         offset: const Offset(0, -80),
@@ -220,3 +211,48 @@ class ConnectionRequestCard extends StatelessWidget {
   }
 }
 
+// Helper Component for Shadcn-style Square Icon Buttons
+class _ShadcnIconButton extends StatelessWidget {
+  final IconData icon;
+  final VoidCallback onPressed;
+  final Color color;
+  final Color hoverColor;
+  final Color iconColor;
+  final Color borderColor;
+
+  const _ShadcnIconButton({
+    required this.icon,
+    required this.onPressed,
+    required this.color,
+    required this.hoverColor,
+    required this.iconColor,
+    required this.borderColor,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return Material(
+      color: Colors.transparent, // Outline/Ghost style
+      child: InkWell(
+        onTap: onPressed,
+        borderRadius: BorderRadius.circular(6), // radius-md
+        splashColor: hoverColor,
+        highlightColor: hoverColor.withOpacity(0.5),
+        child: Container(
+          width: 32, // h-8
+          height: 32, // w-8
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(6),
+            border: Border.all(color: borderColor),
+            color: color.withOpacity(0.05), // Subtle tint
+          ),
+          child: Icon(
+            icon,
+            color: iconColor,
+            size: 16,
+          ),
+        ),
+      ),
+    );
+  }
+}

@@ -6,6 +6,7 @@ import 'package:intl/intl.dart';
 import 'package:shop/utils/account_type_manager.dart';
 import 'package:shop/core/text_styles.dart';
 import 'booking_details_screen.dart';
+import 'package:shop/components/metric_calendar.dart';
 
 class BookingsScreen extends StatefulWidget {
   const BookingsScreen({super.key});
@@ -35,10 +36,10 @@ class _DateChip extends StatelessWidget {
         width: 64,
         padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
         decoration: BoxDecoration(
-          color: isSelected ? Theme.of(context).colorScheme.secondary : Theme.of(context).cardColor,
+          color: isSelected ? Colors.black : Theme.of(context).cardColor,
           borderRadius: BorderRadius.circular(12),
           border: Border.all(
-            color: isSelected ? Theme.of(context).colorScheme.secondary : Colors.grey[300]!,
+            color: isSelected ? Colors.black : Colors.grey[300]!,
             width: 1,
           ),
         ),
@@ -81,12 +82,8 @@ class _BookingsScreenState extends State<BookingsScreen> {
 
   final List<String?> _statusOrder = [
     null,
-    'pending',
-    'accepted',
     'in_progress',
     'completed',
-    'rejected',
-    'cancelled',
   ];
 
   @override
@@ -182,7 +179,10 @@ class _BookingsScreenState extends State<BookingsScreen> {
     final query = _searchController.text.trim().toLowerCase();
 
     bool matchesStatus(ServiceRequestModel r) {
-      if (_selectedStatus == null) return true;
+      // In the bookings tab we only show in-progress and completed bookings by default.
+      if (_selectedStatus == null) {
+        return r.status.value == 'in_progress' || r.status.value == 'completed';
+      }
       return r.status.value == _selectedStatus;
     }
 
@@ -269,18 +269,49 @@ class _BookingsScreenState extends State<BookingsScreen> {
   }
 
   Future<void> _openCalendarPicker(BuildContext context) async {
-    final picked = await showDatePicker(
+    final l10n = AppLocalizations.of(context)!;
+    final result = await showGeneralDialog(
       context: context,
-      initialDate: _selectedDate ?? DateTime.now(),
-      firstDate: DateTime.now().subtract(const Duration(days: 365)),
-      lastDate: DateTime.now().add(const Duration(days: 365)),
+      barrierDismissible: true,
+      barrierLabel: l10n.calendar,
+      barrierColor: Colors.black54,
+      transitionDuration: const Duration(milliseconds: 240),
+      pageBuilder: (ctx, a1, a2) {
+        return Center(
+          child: Material(
+            color: Colors.transparent,
+            child: MetricCalendar(
+              startDate: _selectedDate,
+            ),
+          ),
+        );
+      },
+      transitionBuilder: (ctx, animation, secondaryAnimation, child) {
+        final curved = CurvedAnimation(parent: animation, curve: Curves.easeOutCubic);
+        return FadeTransition(
+          opacity: curved,
+          child: ScaleTransition(
+            scale: Tween<double>(begin: 0.96, end: 1.0).animate(curved),
+            child: child,
+          ),
+        );
+      },
     );
 
-    if (picked != null) {
-      setState(() {
-        _selectedDate = DateTime(picked.year, picked.month, picked.day);
-      });
-      _filterRequests();
+    if (result != null) {
+      if (result is List<DateTime> && result.isNotEmpty) {
+        final picked = result[0];
+        setState(() {
+          _selectedDate = DateTime(picked.year, picked.month, picked.day);
+        });
+        _filterRequests();
+      } else if (result is DateTime) {
+        final picked = result as DateTime;
+        setState(() {
+          _selectedDate = DateTime(picked.year, picked.month, picked.day);
+        });
+        _filterRequests();
+      }
     }
   }
 
@@ -302,17 +333,6 @@ class _BookingsScreenState extends State<BookingsScreen> {
                 const SizedBox(height: defaultPadding),
                 SectionTitle(
                   title: l10n.bookings,
-                  action: TextButton.icon(
-                    onPressed: () => _openCalendarPicker(context),
-                    icon: const Icon(Icons.calendar_month_outlined, size: 18),
-                    label: Text(l10n.selectDate),
-                    style: TextButton.styleFrom(
-                        foregroundColor: Theme.of(context).colorScheme.secondary,
-                      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
-                      minimumSize: const Size(0, 0),
-                      tapTargetSize: MaterialTapTargetSize.shrinkWrap,
-                    ),
-                  ),
                 ),
                 const SizedBox(height: defaultPadding / 2),
                 Padding(
@@ -358,39 +378,153 @@ class _BookingsScreenState extends State<BookingsScreen> {
                   ),
                 ),
                 SizedBox(height: defaultPadding),
-                // Date carousel (first item is today)
+                // Compact date selector: Today, Tomorrow, Calendar
                 SizedBox(
-                  height: 54,
-                  child: ListView.separated(
+                  height: 56,
+                  child: Padding(
                     padding: const EdgeInsets.symmetric(horizontal: defaultPadding),
-                    scrollDirection: Axis.horizontal,
-                    itemCount: _buildDateRange().length,
-                    separatorBuilder: (_, __) => const SizedBox(width: 8),
-                    itemBuilder: (context, index) {
-                      final date = _buildDateRange()[index];
-                      final isSelected = _selectedDate != null &&
-                          _selectedDate!.year == date.year &&
-                          _selectedDate!.month == date.month &&
-                          _selectedDate!.day == date.day;
-                      final dayLabel = DateFormat('E', localeStr).format(date);
-                      final dateLabel = DateFormat('d MMM', localeStr).format(date);
+                    child: Row(
+                      children: [
+                        // Today - larger
+                        Expanded(
+                          flex: 3,
+                          child: GestureDetector(
+                            onTap: () {
+                              final now = DateTime.now();
+                              final today = DateTime(now.year, now.month, now.day);
+                              final isSelected = _selectedDate != null &&
+                                  _selectedDate!.year == today.year &&
+                                  _selectedDate!.month == today.month &&
+                                  _selectedDate!.day == today.day;
+                              setState(() {
+                                _selectedDate = isSelected ? null : today;
+                              });
+                              _filterRequests();
+                            },
+                            child: Container(
+                              height: 48,
+                              decoration: BoxDecoration(
+                                color: _selectedDate != null && _selectedDate!.difference(DateTime.now()).inDays == 0
+                                    ? Colors.black
+                                    : Theme.of(context).cardColor,
+                                borderRadius: BorderRadius.circular(12),
+                                border: Border.all(
+                                  color: _selectedDate != null && _selectedDate!.difference(DateTime.now()).inDays == 0
+                                      ? Colors.black
+                                      : Colors.grey[300]!,
+                                  width: 1,
+                                ),
+                              ),
+                              padding: const EdgeInsets.symmetric(horizontal: 12),
+                              child: Column(
+                                mainAxisAlignment: MainAxisAlignment.center,
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  Text(
+                                    l10n.today ?? 'Today',
+                                    style: TextStyle(
+                                      color: _selectedDate != null && _selectedDate!.difference(DateTime.now()).inDays == 0
+                                          ? Colors.white
+                                          : Theme.of(context).textTheme.bodyLarge?.color,
+                                      fontWeight: FontWeight.w700,
+                                      fontSize: 13,
+                                    ),
+                                  ),
+                                  Text(
+                                    DateFormat('d MMM', localeStr).format(DateTime.now()),
+                                    style: TextStyle(
+                                      color: _selectedDate != null && _selectedDate!.difference(DateTime.now()).inDays == 0
+                                          ? Colors.white70
+                                          : Colors.grey[600],
+                                      fontSize: 12,
+                                    ),
+                                  ),
+                                ],
+                              ),
+                            ),
+                          ),
+                        ),
+                        const SizedBox(width: 8),
 
-                      return _DateChip(
-                        label: dayLabel,
-                        sublabel: dateLabel,
-                        isSelected: isSelected,
-                        onTap: () {
-                          setState(() {
-                            if (isSelected) {
-                              _selectedDate = null;
-                            } else {
-                              _selectedDate = date;
-                            }
-                          });
-                          _filterRequests();
-                        },
-                      );
-                    },
+                        // Tomorrow - larger
+                        Expanded(
+                          flex: 3,
+                          child: GestureDetector(
+                            onTap: () {
+                              final now = DateTime.now();
+                              final tomorrow = DateTime(now.year, now.month, now.day).add(const Duration(days: 1));
+                              final isSelected = _selectedDate != null &&
+                                  _selectedDate!.year == tomorrow.year &&
+                                  _selectedDate!.month == tomorrow.month &&
+                                  _selectedDate!.day == tomorrow.day;
+                              setState(() {
+                                _selectedDate = isSelected ? null : tomorrow;
+                              });
+                              _filterRequests();
+                            },
+                            child: Container(
+                              height: 48,
+                              decoration: BoxDecoration(
+                                color: _selectedDate != null && (_selectedDate!.difference(DateTime.now()).inDays == 1)
+                                    ? Colors.black
+                                    : Theme.of(context).cardColor,
+                                borderRadius: BorderRadius.circular(12),
+                                border: Border.all(
+                                  color: _selectedDate != null && (_selectedDate!.difference(DateTime.now()).inDays == 1)
+                                      ? Colors.black
+                                      : Colors.grey[300]!,
+                                  width: 1,
+                                ),
+                              ),
+                              padding: const EdgeInsets.symmetric(horizontal: 12),
+                              child: Column(
+                                mainAxisAlignment: MainAxisAlignment.center,
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  Text(
+                                    l10n.tomorrow ?? 'Tomorrow',
+                                    style: TextStyle(
+                                      color: _selectedDate != null && (_selectedDate!.difference(DateTime.now()).inDays == 1)
+                                          ? Colors.white
+                                          : Theme.of(context).textTheme.bodyLarge?.color,
+                                      fontWeight: FontWeight.w700,
+                                      fontSize: 13,
+                                    ),
+                                  ),
+                                  Text(
+                                    DateFormat('d MMM', localeStr).format(DateTime.now().add(const Duration(days: 1))),
+                                    style: TextStyle(
+                                      color: _selectedDate != null && (_selectedDate!.difference(DateTime.now()).inDays == 1)
+                                          ? Colors.white70
+                                          : Colors.grey[600],
+                                      fontSize: 12,
+                                    ),
+                                  ),
+                                ],
+                              ),
+                            ),
+                          ),
+                        ),
+                        const SizedBox(width: 8),
+
+                        // Calendar button (smaller)
+                        SizedBox(
+                          width: 48,
+                          child: GestureDetector(
+                            onTap: () => _openCalendarPicker(context),
+                            child: Container(
+                              height: 48,
+                              decoration: BoxDecoration(
+                                color: Theme.of(context).cardColor,
+                                borderRadius: BorderRadius.circular(12),
+                                border: Border.all(color: Colors.grey[300]!, width: 1),
+                              ),
+                              child: const Icon(Icons.calendar_today, size: 18),
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
                   ),
                 ),
                 SizedBox(height: defaultPadding),
@@ -412,14 +546,14 @@ class _BookingsScreenState extends State<BookingsScreen> {
                         },
                         child: Container(
                           padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
-                          decoration: BoxDecoration(
-                            color: isSelected ? Theme.of(context).colorScheme.secondary : Theme.of(context).cardColor,
-                            borderRadius: BorderRadius.circular(16),
-                            border: Border.all(
-                              color: isSelected ? Theme.of(context).colorScheme.secondary : Colors.grey[300]!,
-                              width: 1,
-                            ),
-                          ),
+                              decoration: BoxDecoration(
+                                color: isSelected ? Colors.black : Theme.of(context).cardColor,
+                                borderRadius: BorderRadius.circular(16),
+                                border: Border.all(
+                                  color: isSelected ? Colors.black : Colors.grey[300]!,
+                                  width: 1,
+                                ),
+                              ),
                           child: Row(
                             mainAxisSize: MainAxisSize.min,
                             children: [
@@ -439,13 +573,13 @@ class _BookingsScreenState extends State<BookingsScreen> {
                                 decoration: BoxDecoration(
                                   color: isSelected
                                       ? Colors.white.withOpacity(0.3)
-                                      : primaryColor.withOpacity(0.1),
+                                      : Colors.black.withOpacity(0.08),
                                   borderRadius: BorderRadius.circular(10),
                                 ),
                                 child: Text(
                                   _statusCount(value).toString(),
                                   style: TextStyle(
-                                    color: isSelected ? Colors.white : primaryColor,
+                                    color: isSelected ? Colors.white : Colors.black,
                                     fontSize: 10,
                                     fontWeight: FontWeight.bold,
                                   ),

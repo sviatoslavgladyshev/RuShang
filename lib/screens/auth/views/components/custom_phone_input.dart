@@ -99,9 +99,9 @@ class _CustomPhoneInputState extends State<CustomPhoneInput> {
                 color: Colors.white,
                 borderRadius: BorderRadius.circular(12),
                 border: Border.all(
-                  color: _focusNode.hasFocus
-                      ? Theme.of(context).colorScheme.secondary
-                      : greyColor.withOpacity(0.5),
+                      color: _focusNode.hasFocus
+                        ? Colors.black
+                        : greyColor.withOpacity(0.5),
                   width: _focusNode.hasFocus ? 2 : 1,
                 ),
               ),
@@ -123,25 +123,13 @@ class _CustomPhoneInputState extends State<CustomPhoneInput> {
                     hintStyle: Theme.of(context).textTheme.bodyMedium?.copyWith(
                           color: Theme.of(context).colorScheme.onSurface.withOpacity(0.4),
                         ),
-                    prefixIcon: Padding(
-                      padding: const EdgeInsets.symmetric(
-                        vertical: defaultPadding * 0.15,
-                        horizontal: 4,
-                      ),
-                      child: SvgPicture.asset(
-                        "assets/icons/Call.svg",
-                        height: 16,
-                        width: 16,
-                        colorFilter: ColorFilter.mode(
-                          Theme.of(context)
-                              .colorScheme
-                              .primary
-                              .withOpacity(0.7),
-                          BlendMode.srcIn,
-                        ),
-                      ),
+                    // Phone icon removed as requested — keep a compact left padding
+                    contentPadding: const EdgeInsets.fromLTRB(
+                      8,
+                      defaultPadding * 0.45,
+                      defaultPadding,
+                      defaultPadding * 0.45,
                     ),
-                    prefixIconConstraints: const BoxConstraints(minWidth: 0, minHeight: 0),
                     border: InputBorder.none,
                     enabledBorder: InputBorder.none,
                     focusedBorder: InputBorder.none,
@@ -150,12 +138,7 @@ class _CustomPhoneInputState extends State<CustomPhoneInput> {
                     focusedErrorBorder: InputBorder.none,
                     filled: false,
                     isDense: true,
-                    contentPadding: const EdgeInsets.fromLTRB(
-                      8,
-                      defaultPadding * 0.45,
-                      defaultPadding,
-                      defaultPadding * 0.45,
-                    ),
+                    // contentPadding is already set above when icon removed
                   ),
                 ),
               ),

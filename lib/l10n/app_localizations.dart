@@ -904,11 +904,11 @@ abstract class AppLocalizations {
   /// **'Analytics cookies help us improve our application by collecting and reporting info on how you use it. They collect information in a way that does not directly identify anyone.'**
   String get analyticsDescription;
 
-  /// No description provided for @personalizationDescription.
+  /// No description provided for @settingsDescription.
   ///
   /// In en, this message translates to:
   /// **'Personalization cookies collect information about your use of this app in order to display content and experience that are relevant to you.'**
-  String get personalizationDescription;
+  String get settingsDescription;
 
   /// No description provided for @marketing.
   ///

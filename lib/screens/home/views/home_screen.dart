@@ -8,7 +8,6 @@ import 'package:shop/services/business_offer_service.dart';
 import 'package:shop/models/offer_model.dart';
 import 'package:shop/models/product_model.dart';
 import 'package:shop/utils/business_storage.dart';
-import 'package:firebase_auth/firebase_auth.dart';
 
 import 'components/home_skeleton.dart';
 import 'components/business_home_skeleton.dart';

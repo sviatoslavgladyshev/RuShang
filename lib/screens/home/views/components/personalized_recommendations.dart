@@ -87,6 +87,7 @@ class _PersonalizedRecommendationsState extends State<PersonalizedRecommendation
           title: l10n.recommendedForYou,
           textStyle: Theme.of(context).textTheme.titleSmall,
           action: TextButton(
+            style: TextButton.styleFrom(foregroundColor: Colors.black),
             onPressed: () {
               Navigator.pushNamed(context, allRecommendationsScreenRoute);
             },

@@ -1,5 +1,3 @@
-import 'package:cloud_firestore/cloud_firestore.dart';
-import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
@@ -14,6 +12,7 @@ import 'package:shop/services/chat_service.dart';
 import 'package:shop/services/image_upload_service.dart';
 import 'package:shop/services/presence_service.dart';
 import 'package:shop/services/user_service.dart';
+import 'package:shop/services/auth_service.dart';
 import 'package:shop/utils/account_type_manager.dart';
 import 'package:shop/utils/translation_service.dart';
 import 'package:shop/screens/profile/views/account_screen.dart';
@@ -39,10 +38,9 @@ class ChatScreen extends StatefulWidget {
 }
 
 class _ChatScreenState extends State<ChatScreen> {
-  final FirebaseFirestore _firestore = FirebaseFirestore.instance;
   final TextEditingController _messageController = TextEditingController();
   final ScrollController _scrollController = ScrollController();
-  final String? _currentUserId = FirebaseAuth.instance.currentUser?.uid;
+  String? _currentUserId;
   final Map<String, String> _translatedMessages = {};
   final Map<String, String> _messageSourceLang = {};
   final Map<String, bool> _showOriginalMessage = {}; // Track which messages show original
@@ -66,85 +64,29 @@ class _ChatScreenState extends State<ChatScreen> {
         _cachedCurrentUserImage = accountScreenImageUrl;
       }
     }
-    
+
     // Preload cached image immediately
     if (_currentUserImage != null && _currentUserImage!.isNotEmpty) {
       WidgetsBinding.instance.addPostFrameCallback((_) {
-        if (mounted) {
-          precacheImage(CachedNetworkImageProvider(_currentUserImage!), context);
-        }
+        if (mounted) precacheImage(CachedNetworkImageProvider(_currentUserImage!), context);
       });
     }
-    
+
     _markAsRead(); // Mark messages as read (async, don't await)
-    _loadCurrentUserImageFromCache(); // Try Firestore cache
-    _loadCurrentUserImage(); // Then load fresh from server
+    AuthService.currentUserId().then((id) { if (mounted) setState(() => _currentUserId = id); });
+    _loadCurrentUserImage(); // Load fresh from server
     _preloadImages();
   }
 
+  // Removed Firestore cache lookup — use AccountScreen cache or server data
   Future<void> _loadCurrentUserImageFromCache() async {
-    if (_currentUserId == null) return;
-    
-    // First try AccountScreen cache (fastest, synchronous access)
     final accountScreenImageUrl = AccountScreen.getCachedUserImageUrl();
     if (accountScreenImageUrl != null && accountScreenImageUrl.isNotEmpty && mounted) {
       setState(() {
         _currentUserImage = accountScreenImageUrl;
         _cachedCurrentUserImage = accountScreenImageUrl;
       });
-      // Preload immediately
-      if (mounted) {
-        precacheImage(CachedNetworkImageProvider(accountScreenImageUrl), context);
-      }
-      return; // Got from AccountScreen cache, no need to check Firestore cache
-    }
-    
-    try {
-      // Try to get from Firestore cache (faster than server)
-      final userDoc = await _firestore
-          .collection('users')
-          .doc(_currentUserId)
-          .get(const GetOptions(source: Source.cache));
-      
-      if (userDoc.exists) {
-        final userData = userDoc.data();
-        final isBusiness = AccountTypeManager.isBusiness();
-        
-        String? imageUrl;
-        if (isBusiness) {
-          final businessId = userData?['businessId'] as String?;
-          if (businessId != null) {
-            // Try to get business from cache
-            try {
-              final businessDoc = await _firestore
-                  .collection('businesses')
-                  .doc(businessId)
-                  .get(const GetOptions(source: Source.cache));
-              if (businessDoc.exists) {
-                final businessData = businessDoc.data();
-                imageUrl = businessData?['image'] as String?;
-              }
-            } catch (e) {
-              // Cache miss, will load from server
-            }
-          }
-        } else {
-          imageUrl = userData?['profileImageUrl'] as String?;
-        }
-        
-        if (imageUrl != null && imageUrl.isNotEmpty && mounted) {
-          setState(() {
-            _currentUserImage = imageUrl;
-            _cachedCurrentUserImage = imageUrl;
-          });
-          // Preload immediately
-          if (mounted) {
-            precacheImage(CachedNetworkImageProvider(imageUrl), context);
-          }
-        }
-      }
-    } catch (e) {
-      // Cache miss or error, will load from server
+      if (mounted) precacheImage(CachedNetworkImageProvider(accountScreenImageUrl), context);
     }
   }
 
@@ -176,49 +118,12 @@ class _ChatScreenState extends State<ChatScreen> {
   }
 
   Future<void> _markAsRead() async {
-    if (_currentUserId == null) return;
-    
-    // Don't try to update sample chats (they don't exist in Firestore)
     if (widget.chatId.startsWith('sample_')) return;
 
     try {
-      // Mark all unread messages from the other party as read
-      final messagesQuery = await _firestore
-          .collection('chats')
-          .doc(widget.chatId)
-          .collection('messages')
-          .where('isRead', isEqualTo: false)
-          .where('senderId', isNotEqualTo: _currentUserId)
-          .get();
-
-      // Update all unread messages in a batch
-      final batch = _firestore.batch();
-      for (var doc in messagesQuery.docs) {
-        batch.update(doc.reference, {
-          'isRead': true,
-          'readAt': FieldValue.serverTimestamp(),
-        });
-      }
-
-      // Reset unread count for this chat
-      final field = widget.isBusiness ? 'unreadByBusiness' : 'unreadByUser';
-      batch.update(
-        _firestore.collection('chats').doc(widget.chatId),
-        Map<String, dynamic>.fromEntries([MapEntry(field, 0)]),
-      );
-
-      await batch.commit();
+      await ChatService.markAsRead(widget.chatId);
     } catch (e) {
       print('Error marking messages as read: $e');
-      // Fallback: just reset the unread count if batch update fails
-      try {
-        final field = widget.isBusiness ? 'unreadByBusiness' : 'unreadByUser';
-        await _firestore.collection('chats').doc(widget.chatId).update(
-          Map<String, dynamic>.fromEntries([MapEntry(field, 0)]),
-        );
-      } catch (e2) {
-        print('Error resetting unread count: $e2');
-      }
     }
   }
 
@@ -828,24 +733,10 @@ class _ChatScreenState extends State<ChatScreen> {
       return;
     }
 
-    try {
-      // Delete message from Firestore (this will remove it for both users since they share the same document)
-      await _firestore
-          .collection('chats')
-          .doc(widget.chatId)
-          .collection('messages')
-          .doc(messageId)
-          .delete();
-      
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text('${l10n.deleteMessage} successful')),
-      );
-    } catch (e) {
-      print('Error deleting message: $e');
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text('Failed to ${l10n.deleteMessage.toLowerCase()}')),
-      );
-    }
+    // Deleting messages is not yet supported via the backend API
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(content: Text('${l10n.deleteMessage} is not supported yet')),
+    );
   }
 
   void _replyToMessage(String messageId, String messageText) {
@@ -1176,18 +1067,13 @@ class _ChatScreenState extends State<ChatScreen> {
             child: widget.chatId.startsWith('sample_')
                 ? _buildSampleMessages()
                 : StreamBuilder<QuerySnapshot>(
-                    stream: _firestore
-                        .collection('chats')
-                        .doc(widget.chatId)
-                        .collection('messages')
-                        .orderBy('createdAt', descending: true)
-                        .snapshots(),
+                    stream: ChatService.getMessagesStream(widget.chatId),
                     builder: (context, snapshot) {
                       if (snapshot.connectionState == ConnectionState.waiting) {
                         return const Center(child: CircularProgressIndicator());
                       }
 
-                      final messages = snapshot.data?.docs ?? [];
+                      final messages = snapshot.data ?? [];
 
                       if (messages.isEmpty) {
                         return Center(
@@ -1226,26 +1112,19 @@ class _ChatScreenState extends State<ChatScreen> {
                         ),
                         itemCount: messages.length,
                         itemBuilder: (context, index) {
-                          final message =
-                              messages[index].data() as Map<String, dynamic>;
-                          final isMe = message['senderId'] == _currentUserId;
-                          final messageId = messages[index].id;
-                          final originalText = message['text'] ?? '';
+                          final msgObj = messages[index];
+                          final isMe = msgObj.senderId == _currentUserId;
+                          final messageId = msgObj.id;
+                          final originalText = msgObj.content ?? '';
                           final translatedText = _translatedMessages[messageId] ?? originalText;
                           
                           // Check if previous message is from same sender
-                          final prevMessage = index < messages.length - 1
-                              ? messages[index + 1].data() as Map<String, dynamic>
-                              : null;
-                          final isSameSender = prevMessage != null &&
-                              prevMessage['senderId'] == message['senderId'];
-                          
+                          final prevMessage = index < messages.length - 1 ? messages[index + 1] : null;
+                          final isSameSender = prevMessage != null && prevMessage.senderId == msgObj.senderId;
+
                           // Check if next message is from same sender
-                          final nextMessage = index > 0
-                              ? messages[index - 1].data() as Map<String, dynamic>
-                              : null;
-                          final isLastInGroup = nextMessage == null ||
-                              nextMessage['senderId'] != message['senderId'];
+                          final nextMessage = index > 0 ? messages[index - 1] : null;
+                          final isLastInGroup = nextMessage == null || nextMessage.senderId != msgObj.senderId;
 
                           // Only translate and show translation button for received messages (not sent by current user)
                           final shouldTranslate = !isMe;
@@ -1280,8 +1159,8 @@ class _ChatScreenState extends State<ChatScreen> {
                           // Get message status (read, delivered, sent)
                           String? messageStatus;
                           if (isMe) {
-                            final isRead = message['isRead'] as bool? ?? false;
-                            final readAt = message['readAt'] as Timestamp?;
+                            final isRead = msgObj.isRead;
+                            final readAt = msgObj.readAt;
                             if (isRead && readAt != null) {
                               messageStatus = 'read';
                             } else {
@@ -1289,11 +1168,11 @@ class _ChatScreenState extends State<ChatScreen> {
                               messageStatus = 'delivered';
                             }
                           }
-                          
+
                           return _MessageBubble(
                             text: displayText,
                             isMe: isMe,
-                            timestamp: message['createdAt'] as Timestamp?,
+                            timestamp: msgObj.createdAt != null ? Timestamp.fromDate(msgObj.createdAt!) : null,
                             isSameSender: isSameSender,
                             isLastInGroup: isLastInGroup,
                             avatarImage: isMe ? _currentUserImage : widget.otherImage,
@@ -1307,13 +1186,13 @@ class _ChatScreenState extends State<ChatScreen> {
                             } : null,
                             messageStatus: messageStatus,
                             onLongPress: () => _showMessageMenu(
-                              context, 
-                              messageId, 
-                              displayText, 
-                              isMe, 
+                              context,
+                              messageId,
+                              displayText,
+                              isMe,
                               messageStatus,
-                              message['createdAt'] as Timestamp?,
-                              message['readAt'] as Timestamp?,
+                              msgObj.createdAt != null ? Timestamp.fromDate(msgObj.createdAt!) : null,
+                              msgObj.readAt != null ? Timestamp.fromDate(msgObj.readAt!) : null,
                             ),
                             onSwipeReply: !isMe ? () => _replyToMessage(messageId, displayText) : null,
                           );

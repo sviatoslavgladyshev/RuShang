@@ -165,6 +165,71 @@ The API uses Firebase Admin SDK which automatically authenticates using:
 - Application Default Credentials (when running locally with `gcloud auth application-default login`)
 - Service Account credentials (in production on Firebase)
 
+### Alibaba Cloud (OSS + RDS + SMS)
+
+This project includes server-side integration for Alibaba Cloud OSS (file storage), a MySQL-compatible RDS/PolarDB connection, and Alibaba SMS for OTP authentication.
+
+Required function config keys (set with `firebase functions:config:set`):
+
+- `alibaba.oss_bucket` — OSS bucket name
+- `alibaba.oss_region` — e.g. `cn-hangzhou`
+- `alibaba.oss_access_key_id` & `alibaba.oss_access_key_secret` — OSS credentials (or provide via environment/secrets)
+- `alibaba_db.host`, `alibaba_db.user`, `alibaba_db.password`, `alibaba_db.database`, `alibaba_db.port` — RDS connection
+- `alibaba_sms.access_key_id` & `alibaba_sms.access_key_secret` — (optional) SMS credentials
+- `alibaba_sms.sign_name` & `alibaba_sms.template_code` — SMS sign and template (optional)
+- `auth.jwt_secret` — JWT signing secret for issuing tokens (set to a strong value)
+
+Example (replace values):
+
+```bash
+firebase functions:config:set \
+  alibaba.oss_bucket="MY_BUCKET" \
+  alibaba.oss_region="cn-hangzhou" \
+  alibaba.oss_access_key_id="XXX" \
+  alibaba.oss_access_key_secret="YYY" \
+  alibaba_db.host="db.xxxxxx.rds.aliyuncs.com" \
+  alibaba_db.user="dbuser" \
+  alibaba_db.password="s3cret" \
+  alibaba_db.database="mydb" \
+  alibaba_db.port=3306 \
+  alibaba_sms.access_key_id="SMS_AK" \
+  alibaba_sms.access_key_secret="SMS_SECRET" \
+  alibaba_sms.sign_name="MyApp" \
+  alibaba_sms.template_code="SMS_1234567" \
+  auth.jwt_secret="replace-with-strong-secret"
+```
+
+New API endpoints (server-side)
+
+- `POST /auth/send-otp` — body: `{ phone }` — sends OTP via Alibaba SMS and persists it in RDS
+- `POST /auth/verify-otp` — body: `{ phone, code }` — verifies OTP, creates/returns user, returns `{ token, user }`
+- `GET /auth/me` — header: `Authorization: Bearer <token>` — returns authenticated user profile
+
+Notes:
+- OTPs are stored in `auth_otps` table in RDS (created automatically on first use).
+- Users are stored in `users` table (created on first OTP verification).
+- JWT tokens are signed using `auth.jwt_secret`.
+
+Quick API examples:
+
+- Upload a file (requires Firebase ID token):
+
+```bash
+curl -X POST \
+  -H "Authorization: Bearer <FIREBASE_ID_TOKEN>" \
+  -F "file=@./photo.jpg" \
+  https://<REGION>-<PROJECT>.cloudfunctions.net/api/oss/upload
+```
+
+- Check DB connectivity (protected):
+
+```bash
+curl -H "Authorization: Bearer <FIREBASE_ID_TOKEN>" \
+  https://<REGION>-<PROJECT>.cloudfunctions.net/api/db/status
+```
+
+
+
 ## Response Format
 
 All API responses follow this format:

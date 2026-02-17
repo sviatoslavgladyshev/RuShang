@@ -1,6 +1,5 @@
 import 'dart:io';
 import 'package:flutter/material.dart';
-import 'package:firebase_auth/firebase_auth.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:shop/constants.dart';
 import 'package:shop/l10n/app_localizations.dart';
@@ -34,7 +33,6 @@ class _UserInfoScreenState extends State<UserInfoScreen> {
   Future<void> _loadUserData() async {
     try {
       final userData = await UserService.getUserData();
-      final user = FirebaseAuth.instance.currentUser;
       final isBusiness = AccountTypeManager.isBusiness();
       
       // For business accounts, fetch the business logo
@@ -58,7 +56,7 @@ class _UserInfoScreenState extends State<UserInfoScreen> {
         } else {
           _nameController.text = userData?['firstName'] as String? ?? '';
         }
-        _emailController.text = userData?['email'] as String? ?? user?.email ?? '';
+        _emailController.text = userData?['email'] as String? ?? '';
         // For business accounts, use business logo if available, otherwise use profileImageUrl
         _profileImageUrl = (isBusiness && businessLogoUrl != null && businessLogoUrl!.isNotEmpty)
             ? businessLogoUrl

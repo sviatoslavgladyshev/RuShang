@@ -1,5 +1,4 @@
-import 'package:cloud_firestore/cloud_firestore.dart';
-import 'package:firebase_auth/firebase_auth.dart';
+import 'dart:async';
 import 'package:shop/services/api_service.dart';
 
 /// Model for a chat
@@ -185,19 +184,23 @@ class ChatService {
     }
   }
 
-  /// Get messages for a chat (real-time stream)
-  static Stream<List<MessageModel>> getMessagesStream(String chatId) {
-    return _firestore
-        .collection('chats')
-        .doc(chatId)
-        .collection('messages')
-        .orderBy('createdAt', descending: false)
-        .snapshots()
-        .map((snapshot) {
-      return snapshot.docs.map((doc) {
-        return MessageModel.fromMap(doc.data(), doc.id);
-      }).toList();
-    });
+  /// Get messages for a chat (polling stream backed by the API)
+  static Stream<List<MessageModel>> getMessagesStream(String chatId, {int pollSeconds = 2}) async* {
+    while (true) {
+      try {
+        final response = await ApiService.get('/chats/$chatId/messages');
+        if (response['success'] == true && response['data'] != null) {
+          final List<dynamic> messagesData = response['data'];
+          yield messagesData.map((m) => MessageModel.fromMap(m as Map<String, dynamic>, m['id'] ?? '')).toList();
+        } else {
+          yield [];
+        }
+      } catch (e) {
+        print('Error polling messages for $chatId: $e');
+        yield [];
+      }
+      await Future.delayed(Duration(seconds: pollSeconds));
+    }
   }
 
   /// Send a message
@@ -244,24 +247,23 @@ class ChatService {
     }
   }
 
-  /// Get chats stream for real-time updates
-  static Stream<List<ChatModel>> getChatsStream({String type = 'user'}) {
-    final userId = FirebaseAuth.instance.currentUser?.uid;
-    if (userId == null) return Stream.value([]);
-
-    final field = type == 'user' ? 'userId' : 'businessOwnerId';
-    
-    return _firestore
-        .collection('chats')
-        .where(field, isEqualTo: userId)
-        .where('isActive', isEqualTo: true)
-        .orderBy('lastMessageAt', descending: true)
-        .snapshots()
-        .map((snapshot) {
-      return snapshot.docs.map((doc) {
-        return ChatModel.fromMap(doc.data(), doc.id);
-      }).toList();
-    });
+  /// Get chats stream for real-time updates (polling via API)
+  static Stream<List<ChatModel>> getChatsStream({String type = 'user', int pollSeconds = 3}) async* {
+    while (true) {
+      try {
+        final response = await ApiService.get('/chats', queryParams: {'type': type});
+        if (response['success'] == true && response['data'] != null) {
+          final List<dynamic> chatsData = response['data'];
+          yield chatsData.map((c) => ChatModel.fromMap(c as Map<String, dynamic>, c['id'] ?? '')).toList();
+        } else {
+          yield [];
+        }
+      } catch (e) {
+        print('Error polling chats: $e');
+        yield [];
+      }
+      await Future.delayed(Duration(seconds: pollSeconds));
+    }
   }
 }
 

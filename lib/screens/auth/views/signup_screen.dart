@@ -5,8 +5,6 @@ import 'dart:async';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
-import 'package:firebase_auth/firebase_auth.dart';
-import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:url_launcher/url_launcher.dart';
 import 'package:shop/l10n/app_localizations.dart';
@@ -16,6 +14,7 @@ import 'package:shop/route/route_constants.dart';
 import 'package:shop/utils/account_type_manager.dart';
 import 'package:shop/services/user_service.dart';
 import 'package:shop/services/auth_api_service.dart';
+import 'package:shop/services/auth_service.dart';
 import 'package:shop/services/image_upload_service.dart';
 import 'package:shop/services/google_places_service.dart';
 import 'package:shop/screens/auth/views/components/custom_phone_input.dart';
@@ -125,8 +124,10 @@ class _SignUpScreenState extends State<SignUpScreen> {
         if (!_isEmailAuth && _fullPhoneNumber != null) {
           await _sendVerificationCode();
         } else if (_isEmailAuth && _email != null) {
-          // For email authentication, send verification code (or show code input)
-          await _sendEmailVerificationCode();
+          // Email sign-up: skip Firestore-backed verification and go to step 2 (password)
+          setState(() {
+            _currentStep = 2;
+          });
         } else {
           setState(() {
             _currentStep = 2;
@@ -182,144 +183,56 @@ class _SignUpScreenState extends State<SignUpScreen> {
     });
 
     try {
-      await FirebaseAuth.instance.verifyPhoneNumber(
-        phoneNumber: phoneNumber,
-        verificationCompleted: (PhoneAuthCredential credential) {
-          // Auto-verification completed (Android only)
-          print('Auto-verification completed');
-          if (mounted) {
-            setState(() {
-              _isSendingCode = false;
-              _currentStep = 2;
-            });
-          }
-        },
-        verificationFailed: (FirebaseAuthException e) {
-          print('❌ Verification failed: ${e.code} - ${e.message}');
-          if (mounted) {
-            setState(() {
-              _isSendingCode = false;
-            });
-            final l10n = AppLocalizations.of(context)!;
-            String errorMessage = l10n.failedToSendVerificationCode;
-            String? actionMessage;
-            
-            if (e.code == 'invalid-phone-number') {
-              errorMessage = l10n.invalidPhoneNumberFormat;
-            } else if (e.code == 'too-many-requests') {
-              errorMessage = l10n.tooManyVerificationAttempts;
-              actionMessage = l10n.tooManyAttemptsMessage;
-            } else if (e.code == 'quota-exceeded') {
-              errorMessage = l10n.smsQuotaExceeded;
-              actionMessage = l10n.smsQuotaExceededMessage;
-            } else if (e.code == 'missing-phone-number') {
-              errorMessage = l10n.phoneNumberRequired;
-            } else if (e.code == 'invalid-verification-code') {
-              errorMessage = l10n.invalidVerificationCode;
-            } else if (e.message != null) {
-              errorMessage = e.message!;
-            }
-            
-            ScaffoldMessenger.of(context).showSnackBar(
-              SnackBar(
-                content: Column(
-                  mainAxisSize: MainAxisSize.min,
-                  crossAxisAlignment: CrossAxisAlignment.start,
+      // Use backend OTP (Alibaba SMS) instead of Firebase phone verifier
+      final sent = await AuthService.sendOtp(phoneNumber);
+      if (!sent) {
+        throw Exception('Failed to send OTP');
+      }
+
+      if (mounted) {
+        setState(() {
+          _isEmailAuth = false; // Ensure phone auth mode
+          _verificationId = null; // backend doesn't use Firebase verificationId
+          _isSendingCode = false;
+          _currentStep = 2;
+        });
+
+        // Show success message to user (same UI as before)
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Row(
                   children: [
-                    Row(
-                      children: [
-                        const Icon(Icons.error_outline, color: Colors.white, size: 20),
-                        const SizedBox(width: 8),
-                        Expanded(
-                          child: Text(
-                            errorMessage,
-                            style: const TextStyle(
-                              fontWeight: FontWeight.bold,
-                              fontSize: 16,
-                            ),
-                          ),
+                    const Icon(Icons.check_circle, color: Colors.white, size: 20),
+                    const SizedBox(width: 8),
+                    Expanded(
+                      child: Text(
+                        AppLocalizations.of(context)!.verificationCodeSentToPhone,
+                        style: const TextStyle(
+                          fontWeight: FontWeight.bold,
+                          fontSize: 16,
                         ),
-                      ],
-                    ),
-                    if (actionMessage != null) ...[
-                      const SizedBox(height: 8),
-                      Text(
-                        actionMessage,
-                        style: const TextStyle(fontSize: 14),
                       ),
-                    ],
-                  ],
-                ),
-                backgroundColor: Theme.of(context).colorScheme.error,
-                duration: Duration(seconds: actionMessage != null ? 10 : 5),
-                behavior: SnackBarBehavior.floating,
-                margin: const EdgeInsets.all(16),
-              ),
-            );
-          }
-        },
-        codeSent: (String verificationId, int? resendToken) {
-          print('✅ Verification code sent successfully. Verification ID: $verificationId');
-          print('📱 Resend token: $resendToken');
-          print('🔄 Transitioning to verification screen (step 2)');
-          if (mounted) {
-            setState(() {
-              _isEmailAuth = false; // Ensure phone auth mode
-              _verificationId = verificationId;
-              _isSendingCode = false;
-              _currentStep = 2;
-            });
-            print('✅ State updated: _currentStep = $_currentStep');
-            print('   - isEmailAuth: $_isEmailAuth (should be false)');
-            print('   - verificationId: ${_verificationId != null ? "set" : "null"}');
-            print('   - contactInfo: ${_isEmailAuth ? (_email ?? '') : (_fullPhoneNumber ?? '')}');
-            // Show success message with better visibility
-            ScaffoldMessenger.of(context).showSnackBar(
-              SnackBar(
-                content: Column(
-                  mainAxisSize: MainAxisSize.min,
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Row(
-                      children: [
-                        const Icon(Icons.check_circle, color: Colors.white, size: 20),
-                        const SizedBox(width: 8),
-                        Expanded(
-                          child: Text(
-                            AppLocalizations.of(context)!.verificationCodeSentToPhone,
-                            style: const TextStyle(
-                              fontWeight: FontWeight.bold,
-                              fontSize: 16,
-                            ),
-                          ),
-                        ),
-                      ],
-                    ),
-                    const SizedBox(height: 8),
-                    Text(
-                      AppLocalizations.of(context)!.codeSentToPhoneMessage(phoneNumber),
-                      style: const TextStyle(fontSize: 14),
                     ),
                   ],
                 ),
-                backgroundColor: Colors.green,
-                duration: const Duration(seconds: 6),
-                behavior: SnackBarBehavior.floating,
-                margin: const EdgeInsets.all(16),
-              ),
-            );
-          } else {
-            print('❌ Widget not mounted, cannot update state');
-          }
-        },
-        codeAutoRetrievalTimeout: (String verificationId) {
-          print('Code auto-retrieval timeout. Verification ID: $verificationId');
-          if (mounted) {
-            _verificationId = verificationId;
-          }
-        },
-        timeout: const Duration(seconds: 60),
-      );
+                const SizedBox(height: 8),
+                Text(
+                  AppLocalizations.of(context)!.codeSentToPhoneMessage(phoneNumber),
+                  style: const TextStyle(fontSize: 14),
+                ),
+              ],
+            ),
+            backgroundColor: Colors.green,
+            duration: const Duration(seconds: 6),
+            behavior: SnackBarBehavior.floating,
+            margin: const EdgeInsets.all(16),
+          ),
+        );
+      }
     } catch (e, stackTrace) {
       print('Exception sending verification code: $e');
       print('Stack trace: $stackTrace');
@@ -338,125 +251,10 @@ class _SignUpScreenState extends State<SignUpScreen> {
     }
   }
 
+  // Email verification via Firestore has been removed. Backend handles email registration/verification.
   Future<void> _sendEmailVerificationCode() async {
-    if (_email == null || _email!.isEmpty) {
-      if (mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(
-            content: Text(AppLocalizations.of(context)!.pleaseEnterValidEmail),
-            backgroundColor: Theme.of(context).colorScheme.error,
-          ),
-        );
-      }
-      return;
-    }
-    
-    if (!mounted) return;
-    
-    setState(() {
-      _isSendingCode = true;
-    });
-    
-    try {
-      // Generate a random 6-digit code
-      final random = Random();
-      final code = (100000 + random.nextInt(900000)).toString();
-      _emailVerificationCode = code;
-      
-      print('📧 Generating email verification code');
-      print('   - email: $_email');
-      print('   - code: $code');
-      print('   ⚠️  FOR TESTING: Your verification code is: $code');
-      print('   ⚠️  In production, this code would be sent via email');
-      
-      // Store code in Firestore with expiration (10 minutes)
-      // Encode email for use as document ID to handle special characters
-      final emailDocId = _encodeEmailForDocId(_email!);
-      final expiresAt = DateTime.now().add(const Duration(minutes: 10));
-      
-      // Delete any existing code for this email first (to avoid update permission issues)
-      final docRef = FirebaseFirestore.instance
-          .collection('email_verification_codes')
-          .doc(emailDocId);
-      
-      try {
-        await docRef.delete();
-      } catch (e) {
-        // Ignore if document doesn't exist
-      }
-      
-      // Now create the new code (this will be a create operation, not update)
-      await docRef.set({
-        'code': code,
-        'email': _email,
-        'expiresAt': Timestamp.fromDate(expiresAt),
-        'createdAt': FieldValue.serverTimestamp(),
-      });
-      
-      print('✅ Code stored in Firestore');
-      
-      if (mounted) {
-        print('🔄 Setting _currentStep = 2');
-        setState(() {
-          _isSendingCode = false;
-          _currentStep = 2; // Go to verification screen
-          _verificationId = 'email_${_email}'; // Use email as verification ID for email auth
-        });
-        print('✅ State updated: _currentStep = $_currentStep, _isEmailAuth = $_isEmailAuth');
-        
-        final l10n = AppLocalizations.of(context);
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(
-            content: Column(
-              mainAxisSize: MainAxisSize.min,
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Row(
-                  children: [
-                    const Icon(Icons.email_outlined, color: Colors.white, size: 20),
-                    const SizedBox(width: 8),
-                    Expanded(
-                      child: Text(
-                        l10n?.verificationCodeSentTitle ?? 'Verification code sent!',
-                        style: const TextStyle(
-                          fontWeight: FontWeight.bold,
-                          fontSize: 16,
-                        ),
-                      ),
-                    ),
-                  ],
-                ),
-                const SizedBox(height: 8),
-                Text(
-                  '${l10n != null && _email != null ? l10n!.checkEmailForCode(_email!) : 'Please check your email at $_email for the 6-digit verification code.'}\n\n${l10n?.checkSpamFolder ?? 'If you don\'t receive it, check your spam folder.'}',
-                  style: const TextStyle(fontSize: 14),
-                ),
-              ],
-            ),
-            backgroundColor: Colors.green,
-            duration: const Duration(seconds: 6),
-            behavior: SnackBarBehavior.floating,
-            margin: const EdgeInsets.all(16),
-          ),
-        );
-      } else {
-        print('❌ Widget not mounted, cannot update state');
-      }
-    } catch (e) {
-      print('❌ Error generating email code: $e');
-      if (mounted) {
-        setState(() {
-          _isSendingCode = false;
-        });
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(
-            content: Text(AppLocalizations.of(context)!.unexpectedError),
-            backgroundColor: Theme.of(context).colorScheme.error,
-            duration: const Duration(seconds: 5),
-          ),
-        );
-      }
-    }
+    // No-op placeholder to keep UI flow compatible.
+    if (mounted) setState(() => _currentStep = 2);
   }
 
   void _handleStep1Data({
@@ -627,43 +425,24 @@ class _SignUpScreenState extends State<SignUpScreen> {
         );
       }
 
-      // Create Firebase Auth user account (for both individual and business)
-      UserCredential? userCredential;
+      // Register / authenticate the user via backend (no Firebase)
       if (_isEmailAuth && _email != null && _email!.isNotEmpty) {
-        // Create user with email and password
-        print('🔐 Creating Firebase Auth user with email: $_email');
-        try {
-          userCredential = await FirebaseAuth.instance.createUserWithEmailAndPassword(
-            email: _email!,
-            password: password,
-          );
-          print('✅ Firebase Auth user created successfully: ${userCredential.user?.uid}');
-        } catch (e) {
-          print('❌ Error creating Firebase Auth user: $e');
-          // Check if user already exists
-          if (e is FirebaseAuthException && e.code == 'email-already-in-use') {
-            // Try to sign in instead
-            print('⚠️ User already exists, attempting to sign in...');
-            userCredential = await FirebaseAuth.instance.signInWithEmailAndPassword(
-              email: _email!,
-              password: password,
-            );
-            print('✅ Signed in existing user: ${userCredential.user?.uid}');
-          } else {
-            rethrow;
-          }
-        }
+        // Register with backend (email/password)
+        final registered = await AuthService.registerWithEmail(
+          email: _email!,
+          password: password,
+          firstName: firstName,
+          lastName: lastName,
+          phone: _phone,
+        );
+        if (!registered) throw Exception('registration_failed');
       } else if (!_isEmailAuth && _fullPhoneNumber != null) {
-        // For phone auth, user should already be created during verification
-        // But if not, we need to handle it
-        final currentUser = FirebaseAuth.instance.currentUser;
-        if (currentUser == null) {
-          print('❌ Phone authentication user not found');
+        // For phone auth, verify OTP should have stored JWT already
+        final loggedIn = await AuthService.isLoggedIn();
+        if (!loggedIn) {
           throw Exception('Phone authentication user not found. Please verify your phone number again.');
         }
-        print('✅ Using existing phone auth user: ${currentUser.uid}');
       } else {
-        print('❌ No valid authentication method');
         throw Exception('No valid authentication method');
       }
 

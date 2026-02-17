@@ -243,6 +243,11 @@ Route<dynamic> generateRoute(RouteSettings settings) {
         child: const ProfileScreen(),
         settings: settings,
       );
+    case accountScreenRoute:
+      return createCustomPageRoute(
+        child: const AccountScreen(),
+        settings: settings,
+      );
     // case getHelpScreenRoute:
     //   return createCustomPageRoute(
     //     child: const GetHelpScreen(),

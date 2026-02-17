@@ -3,7 +3,48 @@ import 'package:shop/services/api_service.dart';
 /// Service for handling user registration and authentication with the API
 /// TODO: Backend authentication disabled for development - all methods return mock data
 class AuthApiService {
-  /// Register a new individual user
+  /// Register a new individual user (server-side email/password)
+  static Future<Map<String, dynamic>> registerEmail({
+    required String email,
+    required String password,
+    required String firstName,
+    String? lastName,
+    String? phone,
+  }) async {
+    try {
+      final response = await ApiService.post('/auth/register', body: {
+        'email': email,
+        'password': password,
+        'firstName': firstName,
+        'lastName': lastName,
+        'phone': phone,
+      });
+
+      return response;
+    } catch (e) {
+      print('Error registering (email): $e');
+      return {'success': false, 'error': e.toString()};
+    }
+  }
+
+  /// Login using server-side email/password
+  static Future<Map<String, dynamic>> loginEmail({
+    required String email,
+    required String password,
+  }) async {
+    try {
+      final response = await ApiService.post('/auth/login', body: {
+        'email': email,
+        'password': password,
+      });
+      return response;
+    } catch (e) {
+      print('Error logging in (email): $e');
+      return {'success': false, 'error': e.toString()};
+    }
+  }
+
+  /// Register a new individual user (original placeholder kept for compatibility)
   static Future<Map<String, dynamic>> registerIndividual({
     required String email,
     required String firstName,

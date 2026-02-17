@@ -1,5 +1,3 @@
-import 'package:cloud_firestore/cloud_firestore.dart';
-import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:shop/constants.dart';
@@ -10,6 +8,7 @@ import 'package:shop/components/online_status_indicator.dart';
 import 'package:shop/services/presence_service.dart';
 import 'package:shop/route/route_constants.dart';
 import 'package:shop/utils/translation_service.dart';
+import 'package:shop/services/chat_service.dart';
 
 class MessagesDisplayHome extends StatefulWidget {
   const MessagesDisplayHome({super.key});
@@ -19,8 +18,6 @@ class MessagesDisplayHome extends StatefulWidget {
 }
 
 class _MessagesDisplayHomeState extends State<MessagesDisplayHome> {
-  final FirebaseFirestore _firestore = FirebaseFirestore.instance;
-  final String? _currentUserId = FirebaseAuth.instance.currentUser?.uid;
   final Map<String, String> _translatedMessages = {};
   final Map<String, String> _messageSourceLang = {};
   List<dynamic>? _lastChats;
@@ -93,8 +90,8 @@ class _MessagesDisplayHomeState extends State<MessagesDisplayHome> {
       return const SizedBox.shrink();
     }
 
-    return StreamBuilder<QuerySnapshot>(
-      stream: _getChatsStream(),
+    return FutureBuilder<List<ChatModel>>(
+      future: AccountTypeManager.isBusiness() ? ChatService.getBusinessChats() : ChatService.getUserChats(),
       builder: (context, snapshot) {
         if (snapshot.connectionState == ConnectionState.waiting) {
           return const SizedBox(
@@ -107,10 +104,25 @@ class _MessagesDisplayHomeState extends State<MessagesDisplayHome> {
           return const SizedBox.shrink();
         }
 
-        final chats = snapshot.data?.docs ?? [];
+        final chats = snapshot.data ?? [];
+
+        // Convert ChatModel to map for existing UI code
+        final mapped = chats.map((c) => {
+          'id': c.id,
+          'userName': c.userName,
+          'businessName': c.businessName,
+          'userImage': c.userImage,
+          'businessImage': c.businessImage,
+          'userId': c.userId,
+          'businessId': c.businessId,
+          'lastMessage': c.lastMessage,
+          'lastMessageAt': c.lastMessageAt?.toIso8601String(),
+          'unreadByBusiness': c.unreadByBusiness,
+          'unreadByUser': c.unreadByUser,
+        }).toList();
 
         // Use sample data for UI testing if no real chats
-        final displayChats = chats.isEmpty ? _getSampleChats() : chats;
+        final displayChats = mapped.isEmpty ? _getSampleChats() : mapped;
 
         if (displayChats.isEmpty) {
           return const SizedBox.shrink();
@@ -144,12 +156,8 @@ class _MessagesDisplayHomeState extends State<MessagesDisplayHome> {
               physics: const NeverScrollableScrollPhysics(),
               itemCount: displayChats.length > 5 ? 5 : displayChats.length,
               itemBuilder: (context, index) {
-                final chat = displayChats[index] is DocumentSnapshot
-                    ? (displayChats[index] as DocumentSnapshot).data() as Map<String, dynamic>
-                    : displayChats[index] as Map<String, dynamic>;
-                final chatId = displayChats[index] is DocumentSnapshot
-                    ? (displayChats[index] as DocumentSnapshot).id
-                    : chat['id'] as String? ?? 'sample_$index';
+                final chat = displayChats[index] as Map<String, dynamic>;
+                final chatId = chat['id'] as String? ?? 'sample_$index';
 
                 // Get the other party's info (names are NOT translated)
                 final String otherName = isBusiness

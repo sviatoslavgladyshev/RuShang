@@ -1,11 +1,8 @@
 import 'dart:async';
-import 'package:cloud_firestore/cloud_firestore.dart';
-import 'package:firebase_auth/firebase_auth.dart';
 import 'package:shop/services/api_service.dart';
 
 /// Service for managing user online status and presence
 class PresenceService {
-  static final FirebaseFirestore _firestore = FirebaseFirestore.instance;
   static Timer? _heartbeatTimer;
   static bool _isInitialized = false;
 
@@ -24,9 +21,6 @@ class PresenceService {
 
   /// Set user as online
   static Future<void> goOnline() async {
-    final userId = FirebaseAuth.instance.currentUser?.uid;
-    if (userId == null) return;
-
     try {
       await ApiService.put('/users/me/online');
     } catch (e) {
@@ -37,9 +31,6 @@ class PresenceService {
   /// Set user as offline
   /// Call this when app goes to background or closes
   static Future<void> goOffline() async {
-    final userId = FirebaseAuth.instance.currentUser?.uid;
-    if (userId == null) return;
-
     try {
       await ApiService.put('/users/me/offline');
     } catch (e) {
@@ -49,9 +40,6 @@ class PresenceService {
 
   /// Send heartbeat to keep online status active
   static Future<void> _sendHeartbeat() async {
-    final userId = FirebaseAuth.instance.currentUser?.uid;
-    if (userId == null) return;
-
     try {
       await ApiService.put('/users/me/heartbeat');
     } catch (e) {
@@ -109,35 +97,19 @@ class PresenceService {
   }
 
   /// Stream user's online status for real-time updates
-  static Stream<OnlineStatus?> streamUserOnlineStatus(String userId) {
-    return _firestore
-        .collection('users')
-        .doc(userId)
-        .snapshots()
-        .map((doc) {
-      if (!doc.exists) return null;
-      final data = doc.data()!;
-      return OnlineStatus(
-        isOnline: data['isOnline'] as bool? ?? false,
-        lastSeenAt: (data['lastSeenAt'] as Timestamp?)?.toDate(),
-      );
-    });
+  static Stream<OnlineStatus?> streamUserOnlineStatus(String userId, {int pollSeconds = 5}) async* {
+    while (true) {
+      yield await getUserOnlineStatus(userId);
+      await Future.delayed(Duration(seconds: pollSeconds));
+    }
   }
 
-  /// Stream business's online status for real-time updates
-  static Stream<OnlineStatus?> streamBusinessOnlineStatus(String businessId) {
-    return _firestore
-        .collection('businesses')
-        .doc(businessId)
-        .snapshots()
-        .map((doc) {
-      if (!doc.exists) return null;
-      final data = doc.data()!;
-      return OnlineStatus(
-        isOnline: data['isOnline'] as bool? ?? false,
-        lastSeenAt: (data['lastSeenAt'] as Timestamp?)?.toDate(),
-      );
-    });
+  /// Stream business's online status for real-time updates (polling)
+  static Stream<OnlineStatus?> streamBusinessOnlineStatus(String businessId, {int pollSeconds = 5}) async* {
+    while (true) {
+      yield await getBusinessOnlineStatus(businessId);
+      await Future.delayed(Duration(seconds: pollSeconds));
+    }
   }
 }
 

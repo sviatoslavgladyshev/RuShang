@@ -9,27 +9,29 @@ class ShadcnPrimaryButton extends StatelessWidget {
   final VoidCallback? onPressed;
   final Widget child;
   final bool loading;
+  final Color? color;
 
-  const ShadcnPrimaryButton({super.key, required this.onPressed, required this.child, this.loading = false});
+  const ShadcnPrimaryButton({super.key, required this.onPressed, required this.child, this.loading = false, this.color});
 
   @override
   Widget build(BuildContext context) {
-    final color = Theme.of(context).colorScheme.secondary ?? Theme.of(context).colorScheme.primary;
+    final bgColor = color ?? Theme.of(context).colorScheme.secondary ?? Theme.of(context).colorScheme.primary;
+    final onColor = Theme.of(context).colorScheme.onSecondary ?? Theme.of(context).colorScheme.onPrimary;
     return GestureDetector(
       onTap: onPressed,
       child: AnimatedContainer(
         duration: const Duration(milliseconds: 120),
         padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 12),
         decoration: BoxDecoration(
-          color: onPressed == null ? color.withOpacity(0.22) : color,
+          color: onPressed == null ? bgColor.withOpacity(0.22) : bgColor,
           borderRadius: BorderRadius.circular(12),
           boxShadow: onPressed == null
               ? null
               : [BoxShadow(color: Colors.black.withOpacity(0.06), blurRadius: 10, offset: Offset(0, 3))],
         ),
         child: DefaultTextStyle(
-          style: TextStyle(color: Theme.of(context).colorScheme.onSecondary ?? Theme.of(context).colorScheme.onPrimary, fontWeight: FontWeight.w700, fontSize: 14),
-          child: Center(child: loading ? SizedBox(width: 16, height: 16, child: CircularProgressIndicator(strokeWidth: 2, valueColor: AlwaysStoppedAnimation<Color>(Theme.of(context).colorScheme.onSecondary ?? Theme.of(context).colorScheme.onPrimary))) : child),
+          style: TextStyle(color: onColor, fontWeight: FontWeight.w700, fontSize: 14),
+          child: Center(child: loading ? SizedBox(width: 16, height: 16, child: CircularProgressIndicator(strokeWidth: 2, valueColor: AlwaysStoppedAnimation<Color>(onColor))) : child),
         ),
       ),
     );
@@ -98,14 +100,15 @@ class ShadProgress extends StatelessWidget {
   final double value; // expected 0.0 - 1.0
   final double height;
   final Radius radius;
+  final Color? color;
 
-  const ShadProgress({super.key, required this.value, this.height = 8.0, this.radius = const Radius.circular(8)});
+  const ShadProgress({super.key, required this.value, this.height = 8.0, this.radius = const Radius.circular(8), this.color});
 
   @override
   Widget build(BuildContext context) {
     final clamped = value.isNaN ? 0.0 : value.clamp(0.0, 1.0);
     final bg = Theme.of(context).colorScheme.onSurface.withOpacity(0.08);
-    final fg = Theme.of(context).colorScheme.secondary ?? Theme.of(context).colorScheme.primary;
+    final fg = color ?? Theme.of(context).colorScheme.secondary ?? Theme.of(context).colorScheme.primary;
 
     return ClipRRect(
       borderRadius: BorderRadius.all(radius),
@@ -222,7 +225,7 @@ class ShadCheckbox extends StatelessWidget {
             Checkbox(
               value: value,
               onChanged: onChanged,
-              activeColor: Theme.of(context).colorScheme.secondary,
+              activeColor: Colors.black,
             ),
             const SizedBox(width: 8),
             Expanded(

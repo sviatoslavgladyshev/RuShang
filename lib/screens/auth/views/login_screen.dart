@@ -1,12 +1,13 @@
 import 'package:flutter/material.dart';
-import 'package:firebase_auth/firebase_auth.dart';
 import 'package:shop/constants.dart';
 import 'package:shop/route/route_constants.dart';
 import 'package:shop/l10n/app_localizations.dart';
 import 'package:shop/utils/phone_formatter.dart';
+import 'package:shop/services/auth_service.dart';
 
 import 'components/login_form.dart';
 import 'components/auth_image_carousel.dart';
+import 'components/verification_screen_content.dart';
 
 class LoginScreen extends StatefulWidget {
   const LoginScreen({super.key});
@@ -52,23 +53,58 @@ class _LoginScreenState extends State<LoginScreen> {
 
     try {
       if (_isEmailAuth) {
-        // Email sign in
+        // Email sign in via backend (JWT)
         print('🔐 Signing in with email: $contact');
-        await FirebaseAuth.instance.signInWithEmailAndPassword(
-          email: contact,
-          password: password,
-        );
-        print('✅ Signed in successfully');
-      } else {
-        // Phone sign in not supported in login - show error
-        if (mounted) {
-          ScaffoldMessenger.of(context).showSnackBar(
-            SnackBar(
-              content: Text(AppLocalizations.of(context)!.phoneSignInNotSupported ?? 'Phone sign in requires verification. Please use email.'),
-              backgroundColor: Theme.of(context).colorScheme.error,
-            ),
-          );
+        final success = await AuthService.loginWithEmail(contact, password);
+        if (!success) {
+          throw Exception('invalid-credentials');
         }
+        print('✅ Signed in successfully (backend JWT)');
+      } else {
+        // Phone sign in: request OTP from backend and show verification UI
+        try {
+          final phone = contact;
+          final sent = await AuthService.sendOtp(phone);
+          if (!sent) {
+            throw Exception('Failed to send OTP');
+          }
+
+          if (!mounted) return;
+          // Push a simple verification screen using existing VerificationScreenContent
+          Navigator.of(context).push(MaterialPageRoute(builder: (ctx) {
+            return Scaffold(
+              appBar: AppBar(title: Text(AppLocalizations.of(context)!.verifyPhone ?? 'Verify phone')),
+              body: Padding(
+                padding: const EdgeInsets.all(16.0),
+                child: VerificationScreenContent(
+                  isEmail: false,
+                  contactInfo: phone,
+                  verificationId: null,
+                  onVerified: () {
+                    Navigator.pushNamedAndRemoveUntil(
+                      context,
+                      entryPointScreenRoute,
+                      (route) => false,
+                    );
+                  },
+                  onResend: () async {
+                    await AuthService.sendOtp(phone);
+                  },
+                ),
+              ),
+            );
+          }));
+        } catch (e) {
+          if (mounted) {
+            ScaffoldMessenger.of(context).showSnackBar(
+              SnackBar(
+                content: Text(AppLocalizations.of(context)!.unexpectedError ?? 'An unexpected error occurred. Please try again.'),
+                backgroundColor: Theme.of(context).colorScheme.error,
+              ),
+            );
+          }
+        }
+
         setState(() {
           _isSigningIn = false;
         });
@@ -83,29 +119,24 @@ class _LoginScreenState extends State<LoginScreen> {
           (route) => false,
         );
       }
-    } on FirebaseAuthException catch (e) {
-      print('❌ Sign in error: ${e.code} - ${e.message}');
+    } on Exception catch (e) {
+      print('❌ Sign in error: $e');
       String errorMessage;
       final l10n = AppLocalizations.of(context);
-      
-      switch (e.code) {
-        case 'user-not-found':
-          errorMessage = l10n?.userNotFound ?? 'No account found with this email.';
-          break;
-        case 'wrong-password':
-          errorMessage = l10n?.wrongPassword ?? 'Incorrect password.';
-          break;
-        case 'invalid-email':
-          errorMessage = l10n?.invalidEmail ?? 'Invalid email address.';
-          break;
-        case 'user-disabled':
-          errorMessage = l10n?.userDisabled ?? 'This account has been disabled.';
-          break;
-        case 'too-many-requests':
-          errorMessage = l10n?.tooManyRequests ?? 'Too many failed attempts. Please try again later.';
-          break;
-        default:
-          errorMessage = e.message ?? (l10n?.signInFailed ?? 'Sign in failed. Please try again.');
+
+      final msg = e.toString();
+      if (msg.contains('invalid-credentials')) {
+        errorMessage = l10n?.wrongPassword ?? 'Incorrect email or password.';
+      } else if (msg.contains('user-not-found')) {
+        errorMessage = l10n?.userNotFound ?? 'No account found with this email.';
+      } else if (msg.contains('invalid-email') || msg.contains('invalid_email')) {
+        errorMessage = l10n?.invalidEmail ?? 'Invalid email address.';
+      } else if (msg.contains('user-disabled')) {
+        errorMessage = l10n?.userDisabled ?? 'This account has been disabled.';
+      } else if (msg.contains('too-many-requests')) {
+        errorMessage = l10n?.tooManyRequests ?? 'Too many failed attempts. Please try again later.';
+      } else {
+        errorMessage = l10n?.signInFailed ?? 'Sign in failed. Please try again.';
       }
 
       if (mounted) {

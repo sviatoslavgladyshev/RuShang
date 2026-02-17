@@ -305,8 +305,8 @@ class _PreferencesScreenState extends State<PreferencesScreen> {
             ),
             Divider(height: defaultPadding * 2),
             PreferencesListTile(
-              titleText: l10n?.personalization ?? "Personalization",
-              subtitleTxt: l10n?.personalizationDescription ?? 
+              titleText: l10n?.settings ?? "Settings",
+              subtitleTxt: l10n?.settingsDescription ??
                   "Personalisation cookies collect information about your use of this app to display relevant content.",
               isActive: false,
               press: () {},

@@ -4,10 +4,21 @@
  */
 
 const admin = require("firebase-admin");
+const jwt = require("jsonwebtoken");
+const functions = require("firebase-functions");
+
+// Safe read of JWT secret
+let _firebaseCfg = {};
+try {
+  _firebaseCfg = typeof functions.config === "function" ? functions.config() : {};
+} catch (e) {
+  _firebaseCfg = {};
+}
+const JWT_SECRET = (_firebaseCfg.auth && _firebaseCfg.auth.jwt_secret) || process.env.JWT_SECRET || "dev-secret-change-me";
 
 /**
  * Middleware that requires authentication
- * Rejects request if no valid token is provided
+ * Accepts either our JWT or Firebase ID token for compatibility
  */
 const requireAuth = async (req, res, next) => {
   const authHeader = req.headers.authorization;
@@ -21,16 +32,24 @@ const requireAuth = async (req, res, next) => {
 
   const token = authHeader.split("Bearer ")[1];
 
+  // First try JWT
   try {
-    const decodedToken = await admin.auth().verifyIdToken(token);
-    req.user = decodedToken;
-    next();
-  } catch (error) {
-    console.error("Error verifying token:", error);
-    return res.status(401).json({
-      success: false,
-      error: "Invalid or expired token",
-    });
+    const decoded = jwt.verify(token, JWT_SECRET);
+    req.user = decoded; // contains at least `sub`
+    return next();
+  } catch (jwtErr) {
+    // Not a JWT — try Firebase ID token
+    try {
+      const decodedToken = await admin.auth().verifyIdToken(token);
+      req.user = decodedToken;
+      return next();
+    } catch (error) {
+      console.error("Error verifying token:", error);
+      return res.status(401).json({
+        success: false,
+        error: "Invalid or expired token",
+      });
+    }
   }
 };
 

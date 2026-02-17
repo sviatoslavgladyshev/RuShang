@@ -3,7 +3,7 @@ import 'package:intl/intl.dart';
 import 'package:shop/l10n/app_localizations.dart';
 import 'package:shop/services/service_request_service.dart';
 import 'package:shop/services/api_service.dart';
-import 'package:firebase_auth/firebase_auth.dart';
+import 'package:shop/services/auth_service.dart';
 
 import '../../../constants.dart';
 
@@ -92,8 +92,8 @@ class _BookingScreenState extends State<BookingScreen> {
     setState(() => _isSubmitting = true);
 
     try {
-      final user = FirebaseAuth.instance.currentUser;
-      if (user == null) {
+      final loggedIn = await AuthService.isLoggedIn();
+      if (!loggedIn) {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(content: Text(AppLocalizations.of(context)!.pleaseLogin)),
         );
@@ -115,7 +115,7 @@ class _BookingScreenState extends State<BookingScreen> {
         preferredDate: dateStr,
         preferredTime: timeStr,
         contactInfo: {
-          'email': userData?['email'] as String? ?? user.email ?? '',
+          'email': userData?['email'] as String? ?? '',
           'phone': userData?['phone'] as String? ?? '',
         },
       );

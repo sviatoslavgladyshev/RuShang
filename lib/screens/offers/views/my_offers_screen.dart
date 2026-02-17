@@ -9,6 +9,7 @@ import 'package:shop/services/business_offer_service.dart';
 import 'package:shop/services/b2b_offer_service.dart';
 import 'package:shop/core/text_styles.dart';
 import 'package:shop/components/network_image_with_loader.dart';
+import 'package:shop/components/search_bar.dart';
 import 'package:shop/components/offers/connection_request_card.dart';
 import 'package:shop/components/offers/offer_card.dart';
 
@@ -408,43 +409,16 @@ class _MyOffersScreenState extends State<MyOffersScreen> {
                             // Search bar
                             Padding(
                               padding: const EdgeInsets.symmetric(horizontal: defaultPadding),
-                              child: Container(
-                                height: 40,
-                                decoration: BoxDecoration(
-                                  color: Theme.of(context).scaffoldBackgroundColor,
-                                  borderRadius: BorderRadius.circular(defaultBorderRadious),
-                                  border: Border.all(
-                                    color: Colors.grey[300]!,
-                                    width: 1,
-                                  ),
-                                  boxShadow: [
-                                    BoxShadow(
-                                      color: Colors.black.withOpacity(0.05),
-                                      blurRadius: 4,
-                                      offset: const Offset(0, 2),
-                                    ),
-                                  ],
-                                ),
-                                child: TextField(
-                                  controller: _searchController,
-                                  style: const TextStyle(fontSize: 14),
-                                  decoration: InputDecoration(
-                                    hintText: l10n.search,
-                                    prefixIcon: const Icon(Icons.search, size: 20),
-                                    suffixIcon: _searchController.text.isNotEmpty
-                                        ? IconButton(
-                                            icon: const Icon(Icons.clear, size: 20),
-                                            onPressed: () {
-                                              _searchController.clear();
-                                            },
-                                          )
-                                        : null,
-                                    border: InputBorder.none,
-                                    contentPadding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
-                                    isDense: true,
-                                  ),
-                                ),
+                              child: AppSearchBar(
+                                controller: _searchController,
+                                hintText: l10n.search,
+                                onChanged: (_) => _filterOffers(),
+                                onClear: () {
+                                  _searchController.clear();
+                                  _filterOffers();
+                                },
                               ),
+                            
                             ),
                             SizedBox(height: defaultPadding * 0.75),
                             // Filter pills carousel
@@ -870,15 +844,15 @@ class _MyOffersScreenState extends State<MyOffersScreen> {
                     children: [
                       Text(
                         l10n.viewAll,
-                        style: TextStyle(
-                          color: Theme.of(context).colorScheme.secondary,
+                        style: const TextStyle(
+                          color: Colors.black,
                           fontWeight: FontWeight.w600,
                         ),
                       ),
                       const SizedBox(width: 4),
-                      Icon(
+                      const Icon(
                         Icons.chevron_right,
-                        color: Theme.of(context).colorScheme.secondary,
+                        color: Colors.black,
                         size: 18,
                       ),
                     ],
@@ -1363,10 +1337,10 @@ class _FilterPill extends StatelessWidget {
         child: Container(
         padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
         decoration: BoxDecoration(
-          color: isSelected ? Theme.of(context).colorScheme.secondary : Theme.of(context).cardColor,
+          color: isSelected ? Colors.black : Theme.of(context).cardColor,
           borderRadius: BorderRadius.circular(16),
           border: Border.all(
-            color: isSelected ? Theme.of(context).colorScheme.secondary : Colors.grey[300]!,
+            color: isSelected ? Colors.black : Colors.grey[300]!,
             width: 1,
           ),
         ),
@@ -1388,13 +1362,13 @@ class _FilterPill extends StatelessWidget {
                 decoration: BoxDecoration(
                   color: isSelected 
                       ? Colors.white.withOpacity(0.3)
-                      : Theme.of(context).colorScheme.secondary.withOpacity(0.1),
+                      : Colors.black.withOpacity(0.1),
                   borderRadius: BorderRadius.circular(8),
                 ),
                 child: Text(
                   count > 99 ? '99+' : '$count',
                   style: TextStyle(
-                    color: isSelected ? Colors.white : Theme.of(context).colorScheme.secondary,
+                    color: isSelected ? Colors.white : Colors.black,
                     fontSize: 10,
                     fontWeight: FontWeight.bold,
                   ),

@@ -1,5 +1,4 @@
-import 'package:cloud_firestore/cloud_firestore.dart';
-import 'package:firebase_auth/firebase_auth.dart';
+import 'dart:async';
 import 'package:shop/services/api_service.dart';
 import 'package:intl/intl.dart';
 
@@ -187,8 +186,6 @@ class ServiceRequestModel {
 
 /// Service Request Service
 class ServiceRequestService {
-  static final FirebaseFirestore _firestore = FirebaseFirestore.instance;
-
   /// Create a new service request
   static Future<ServiceRequestModel?> create({
     required String businessId,
@@ -546,42 +543,36 @@ class ServiceRequestService {
   /// Get recent requests from user's subcollection (faster, direct Firestore access)
   static Future<List<ServiceRequestModel>> getRecentUserRequests({int limit = 5}) async {
     try {
-      final user = FirebaseAuth.instance.currentUser;
-      if (user == null) return [];
-
-      final snapshot = await _firestore
-          .collection("users")
-          .doc(user.uid)
-          .collection("requests")
-          .orderBy("createdAt", descending: true)
-          .limit(limit)
-          .get();
-
-      return snapshot.docs.map((doc) {
-        return ServiceRequestModel.fromMap(doc.data(), doc.id);
-      }).toList();
+      final response = await ApiService.get('/service-requests', queryParams: {'type': 'user', 'limit': limit.toString()});
+      if (response['success'] == true && response['data'] != null) {
+        final List<dynamic> requestsData = response['data'];
+        return requestsData.map((data) {
+          return ServiceRequestModel.fromMap(data as Map<String, dynamic>, data['id'] ?? '');
+        }).toList();
+      }
+      return [];
     } catch (e) {
       print("Error getting recent user requests: $e");
       return [];
     }
   }
 
-  static Stream<List<ServiceRequestModel>> getRequestsStream({String type = 'user'}) {
-    final userId = FirebaseAuth.instance.currentUser?.uid;
-    if (userId == null) return Stream.value([]);
-
-    final field = type == 'user' ? 'userId' : 'businessOwnerId';
-    
-    return _firestore
-        .collection('serviceRequests')
-        .where(field, isEqualTo: userId)
-        .orderBy('createdAt', descending: true)
-        .snapshots()
-        .map((snapshot) {
-      return snapshot.docs.map((doc) {
-        return ServiceRequestModel.fromMap(doc.data(), doc.id);
-      }).toList();
-    });
+  static Stream<List<ServiceRequestModel>> getRequestsStream({String type = 'user', int pollSeconds = 3}) async* {
+    while (true) {
+      try {
+        final response = await ApiService.get('/service-requests', queryParams: {'type': type});
+        if (response['success'] == true && response['data'] != null) {
+          final List<dynamic> requestsData = response['data'];
+          yield requestsData.map((data) => ServiceRequestModel.fromMap(data as Map<String, dynamic>, data['id'] ?? '')).toList();
+        } else {
+          yield [];
+        }
+      } catch (e) {
+        print('Error polling service requests: $e');
+        yield [];
+      }
+      await Future.delayed(Duration(seconds: pollSeconds));
+    }
   }
 }
 

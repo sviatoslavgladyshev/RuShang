@@ -1,5 +1,4 @@
-import 'package:cloud_firestore/cloud_firestore.dart';
-import 'package:firebase_auth/firebase_auth.dart';
+import 'dart:async';
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:shop/services/api_service.dart';
 
@@ -44,29 +43,19 @@ class NotificationModel {
 
 /// Notification Service
 class NotificationService {
-  static final FirebaseFirestore _firestore = FirebaseFirestore.instance;
   static final FirebaseMessaging _messaging = FirebaseMessaging.instance;
 
-  /// Initialize notifications
+  /// Initialize notifications (FCM remains optional)
   static Future<void> initialize() async {
-    // Request permission
-    final settings = await _messaging.requestPermission(
-      alert: true,
-      badge: true,
-      sound: true,
-    );
-
-    if (settings.authorizationStatus == AuthorizationStatus.authorized) {
-      // Get FCM token and register it
-      final token = await _messaging.getToken();
-      if (token != null) {
-        await registerToken(token);
+    try {
+      final settings = await _messaging.requestPermission(alert: true, badge: true, sound: true);
+      if (settings.authorizationStatus == AuthorizationStatus.authorized) {
+        final token = await _messaging.getToken();
+        if (token != null) await registerToken(token);
+        _messaging.onTokenRefresh.listen((newToken) => registerToken(newToken));
       }
-
-      // Listen for token refresh
-      _messaging.onTokenRefresh.listen((newToken) {
-        registerToken(newToken);
-      });
+    } catch (e) {
+      print('FCM initialization skipped or failed: $e');
     }
   }
 
@@ -168,22 +157,13 @@ class NotificationService {
     }
   }
 
-  /// Get notifications stream for real-time updates
-  static Stream<List<NotificationModel>> getNotificationsStream() {
-    final userId = FirebaseAuth.instance.currentUser?.uid;
-    if (userId == null) return Stream.value([]);
-
-    return _firestore
-        .collection('notifications')
-        .where('recipientId', isEqualTo: userId)
-        .orderBy('createdAt', descending: true)
-        .limit(50)
-        .snapshots()
-        .map((snapshot) {
-      return snapshot.docs.map((doc) {
-        return NotificationModel.fromMap(doc.data(), doc.id);
-      }).toList();
-    });
+  /// Notifications stream (polling via API)
+  static Stream<List<NotificationModel>> getNotificationsStream({int pollSeconds = 5}) async* {
+    while (true) {
+      final list = await getNotifications();
+      yield list;
+      await Future.delayed(Duration(seconds: pollSeconds));
+    }
   }
 
   /// Handle foreground messages

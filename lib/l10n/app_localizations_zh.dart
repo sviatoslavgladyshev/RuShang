@@ -420,7 +420,7 @@ class AppLocalizationsZh extends AppLocalizations {
       '分析 Cookie 通过收集和报告您如何使用应用程序的信息来帮助我们改进应用程序。它们以不直接识别任何人的方式收集信息。';
 
   @override
-  String get personalizationDescription =>
+  String get settingsDescription =>
       '个性化 Cookie 收集有关您使用此应用程序的信息，以便显示与您相关的内容和体验。';
 
   @override

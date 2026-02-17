@@ -20,196 +20,167 @@ class OfferCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
-    final isExpired = offer.isExpired;
-
     final isDark = Theme.of(context).brightness == Brightness.dark;
-    return Card(
-      margin: const EdgeInsets.only(bottom: defaultPadding / 8),
-      clipBehavior: Clip.antiAlias,
-      color: isDark ? Theme.of(context).cardColor : Colors.white,
-      elevation: 0,
-      shadowColor: Colors.transparent,
-      surfaceTintColor: Colors.transparent,
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(defaultBorderRadious),
-        side: BorderSide(
-          color: isDark ? Colors.grey[700]! : Colors.grey.shade300,
-          width: 1.0,
-        ),
+
+    // Shadcn Color Palette Mappings
+    final backgroundColor = isDark ? const Color(0xFF09090B) : Colors.white;
+    final borderColor = isDark ? const Color(0xFF27272A) : const Color(0xFFE4E4E7);
+    final foregroundColor = isDark ? const Color(0xFFFAFAFA) : const Color(0xFF09090B);
+    final mutedForeground = isDark ? const Color(0xFFA1A1AA) : const Color(0xFF71717A);
+    final mutedBg = isDark ? const Color(0xFF27272A) : const Color(0xFFF4F4F5);
+
+    return Container(
+      margin: const EdgeInsets.only(bottom: defaultPadding / 2),
+      decoration: BoxDecoration(
+        color: backgroundColor,
+        borderRadius: BorderRadius.circular(12), // radius-lg
+        border: Border.all(color: borderColor, width: 1),
+        boxShadow: [
+          if (!isDark)
+            BoxShadow(
+              color: Colors.black.withOpacity(0.04),
+              offset: const Offset(0, 2),
+              blurRadius: 4,
+            ),
+        ],
       ),
       child: Padding(
-        padding: EdgeInsets.only(
-          left: defaultPadding / 2,
-          right: defaultPadding / 2,
-          top: defaultPadding / 2,
-          bottom: defaultPadding / 8,
-        ),
+        padding: const EdgeInsets.all(defaultPadding / 1.5),
         child: Row(
-          crossAxisAlignment: CrossAxisAlignment.center,
+          crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            // Image on the left
-            if (offer.image != null)
-              Transform.translate(
-                offset: const Offset(0, -4),
-                child: Padding(
-                  padding: const EdgeInsets.only(right: defaultPadding),
-                  child: ClipOval(
-                    child: Image.network(
-                      offer.image!,
-                      width: 60,
-                      height: 60,
-                      fit: BoxFit.cover,
-                      errorBuilder: (_, __, ___) => Container(
-                        width: 60,
-                        height: 60,
-                        color: Theme.of(context).brightness == Brightness.dark
-                            ? Colors.grey[700]
-                            : Colors.grey[300],
-                        child: Center(
-                          child: Icon(
-                            Icons.image,
-                            size: 24,
-                            color: Theme.of(context).textTheme.bodySmall?.color,
-                          ),
-                        ),
-                      ),
-                    ),
-                  ),
-                ),
-              )
-            else
-              Transform.translate(
-                offset: const Offset(0, -4),
-                child: Padding(
-                  padding: const EdgeInsets.only(right: defaultPadding),
-                  child: ClipOval(
-                    child: Container(
-                      width: 60,
-                      height: 60,
-                      color: Theme.of(context).brightness == Brightness.dark
-                          ? Colors.grey[700]
-                          : Colors.grey[300],
-                      child: Center(
-                        child: Icon(
-                          Icons.image,
-                          size: 24,
-                          color: Theme.of(context).textTheme.bodySmall?.color,
-                        ),
-                      ),
-                    ),
-                  ),
-                ),
+            // Image Section (Rounded Rectangle instead of Circle for Shadcn feel)
+            Container(
+              width: 72,
+              height: 72,
+              decoration: BoxDecoration(
+                border: Border.all(color: borderColor),
+                borderRadius: BorderRadius.circular(8), // radius-md
+                color: mutedBg,
               ),
-            // Content on the right
+              clipBehavior: Clip.antiAlias,
+              child: offer.image != null
+                  ? Image.network(
+                      offer.image!,
+                      fit: BoxFit.cover,
+                      errorBuilder: (_, __, ___) => _PlaceholderIcon(color: mutedForeground),
+                    )
+                  : _PlaceholderIcon(color: mutedForeground),
+            ),
+            const SizedBox(width: defaultPadding),
+
+            // Content Section
             Expanded(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  // Title and days left row
+                  // Header: Title + Expiry Badge
                   Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Expanded(
-                        child: Transform.translate(
-                          offset: const Offset(-4, -2),
-                          child: Text(
-                            offer.title,
-                            style: Theme.of(context).textTheme.titleSmall?.copyWith(
-                                  fontWeight: FontWeight.bold,
-                                  color: Theme.of(context).textTheme.titleSmall?.color,
-                                ),
+                        child: Text(
+                          offer.title,
+                          style: TextStyle(
+                            fontSize: 16,
+                            fontWeight: FontWeight.w600,
+                            color: foregroundColor,
+                            letterSpacing: -0.4,
                           ),
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
                         ),
                       ),
                       if (offer.expiresAt != null)
-                        Padding(
-                          padding: const EdgeInsets.only(right: defaultPadding / 2),
-                          child: Transform.translate(
-                            offset: const Offset(4, 2),
-                            child: Text(
-                              '${offer.daysRemaining} ${l10n.daysLeft}',
-                              style: TextStyle(
-                                color: offer.daysRemaining <= 3
-                                    ? errorColor
-                                    : Theme.of(context).textTheme.bodySmall?.color,
-                                fontWeight: FontWeight.w500,
-                                fontSize: 11,
-                              ),
+                        Container(
+                          padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
+                          decoration: BoxDecoration(
+                            color: offer.daysRemaining <= 3
+                                ? (isDark ? Colors.red.withOpacity(0.2) : Colors.red[50])
+                                : mutedBg,
+                            borderRadius: BorderRadius.circular(99),
+                            border: Border.all(
+                              color: offer.daysRemaining <= 3
+                                  ? Colors.red.withOpacity(0.5)
+                                  : Colors.transparent,
+                            ),
+                          ),
+                          child: Text(
+                            '${offer.daysRemaining} ${l10n.daysLeft}',
+                            style: TextStyle(
+                              color: offer.daysRemaining <= 3
+                                  ? Colors.red
+                                  : mutedForeground,
+                              fontSize: 10,
+                              fontWeight: FontWeight.w500,
                             ),
                           ),
                         ),
                     ],
                   ),
-                  const SizedBox(height: defaultPadding / 4),
+                  const SizedBox(height: 6),
 
                   // Stats Row
                   Row(
                     children: [
-                      _StatChip(
-                        icon: Icons.visibility,
+                      _StatItem(
+                        icon: Icons.visibility_outlined,
                         value: offer.views.toString(),
                         label: l10n.views,
+                        color: mutedForeground,
                       ),
-                      const SizedBox(width: defaultPadding / 2),
-                      _StatChip(
-                        icon: Icons.touch_app,
+                      const SizedBox(width: 12),
+                      _StatItem(
+                        icon: Icons.ads_click_outlined, // More modern click icon
                         value: offer.clicks.toString(),
                         label: l10n.clicks,
+                        color: mutedForeground,
                       ),
                     ],
                   ),
 
-                  // Action Buttons
+                  const SizedBox(height: 12),
+                  const Divider(height: 1, thickness: 1, color: Color(0xFFF4F4F5)), // Separator
+                  const SizedBox(height: 12),
+
+                  // Actions Row
                   Row(
                     children: [
                       Expanded(
-                        child: OutlinedButton.icon(
+                        child: _ShadcnButton(
+                          label: l10n.edit,
                           onPressed: onEdit,
-                          icon: const Icon(Icons.edit, size: 12),
-                          label: Text(l10n.edit, style: const TextStyle(fontSize: 10)),
-                          style: OutlinedButton.styleFrom(
-                            padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 4),
-                            minimumSize: const Size(0, 24),
-                          ),
+                          isDark: isDark,
+                          backgroundColor: backgroundColor,
+                          borderColor: borderColor,
+                          textColor: foregroundColor,
                         ),
                       ),
-                      const SizedBox(width: 4),
+                      const SizedBox(width: 8),
                       Expanded(
-                        child: OutlinedButton.icon(
+                        child: _ShadcnButton(
+                          label: offer.isActive ? l10n.pause : l10n.activate,
                           onPressed: onToggleStatus,
-                          icon: Icon(
-                            offer.isActive ? Icons.pause : Icons.play_arrow,
-                            size: 12,
-                            color: offer.isActive ? successColor : null,
-                          ),
-                          label: Text(
-                            offer.isActive ? l10n.pause : l10n.activate,
-                            style: TextStyle(
-                              fontSize: 10,
-                              color: offer.isActive ? successColor : null,
-                            ),
-                          ),
-                          style: OutlinedButton.styleFrom(
-                            padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 4),
-                            minimumSize: const Size(0, 24),
-                            backgroundColor: offer.isActive ? Colors.transparent : null,
-                            side: BorderSide(
-                              color: offer.isActive ? successColor : Colors.grey,
-                              width: 1,
-                            ),
-                          ),
+                          isDark: isDark,
+                          // Active status gets a subtle tint
+                          backgroundColor: offer.isActive
+                              ? (isDark ? const Color(0xFF064E3B) : const Color(0xFFECFDF5))
+                              : backgroundColor,
+                          borderColor: offer.isActive
+                              ? (isDark ? const Color(0xFF059669) : const Color(0xFF10B981))
+                              : borderColor,
+                          textColor: offer.isActive
+                              ? (isDark ? const Color(0xFF34D399) : const Color(0xFF047857))
+                              : foregroundColor,
                         ),
                       ),
-                      const SizedBox(width: 4),
-                      IconButton(
+                      const SizedBox(width: 8),
+                      _ShadcnIconButton(
+                        icon: Icons.delete_outline,
                         onPressed: onDelete,
-                        icon: const Icon(Icons.delete_outline, size: 16),
-                        color: errorColor,
-                        padding: const EdgeInsets.all(4),
-                        constraints: const BoxConstraints(
-                          minWidth: 24,
-                          minHeight: 24,
-                        ),
+                        color: errorColor, // Using imported constants
+                        hoverBg: errorColor.withOpacity(0.1),
                       ),
                     ],
                   ),
@@ -223,37 +194,55 @@ class OfferCard extends StatelessWidget {
   }
 }
 
-class _StatChip extends StatelessWidget {
+// -----------------------------------------------------------------------------
+// Helper Components
+// -----------------------------------------------------------------------------
+
+class _PlaceholderIcon extends StatelessWidget {
+  final Color color;
+  const _PlaceholderIcon({required this.color});
+
+  @override
+  Widget build(BuildContext context) {
+    return Center(
+      child: Icon(Icons.image_outlined, size: 24, color: color.withOpacity(0.5)),
+    );
+  }
+}
+
+class _StatItem extends StatelessWidget {
   final IconData icon;
   final String value;
   final String label;
+  final Color color;
 
-  const _StatChip({
+  const _StatItem({
     required this.icon,
     required this.value,
     required this.label,
+    required this.color,
   });
 
   @override
   Widget build(BuildContext context) {
     return Row(
       children: [
-        Icon(icon, size: 14, color: Theme.of(context).textTheme.bodySmall?.color),
-        const SizedBox(width: 3),
+        Icon(icon, size: 14, color: color),
+        const SizedBox(width: 4),
         Text(
           value,
           style: TextStyle(
-            fontWeight: FontWeight.bold,
+            fontWeight: FontWeight.w600,
             fontSize: 12,
-            color: Theme.of(context).textTheme.bodyLarge?.color,
+            color: color,
           ),
         ),
         const SizedBox(width: 3),
         Text(
-          label,
+          label.toLowerCase(),
           style: TextStyle(
-            color: Theme.of(context).textTheme.bodySmall?.color,
-            fontSize: 11,
+            color: color.withOpacity(0.8),
+            fontSize: 12,
           ),
         ),
       ],
@@ -261,3 +250,83 @@ class _StatChip extends StatelessWidget {
   }
 }
 
+class _ShadcnButton extends StatelessWidget {
+  final String label;
+  final VoidCallback onPressed;
+  final bool isDark;
+  final Color backgroundColor;
+  final Color borderColor;
+  final Color textColor;
+
+  const _ShadcnButton({
+    required this.label,
+    required this.onPressed,
+    required this.isDark,
+    required this.backgroundColor,
+    required this.borderColor,
+    required this.textColor,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return Material(
+      color: backgroundColor,
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(6), // radius-sm
+        side: BorderSide(color: borderColor),
+      ),
+      child: InkWell(
+        onTap: onPressed,
+        borderRadius: BorderRadius.circular(6),
+        hoverColor: isDark ? Colors.white.withOpacity(0.1) : Colors.black.withOpacity(0.05),
+        child: Container(
+          height: 32, // h-8
+          alignment: Alignment.center,
+          child: Text(
+            label,
+            style: TextStyle(
+              fontSize: 12,
+              fontWeight: FontWeight.w500,
+              color: textColor,
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _ShadcnIconButton extends StatelessWidget {
+  final IconData icon;
+  final VoidCallback onPressed;
+  final Color color;
+  final Color hoverBg;
+
+  const _ShadcnIconButton({
+    required this.icon,
+    required this.onPressed,
+    required this.color,
+    required this.hoverBg,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return Material(
+      color: Colors.transparent,
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(6),
+      ),
+      child: InkWell(
+        onTap: onPressed,
+        borderRadius: BorderRadius.circular(6),
+        hoverColor: hoverBg,
+        child: Container(
+          height: 32,
+          width: 32,
+          alignment: Alignment.center,
+          child: Icon(icon, size: 16, color: color),
+        ),
+      ),
+    );
+  }
+}

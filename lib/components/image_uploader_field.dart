@@ -112,7 +112,7 @@ class _ImageUploaderFieldState extends State<ImageUploaderField>
       isScrollControlled: true,
       backgroundColor: Colors.transparent,
       builder: (ctx) {
-        final accent = Theme.of(ctx).colorScheme.secondary;
+        final accent = Colors.black;
         // Use full-width container with no outer margin so sheet fills horizontally.
         return Container(
           decoration: BoxDecoration(
@@ -488,24 +488,26 @@ class _ImageUploaderFieldState extends State<ImageUploaderField>
                       ? loadingProgress.cumulativeBytesLoaded /
                           loadingProgress.expectedTotalBytes!
                       : null,
-                  color: Theme.of(context).colorScheme.secondary,
+                  color: Colors.black,
                 ),
               ),
             );
           },
-          errorBuilder: (context, error, stackTrace) {
+          errorBuilder: (context, error, stack) {
             return Container(
-              color: Colors.grey.shade100,
-              child: Column(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  Icon(Icons.broken_image_rounded, size: 40, color: Colors.grey.shade400),
-                  const SizedBox(height: 8),
-                  Text(
-                    'Failed to load',
-                    style: TextStyle(color: Colors.grey.shade500, fontSize: 12),
-                  ),
-                ],
+              color: Colors.grey.shade200,
+              child: Center(
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Icon(Icons.broken_image_rounded, size: 40, color: Colors.grey.shade400),
+                    const SizedBox(height: 8),
+                    Text(
+                      'Failed to load',
+                      style: TextStyle(color: Colors.grey.shade500, fontSize: 12),
+                    ),
+                  ],
+                ),
               ),
             );
           },
@@ -591,13 +593,13 @@ class _ImageUploaderFieldState extends State<ImageUploaderField>
                         begin: Alignment.topLeft,
                         end: Alignment.bottomRight,
                         colors: [
-                              Theme.of(context).colorScheme.secondary.withAlpha(180),
-                              Theme.of(context).colorScheme.secondary,
+                          Colors.black.withAlpha(180),
+                          Colors.black,
                         ],
                       ),
                       boxShadow: [
                         BoxShadow(
-                          color: Theme.of(context).colorScheme.secondary.withAlpha(77),
+                          color: Colors.black.withAlpha(77),
                           blurRadius: 16,
                           offset: const Offset(0, 6),
                         ),
@@ -643,9 +645,9 @@ class _ImageUploaderFieldState extends State<ImageUploaderField>
         gradient: LinearGradient(
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
-            colors: [
-            Theme.of(context).colorScheme.secondary.withAlpha(25),
-            Theme.of(context).colorScheme.secondary.withAlpha(51),
+              colors: [
+                Colors.black.withAlpha(25),
+                Colors.black.withAlpha(51),
           ],
         ),
       ),
@@ -653,12 +655,12 @@ class _ImageUploaderFieldState extends State<ImageUploaderField>
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            _CustomProgressRing(progress: _progress, color: Theme.of(context).colorScheme.secondary),
+                _CustomProgressRing(progress: _progress, color: Colors.black),
             const SizedBox(height: 16),
             Text(
               '\${(_progress * 100).toInt()}%',
               style: TextStyle(
-                color: isDark ? Colors.white : Theme.of(context).colorScheme.secondary,
+                    color: isDark ? Colors.white : Colors.black,
                 fontSize: 18,
                 fontWeight: FontWeight.w700,
               ),
@@ -741,7 +743,7 @@ class _CustomProgressRingState extends State<_CustomProgressRing>
   }
 
   @override
-  void didUpdateWidget(_CustomProgressRing oldWidget) {
+  void didUpdateWidget(covariant _CustomProgressRing oldWidget) {
     super.didUpdateWidget(oldWidget);
     if (widget.progress == null && !_controller.isAnimating) {
       _controller.repeat();
@@ -768,7 +770,7 @@ class _CustomProgressRingState extends State<_CustomProgressRing>
             painter: _ProgressRingPainter(
               progress: widget.progress,
               rotation: _controller.value * 2 * math.pi,
-              color: widget.color ?? Theme.of(context).colorScheme.secondary,
+              color: widget.color ?? Colors.black,
             ),
           );
         },

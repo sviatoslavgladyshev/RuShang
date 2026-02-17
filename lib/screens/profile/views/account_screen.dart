@@ -1,15 +1,146 @@
 import 'package:flutter/material.dart';
-import 'package:firebase_auth/firebase_auth.dart';
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:shop/constants.dart';
 import 'package:shop/l10n/app_localizations.dart';
 import 'package:shop/services/user_service.dart';
 import 'package:shop/services/business_service.dart';
+import 'package:shop/services/auth_service.dart';
 import 'package:shop/models/product_model.dart';
 import 'package:shop/components/network_image_with_loader.dart';
 import 'package:shop/route/screen_export.dart';
 import 'package:shop/utils/account_type_manager.dart';
+import 'package:shop/components/shadcn_widgets.dart';
+import 'package:shop/components/shadcn_back_button.dart';
+import 'package:shop/data/final_categories.dart';
+import 'package:shop/icons/category_icons.dart';
+
+// Shadcn-style helper widgets for Account screen
+class ShadcnCard extends StatelessWidget {
+  final Widget child;
+  final EdgeInsets padding;
+
+  const ShadcnCard({super.key, required this.child, this.padding = const EdgeInsets.all(16)});
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: padding,
+      decoration: BoxDecoration(
+        color: Theme.of(context).cardColor,
+        borderRadius: BorderRadius.circular(12),
+      ),
+      child: child,
+    );
+  }
+}
+
+class ShadcnSectionTitle extends StatelessWidget {
+  final String text;
+  const ShadcnSectionTitle(this.text, {super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 8),
+      child: Text(
+        text,
+        style: Theme.of(context).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w600),
+      ),
+    );
+  }
+}
+
+class ShadcnInfoRow extends StatelessWidget {
+  final IconData? icon;
+  final String label;
+  final String value;
+  final bool isMultiline;
+  final bool bordered;
+
+  const ShadcnInfoRow({super.key, this.icon, required this.label, required this.value, this.isMultiline = false, this.bordered = true});
+
+  @override
+  Widget build(BuildContext context) {
+    final child = Row(
+      crossAxisAlignment: isMultiline ? CrossAxisAlignment.start : CrossAxisAlignment.center,
+      children: [
+        if (icon != null) ...[
+          Icon(icon, size: 20),
+          const SizedBox(width: 12),
+        ],
+        Expanded(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                label.toUpperCase(),
+                style: Theme.of(context).textTheme.labelSmall?.copyWith(color: Colors.grey),
+              ),
+              const SizedBox(height: 4),
+              Text(
+                value,
+                style: Theme.of(context).textTheme.bodyLarge?.copyWith(fontWeight: FontWeight.w500),
+              ),
+            ],
+          ),
+        ),
+      ],
+    );
+
+    if (!bordered) {
+      return Padding(
+        padding: const EdgeInsets.symmetric(vertical: 8.0, horizontal: defaultPadding),
+        child: child,
+      );
+    }
+
+    return ShadcnCard(child: child);
+  }
+}
+
+class ShadcnSocialCard extends StatelessWidget {
+  final Widget icon;
+  final String label;
+  final String value;
+  final bool bordered;
+
+  const ShadcnSocialCard({super.key, required this.icon, required this.label, required this.value, this.bordered = true});
+
+  @override
+  Widget build(BuildContext context) {
+    final child = Row(
+      children: [
+        SizedBox(width: 24, height: 24, child: icon),
+        const SizedBox(width: 8),
+        Expanded(
+          child: Text(
+            value,
+            style: Theme.of(context).textTheme.bodyMedium,
+            overflow: TextOverflow.ellipsis,
+          ),
+        ),
+      ],
+    );
+
+    if (!bordered) {
+      return Padding(
+        padding: const EdgeInsets.symmetric(vertical: 8.0),
+        child: child,
+      );
+    }
+
+    return ShadcnCard(
+      padding: const EdgeInsets.all(12),
+      child: child,
+    );
+  }
+}
+
+
+
+// Toggle this to show hardcoded demo data for faster UI iteration
+const bool kDevAccountPreview = true;
 
 class AccountScreen extends StatefulWidget {
   const AccountScreen({super.key});
@@ -219,29 +350,85 @@ class _AccountScreenState extends State<AccountScreen> {
   bool _isBusinessDataEqual(BusinessModel? a, BusinessModel? b) {
     if (a == null && b == null) return true;
     if (a == null || b == null) return false;
-    return a.id == b.id && 
-           a.title == b.title &&
-           a.category == b.category &&
-           a.address == b.address &&
-           a.phone == b.phone &&
-           a.website == b.website &&
-           a.description == b.description &&
-           a.image == b.image;
+    return a.id == b.id &&
+        a.title == b.title &&
+        a.category == b.category &&
+        a.address == b.address &&
+        a.phone == b.phone &&
+        a.website == b.website &&
+        a.description == b.description &&
+        a.image == b.image;
   }
 
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
-    final user = FirebaseAuth.instance.currentUser;
     final accountType = _userData?['accountType'] as String? ?? 'individual';
-    final isBusiness = accountType == 'business' || AccountTypeManager.isBusiness();
-    // For business accounts, use businessName; for individual, use firstName/lastName
-    final displayName = isBusiness
-        ? (_userData?['businessName'] as String? ?? 'Business')
-        : '${_userData?['firstName'] as String? ?? 'User'} ${_userData?['lastName'] as String? ?? ''}'.trim();
-    final email = _userData?['email'] as String? ?? user?.email ?? '';
-    final phone = _userData?['phone'] as String? ?? '';
-    final profileImageUrl = _userData?['profileImageUrl'] as String?;
+
+    // Use a local businessData reference so we don't mutate state during dev preview
+    BusinessModel? businessDataLocal = _businessData;
+    bool isBusiness = accountType == 'business' || AccountTypeManager.isBusiness() || businessDataLocal != null;
+
+    // DEV: override with hardcoded demo data for UI iteration
+    if (kDevAccountPreview) {
+      final demoBusiness = BusinessModel(
+      id: 'demo',
+      image: 'https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=800&q=80',
+      category: 'Cafes',
+      title: 'Demo Café',
+      description: 'A cozy demo café showcasing the refreshed account UI.',
+      phone: '+1 555 123 4567',
+      website: 'https://demo.example',
+      targetAudience: 'b2c',
+      telegram: '@democafe',
+      wechat: 'democafe',
+      whatsapp: '+15551234567',
+      instagram: '@democafe',
+      availability: 'Mon–Fri 9:00–18:00',
+      );
+      businessDataLocal = demoBusiness;
+      isBusiness = true;
+    }
+
+    // For business accounts, prefer onboarding/business data; otherwise use user fields
+    String displayName = isBusiness
+      ? (businessDataLocal?.title ?? _userData?['businessName'] as String? ?? 'Business')
+      : '${_userData?['firstName'] as String? ?? 'User'} ${_userData?['lastName'] as String? ?? ''}'.trim();
+    String email = isBusiness
+      ? (businessDataLocal?.website ?? _userData?['email'] as String? ?? '')
+      : (_userData?['email'] as String? ?? '');
+    String phone = isBusiness
+      ? (businessDataLocal?.phone ?? _userData?['phone'] as String? ?? '')
+      : (_userData?['phone'] as String? ?? '');
+    String profileImageUrl = businessDataLocal?.image ?? _userData?['profileImageUrl'] as String? ?? '';
+
+    // DEV: override with hardcoded demo data for UI iteration
+    if (kDevAccountPreview) {
+      isBusiness = true;
+      final demoBusiness = BusinessModel(
+        id: 'dev',
+        image: 'https://images.unsplash.com/photo-1509440159596-0249088772ff?w=800&q=80',
+        category: 'Cafe',
+        title: 'Demo Coffee Co.',
+        description: 'Warm coffee, friendly faces — demo content for UI work.',
+        address: '123 Demo Street, City',
+        phone: '+1 (555) 123-4567',
+        website: 'https://demo.coffee',
+        targetAudience: 'b2c',
+        telegram: '@democoffee',
+        wechat: 'democoffee_wechat',
+        whatsapp: '+15551234567',
+        instagram: '@democoffee',
+        availability: 'Mon–Fri 8:00–20:00',
+      );
+
+      // Override display fields
+      displayName = demoBusiness.title;
+      email = demoBusiness.website ?? 'hello@demo.coffee';
+      phone = demoBusiness.phone ?? '+1 (555) 123-4567';
+      profileImageUrl = demoBusiness.image;
+      _businessData = demoBusiness;
+    }
 
     return Scaffold(
       backgroundColor: Theme.of(context).scaffoldBackgroundColor,
@@ -260,198 +447,108 @@ class _AccountScreenState extends State<AccountScreen> {
             )
           : Column(
               children: [
-                // Custom Header
-                Container(
-                  padding: EdgeInsets.only(
-                    top: MediaQuery.of(context).padding.top + defaultPadding / 2,
-                    bottom: defaultPadding,
-                    left: defaultPadding,
-                    right: defaultPadding,
-                  ),
-                  decoration: BoxDecoration(
-                    color: Theme.of(context).scaffoldBackgroundColor,
-                  ),
-                  child: Row(
-                    children: [
-                      GestureDetector(
-                        onTap: () => Navigator.pop(context),
-                        child: Container(
-                          width: 40,
-                          height: 40,
-                          decoration: BoxDecoration(
-                            color: Theme.of(context).dividerColor.withOpacity(0.1),
-                            borderRadius: BorderRadius.circular(defaultBorderRadious),
+                // Header (Shadcn-style) — title is centered regardless of buttons
+                SafeArea(
+                  bottom: false,
+                  child: Padding(
+                    padding: const EdgeInsets.all(defaultPadding),
+                    child: SizedBox(
+                      height: 40,
+                      child: Stack(
+                        alignment: Alignment.center,
+                        children: [
+                          Align(
+                            alignment: Alignment.centerLeft,
+                            child: ShadcnBackButton(onPressed: () => Navigator.pop(context)),
                           ),
-                          child: Icon(
-                            Icons.arrow_back_ios_new,
-                            size: 18,
-                            color: Theme.of(context).textTheme.bodyLarge?.color,
-                          ),
-                        ),
-                      ),
-                      const SizedBox(width: defaultPadding),
-                      Text(
-                        l10n.account,
-                        style: Theme.of(context).textTheme.titleLarge?.copyWith(
-                              fontWeight: FontWeight.w600,
+                          Center(
+                            child: Text(
+                              l10n.account,
+                              style: Theme.of(context).textTheme.titleLarge?.copyWith(fontWeight: FontWeight.w600),
                             ),
+                          ),
+                          Align(
+                            alignment: Alignment.centerRight,
+                            child: Container(
+                              width: 40,
+                              height: 40,
+                              decoration: const BoxDecoration(
+                                color: Colors.black,
+                                shape: BoxShape.circle,
+                              ),
+                              child: IconButton(
+                                padding: EdgeInsets.zero,
+                                icon: const Icon(Icons.edit, color: Colors.white, size: 18),
+                                onPressed: () async {
+                                  final route = isBusiness ? businessSetupTutorialScreenRoute : userInfoScreenRoute;
+                                  final result = await Navigator.pushNamed(context, route);
+                                  if (result == true && mounted) {
+                                    clearCache();
+                                    _loadUserData(forceRefresh: true);
+                                  }
+                                },
+                              ),
+                            ),
+                          ),
+                        ],
                       ),
-                    ],
+                    ),
                   ),
                 ),
                 Expanded(
                   child: SingleChildScrollView(
                     child: Column(
                       children: [
-                        // Profile Header Card
-                        Container(
-                          width: double.infinity,
-                          margin: const EdgeInsets.all(defaultPadding),
-                          padding: const EdgeInsets.all(defaultPadding * 1.5),
-                          decoration: BoxDecoration(
-                            gradient: LinearGradient(
-                              begin: Alignment.topLeft,
-                              end: Alignment.bottomRight,
-                              colors: [
-                                primaryColor,
-                                primaryColor.withOpacity(0.8),
-                              ],
-                            ),
-                            borderRadius: BorderRadius.circular(20),
-                            boxShadow: [
-                              BoxShadow(
-                                color: primaryColor.withOpacity(0.3),
-                                blurRadius: 20,
-                                offset: const Offset(0, 10),
-                              ),
-                            ],
-                          ),
+                        // Profile (logo + title) — plain, no card border per request
+                        Padding(
+                          padding: const EdgeInsets.symmetric(vertical: 12.0, horizontal: 16.0),
                           child: Column(
                             children: [
-                              // Profile Image
                               Stack(
                                 children: [
-                                  Container(
-                                    decoration: BoxDecoration(
-                                      shape: BoxShape.circle,
-                                      border: Border.all(
-                                        color: whiteColor,
-                                        width: 4,
-                                      ),
-                                      boxShadow: [
-                                        BoxShadow(
-                                          color: Colors.black.withOpacity(0.2),
-                                          blurRadius: 10,
-                                          offset: const Offset(0, 5),
-                                        ),
-                                      ],
-                                    ),
-                                    child: CircleAvatar(
-                                      radius: 50,
-                                      backgroundColor: whiteColor.withOpacity(0.3),
-                                      child: profileImageUrl != null && profileImageUrl.isNotEmpty
-                                          ? ClipOval(
-                                              child: CachedNetworkImage(
-                                                imageUrl: profileImageUrl,
-                                                fit: BoxFit.cover,
-                                                width: 100,
-                                                height: 100,
-                                                placeholder: (context, url) => Center(
-                                                  child: CircularProgressIndicator(
-                                                    strokeWidth: 2,
-                                                    color: whiteColor,
-                                                  ),
-                                                ),
-                                                errorWidget: (context, url, error) => Icon(
-                                                  Icons.person,
-                                                  size: 50,
-                                                  color: whiteColor,
-                                                ),
-                                              ),
-                                            )
-                                          : Icon(
-                                              Icons.person,
-                                              size: 50,
-                                              color: whiteColor,
-                                            ),
-                                    ),
+                                  CircleAvatar(
+                                    radius: 48,
+                                    backgroundColor:
+                                        Theme.of(context).dividerColor.withOpacity(0.08),
+                                    backgroundImage: profileImageUrl != null && profileImageUrl.isNotEmpty
+                                        ? CachedNetworkImageProvider(profileImageUrl) as ImageProvider
+                                        : null,
+                                    child: (profileImageUrl == null || profileImageUrl.isEmpty)
+                                        ? const Icon(Icons.person, size: 42)
+                                        : null,
                                   ),
                                   Positioned(
                                     bottom: 0,
                                     right: 0,
-                                    child: GestureDetector(
-                                      onTap: () async {
+                                    child: ShadcnGhostButton(
+                                      onPressed: () async {
                                         final result = await Navigator.pushNamed(context, userInfoScreenRoute);
                                         if (result == true && mounted) {
                                           clearCache();
                                           _loadUserData(forceRefresh: true);
                                         }
                                       },
-                                      child: Container(
-                                        padding: const EdgeInsets.all(8),
-                                        decoration: BoxDecoration(
-                                          color: whiteColor,
-                                          shape: BoxShape.circle,
-                                          boxShadow: [
-                                            BoxShadow(
-                                              color: Colors.black.withOpacity(0.2),
-                                              blurRadius: 8,
-                                              offset: const Offset(0, 2),
-                                            ),
-                                          ],
-                                        ),
-                                        child: Icon(
-                                          Icons.camera_alt,
-                                          color: primaryColor,
-                                          size: 18,
-                                        ),
-                                      ),
+                                      backgroundColor: Colors.grey.shade200,
+                                      padding: const EdgeInsets.all(8),
+                                      child: const Icon(Icons.edit, size: 16, color: Colors.black54),
                                     ),
                                   ),
                                 ],
                               ),
-                              const SizedBox(height: defaultPadding),
-                              // Name
+                              const SizedBox(height: 12),
                               Text(
                                 displayName,
-                                style: Theme.of(context).textTheme.titleLarge?.copyWith(
-                                      color: whiteColor,
-                                      fontWeight: FontWeight.bold,
-                                      fontSize: 24,
-                                    ),
+                                style: Theme.of(context).textTheme.titleLarge?.copyWith(fontWeight: FontWeight.w600),
                                 textAlign: TextAlign.center,
                               ),
                               const SizedBox(height: 4),
-                              // Email
-                              Text(
-                                email,
-                                style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                                      color: whiteColor.withOpacity(0.9),
-                                      fontSize: 14,
-                                    ),
-                                textAlign: TextAlign.center,
-                              ),
-                              if (phone.isNotEmpty) ...[
-                                const SizedBox(height: 4),
-                                Row(
-                                  mainAxisAlignment: MainAxisAlignment.center,
-                                  children: [
-                                    Icon(
-                                      Icons.phone,
-                                      size: 14,
-                                      color: whiteColor.withOpacity(0.9),
-                                    ),
-                                    const SizedBox(width: 4),
-                                    Text(
-                                      phone,
-                                      style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                                            color: whiteColor.withOpacity(0.9),
-                                            fontSize: 14,
-                                          ),
-                                    ),
-                                  ],
+                              if (!isBusiness)
+                                Text(
+                                  email,
+                                  style: Theme.of(context).textTheme.bodyMedium?.copyWith(color: Colors.grey),
+                                  textAlign: TextAlign.center,
                                 ),
-                              ],
+                              
                             ],
                           ),
                         ),
@@ -463,54 +560,119 @@ class _AccountScreenState extends State<AccountScreen> {
                             child: Column(
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
-                                Text(
-                                  l10n.businessInformation ?? 'Business Information',
-                                  style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                                        fontWeight: FontWeight.bold,
-                                        fontSize: 18,
-                                      ),
-                                ),
-                                const SizedBox(height: defaultPadding),
+                                
                                 
                                 // Business Details Grid
-                                if (_businessData?.category != null && _businessData!.category.isNotEmpty)
-                                  _InfoCard(
-                                    icon: Icons.category_outlined,
-                                    label: l10n.category ?? 'Category',
-                                    value: _businessData!.category,
+                                if (_businessData?.category != null && _businessData!.category!.isNotEmpty) ...[
+                                  Padding(
+                                    padding: const EdgeInsets.symmetric(vertical: 8.0),
+                                    child: Builder(builder: (context) {
+                                      final categories = getFinalCategories(context);
+
+                                      final categoryText = _businessData!.category!;
+                                      final matched = categories.firstWhere((c) => c.title == categoryText, orElse: () => categories.first);
+                                      final imageUrl = matched.image ?? '';
+
+                                      return ShadcnCard(
+                                        child: Row(
+                                          children: [
+                                            Expanded(
+                                              child: Column(
+                                                crossAxisAlignment: CrossAxisAlignment.start,
+                                                children: [
+                                                  Text(
+                                                    (l10n.category ?? 'Category').toUpperCase(),
+                                                    style: Theme.of(context).textTheme.labelSmall?.copyWith(color: Colors.grey),
+                                                  ),
+                                                  const SizedBox(height: 4),
+                                                  Text(
+                                                    categoryText,
+                                                    style: Theme.of(context).textTheme.bodyLarge?.copyWith(fontWeight: FontWeight.w500),
+                                                  ),
+                                                ],
+                                              ),
+                                            ),
+                                          ],
+                                        ),
+                                      );
+                                    }),
                                   ),
+                                ],
                                 if (_businessData?.address != null && _businessData!.address!.isNotEmpty)
-                                  _InfoCard(
-                                    icon: Icons.location_on_outlined,
-                                    label: l10n.addressLabel ?? 'Address',
-                                    value: _businessData!.address!,
+                                  Padding(
+                                    padding: const EdgeInsets.only(bottom: 8.0),
+                                    child: ShadcnCard(
+                                      child: Row(
+                                        crossAxisAlignment: CrossAxisAlignment.center,
+                                        children: [
+                                          Expanded(
+                                            child: Column(
+                                              crossAxisAlignment: CrossAxisAlignment.start,
+                                              children: [
+                                                Text(
+                                                  (l10n.addressLabel ?? 'Address').toUpperCase(),
+                                                  style: Theme.of(context).textTheme.labelSmall?.copyWith(color: Colors.grey),
+                                                ),
+                                                const SizedBox(height: 4),
+                                                Text(
+                                                  _businessData!.address!,
+                                                  style: Theme.of(context).textTheme.bodyLarge?.copyWith(fontWeight: FontWeight.w500),
+                                                ),
+                                              ],
+                                            ),
+                                          ),
+                                          const SizedBox(width: 12),
+                                          // Mock map preview on the right
+                                          Container(
+                                            width: 100,
+                                            height: 64,
+                                            decoration: BoxDecoration(
+                                              color: Theme.of(context).colorScheme.onSurface.withOpacity(0.04),
+                                              borderRadius: BorderRadius.circular(8),
+                                            ),
+                                            child: Center(
+                                              child: Column(
+                                                mainAxisSize: MainAxisSize.min,
+                                                children: [
+                                                  Icon(Icons.map, size: 26, color: Theme.of(context).colorScheme.primary),
+                                                  const SizedBox(height: 4),
+                                                  Text(
+                                                    'Preview',
+                                                    style: Theme.of(context).textTheme.bodySmall?.copyWith(color: Colors.grey, fontSize: 11),
+                                                  ),
+                                                ],
+                                              ),
+                                            ),
+                                          ),
+                                        ],
+                                      ),
+                                    ),
                                   ),
                                 if (_businessData?.website != null && _businessData!.website!.isNotEmpty)
-                                  _InfoCard(
-                                    icon: Icons.language_outlined,
+                                  ShadcnInfoRow(
                                     label: l10n.websiteLabel ?? 'Website',
                                     value: _businessData!.website!,
-                                    isLink: true,
+                                    bordered: false,
                                   ),
+                                
                                 if (_businessData?.description != null && _businessData!.description.isNotEmpty)
-                                  _InfoCard(
-                                    icon: Icons.description_outlined,
+                                  ShadcnInfoRow(
                                     label: l10n.description ?? 'Description',
                                     value: _businessData!.description,
                                     isMultiline: true,
                                   ),
                                 if (_businessData?.targetAudience != null && _businessData!.targetAudience!.isNotEmpty)
-                                  _InfoCard(
-                                    icon: Icons.people_outline,
+                                  ShadcnInfoRow(
                                     label: l10n.targetAudience ?? 'Target Audience',
                                     value: _getTargetAudienceText(_businessData!.targetAudience!, l10n),
                                   ),
                                 
                                 // Contact Information Section
                                 if (_businessData?.telegram != null && _businessData!.telegram!.isNotEmpty ||
-                                    _businessData?.wechat != null && _businessData!.wechat!.isNotEmpty ||
-                                    _businessData?.whatsapp != null && _businessData!.whatsapp!.isNotEmpty ||
-                                    _businessData?.instagram != null && _businessData!.instagram!.isNotEmpty) ...[
+                                  _businessData?.wechat != null && _businessData!.wechat!.isNotEmpty ||
+                                  _businessData?.whatsapp != null && _businessData!.whatsapp!.isNotEmpty ||
+                                  _businessData?.instagram != null && _businessData!.instagram!.isNotEmpty ||
+                                  _businessData?.phone != null && _businessData!.phone!.isNotEmpty) ...[
                                   const SizedBox(height: defaultPadding),
                                   Text(
                                     l10n.contactInformation ?? 'Contact Information',
@@ -525,21 +687,43 @@ class _AccountScreenState extends State<AccountScreen> {
                                     children: [
                                       if (_businessData?.telegram != null && _businessData!.telegram!.isNotEmpty)
                                         Expanded(
-                                          child: _SocialCard(
-                                            icon: Icons.telegram,
-                                            label: 'Telegram',
-                                            value: _businessData!.telegram!,
+                                          child: ShadcnCard(
+                                            padding: const EdgeInsets.all(12),
+                                            child: Row(
+                                              children: [
+                                                CategoryIcons.telegram(size: 24),
+                                                const SizedBox(width: 8),
+                                                Expanded(
+                                                  child: Text(
+                                                    _businessData!.telegram!,
+                                                    style: Theme.of(context).textTheme.bodyMedium,
+                                                    overflow: TextOverflow.ellipsis,
+                                                  ),
+                                                ),
+                                              ],
+                                            ),
                                           ),
                                         ),
-                                      if (_businessData?.telegram != null && _businessData!.telegram!.isNotEmpty &&
+                                      if ((_businessData?.telegram != null && _businessData!.telegram!.isNotEmpty) &&
                                           _businessData?.wechat != null && _businessData!.wechat!.isNotEmpty)
                                         const SizedBox(width: defaultPadding / 2),
                                       if (_businessData?.wechat != null && _businessData!.wechat!.isNotEmpty)
                                         Expanded(
-                                          child: _SocialCard(
-                                            icon: Icons.chat_bubble_outline,
-                                            label: 'WeChat',
-                                            value: _businessData!.wechat!,
+                                          child: ShadcnCard(
+                                            padding: const EdgeInsets.all(12),
+                                            child: Row(
+                                              children: [
+                                                CategoryIcons.weChat(size: 24),
+                                                const SizedBox(width: 8),
+                                                Expanded(
+                                                  child: Text(
+                                                    _businessData!.wechat!,
+                                                    style: Theme.of(context).textTheme.bodyMedium,
+                                                    overflow: TextOverflow.ellipsis,
+                                                  ),
+                                                ),
+                                              ],
+                                            ),
                                           ),
                                         ),
                                     ],
@@ -551,8 +735,8 @@ class _AccountScreenState extends State<AccountScreen> {
                                     children: [
                                       if (_businessData?.whatsapp != null && _businessData!.whatsapp!.isNotEmpty)
                                         Expanded(
-                                          child: _SocialCard(
-                                            icon: Icons.phone,
+                                          child: ShadcnSocialCard(
+                                            icon: CategoryIcons.phone(size: 18),
                                             label: 'WhatsApp',
                                             value: _businessData!.whatsapp!,
                                           ),
@@ -562,10 +746,21 @@ class _AccountScreenState extends State<AccountScreen> {
                                         const SizedBox(width: defaultPadding / 2),
                                       if (_businessData?.instagram != null && _businessData!.instagram!.isNotEmpty)
                                         Expanded(
-                                          child: _SocialCard(
-                                            icon: Icons.camera_alt,
-                                            label: 'Instagram',
-                                            value: _businessData!.instagram!,
+                                          child: ShadcnCard(
+                                            padding: const EdgeInsets.all(12),
+                                            child: Row(
+                                              children: [
+                                                CategoryIcons.instagram(size: 24),
+                                                const SizedBox(width: 8),
+                                                Expanded(
+                                                  child: Text(
+                                                    _businessData!.instagram!,
+                                                    style: Theme.of(context).textTheme.bodyMedium,
+                                                    overflow: TextOverflow.ellipsis,
+                                                  ),
+                                                ),
+                                              ],
+                                            ),
                                           ),
                                         ),
                                     ],
@@ -575,11 +770,28 @@ class _AccountScreenState extends State<AccountScreen> {
                                 // Availability
                                 if (_businessData?.availability != null && _businessData!.availability!.isNotEmpty) ...[
                                   const SizedBox(height: defaultPadding),
-                                  _InfoCard(
-                                    icon: Icons.access_time,
-                                    label: l10n.availability ?? 'Availability',
-                                    value: _businessData!.availability!,
-                                    isMultiline: true,
+                                  Padding(
+                                    padding: const EdgeInsets.only(bottom: 8.0),
+                                    child: Column(
+                                      crossAxisAlignment: CrossAxisAlignment.start,
+                                      children: [
+                                        Text(
+                                          l10n.availability ?? 'Availability',
+                                          style: Theme.of(context).textTheme.titleMedium?.copyWith(
+                                                fontWeight: FontWeight.bold,
+                                                fontSize: 18,
+                                              ),
+                                        ),
+                                        const SizedBox(height: defaultPadding),
+                                        Padding(
+                                          padding: const EdgeInsets.symmetric(horizontal: defaultPadding),
+                                          child: Text(
+                                            _businessData!.availability!,
+                                            style: Theme.of(context).textTheme.bodyLarge?.copyWith(fontWeight: FontWeight.w500),
+                                          ),
+                                        ),
+                                      ],
+                                    ),
                                   ),
                                 ],
                               ],
@@ -588,56 +800,58 @@ class _AccountScreenState extends State<AccountScreen> {
                         ],
                         
                         const SizedBox(height: defaultPadding),
-                        
-                        // Edit Profile Button
+
+                        // Logout and Delete Account actions. Add bottom spacing so the home nav isn't flush against the buttons.
                         Padding(
-                          padding: const EdgeInsets.all(defaultPadding),
-                          child: GestureDetector(
-                            onTap: () async {
-                              // For business accounts, navigate to tutorial screen for editing
-                              final route = isBusiness ? businessSetupTutorialScreenRoute : userInfoScreenRoute;
-                              final result = await Navigator.pushNamed(context, route);
-                              if (result == true && mounted) {
-                                clearCache(); // Clear cache when data is updated
-                                _loadUserData(forceRefresh: true);
-                              }
-                            },
-                            child: Container(
-                              width: double.infinity,
-                              padding: const EdgeInsets.symmetric(vertical: defaultPadding * 1.25),
-                              decoration: BoxDecoration(
-                                gradient: LinearGradient(
-                                  colors: [primaryColor, primaryColor.withOpacity(0.8)],
-                                ),
-                                borderRadius: BorderRadius.circular(16),
-                                boxShadow: [
-                                  BoxShadow(
-                                    color: primaryColor.withOpacity(0.3),
-                                    blurRadius: 12,
-                                    offset: const Offset(0, 6),
-                                  ),
-                                ],
+                          padding: const EdgeInsets.symmetric(horizontal: defaultPadding),
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.stretch,
+                            children: [
+                              ShadcnGhostButton(
+                                onPressed: () async {
+                                  await AuthService.signOut();
+                                  if (!mounted) return;
+                                  Navigator.pushNamedAndRemoveUntil(context, logInScreenRoute, (r) => false);
+                                },
+                                textColor: errorColor,
+                                child: Text(l10n.logOut),
                               ),
-                              child: Row(
-                                mainAxisAlignment: MainAxisAlignment.center,
-                                children: [
-                                  Icon(
-                                    Icons.edit_outlined,
-                                    color: whiteColor,
-                                    size: 22,
-                                  ),
-                                  const SizedBox(width: defaultPadding / 2),
-                                  Text(
-                                    l10n.editProfile,
-                                    style: Theme.of(context).textTheme.bodyLarge?.copyWith(
-                                          color: whiteColor,
-                                          fontWeight: FontWeight.bold,
-                                          fontSize: 16,
-                                        ),
-                                  ),
-                                ],
+                              const SizedBox(height: 12),
+                              ShadcnGhostButton(
+                                onPressed: () async {
+                                  final confirm = await showDialog<bool>(
+                                    context: context,
+                                    builder: (ctx) => AlertDialog(
+                                      title: const Text('Delete account'),
+                                      content: const Text('This will permanently delete your account. This action cannot be undone.'),
+                                      actions: [
+                                        TextButton(onPressed: () => Navigator.of(ctx).pop(false), child: const Text('Cancel')),
+                                        TextButton(onPressed: () => Navigator.of(ctx).pop(true), child: const Text('Delete', style: TextStyle(color: Colors.red))),
+                                      ],
+                                    ),
+                                  );
+                                  if (confirm != true) return;
+
+                                  // Account deletion is not yet supported via backend API.
+                                  if (!mounted) return;
+                                  await showDialog<void>(
+                                    context: context,
+                                    builder: (ctx) => AlertDialog(
+                                      title: const Text('Not supported'),
+                                      content: const Text('Account deletion is not yet supported. Please contact support.'),
+                                      actions: [
+                                        TextButton(onPressed: () => Navigator.of(ctx).pop(), child: const Text('OK')),
+                                      ],
+                                    ),
+                                  );
+                                },
+                                textColor: errorColor,
+                                child: const Text('Delete account'),
                               ),
-                            ),
+
+                              // Extra bottom spacing so the bottom nav / home button isn't flush against these actions when scrolled.
+                              const SizedBox(height: 80),
+                            ],
                           ),
                         ),
                       ],
@@ -650,174 +864,7 @@ class _AccountScreenState extends State<AccountScreen> {
   }
 }
 
-// Info Card Widget for business details
-class _InfoCard extends StatelessWidget {
-  final IconData icon;
-  final String label;
-  final String value;
-  final bool isLink;
-  final bool isMultiline;
 
-  const _InfoCard({
-    required this.icon,
-    required this.label,
-    required this.value,
-    this.isLink = false,
-    this.isMultiline = false,
-  });
-
-  String _cleanLabel(String label) {
-    return label.replaceAll(' *', '').replaceAll(RegExp(r'\s*\(optional\)', caseSensitive: false), '').trim();
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      width: double.infinity,
-      padding: const EdgeInsets.all(defaultPadding * 1.25),
-      margin: const EdgeInsets.only(bottom: defaultPadding),
-      decoration: BoxDecoration(
-        color: Theme.of(context).scaffoldBackgroundColor,
-        borderRadius: BorderRadius.circular(16),
-        boxShadow: [
-          BoxShadow(
-            color: Colors.black.withOpacity(0.04),
-            blurRadius: 10,
-            offset: const Offset(0, 2),
-          ),
-        ],
-      ),
-      child: Row(
-        crossAxisAlignment: isMultiline ? CrossAxisAlignment.start : CrossAxisAlignment.center,
-        children: [
-          Container(
-            width: 48,
-            height: 48,
-            decoration: BoxDecoration(
-              gradient: LinearGradient(
-                begin: Alignment.topLeft,
-                end: Alignment.bottomRight,
-                colors: [
-                  primaryColor.withOpacity(0.15),
-                  primaryColor.withOpacity(0.08),
-                ],
-              ),
-              borderRadius: BorderRadius.circular(14),
-            ),
-            child: Icon(
-              icon,
-              size: 24,
-              color: primaryColor,
-            ),
-          ),
-          const SizedBox(width: defaultPadding),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  _cleanLabel(label),
-                  style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                        color: Theme.of(context).textTheme.bodySmall?.color?.withOpacity(0.5),
-                        fontSize: 12,
-                        fontWeight: FontWeight.w500,
-                        letterSpacing: 0.5,
-                      ),
-                ),
-                const SizedBox(height: 6),
-                Text(
-                  value,
-                  style: Theme.of(context).textTheme.bodyLarge?.copyWith(
-                        fontWeight: FontWeight.w600,
-                        fontSize: 15,
-                        color: isLink ? primaryColor : null,
-                        decoration: isLink ? TextDecoration.underline : null,
-                      ),
-                  maxLines: isMultiline ? null : 2,
-                  overflow: isMultiline ? null : TextOverflow.ellipsis,
-                ),
-              ],
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-}
-
-// Social Card Widget for social media
-class _SocialCard extends StatelessWidget {
-  final IconData icon;
-  final String label;
-  final String value;
-
-  const _SocialCard({
-    required this.icon,
-    required this.label,
-    required this.value,
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      padding: const EdgeInsets.all(defaultPadding),
-      decoration: BoxDecoration(
-        color: Theme.of(context).scaffoldBackgroundColor,
-        borderRadius: BorderRadius.circular(14),
-        boxShadow: [
-          BoxShadow(
-            color: Colors.black.withOpacity(0.04),
-            blurRadius: 8,
-            offset: const Offset(0, 2),
-          ),
-        ],
-      ),
-      child: Column(
-        children: [
-          Container(
-            width: 44,
-            height: 44,
-            decoration: BoxDecoration(
-              gradient: LinearGradient(
-                begin: Alignment.topLeft,
-                end: Alignment.bottomRight,
-                colors: [
-                  primaryColor.withOpacity(0.15),
-                  primaryColor.withOpacity(0.08),
-                ],
-              ),
-              borderRadius: BorderRadius.circular(12),
-            ),
-            child: Icon(
-              icon,
-              size: 22,
-              color: primaryColor,
-            ),
-          ),
-          const SizedBox(height: 8),
-          Text(
-            label,
-            style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                  color: Theme.of(context).textTheme.bodySmall?.color?.withOpacity(0.5),
-                  fontSize: 11,
-                  fontWeight: FontWeight.w500,
-                ),
-          ),
-          const SizedBox(height: 4),
-          Text(
-            value.length > 12 ? '${value.substring(0, 12)}...' : value,
-            style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                  fontWeight: FontWeight.w600,
-                  fontSize: 13,
-                ),
-            maxLines: 1,
-            overflow: TextOverflow.ellipsis,
-          ),
-        ],
-      ),
-    );
-  }
-}
 
 class _InfoRow extends StatelessWidget {
   final IconData icon;

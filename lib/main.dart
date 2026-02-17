@@ -161,7 +161,8 @@ class _MyAppState extends State<MyApp> {
         darkTheme: AppTheme.darkTheme(context, locale: _locale),
         themeMode: _themeMode,
         onGenerateRoute: router.generateRoute,
-        initialRoute: businessSetupTutorialScreenRoute, // TEMP: Direct to business form onboarding for design work
+        // DEV: start app on Account screen for faster iteration
+        initialRoute: accountScreenRoute,
         localizationsDelegates: AppLocalizations.localizationsDelegates,
         supportedLocales: AppLocalizations.supportedLocales,
         locale: _locale,
