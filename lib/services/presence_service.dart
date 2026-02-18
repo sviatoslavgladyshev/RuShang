@@ -1,5 +1,6 @@
 import 'dart:async';
 import 'package:shop/services/api_service.dart';
+import 'package:cloud_firestore/cloud_firestore.dart';
 
 /// Service for managing user online status and presence
 class PresenceService {

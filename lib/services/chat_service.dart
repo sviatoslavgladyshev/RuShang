@@ -1,6 +1,37 @@
 import 'dart:async';
 import 'package:shop/services/api_service.dart';
 
+// Helper to parse timestamps coming from API (ISO string, epoch, Firestore-like map)
+DateTime? _parseTimestamp(dynamic value) {
+  if (value == null) return null;
+  if (value is DateTime) return value;
+  if (value is int) return DateTime.fromMillisecondsSinceEpoch(value);
+  if (value is String) {
+    try {
+      return DateTime.parse(value);
+    } catch (_) {
+      return null;
+    }
+  }
+  if (value is Map<String, dynamic>) {
+    final seconds = (value['_seconds'] ?? value['seconds']) as int?;
+    final nanoseconds = (value['_nanoseconds'] ?? value['nanoseconds'] ?? 0) as int;
+    if (seconds != null) {
+      return DateTime.fromMillisecondsSinceEpoch(seconds * 1000 + (nanoseconds ~/ 1000000));
+    }
+    if (value.isEmpty) return null;
+  }
+  // Fallback: try dynamic .toDate() (covers Firestore Timestamp without importing its type)
+  try {
+    final dyn = value as dynamic;
+    if (dyn != null && dyn.toDate is Function) {
+      final dt = dyn.toDate();
+      if (dt is DateTime) return dt;
+    }
+  } catch (_) {}
+  return null;
+}
+
 /// Model for a chat
 class ChatModel {
   final String id;
@@ -48,12 +79,12 @@ class ChatModel {
       userName: map['userName'] as String? ?? '',
       userImage: map['userImage'] as String?,
       lastMessage: map['lastMessage'] as String?,
-      lastMessageAt: (map['lastMessageAt'] as Timestamp?)?.toDate(),
+      lastMessageAt: _parseTimestamp(map['lastMessageAt']),
       lastMessageSenderType: map['lastMessageSenderType'] as String?,
       unreadByUser: map['unreadByUser'] as int? ?? 0,
       unreadByBusiness: map['unreadByBusiness'] as int? ?? 0,
       isActive: map['isActive'] as bool? ?? true,
-      createdAt: (map['createdAt'] as Timestamp?)?.toDate() ?? DateTime.now(),
+      createdAt: _parseTimestamp(map['createdAt']) ?? DateTime.now(),
     );
   }
 }
@@ -91,15 +122,14 @@ class MessageModel {
       content: map['content'] as String? ?? '',
       messageType: map['messageType'] as String? ?? 'text',
       isRead: map['isRead'] as bool? ?? false,
-      readAt: (map['readAt'] as Timestamp?)?.toDate(),
-      createdAt: (map['createdAt'] as Timestamp?)?.toDate() ?? DateTime.now(),
+      readAt: _parseTimestamp(map['readAt']),
+      createdAt: _parseTimestamp(map['createdAt']) ?? DateTime.now(),
     );
   }
 }
 
 /// Chat Service for messaging functionality
 class ChatService {
-  static final FirebaseFirestore _firestore = FirebaseFirestore.instance;
 
   /// Create or get existing chat with a business
   /// If senderBusinessId is provided, this is a B2B chat
@@ -229,6 +259,17 @@ class ChatService {
       return response['success'] == true;
     } catch (e) {
       print('Error marking as read: $e');
+      return false;
+    }
+  }
+
+  /// Archive a chat (DELETE /chats/:id)
+  static Future<bool> archiveChat(String chatId) async {
+    try {
+      final resp = await ApiService.delete('/chats/$chatId');
+      return resp['success'] == true;
+    } catch (e) {
+      print('Error archiving chat: $e');
       return false;
     }
   }

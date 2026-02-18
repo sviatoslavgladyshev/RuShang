@@ -370,6 +370,7 @@
   "noResults": "No results",
   "passwordRecovery": "Password Recovery",
   "enterEmailForRecovery": "Enter your email to recover your password",
+  "passwordResetEmailSent": "Password reset link has been sent to your email.",
   "send": "Send",
   "placeDetails": "Place Details",
   "locationInformation": "Location Information",

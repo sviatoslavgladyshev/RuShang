@@ -29,6 +29,7 @@ class ShadcnPrimaryButton extends StatelessWidget {
               ? null
               : [BoxShadow(color: Colors.black.withOpacity(0.06), blurRadius: 10, offset: Offset(0, 3))],
         ),
+        clipBehavior: Clip.antiAlias,
         child: DefaultTextStyle(
           style: TextStyle(color: onColor, fontWeight: FontWeight.w700, fontSize: 14),
           child: Center(child: loading ? SizedBox(width: 16, height: 16, child: CircularProgressIndicator(strokeWidth: 2, valueColor: AlwaysStoppedAnimation<Color>(onColor))) : child),
@@ -70,13 +71,24 @@ class ShadcnGhostButton extends StatelessWidget {
   final Color? backgroundColor;
   final EdgeInsets? padding;
   final Color? textColor;
+  final Color? borderColor;
+  final double borderWidth;
 
-  const ShadcnGhostButton({super.key, required this.onPressed, required this.child, this.backgroundColor, this.padding, this.textColor});
+  const ShadcnGhostButton({
+    super.key,
+    required this.onPressed,
+    required this.child,
+    this.backgroundColor,
+    this.padding,
+    this.textColor,
+    this.borderColor,
+    this.borderWidth = 1.2,
+  });
 
   @override
   Widget build(BuildContext context) {
     // Darker grey for ghost/skip button to improve visibility
-    final border = Theme.of(context).colorScheme.onSurface.withOpacity(0.28);
+    final border = borderColor ?? Theme.of(context).colorScheme.onSurface.withOpacity(0.35);
     final defaultTextColor = Theme.of(context).colorScheme.onSurface.withOpacity(0.78);
     return GestureDetector(
       onTap: onPressed,
@@ -85,7 +97,7 @@ class ShadcnGhostButton extends StatelessWidget {
         decoration: BoxDecoration(
           color: backgroundColor ?? Colors.transparent,
           borderRadius: BorderRadius.circular(12),
-          border: Border.all(color: border),
+          border: Border.all(color: border, width: borderWidth),
         ),
         child: DefaultTextStyle(
           style: TextStyle(color: textColor ?? defaultTextColor, fontWeight: FontWeight.w600, fontSize: 14),
@@ -221,16 +233,20 @@ class ShadCheckbox extends StatelessWidget {
       child: Padding(
         padding: const EdgeInsets.symmetric(vertical: 8.0, horizontal: 4.0),
         child: Row(
+          mainAxisSize: MainAxisSize.min,
           children: [
             Checkbox(
               value: value,
               onChanged: onChanged,
               activeColor: Colors.black,
+              materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
+              visualDensity: VisualDensity.compact,
             ),
-            const SizedBox(width: 8),
-            Expanded(
+            Flexible(
+              fit: FlexFit.loose,
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
+                mainAxisSize: MainAxisSize.min,
                 children: [
                   if (label != null)
                     DefaultTextStyle(style: TextStyle(color: textColor, fontWeight: FontWeight.w600), child: label!),

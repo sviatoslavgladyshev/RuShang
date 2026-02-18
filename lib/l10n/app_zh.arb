@@ -407,6 +407,7 @@
   "noResults": "无结果",
   "passwordRecovery": "密码恢复",
   "enterEmailForRecovery": "请输入您的电子邮件以恢复密码",
+  "passwordResetEmailSent": "密码重置链接已发送到您的电子邮件。",
   "send": "发送",
   "placeDetails": "地点详情",
   "locationInformation": "位置信息",

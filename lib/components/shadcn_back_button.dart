@@ -1,27 +1,36 @@
 import 'package:flutter/material.dart';
+import 'package:shop/constants.dart';
 
 class ShadcnBackButton extends StatelessWidget {
   final VoidCallback? onPressed;
   final double size;
 
-  const ShadcnBackButton({super.key, this.onPressed, this.size = 40});
+  const ShadcnBackButton({
+    super.key, 
+    this.onPressed, 
+    this.size = 32,
+  });
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      width: size,
-      height: size,
-      decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(8),
-        border: Border.all(
-          color: Theme.of(context).dividerColor.withOpacity(0.12),
+    return GestureDetector(
+      onTap: onPressed ?? () => Navigator.pop(context),
+      child: Container(
+        width: size,
+        height: size,
+        padding: const EdgeInsets.all(6),
+        decoration: BoxDecoration(
+          borderRadius: BorderRadius.circular(8),
+          border: Border.all(
+            color: blackColor20,
+            width: 1,
+          ),
         ),
-      ),
-      child: IconButton(
-        padding: EdgeInsets.zero,
-        icon: const Icon(Icons.arrow_back, size: 18),
-        onPressed: onPressed ?? () => Navigator.pop(context),
-        splashRadius: 20,
+        child: Icon(
+          Icons.arrow_back,
+          size: 16,
+          color: blackColor,
+        ),
       ),
     );
   }

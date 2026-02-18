@@ -11,6 +11,7 @@ import 'package:shop/screens/messages/views/chat_screen.dart';
 import 'package:shop/utils/account_type_manager.dart';
 import 'package:shop/services/presence_service.dart';
 import 'package:shop/utils/translation_service.dart';
+import 'package:cloud_firestore/cloud_firestore.dart';
 import 'dart:convert';
 
 class ConversationsScreen extends StatefulWidget {
@@ -21,7 +22,6 @@ class ConversationsScreen extends StatefulWidget {
 }
 
 class _ConversationsScreenState extends State<ConversationsScreen> {
-  FirebaseFirestore? _firestore;
   String? _currentUserId;
   final Map<String, String> _translatedMessages = {};
   final Map<String, String> _messageSourceLang = {};
@@ -43,9 +43,21 @@ class _ConversationsScreenState extends State<ConversationsScreen> {
     // Preload all chat images in parallel
     final List<ImageProvider> imagesToPreload = [];
     for (final chat in chats) {
-      final chatData = chat is DocumentSnapshot
-          ? chat.data() as Map<String, dynamic>
-          : chat as Map<String, dynamic>;
+      final Map<String, dynamic> chatData = chat is Map<String, dynamic>
+          ? chat as Map<String, dynamic>
+          : (chat is ChatModel
+              ? {
+                  'userImage': chat.userImage,
+                  'businessImage': chat.businessImage,
+                  'lastMessageAt': chat.lastMessageAt?.toIso8601String(),
+                  'lastMessage': chat.lastMessage,
+                  'id': chat.id,
+                  'userId': chat.userId,
+                  'businessId': chat.businessId,
+                  'unreadByBusiness': chat.unreadByBusiness,
+                  'unreadByUser': chat.unreadByUser,
+                }
+              : <String, dynamic>{});
       final isBusiness = AccountTypeManager.isBusiness();
       final String? imageUrl = isBusiness ? chatData['userImage'] : chatData['businessImage'];
       if (imageUrl != null && imageUrl.isNotEmpty) {
@@ -398,13 +410,11 @@ class _ConversationsScreenState extends State<ConversationsScreen> {
       );
       return;
     }
-    
-    if (_firestore == null) return;
-    
-    final field = isBusiness ? 'unreadByBusiness' : 'unreadByUser';
-    _firestore!.collection('chats').doc(chatId).update({
-      [field]: FieldValue.increment(1),
-    });
+
+    // Backend does not support marking a chat "unread" yet — show a user-facing message.
+    ScaffoldMessenger.of(context).showSnackBar(
+      const SnackBar(content: Text('Mark as unread is not supported on the server')),
+    );
   }
 
   void _hideChat(String chatId) {
@@ -414,29 +424,29 @@ class _ConversationsScreenState extends State<ConversationsScreen> {
       );
       return;
     }
-    
-    if (_firestore == null) return;
-    
-    // Mark as hidden instead of inactive (so we can show in hidden section)
-    _firestore!.collection('chats').doc(chatId).update({
-      'isHidden': true,
-      'hiddenAt': FieldValue.serverTimestamp(),
-    });
+
+    // Hide/unhide is currently a client-side UI feature only. Show a message.
+    ScaffoldMessenger.of(context).showSnackBar(
+      const SnackBar(content: Text('Hide chat is not supported on the server')),
+    );
   }
 
-  void _deleteChat(String chatId) {
+  Future<void> _deleteChat(String chatId) async {
     if (chatId.startsWith('sample_')) {
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(content: Text('Sample chats cannot be deleted')),
       );
       return;
     }
-    
-    if (_firestore == null) return;
-    
-    _firestore!.collection('chats').doc(chatId).update({
-      'isActive': false,
-    });
+
+    final success = await ChatService.archiveChat(chatId);
+    if (success) {
+      ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('Chat archived')));
+      // Trigger UI refresh — FutureBuilder will refetch chats on rebuild
+      setState(() {});
+    } else {
+      ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('Failed to archive chat')));
+    }
   }
 
   void _unhideChat(String chatId) {
@@ -446,12 +456,11 @@ class _ConversationsScreenState extends State<ConversationsScreen> {
       );
       return;
     }
-    
-    if (_firestore == null) return;
-    
-    _firestore!.collection('chats').doc(chatId).update({
-      'isHidden': false,
-    });
+
+    // Unhide is a client-side action for now
+    ScaffoldMessenger.of(context).showSnackBar(
+      const SnackBar(content: Text('Unhide is not supported on the server')),
+    );
   }
 
   Future<void> _translateChats(List<dynamic> chats) async {
@@ -565,11 +574,15 @@ class _ConversationTile extends StatelessWidget {
 
     final String originalMessage = chat['lastMessage'] ?? '';
     final String lastMessage = translatedMessage ?? originalMessage;
-    final Timestamp? lastMessageAt = chat['lastMessageAt'] is Timestamp
-        ? chat['lastMessageAt'] as Timestamp
-        : chat['lastMessageAt'] != null
-            ? Timestamp.fromDate(DateTime.parse(chat['lastMessageAt']))
-            : null;
+    final dynamic _rawLastMessageAt = chat['lastMessageAt'];
+    DateTime? lastMessageAt;
+    if (_rawLastMessageAt is DateTime) {
+      lastMessageAt = _rawLastMessageAt;
+    } else if (_rawLastMessageAt is String) {
+      try { lastMessageAt = DateTime.parse(_rawLastMessageAt); } catch (_) { lastMessageAt = null; }
+    } else if (_rawLastMessageAt is int) {
+      lastMessageAt = DateTime.fromMillisecondsSinceEpoch(_rawLastMessageAt);
+    }
     final int unreadCount = isBusiness
         ? (chat['unreadByBusiness'] ?? 0)
         : (chat['unreadByUser'] ?? 0);
@@ -635,7 +648,7 @@ class _ConversationTile extends StatelessWidget {
           ),
           if (lastMessageAt != null)
             Text(
-              _formatTime(lastMessageAt.toDate()),
+              _formatTime(lastMessageAt),
               style: Theme.of(context).textTheme.bodySmall?.copyWith(
                     color: unreadCount > 0 
                         ? primaryColor 

@@ -7,7 +7,7 @@ PageRoute<T> createCustomPageRoute<T>({
   required Widget child,
   RouteSettings? settings,
   bool fullscreenDialog = false,
-  TransitionType transitionType = TransitionType.slideFadeScale,
+  TransitionType transitionType = TransitionType.fade,
 }) {
   return PageRouteBuilder<T>(
     settings: settings,
@@ -21,8 +21,10 @@ PageRoute<T> createCustomPageRoute<T>({
           return _buildFadeScaleTransition(animation, child);
         case TransitionType.slideFade:
           return _buildSlideFadeTransition(animation, child);
+        case TransitionType.fade:
+          return _buildFadeTransition(animation, child);
         default:
-          return _buildSlideFadeScaleTransition(animation, child);
+          return _buildFadeTransition(animation, child);
       }
     },
     transitionDuration: const Duration(milliseconds: 350),
@@ -127,10 +129,26 @@ Widget _buildSlideFadeTransition(Animation<double> animation, Widget child) {
   );
 }
 
+/// Pure fade transition (no slide, no scale)
+Widget _buildFadeTransition(Animation<double> animation, Widget child) {
+  final fadeAnimation = Tween<double>(begin: 0.0, end: 1.0).animate(
+    CurvedAnimation(
+      parent: animation,
+      curve: Curves.easeOut,
+    ),
+  );
+
+  return FadeTransition(
+    opacity: fadeAnimation,
+    child: child,
+  );
+}
+
 /// Transition type enum for different animation styles
 enum TransitionType {
   slideFadeScale, // Default: beautiful combination
   fadeScale,      // For modals and overlays
   slideFade,      // For list navigation
+  fade,           // Pure fade only (no slide, no scale)
 }
 

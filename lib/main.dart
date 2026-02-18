@@ -12,6 +12,7 @@ import 'package:firebase_core/firebase_core.dart';
 import 'package:shop/firebase_options.dart';
 import 'package:shop/services/user_service.dart';
 import 'package:shop/utils/translation_service.dart';
+import 'package:shop/dev_preview.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -161,8 +162,8 @@ class _MyAppState extends State<MyApp> {
         darkTheme: AppTheme.darkTheme(context, locale: _locale),
         themeMode: _themeMode,
         onGenerateRoute: router.generateRoute,
-        // DEV: start app on Account screen for faster iteration
-        initialRoute: accountScreenRoute,
+        // Use dev preview route if set, otherwise use normal entry point
+        initialRoute: getInitialRoute(),
         localizationsDelegates: AppLocalizations.localizationsDelegates,
         supportedLocales: AppLocalizations.supportedLocales,
         locale: _locale,

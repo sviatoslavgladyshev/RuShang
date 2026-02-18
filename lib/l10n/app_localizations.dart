@@ -1510,6 +1510,12 @@ abstract class AppLocalizations {
   /// **'Enter your email to recover your password'**
   String get enterEmailForRecovery;
 
+  /// No description provided for @passwordResetEmailSent.
+  ///
+  /// In en, this message translates to:
+  /// **'Password reset link has been sent to your email.'**
+  String get passwordResetEmailSent;
+
   /// No description provided for @send.
   ///
   /// In en, this message translates to:

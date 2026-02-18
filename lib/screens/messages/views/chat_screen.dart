@@ -16,6 +16,7 @@ import 'package:shop/services/auth_service.dart';
 import 'package:shop/utils/account_type_manager.dart';
 import 'package:shop/utils/translation_service.dart';
 import 'package:shop/screens/profile/views/account_screen.dart';
+import 'package:cloud_firestore/cloud_firestore.dart';
 
 class ChatScreen extends StatefulWidget {
   final String chatId;
@@ -255,9 +256,15 @@ class _ChatScreenState extends State<ChatScreen> {
         String? messageStatus;
         if (isMe) {
           // For sample messages, simulate status based on message age
-          final messageTime = message['timestamp'] as Timestamp?;
-          if (messageTime != null) {
-            final age = DateTime.now().difference(messageTime.toDate());
+          final messageTime = message['timestamp'];
+          DateTime? messageDateTime;
+          if (messageTime is Timestamp) {
+            messageDateTime = messageTime.toDate();
+          } else if (messageTime is DateTime) {
+            messageDateTime = messageTime;
+          }
+          if (messageDateTime != null) {
+            final age = DateTime.now().difference(messageDateTime);
             if (age.inMinutes < 1) {
               messageStatus = 'sent';
             } else if (age.inMinutes < 5) {
@@ -270,10 +277,19 @@ class _ChatScreenState extends State<ChatScreen> {
           }
         }
         
+        // Convert timestamp to DateTime
+        DateTime? messageTimestamp;
+        final rawTimestamp = message['timestamp'];
+        if (rawTimestamp is Timestamp) {
+          messageTimestamp = rawTimestamp.toDate();
+        } else if (rawTimestamp is DateTime) {
+          messageTimestamp = rawTimestamp;
+        }
+        
         return _MessageBubble(
           text: displayText,
           isMe: isMe,
-          timestamp: message['timestamp'] as Timestamp?,
+          timestamp: messageTimestamp,
           isSameSender: isSameSender,
           isLastInGroup: isLastInGroup,
           avatarImage: isMe ? _currentUserImage : widget.otherImage,
@@ -292,7 +308,7 @@ class _ChatScreenState extends State<ChatScreen> {
             displayText, 
             isMe, 
             messageStatus,
-            message['timestamp'] as Timestamp?,
+            messageTimestamp,
             null, // readAt not available for sample messages
           ),
           onSwipeReply: !isMe ? () => _replyToMessage(messageKey, displayText) : null,
@@ -384,17 +400,17 @@ class _ChatScreenState extends State<ChatScreen> {
         {
           'text': isBusiness ? 'Спасибо за вашу помощь!' : 'Мы готовы помочь вам!',
           'isMe': !isBusiness,
-          'timestamp': Timestamp.fromDate(now.subtract(const Duration(minutes: 30))),
+          'timestamp': now.subtract(const Duration(minutes: 30)),
         },
         {
           'text': isBusiness ? 'Все было отлично!' : 'Рады были помочь!',
           'isMe': !isBusiness,
-          'timestamp': Timestamp.fromDate(now.subtract(const Duration(minutes: 25))),
+          'timestamp': now.subtract(const Duration(minutes: 25)),
         },
         {
           'text': isBusiness ? 'Буду рекомендовать ваши услуги' : 'Спасибо за отзыв!',
           'isMe': isBusiness,
-          'timestamp': Timestamp.fromDate(now.subtract(const Duration(minutes: 20))),
+          'timestamp': now.subtract(const Duration(minutes: 20)),
         },
       ];
     } else if (widget.chatId == 'sample_2') {
@@ -402,12 +418,12 @@ class _ChatScreenState extends State<ChatScreen> {
         {
           'text': isBusiness ? 'Можем ли мы назначить встречу?' : 'Конечно! Когда вам удобно?',
           'isMe': !isBusiness,
-          'timestamp': Timestamp.fromDate(now.subtract(const Duration(hours: 2))),
+          'timestamp': now.subtract(const Duration(hours: 2)),
         },
         {
           'text': isBusiness ? 'Завтра в 14:00 подойдет?' : 'Да, завтра в 14:00 отлично!',
           'isMe': isBusiness,
-          'timestamp': Timestamp.fromDate(now.subtract(const Duration(hours: 1, minutes: 50))),
+          'timestamp': now.subtract(const Duration(hours: 1, minutes: 50)),
         },
       ];
     } else if (widget.chatId == 'sample_3') {
@@ -415,12 +431,12 @@ class _ChatScreenState extends State<ChatScreen> {
         {
           'text': isBusiness ? 'Меня интересуют ваши услуги' : 'Мы будем рады помочь вам!',
           'isMe': !isBusiness,
-          'timestamp': Timestamp.fromDate(now.subtract(const Duration(days: 1))),
+          'timestamp': now.subtract(const Duration(days: 1)),
         },
         {
           'text': isBusiness ? 'Можете рассказать подробнее?' : 'Конечно! Какие услуги вас интересуют?',
           'isMe': isBusiness,
-          'timestamp': Timestamp.fromDate(now.subtract(const Duration(days: 1, hours: -1))),
+          'timestamp': now.subtract(const Duration(days: 1, hours: -1)),
         },
       ];
     } else if (widget.chatId == 'sample_4') {
@@ -428,7 +444,7 @@ class _ChatScreenState extends State<ChatScreen> {
         {
           'text': isBusiness ? 'Увидимся завтра!' : 'До встречи! Будем ждать вас.',
           'isMe': !isBusiness,
-          'timestamp': Timestamp.fromDate(now.subtract(const Duration(days: 2))),
+          'timestamp': now.subtract(const Duration(days: 2)),
         },
       ];
     } else if (widget.chatId == 'sample_5') {
@@ -436,12 +452,12 @@ class _ChatScreenState extends State<ChatScreen> {
         {
           'text': isBusiness ? 'Спасибо за консультацию' : 'Рады были помочь! Обращайтесь в любое время.',
           'isMe': !isBusiness,
-          'timestamp': Timestamp.fromDate(now.subtract(const Duration(days: 3))),
+          'timestamp': now.subtract(const Duration(days: 3)),
         },
         {
           'text': isBusiness ? 'Очень полезная информация' : 'Спасибо за обратную связь!',
           'isMe': isBusiness,
-          'timestamp': Timestamp.fromDate(now.subtract(const Duration(days: 3, hours: -1))),
+          'timestamp': now.subtract(const Duration(days: 3, hours: -1)),
         },
       ];
     }
@@ -451,29 +467,27 @@ class _ChatScreenState extends State<ChatScreen> {
       {
         'text': 'Hello!',
         'isMe': true,
-        'timestamp': Timestamp.fromDate(now.subtract(const Duration(minutes: 10))),
+        'timestamp': now.subtract(const Duration(minutes: 10)),
       },
       {
         'text': 'Hi there!',
         'isMe': false,
-        'timestamp': Timestamp.fromDate(now.subtract(const Duration(minutes: 5))),
+        'timestamp': now.subtract(const Duration(minutes: 5)),
       },
     ];
   }
 
-  Future<void> _translateMessages(List<QueryDocumentSnapshot> messages) async {
+  Future<void> _translateMessages(List<MessageModel> messages) async {
     final currentLocale = Localizations.localeOf(context);
     final targetLanguage = currentLocale.languageCode;
     
     // Detect source languages immediately (synchronous) and prepare translation tasks
     final List<Future<void>> translationTasks = [];
     
-    for (final messageDoc in messages) {
-      final messageId = messageDoc.id;
-      final message = messageDoc.data() as Map<String, dynamic>;
-      final originalText = message['text'] ?? '';
-      final senderId = message['senderId'] as String?;
-      final isMe = senderId == _currentUserId;
+    for (final msgObj in messages) {
+      final messageId = msgObj.id;
+      final originalText = msgObj.content ?? '';
+      final isMe = msgObj.senderId == _currentUserId;
       
       // Only translate received messages (not sent by current user)
       if (isMe) continue;
@@ -540,8 +554,8 @@ class _ChatScreenState extends State<ChatScreen> {
     String messageText, 
     bool isMe,
     String? messageStatus,
-    Timestamp? timestamp,
-    [Timestamp? readAt]
+    DateTime? timestamp,
+    [DateTime? readAt]
   ) {
     final l10n = AppLocalizations.of(context)!;
     
@@ -573,7 +587,7 @@ class _ChatScreenState extends State<ChatScreen> {
     // Format timestamp
     String timeText = '';
     if (timestamp != null) {
-      final dateTime = timestamp.toDate();
+      final dateTime = timestamp; // already DateTime
       final now = DateTime.now();
       final difference = now.difference(dateTime);
       
@@ -640,7 +654,7 @@ class _ChatScreenState extends State<ChatScreen> {
                           Padding(
                             padding: const EdgeInsets.only(top: 2),
                             child: Text(
-                              '${l10n.messageRead} at ${readAt.toDate().hour.toString().padLeft(2, '0')}:${readAt.toDate().minute.toString().padLeft(2, '0')}',
+                              '${l10n.messageRead} at ${readAt.hour.toString().padLeft(2, '0')}:${readAt.minute.toString().padLeft(2, '0')}',
                               style: TextStyle(
                                 fontSize: 11,
                                 color: Colors.grey[500],
@@ -1066,7 +1080,7 @@ class _ChatScreenState extends State<ChatScreen> {
           Expanded(
             child: widget.chatId.startsWith('sample_')
                 ? _buildSampleMessages()
-                : StreamBuilder<QuerySnapshot>(
+                : StreamBuilder<List<MessageModel>>(
                     stream: ChatService.getMessagesStream(widget.chatId),
                     builder: (context, snapshot) {
                       if (snapshot.connectionState == ConnectionState.waiting) {
@@ -1172,7 +1186,7 @@ class _ChatScreenState extends State<ChatScreen> {
                           return _MessageBubble(
                             text: displayText,
                             isMe: isMe,
-                            timestamp: msgObj.createdAt != null ? Timestamp.fromDate(msgObj.createdAt!) : null,
+                            timestamp: msgObj.createdAt,
                             isSameSender: isSameSender,
                             isLastInGroup: isLastInGroup,
                             avatarImage: isMe ? _currentUserImage : widget.otherImage,
@@ -1191,8 +1205,8 @@ class _ChatScreenState extends State<ChatScreen> {
                               displayText,
                               isMe,
                               messageStatus,
-                              msgObj.createdAt != null ? Timestamp.fromDate(msgObj.createdAt!) : null,
-                              msgObj.readAt != null ? Timestamp.fromDate(msgObj.readAt!) : null,
+                              msgObj.createdAt,
+                              msgObj.readAt,
                             ),
                             onSwipeReply: !isMe ? () => _replyToMessage(messageId, displayText) : null,
                           );
@@ -1327,7 +1341,7 @@ class _ChatScreenState extends State<ChatScreen> {
 class _MessageBubble extends StatelessWidget {
   final String text;
   final bool isMe;
-  final Timestamp? timestamp;
+  final DateTime? timestamp;
   final bool isSameSender;
   final bool isLastInGroup;
   final String? avatarImage;
@@ -1470,7 +1484,7 @@ class _MessageBubble extends StatelessWidget {
                             ),
                           ),
                         Text(
-                          _formatTime(timestamp!.toDate()),
+                          _formatTime(timestamp!),
                           style: TextStyle(
                             fontSize: 11,
                             color: isMe ? Colors.white70 : Colors.grey[600],

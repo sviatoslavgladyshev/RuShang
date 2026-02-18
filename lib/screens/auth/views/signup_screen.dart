@@ -4,7 +4,9 @@ import 'dart:io';
 import 'dart:async';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:hugeicons/hugeicons.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:url_launcher/url_launcher.dart';
 import 'package:shop/l10n/app_localizations.dart';
@@ -19,6 +21,7 @@ import 'package:shop/services/image_upload_service.dart';
 import 'package:shop/services/google_places_service.dart';
 import 'package:shop/screens/auth/views/components/custom_phone_input.dart';
 import 'package:shop/components/custom_country_picker.dart';
+import 'package:shop/components/shadcn_widgets.dart';
 import 'package:shop/utils/phone_formatter.dart';
 import 'package:shop/main.dart';
 import 'package:shop/models/category_model.dart';
@@ -70,6 +73,9 @@ class _SignUpScreenState extends State<SignUpScreen> {
   List<PlacePrediction> _addressPredictions = [];
   bool _isLoadingAddress = false;
   Timer? _addressDebounce;
+  
+  // Carousel page tracking for status bar
+  int _carouselPage = 0;
 
   // Helper function to encode email for use as Firestore document ID
   // This ensures special characters in emails don't cause issues
@@ -98,6 +104,8 @@ class _SignUpScreenState extends State<SignUpScreen> {
     // Initialize business phone country to China (default)
     _businessPhoneCountry = Country(name: 'China', code: 'CN', dialCode: '+86');
     _businessPhoneCountryCode = '+86';
+    // Initialize status bar for initial carousel image (page 0 is dark)
+    _updateStatusBarForCarousel(0);
   }
 
   @override
@@ -427,12 +435,15 @@ class _SignUpScreenState extends State<SignUpScreen> {
 
       // Register / authenticate the user via backend (no Firebase)
       if (_isEmailAuth && _email != null && _email!.isNotEmpty) {
+        // Extract last name from full name (take remaining words after first)
+        final lastName = _name?.split(' ').skip(1).join(' ') ?? '';
+        
         // Register with backend (email/password)
         final registered = await AuthService.registerWithEmail(
           email: _email!,
           password: password,
           firstName: firstName,
-          lastName: lastName,
+          lastName: lastName.isNotEmpty ? lastName : null,
           phone: _phone,
         );
         if (!registered) throw Exception('registration_failed');
@@ -866,20 +877,83 @@ class _SignUpScreenState extends State<SignUpScreen> {
     );
   }
 
+  void _updateStatusBarForCarousel(int pageIndex) {
+    // Shanghai skyline images: pages 0-2 are darker (night), pages 3-4 are brighter (day)
+    // Use light icons for dark images, dark icons for bright images
+    final isDarkImage = pageIndex <= 2;
+    SystemChrome.setSystemUIOverlayStyle(SystemUiOverlayStyle(
+      statusBarColor: Colors.transparent,
+      statusBarIconBrightness: isDarkImage ? Brightness.light : Brightness.dark,
+      statusBarBrightness: isDarkImage ? Brightness.dark : Brightness.light,
+    ));
+  }
+
+  // Standardized input decoration for all text fields
+  InputDecoration _standardizedInputDecoration({
+    required String hintText,
+    String? helperText,
+    Widget? prefixIcon,
+    Widget? suffixIcon,
+    Color? helperTextColor,
+  }) {
+    return InputDecoration(
+      hintText: hintText,
+      helperText: helperText,
+      helperMaxLines: 1,
+      helperStyle: helperTextColor != null
+          ? TextStyle(color: helperTextColor)
+          : null,
+      filled: true,
+      fillColor: Theme.of(context).brightness == Brightness.dark ? Colors.black : Colors.white,
+      enabledBorder: OutlineInputBorder(
+        borderRadius: BorderRadius.circular(12),
+        borderSide: const BorderSide(color: blackColor20, width: 1),
+      ),
+      focusedBorder: OutlineInputBorder(
+        borderRadius: BorderRadius.circular(12),
+        borderSide: const BorderSide(color: blackColor, width: 1),
+      ),
+      border: OutlineInputBorder(
+        borderRadius: BorderRadius.circular(12),
+        borderSide: const BorderSide(color: blackColor20, width: 1),
+      ),
+      contentPadding: const EdgeInsets.symmetric(horizontal: 12, vertical: 14),
+      prefixIcon: prefixIcon,
+      suffixIcon: suffixIcon,
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     final screenHeight = MediaQuery.of(context).size.height;
     final screenWidth = MediaQuery.of(context).size.width;
+    
+    // Determine status bar style based on carousel image
+    final isDarkImage = _carouselPage <= 2;
 
-    return Scaffold(
-      body: Column(
-        children: [
-          // Image carousel (ignores top safe area)
-          SizedBox(
-            height: screenHeight * 0.25,
-            child: const AuthImageCarousel(height: 0.25),
-          ),
+    return AnnotatedRegion<SystemUiOverlayStyle>(
+      value: SystemUiOverlayStyle(
+        statusBarColor: Colors.transparent,
+        statusBarIconBrightness: isDarkImage ? Brightness.light : Brightness.dark,
+        statusBarBrightness: isDarkImage ? Brightness.dark : Brightness.light,
+      ),
+      child: Scaffold(
+        body: Column(
+          children: [
+            // Image carousel (ignores top safe area)
+            SizedBox(
+              height: screenHeight * 0.25,
+              child: AuthImageCarousel(
+                height: 0.25,
+                onPageChanged: (pageIndex) {
+                  setState(() {
+                    _carouselPage = pageIndex;
+                  });
+                  _updateStatusBarForCarousel(pageIndex);
+                },
+              ),
+            ),
           Expanded(
             child: SafeArea(
               top: false,
@@ -925,19 +999,19 @@ class _SignUpScreenState extends State<SignUpScreen> {
                             borderRadius: BorderRadius.circular(defaultBorderRadious),
                             child: Container(
                               padding: const EdgeInsets.symmetric(
-                                horizontal: defaultPadding * 0.75,
-                                vertical: defaultPadding * 0.75,
+                                horizontal: defaultPadding * 0.5,
+                                vertical: defaultPadding * 0.5,
                               ),
                               decoration: BoxDecoration(
                                 border: Border.all(
                                   color: _accountType == 'individual'
-                                      ? primaryColor
+                                      ? blackColor
                                       : blackColor20,
-                                  width: _accountType == 'individual' ? 2 : 1.5,
+                                  width: 1,
                                 ),
-                                borderRadius: BorderRadius.circular(defaultBorderRadious),
+                                borderRadius: BorderRadius.circular(defaultBorderRadious * 1.5),
                                 color: _accountType == 'individual'
-                                    ? primaryColor.withOpacity(0.08)
+                                    ? blackColor
                                     : Colors.transparent,
                               ),
                               child: Row(
@@ -946,19 +1020,20 @@ class _SignUpScreenState extends State<SignUpScreen> {
                                   Icon(
                                     Icons.person_outline,
                                     color: _accountType == 'individual'
-                                        ? primaryColor
+                                        ? Colors.white
                                         : blackColor60,
-                                    size: 24,
+                                    size: 20,
                                   ),
-                                  const SizedBox(width: 10),
+                                  const SizedBox(width: 8),
                                 Text(
                                     l10n?.individual ?? "Individual",
                                     style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                                      fontSize: 14,
                                       fontWeight: _accountType == 'individual'
                                           ? FontWeight.w600
                                           : FontWeight.w500,
                                       color: _accountType == 'individual'
-                                          ? primaryColor
+                                          ? Colors.white
                                           : blackColor80,
                                     ),
                                   ),
@@ -981,19 +1056,19 @@ class _SignUpScreenState extends State<SignUpScreen> {
                             borderRadius: BorderRadius.circular(defaultBorderRadious),
                             child: Container(
                               padding: const EdgeInsets.symmetric(
-                                horizontal: defaultPadding * 0.75,
-                                vertical: defaultPadding * 0.75,
+                                horizontal: defaultPadding * 0.5,
+                                vertical: defaultPadding * 0.5,
                               ),
                               decoration: BoxDecoration(
                                 border: Border.all(
                                   color: _accountType == 'business'
-                                      ? primaryColor
+                                      ? blackColor
                                       : blackColor20,
-                                  width: _accountType == 'business' ? 2 : 1.5,
+                                  width: 1,
                                 ),
-                                borderRadius: BorderRadius.circular(defaultBorderRadious),
+                                borderRadius: BorderRadius.circular(defaultBorderRadious * 1.5),
                                 color: _accountType == 'business'
-                                    ? primaryColor.withOpacity(0.08)
+                                    ? blackColor
                                     : Colors.transparent,
                               ),
                               child: Row(
@@ -1002,19 +1077,20 @@ class _SignUpScreenState extends State<SignUpScreen> {
                                   Icon(
                                     Icons.business_outlined,
                                     color: _accountType == 'business'
-                                        ? primaryColor
+                                        ? Colors.white
                                         : blackColor60,
-                                    size: 24,
+                                    size: 20,
                                   ),
-                                  const SizedBox(width: 10),
+                                  const SizedBox(width: 8),
                                 Text(
                                     l10n?.business ?? "Business",
                                     style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                                      fontSize: 14,
                                       fontWeight: _accountType == 'business'
                                           ? FontWeight.w600
                                           : FontWeight.w500,
                                       color: _accountType == 'business'
-                                          ? primaryColor
+                                          ? Colors.white
                                           : blackColor80,
                                     ),
                                   ),
@@ -1039,20 +1115,11 @@ class _SignUpScreenState extends State<SignUpScreen> {
                                 const SizedBox(height: defaultPadding),
                                 SizedBox(
                                   width: double.infinity,
-                                  child: ElevatedButton(
+                                  child: ShadcnPrimaryButton(
+                                    color: blackColor,
                                     onPressed: _isSendingCode ? null : _handleStep1Next,
-                                    child: _isSendingCode
-                                        ? SizedBox(
-                                            height: 20,
-                                            width: 20,
-                                            child: CircularProgressIndicator(
-                                              strokeWidth: 2,
-                                              valueColor: AlwaysStoppedAnimation<Color>(
-                                                Theme.of(context).colorScheme.onPrimary,
-                                              ),
-                                            ),
-                                          )
-                                        : Text(l10n?.next ?? "Next"),
+                                    loading: _isSendingCode,
+                                    child: Text(l10n?.next ?? "Next"),
                                   ),
                                 ),
                               ],
@@ -1141,53 +1208,33 @@ class _SignUpScreenState extends State<SignUpScreen> {
                                           && value == _confirmPasswordController.text;
                                     });
                                   },
-                                  decoration: InputDecoration(
-                                    hintText: l10n?.password,
+                                  decoration: _standardizedInputDecoration(
+                                    hintText: l10n?.password ?? 'Password',
                                     helperText: l10n?.passwordHelperText,
-                                    helperMaxLines: 1,
-                                    enabledBorder: OutlineInputBorder(
-                                      borderRadius: BorderRadius.circular(defaultBorderRadious),
-                                      borderSide: BorderSide(
-                                        color: Theme.of(context).dividerColor.withOpacity(0.3),
-                                      ),
-                                    ),
-                                    focusedBorder: OutlineInputBorder(
-                                      borderRadius: BorderRadius.circular(defaultBorderRadious),
-                                      borderSide: BorderSide(
-                                        color: Theme.of(context).colorScheme.primary,
-                                      ),
-                                    ),
-                                    border: OutlineInputBorder(
-                                      borderRadius: BorderRadius.circular(defaultBorderRadious),
-                                      borderSide: BorderSide(
-                                        color: Theme.of(context).dividerColor.withOpacity(0.3),
-                                      ),
-                                    ),
                                     prefixIcon: Padding(
-                                      padding: const EdgeInsets.symmetric(vertical: defaultPadding * 0.75),
-                                      child: SvgPicture.asset(
-                                        "assets/icons/Lock.svg",
-                                        height: 24,
-                                        width: 24,
-                                        colorFilter: ColorFilter.mode(
-                                          Theme.of(context)
-                                              .textTheme
-                                              .bodyLarge!
-                                              .color!
-                                              .withOpacity(0.3),
-                                          BlendMode.srcIn,
-                                        ),
+                                      padding: const EdgeInsets.symmetric(vertical: 12, horizontal: 10),
+                                      child: HugeIcon(
+                                        icon: HugeIcons.strokeRoundedLock,
+                                        size: 20,
+                                        color: blackColor60,
                                       ),
                                     ),
-                                    suffixIcon: IconButton(
-                                      icon: Icon(
-                                        _obscurePassword ? Icons.visibility : Icons.visibility_off,
-                                      ),
-                                      onPressed: () {
+                                    suffixIcon: GestureDetector(
+                                      onTap: () {
                                         setState(() {
                                           _obscurePassword = !_obscurePassword;
                                         });
                                       },
+                                      child: Padding(
+                                        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 12),
+                                        child: Icon(
+                                          _obscurePassword
+                                              ? Icons.visibility_outlined
+                                              : Icons.visibility_off_outlined,
+                                          size: 18,
+                                          color: blackColor60,
+                                        ),
+                                      ),
                                     ),
                                   ),
                                 ),
@@ -1216,53 +1263,24 @@ class _SignUpScreenState extends State<SignUpScreen> {
                                           && value == _passwordController.text;
                                     });
                                   },
-                                  decoration: InputDecoration(
-                                    hintText: l10n?.confirmPasswordHint,
+                                  decoration: _standardizedInputDecoration(
+                                    hintText: l10n?.confirmPasswordHint ?? 'Confirm password',
                                     helperText: _confirmPasswordHasText
                                         ? (_passwordsMatch 
                                             ? (l10n?.passwordsMatch ?? 'Passwords match') 
                                             : (l10n?.passwordsDoNotMatch ?? 'Passwords do not match'))
                                         : null,
-                                    helperMaxLines: 1,
-                                    helperStyle: TextStyle(
-                                      color: _confirmPasswordHasText
-                                          ? (_passwordsMatch 
-                                              ? Colors.green 
-                                              : Theme.of(context).colorScheme.error)
-                                          : null,
-                                    ),
-                                    enabledBorder: OutlineInputBorder(
-                                      borderRadius: BorderRadius.circular(defaultBorderRadious),
-                                      borderSide: BorderSide(
-                                        color: Theme.of(context).dividerColor.withOpacity(0.3),
-                                      ),
-                                    ),
-                                    focusedBorder: OutlineInputBorder(
-                                      borderRadius: BorderRadius.circular(defaultBorderRadious),
-                                      borderSide: BorderSide(
-                                        color: Theme.of(context).colorScheme.primary,
-                                      ),
-                                    ),
-                                    border: OutlineInputBorder(
-                                      borderRadius: BorderRadius.circular(defaultBorderRadious),
-                                      borderSide: BorderSide(
-                                        color: Theme.of(context).dividerColor.withOpacity(0.3),
-                                      ),
-                                    ),
+                                    helperTextColor: _confirmPasswordHasText
+                                        ? (_passwordsMatch 
+                                            ? Colors.green 
+                                            : Theme.of(context).colorScheme.error)
+                                        : null,
                                     prefixIcon: Padding(
-                                      padding: const EdgeInsets.symmetric(vertical: defaultPadding * 0.75),
-                                      child: SvgPicture.asset(
-                                        "assets/icons/Lock.svg",
-                                        height: 24,
-                                        width: 24,
-                                        colorFilter: ColorFilter.mode(
-                                          Theme.of(context)
-                                              .textTheme
-                                              .bodyLarge!
-                                              .color!
-                                              .withOpacity(0.3),
-                                          BlendMode.srcIn,
-                                        ),
+                                      padding: const EdgeInsets.symmetric(vertical: 12, horizontal: 10),
+                                      child: HugeIcon(
+                                        icon: HugeIcons.strokeRoundedLock,
+                                        size: 20,
+                                        color: blackColor60,
                                       ),
                                     ),
                                     suffixIcon: Row(
@@ -1272,22 +1290,31 @@ class _SignUpScreenState extends State<SignUpScreen> {
                                           Padding(
                                             padding: const EdgeInsets.only(left: 8),
                                             child: Icon(
-                                              _passwordsMatch ? Icons.check_circle : Icons.error,
+                                              _passwordsMatch 
+                                                  ? Icons.check_circle_outline
+                                                  : Icons.error_outline,
+                                              size: 20,
                                               color: _passwordsMatch 
                                                   ? Colors.green 
                                                   : Theme.of(context).colorScheme.error,
-                                              size: 20,
                                             ),
                                           ),
-                                        IconButton(
-                                          icon: Icon(
-                                            _obscureConfirmPassword ? Icons.visibility : Icons.visibility_off,
-                                          ),
-                                          onPressed: () {
+                                        GestureDetector(
+                                          onTap: () {
                                             setState(() {
                                               _obscureConfirmPassword = !_obscureConfirmPassword;
                                             });
                                           },
+                                          child: Padding(
+                                            padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 12),
+                                            child: Icon(
+                                              _obscureConfirmPassword
+                                                  ? Icons.visibility_outlined
+                                                  : Icons.visibility_off_outlined,
+                                              size: 18,
+                                              color: blackColor60,
+                                            ),
+                                          ),
                                         ),
                                       ],
                                     ),
@@ -1352,7 +1379,8 @@ class _SignUpScreenState extends State<SignUpScreen> {
                                 const SizedBox(height: defaultPadding),
                                 SizedBox(
                                   width: double.infinity,
-                                  child: ElevatedButton(
+                                  child: ShadcnPrimaryButton(
+                                    color: blackColor,
                                     onPressed: _handleStep3Complete,
                                     child: Text(l10n?.continueButton ?? "Continue"),
                                   ),
@@ -1438,27 +1466,8 @@ class _SignUpScreenState extends State<SignUpScreen> {
                                         TextFormField(
                                           controller: _businessDescriptionController,
                                           maxLines: 4,
-                                          decoration: InputDecoration(
-                                            labelText: l10n?.descriptionLabel ?? 'Description',
+                                          decoration: _standardizedInputDecoration(
                                             hintText: l10n?.describeBusinessHint ?? 'Describe your business',
-                                            enabledBorder: OutlineInputBorder(
-                                              borderRadius: BorderRadius.circular(defaultBorderRadious),
-                                              borderSide: BorderSide(
-                                                color: Theme.of(context).dividerColor.withOpacity(0.3),
-                                              ),
-                                            ),
-                                            focusedBorder: OutlineInputBorder(
-                                              borderRadius: BorderRadius.circular(defaultBorderRadious),
-                                              borderSide: BorderSide(
-                                                color: Theme.of(context).colorScheme.primary,
-                                              ),
-                                            ),
-                                            border: OutlineInputBorder(
-                                              borderRadius: BorderRadius.circular(defaultBorderRadious),
-                                              borderSide: BorderSide(
-                                                color: Theme.of(context).dividerColor.withOpacity(0.3),
-                                              ),
-                                            ),
                                           ),
                                         ),
                                         const SizedBox(height: defaultPadding),
@@ -1469,28 +1478,16 @@ class _SignUpScreenState extends State<SignUpScreen> {
                                             TextFormField(
                                               controller: _businessAddressController,
                                               onChanged: _onAddressChanged,
-                                              decoration: InputDecoration(
-                                                labelText: l10n?.addressLabel ?? 'Address',
+                                              decoration: _standardizedInputDecoration(
                                                 hintText: l10n?.enterAddressHint ?? 'Enter business address',
-                                                enabledBorder: OutlineInputBorder(
-                                                  borderRadius: BorderRadius.circular(defaultBorderRadious),
-                                                  borderSide: BorderSide(
-                                                    color: Theme.of(context).dividerColor.withOpacity(0.3),
+                                                prefixIcon: Padding(
+                                                  padding: const EdgeInsets.symmetric(vertical: 12, horizontal: 10),
+                                                  child: Icon(
+                                                    Icons.location_on_outlined,
+                                                    size: 20,
+                                                    color: blackColor60,
                                                   ),
                                                 ),
-                                                focusedBorder: OutlineInputBorder(
-                                                  borderRadius: BorderRadius.circular(defaultBorderRadious),
-                                                  borderSide: BorderSide(
-                                                    color: Theme.of(context).colorScheme.primary,
-                                                  ),
-                                                ),
-                                                border: OutlineInputBorder(
-                                                  borderRadius: BorderRadius.circular(defaultBorderRadious),
-                                                  borderSide: BorderSide(
-                                                    color: Theme.of(context).dividerColor.withOpacity(0.3),
-                                                  ),
-                                                ),
-                                                prefixIcon: const Icon(Icons.location_on),
                                                 suffixIcon: _isLoadingAddress
                                                     ? const SizedBox(
                                                         width: 20,
@@ -1500,7 +1497,14 @@ class _SignUpScreenState extends State<SignUpScreen> {
                                                           child: CircularProgressIndicator(strokeWidth: 2),
                                                         ),
                                                       )
-                                                    : const Icon(Icons.search),
+                                                    : Padding(
+                                                        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 12),
+                                                        child: Icon(
+                                                          Icons.search_outlined,
+                                                          size: 18,
+                                                          color: blackColor60,
+                                                        ),
+                                                      ),
                                               ),
                                             ),
                                             if (_addressPredictions.isNotEmpty)
@@ -1576,28 +1580,16 @@ class _SignUpScreenState extends State<SignUpScreen> {
                                         TextFormField(
                                           controller: _businessWebsiteController,
                                           keyboardType: TextInputType.url,
-                                          decoration: InputDecoration(
-                                            labelText: l10n?.websiteLabel ?? 'Website',
+                                          decoration: _standardizedInputDecoration(
                                             hintText: 'https://example.com',
-                                            enabledBorder: OutlineInputBorder(
-                                              borderRadius: BorderRadius.circular(defaultBorderRadious),
-                                              borderSide: BorderSide(
-                                                color: Theme.of(context).dividerColor.withOpacity(0.3),
+                                            prefixIcon: Padding(
+                                              padding: const EdgeInsets.symmetric(vertical: 12, horizontal: 10),
+                                              child: HugeIcon(
+                                                icon: HugeIcons.strokeRoundedGlobe,
+                                                size: 20,
+                                                color: blackColor60,
                                               ),
                                             ),
-                                            focusedBorder: OutlineInputBorder(
-                                              borderRadius: BorderRadius.circular(defaultBorderRadious),
-                                              borderSide: BorderSide(
-                                                color: Theme.of(context).colorScheme.primary,
-                                              ),
-                                            ),
-                                            border: OutlineInputBorder(
-                                              borderRadius: BorderRadius.circular(defaultBorderRadious),
-                                              borderSide: BorderSide(
-                                                color: Theme.of(context).dividerColor.withOpacity(0.3),
-                                              ),
-                                            ),
-                                            prefixIcon: const Icon(Icons.language),
                                           ),
                                         ),
                                         const SizedBox(height: defaultPadding),
@@ -1646,7 +1638,8 @@ class _SignUpScreenState extends State<SignUpScreen> {
                                         const SizedBox(height: defaultPadding * 2),
                                         SizedBox(
                                           width: double.infinity,
-                                          child: ElevatedButton(
+                                          child: ShadcnPrimaryButton(
+                                            color: blackColor,
                                             onPressed: _handleStep4Complete,
                                             child: Text(l10n?.completeRegistration ?? "Complete Registration"),
                                           ),
@@ -1668,10 +1661,19 @@ class _SignUpScreenState extends State<SignUpScreen> {
                                       style: Theme.of(context).textTheme.bodySmall,
                                     ),
                       TextButton(
+                        style: TextButton.styleFrom(
+                          foregroundColor: blackColor,
+                        ),
                         onPressed: () {
                           Navigator.pushNamed(context, logInScreenRoute);
                         },
-                                      child: Text(l10n?.login ?? "Log in"),
+                                      child: Text(
+                                        l10n?.login ?? "Log in",
+                                        style: const TextStyle(
+                                          color: blackColor,
+                                          fontWeight: FontWeight.w600,
+                                        ),
+                                      ),
                                     )
                                   ],
                                 ),
@@ -1684,6 +1686,7 @@ class _SignUpScreenState extends State<SignUpScreen> {
                   ),
                 ],
               ),
-    );
+        ),
+      );
   }
 }

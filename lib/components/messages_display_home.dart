@@ -38,31 +38,10 @@ class _MessagesDisplayHomeState extends State<MessagesDisplayHome> {
     _lastLocale = currentLocale;
   }
 
-  Stream<QuerySnapshot> _getChatsStream() {
-    if (_currentUserId == null) {
-      return const Stream.empty();
-    }
-
+  Stream<List<ChatModel>> _getChatsStream() {
+    if (_currentUserId == null) return const Stream.empty();
     final isBusiness = AccountTypeManager.isBusiness();
-    if (isBusiness) {
-      // Business user - get chats where they are the business owner
-      return _firestore
-          .collection('chats')
-          .where('businessOwnerId', isEqualTo: _currentUserId)
-          .where('isActive', isEqualTo: true)
-          .orderBy('lastMessageAt', descending: true)
-          .limit(5)
-          .snapshots();
-    } else {
-      // Individual user - get chats where they are the user
-      return _firestore
-          .collection('chats')
-          .where('userId', isEqualTo: _currentUserId)
-          .where('isActive', isEqualTo: true)
-          .orderBy('lastMessageAt', descending: true)
-          .limit(5)
-          .snapshots();
-    }
+    return ChatService.getChatsStream(type: isBusiness ? 'business' : 'user');
   }
 
   String _formatTime(DateTime dateTime) {
@@ -172,11 +151,15 @@ class _MessagesDisplayHomeState extends State<MessagesDisplayHome> {
                 // Translate message
                 final String lastMessage = _translatedMessages[chatKey] ?? originalMessage;
                 final String? sourceLang = _messageSourceLang[chatKey];
-                final Timestamp? lastMessageAt = chat['lastMessageAt'] is Timestamp
-                    ? chat['lastMessageAt'] as Timestamp
-                    : chat['lastMessageAt'] != null
-                        ? Timestamp.fromDate(DateTime.parse(chat['lastMessageAt']))
-                        : null;
+                final dynamic _lastMessageRaw = chat['lastMessageAt'];
+                DateTime? lastMessageAt;
+                if (_lastMessageRaw is DateTime) {
+                  lastMessageAt = _lastMessageRaw;
+                } else if (_lastMessageRaw is String) {
+                  try { lastMessageAt = DateTime.parse(_lastMessageRaw); } catch (_) { lastMessageAt = null; }
+                } else if (_lastMessageRaw is int) {
+                  lastMessageAt = DateTime.fromMillisecondsSinceEpoch(_lastMessageRaw);
+                }
                 final int unreadCount = isBusiness
                     ? (chat['unreadByBusiness'] ?? 0)
                     : (chat['unreadByUser'] ?? 0);
@@ -258,7 +241,7 @@ class _MessagesDisplayHomeState extends State<MessagesDisplayHome> {
                                   ),
                                   if (lastMessageAt != null)
                                     Text(
-                                      _formatTime(lastMessageAt.toDate()),
+                                      _formatTime(lastMessageAt),
                                       style: Theme.of(context).textTheme.bodySmall?.copyWith(
                                             fontSize: 11,
                                             color: Theme.of(context).textTheme.bodySmall?.color?.withOpacity(0.7),
@@ -419,12 +402,12 @@ class _MessagesDisplayHomeState extends State<MessagesDisplayHome> {
   bool _areChatsEqual(List<dynamic> chats1, List<dynamic> chats2) {
     if (chats1.length != chats2.length) return false;
     for (int i = 0; i < chats1.length; i++) {
-      final id1 = chats1[i] is DocumentSnapshot
-          ? (chats1[i] as DocumentSnapshot).id
-          : (chats1[i] as Map<String, dynamic>)['id'] as String?;
-      final id2 = chats2[i] is DocumentSnapshot
-          ? (chats2[i] as DocumentSnapshot).id
-          : (chats2[i] as Map<String, dynamic>)['id'] as String?;
+      final id1 = chats1[i] is Map<String, dynamic>
+          ? (chats1[i] as Map<String, dynamic>)['id'] as String?
+          : (chats1[i] is ChatModel ? (chats1[i] as ChatModel).id : null);
+      final id2 = chats2[i] is Map<String, dynamic>
+          ? (chats2[i] as Map<String, dynamic>)['id'] as String?
+          : (chats2[i] is ChatModel ? (chats2[i] as ChatModel).id : null);
       if (id1 != id2) return false;
     }
     return true;
@@ -439,7 +422,7 @@ class _MessagesDisplayHomeState extends State<MessagesDisplayHome> {
     required String otherId,
     required String lastMessage,
     required String translatedMessage,
-    required Timestamp? lastMessageAt,
+    required DateTime? lastMessageAt,
     required int unreadCount,
     required String? sourceLang,
   }) {

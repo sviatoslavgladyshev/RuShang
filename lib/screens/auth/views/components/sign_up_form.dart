@@ -1,9 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:flutter_svg/flutter_svg.dart';
+import 'package:hugeicons/hugeicons.dart';
 import 'package:shop/components/custom_country_picker.dart';
 import 'package:shop/l10n/app_localizations.dart';
-import 'package:shop/screens/auth/views/components/custom_phone_input.dart';
 import 'package:shop/utils/phone_formatter.dart';
 
 import '../../../../constants.dart';
@@ -40,6 +39,7 @@ class _SignUpFormState extends State<SignUpForm> {
   final TextEditingController _contactController = TextEditingController();
   final FocusNode _contactFocusNode = FocusNode();
   final GlobalKey _contactFieldKey = GlobalKey();
+  static const double _iconSize = 20;
 
   String? get name => _nameController.text.trim();
   String get contactValue => _contactController.text.trim();
@@ -171,6 +171,35 @@ class _SignUpFormState extends State<SignUpForm> {
     );
   }
 
+  InputDecoration _shadInputDecoration({
+    required String hintText,
+    required Widget prefixIcon,
+  }) {
+    return InputDecoration(
+      hintText: hintText,
+      hintStyle: Theme.of(context).textTheme.bodyLarge?.copyWith(
+        color: blackColor60,
+        fontSize: 16,
+      ),
+      filled: true,
+      fillColor: Theme.of(context).brightness == Brightness.dark ? Colors.black : Colors.white,
+      enabledBorder: OutlineInputBorder(
+        borderRadius: BorderRadius.circular(12),
+        borderSide: const BorderSide(color: blackColor20, width: 1),
+      ),
+      focusedBorder: OutlineInputBorder(
+        borderRadius: BorderRadius.circular(12),
+        borderSide: const BorderSide(color: blackColor, width: 1),
+      ),
+      border: OutlineInputBorder(
+        borderRadius: BorderRadius.circular(12),
+        borderSide: const BorderSide(color: blackColor20, width: 1),
+      ),
+      contentPadding: const EdgeInsets.symmetric(horizontal: 12, vertical: 14),
+      prefixIcon: prefixIcon,
+    );
+  }
+
   @override
   void dispose() {
     _nameController.dispose();
@@ -191,6 +220,10 @@ class _SignUpFormState extends State<SignUpForm> {
           // Name field based on account type
           TextFormField(
             controller: _nameController,
+            style: Theme.of(context).textTheme.bodyLarge?.copyWith(
+              fontSize: 16,
+              fontWeight: FontWeight.w400,
+            ),
             onChanged: (_) => _notifyDataChanged(),
             validator: (value) {
               if (value == null || value.isEmpty) {
@@ -200,56 +233,21 @@ class _SignUpFormState extends State<SignUpForm> {
             },
             textInputAction: TextInputAction.next,
             keyboardType: TextInputType.name,
-            decoration: InputDecoration(
+            decoration: _shadInputDecoration(
               hintText: widget.accountType == null
-                  ? l10n?.enterFullName
+                  ? (l10n?.enterFullName ?? 'Enter full name')
                   : widget.accountType == 'individual'
-                      ? l10n?.enterFirstName
-                      : l10n?.enterBusinessName,
-              enabledBorder: OutlineInputBorder(
-                borderRadius: BorderRadius.circular(defaultBorderRadious),
-                borderSide: BorderSide(
-                  color: Theme.of(context).dividerColor.withOpacity(0.3),
-                ),
-              ),
-              focusedBorder: OutlineInputBorder(
-                borderRadius: BorderRadius.circular(defaultBorderRadious),
-                borderSide: BorderSide(
-                  color: Theme.of(context).colorScheme.primary,
-                ),
-              ),
-              border: OutlineInputBorder(
-                borderRadius: BorderRadius.circular(defaultBorderRadious),
-                borderSide: BorderSide(
-                  color: Theme.of(context).dividerColor.withOpacity(0.3),
-                ),
-              ),
+                      ? (l10n?.enterFirstName ?? 'Enter first name')
+                      : (l10n?.enterBusinessName ?? 'Enter business name'),
               prefixIcon: Padding(
-                padding:
-                    const EdgeInsets.symmetric(vertical: defaultPadding * 0.75),
-                child: widget.accountType == 'business'
-                    ? Icon(
-                        Icons.business_outlined,
-                        size: 24,
-                        color: Theme.of(context)
-                            .textTheme
-                            .bodyLarge!
-                            .color!
-                            .withOpacity(0.3),
-                      )
-                    : SvgPicture.asset(
-                        "assets/icons/Profile.svg",
-                        height: 24,
-                        width: 24,
-                        colorFilter: ColorFilter.mode(
-                          Theme.of(context)
-                              .textTheme
-                              .bodyLarge!
-                              .color!
-                              .withOpacity(0.3),
-                          BlendMode.srcIn,
-                        ),
-                      ),
+                padding: const EdgeInsets.symmetric(vertical: 12, horizontal: 10),
+                child: HugeIcon(
+                  icon: widget.accountType == 'business'
+                      ? HugeIcons.strokeRoundedBriefcase01
+                      : HugeIcons.strokeRoundedUserCircle,
+                  size: _iconSize,
+                  color: blackColor60,
+                ),
               ),
             ),
           ),
@@ -292,6 +290,10 @@ class _SignUpFormState extends State<SignUpForm> {
                   key: _contactFieldKey,
                   controller: _contactController,
                   focusNode: _contactFocusNode,
+                  style: Theme.of(context).textTheme.bodyLarge?.copyWith(
+                    fontSize: 16,
+                    fontWeight: FontWeight.w400,
+                  ),
                   inputFormatters: _isEmailAuth() ? null : [
                     FilteringTextInputFormatter.digitsOnly,
                   ],
@@ -333,42 +335,16 @@ class _SignUpFormState extends State<SignUpForm> {
                   },
                   textInputAction: TextInputAction.next,
                   keyboardType: _isEmailAuth() ? TextInputType.emailAddress : TextInputType.phone,
-                  decoration: InputDecoration(
-                    hintText: _isEmailAuth() 
+                  decoration: _shadInputDecoration(
+                    hintText: _isEmailAuth()
                         ? (l10n?.emailOrPhone ?? 'Email or Phone')
                         : (l10n?.enterPhoneNumber ?? 'Phone number'),
-                    enabledBorder: OutlineInputBorder(
-                      borderRadius: BorderRadius.circular(defaultBorderRadious),
-                      borderSide: BorderSide(
-                        color: Theme.of(context).dividerColor.withOpacity(0.3),
-                      ),
-                    ),
-                    focusedBorder: OutlineInputBorder(
-                      borderRadius: BorderRadius.circular(defaultBorderRadious),
-                      borderSide: BorderSide(
-                        color: Theme.of(context).colorScheme.primary,
-                      ),
-                    ),
-                    border: OutlineInputBorder(
-                      borderRadius: BorderRadius.circular(defaultBorderRadious),
-                      borderSide: BorderSide(
-                        color: Theme.of(context).dividerColor.withOpacity(0.3),
-                      ),
-                    ),
                     prefixIcon: Padding(
-                      padding: const EdgeInsets.symmetric(vertical: defaultPadding * 0.75),
-                      child: SvgPicture.asset(
-                        _isEmailAuth() ? "assets/icons/Message.svg" : "assets/icons/Call.svg",
-                        height: 24,
-                        width: 24,
-                        colorFilter: ColorFilter.mode(
-                          Theme.of(context)
-                              .textTheme
-                              .bodyLarge!
-                              .color!
-                              .withOpacity(0.3),
-                          BlendMode.srcIn,
-                        ),
+                      padding: const EdgeInsets.symmetric(vertical: 12, horizontal: 10),
+                      child: Icon(
+                        _isEmailAuth() ? Icons.email_outlined : Icons.phone_outlined,
+                        size: _iconSize,
+                        color: blackColor60,
                       ),
                     ),
                   ),

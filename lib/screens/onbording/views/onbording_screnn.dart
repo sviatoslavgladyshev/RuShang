@@ -7,6 +7,7 @@ import 'package:shop/main.dart';
 import 'package:shop/l10n/app_localizations.dart';
 import 'package:shop/core/colors.dart';
 import 'package:shop/models/onbord_model.dart';
+import 'package:shop/components/shadcn_widgets.dart';
 import 'components/onbording_content.dart';
 
 class OnBordingScreen extends StatefulWidget {
@@ -207,18 +208,22 @@ class _OnBordingScreenState extends State<OnBordingScreen> {
                     ),
                     tooltip: AppLocalizations.of(context)!.language,
                   ),
-                  TextButton(
-                    onPressed: () {
+                  GestureDetector(
+                    onTap: () {
                       Future.microtask(() {
                         if (mounted) {
                           Navigator.pushNamed(context, signUpScreenRoute);
                         }
                       });
                     },
-                    child: Text(
-                      AppLocalizations.of(context)!.skip,
-                      style: TextStyle(
-                        color: Theme.of(context).textTheme.bodyLarge!.color,
+                    child: Padding(
+                      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 8),
+                      child: Text(
+                        AppLocalizations.of(context)!.skip,
+                        style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                          color: blackColor,
+                          fontWeight: FontWeight.w600,
+                        ),
                       ),
                     ),
                   ),
@@ -255,32 +260,35 @@ class _OnBordingScreenState extends State<OnBordingScreen> {
                     ),
                   ),
                   const Spacer(),
-                  SizedBox(
-                    height: 60,
-                    width: 60,
-                    child: ElevatedButton(
-                      onPressed: () {
-                        final onbordData = _getOnbordData(context);
-                        if (_pageIndex < onbordData.length - 1) {
-                          setState(() {
-                            _pageIndex++;
-                          });
-                        } else {
-                          Future.microtask(() {
-                            if (mounted) {
-                              Navigator.pushNamed(context, signUpScreenRoute);
-                            }
-                          });
-                        }
-                      },
-                      style: ElevatedButton.styleFrom(
-                        shape: const CircleBorder(),
+                  GestureDetector(
+                    onTap: () {
+                      final onbordData = _getOnbordData(context);
+                      if (_pageIndex < onbordData.length - 1) {
+                        setState(() {
+                          _pageIndex++;
+                        });
+                      } else {
+                        Future.microtask(() {
+                          if (mounted) {
+                            Navigator.pushNamed(context, signUpScreenRoute);
+                          }
+                        });
+                      }
+                    },
+                    child: Container(
+                      height: 44,
+                      width: 44,
+                      decoration: const BoxDecoration(
+                        color: blackColor,
+                        shape: BoxShape.circle,
                       ),
-                      child: SvgPicture.asset(
-                        "assets/icons/Arrow - Right.svg",
-                        colorFilter: ColorFilter.mode(
-                          whiteColor,
-                          BlendMode.srcIn,
+                      alignment: Alignment.center,
+                      child: SizedBox(
+                        width: 16,
+                        height: 16,
+                        child: SvgPicture.asset(
+                          "assets/icons/Arrow - Right.svg",
+                          colorFilter: const ColorFilter.mode(whiteColor, BlendMode.srcIn),
                         ),
                       ),
                     ),
@@ -372,11 +380,11 @@ class _LanguageOption extends StatelessWidget {
           padding: EdgeInsets.all(defaultPadding),
           decoration: BoxDecoration(
             border: Border.all(
-              color: isSelected ? primaryColor : blackColor20,
-              width: isSelected ? 2 : 1.5,
+              color: isSelected ? blackColor : blackColor20,
+              width: isSelected ? 2.5 : 1,
             ),
             borderRadius: BorderRadius.circular(defaultBorderRadious),
-            color: isSelected ? primaryColor.withOpacity(0.08) : Colors.transparent,
+            color: Colors.transparent,
           ),
           child: Row(
             children: [
@@ -391,7 +399,7 @@ class _LanguageOption extends StatelessWidget {
                       style: Theme.of(context).textTheme.bodyLarge?.copyWith(
                             fontWeight:
                                 isSelected ? FontWeight.w600 : FontWeight.w500,
-                        color: isSelected ? primaryColor : null,
+                        color: isSelected ? blackColor : null,
                       ),
                     ),
                     SizedBox(height: 2),
@@ -407,7 +415,7 @@ class _LanguageOption extends StatelessWidget {
               if (isSelected)
                 Icon(
                   Icons.check_circle,
-                  color: primaryColor,
+                  color: blackColor,
                   size: 24,
                 ),
             ],

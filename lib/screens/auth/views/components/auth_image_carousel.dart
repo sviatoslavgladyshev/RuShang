@@ -2,10 +2,12 @@ import 'package:flutter/material.dart';
 
 class AuthImageCarousel extends StatefulWidget {
   final double height;
+  final ValueChanged<int>? onPageChanged;
 
   const AuthImageCarousel({
     super.key,
     this.height = 0.4,
+    this.onPageChanged,
   });
 
   @override
@@ -26,6 +28,10 @@ class _AuthImageCarouselState extends State<AuthImageCarousel> {
   @override
   void initState() {
     super.initState();
+    // Notify initial page
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      widget.onPageChanged?.call(_currentPage);
+    });
     // Auto-scroll carousel
     _startAutoScroll();
   }
@@ -36,6 +42,7 @@ class _AuthImageCarouselState extends State<AuthImageCarousel> {
         setState(() {
           _currentPage = (_currentPage + 1) % _images.length;
         });
+        widget.onPageChanged?.call(_currentPage);
         _startAutoScroll();
       }
     });

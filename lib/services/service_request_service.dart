@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'package:shop/services/api_service.dart';
 import 'package:intl/intl.dart';
+import 'package:cloud_firestore/cloud_firestore.dart';
 
 /// Status of a service request
 enum ServiceRequestStatus {

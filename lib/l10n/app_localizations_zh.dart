@@ -726,6 +726,9 @@ class AppLocalizationsZh extends AppLocalizations {
   String get enterEmailForRecovery => '请输入您的电子邮件以恢复密码';
 
   @override
+  String get passwordResetEmailSent => '密码重置链接已发送到您的电子邮件。';
+
+  @override
   String get send => '发送';
 
   @override

@@ -1,7 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:flutter_svg/flutter_svg.dart';
+import 'package:hugeicons/hugeicons.dart';
 import 'package:shop/components/custom_country_picker.dart';
+import 'package:shop/components/shadcn_widgets.dart';
 import 'package:shop/l10n/app_localizations.dart';
 import 'package:shop/utils/phone_formatter.dart';
 import 'package:shop/route/route_constants.dart';
@@ -31,6 +32,7 @@ class _LogInFormState extends State<LogInForm> {
   final GlobalKey _contactFieldKey = GlobalKey();
   bool _obscurePassword = true;
   bool _rememberMe = false;
+  static const double _iconSize = 20;
 
   String get contactValue => _contactController.text.trim();
   
@@ -67,6 +69,33 @@ class _LogInFormState extends State<LogInForm> {
     if (digitsOnly.length >= 7) return false;
     // Default to email if ambiguous
     return true;
+  }
+
+  InputDecoration _shadInputDecoration({
+    required String hintText,
+    required Widget prefixIcon,
+    Widget? suffixIcon,
+  }) {
+    return InputDecoration(
+      hintText: hintText,
+      filled: true,
+      fillColor: Theme.of(context).brightness == Brightness.dark ? Colors.black : Colors.white,
+      enabledBorder: OutlineInputBorder(
+        borderRadius: BorderRadius.circular(12),
+        borderSide: const BorderSide(color: blackColor20, width: 1),
+      ),
+      focusedBorder: OutlineInputBorder(
+        borderRadius: BorderRadius.circular(12),
+        borderSide: const BorderSide(color: blackColor, width: 1),
+      ),
+      border: OutlineInputBorder(
+        borderRadius: BorderRadius.circular(12),
+        borderSide: const BorderSide(color: blackColor20, width: 1),
+      ),
+      contentPadding: const EdgeInsets.symmetric(horizontal: 12, vertical: 14),
+      prefixIcon: prefixIcon,
+      suffixIcon: suffixIcon,
+    );
   }
 
   void _detectInputType(String value) {
@@ -247,42 +276,16 @@ class _LogInFormState extends State<LogInForm> {
                   },
                   textInputAction: TextInputAction.next,
                   keyboardType: _isEmailAuth() ? TextInputType.emailAddress : TextInputType.phone,
-                  decoration: InputDecoration(
-                    hintText: _isEmailAuth() 
+                  decoration: _shadInputDecoration(
+                    hintText: _isEmailAuth()
                         ? (l10n?.emailOrPhone ?? 'Email or Phone')
                         : (l10n?.enterPhoneNumber ?? 'Phone number'),
-                    enabledBorder: OutlineInputBorder(
-                      borderRadius: BorderRadius.circular(defaultBorderRadious),
-                      borderSide: BorderSide(
-                        color: Theme.of(context).dividerColor.withOpacity(0.3),
-                      ),
-                    ),
-                    focusedBorder: OutlineInputBorder(
-                      borderRadius: BorderRadius.circular(defaultBorderRadious),
-                      borderSide: BorderSide(
-                        color: Theme.of(context).colorScheme.primary,
-                      ),
-                    ),
-                    border: OutlineInputBorder(
-                      borderRadius: BorderRadius.circular(defaultBorderRadious),
-                      borderSide: BorderSide(
-                        color: Theme.of(context).dividerColor.withOpacity(0.3),
-                      ),
-                    ),
                     prefixIcon: Padding(
-                      padding: const EdgeInsets.symmetric(vertical: defaultPadding * 0.75),
-                      child: SvgPicture.asset(
-                        _isEmailAuth() ? "assets/icons/Message.svg" : "assets/icons/Call.svg",
-                        height: 24,
-                        width: 24,
-                        colorFilter: ColorFilter.mode(
-                          Theme.of(context)
-                              .textTheme
-                              .bodyLarge!
-                              .color!
-                              .withOpacity(0.3),
-                          BlendMode.srcIn,
-                        ),
+                      padding: const EdgeInsets.symmetric(vertical: 12, horizontal: 10),
+                      child: Icon(
+                        _isEmailAuth() ? Icons.email_outlined : Icons.phone_outlined,
+                        size: _iconSize,
+                        color: blackColor60,
                       ),
                     ),
                   ),
@@ -305,83 +308,73 @@ class _LogInFormState extends State<LogInForm> {
                 isEmail: _isEmailAuth(),
               );
             },
-            decoration: InputDecoration(
-              hintText: l10n?.password,
-              enabledBorder: OutlineInputBorder(
-                borderRadius: BorderRadius.circular(defaultBorderRadious),
-                borderSide: BorderSide(
-                  color: Theme.of(context).dividerColor.withOpacity(0.3),
-                ),
-              ),
-              focusedBorder: OutlineInputBorder(
-                borderRadius: BorderRadius.circular(defaultBorderRadious),
-                borderSide: BorderSide(
-                  color: Theme.of(context).colorScheme.primary,
-                ),
-              ),
-              border: OutlineInputBorder(
-                borderRadius: BorderRadius.circular(defaultBorderRadious),
-                borderSide: BorderSide(
-                  color: Theme.of(context).dividerColor.withOpacity(0.3),
-                ),
-              ),
+            decoration: _shadInputDecoration(
+              hintText: l10n?.password ?? 'Password',
               prefixIcon: Padding(
-                padding:
-                    const EdgeInsets.symmetric(vertical: defaultPadding * 0.75),
-                child: SvgPicture.asset(
-                  "assets/icons/Lock.svg",
-                  height: 24,
-                  width: 24,
-                  colorFilter: ColorFilter.mode(
-                      Theme.of(context)
-                          .textTheme
-                          .bodyLarge!
-                          .color!
-                          .withOpacity(0.3),
-                      BlendMode.srcIn),
+                padding: const EdgeInsets.symmetric(vertical: 12, horizontal: 10),
+                child: Icon(
+                  Icons.lock_outline,
+                  size: _iconSize,
+                  color: blackColor60,
                 ),
               ),
-              suffixIcon: IconButton(
-                icon: Icon(
-                  _obscurePassword ? Icons.visibility : Icons.visibility_off,
-                ),
-                onPressed: () {
+              suffixIcon: GestureDetector(
+                onTap: () {
                   setState(() {
                     _obscurePassword = !_obscurePassword;
                   });
                 },
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 12),
+                  child: Icon(
+                    _obscurePassword
+                        ? Icons.visibility_outlined
+                        : Icons.visibility_off_outlined,
+                    size: 18,
+                    color: blackColor60,
+                  ),
+                ),
               ),
             ),
           ),
-          const SizedBox(height: defaultPadding / 2),
+          const SizedBox(height: 8),
           // Remember me and Forgot password row
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            mainAxisSize: MainAxisSize.max,
             children: [
-              Row(
-                children: [
-                  Checkbox(
+              Flexible(
+                child: Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                  ShadCheckbox(
                     value: _rememberMe,
                     onChanged: (value) {
                       setState(() {
                         _rememberMe = value ?? false;
                       });
                     },
-                    materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
                   ),
                   Text(
                     l10n?.rememberMe ?? 'Remember me',
                     style: Theme.of(context).textTheme.bodySmall,
                   ),
-                ],
+                  ],
+                ),
               ),
-              TextButton(
-                onPressed: () {
+              GestureDetector(
+                onTap: () {
                   Navigator.pushNamed(context, passwordRecoveryScreenRoute);
                 },
-                child: Text(
-                  l10n?.forgotPassword ?? 'Forgot password?',
-                  style: Theme.of(context).textTheme.bodySmall,
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+                  child: Text(
+                    l10n?.forgotPassword ?? 'Forgot password?',
+                    style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                          color: blackColor,
+                          fontWeight: FontWeight.w600,
+                        ),
+                  ),
                 ),
               ),
             ],

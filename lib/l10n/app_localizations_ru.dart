@@ -749,6 +749,10 @@ class AppLocalizationsRu extends AppLocalizations {
       'Введите ваш email для восстановления пароля';
 
   @override
+  String get passwordResetEmailSent =>
+      'Ссылка для сброса пароля была отправлена на ваш email.';
+
+  @override
   String get send => 'Отправить';
 
   @override

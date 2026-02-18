@@ -4,6 +4,8 @@ import 'package:shop/route/route_constants.dart';
 import 'package:shop/l10n/app_localizations.dart';
 import 'package:shop/utils/phone_formatter.dart';
 import 'package:shop/services/auth_service.dart';
+import 'package:shop/components/shadcn_widgets.dart';
+import 'package:shop/components/app_toast.dart';
 
 import 'components/login_form.dart';
 import 'components/auth_image_carousel.dart';
@@ -73,7 +75,7 @@ class _LoginScreenState extends State<LoginScreen> {
           // Push a simple verification screen using existing VerificationScreenContent
           Navigator.of(context).push(MaterialPageRoute(builder: (ctx) {
             return Scaffold(
-              appBar: AppBar(title: Text(AppLocalizations.of(context)!.verifyPhone ?? 'Verify phone')),
+              appBar: AppBar(title: Text('Verify phone')),
               body: Padding(
                 padding: const EdgeInsets.all(16.0),
                 child: VerificationScreenContent(
@@ -96,11 +98,10 @@ class _LoginScreenState extends State<LoginScreen> {
           }));
         } catch (e) {
           if (mounted) {
-            ScaffoldMessenger.of(context).showSnackBar(
-              SnackBar(
-                content: Text(AppLocalizations.of(context)!.unexpectedError ?? 'An unexpected error occurred. Please try again.'),
-                backgroundColor: Theme.of(context).colorScheme.error,
-              ),
+            AppToast.show(
+              context,
+              message: AppLocalizations.of(context)!.unexpectedError ?? 'An unexpected error occurred. Please try again.',
+              backgroundColor: Theme.of(context).colorScheme.error,
             );
           }
         }
@@ -140,21 +141,19 @@ class _LoginScreenState extends State<LoginScreen> {
       }
 
       if (mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(
-            content: Text(errorMessage),
-            backgroundColor: Theme.of(context).colorScheme.error,
-          ),
+        AppToast.show(
+          context,
+          message: errorMessage,
+          backgroundColor: Theme.of(context).colorScheme.error,
         );
       }
     } catch (e) {
       print('❌ Unexpected sign in error: $e');
       if (mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(
-            content: Text(AppLocalizations.of(context)!.unexpectedError ?? 'An unexpected error occurred. Please try again.'),
-            backgroundColor: Theme.of(context).colorScheme.error,
-          ),
+        AppToast.show(
+          context,
+          message: AppLocalizations.of(context)!.unexpectedError ?? 'An unexpected error occurred. Please try again.',
+          backgroundColor: Theme.of(context).colorScheme.error,
         );
       }
     } finally {
@@ -196,23 +195,14 @@ class _LoginScreenState extends State<LoginScreen> {
                       formKey: _formKey,
                       onDataChanged: _onFormDataChanged,
                     ),
-                    const SizedBox(height: defaultPadding * 1.5),
+                    const SizedBox(height: 12),
                     SizedBox(
                       width: double.infinity,
-                      child: ElevatedButton(
+                      child: ShadcnPrimaryButton(
+                        color: blackColor,
                         onPressed: _isSigningIn ? null : _handleSignIn,
-                        child: _isSigningIn
-                            ? SizedBox(
-                                height: 20,
-                                width: 20,
-                                child: CircularProgressIndicator(
-                                  strokeWidth: 2,
-                                  valueColor: AlwaysStoppedAnimation<Color>(
-                                    Theme.of(context).colorScheme.onPrimary,
-                                  ),
-                                ),
-                              )
-                            : Text(AppLocalizations.of(context)!.login),
+                        loading: _isSigningIn,
+                        child: Text(AppLocalizations.of(context)!.login),
                       ),
                     ),
                     const SizedBox(height: defaultPadding),
@@ -220,15 +210,24 @@ class _LoginScreenState extends State<LoginScreen> {
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
                         Text(AppLocalizations.of(context)!.noAccount),
-                        TextButton(
-                          onPressed: () {
+                        GestureDetector(
+                          onTap: () {
                             Future.microtask(() {
                               if (mounted) {
                                 Navigator.pushNamed(context, signUpScreenRoute);
                               }
                             });
                           },
-                          child: Text(AppLocalizations.of(context)!.signUp),
+                          child: Padding(
+                            padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+                            child: Text(
+                              AppLocalizations.of(context)!.signUp,
+                              style: const TextStyle(
+                                color: blackColor,
+                                fontWeight: FontWeight.w600,
+                              ),
+                            ),
+                          ),
                         )
                       ],
                     ),

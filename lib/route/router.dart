@@ -94,13 +94,13 @@ Route<dynamic> generateRoute(RouteSettings settings) {
       return createCustomPageRoute(
         child: const LoginScreen(),
         settings: settings,
-        transitionType: TransitionType.fadeScale,
+        transitionType: TransitionType.fade,
       );
     case signUpScreenRoute:
       return createCustomPageRoute(
         child: const SignUpScreen(),
         settings: settings,
-        transitionType: TransitionType.fadeScale,
+        transitionType: TransitionType.fade,
       );
     // case profileSetupScreenRoute:
     //   return MaterialPageRoute(
@@ -110,6 +110,7 @@ Route<dynamic> generateRoute(RouteSettings settings) {
       return createCustomPageRoute(
         child: const PasswordRecoveryScreen(),
         settings: settings,
+        transitionType: TransitionType.fade,
       );
     // case verificationMethodScreenRoute:
     //   return MaterialPageRoute(
@@ -393,13 +394,13 @@ Route<dynamic> generateRoute(RouteSettings settings) {
       return createCustomPageRoute(
         child: const BusinessPublishScreen(),
         settings: settings,
-        transitionType: TransitionType.fadeScale,
+        transitionType: TransitionType.fade,
       );
     case businessSetupTutorialScreenRoute:
       return createCustomPageRoute(
         child: const BusinessSetupTutorialScreen(),
         settings: settings,
-        transitionType: TransitionType.fadeScale,
+        transitionType: TransitionType.fade,
       );
     case myBusinessesScreenRoute:
       return createCustomPageRoute(

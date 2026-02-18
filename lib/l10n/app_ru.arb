@@ -376,6 +376,7 @@
   "noResults": "Нет результатов",
   "passwordRecovery": "Восстановление пароля",
   "enterEmailForRecovery": "Введите ваш email для восстановления пароля",
+  "passwordResetEmailSent": "Ссылка для сброса пароля была отправлена на ваш email.",
   "send": "Отправить",
   "placeDetails": "Детали места",
   "locationInformation": "Информация о местоположении",
