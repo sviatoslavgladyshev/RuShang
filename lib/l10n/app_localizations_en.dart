@@ -918,6 +918,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get verificationCodeSentToPhone => 'Verification code sent!';
 
   @override
+  String get verificationCodeSentToEmail =>
+      'Verification code sent to your email!';
+
+  @override
   String codeSentToPhoneMessage(String phoneNumber) {
     return 'Code sent to: $phoneNumber\n\nPlease check your SMS messages. The code should arrive within a few seconds.';
   }
@@ -2061,4 +2065,13 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get ok => 'OK';
+
+  @override
+  String get signInWithAlibabaCloud => 'Sign in with Alibaba Cloud';
+
+  @override
+  String get continueWithAlibabaCloud => 'Continue with Alibaba Cloud';
+
+  @override
+  String get or => 'or';
 }

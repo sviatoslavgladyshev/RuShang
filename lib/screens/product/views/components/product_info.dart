@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:shop/components/custom_ui.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:shop/l10n/app_localizations.dart';
 import 'package:shop/utils/translation_service.dart';
@@ -174,14 +175,7 @@ class _ProductInfoState extends State<ProductInfo> {
                       .copyWith(fontWeight: FontWeight.w500),
                 ),
                 if (_isTranslating)
-                  SizedBox(
-                    width: 16,
-                    height: 16,
-                    child: CircularProgressIndicator(
-                      strokeWidth: 2,
-                      color: Theme.of(context).colorScheme.primary,
-                    ),
-                  ),
+                  const AppSpinner(size: 5),
               ],
             ),
             const SizedBox(height: defaultPadding / 2),
@@ -195,7 +189,7 @@ class _ProductInfoState extends State<ProductInfo> {
                   ),
                 ),
                 if (hasTranslation && !_isTranslating)
-                  IconButton(
+                  AppIconButton(
                     icon: Icon(
                       _showOriginal ? Icons.translate : Icons.language,
                       size: 20,
@@ -203,7 +197,7 @@ class _ProductInfoState extends State<ProductInfo> {
                     tooltip: _showOriginal ? l10n.showTranslated : l10n.showOriginal,
                     onPressed: _toggleOriginal,
                     padding: EdgeInsets.zero,
-                    constraints: const BoxConstraints(),
+                    size: 24,
                   ),
               ],
             ),

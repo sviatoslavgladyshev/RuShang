@@ -925,6 +925,10 @@ class AppLocalizationsRu extends AppLocalizations {
   String get verificationCodeSentToPhone => 'Код подтверждения отправлен!';
 
   @override
+  String get verificationCodeSentToEmail =>
+      'Код подтверждения отправлен на ваш email!';
+
+  @override
   String codeSentToPhoneMessage(String phoneNumber) {
     return 'Код отправлен на: $phoneNumber\n\nПожалуйста, проверьте ваши SMS сообщения. Код должен прийти в течение нескольких секунд.';
   }
@@ -2075,4 +2079,13 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get ok => 'ОК';
+
+  @override
+  String get signInWithAlibabaCloud => 'Войти через Alibaba Cloud';
+
+  @override
+  String get continueWithAlibabaCloud => 'Продолжить с Alibaba Cloud';
+
+  @override
+  String get or => 'или';
 }

@@ -1,5 +1,5 @@
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:shop/components/custom_ui.dart';
 
 import '../../../../constants.dart';
 
@@ -18,7 +18,7 @@ class PreferencesListTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return ListTile(
+    return AppListTile(
       onTap: press,
       title: Text(
         titleText,
@@ -34,12 +34,11 @@ class PreferencesListTile extends StatelessWidget {
               .copyWith(color: Theme.of(context).textTheme.bodyMedium!.color),
         ),
       ),
-      trailing: CupertinoSwitch(
-        onChanged: (value) {
-          press;
-        },
-        activeColor: primaryColor,
+      trailing: AppSwitch(
         value: isActive,
+        onChanged: (value) {
+          press();
+        },
       ),
     );
   }

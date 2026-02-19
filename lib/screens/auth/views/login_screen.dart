@@ -1,9 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:shop/constants.dart';
 import 'package:shop/route/route_constants.dart';
+import 'package:shop/route/custom_page_route.dart';
 import 'package:shop/l10n/app_localizations.dart';
 import 'package:shop/utils/phone_formatter.dart';
 import 'package:shop/services/auth_service.dart';
+import 'package:shop/components/custom_ui.dart';
 import 'package:shop/components/shadcn_widgets.dart';
 import 'package:shop/components/app_toast.dart';
 
@@ -55,7 +57,6 @@ class _LoginScreenState extends State<LoginScreen> {
 
     try {
       if (_isEmailAuth) {
-        // Email sign in via backend (JWT)
         print('🔐 Signing in with email: $contact');
         final success = await AuthService.loginWithEmail(contact, password);
         if (!success) {
@@ -63,7 +64,6 @@ class _LoginScreenState extends State<LoginScreen> {
         }
         print('✅ Signed in successfully (backend JWT)');
       } else {
-        // Phone sign in: request OTP from backend and show verification UI
         try {
           final phone = contact;
           final sent = await AuthService.sendOtp(phone);
@@ -72,10 +72,9 @@ class _LoginScreenState extends State<LoginScreen> {
           }
 
           if (!mounted) return;
-          // Push a simple verification screen using existing VerificationScreenContent
-          Navigator.of(context).push(MaterialPageRoute(builder: (ctx) {
-            return Scaffold(
-              appBar: AppBar(title: Text('Verify phone')),
+          Navigator.of(context).push(createCustomPageRoute(
+            child: AppScaffold(
+              appBar: AppTopBar(title: Text('Verify phone'), showBackButton: true),
               body: Padding(
                 padding: const EdgeInsets.all(16.0),
                 child: VerificationScreenContent(
@@ -94,8 +93,9 @@ class _LoginScreenState extends State<LoginScreen> {
                   },
                 ),
               ),
-            );
-          }));
+            ),
+            settings: const RouteSettings(name: 'verify_phone'),
+          ));
         } catch (e) {
           if (mounted) {
             AppToast.show(
@@ -112,7 +112,6 @@ class _LoginScreenState extends State<LoginScreen> {
         return;
       }
 
-      // Navigate to main app after successful sign in
       if (mounted) {
         Navigator.pushNamedAndRemoveUntil(
           context,
@@ -169,11 +168,10 @@ class _LoginScreenState extends State<LoginScreen> {
   Widget build(BuildContext context) {
     final Size size = MediaQuery.of(context).size;
 
-    return Scaffold(
+    return AppScaffold(
       body: SingleChildScrollView(
         child: Column(
           children: [
-            // Image carousel (ignores top safe area)
             const AuthImageCarousel(height: 0.3),
             SafeArea(
               top: false,
@@ -195,7 +193,23 @@ class _LoginScreenState extends State<LoginScreen> {
                       formKey: _formKey,
                       onDataChanged: _onFormDataChanged,
                     ),
-                    const SizedBox(height: 12),
+                    Align(
+                      alignment: Alignment.centerRight,
+                      child: AppTextButton(
+                        onPressed: () {
+                          Navigator.pushNamed(context, passwordRecoveryScreenRoute);
+                        },
+                        child: Text(
+                          AppLocalizations.of(context)!.forgotPassword ?? 'Forgot Password?',
+                          style: const TextStyle(
+                            color: blackColor60,
+                            fontWeight: FontWeight.w500,
+                            fontSize: 13,
+                          ),
+                        ),
+                      ),
+                    ),
+                    const SizedBox(height: 4),
                     SizedBox(
                       width: double.infinity,
                       child: ShadcnPrimaryButton(

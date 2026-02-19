@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:shop/components/shadcn_widgets.dart';
+import 'package:shop/components/custom_ui.dart';
 import 'package:shop/components/business/business_card.dart';
 import 'package:shop/constants.dart';
 import 'package:shop/l10n/app_localizations.dart';
@@ -66,12 +68,13 @@ class _AllPartnershipSuggestionsScreenState extends State<AllPartnershipSuggesti
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
 
-    return Scaffold(
-      appBar: AppBar(
+    return AppScaffold(
+      appBar: AppTopBar(
+        showBackButton: true,
         title: Text(l10n.partnershipSuggestions),
       ),
       body: _isLoading
-          ? const Center(child: CircularProgressIndicator())
+          ? const Center(child: AppSpinner())
           : _error != null
               ? Center(
                   child: Column(
@@ -82,7 +85,7 @@ class _AllPartnershipSuggestionsScreenState extends State<AllPartnershipSuggesti
                         style: Theme.of(context).textTheme.bodyLarge,
                       ),
                       const SizedBox(height: defaultPadding),
-                      ElevatedButton(
+                      ShadcnPrimaryButton(
                         onPressed: _loadBusinesses,
                         child: Text(l10n.retry),
                       ),

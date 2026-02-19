@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:shop/components/custom_ui.dart';
 import '../../../../constants.dart';
 
 class BusinessHomeSkeleton extends StatelessWidget {
@@ -180,15 +181,15 @@ class _SkeletonPartnershipCard extends StatelessWidget {
     return Container(
       width: 140,
       height: 200,
-      child: Card(
+      child:       AppCard(
         color: isDark ? Theme.of(context).cardColor : Colors.white,
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(defaultBorderRadious),
-          side: BorderSide(
-            color: isDark ? Colors.grey[700]! : Colors.grey.shade300,
-            width: 1.0,
-          ),
+        borderRadius: defaultBorderRadious,
+        border: Border.all(
+          color: isDark ? Colors.grey[700]! : Colors.grey.shade300,
+          width: 1.0,
         ),
+        boxShadow: const [],
+        padding: EdgeInsets.zero,
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
@@ -247,15 +248,15 @@ class _SkeletonStatCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final isDark = Theme.of(context).brightness == Brightness.dark;
-    return Card(
+    return AppCard(
       color: isDark ? Theme.of(context).cardColor : Colors.white,
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(defaultBorderRadious),
-        side: BorderSide(
-          color: isDark ? Colors.grey[700]! : Colors.grey.shade300,
-          width: 1,
-        ),
+      borderRadius: defaultBorderRadious,
+      border: Border.all(
+        color: isDark ? Colors.grey[700]! : Colors.grey.shade300,
+        width: 1,
       ),
+      boxShadow: const [],
+      padding: EdgeInsets.zero,
       child: Padding(
         padding: EdgeInsets.symmetric(
           horizontal: defaultPadding,
@@ -303,17 +304,17 @@ class _SkeletonRequestCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final isDark = Theme.of(context).brightness == Brightness.dark;
-    return Card(
+    return AppCard(
       color: isDark ? Theme.of(context).cardColor : Colors.white,
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(defaultBorderRadious),
-        side: BorderSide(
-          color: isDark ? Colors.grey[700]! : Colors.grey.shade300,
-          width: 1,
-        ),
+      borderRadius: defaultBorderRadious,
+      border: Border.all(
+        color: isDark ? Colors.grey[700]! : Colors.grey.shade300,
+        width: 1,
       ),
+      boxShadow: const [],
       margin: const EdgeInsets.only(bottom: defaultPadding / 2),
-      child: ListTile(
+      padding: EdgeInsets.zero,
+      child: AppListTile(
         leading: _SkeletonBox(
           width: 40,
           height: 40,
@@ -376,15 +377,15 @@ class _SkeletonOfferCard extends StatelessWidget {
     final isDark = Theme.of(context).brightness == Brightness.dark;
     return Container(
       width: 280,
-      child: Card(
+      child: AppCard(
         color: isDark ? Theme.of(context).cardColor : Colors.white,
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(defaultBorderRadious),
-          side: BorderSide(
-            color: isDark ? Colors.grey[700]! : Colors.grey.shade300,
-            width: 1.0,
-          ),
+        borderRadius: defaultBorderRadious,
+        border: Border.all(
+          color: isDark ? Colors.grey[700]! : Colors.grey.shade300,
+          width: 1.0,
         ),
+        boxShadow: const [],
+        padding: EdgeInsets.zero,
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
@@ -423,15 +424,15 @@ class _SkeletonMessagesList extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final isDark = Theme.of(context).brightness == Brightness.dark;
-    return Card(
+    return AppCard(
       color: isDark ? Theme.of(context).cardColor : Colors.white,
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(defaultBorderRadious),
-        side: BorderSide(
-          color: isDark ? Colors.grey[700]! : Colors.grey.shade300,
-          width: 1,
-        ),
+      borderRadius: defaultBorderRadious,
+      border: Border.all(
+        color: isDark ? Colors.grey[700]! : Colors.grey.shade300,
+        width: 1,
       ),
+      boxShadow: const [],
+      padding: EdgeInsets.zero,
       child: Column(
         children: List.generate(4, (index) {
           final isLast = index == 3;
@@ -490,8 +491,8 @@ class _SkeletonMessagesList extends StatelessWidget {
                 ),
               ),
               if (!isLast)
-                Divider(
-                  height: 1,
+                AppDivider(
+                  thickness: 1,
                   indent: defaultPadding + 48 + defaultPadding,
                   endIndent: defaultPadding,
                   color: isDark ? Colors.grey[700] : Colors.grey[300],

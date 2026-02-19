@@ -81,12 +81,8 @@ class SelectTypeSlider extends StatelessWidget {
                 Row(
                   children: [
                     Expanded(
-                      child: InkWell(
+                      child: GestureDetector(
                         onTap: () => onChanged(PublishMode.service),
-                        borderRadius: const BorderRadius.only(
-                          topLeft: Radius.circular(12),
-                          bottomLeft: Radius.circular(12),
-                        ),
                         child: Container(
                           padding: const EdgeInsets.symmetric(horizontal: defaultPadding * 0.5),
                           alignment: Alignment.center,
@@ -124,12 +120,8 @@ class SelectTypeSlider extends StatelessWidget {
                       ),
                     ),
                     Expanded(
-                      child: InkWell(
+                      child: GestureDetector(
                         onTap: () => onChanged(PublishMode.request),
-                        borderRadius: const BorderRadius.only(
-                          topRight: Radius.circular(18),
-                          bottomRight: Radius.circular(18),
-                        ),
                         child: Container(
                           padding: const EdgeInsets.symmetric(horizontal: defaultPadding * 0.5),
                           alignment: Alignment.center,

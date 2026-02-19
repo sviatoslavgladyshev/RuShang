@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:shop/components/app_toast.dart';
 import 'package:flutter/services.dart';
+import 'package:shop/components/custom_ui.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:cached_network_image/cached_network_image.dart';
@@ -600,9 +602,9 @@ class _ChatScreenState extends State<ChatScreen> {
       }
     }
     
-    showModalBottomSheet(
-      context: context,
-      builder: (context) => SafeArea(
+    showAppBottomSheet(
+      context,
+      child: SafeArea(
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
@@ -667,8 +669,8 @@ class _ChatScreenState extends State<ChatScreen> {
                 ],
               ),
             ),
-            const Divider(height: 1),
-            ListTile(
+            const AppDivider(height: 1),
+            AppListTile(
               leading: const Icon(Icons.reply),
               title: Text(l10n.reply),
               onTap: () {
@@ -676,28 +678,24 @@ class _ChatScreenState extends State<ChatScreen> {
                 _replyToMessage(messageId, messageText);
               },
             ),
-            ListTile(
+            AppListTile(
               leading: const Icon(Icons.forward),
               title: Text(l10n.forward),
               onTap: () {
                 Navigator.pop(context);
-                ScaffoldMessenger.of(context).showSnackBar(
-                  SnackBar(content: Text('${l10n.forward} feature coming soon')),
-                );
+                AppToast.show(context, message: '${l10n.forward} feature coming soon');
               },
             ),
-            ListTile(
+            AppListTile(
               leading: const Icon(Icons.copy),
               title: Text(l10n.copy),
               onTap: () {
                 Navigator.pop(context);
                 Clipboard.setData(ClipboardData(text: messageText));
-                ScaffoldMessenger.of(context).showSnackBar(
-                  SnackBar(content: Text(l10n.messageCopied)),
-                );
+                AppToast.show(context, message: l10n.messageCopied);
               },
             ),
-            ListTile(
+            AppListTile(
               leading: const Icon(Icons.delete_outline, color: Colors.red),
               title: Text(l10n.deleteMessage, style: const TextStyle(color: Colors.red)),
               onTap: () {
@@ -714,26 +712,17 @@ class _ChatScreenState extends State<ChatScreen> {
   void _confirmDeleteMessage(BuildContext context, String messageId) {
     final l10n = AppLocalizations.of(context)!;
     
-    showDialog(
+    showAppDialog(
       context: context,
-      builder: (context) => AlertDialog(
-        title: Text(l10n.deleteMessage),
-        content: Text('${l10n.areYouSure} This message will be deleted for everyone.'),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.pop(context),
-            child: Text(l10n.cancel),
-          ),
-          TextButton(
-            onPressed: () {
-              Navigator.pop(context);
-              _deleteMessage(messageId);
-            },
-            style: TextButton.styleFrom(foregroundColor: Colors.red),
-            child: Text(l10n.delete),
-          ),
-        ],
-      ),
+      title: l10n.deleteMessage,
+      content: '${l10n.areYouSure} This message will be deleted for everyone.',
+      actions: [
+        AppDialogAction(label: l10n.cancel, onPressed: () => Navigator.pop(context)),
+        AppDialogAction(label: l10n.delete, onPressed: () {
+          Navigator.pop(context);
+          _deleteMessage(messageId);
+        }, isDestructive: true),
+      ],
     );
   }
 
@@ -741,16 +730,12 @@ class _ChatScreenState extends State<ChatScreen> {
     final l10n = AppLocalizations.of(context)!;
     
     if (widget.chatId.startsWith('sample_')) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Sample messages cannot be deleted')),
-      );
+      AppToast.show(context, message: 'Sample messages cannot be deleted');
       return;
     }
 
     // Deleting messages is not yet supported via the backend API
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(content: Text('${l10n.deleteMessage} is not supported yet')),
-    );
+    AppToast.show(context, message: '${l10n.deleteMessage} is not supported yet');
   }
 
   void _replyToMessage(String messageId, String messageText) {
@@ -773,9 +758,7 @@ class _ChatScreenState extends State<ChatScreen> {
         _replyingToMessageId = null;
         _replyingToMessageText = null;
       });
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Sample conversations are read-only. Start a real conversation to send messages.')),
-      );
+      AppToast.show(context, message: 'Sample conversations are read-only. Start a real conversation to send messages.');
       return;
     }
 
@@ -795,9 +778,7 @@ class _ChatScreenState extends State<ChatScreen> {
     } catch (e) {
       print('Error sending message: $e');
       final l10n = AppLocalizations.of(context)!;
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text('${l10n.failedToSendMessage}: ${e.toString()}')),
-      );
+      AppToast.show(context, message: '${l10n.failedToSendMessage}: ${e.toString()}');
     }
   }
 
@@ -805,30 +786,28 @@ class _ChatScreenState extends State<ChatScreen> {
   void _showAttachmentMenu() {
     final l10n = AppLocalizations.of(context)!;
     
-    showModalBottomSheet<ImageSource>(
-      context: context,
-      builder: (context) => SafeArea(
+    showAppBottomSheet<ImageSource>(
+      context,
+      child: SafeArea(
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            ListTile(
+            AppListTile(
               leading: const Icon(Icons.image),
               title: Text(l10n.attachImage),
               onTap: () => Navigator.pop(context, ImageSource.gallery),
             ),
-            ListTile(
+            AppListTile(
               leading: const Icon(Icons.camera_alt),
               title: Text(l10n.camera),
               onTap: () => Navigator.pop(context, ImageSource.camera),
             ),
-            ListTile(
+            AppListTile(
               leading: const Icon(Icons.insert_drive_file),
               title: Text(l10n.attachDocument),
               onTap: () {
                 Navigator.pop(context);
-                ScaffoldMessenger.of(context).showSnackBar(
-                  SnackBar(content: Text(l10n.imageAttachmentComingSoon)),
-                );
+                AppToast.show(context, message: l10n.imageAttachmentComingSoon);
               },
             ),
           ],
@@ -844,40 +823,34 @@ class _ChatScreenState extends State<ChatScreen> {
   void _showOptionsMenu() {
     final l10n = AppLocalizations.of(context)!;
     
-    showModalBottomSheet(
-      context: context,
-      builder: (context) => SafeArea(
+    showAppBottomSheet(
+      context,
+      child: SafeArea(
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            ListTile(
+            AppListTile(
               leading: const Icon(Icons.block),
               title: Text(l10n.blockUser),
               onTap: () {
                 Navigator.pop(context);
-                ScaffoldMessenger.of(context).showSnackBar(
-                  SnackBar(content: Text(l10n.blockUserComingSoon)),
-                );
+                AppToast.show(context, message: l10n.blockUserComingSoon);
               },
             ),
-            ListTile(
+            AppListTile(
               leading: const Icon(Icons.delete_outline),
               title: Text(l10n.deleteChat),
               onTap: () {
                 Navigator.pop(context);
-                ScaffoldMessenger.of(context).showSnackBar(
-                  SnackBar(content: Text(l10n.deleteChatComingSoon)),
-                );
+                AppToast.show(context, message: l10n.deleteChatComingSoon);
               },
             ),
-            ListTile(
+            AppListTile(
               leading: const Icon(Icons.report),
               title: Text(l10n.report),
               onTap: () {
                 Navigator.pop(context);
-                ScaffoldMessenger.of(context).showSnackBar(
-                  SnackBar(content: Text(l10n.reportComingSoon)),
-                );
+                AppToast.show(context, message: l10n.reportComingSoon);
               },
             ),
           ],
@@ -891,14 +864,10 @@ class _ChatScreenState extends State<ChatScreen> {
     try {
       final file = await ImageUploadService.pickImage(source: source);
       if (file != null) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text(l10n.imageAttachmentComingSoon)),
-        );
+        AppToast.show(context, message: l10n.imageAttachmentComingSoon);
       }
     } catch (e) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text(l10n.failedToSendMessage)),
-      );
+      AppToast.show(context, message: l10n.failedToSendMessage);
     }
   }
 
@@ -938,8 +907,9 @@ class _ChatScreenState extends State<ChatScreen> {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
 
-    return Scaffold(
-      appBar: AppBar(
+    return AppScaffold(
+      appBar: AppTopBar(
+        showBackButton: true,
         titleSpacing: 0,
         title: Row(
           children: [
@@ -1084,7 +1054,7 @@ class _ChatScreenState extends State<ChatScreen> {
                     stream: ChatService.getMessagesStream(widget.chatId),
                     builder: (context, snapshot) {
                       if (snapshot.connectionState == ConnectionState.waiting) {
-                        return const Center(child: CircularProgressIndicator());
+                        return const Center(child: AppSpinner());
                       }
 
                       final messages = snapshot.data ?? [];
@@ -1254,7 +1224,7 @@ class _ChatScreenState extends State<ChatScreen> {
                       ],
                     ),
                   ),
-                  IconButton(
+                  AppIconButton(
                     icon: const Icon(Icons.close, size: 20),
                     onPressed: () {
                       setState(() {
@@ -1286,35 +1256,15 @@ class _ChatScreenState extends State<ChatScreen> {
             ),
             child: Row(
               children: [
-                IconButton(
+                AppIconButton(
                   icon: const Icon(Icons.attach_file),
                   onPressed: () => _showAttachmentMenu(),
                 ),
                 Expanded(
-                  child: TextField(
+                  child: AppTextField(
                     controller: _messageController,
                     textCapitalization: TextCapitalization.sentences,
-                    style: TextStyle(
-                      color: Theme.of(context).textTheme.bodyLarge?.color,
-                    ),
-                    decoration: InputDecoration(
-                      hintText: l10n.typeMessage,
-                      hintStyle: TextStyle(
-                        color: Theme.of(context).textTheme.bodySmall?.color,
-                      ),
-                      border: OutlineInputBorder(
-                        borderRadius: BorderRadius.circular(24),
-                        borderSide: BorderSide.none,
-                      ),
-                      filled: true,
-                      fillColor: Theme.of(context).brightness == Brightness.dark
-                          ? Colors.grey[800]
-                          : Colors.grey[100],
-                      contentPadding: const EdgeInsets.symmetric(
-                        horizontal: 20,
-                        vertical: 10,
-                      ),
-                    ),
+                    hintText: l10n.typeMessage,
                     onSubmitted: (_) => _sendMessage(),
                   ),
                 ),
@@ -1324,7 +1274,7 @@ class _ChatScreenState extends State<ChatScreen> {
                     color: primaryColor,
                     shape: BoxShape.circle,
                   ),
-                  child: IconButton(
+                  child: AppIconButton(
                     icon: const Icon(Icons.send, color: Colors.white),
                     onPressed: _sendMessage,
                   ),
@@ -1452,7 +1402,7 @@ class _MessageBubble extends StatelessWidget {
                         if (sourceLang != null && onToggleOriginal != null)
                           Padding(
                             padding: const EdgeInsets.only(right: 8.0),
-                            child: InkWell(
+                            child: GestureDetector(
                               onTap: onToggleOriginal,
                               child: Container(
                                 padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 3),
@@ -1498,7 +1448,7 @@ class _MessageBubble extends StatelessWidget {
                     ),
                   ] else if (sourceLang != null && onToggleOriginal != null) ...[
                     const SizedBox(height: 4),
-                    InkWell(
+                    GestureDetector(
                       onTap: onToggleOriginal,
                       child: Container(
                         padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),

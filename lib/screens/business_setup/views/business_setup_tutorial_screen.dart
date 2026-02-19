@@ -24,6 +24,7 @@ import 'package:shop/components/shadcn_separator.dart';
 import 'package:shop/components/shadcn_widgets.dart';
 import 'package:shop/components/shadcn_popover.dart';
 import 'package:shop/components/complete_button.dart';
+import 'package:shop/components/custom_ui.dart';
 
 class BusinessSetupTutorialScreen extends StatefulWidget {
   const BusinessSetupTutorialScreen({super.key});
@@ -196,7 +197,7 @@ class _BusinessSetupTutorialScreenState extends State<BusinessSetupTutorialScree
         const SizedBox(height: 8),
         Padding(
           padding: const EdgeInsets.only(left: defaultPadding, right: defaultPadding),
-          child: Divider(
+          child: AppDivider(
             color: Theme.of(context).dividerColor.withOpacity(0.25),
             thickness: 1,
             height: 1,
@@ -834,44 +835,18 @@ class _BusinessSetupTutorialScreenState extends State<BusinessSetupTutorialScree
 
     bool applyToAll = false;
 
-    showModalBottomSheet(
-      context: context,
-      isScrollControlled: true,
-      backgroundColor: Colors.transparent,
-      builder: (ctx) {
-        return StatefulBuilder(
-          builder: (context, setModalState) {
-            return Container(
-              decoration: BoxDecoration(
-                color: Colors.white,
-                borderRadius: const BorderRadius.vertical(top: Radius.circular(24)),
-                boxShadow: [
-                  BoxShadow(
-                    color: Colors.black.withOpacity(0.1),
-                    blurRadius: 20,
-                    offset: const Offset(0, -4),
-                  ),
-                ],
-              ),
-              child: SafeArea(
-                top: false,
-                child: Padding(
-                  padding: const EdgeInsets.all(24),
-                  child: Column(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      // Handle bar
-                      Container(
-                        width: 40,
-                        height: 4,
-                        decoration: BoxDecoration(
-                          color: Theme.of(context).colorScheme.onSurface.withOpacity(0.2),
-                          borderRadius: BorderRadius.circular(2),
-                        ),
-                      ),
-                      const SizedBox(height: 20),
-                      
-                      Text(
+    showAppBottomSheet(
+      context,
+      child: StatefulBuilder(
+        builder: (context, setModalState) {
+          return Padding(
+            padding: const EdgeInsets.all(24),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                const SizedBox(height: 8),
+                
+                Text(
                         isStartTime ? (l10n.startTime ?? 'Start Time') : (l10n.endTime ?? 'End Time'),
                         style: Theme.of(context).textTheme.titleLarge?.copyWith(
                               fontWeight: FontWeight.w600,
@@ -1023,12 +998,9 @@ class _BusinessSetupTutorialScreenState extends State<BusinessSetupTutorialScree
                       ),
                     ],
                   ),
-                ),
-              ),
-            );
-          },
-        );
-      },
+                );
+              },
+            ),
     );
   }
 
@@ -1079,11 +1051,7 @@ class _BusinessSetupTutorialScreenState extends State<BusinessSetupTutorialScree
             child: _currentStep == _totalSteps - 1
                 ? Center(
                     child: _isLoading
-                        ? const SizedBox(
-                            height: 20,
-                            width: 20,
-                            child: CircularProgressIndicator(strokeWidth: 2),
-                          )
+                        ? const AppSpinner(size: 5)
                         : CompleteButton(
                             onPressed: _isLoading ? null : _handleComplete,
                             size: 52.0,
@@ -1094,11 +1062,7 @@ class _BusinessSetupTutorialScreenState extends State<BusinessSetupTutorialScree
                     onPressed: _isLoading ? null : _nextStep,
                     loading: _isLoading,
                     child: _isLoading
-                        ? const SizedBox(
-                            height: 20,
-                            width: 20,
-                            child: CircularProgressIndicator(strokeWidth: 2),
-                          )
+                        ? const AppSpinner(size: 5)
                         : Text(l10n.next ?? 'Next'),
                   ),
           ),
@@ -1122,25 +1086,14 @@ class _BusinessSetupTutorialScreenState extends State<BusinessSetupTutorialScree
   }
 
   void _showTargetAudiencePicker(AppLocalizations l10n) {
-    showModalBottomSheet(
-      context: context,
-      backgroundColor: Colors.transparent,
-      builder: (context) {
-        return Container(
-          padding: const EdgeInsets.only(top: 12),
-          child: Container(
-            padding: const EdgeInsets.all(defaultPadding),
-            decoration: BoxDecoration(
-              color: Theme.of(context).scaffoldBackgroundColor,
-              borderRadius: BorderRadius.vertical(top: Radius.circular(defaultBorderRadious * 1.6)),
-              boxShadow: [BoxShadow(color: Colors.black.withOpacity(0.06), blurRadius: 12, offset: Offset(0, -4))],
-            ),
-            child: SafeArea(
-              top: false,
-              child: Column(
-                mainAxisSize: MainAxisSize.min,
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
+    showAppBottomSheet(
+      context,
+      child: Padding(
+        padding: const EdgeInsets.all(defaultPadding),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
                   Text(
                     l10n.targetAudience ?? 'Target Audience',
                     style: Theme.of(context).textTheme.titleLarge,
@@ -1247,9 +1200,6 @@ class _BusinessSetupTutorialScreenState extends State<BusinessSetupTutorialScree
                 ],
               ),
             ),
-          ),
-        );
-      },
     );
   }
 
@@ -1298,52 +1248,16 @@ class _BusinessSetupTutorialScreenState extends State<BusinessSetupTutorialScree
     }
   }
 
-  ButtonStyle _leftButtonStyle(BuildContext context) {
-    return TextButton.styleFrom(
-      backgroundColor: Colors.white,
-      foregroundColor: Colors.black,
-      overlayColor: Colors.transparent,
-      padding: const EdgeInsets.symmetric(horizontal: 10),
-      minimumSize: const Size(0, _appBarButtonHeight),
-      maximumSize: const Size(double.infinity, _appBarButtonHeight),
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(10),
-        side: BorderSide(
-          color: Colors.black,
-          width: 1.5,
-        ),
-      ),
-      tapTargetSize: MaterialTapTargetSize.shrinkWrap,
-      alignment: Alignment.center,
-      elevation: 2,
-      shadowColor: Colors.black.withOpacity(0.15),
-    );
-  }
 
-  ButtonStyle _rightButtonStyle(BuildContext context) {
-    return TextButton.styleFrom(
-      backgroundColor: Colors.black,
-      foregroundColor: Colors.white,
-      overlayColor: Colors.transparent,
-      padding: const EdgeInsets.symmetric(horizontal: 14),
-      minimumSize: const Size(0, _appBarButtonHeight),
-      maximumSize: const Size(double.infinity, _appBarButtonHeight),
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(10),
-      ),
-      tapTargetSize: MaterialTapTargetSize.shrinkWrap,
-      alignment: Alignment.center,
-      elevation: 2,
-      shadowColor: Colors.black.withOpacity(0.15),
-    );
-  }
+  // Right button styling handled inline via AppTextButton parameters
 
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
     
-    return Scaffold(
-      appBar: AppBar(
+    return AppScaffold(
+      appBar: AppTopBar(
+        showBackButton: true,
         centerTitle: true,
         titleSpacing: 0,
 
@@ -1390,18 +1304,11 @@ class _BusinessSetupTutorialScreenState extends State<BusinessSetupTutorialScree
               // RIGHT — Next / Done (compact TextButton to avoid extra vertical padding)
               SizedBox(
                 height: _appBarButtonHeight,
-                child: TextButton(
-                  style: _rightButtonStyle(context),
+                child: AppTextButton(
+                  foregroundColor: Colors.white,
                   onPressed: _isLoading ? null : _onNextOrDone,
                   child: _isLoading
-                      ? SizedBox(
-                          height: 18,
-                          width: 18,
-                          child: CircularProgressIndicator(
-                            strokeWidth: 2,
-                            valueColor: AlwaysStoppedAnimation<Color>(Theme.of(context).colorScheme.onSecondary),
-                          ),
-                        )
+                      ? const AppSpinner(size: 5)
                       : (_currentStep == _totalSteps - 1
                           ? const Icon(Icons.check, size: 20)
                           : Text(

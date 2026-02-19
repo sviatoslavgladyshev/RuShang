@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:shop/components/custom_ui.dart';
 import 'package:shop/constants.dart';
 import 'package:shop/components/business/business_card.dart';
 import 'package:shop/l10n/app_localizations.dart';
@@ -43,13 +44,14 @@ class _KidsScreenState extends State<KidsScreen> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(
+    return AppScaffold(
+      appBar: AppTopBar(
+        showBackButton: true,
         title: Text(AppLocalizations.of(context)!.businesses),
       ),
-      body: SafeArea(
-        child: _isLoading
-            ? const Center(child: CircularProgressIndicator())
+      useSafeArea: true,
+      body: _isLoading
+            ? const Center(child: AppSpinner())
             : _businesses.isEmpty
                 ? Center(
                     child: Text(AppLocalizations.of(context)!.noResultsFound),
@@ -76,7 +78,6 @@ class _KidsScreenState extends State<KidsScreen> {
             },
           ),
         ),
-      ),
     );
   }
 }

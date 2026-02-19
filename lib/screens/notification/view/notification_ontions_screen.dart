@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:shop/components/custom_ui.dart';
 import 'package:shop/constants.dart';
 import 'package:shop/l10n/app_localizations.dart';
 
@@ -7,30 +8,34 @@ class NotificationOptionsScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(
+    return AppScaffold(
+      appBar: AppTopBar(
+        showBackButton: true,
         title: Text(AppLocalizations.of(context)!.notifications),
       ),
-      body: SafeArea(
-        child: Padding(
+      useSafeArea: true,
+      body: Padding(
           padding: const EdgeInsets.all(defaultPadding),
           child: Column(
             children: [
-              SwitchListTile(
+              AppListTile(
                 title: Text(AppLocalizations.of(context)!.notificationsEnabled),
-                value: true,
-                onChanged: (value) {},
+                trailing: AppSwitch(
+                  value: true,
+                  onChanged: (value) {},
+                ),
               ),
-              const Divider(),
-              SwitchListTile(
+              const AppDivider(),
+              AppListTile(
                 title: Text(AppLocalizations.of(context)!.emailNotifications),
-                value: false,
-                onChanged: (value) {},
+                trailing: AppSwitch(
+                  value: false,
+                  onChanged: (value) {},
+                ),
               ),
             ],
           ),
         ),
-      ),
     );
   }
 }

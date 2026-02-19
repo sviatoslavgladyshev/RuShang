@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:shop/components/custom_ui.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:hugeicons/hugeicons.dart';
 import 'package:shop/l10n/app_localizations.dart';
@@ -17,6 +18,7 @@ import 'package:shop/utils/translation_service.dart';
 import 'package:shop/services/user_service.dart';
 import 'dart:async';
 import 'package:shop/components/logo.dart';
+import 'package:shop/route/custom_page_route.dart';
 import 'package:shop/services/auth_service.dart';
 import 'package:shop/services/chat_service.dart';
 import 'package:shop/services/user_service.dart';
@@ -318,8 +320,8 @@ class _EntryPointState extends State<EntryPoint> {
   Future<void> _openLocationPicker() async {
     final result = await Navigator.push<LocationData>(
       context,
-      MaterialPageRoute(
-        builder: (context) => LocationPicker(
+      createCustomPageRoute(
+        child: LocationPicker(
           initialLocation: _currentLocation,
           onLocationSelected: (LocationData location) {
             setState(() => _currentLocation = location);
@@ -372,110 +374,73 @@ class _EntryPointState extends State<EntryPoint> {
         systemNavigationBarColor: isDark ? backgroundDarkColor : Colors.white,
         systemNavigationBarIconBrightness: isDark ? Brightness.light : Brightness.dark,
       ),
-      child: Scaffold(
-      appBar: PreferredSize(
-        preferredSize: const Size.fromHeight(48),
-        child: Container(
-          decoration: BoxDecoration(
-            color: appBarBackgroundColor,
-            border: Border(
-              bottom: BorderSide(
-                color: isDark ? Colors.grey[800]! : Colors.grey[300]!,
-                width: 0.5,
-              ),
+      child: AppScaffold(
+      appBar: AppTopBar(
+        height: 48,
+        backgroundColor: appBarBackgroundColor,
+        title: Row(
+          children: [
+            Expanded(
+            child: Logo(),
             ),
-            boxShadow: [
-              BoxShadow(
-                color: Colors.black.withOpacity(isDark ? 0.3 : 0.05),
-                blurRadius: 4,
-                offset: const Offset(0, 2),
-              ),
-            ],
-          ),
-          child: AppBar(
-            backgroundColor: Colors.transparent,
-            elevation: 0,
-            systemOverlayStyle: SystemUiOverlayStyle(
-              statusBarColor: isDark ? Colors.white : Colors.transparent,
-              statusBarIconBrightness: isDark ? Brightness.dark : Brightness.light,
-              statusBarBrightness: isDark ? Brightness.dark : Brightness.light,
-              systemNavigationBarColor: isDark ? backgroundDarkColor : Colors.white,
-              systemNavigationBarIconBrightness: isDark ? Brightness.light : Brightness.dark,
-            ),
-            leading: const SizedBox(),
-            leadingWidth: 0,
-            centerTitle: false,
-            toolbarHeight: 48,
-            title: Row(
-              children: [
-                Expanded(
-                child: Logo(),
-                ),
-              ],
-            ),
-            actions: [
-              if (isOffersTab)
-                GestureDetector(
-                  onTap: () => Navigator.pushNamed(context, createOfferScreenRoute).then((_) {
-                    // Refresh offers if needed
-                    final offerState = context.findAncestorStateOfType<_EntryPointState>();
-                  }),
-                  child: Padding(
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: defaultPadding / 2,
-                      vertical: defaultPadding / 4,
-                    ),
-                    child: Icon(
-                      Icons.add_circle,
-                      size: 28,
-                      color: Colors.black,
-                    ),
-                  ),
-                )
-              else
-                InkWell(
-                  onTap: _openLocationPicker,
-                  child: Padding(
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: defaultPadding / 2,
-                      vertical: defaultPadding / 4,
-                    ),
-                    child: Row(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        Icon(Icons.location_on, size: 20, color: Colors.black),
-                        const SizedBox(width: defaultPadding / 4),
-                        if (_isLoadingLocation)
-                          const SizedBox(
-                            width: 12,
-                            height: 12,
-                            child: CircularProgressIndicator(strokeWidth: 2),
-                          )
-                        else
-                          Text(
-                            _translatedCity != null && _translatedCountry != null
-                                ? '$_translatedCity, $_translatedCountry'
-                                : _currentLocation?.displayName ?? 'Select',
-                            style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                                  fontSize: 12,
-                                  fontWeight: FontWeight.w500,
-                                ),
-                            maxLines: 1,
-                            overflow: TextOverflow.ellipsis,
-                          ),
-                        const SizedBox(width: defaultPadding / 8),
-                        Icon(
-                          Icons.arrow_drop_down,
-                          size: 16,
-                          color: Theme.of(context).textTheme.bodyLarge?.color,
-                        ),
-                      ],
-                    ),
-                  ),
-                ),
-            ],
-          ),
+          ],
         ),
+        actions: [
+          if (isOffersTab)
+            GestureDetector(
+              onTap: () => Navigator.pushNamed(context, createOfferScreenRoute).then((_) {
+                final offerState = context.findAncestorStateOfType<_EntryPointState>();
+              }),
+              child: Padding(
+                padding: const EdgeInsets.symmetric(
+                  horizontal: defaultPadding / 2,
+                  vertical: defaultPadding / 4,
+                ),
+                child: Icon(
+                  Icons.add_circle,
+                  size: 28,
+                  color: Colors.black,
+                ),
+              ),
+            )
+          else
+            GestureDetector(
+              onTap: _openLocationPicker,
+              child: Padding(
+                padding: const EdgeInsets.symmetric(
+                  horizontal: defaultPadding / 2,
+                  vertical: defaultPadding / 4,
+                ),
+                child: Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Icon(Icons.location_on, size: 20, color: Colors.black),
+                    const SizedBox(width: defaultPadding / 4),
+                    if (_isLoadingLocation)
+                      const AppSpinner(size: 5)
+                    else
+                      Text(
+                        _translatedCity != null && _translatedCountry != null
+                            ? '$_translatedCity, $_translatedCountry'
+                            : _currentLocation?.displayName ?? 'Select',
+                        style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                              fontSize: 12,
+                              fontWeight: FontWeight.w500,
+                            ),
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                      ),
+                    const SizedBox(width: defaultPadding / 8),
+                    Icon(
+                      Icons.arrow_drop_down,
+                      size: 16,
+                      color: Theme.of(context).textTheme.bodyLarge?.color,
+                    ),
+                  ],
+                ),
+              ),
+            ),
+        ],
       ),
       body: IndexedStack(
         index: _currentIndex,
@@ -763,7 +728,7 @@ class _EntryPointState extends State<EntryPoint> {
     final textColor = active ? Colors.black : grayInactive;
 
     return Expanded(
-      child: InkWell(
+      child: GestureDetector(
         onTap: () {
           if (index != _currentIndex) setState(() => _currentIndex = index);
         },

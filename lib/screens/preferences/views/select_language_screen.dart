@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:shop/components/custom_ui.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:shop/constants.dart';
 import 'package:shop/l10n/app_localizations.dart';
@@ -18,12 +19,13 @@ class _SelectLanguageScreenState extends State<SelectLanguageScreen> {
     final currentLocale = Localizations.localeOf(context);
     final l10n = AppLocalizations.of(context);
 
-    return Scaffold(
-      appBar: AppBar(
+    return AppScaffold(
+      appBar: AppTopBar(
+        showBackButton: true,
         title: Text(l10n?.language ?? 'Language'),
       ),
-      body: SafeArea(
-        child: Padding(
+      useSafeArea: true,
+      body: Padding(
           padding: EdgeInsets.all(defaultPadding * 1.5),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -102,7 +104,6 @@ class _SelectLanguageScreenState extends State<SelectLanguageScreen> {
             ],
           ),
         ),
-      ),
     );
   }
 }
@@ -174,11 +175,8 @@ class _LanguageOption extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Material(
-      color: Colors.transparent,
-      child: InkWell(
+    return GestureDetector(
         onTap: onTap,
-        borderRadius: BorderRadius.circular(defaultBorderRadious),
         child: Container(
           padding: EdgeInsets.all(defaultPadding),
           decoration: BoxDecoration(
@@ -232,7 +230,6 @@ class _LanguageOption extends StatelessWidget {
             ],
           ),
         ),
-      ),
     );
   }
 }

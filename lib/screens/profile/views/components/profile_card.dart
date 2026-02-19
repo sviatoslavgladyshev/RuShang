@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:shop/components/custom_ui.dart';
 import 'package:shop/components/network_image_with_loader.dart';
 
 import '../../../../constants.dart';
@@ -28,7 +29,7 @@ class ProfileCard extends StatelessWidget {
     final bool hasValidImage = imageSrc.isNotEmpty && 
         (imageSrc.startsWith('http://') || imageSrc.startsWith('https://'));
     
-    return ListTile(
+    return AppListTile(
       onTap: press,
       leading: CircleAvatar(
         radius: 28,

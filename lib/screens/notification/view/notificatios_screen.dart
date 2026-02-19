@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:shop/components/custom_ui.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:shop/l10n/app_localizations.dart';
 import 'package:shop/screens/notification/view/no_notification_screen.dart';
@@ -8,11 +9,12 @@ class NotificationsScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-        appBar: AppBar(
+    return AppScaffold(
+        appBar: AppTopBar(
+        showBackButton: true,
           title: Text(AppLocalizations.of(context)!.notifications),
           actions: [
-            IconButton(
+            AppIconButton(
               onPressed: () {},
               icon: SvgPicture.asset(
                 "assets/icons/DotsV.svg",

@@ -16,9 +16,8 @@ class CategoryCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return InkWell(
+    return GestureDetector(
       onTap: press,
-      borderRadius: BorderRadius.circular(defaultBorderRadious),
       child: Container(
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(defaultBorderRadious),

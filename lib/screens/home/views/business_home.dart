@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:shop/components/custom_ui.dart';
 import 'package:shop/constants.dart';
 import 'package:shop/l10n/app_localizations.dart';
 import 'package:shop/services/service_request_service.dart';
@@ -9,6 +10,7 @@ import 'package:shop/core/text_styles.dart';
 import 'package:shop/components/stats_card.dart';
 import 'package:shop/core/colors.dart';
 import 'package:shop/route/screen_export.dart';
+import 'package:shop/route/custom_page_route.dart';
 import 'components/partnership_suggestions_cards.dart';
 import 'components/metric_detail_screen.dart';
 import 'package:shop/entry_point.dart';
@@ -64,12 +66,12 @@ class BusinessHomeScreen extends StatelessWidget {
       return r.status == ServiceRequestStatus.pending && isToday;
     }).toList();
     
-    return Scaffold(
-      body: SafeArea(
-        child: RefreshIndicator(
-          onRefresh: onRefresh,
-          child: CustomScrollView(
-            slivers: [
+    return AppScaffold(
+      useSafeArea: true,
+      body: RefreshIndicator(
+        onRefresh: onRefresh,
+        child: CustomScrollView(
+          slivers: [
               // Add space between header and stats cards
               SliverToBoxAdapter(
                 child: SizedBox(height: defaultPadding),
@@ -93,8 +95,7 @@ class BusinessHomeScreen extends StatelessWidget {
               SliverToBoxAdapter(
                 child: SectionTitle(
                   title: l10n.recommendation,
-                    action: TextButton(
-                      style: TextButton.styleFrom(foregroundColor: Colors.black),
+                    action: AppTextButton(
                       onPressed: () {
                         Navigator.pushNamed(context, allPartnershipSuggestionsScreenRoute);
                       },
@@ -119,8 +120,7 @@ class BusinessHomeScreen extends StatelessWidget {
                   children: [
                     SectionTitle(
                       title: l10n.bookings,
-                        action: TextButton(
-                          style: TextButton.styleFrom(foregroundColor: Colors.black),
+                        action: AppTextButton(
                           onPressed: () {
                             final entryPointState = EntryPoint.of(context);
                             if (entryPointState != null) {
@@ -128,9 +128,7 @@ class BusinessHomeScreen extends StatelessWidget {
                             } else {
                               Navigator.push(
                                 context,
-                                MaterialPageRoute(
-                                  builder: (_) => const BookingsScreen(),
-                                ),
+                                createCustomPageRoute(child: const BookingsScreen()),
                               );
                             }
                           },
@@ -139,28 +137,24 @@ class BusinessHomeScreen extends StatelessWidget {
                     ),
                     const SizedBox(height: defaultPadding / 2),
                     if (pendingTodayRequests.isNotEmpty)
-                      Card(
+                      AppCard(
                         color: whiteColor,
                         margin: const EdgeInsets.symmetric(horizontal: defaultPadding),
-                        shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(defaultBorderRadious),
-                          side: BorderSide(
-                            color: Colors.grey.withOpacity(0.2),
-                            width: 1,
-                          ),
+                        borderRadius: defaultBorderRadious,
+                        border: Border.all(
+                          color: Colors.grey.withOpacity(0.2),
+                          width: 1,
                         ),
-                        elevation: 0,
-                        child: Padding(
-                          padding: const EdgeInsets.all(defaultPadding),
-                          child: Column(
-                            children: pendingTodayRequests.map((request) {
-                              final isLast = identical(request, pendingTodayRequests.last);
-                              return Padding(
-                                padding: EdgeInsets.only(bottom: isLast ? 0 : defaultPadding / 1.5),
-                                child: _BookingRow(request: request),
-                              );
-                            }).toList(),
-                          ),
+                        boxShadow: const [],
+                        padding: const EdgeInsets.all(defaultPadding),
+                        child: Column(
+                          children: pendingTodayRequests.map((request) {
+                            final isLast = identical(request, pendingTodayRequests.last);
+                            return Padding(
+                              padding: EdgeInsets.only(bottom: isLast ? 0 : defaultPadding / 1.5),
+                              child: _BookingRow(request: request),
+                            );
+                          }).toList(),
                         ),
                       )
                     else
@@ -186,8 +180,7 @@ class BusinessHomeScreen extends StatelessWidget {
                     children: [
                       SectionTitle(
                         title: l10n.myOffers,
-                          action: TextButton(
-                            style: TextButton.styleFrom(foregroundColor: Colors.black),
+                          action: AppTextButton(
                             onPressed: () {
                               Navigator.pushNamed(context, myOffersScreenRoute);
                             },
@@ -206,7 +199,8 @@ class BusinessHomeScreen extends StatelessWidget {
                               return Container(
                                 width: 280,
                                 margin: const EdgeInsets.only(right: defaultPadding / 2),
-                                child: Card(
+                                child: AppCard(
+                                  padding: EdgeInsets.zero,
                                   child: Column(
                                     crossAxisAlignment: CrossAxisAlignment.start,
                                     children: [
@@ -253,8 +247,7 @@ class BusinessHomeScreen extends StatelessWidget {
                 ),
               
               const SliverToBoxAdapter(child: SizedBox(height: defaultPadding)),
-            ],
-          ),
+          ],
         ),
       ),
     );
@@ -293,9 +286,7 @@ class BusinessHomeScreen extends StatelessWidget {
           onTap: () {
             Navigator.push(
               context,
-              MaterialPageRoute(
-                builder: (_) => MetricDetailScreen(title: l10n.conversion, value: fmtConversion(conversion), color: statCardPrimaryColor),
-              ),
+              createCustomPageRoute(child: MetricDetailScreen(title: l10n.conversion, value: fmtConversion(conversion), color: statCardPrimaryColor)),
             );
           },
           child: buildStatCard(
@@ -310,9 +301,7 @@ class BusinessHomeScreen extends StatelessWidget {
           onTap: () {
             Navigator.push(
               context,
-              MaterialPageRoute(
-                builder: (_) => MetricDetailScreen(title: l10n.visitors, value: '${visitors ?? 0}', color: statCardBlueColor),
-              ),
+              createCustomPageRoute(child: MetricDetailScreen(title: l10n.visitors, value: '${visitors ?? 0}', color: statCardBlueColor)),
             );
           },
           child: buildStatCard(
@@ -327,9 +316,7 @@ class BusinessHomeScreen extends StatelessWidget {
           onTap: () {
             Navigator.push(
               context,
-              MaterialPageRoute(
-                builder: (_) => MetricDetailScreen(title: l10n.time, value: fmtTime(avgTime), color: statCardOrangeColor),
-              ),
+              createCustomPageRoute(child: MetricDetailScreen(title: l10n.time, value: fmtTime(avgTime), color: statCardOrangeColor)),
             );
           },
           child: buildStatCard(
@@ -344,9 +331,7 @@ class BusinessHomeScreen extends StatelessWidget {
           onTap: () {
             Navigator.push(
               context,
-              MaterialPageRoute(
-                builder: (_) => MetricDetailScreen(title: l10n.rating, value: '${rating}', color: statCardAmberColor),
-              ),
+              createCustomPageRoute(child: MetricDetailScreen(title: l10n.rating, value: '${rating}', color: statCardAmberColor)),
             );
           },
           child: buildStatCard(
@@ -364,9 +349,10 @@ class BusinessHomeScreen extends StatelessWidget {
   Widget _buildRequestCard(BuildContext context, ServiceRequestModel request) {
     final l10n = AppLocalizations.of(context)!;
     
-    return Card(
+    return AppCard(
       margin: const EdgeInsets.only(bottom: defaultPadding / 2),
-      child: ListTile(
+      padding: EdgeInsets.zero,
+      child: AppListTile(
         leading: CircleAvatar(
           backgroundImage: request.userImage != null 
               ? NetworkImage(request.userImage!) 
@@ -389,8 +375,7 @@ class BusinessHomeScreen extends StatelessWidget {
               ),
           ],
         ),
-        trailing: TextButton(
-            style: TextButton.styleFrom(foregroundColor: Colors.black),
+        trailing: AppTextButton(
             onPressed: () {
               Navigator.pushNamed(context, ordersScreenRoute);
             },

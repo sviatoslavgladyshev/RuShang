@@ -1,26 +1,22 @@
 import 'package:flutter/material.dart';
+import 'package:shop/components/custom_ui.dart';
 import 'package:shop/constants.dart';
 import 'package:shop/core/text_styles.dart';
 
 Widget buildStatCard(BuildContext context, String title, String value, IconData icon, Color color) {
     final isDark = Theme.of(context).brightness == Brightness.dark;
-    return Card(
+    return AppCard(
       color: isDark ? Theme.of(context).cardColor : Colors.white,
-      elevation: 2,
-      shadowColor: Colors.black.withOpacity(0.1),
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(defaultBorderRadious),
-        side: BorderSide(
-          color: isDark ? Colors.grey[700]! : Colors.grey.shade300,
-          width: 1.0,
-        ),
+      borderRadius: defaultBorderRadious,
+      border: Border.all(
+        color: isDark ? Colors.grey[700]! : Colors.grey.shade300,
+        width: 1.0,
       ),
-      child: Padding(
-        padding: EdgeInsets.symmetric(
-          horizontal: defaultPadding,
-          vertical: defaultPadding / 3,
-        ),
-        child: Column(
+      padding: EdgeInsets.symmetric(
+        horizontal: defaultPadding,
+        vertical: defaultPadding / 3,
+      ),
+      child: Column(
           mainAxisSize: MainAxisSize.max,
           mainAxisAlignment: MainAxisAlignment.center,
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -59,7 +55,6 @@ Widget buildStatCard(BuildContext context, String title, String value, IconData 
             ),
           ],
         ),
-      ),
     );
 }
 

@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_rating_bar/flutter_rating_bar.dart';
+import 'package:shop/components/custom_ui.dart';
+import 'package:shop/components/shadcn_widgets.dart';
 import 'package:shop/l10n/app_localizations.dart';
 import 'package:shop/utils/category_translator.dart';
 
@@ -31,28 +33,15 @@ class BusinessCard extends StatelessWidget {
     return SizedBox(
       width: 140,
       height: 200,
-      child: Card(
-        elevation: 2,
-        shadowColor: Colors.black.withOpacity(0.1),
+      child: AppCard(
         color: isDark ? Theme.of(context).cardColor : Colors.white,
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(defaultBorderRadious),
-          side: BorderSide(
-            color: isDark ? Colors.grey[700]! : Colors.grey.shade300,
-            width: 1.0,
-          ),
+        borderRadius: defaultBorderRadious,
+        border: Border.all(
+          color: isDark ? Colors.grey[700]! : Colors.grey.shade300,
+          width: 1.0,
         ),
-        child: OutlinedButton(
-          onPressed: press,
-          style: OutlinedButton.styleFrom(
-              padding: EdgeInsets.zero,
-              minimumSize: Size.zero,
-              tapTargetSize: MaterialTapTargetSize.shrinkWrap,
-              backgroundColor: isDark ? Theme.of(context).cardColor : Colors.white,
-              side: BorderSide.none,
-              shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(defaultBorderRadious),
-              )),
+        padding: EdgeInsets.zero,
+        onTap: press,
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           mainAxisSize: MainAxisSize.max,
@@ -139,19 +128,9 @@ class BusinessCard extends StatelessWidget {
                         width: 100,
                         height: 24, // Fixed height for button
                         margin: const EdgeInsets.only(bottom: 10), // Slightly reduced to prevent overflow
-                          child: ElevatedButton(
+                          child: ShadcnPrimaryButton(
                           onPressed: press,
-                          style: ElevatedButton.styleFrom(
-                            padding: EdgeInsets.zero,
-                            minimumSize: Size.zero,
-                            tapTargetSize: MaterialTapTargetSize.shrinkWrap,
-                            backgroundColor: Colors.black,
-                            foregroundColor: Colors.white,
-                            elevation: 0,
-                            shape: RoundedRectangleBorder(
-                              borderRadius: BorderRadius.circular(defaultBorderRadious * 2),
-                            ),
-                          ),
+                          color: Colors.black,
                           child: Text(
                             'Connect',
                             style: TextStyle(fontSize: 10),
@@ -216,7 +195,6 @@ class BusinessCard extends StatelessWidget {
             ),
         ],
       ),
-        ),
       ),
     );
   }

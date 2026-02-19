@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:hugeicons/hugeicons.dart';
+import 'package:shop/components/custom_ui.dart';
 import 'package:shop/components/custom_country_picker.dart';
 import 'package:shop/components/shadcn_widgets.dart';
 import 'package:shop/l10n/app_localizations.dart';
@@ -24,7 +25,7 @@ class LogInForm extends StatefulWidget {
 }
 
 class _LogInFormState extends State<LogInForm> {
-  bool? _detectedType; // null = not detected yet, true = email, false = phone
+  bool? _detectedType;
   Country? _selectedCountry;
   final TextEditingController _contactController = TextEditingController();
   final TextEditingController _passwordController = TextEditingController();
@@ -36,7 +37,6 @@ class _LogInFormState extends State<LogInForm> {
 
   String get contactValue => _contactController.text.trim();
   
-  // Expose these for login screen to access
   TextEditingController get passwordController => _passwordController;
   Country? get selectedCountry => _selectedCountry;
   bool isEmailAuth() => _isEmailAuth();
@@ -57,45 +57,14 @@ class _LogInFormState extends State<LogInForm> {
   bool _isEmailAuth() {
     if (_detectedType != null) return _detectedType!;
     final value = contactValue;
-    if (value.isEmpty) return true; // Default to email
-    // Check if it contains @ symbol (email indicator)
+    if (value.isEmpty) return true;
     if (value.contains('@')) return true;
-    // Check if starts with + or digit (phone indicator) - detect immediately
     if (value.startsWith('+') || RegExp(r'^\d').hasMatch(value)) {
       return false;
     }
-    // Check if it's mostly digits (phone indicator)
     final digitsOnly = value.replaceAll(RegExp(r'[^\d]'), '');
     if (digitsOnly.length >= 7) return false;
-    // Default to email if ambiguous
     return true;
-  }
-
-  InputDecoration _shadInputDecoration({
-    required String hintText,
-    required Widget prefixIcon,
-    Widget? suffixIcon,
-  }) {
-    return InputDecoration(
-      hintText: hintText,
-      filled: true,
-      fillColor: Theme.of(context).brightness == Brightness.dark ? Colors.black : Colors.white,
-      enabledBorder: OutlineInputBorder(
-        borderRadius: BorderRadius.circular(12),
-        borderSide: const BorderSide(color: blackColor20, width: 1),
-      ),
-      focusedBorder: OutlineInputBorder(
-        borderRadius: BorderRadius.circular(12),
-        borderSide: const BorderSide(color: blackColor, width: 1),
-      ),
-      border: OutlineInputBorder(
-        borderRadius: BorderRadius.circular(12),
-        borderSide: const BorderSide(color: blackColor20, width: 1),
-      ),
-      contentPadding: const EdgeInsets.symmetric(horizontal: 12, vertical: 14),
-      prefixIcon: prefixIcon,
-      suffixIcon: suffixIcon,
-    );
   }
 
   void _detectInputType(String value) {
@@ -107,7 +76,6 @@ class _LogInFormState extends State<LogInForm> {
       return;
     }
     
-    // If contains @, it's definitely email
     if (trimmed.contains('@')) {
       if (_detectedType != true) {
         setState(() {
@@ -117,19 +85,16 @@ class _LogInFormState extends State<LogInForm> {
       return;
     }
     
-    // If starts with + or digit, immediately detect as phone to show country picker
     if (trimmed.startsWith('+') || RegExp(r'^\d').hasMatch(trimmed)) {
       if (_detectedType != false) {
         final hadFocus = _contactFocusNode.hasFocus;
         final selection = _contactController.selection;
         setState(() {
           _detectedType = false;
-          // Set default country if none selected
           if (_selectedCountry == null) {
             _selectedCountry = Country(name: 'China', code: 'CN', dialCode: '+86');
           }
         });
-        // Restore focus and selection after rebuild
         if (hadFocus) {
           WidgetsBinding.instance.addPostFrameCallback((_) {
             _contactFocusNode.requestFocus();
@@ -142,7 +107,6 @@ class _LogInFormState extends State<LogInForm> {
       return;
     }
     
-    // If it's mostly digits (at least 7 digits), it's likely phone
     final digitsOnly = trimmed.replaceAll(RegExp(r'[^\d]'), '');
     if (digitsOnly.length >= 7) {
       if (_detectedType != false) {
@@ -150,12 +114,10 @@ class _LogInFormState extends State<LogInForm> {
         final selection = _contactController.selection;
         setState(() {
           _detectedType = false;
-          // Set default country if none selected
           if (_selectedCountry == null) {
             _selectedCountry = Country(name: 'China', code: 'CN', dialCode: '+86');
           }
         });
-        // Restore focus and selection after rebuild
         if (hadFocus) {
           WidgetsBinding.instance.addPostFrameCallback((_) {
             _contactFocusNode.requestFocus();
@@ -168,7 +130,6 @@ class _LogInFormState extends State<LogInForm> {
       return;
     }
     
-    // If ambiguous and we haven't detected yet, default to email
     if (_detectedType == null) {
       setState(() {
         _detectedType = true;
@@ -193,7 +154,6 @@ class _LogInFormState extends State<LogInForm> {
       autovalidateMode: AutovalidateMode.disabled,
       child: Column(
         children: [
-          // Universal Email or Phone field (auto-detected)
           Row(
             children: [
               if (!_isEmailAuth()) ...[
@@ -209,7 +169,6 @@ class _LogInFormState extends State<LogInForm> {
                         setState(() {
                           _selectedCountry = country;
                         });
-                        // Reformat phone number when country changes
                         if (!_isEmailAuth() && _contactController.text.isNotEmpty) {
                           final unformatted = PhoneFormatter.unformatPhoneNumber(_contactController.text);
                           final formatted = PhoneFormatter.formatPhoneNumber(unformatted, country);
@@ -226,7 +185,7 @@ class _LogInFormState extends State<LogInForm> {
               ],
               Expanded(
                 flex: 1,
-                child: TextFormField(
+                child: AppTextFormField(
                   key: _contactFieldKey,
                   controller: _contactController,
                   focusNode: _contactFocusNode,
@@ -235,9 +194,7 @@ class _LogInFormState extends State<LogInForm> {
                   ],
                   onChanged: (value) {
                     _detectInputType(value);
-                    // Format phone number if it's a phone input
                     if (!_isEmailAuth() && _selectedCountry != null) {
-                      // value is already digits only due to FilteringTextInputFormatter
                       final formatted = PhoneFormatter.formatPhoneNumber(value, _selectedCountry);
                       if (formatted != value) {
                         final cursorPosition = _contactController.selection.baseOffset;
@@ -252,7 +209,6 @@ class _LogInFormState extends State<LogInForm> {
                         );
                       }
                     }
-                    // Notify parent of data change
                     widget.onDataChanged?.call(
                       contact: _contactController.text.trim(),
                       password: _passwordController.text,
@@ -276,17 +232,15 @@ class _LogInFormState extends State<LogInForm> {
                   },
                   textInputAction: TextInputAction.next,
                   keyboardType: _isEmailAuth() ? TextInputType.emailAddress : TextInputType.phone,
-                  decoration: _shadInputDecoration(
-                    hintText: _isEmailAuth()
-                        ? (l10n?.emailOrPhone ?? 'Email or Phone')
-                        : (l10n?.enterPhoneNumber ?? 'Phone number'),
-                    prefixIcon: Padding(
-                      padding: const EdgeInsets.symmetric(vertical: 12, horizontal: 10),
-                      child: Icon(
-                        _isEmailAuth() ? Icons.email_outlined : Icons.phone_outlined,
-                        size: _iconSize,
-                        color: blackColor60,
-                      ),
+                  hintText: _isEmailAuth()
+                      ? (l10n?.emailOrPhone ?? 'Email or Phone')
+                      : (l10n?.enterPhoneNumber ?? 'Phone number'),
+                  prefixIcon: Padding(
+                    padding: const EdgeInsets.symmetric(vertical: 12, horizontal: 10),
+                    child: Icon(
+                      _isEmailAuth() ? Icons.email_outlined : Icons.phone_outlined,
+                      size: _iconSize,
+                      color: blackColor60,
                     ),
                   ),
                 ),
@@ -294,51 +248,46 @@ class _LogInFormState extends State<LogInForm> {
             ],
           ),
           const SizedBox(height: defaultPadding),
-          // Password field
-          TextFormField(
+          AppTextFormField(
             key: const ValueKey('password_field'),
             controller: _passwordController,
             validator: passwordValidator(context),
             obscureText: _obscurePassword,
             onChanged: (value) {
-              // Notify parent of data change
               widget.onDataChanged?.call(
                 contact: _contactController.text.trim(),
                 password: value,
                 isEmail: _isEmailAuth(),
               );
             },
-            decoration: _shadInputDecoration(
-              hintText: l10n?.password ?? 'Password',
-              prefixIcon: Padding(
-                padding: const EdgeInsets.symmetric(vertical: 12, horizontal: 10),
-                child: Icon(
-                  Icons.lock_outline,
-                  size: _iconSize,
-                  color: blackColor60,
-                ),
+            hintText: l10n?.password ?? 'Password',
+            prefixIcon: Padding(
+              padding: const EdgeInsets.symmetric(vertical: 12, horizontal: 10),
+              child: Icon(
+                Icons.lock_outline,
+                size: _iconSize,
+                color: blackColor60,
               ),
-              suffixIcon: GestureDetector(
-                onTap: () {
-                  setState(() {
-                    _obscurePassword = !_obscurePassword;
-                  });
-                },
-                child: Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 12),
-                  child: Icon(
-                    _obscurePassword
-                        ? Icons.visibility_outlined
-                        : Icons.visibility_off_outlined,
-                    size: 18,
-                    color: blackColor60,
-                  ),
+            ),
+            suffixIcon: GestureDetector(
+              onTap: () {
+                setState(() {
+                  _obscurePassword = !_obscurePassword;
+                });
+              },
+              child: Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 12),
+                child: Icon(
+                  _obscurePassword
+                      ? Icons.visibility_outlined
+                      : Icons.visibility_off_outlined,
+                  size: 18,
+                  color: blackColor60,
                 ),
               ),
             ),
           ),
           const SizedBox(height: 8),
-          // Remember me and Forgot password row
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             mainAxisSize: MainAxisSize.max,

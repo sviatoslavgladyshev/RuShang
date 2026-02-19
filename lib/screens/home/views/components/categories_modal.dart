@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:shop/components/custom_ui.dart';
 import 'package:shop/l10n/app_localizations.dart';
 import 'package:shop/models/category_model.dart';
 import 'package:shop/services/category_service.dart';
@@ -75,18 +76,18 @@ class _CategoriesModalState extends State<CategoriesModal> {
                     fontWeight: FontWeight.bold,
                   ),
                 ),
-                IconButton(
+                AppIconButton(
                   icon: const Icon(Icons.close),
                   onPressed: () => Navigator.pop(context),
                 ),
               ],
             ),
           ),
-          const Divider(height: 1),
+          const AppDivider(),
           // Categories list
           Expanded(
             child: _isLoading
-                ? const Center(child: CircularProgressIndicator())
+                ? const Center(child: AppSpinner())
                 : _categories.isEmpty
                     ? Center(
                         child: Text(localizations.noResultsFound),
@@ -96,7 +97,7 @@ class _CategoriesModalState extends State<CategoriesModal> {
                         itemCount: _categories.length,
               itemBuilder: (context, index) {
                           final category = _categories[index];
-                return InkWell(
+                return GestureDetector(
                   onTap: () {
                     Navigator.pop(context, category);
                   },

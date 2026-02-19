@@ -1,10 +1,39 @@
 /**
  * User Service
  * Handles user-related database operations including business registration
+ * NOTE: This service uses Firebase Firestore and is NOT available in Alibaba Cloud deployment
  */
 
-const admin = require("firebase-admin");
-const db = admin.firestore();
+// Lazy-load Firebase only when needed (for Alibaba Cloud compatibility)
+let admin, db;
+
+function getFirebase() {
+  if (!admin) {
+    try {
+      admin = require("firebase-admin");
+      if (!admin.apps || admin.apps.length === 0) {
+        try {
+          admin.initializeApp();
+        } catch (initError) {
+          admin = null;
+          db = null;
+          throw new Error("Firebase not configured - services not available in Alibaba Cloud deployment");
+        }
+      }
+      if (admin) {
+        db = admin.firestore();
+      }
+    } catch (e) {
+      admin = null;
+      db = null;
+      throw new Error("Firebase services not available in Alibaba Cloud deployment");
+    }
+  }
+  if (!admin || !db) {
+    throw new Error("Firebase services not available in Alibaba Cloud deployment");
+  }
+  return { admin, db };
+}
 
 const COLLECTION = "users";
 
@@ -13,6 +42,7 @@ class UserService {
    * Get user by ID
    */
   static async getById(userId) {
+    const { db } = getFirebase();
     const doc = await db.collection(COLLECTION).doc(userId).get();
     if (!doc.exists) {
       return null;
@@ -24,6 +54,7 @@ class UserService {
    * Create or update user profile
    */
   static async upsert(userId, userData) {
+    const { admin, db } = getFirebase();
     const now = admin.firestore.FieldValue.serverTimestamp();
     const existingUser = await this.getById(userId);
 
@@ -51,6 +82,7 @@ class UserService {
    * Register a new user (individual)
    */
   static async registerIndividual(userId, {email, firstName, lastName, phone, profileImageUrl}) {
+    const { admin, db } = getFirebase();
     const now = admin.firestore.FieldValue.serverTimestamp();
 
     await db.collection(COLLECTION).doc(userId).set({
@@ -86,6 +118,7 @@ class UserService {
     businessWebsite,
     businessImage,
   }) {
+    const { admin, db } = getFirebase();
     const now = admin.firestore.FieldValue.serverTimestamp();
 
     // Create user document
@@ -145,6 +178,7 @@ class UserService {
    * Upgrade individual account to business
    */
   static async upgradeToBusiness(userId, businessData) {
+    const { admin, db } = getFirebase();
     const user = await this.getById(userId);
     if (!user) {
       throw new Error("User not found");
@@ -203,6 +237,7 @@ class UserService {
    * Update user profile
    */
   static async update(userId, updateData) {
+    const { admin, db } = getFirebase();
     await db.collection(COLLECTION).doc(userId).update({
       ...updateData,
       updatedAt: admin.firestore.FieldValue.serverTimestamp(),
@@ -214,6 +249,7 @@ class UserService {
    * Get user's business profile
    */
   static async getBusinessProfile(userId) {
+    const { db } = getFirebase();
     const snapshot = await db.collection("businesses")
         .where("ownerId", "==", userId)
         .limit(1)
@@ -241,6 +277,7 @@ class UserService {
    * Update user online status
    */
   static async setOnlineStatus(userId, isOnline) {
+    const { admin, db } = getFirebase();
     const now = admin.firestore.FieldValue.serverTimestamp();
 
     // Update user status
@@ -279,6 +316,7 @@ class UserService {
    * Update heartbeat (call periodically while app is open)
    */
   static async heartbeat(userId) {
+    const { admin, db } = getFirebase();
     const now = admin.firestore.FieldValue.serverTimestamp();
 
     await db.collection(COLLECTION).doc(userId).update({
@@ -317,6 +355,7 @@ class UserService {
    * Get online status for a business
    */
   static async getBusinessOnlineStatus(businessId) {
+    const { db } = getFirebase();
     const doc = await db.collection("businesses").doc(businessId).get();
     if (!doc.exists) {
       return null;
@@ -335,6 +374,7 @@ class UserService {
    * Get user statistics
    */
   static async getStats(userId) {
+    const { db } = getFirebase();
     const [serviceRequests, chats] = await Promise.all([
       db.collection("serviceRequests").where("userId", "==", userId).get(),
       db.collection("chats").where("userId", "==", userId).get(),
@@ -357,6 +397,7 @@ class UserService {
    * Get business owner statistics
    */
   static async getBusinessStats(userId) {
+    const { db } = getFirebase();
     const [serviceRequests, chats, reviews, offers] = await Promise.all([
       db.collection("serviceRequests").where("businessOwnerId", "==", userId).get(),
       db.collection("chats").where("businessOwnerId", "==", userId).get(),

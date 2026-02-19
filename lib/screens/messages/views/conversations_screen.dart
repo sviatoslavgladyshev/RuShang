@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:shop/route/custom_page_route.dart';
+import 'package:shop/components/app_toast.dart';
 import 'package:shop/services/auth_service.dart';
 import 'package:shop/services/chat_service.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
@@ -13,6 +15,7 @@ import 'package:shop/services/presence_service.dart';
 import 'package:shop/utils/translation_service.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'dart:convert';
+import 'package:shop/components/custom_ui.dart';
 
 class ConversationsScreen extends StatefulWidget {
   const ConversationsScreen({super.key});
@@ -156,9 +159,9 @@ class _ConversationsScreenState extends State<ConversationsScreen> {
     final l10n = AppLocalizations.of(context)!;
     final isBusiness = AccountTypeManager.isBusiness();
 
-    return Scaffold(
-      body: SafeArea(
-        child: Column(
+    return AppScaffold(
+      useSafeArea: true,
+      body: Column(
           children: [
             // Add space between header and section title (like home screen)
             SizedBox(height: defaultPadding),
@@ -187,7 +190,7 @@ class _ConversationsScreenState extends State<ConversationsScreen> {
                             future: isBusiness ? ChatService.getBusinessChats() : ChatService.getUserChats(),
                             builder: (context, snapshot) {
                               if (snapshot.connectionState == ConnectionState.waiting) {
-                                return const Center(child: CircularProgressIndicator());
+                                return const Center(child: AppSpinner());
                               }
 
                               if (snapshot.hasError) {
@@ -384,7 +387,6 @@ class _ConversationsScreenState extends State<ConversationsScreen> {
             ),
           ],
         ),
-      ),
     );
   }
 
@@ -405,62 +407,48 @@ class _ConversationsScreenState extends State<ConversationsScreen> {
 
   void _markAsUnread(String chatId, Map<String, dynamic> chatData, bool isBusiness) {
     if (chatId.startsWith('sample_')) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Sample chats cannot be modified')),
-      );
+      AppToast.show(context, message: 'Sample chats cannot be modified');
       return;
     }
 
     // Backend does not support marking a chat "unread" yet — show a user-facing message.
-    ScaffoldMessenger.of(context).showSnackBar(
-      const SnackBar(content: Text('Mark as unread is not supported on the server')),
-    );
+    AppToast.show(context, message: 'Mark as unread is not supported on the server');
   }
 
   void _hideChat(String chatId) {
     if (chatId.startsWith('sample_')) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Sample chats cannot be modified')),
-      );
+      AppToast.show(context, message: 'Sample chats cannot be modified');
       return;
     }
 
     // Hide/unhide is currently a client-side UI feature only. Show a message.
-    ScaffoldMessenger.of(context).showSnackBar(
-      const SnackBar(content: Text('Hide chat is not supported on the server')),
-    );
+    AppToast.show(context, message: 'Hide chat is not supported on the server');
   }
 
   Future<void> _deleteChat(String chatId) async {
     if (chatId.startsWith('sample_')) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Sample chats cannot be deleted')),
-      );
+      AppToast.show(context, message: 'Sample chats cannot be deleted');
       return;
     }
 
     final success = await ChatService.archiveChat(chatId);
     if (success) {
-      ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('Chat archived')));
+      AppToast.show(context, message: 'Chat archived');
       // Trigger UI refresh — FutureBuilder will refetch chats on rebuild
       setState(() {});
     } else {
-      ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('Failed to archive chat')));
+      AppToast.show(context, message: 'Failed to archive chat');
     }
   }
 
   void _unhideChat(String chatId) {
     if (chatId.startsWith('sample_')) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Sample chats cannot be modified')),
-      );
+      AppToast.show(context, message: 'Sample chats cannot be modified');
       return;
     }
 
     // Unhide is a client-side action for now
-    ScaffoldMessenger.of(context).showSnackBar(
-      const SnackBar(content: Text('Unhide is not supported on the server')),
-    );
+    AppToast.show(context, message: 'Unhide is not supported on the server');
   }
 
   Future<void> _translateChats(List<dynamic> chats) async {
@@ -589,13 +577,11 @@ class _ConversationTile extends StatelessWidget {
 
     return Container(
       color: Theme.of(context).scaffoldBackgroundColor,
-      child: ListTile(
-        tileColor: Colors.transparent,
+      child: AppListTile(
         onTap: () {
         Navigator.push(
           context,
-          MaterialPageRoute(
-            builder: (_) => ChatScreen(
+          createCustomPageRoute(child: ChatScreen(
               chatId: chatId,
               otherName: otherName,
               otherImage: otherImage,
@@ -756,9 +742,6 @@ class _FilterButton extends StatelessWidget {
             100,
             20,
             MediaQuery.of(context).size.height - 100,
-          ),
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(12),
           ),
           items: [
             PopupMenuItem(
@@ -1038,7 +1021,7 @@ class _SwipeableChatTileState extends State<_SwipeableChatTile> {
                 if (widget.showDivider)
                   Padding(
                     padding: const EdgeInsets.symmetric(horizontal: defaultPadding),
-                    child: Divider(
+                    child: AppDivider(
                       height: 1,
                       color: Theme.of(context).brightness == Brightness.dark
                           ? Colors.grey[700]
@@ -1248,7 +1231,7 @@ class _SwipeableHiddenChatTileState extends State<_SwipeableHiddenChatTile> {
                 if (widget.showDivider)
                   Padding(
                     padding: const EdgeInsets.symmetric(horizontal: defaultPadding),
-                    child: Divider(
+                    child: AppDivider(
                       height: 1,
                       color: Theme.of(context).brightness == Brightness.dark
                           ? Colors.grey[700]

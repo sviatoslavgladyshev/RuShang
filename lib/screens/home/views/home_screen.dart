@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:shop/components/custom_ui.dart';
 import 'package:shop/constants.dart';
 import 'package:shop/services/business_service.dart';
 import 'package:shop/utils/account_type_manager.dart';
@@ -107,12 +108,11 @@ class _HomeScreenState extends State<HomeScreen> {
     final isBusiness = AccountTypeManager.isBusiness();
     
     if (_isLoading) {
-      return Scaffold(
-        body: SafeArea(
-          child: isBusiness 
-              ? const BusinessHomeSkeleton()
-              : const HomeSkeleton(),
-        ),
+      return AppScaffold(
+        useSafeArea: true,
+        body: isBusiness 
+            ? const BusinessHomeSkeleton()
+            : const HomeSkeleton(),
       );
     }
     

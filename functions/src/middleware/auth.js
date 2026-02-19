@@ -1,24 +1,19 @@
 /**
  * Authentication Middleware
- * Verifies Firebase ID tokens
+ * JWT-only authentication for Alibaba Cloud (Firebase removed)
  */
 
-const admin = require("firebase-admin");
+// Firebase Admin removed - using JWT only for Alibaba Cloud
+// const admin = require("firebase-admin");
 const jwt = require("jsonwebtoken");
-const functions = require("firebase-functions");
+// const functions = require("firebase-functions");
 
-// Safe read of JWT secret
-let _firebaseCfg = {};
-try {
-  _firebaseCfg = typeof functions.config === "function" ? functions.config() : {};
-} catch (e) {
-  _firebaseCfg = {};
-}
-const JWT_SECRET = (_firebaseCfg.auth && _firebaseCfg.auth.jwt_secret) || process.env.JWT_SECRET || "dev-secret-change-me";
+// JWT secret from environment variable only (no Firebase config)
+const JWT_SECRET = process.env.JWT_SECRET || "dev-secret-change-me";
 
 /**
  * Middleware that requires authentication
- * Accepts either our JWT or Firebase ID token for compatibility
+ * JWT-only (Firebase ID tokens not supported in Alibaba Cloud)
  */
 const requireAuth = async (req, res, next) => {
   const authHeader = req.headers.authorization;
@@ -35,27 +30,23 @@ const requireAuth = async (req, res, next) => {
   // First try JWT
   try {
     const decoded = jwt.verify(token, JWT_SECRET);
-    req.user = decoded; // contains at least `sub`
+    req.user = decoded;
+    if (!req.user.uid && req.user.sub) req.user.uid = req.user.sub;
     return next();
   } catch (jwtErr) {
-    // Not a JWT — try Firebase ID token
-    try {
-      const decodedToken = await admin.auth().verifyIdToken(token);
-      req.user = decodedToken;
-      return next();
-    } catch (error) {
-      console.error("Error verifying token:", error);
-      return res.status(401).json({
-        success: false,
-        error: "Invalid or expired token",
-      });
-    }
+    // JWT verification failed - Firebase ID tokens not supported in Alibaba Cloud
+    console.error("JWT verification failed:", jwtErr.message);
+    return res.status(401).json({
+      success: false,
+      error: "Invalid or expired token",
+    });
   }
 };
 
 /**
  * Middleware that optionally authenticates
  * Continues even if no token is provided
+ * JWT-only (no Firebase) for Alibaba Cloud
  */
 const optionalAuth = async (req, res, next) => {
   const authHeader = req.headers.authorization;
@@ -67,11 +58,13 @@ const optionalAuth = async (req, res, next) => {
 
   const token = authHeader.split("Bearer ")[1];
 
+  // Try JWT verification only (no Firebase)
   try {
-    const decodedToken = await admin.auth().verifyIdToken(token);
-    req.user = decodedToken;
+    const decoded = jwt.verify(token, JWT_SECRET);
+    req.user = decoded;
+    if (!req.user.uid && req.user.sub) req.user.uid = req.user.sub;
   } catch (error) {
-    console.error("Error verifying optional token:", error);
+    // JWT verification failed - continue without user
     req.user = null;
   }
 

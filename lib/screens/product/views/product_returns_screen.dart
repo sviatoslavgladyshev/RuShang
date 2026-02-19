@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:shop/components/custom_ui.dart';
+import 'package:shop/components/shadcn_back_button.dart';
 import 'package:shop/l10n/app_localizations.dart';
 
 import '../../../constants.dart';
@@ -9,37 +11,36 @@ class ProductReturnsScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
-    return Scaffold(
-      body: SafeArea(
-        child: Column(
-          children: [
-            const SizedBox(height: defaultPadding),
-            Padding(
-              padding:
-                  const EdgeInsets.symmetric(horizontal: defaultPadding / 2),
-              child: Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
-                  const SizedBox(
-                    width: 40,
-                    child: BackButton(),
-                  ),
-                  Text(
-                    l10n.returns,
-                    style: Theme.of(context).textTheme.titleSmall,
-                  ),
-                  const SizedBox(width: 40),
-                ],
-              ),
+    return AppScaffold(
+      useSafeArea: true,
+      body: Column(
+        children: [
+          const SizedBox(height: defaultPadding),
+          Padding(
+            padding:
+                const EdgeInsets.symmetric(horizontal: defaultPadding / 2),
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                const SizedBox(
+                  width: 40,
+                  child: ShadcnBackButton(),
+                ),
+                Text(
+                  l10n.returns,
+                  style: Theme.of(context).textTheme.titleSmall,
+                ),
+                const SizedBox(width: 40),
+              ],
             ),
-            Padding(
-              padding: const EdgeInsets.all(defaultPadding),
-              child: Text(
-                l10n.returnPolicy,
-              ),
-            )
-          ],
-        ),
+          ),
+          Padding(
+            padding: const EdgeInsets.all(defaultPadding),
+            child: Text(
+              l10n.returnPolicy,
+            ),
+          )
+        ],
       ),
     );
   }

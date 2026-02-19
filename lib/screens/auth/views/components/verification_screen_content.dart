@@ -1,6 +1,9 @@
 import 'dart:async';
 import 'dart:convert';
 import 'package:flutter/material.dart';
+import 'package:shop/components/custom_ui.dart';
+import 'package:shop/components/shadcn_widgets.dart';
+import 'package:shop/components/app_toast.dart';
 import 'package:shop/l10n/app_localizations.dart';
 import 'package:shop/constants.dart';
 import 'package:shop/services/auth_service.dart';
@@ -8,8 +11,8 @@ import 'verification_code_input.dart';
 
 class VerificationScreenContent extends StatefulWidget {
   final bool isEmail;
-  final String contactInfo; // email or phone number
-  final String? verificationId; // Firebase verification ID for phone
+  final String contactInfo;
+  final String? verificationId;
   final VoidCallback? onVerified;
   final VoidCallback? onResend;
 
@@ -93,25 +96,17 @@ class _VerificationScreenContentState extends State<VerificationScreenContent> {
   Future<void> _verifyCode() async {
     if (_enteredCode.length != 6) return;
 
-    // Email verification via in-app code is deprecated in this build —
-    // signup/login for email uses backend endpoints. For email flows
-    // just proceed (backend already handled registration).
-    if (widget.isEmail) {
-      if (mounted) {
-        widget.onVerified?.call();
-      }
-      return;
-    }
-    
-    // Phone verification using backend OTP (Alibaba SMS)
-
     setState(() {
       _isVerifying = true;
     });
 
     try {
-      // Call backend to verify OTP and receive JWT (AuthService handles storage)
-      final success = await AuthService.verifyOtp(widget.contactInfo, _enteredCode);
+      bool success;
+      if (widget.isEmail) {
+        success = await AuthService.verifyEmailCode(widget.contactInfo, _enteredCode);
+      } else {
+        success = await AuthService.verifyOtp(widget.contactInfo, _enteredCode);
+      }
       if (!success) throw Exception('invalid_code');
 
       if (mounted) {
@@ -125,28 +120,21 @@ class _VerificationScreenContentState extends State<VerificationScreenContent> {
         setState(() {
           _isVerifying = false;
         });
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(
-            content: Text(
-              AppLocalizations.of(context)!.invalidVerificationCode,
-            ),
-            backgroundColor: Theme.of(context).colorScheme.error,
-          ),
+        AppToast.show(
+          context,
+          message: _getUserFriendlyErrorMessage(e),
+          backgroundColor: Theme.of(context).colorScheme.error,
         );
       }
     }
   }
 
   Future<void> _checkEmailVerification() async {
-    // Email verification should be handled by the backend. Show a reminder
-    // to the user and allow them to continue.
     if (mounted) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
-          content: Text(AppLocalizations.of(context)!.emailVerificationInstructions(widget.contactInfo)),
-          backgroundColor: Colors.orange,
-          duration: const Duration(seconds: 4),
-        ),
+      AppToast.show(
+        context,
+        message: AppLocalizations.of(context)!.emailVerificationInstructions(widget.contactInfo),
+        backgroundColor: Colors.orange,
       );
     }
   }
@@ -182,7 +170,6 @@ class _VerificationScreenContentState extends State<VerificationScreenContent> {
                 ),
           ),
           const SizedBox(height: defaultPadding * 2),
-          // Show code input for BOTH email and phone
           VerificationCodeInput(
             length: 6,
             onCompleted: _handleCodeCompleted,
@@ -190,22 +177,20 @@ class _VerificationScreenContentState extends State<VerificationScreenContent> {
           ),
           const SizedBox(height: defaultPadding * 2),
           if (_isVerifying)
-            Center(
-              child: CircularProgressIndicator(
-                color: Theme.of(context).colorScheme.primary,
-              ),
+            const Center(
+              child: AppSpinner(size: 10),
             )
           else
             SizedBox(
               width: double.infinity,
-              child: ElevatedButton(
+              child: ShadcnPrimaryButton(
                 onPressed: _enteredCode.length == 6 ? _verifyCode : null,
                 child: Text(l10n?.verify ?? 'Verify'),
               ),
             ),
           const SizedBox(height: defaultPadding),
           Center(
-            child: TextButton(
+            child: AppTextButton(
               onPressed: _canResend ? _handleResend : null,
               child: Text(
                 _canResend
@@ -227,4 +212,3 @@ class _VerificationScreenContentState extends State<VerificationScreenContent> {
     );
   }
 }
-

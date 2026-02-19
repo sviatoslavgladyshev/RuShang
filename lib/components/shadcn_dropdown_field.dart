@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:shop/constants.dart';
+import 'package:shop/components/custom_ui.dart';
 import 'text_styles.dart';
 
 class ShadcnDropdownField extends StatelessWidget {
@@ -40,9 +41,8 @@ class ShadcnDropdownField extends StatelessWidget {
           ),
           const SizedBox(height: defaultPadding * 0.5),
         ],
-        InkWell(
+        GestureDetector(
           onTap: () => _openPicker(context),
-          borderRadius: BorderRadius.circular(12),
           child: Container(
             padding: contentPadding ?? const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
             decoration: BoxDecoration(
@@ -92,36 +92,25 @@ class ShadcnDropdownField extends StatelessWidget {
   }
 
   void _openPicker(BuildContext context) {
-    showModalBottomSheet<String?>(
-      context: context,
-      isScrollControlled: true,
-      shape: const RoundedRectangleBorder(
-        borderRadius: BorderRadius.vertical(top: Radius.circular(16)),
+    showAppBottomSheet<String?>(
+      context,
+      height: null,
+      child: SafeArea(
+        child: Builder(
+          builder: (ctx) {
+            return Padding(
+              padding: EdgeInsets.only(bottom: MediaQuery.of(ctx).viewInsets.bottom),
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  ...items.map((it) => _buildOption(ctx, it)).toList(),
+                  const SizedBox(height: 12),
+                ],
+              ),
+            );
+          },
+        ),
       ),
-      builder: (ctx) {
-        return SafeArea(
-          child: Padding(
-            padding: EdgeInsets.only(bottom: MediaQuery.of(ctx).viewInsets.bottom),
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                const SizedBox(height: 8),
-                Container(
-                  width: 40,
-                  height: 4,
-                  margin: const EdgeInsets.only(bottom: 12),
-                  decoration: BoxDecoration(
-                    color: Colors.grey[300],
-                    borderRadius: BorderRadius.circular(2),
-                  ),
-                ),
-                ...items.map((it) => _buildOption(ctx, it)).toList(),
-                const SizedBox(height: 12),
-              ],
-            ),
-          ),
-        );
-      },
     ).then((selected) {
       if (selected != null && onChanged != null) onChanged!(selected);
     });
@@ -131,7 +120,7 @@ class ShadcnDropdownField extends StatelessWidget {
     final theme = Theme.of(ctx);
     final isSelected = it.value == value;
 
-    return InkWell(
+    return GestureDetector(
       onTap: () => Navigator.of(ctx).pop(it.value),
       child: Container(
         width: double.infinity,

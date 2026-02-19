@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:shop/constants.dart';
 import 'package:shop/l10n/app_localizations.dart';
+import 'package:shop/components/custom_ui.dart';
 import 'text_styles.dart';
 
 class CustomDatePicker extends StatefulWidget {
@@ -69,27 +70,14 @@ class _CustomDatePickerState extends State<CustomDatePicker> {
     _tempSelectedDate = widget.value;
     _displayMonth = widget.value ?? DateTime.now();
     
-    showModalBottomSheet(
-      context: context,
-      backgroundColor: Colors.transparent,
-      isScrollControlled: true,
-      builder: (context) {
-        final l10n = AppLocalizations.of(context)!;
-        return StatefulBuilder(
-          builder: (context, setModalState) {
-            return Container(
-              decoration: BoxDecoration(
-                color: Theme.of(context).scaffoldBackgroundColor,
-                borderRadius: const BorderRadius.vertical(top: Radius.circular(28)),
-                boxShadow: [
-                  BoxShadow(
-                    color: Colors.black.withValues(alpha: 0.15),
-                    blurRadius: 20,
-                    offset: const Offset(0, -6),
-                  ),
-                ],
-              ),
-              child: SingleChildScrollView(
+    showAppBottomSheet(
+      context,
+      child: Builder(
+        builder: (context) {
+          final l10n = AppLocalizations.of(context)!;
+          return StatefulBuilder(
+            builder: (context, setModalState) {
+              return SingleChildScrollView(
                 child: Padding(
                   padding: EdgeInsets.only(
                     bottom: MediaQuery.of(context).viewInsets.bottom + defaultPadding * 2,
@@ -100,16 +88,6 @@ class _CustomDatePickerState extends State<CustomDatePicker> {
                   child: Column(
                     mainAxisSize: MainAxisSize.min,
                     children: [
-                      // Handle bar
-                      Container(
-                        width: 40,
-                        height: 4,
-                        decoration: BoxDecoration(
-                          color: Theme.of(context).colorScheme.onSurface.withValues(alpha: 0.15),
-                          borderRadius: BorderRadius.circular(2),
-                        ),
-                      ),
-                      const SizedBox(height: defaultPadding * 1.25),
                       
                       // Title with icon
                       Row(
@@ -296,11 +274,11 @@ class _CustomDatePickerState extends State<CustomDatePicker> {
                     ],
                   ),
                 ),
-              ),
-            );
-          },
-        );
-      },
+              );
+            },
+          );
+        },
+      ),
     );
   }
 
@@ -556,17 +534,11 @@ class _CustomDatePickerState extends State<CustomDatePicker> {
     int selectedYear = _displayMonth.year;
     int selectedMonth = _displayMonth.month;
     
-    showModalBottomSheet(
-      context: context,
-      backgroundColor: Colors.transparent,
-      builder: (ctx) => StatefulBuilder(
-        builder: (ctx, setYearMonthState) => Container(
-          height: 350,
-          decoration: BoxDecoration(
-            color: Theme.of(context).scaffoldBackgroundColor,
-            borderRadius: const BorderRadius.vertical(top: Radius.circular(24)),
-          ),
-          child: Column(
+    showAppBottomSheet(
+      context,
+      height: 350,
+      child: StatefulBuilder(
+        builder: (ctx, setYearMonthState) => Column(
             children: [
               Container(
                 margin: const EdgeInsets.only(top: 12),
@@ -635,7 +607,6 @@ class _CustomDatePickerState extends State<CustomDatePicker> {
             ],
           ),
         ),
-      ),
     );
   }
 

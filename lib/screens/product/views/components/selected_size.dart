@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:shop/components/shadcn_widgets.dart';
 import 'package:shop/l10n/app_localizations.dart';
 
 import '../../../../constants.dart';
@@ -65,13 +66,10 @@ class SizeButton extends StatelessWidget {
     return SizedBox(
       height: 40,
       width: 40,
-      child: OutlinedButton(
+      child: ShadcnGhostButton(
         onPressed: press,
-        style: OutlinedButton.styleFrom(
-          padding: EdgeInsets.zero,
-          shape: const CircleBorder(),
-          side: isActive ? const BorderSide(color: primaryColor) : null,
-        ),
+        padding: EdgeInsets.zero,
+        borderColor: isActive ? primaryColor : null,
         child: Text(
           text.toUpperCase(),
           style: TextStyle(

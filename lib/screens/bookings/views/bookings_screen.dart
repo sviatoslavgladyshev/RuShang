@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:shop/route/custom_page_route.dart';
 import 'package:shop/constants.dart';
 import 'package:shop/l10n/app_localizations.dart';
 import 'package:shop/services/service_request_service.dart';
@@ -7,6 +8,7 @@ import 'package:shop/utils/account_type_manager.dart';
 import 'package:shop/core/text_styles.dart';
 import 'booking_details_screen.dart';
 import 'package:shop/components/metric_calendar.dart';
+import 'package:shop/components/custom_ui.dart';
 
 class BookingsScreen extends StatefulWidget {
   const BookingsScreen({super.key});
@@ -278,11 +280,8 @@ class _BookingsScreenState extends State<BookingsScreen> {
       transitionDuration: const Duration(milliseconds: 240),
       pageBuilder: (ctx, a1, a2) {
         return Center(
-          child: Material(
-            color: Colors.transparent,
-            child: MetricCalendar(
-              startDate: _selectedDate,
-            ),
+          child: MetricCalendar(
+            startDate: _selectedDate,
           ),
         );
       },
@@ -322,7 +321,7 @@ class _BookingsScreenState extends State<BookingsScreen> {
     final localeStr = _getLocaleString(context);
     final dateFormat = DateFormat.yMMMMd(localeStr);
 
-    return Scaffold(
+    return AppScaffold(
       body: CustomScrollView(
         slivers: [
           // Header using SectionTitle with localized "Bookings" and calendar picker
@@ -355,25 +354,19 @@ class _BookingsScreenState extends State<BookingsScreen> {
                         ),
                       ],
                     ),
-                    child: TextField(
+                    child: AppTextField(
                       controller: _searchController,
-                      style: const TextStyle(fontSize: 14),
-                      decoration: InputDecoration(
-                        hintText: l10n.search,
-                        prefixIcon: const Icon(Icons.search, size: 20),
-                        suffixIcon: _searchController.text.isNotEmpty
-                            ? IconButton(
-                                icon: const Icon(Icons.clear, size: 20),
-                                onPressed: () {
-                                  _searchController.clear();
-                                  _filterRequests();
-                                },
-                              )
-                            : null,
-                        border: InputBorder.none,
-                        contentPadding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
-                        isDense: true,
-                      ),
+                      hintText: l10n.search,
+                      prefixIcon: const Icon(Icons.search, size: 20),
+                      suffixIcon: _searchController.text.isNotEmpty
+                          ? AppIconButton(
+                              icon: const Icon(Icons.clear, size: 20),
+                              onPressed: () {
+                                _searchController.clear();
+                                _filterRequests();
+                              },
+                            )
+                          : null,
                     ),
                   ),
                 ),
@@ -601,7 +594,7 @@ class _BookingsScreenState extends State<BookingsScreen> {
 
           if (_isLoading)
             const SliverFillRemaining(
-              child: Center(child: CircularProgressIndicator()),
+              child: Center(child: AppSpinner()),
             )
           else if (_visibleRequests.isEmpty)
             SliverFillRemaining(
@@ -632,22 +625,14 @@ class _BookingsScreenState extends State<BookingsScreen> {
                 delegate: SliverChildBuilderDelegate(
                   (context, index) {
                     final request = _visibleRequests[index];
-                    return Card(
+                    return AppCard(
                       color: Colors.white,
-                      surfaceTintColor: Colors.white,
-                      elevation: 1,
-                      shadowColor: Colors.black.withOpacity(0.05),
-                      shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(12),
-                        side: BorderSide(color: Colors.grey[200]!),
-                      ),
                       margin: const EdgeInsets.only(bottom: defaultPadding),
-                      child: InkWell(
+                      child: GestureDetector(
                         onTap: () {
                           Navigator.push(
                             context,
-                            MaterialPageRoute(
-                              builder: (_) => BookingDetailsScreen(request: request),
+                            createCustomPageRoute(child: BookingDetailsScreen(request: request),
                             ),
                           );
                         },
@@ -739,7 +724,7 @@ class _BookingsScreenState extends State<BookingsScreen> {
                   childCount: _visibleRequests.length,
                 ),
               ),
-            ),
+              ),
         ],
       ),
     );

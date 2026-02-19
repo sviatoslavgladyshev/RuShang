@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:shop/route/custom_page_route.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:shop/constants.dart';
 import 'package:shop/l10n/app_localizations.dart';
@@ -7,6 +8,7 @@ import 'package:shop/services/location_service.dart';
 import 'package:shop/components/location_picker.dart';
 import 'package:shop/utils/translation_service.dart';
 import 'components/prederence_list_tile.dart';
+import 'package:shop/components/custom_ui.dart';
 
 class PreferencesScreen extends StatefulWidget {
   const PreferencesScreen({super.key});
@@ -78,8 +80,7 @@ class _PreferencesScreenState extends State<PreferencesScreen> {
   Future<void> _openLocationPicker() async {
     final result = await Navigator.push<LocationData>(
       context,
-      MaterialPageRoute(
-        builder: (context) => LocationPicker(
+      createCustomPageRoute(child: LocationPicker(
           initialLocation: _currentLocation,
           onLocationSelected: (LocationData location) {
             setState(() {
@@ -118,8 +119,9 @@ class _PreferencesScreenState extends State<PreferencesScreen> {
       currentLanguageName = '中文';
     }
 
-    return Scaffold(
-      appBar: AppBar(
+    return AppScaffold(
+      appBar: AppTopBar(
+        showBackButton: true,
         title: Text(l10n?.preferences ?? 'Preferences'),
       ),
       body: SingleChildScrollView(
@@ -146,7 +148,7 @@ class _PreferencesScreenState extends State<PreferencesScreen> {
                   color: Theme.of(context).dividerColor.withOpacity(0.1),
                 ),
               ),
-              child: ListTile(
+              child: AppListTile(
                 onTap: () async {
                   await Navigator.pushNamed(context, selectLanguageScreenRoute);
                   setState(() {});
@@ -216,7 +218,7 @@ class _PreferencesScreenState extends State<PreferencesScreen> {
                   color: Theme.of(context).dividerColor.withOpacity(0.1),
                 ),
               ),
-              child: ListTile(
+              child: AppListTile(
                 onTap: () async {
                   await _openLocationPicker();
                   await _loadLocation();
@@ -246,11 +248,7 @@ class _PreferencesScreenState extends State<PreferencesScreen> {
                   mainAxisSize: MainAxisSize.min,
                   children: [
                     if (_isLoadingLocation)
-                      SizedBox(
-                        width: 16,
-                        height: 16,
-                        child: CircularProgressIndicator(strokeWidth: 2),
-                      )
+                      const AppSpinner(size: 5)
                     else
                       Flexible(
                         child: Text(
@@ -303,7 +301,7 @@ class _PreferencesScreenState extends State<PreferencesScreen> {
               isActive: true,
               press: () {},
             ),
-            Divider(height: defaultPadding * 2),
+            AppDivider(height: defaultPadding * 2),
             PreferencesListTile(
               titleText: l10n?.settings ?? "Settings",
               subtitleTxt: l10n?.settingsDescription ??
@@ -311,7 +309,7 @@ class _PreferencesScreenState extends State<PreferencesScreen> {
               isActive: false,
               press: () {},
             ),
-            Divider(height: defaultPadding * 2),
+            AppDivider(height: defaultPadding * 2),
             PreferencesListTile(
               titleText: l10n?.marketing ?? "Marketing",
               subtitleTxt: l10n?.marketingDescription ?? 
@@ -319,7 +317,7 @@ class _PreferencesScreenState extends State<PreferencesScreen> {
               isActive: false,
               press: () {},
             ),
-            Divider(height: defaultPadding * 2),
+            AppDivider(height: defaultPadding * 2),
             PreferencesListTile(
               titleText: l10n?.socialMediaCookies ?? "Social media cookies",
               subtitleTxt: l10n?.socialMediaCookiesDescription ?? 

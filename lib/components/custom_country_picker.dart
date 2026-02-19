@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:shop/components/custom_ui.dart';
 import 'package:shop/constants.dart';
 import 'package:shop/l10n/app_localizations.dart';
 
@@ -283,31 +284,12 @@ class _CustomCountryPickerState extends State<CustomCountryPicker> {
     _searchController.clear();
     _filteredCountries = _countries;
 
-    showModalBottomSheet(
-      context: context,
-      backgroundColor: Colors.transparent,
-      isScrollControlled: true,
-      builder: (context) => StatefulBuilder(
-        builder: (context, setModalState) => Container(
-        height: MediaQuery.of(context).size.height * 0.7,
-        decoration: BoxDecoration(
-          color: Theme.of(context).scaffoldBackgroundColor,
-          borderRadius: const BorderRadius.vertical(
-            top: Radius.circular(defaultBorderRadious * 2),
-          ),
-        ),
-        child: Column(
+    showAppBottomSheet(
+      context,
+      height: MediaQuery.of(context).size.height * 0.7,
+      child: StatefulBuilder(
+        builder: (context, setModalState) => Column(
           children: [
-            // Handle bar
-            Container(
-              margin: const EdgeInsets.only(top: defaultPadding / 2),
-              width: 40,
-              height: 4,
-              decoration: BoxDecoration(
-                color: Theme.of(context).dividerColor,
-                borderRadius: BorderRadius.circular(2),
-              ),
-            ),
             Padding(
               padding: const EdgeInsets.all(defaultPadding),
               child: Column(
@@ -321,14 +303,14 @@ class _CustomCountryPickerState extends State<CustomCountryPicker> {
                         ),
                   ),
                   const Spacer(),
-                  IconButton(
+                  AppIconButton(
                     icon: const Icon(Icons.close),
                     onPressed: () => Navigator.pop(context),
                       ),
                     ],
                   ),
                   const SizedBox(height: defaultPadding),
-                  TextField(
+                  AppTextField(
                     controller: _searchController,
                     onChanged: (value) {
                       setModalState(() {
@@ -342,16 +324,11 @@ class _CustomCountryPickerState extends State<CustomCountryPicker> {
                         }
                       });
                     },
-                    decoration: InputDecoration(
-                      hintText: AppLocalizations.of(context)!.searchCountries,
-                      prefixIcon: const Icon(Icons.search),
-                      border: OutlineInputBorder(
-                        borderRadius: BorderRadius.circular(defaultBorderRadious),
-                      ),
-                      contentPadding: const EdgeInsets.symmetric(
-                        horizontal: defaultPadding,
-                        vertical: defaultPadding * 0.75,
-                      ),
+                    hintText: AppLocalizations.of(context)!.searchCountries,
+                    prefixIcon: const Icon(Icons.search),
+                    contentPadding: const EdgeInsets.symmetric(
+                      horizontal: defaultPadding,
+                      vertical: defaultPadding * 0.75,
                     ),
                   ),
                 ],
@@ -371,7 +348,7 @@ class _CustomCountryPickerState extends State<CustomCountryPicker> {
                         final country = _filteredCountries[index];
                   final isSelected = _selectedCountry?.code == country.code;
 
-                  return InkWell(
+                  return GestureDetector(
                     onTap: () {
                       setState(() {
                         _selectedCountry = country;
@@ -450,16 +427,14 @@ class _CustomCountryPickerState extends State<CustomCountryPicker> {
             ),
           ],
         ),
-        ),
       ),
     );
   }
 
   @override
   Widget build(BuildContext context) {
-    return InkWell(
+    return GestureDetector(
       onTap: _showCountryPicker,
-      borderRadius: BorderRadius.circular(12),
       child: Container(
         padding: const EdgeInsets.symmetric(
           horizontal: defaultPadding,

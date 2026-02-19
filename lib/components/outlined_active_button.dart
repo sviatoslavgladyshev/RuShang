@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:shop/components/shadcn_widgets.dart';
 
 import '../constants.dart';
 
@@ -16,12 +17,10 @@ class OutlinedActiveButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return OutlinedButton(
+    return ShadcnGhostButton(
       onPressed: press,
-      style: isActive
-          ? OutlinedButton.styleFrom(
-              backgroundColor: primaryColor, foregroundColor: Colors.white)
-          : null,
+      backgroundColor: isActive ? primaryColor : null,
+      textColor: isActive ? Colors.white : null,
       child: Text(text),
     );
   }

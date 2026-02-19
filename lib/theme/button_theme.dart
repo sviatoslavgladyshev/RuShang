@@ -2,6 +2,10 @@ import 'package:flutter/material.dart';
 
 import '../constants.dart';
 
+// Legacy Material button theme definitions.
+// Kept only for ThemeData compatibility — actual UI uses
+// ShadcnPrimaryButton, ShadcnGhostButton, AppTextButton from custom_ui.dart.
+
 ElevatedButtonThemeData elevatedButtonThemeData = ElevatedButtonThemeData(
   style: ElevatedButton.styleFrom(
     padding: const EdgeInsets.all(defaultPadding),

@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:shop/components/custom_ui.dart';
+import 'package:shop/components/shadcn_widgets.dart';
 import 'package:shop/constants.dart';
 import 'package:shop/l10n/app_localizations.dart';
 import 'package:shop/services/recommendation_service.dart';
@@ -54,15 +56,11 @@ class PartnerDetailsScreen extends StatelessWidget {
     final l10n = AppLocalizations.of(context)!;
     final scoreColor = _getScoreColor(partner.score);
 
-    return Scaffold(
+    return AppScaffold(
       backgroundColor: Theme.of(context).scaffoldBackgroundColor,
-      appBar: AppBar(
+      appBar: AppTopBar(
         backgroundColor: Theme.of(context).cardColor,
-        elevation: 0,
-        leading: IconButton(
-          icon: Icon(Icons.arrow_back, color: Theme.of(context).iconTheme.color),
-          onPressed: () => Navigator.pop(context),
-        ),
+        showBackButton: true,
         title: Text(
           l10n.partnerDetails,
           style: TextStyle(color: Theme.of(context).textTheme.titleLarge?.color),
@@ -72,7 +70,6 @@ class PartnerDetailsScreen extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            // Match Score Banner
             Container(
               width: double.infinity,
               padding: const EdgeInsets.all(defaultPadding),
@@ -124,14 +121,12 @@ class PartnerDetailsScreen extends StatelessWidget {
               ),
             ),
 
-            // Content Section
             Container(
               color: Theme.of(context).cardColor,
               padding: const EdgeInsets.all(defaultPadding),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  // Business Info
                   Row(
                     children: [
                       if (partner.image != null)
@@ -199,7 +194,6 @@ class PartnerDetailsScreen extends StatelessWidget {
                   ),
                   const SizedBox(height: defaultPadding),
 
-                  // Business ID
                   Row(
                     children: [
                       Icon(Icons.tag, size: 16, color: Theme.of(context).textTheme.bodySmall?.color),
@@ -213,7 +207,6 @@ class PartnerDetailsScreen extends StatelessWidget {
                     ],
                   ),
 
-                  // Rating Section
                   if (partner.rating != null) ...[
                     const SizedBox(height: defaultPadding),
                     Container(
@@ -246,7 +239,6 @@ class PartnerDetailsScreen extends StatelessWidget {
                     ),
                   ],
 
-                  // Address
                   if (partner.address != null) ...[
                     const SizedBox(height: defaultPadding),
                     Container(
@@ -275,7 +267,6 @@ class PartnerDetailsScreen extends StatelessWidget {
                     ),
                   ],
 
-                  // Why Recommended Section
                   if (partner.reasons.isNotEmpty) ...[
                     const SizedBox(height: defaultPadding * 1.5),
                     Text(
@@ -316,7 +307,6 @@ class PartnerDetailsScreen extends StatelessWidget {
                     }).toList(),
                   ],
 
-                  // Partnership Suggestion
                   const SizedBox(height: defaultPadding * 1.5),
                   Container(
                     padding: const EdgeInsets.all(defaultPadding),
@@ -360,41 +350,37 @@ class PartnerDetailsScreen extends StatelessWidget {
                     ),
                   ),
 
-                  // Action Buttons
                   const SizedBox(height: defaultPadding * 1.5),
                   Row(
                     children: [
                       Expanded(
-                        child: OutlinedButton.icon(
-                          onPressed: () {
-                            // Navigate to business profile/details
-                            // Navigator.pushNamed(context, productDetailsScreenRoute, arguments: partner.id);
-                          },
-                          style: OutlinedButton.styleFrom(
-                            foregroundColor: Theme.of(context).colorScheme.secondary,
-                            side: BorderSide(color: Theme.of(context).colorScheme.secondary),
-                            padding: const EdgeInsets.symmetric(vertical: 12),
-                            minimumSize: const Size(0, 48),
+                        child: ShadcnGhostButton(
+                          onPressed: () {},
+                          borderColor: Theme.of(context).colorScheme.secondary,
+                          textColor: Theme.of(context).colorScheme.secondary,
+                          child: Row(
+                            mainAxisAlignment: MainAxisAlignment.center,
+                            children: [
+                              Icon(Icons.visibility, size: 18, color: Theme.of(context).colorScheme.secondary),
+                              const SizedBox(width: 8),
+                              Text(l10n.viewProfile),
+                            ],
                           ),
-                          icon: const Icon(Icons.visibility),
-                          label: Text(l10n.viewProfile),
                         ),
                       ),
                       const SizedBox(width: defaultPadding),
                       Expanded(
-                        child: ElevatedButton.icon(
-                          onPressed: () {
-                            // Navigate to create B2B offer with this partner pre-selected
-                            // Navigator.pushNamed(context, createB2BOfferScreenRoute, arguments: partner.id);
-                          },
-                          style: ElevatedButton.styleFrom(
-                            backgroundColor: Theme.of(context).colorScheme.secondary,
-                            foregroundColor: Colors.white,
-                            padding: const EdgeInsets.symmetric(vertical: 12),
-                            minimumSize: const Size(0, 48),
+                        child: ShadcnPrimaryButton(
+                          onPressed: () {},
+                          color: Theme.of(context).colorScheme.secondary,
+                          child: Row(
+                            mainAxisAlignment: MainAxisAlignment.center,
+                            children: [
+                              const Icon(Icons.handshake, size: 18, color: Colors.white),
+                              const SizedBox(width: 8),
+                              Text(l10n.connect, style: const TextStyle(color: Colors.white)),
+                            ],
                           ),
-                          icon: const Icon(Icons.handshake),
-                          label: Text(l10n.connect),
                         ),
                       ),
                     ],

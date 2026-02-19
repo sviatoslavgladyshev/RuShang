@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:shop/components/custom_ui.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:shop/components/business/secondary_business_card.dart';
 
@@ -28,7 +29,7 @@ class WalletHistoryCard extends StatelessWidget {
       ),
       child: Column(
         children: [
-          ListTile(
+          AppListTile(
             minLeadingWidth: 24,
             leading: SvgPicture.asset(
               isReturn ? "assets/icons/Return.svg" : "assets/icons/Product.svg",
@@ -56,7 +57,7 @@ class WalletHistoryCard extends StatelessWidget {
                   .copyWith(color: isReturn ? successColor : errorColor),
             ),
           ),
-          const Divider(height: 1),
+          const AppDivider(height: 1),
           const SizedBox(height: defaultPadding),
           ...List.generate(
             products.length,
@@ -71,10 +72,6 @@ class WalletHistoryCard extends StatelessWidget {
                 title: products[index].title,
                 rating: products[index].rating,
                 reviewCount: products[index].reviewCount,
-                style: ElevatedButton.styleFrom(
-                  maximumSize: const Size(double.infinity, 90),
-                  padding: EdgeInsets.zero,
-                ),
               ),
             ),
           ),

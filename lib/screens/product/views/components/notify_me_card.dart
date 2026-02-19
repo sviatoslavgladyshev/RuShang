@@ -1,6 +1,7 @@
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:shop/components/custom_ui.dart';
+import 'package:shop/components/shadcn_widgets.dart';
 
 import '../../../../constants.dart';
 
@@ -43,13 +44,11 @@ class NotifyMeCard extends StatelessWidget {
                 SizedBox(
                   height: 40,
                   width: 40,
-                  child: OutlinedButton(
+                  child: ShadcnGhostButton(
                     onPressed: () {},
-                    style: OutlinedButton.styleFrom(
-                      backgroundColor: primaryColor,
-                      padding: EdgeInsets.zero,
-                      side: const BorderSide(color: Colors.white10),
-                    ),
+                    backgroundColor: primaryColor,
+                    padding: EdgeInsets.zero,
+                    borderColor: Colors.white10,
                     child: SvgPicture.asset(
                       "assets/icons/Notification.svg",
                       color: Colors.white,
@@ -67,10 +66,9 @@ class NotifyMeCard extends StatelessWidget {
                         fontWeight: FontWeight.w500),
                   ),
                 ),
-                CupertinoSwitch(
-                  onChanged: onChanged,
+                AppSwitch(
                   value: isNotify,
-                  activeColor: primaryMaterialColor.shade900,
+                  onChanged: onChanged,
                 )
               ],
             ),

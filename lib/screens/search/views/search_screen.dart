@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:shop/components/custom_ui.dart';
 import 'package:shop/components/business/business_card.dart';
 import 'package:shop/constants.dart';
 import 'package:shop/l10n/app_localizations.dart';
@@ -54,12 +55,13 @@ class _SearchScreenState extends State<SearchScreen> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(
+    return AppScaffold(
+      appBar: AppTopBar(
+        showBackButton: true,
         title: Text(AppLocalizations.of(context)!.search),
       ),
-      body: SafeArea(
-        child: Padding(
+      useSafeArea: true,
+      body: Padding(
           padding: const EdgeInsets.all(defaultPadding),
           child: Column(
             children: [
@@ -77,7 +79,7 @@ class _SearchScreenState extends State<SearchScreen> {
                         ),
                       )
                     : _isSearching
-                        ? const Center(child: CircularProgressIndicator())
+                        ? const Center(child: AppSpinner())
                     : _searchResults.isEmpty
                         ? Center(
                             child: Text(
@@ -114,7 +116,6 @@ class _SearchScreenState extends State<SearchScreen> {
             ],
           ),
         ),
-      ),
     );
   }
 }

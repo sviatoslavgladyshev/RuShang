@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:hugeicons/hugeicons.dart';
+import 'package:shop/components/custom_ui.dart';
 import 'package:shop/components/custom_country_picker.dart';
 import 'package:shop/l10n/app_localizations.dart';
 import 'package:shop/utils/phone_formatter.dart';
@@ -33,7 +34,7 @@ class SignUpForm extends StatefulWidget {
 }
 
 class _SignUpFormState extends State<SignUpForm> {
-  bool? _detectedType; // null = not detected yet, true = email, false = phone
+  bool? _detectedType;
   Country? _selectedCountry;
   final TextEditingController _nameController = TextEditingController();
   final TextEditingController _contactController = TextEditingController();
@@ -47,17 +48,13 @@ class _SignUpFormState extends State<SignUpForm> {
   bool _isEmailAuth() {
     if (_detectedType != null) return _detectedType!;
     final value = contactValue;
-    if (value.isEmpty) return true; // Default to email
-    // Check if it contains @ symbol (email indicator)
+    if (value.isEmpty) return true;
     if (value.contains('@')) return true;
-    // Check if starts with + or digit (phone indicator) - detect immediately
     if (value.startsWith('+') || RegExp(r'^\d').hasMatch(value)) {
       return false;
     }
-    // Check if it's mostly digits (phone indicator)
     final digitsOnly = value.replaceAll(RegExp(r'[^\d]'), '');
     if (digitsOnly.length >= 7) return false;
-    // Default to email if ambiguous
     return true;
   }
   
@@ -90,7 +87,6 @@ class _SignUpFormState extends State<SignUpForm> {
       return;
     }
     
-    // If contains @, it's definitely email
     if (trimmed.contains('@')) {
       if (_detectedType != true) {
         setState(() {
@@ -100,19 +96,16 @@ class _SignUpFormState extends State<SignUpForm> {
       return;
     }
     
-    // If starts with + or digit, immediately detect as phone to show country picker
     if (trimmed.startsWith('+') || RegExp(r'^\d').hasMatch(trimmed)) {
       if (_detectedType != false) {
         final hadFocus = _contactFocusNode.hasFocus;
         final selection = _contactController.selection;
         setState(() {
           _detectedType = false;
-          // Set default country if none selected
           if (_selectedCountry == null) {
             _selectedCountry = Country(name: 'China', code: 'CN', dialCode: '+86');
           }
         });
-        // Restore focus and selection after rebuild
         if (hadFocus) {
           WidgetsBinding.instance.addPostFrameCallback((_) {
             _contactFocusNode.requestFocus();
@@ -125,7 +118,6 @@ class _SignUpFormState extends State<SignUpForm> {
       return;
     }
     
-    // If it's mostly digits (at least 7 digits), it's likely phone
     final digitsOnly = trimmed.replaceAll(RegExp(r'[^\d]'), '');
     if (digitsOnly.length >= 7) {
       if (_detectedType != false) {
@@ -133,12 +125,10 @@ class _SignUpFormState extends State<SignUpForm> {
         final selection = _contactController.selection;
         setState(() {
           _detectedType = false;
-          // Set default country if none selected
           if (_selectedCountry == null) {
             _selectedCountry = Country(name: 'China', code: 'CN', dialCode: '+86');
           }
         });
-        // Restore focus and selection after rebuild
         if (hadFocus) {
           WidgetsBinding.instance.addPostFrameCallback((_) {
             _contactFocusNode.requestFocus();
@@ -151,7 +141,6 @@ class _SignUpFormState extends State<SignUpForm> {
       return;
     }
     
-    // If ambiguous and we haven't detected yet, default to email
     if (_detectedType == null) {
       setState(() {
         _detectedType = true;
@@ -168,35 +157,6 @@ class _SignUpFormState extends State<SignUpForm> {
       phone: phone,
       countryCode: countryCode,
       fullPhoneNumber: fullPhoneNumber,
-    );
-  }
-
-  InputDecoration _shadInputDecoration({
-    required String hintText,
-    required Widget prefixIcon,
-  }) {
-    return InputDecoration(
-      hintText: hintText,
-      hintStyle: Theme.of(context).textTheme.bodyLarge?.copyWith(
-        color: blackColor60,
-        fontSize: 16,
-      ),
-      filled: true,
-      fillColor: Theme.of(context).brightness == Brightness.dark ? Colors.black : Colors.white,
-      enabledBorder: OutlineInputBorder(
-        borderRadius: BorderRadius.circular(12),
-        borderSide: const BorderSide(color: blackColor20, width: 1),
-      ),
-      focusedBorder: OutlineInputBorder(
-        borderRadius: BorderRadius.circular(12),
-        borderSide: const BorderSide(color: blackColor, width: 1),
-      ),
-      border: OutlineInputBorder(
-        borderRadius: BorderRadius.circular(12),
-        borderSide: const BorderSide(color: blackColor20, width: 1),
-      ),
-      contentPadding: const EdgeInsets.symmetric(horizontal: 12, vertical: 14),
-      prefixIcon: prefixIcon,
     );
   }
 
@@ -217,8 +177,7 @@ class _SignUpFormState extends State<SignUpForm> {
       autovalidateMode: AutovalidateMode.disabled,
       child: Column(
         children: [
-          // Name field based on account type
-          TextFormField(
+          AppTextFormField(
             controller: _nameController,
             style: Theme.of(context).textTheme.bodyLarge?.copyWith(
               fontSize: 16,
@@ -233,26 +192,23 @@ class _SignUpFormState extends State<SignUpForm> {
             },
             textInputAction: TextInputAction.next,
             keyboardType: TextInputType.name,
-            decoration: _shadInputDecoration(
-              hintText: widget.accountType == null
-                  ? (l10n?.enterFullName ?? 'Enter full name')
-                  : widget.accountType == 'individual'
-                      ? (l10n?.enterFirstName ?? 'Enter first name')
-                      : (l10n?.enterBusinessName ?? 'Enter business name'),
-              prefixIcon: Padding(
-                padding: const EdgeInsets.symmetric(vertical: 12, horizontal: 10),
-                child: HugeIcon(
-                  icon: widget.accountType == 'business'
-                      ? HugeIcons.strokeRoundedBriefcase01
-                      : HugeIcons.strokeRoundedUserCircle,
-                  size: _iconSize,
-                  color: blackColor60,
-                ),
+            hintText: widget.accountType == null
+                ? (l10n?.enterFullName ?? 'Enter full name')
+                : widget.accountType == 'individual'
+                    ? (l10n?.enterFirstName ?? 'Enter first name')
+                    : (l10n?.enterBusinessName ?? 'Enter business name'),
+            prefixIcon: Padding(
+              padding: const EdgeInsets.symmetric(vertical: 12, horizontal: 10),
+              child: HugeIcon(
+                icon: widget.accountType == 'business'
+                    ? HugeIcons.strokeRoundedBriefcase01
+                    : HugeIcons.strokeRoundedUserCircle,
+                size: _iconSize,
+                color: blackColor60,
               ),
             ),
           ),
           const SizedBox(height: defaultPadding * 0.75),
-          // Universal Email or Phone field (auto-detected)
           Row(
             children: [
               if (!_isEmailAuth()) ...[
@@ -268,7 +224,6 @@ class _SignUpFormState extends State<SignUpForm> {
                         setState(() {
                           _selectedCountry = country;
                         });
-                        // Reformat phone number when country changes
                         if (!_isEmailAuth() && _contactController.text.isNotEmpty) {
                           final unformatted = PhoneFormatter.unformatPhoneNumber(_contactController.text);
                           final formatted = PhoneFormatter.formatPhoneNumber(unformatted, country);
@@ -286,7 +241,7 @@ class _SignUpFormState extends State<SignUpForm> {
               ],
               Expanded(
                 flex: 1,
-                child: TextFormField(
+                child: AppTextFormField(
                   key: _contactFieldKey,
                   controller: _contactController,
                   focusNode: _contactFocusNode,
@@ -299,9 +254,7 @@ class _SignUpFormState extends State<SignUpForm> {
                   ],
                   onChanged: (value) {
                     _detectInputType(value);
-                    // Format phone number if it's a phone input
                     if (!_isEmailAuth() && _selectedCountry != null) {
-                      // value is already digits only due to FilteringTextInputFormatter
                       final formatted = PhoneFormatter.formatPhoneNumber(value, _selectedCountry);
                       if (formatted != value) {
                         final cursorPosition = _contactController.selection.baseOffset;
@@ -335,17 +288,15 @@ class _SignUpFormState extends State<SignUpForm> {
                   },
                   textInputAction: TextInputAction.next,
                   keyboardType: _isEmailAuth() ? TextInputType.emailAddress : TextInputType.phone,
-                  decoration: _shadInputDecoration(
-                    hintText: _isEmailAuth()
-                        ? (l10n?.emailOrPhone ?? 'Email or Phone')
-                        : (l10n?.enterPhoneNumber ?? 'Phone number'),
-                    prefixIcon: Padding(
-                      padding: const EdgeInsets.symmetric(vertical: 12, horizontal: 10),
-                      child: Icon(
-                        _isEmailAuth() ? Icons.email_outlined : Icons.phone_outlined,
-                        size: _iconSize,
-                        color: blackColor60,
-                      ),
+                  hintText: _isEmailAuth()
+                      ? (l10n?.emailOrPhone ?? 'Email or Phone')
+                      : (l10n?.enterPhoneNumber ?? 'Phone number'),
+                  prefixIcon: Padding(
+                    padding: const EdgeInsets.symmetric(vertical: 12, horizontal: 10),
+                    child: Icon(
+                      _isEmailAuth() ? Icons.email_outlined : Icons.phone_outlined,
+                      size: _iconSize,
+                      color: blackColor60,
                     ),
                   ),
                 ),

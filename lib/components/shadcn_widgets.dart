@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:shop/components/custom_ui.dart';
 
 // Small set of shadcn-style helper widgets used to gradually migrate UI.
 // These intentionally avoid depending on any external shadcn package APIs —
@@ -32,7 +33,7 @@ class ShadcnPrimaryButton extends StatelessWidget {
         clipBehavior: Clip.antiAlias,
         child: DefaultTextStyle(
           style: TextStyle(color: onColor, fontWeight: FontWeight.w700, fontSize: 14),
-          child: Center(child: loading ? SizedBox(width: 16, height: 16, child: CircularProgressIndicator(strokeWidth: 2, valueColor: AlwaysStoppedAnimation<Color>(onColor))) : child),
+          child: Center(child: loading ? AppSpinner(size: 5, color: onColor) : child),
         ),
       ),
     );
@@ -227,20 +228,17 @@ class ShadCheckbox extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final textColor = Theme.of(context).colorScheme.onSurface;
-    return InkWell(
+    return GestureDetector(
       onTap: onChanged == null ? null : () => onChanged?.call(!value),
-      borderRadius: BorderRadius.circular(8),
       child: Padding(
         padding: const EdgeInsets.symmetric(vertical: 8.0, horizontal: 4.0),
         child: Row(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Checkbox(
+            AppCheckbox(
               value: value,
-              onChanged: onChanged,
+              onChanged: onChanged != null ? (v) => onChanged!(v) : null,
               activeColor: Colors.black,
-              materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
-              visualDensity: VisualDensity.compact,
             ),
             Flexible(
               fit: FlexFit.loose,

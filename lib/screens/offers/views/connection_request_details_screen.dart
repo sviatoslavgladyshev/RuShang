@@ -1,5 +1,6 @@
 import 'dart:ui';
 import 'package:flutter/material.dart';
+import 'package:shop/components/custom_ui.dart';
 import 'package:intl/intl.dart';
 import 'package:shop/constants.dart';
 import 'package:shop/l10n/app_localizations.dart';
@@ -51,7 +52,7 @@ class ConnectionRequestDetailsScreen extends StatelessWidget {
     return Container(
       color: _bgPrimary,
       child: SafeArea(
-        child: Scaffold(
+        child: AppScaffold(
           backgroundColor: _bgPrimary,
           body: Column(
             children: [
@@ -395,7 +396,7 @@ class ConnectionRequestDetailsScreen extends StatelessWidget {
                 ),
               
               if (request.proposedValue != null && request.terms != null)
-                Divider(height: 1, color: borderColor(context)),
+                AppDivider(color: borderColor(context)),
 
               if (request.terms != null)
                 Padding(

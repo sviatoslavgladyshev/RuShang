@@ -118,9 +118,8 @@ class CategoryBtn extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return InkWell(
+    return GestureDetector(
       onTap: press,
-      borderRadius: const BorderRadius.all(Radius.circular(30)),
       child: Container(
         height: 36,
         padding: const EdgeInsets.symmetric(horizontal: defaultPadding),

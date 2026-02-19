@@ -1,10 +1,13 @@
 import 'package:flutter/material.dart';
+import 'package:shop/components/custom_ui.dart';
+import 'package:shop/components/shadcn_widgets.dart';
+import 'package:shop/components/app_toast.dart';
 import 'package:shop/constants.dart';
 import 'package:shop/l10n/app_localizations.dart';
 import 'package:shop/services/business_offer_service.dart';
 
 class CreateOfferScreen extends StatefulWidget {
-  final BusinessOfferModel? existingOffer; // For editing
+  final BusinessOfferModel? existingOffer;
 
   const CreateOfferScreen({super.key, this.existingOffer});
 
@@ -45,7 +48,6 @@ class _CreateOfferScreenState extends State<CreateOfferScreen> {
       _termsController.text = widget.existingOffer!.termsAndConditions ?? '';
       _expiresAt = widget.existingOffer!.expiresAt;
     } else {
-      // Default expiration: 30 days from now
       _expiresAt = DateTime.now().add(const Duration(days: 30));
     }
   }
@@ -109,12 +111,9 @@ class _CreateOfferScreenState extends State<CreateOfferScreen> {
         );
 
         if (success && mounted) {
-          ScaffoldMessenger.of(context).showSnackBar(
-            SnackBar(
-              content: Text(AppLocalizations.of(context)!.offerUpdated),
-              backgroundColor: successColor,
-            ),
-          );
+          AppToast.show(context,
+              message: AppLocalizations.of(context)!.offerUpdated,
+              backgroundColor: successColor);
           Navigator.pop(context, true);
         }
       } else {
@@ -142,23 +141,16 @@ class _CreateOfferScreenState extends State<CreateOfferScreen> {
         );
 
         if (offer != null && mounted) {
-          ScaffoldMessenger.of(context).showSnackBar(
-            SnackBar(
-              content: Text(AppLocalizations.of(context)!.offerCreated),
-              backgroundColor: successColor,
-            ),
-          );
+          AppToast.show(context,
+              message: AppLocalizations.of(context)!.offerCreated,
+              backgroundColor: successColor);
           Navigator.pop(context, true);
         }
       }
     } catch (e) {
       if (mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(
-            content: Text('Error: $e'),
-            backgroundColor: errorColor,
-          ),
-        );
+        AppToast.show(context,
+            message: 'Error: $e', backgroundColor: errorColor);
       }
     } finally {
       if (mounted) {
@@ -171,9 +163,10 @@ class _CreateOfferScreenState extends State<CreateOfferScreen> {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
 
-    return Scaffold(
-      appBar: AppBar(
+    return AppScaffold(
+      appBar: AppTopBar(
         title: Text(isEditing ? l10n.editOffer : l10n.createOffer),
+        showBackButton: true,
       ),
       body: SingleChildScrollView(
         padding: const EdgeInsets.all(defaultPadding),
@@ -182,7 +175,6 @@ class _CreateOfferScreenState extends State<CreateOfferScreen> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              // Title
               Text(
                 l10n.offerDetails,
                 style: Theme.of(context).textTheme.titleLarge?.copyWith(
@@ -190,14 +182,11 @@ class _CreateOfferScreenState extends State<CreateOfferScreen> {
                     ),
               ),
               const SizedBox(height: defaultPadding),
-              TextFormField(
+              AppTextFormField(
                 controller: _titleController,
-                decoration: InputDecoration(
-                  labelText: '${l10n.offerTitle} *',
-                  hintText: l10n.enterOfferTitle,
-                  border: const OutlineInputBorder(),
-                  prefixIcon: const Icon(Icons.local_offer),
-                ),
+                hintText: l10n.enterOfferTitle,
+                labelText: '${l10n.offerTitle} *',
+                prefixIcon: const Icon(Icons.local_offer),
                 validator: (value) {
                   if (value == null || value.isEmpty) {
                     return l10n.pleaseEnterOfferTitle;
@@ -206,26 +195,19 @@ class _CreateOfferScreenState extends State<CreateOfferScreen> {
                 },
               ),
               const SizedBox(height: defaultPadding),
-              TextFormField(
+              AppTextFormField(
                 controller: _descriptionController,
                 maxLines: 3,
-                decoration: InputDecoration(
-                  labelText: l10n.description,
-                  hintText: l10n.enterOfferDescription,
-                  border: const OutlineInputBorder(),
-                ),
+                hintText: l10n.enterOfferDescription,
+                labelText: l10n.description,
               ),
               const SizedBox(height: defaultPadding),
 
-              // Image URL
-              TextFormField(
+              AppTextFormField(
                 controller: _imageController,
-                decoration: InputDecoration(
-                  labelText: l10n.imageUrl,
-                  hintText: 'https://example.com/image.jpg',
-                  border: const OutlineInputBorder(),
-                  prefixIcon: const Icon(Icons.image),
-                ),
+                hintText: 'https://example.com/image.jpg',
+                labelText: l10n.imageUrl,
+                prefixIcon: const Icon(Icons.image),
               ),
               if (_imageController.text.isNotEmpty)
                 Padding(
@@ -247,7 +229,6 @@ class _CreateOfferScreenState extends State<CreateOfferScreen> {
                 ),
               const SizedBox(height: defaultPadding * 1.5),
 
-              // Pricing Section
               Text(
                 l10n.pricing,
                 style: Theme.of(context).textTheme.titleMedium?.copyWith(
@@ -258,27 +239,21 @@ class _CreateOfferScreenState extends State<CreateOfferScreen> {
               Row(
                 children: [
                   Expanded(
-                    child: TextFormField(
+                    child: AppTextFormField(
                       controller: _discountController,
                       keyboardType: TextInputType.number,
-                      decoration: InputDecoration(
-                        labelText: l10n.discountPercent,
-                        hintText: '20',
-                        border: const OutlineInputBorder(),
-                        suffixText: '%',
-                      ),
+                      hintText: '20',
+                      labelText: l10n.discountPercent,
+                      suffixText: '%',
                     ),
                   ),
                   const SizedBox(width: defaultPadding),
                   Expanded(
-                    child: TextFormField(
+                    child: AppTextFormField(
                       controller: _promoCodeController,
                       textCapitalization: TextCapitalization.characters,
-                      decoration: InputDecoration(
-                        labelText: l10n.promoCode,
-                        hintText: 'SAVE20',
-                        border: const OutlineInputBorder(),
-                      ),
+                      hintText: 'SAVE20',
+                      labelText: l10n.promoCode,
                     ),
                   ),
                 ],
@@ -287,35 +262,28 @@ class _CreateOfferScreenState extends State<CreateOfferScreen> {
               Row(
                 children: [
                   Expanded(
-                    child: TextFormField(
+                    child: AppTextFormField(
                       controller: _originalPriceController,
                       keyboardType: TextInputType.number,
-                      decoration: InputDecoration(
-                        labelText: l10n.originalPrice,
-                        hintText: '100',
-                        border: const OutlineInputBorder(),
-                        prefixText: '¥ ',
-                      ),
+                      hintText: '100',
+                      labelText: l10n.originalPrice,
+                      prefixText: '¥ ',
                     ),
                   ),
                   const SizedBox(width: defaultPadding),
                   Expanded(
-                    child: TextFormField(
+                    child: AppTextFormField(
                       controller: _offerPriceController,
                       keyboardType: TextInputType.number,
-                      decoration: InputDecoration(
-                        labelText: l10n.offerPrice,
-                        hintText: '80',
-                        border: const OutlineInputBorder(),
-                        prefixText: '¥ ',
-                      ),
+                      hintText: '80',
+                      labelText: l10n.offerPrice,
+                      prefixText: '¥ ',
                     ),
                   ),
                 ],
               ),
               const SizedBox(height: defaultPadding * 1.5),
 
-              // Expiration
               Text(
                 l10n.validity,
                 style: Theme.of(context).textTheme.titleMedium?.copyWith(
@@ -323,7 +291,7 @@ class _CreateOfferScreenState extends State<CreateOfferScreen> {
                     ),
               ),
               const SizedBox(height: defaultPadding),
-              InkWell(
+              GestureDetector(
                 onTap: _selectExpirationDate,
                 child: Container(
                   padding: const EdgeInsets.all(defaultPadding),
@@ -359,7 +327,6 @@ class _CreateOfferScreenState extends State<CreateOfferScreen> {
               ),
               const SizedBox(height: defaultPadding * 1.5),
 
-              // Terms
               Text(
                 l10n.termsAndConditions,
                 style: Theme.of(context).textTheme.titleMedium?.copyWith(
@@ -367,46 +334,29 @@ class _CreateOfferScreenState extends State<CreateOfferScreen> {
                     ),
               ),
               const SizedBox(height: defaultPadding),
-              TextFormField(
+              AppTextFormField(
                 controller: _termsController,
                 maxLines: 3,
-                decoration: InputDecoration(
-                  labelText: l10n.termsAndConditions,
-                  hintText: l10n.enterTerms,
-                  border: const OutlineInputBorder(),
-                ),
+                hintText: l10n.enterTerms,
+                labelText: l10n.termsAndConditions,
               ),
               const SizedBox(height: defaultPadding * 2),
 
-              // Submit Button
               SizedBox(
                 width: double.infinity,
                 height: 50,
-                child: ElevatedButton(
+                child: ShadcnPrimaryButton(
                   onPressed: _isLoading ? null : _submit,
-                  style: ElevatedButton.styleFrom(
-                    backgroundColor: primaryColor,
-                    foregroundColor: Colors.white,
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(12),
+                  color: primaryColor,
+                  loading: _isLoading,
+                  child: Text(
+                    isEditing ? l10n.updateOffer : l10n.publishOffer,
+                    style: const TextStyle(
+                      fontSize: 16,
+                      fontWeight: FontWeight.bold,
+                      color: Colors.white,
                     ),
                   ),
-                  child: _isLoading
-                      ? const SizedBox(
-                          height: 24,
-                          width: 24,
-                          child: CircularProgressIndicator(
-                            strokeWidth: 2,
-                            color: Colors.white,
-                          ),
-                        )
-                      : Text(
-                          isEditing ? l10n.updateOffer : l10n.publishOffer,
-                          style: const TextStyle(
-                            fontSize: 16,
-                            fontWeight: FontWeight.bold,
-                          ),
-                        ),
                 ),
               ),
               const SizedBox(height: defaultPadding),
@@ -417,4 +367,3 @@ class _CreateOfferScreenState extends State<CreateOfferScreen> {
     );
   }
 }
-

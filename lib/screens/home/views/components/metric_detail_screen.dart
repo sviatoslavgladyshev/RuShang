@@ -2,6 +2,7 @@ import 'dart:math' as math;
 import 'dart:ui'; // Required for PathMetrics
 import 'package:intl/intl.dart' as intl;
 import 'package:flutter/material.dart';
+import 'package:shop/components/custom_ui.dart';
 import 'package:shop/constants.dart';
 import 'package:shop/l10n/app_localizations.dart';
 import 'package:shop/components/shadcn_widgets.dart';
@@ -134,19 +135,16 @@ class _MetricDetailScreenState extends State<MetricDetailScreen> {
       }
     }
 
-    return Scaffold(
-      appBar: AppBar(
-        toolbarHeight: 56,
-        title: Padding(
-          padding: const EdgeInsets.only(top: 8.0),
-          child: Text(
-            widget.title,
-            style: Theme.of(context).textTheme.titleMedium?.copyWith(fontSize: 16),
-          ),
+    return AppScaffold(
+      appBar: AppTopBar(
+        showBackButton: true,
+        title: Text(
+          widget.title,
+          style: Theme.of(context).textTheme.titleMedium?.copyWith(fontSize: 16),
         ),
       ),
-      body: SafeArea(
-        child: Padding(
+      useSafeArea: true,
+      body: Padding(
           padding: const EdgeInsets.symmetric(horizontal: defaultPadding),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -206,12 +204,9 @@ class _MetricDetailScreenState extends State<MetricDetailScreen> {
                         transitionDuration: const Duration(milliseconds: 240),
                         pageBuilder: (ctx, a1, a2) {
                           return Center(
-                            child: Material(
-                              color: Colors.transparent,
-                              child: MetricCalendar(
-                                startDate: _customStart,
-                                endDate: _customEnd,
-                              ),
+                            child: MetricCalendar(
+                              startDate: _customStart,
+                              endDate: _customEnd,
                             ),
                           );
                         },
@@ -247,13 +242,12 @@ class _MetricDetailScreenState extends State<MetricDetailScreen> {
               // --- CHART ---
               SizedBox(
                 height: 260,
-                child: Card(
-                  elevation: 0,
+                child: AppCard(
                   color: isDark ? Theme.of(context).cardColor : Colors.white,
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(defaultBorderRadious),
-                    side: BorderSide(color: isDark ? Colors.grey[800]! : Colors.grey[300]!, width: 1),
-                  ),
+                  borderRadius: defaultBorderRadious,
+                  border: Border.all(color: isDark ? Colors.grey[800]! : Colors.grey[300]!, width: 1),
+                  boxShadow: const [],
+                  padding: EdgeInsets.zero,
                   child: Padding(
                     padding: const EdgeInsets.only(left: defaultPadding * 0.5, right: defaultPadding, top: defaultPadding + 2, bottom: defaultPadding + 2),
                     child: SimpleSparkline(
@@ -348,7 +342,6 @@ class _MetricDetailScreenState extends State<MetricDetailScreen> {
             ],
           ),
         ),
-      ),
     );
   }
 }
@@ -359,11 +352,10 @@ class _CustomDivider extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final isDark = Theme.of(context).brightness == Brightness.dark;
-    return Divider(
-      height: 1, 
+    return AppDivider(
       thickness: 1, 
       color: isDark ? Colors.grey[800]!.withOpacity(0.5) : Colors.grey[100],
-      indent: 56, // Indent to align with text, skipping icon
+      indent: 56,
     );
   }
 }

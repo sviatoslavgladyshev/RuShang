@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:shop/components/business/business_card.dart';
+import 'package:shop/components/custom_ui.dart';
 import 'package:shop/constants.dart';
 import 'package:shop/l10n/app_localizations.dart';
 import 'package:shop/models/product_model.dart';
@@ -72,7 +73,7 @@ class _PersonalizedRecommendationsState extends State<PersonalizedRecommendation
     if (_isLoading) {
       return const SizedBox(
         height: 200,
-        child: Center(child: CircularProgressIndicator()),
+        child: Center(child: AppSpinner()),
       );
     }
 
@@ -86,8 +87,7 @@ class _PersonalizedRecommendationsState extends State<PersonalizedRecommendation
         SectionTitle(
           title: l10n.recommendedForYou,
           textStyle: Theme.of(context).textTheme.titleSmall,
-          action: TextButton(
-            style: TextButton.styleFrom(foregroundColor: Colors.black),
+          action: AppTextButton(
             onPressed: () {
               Navigator.pushNamed(context, allRecommendationsScreenRoute);
             },
@@ -258,7 +258,7 @@ class _TrendingSectionState extends State<TrendingSection> {
     if (_isLoading) {
       return const SizedBox(
         height: 200,
-        child: Center(child: CircularProgressIndicator()),
+        child: Center(child: AppSpinner()),
       );
     }
 
@@ -381,7 +381,7 @@ class _B2BPartnerRecommendationsState extends State<B2BPartnerRecommendations> {
     if (_isLoading) {
       return const SizedBox(
         height: 200,
-        child: Center(child: CircularProgressIndicator()),
+        child: Center(child: AppSpinner()),
       );
     }
 

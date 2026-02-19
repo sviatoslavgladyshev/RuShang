@@ -58,7 +58,7 @@ class UserService {
   /// Get user data from backend
   static Future<Map<String, dynamic>?> getUserData() async {
     try {
-      final resp = await ApiService.get('/users/me');
+      final resp = await ApiService.get('/auth/me');
       if (resp['success'] == true && resp['data'] != null) return resp['data'] as Map<String, dynamic>;
       return null;
     } catch (e) {

@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_rating_bar/flutter_rating_bar.dart';
+import 'package:shop/components/app_toast.dart';
+import 'package:shop/components/custom_ui.dart';
 import 'package:shop/l10n/app_localizations.dart';
 import 'package:shop/utils/translation_service.dart';
 
@@ -106,14 +108,10 @@ class _ReviewItemCardState extends State<ReviewItemCard> {
           _isTranslating = false;
         });
         
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(
-            content: Text(
-              '${AppLocalizations.of(context)!.translationFailed}: ${_translationError ?? "Unknown error"}',
-            ),
-            backgroundColor: Theme.of(context).colorScheme.error,
-            duration: const Duration(seconds: 4),
-          ),
+        AppToast.show(
+          context,
+          message: '${AppLocalizations.of(context)!.translationFailed}: ${_translationError ?? "Unknown error"}',
+          backgroundColor: Theme.of(context).colorScheme.error,
         );
       }
     }
@@ -126,14 +124,13 @@ class _ReviewItemCardState extends State<ReviewItemCard> {
         ? _translatedText!
         : widget.reviewText;
 
-    return Card(
+    return AppCard(
       margin: const EdgeInsets.symmetric(
         horizontal: defaultPadding,
         vertical: defaultPadding / 2,
       ),
-      child: Padding(
-        padding: const EdgeInsets.all(defaultPadding),
-        child: Column(
+      padding: const EdgeInsets.all(defaultPadding),
+      child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Row(
@@ -228,15 +225,9 @@ class _ReviewItemCardState extends State<ReviewItemCard> {
                     padding: const EdgeInsets.symmetric(horizontal: defaultPadding),
                     child: Row(
                       children: [
-                        SizedBox(
-                          width: 16,
-                          height: 16,
-                          child: CircularProgressIndicator(
-                            strokeWidth: 2,
-                            valueColor: AlwaysStoppedAnimation<Color>(
-                              Theme.of(context).colorScheme.primary,
-                            ),
-                          ),
+                        AppSpinner(
+                          size: 5,
+                          color: Theme.of(context).colorScheme.primary,
                         ),
                         const SizedBox(width: defaultPadding / 2),
                         Text(
@@ -247,21 +238,26 @@ class _ReviewItemCardState extends State<ReviewItemCard> {
                     ),
                   )
                 else
-                  TextButton.icon(
+                  AppTextButton(
                     onPressed: _translateText,
-                    icon: Icon(
-                      _isTranslated ? Icons.close : Icons.translate,
-                      size: 18,
-                    ),
-                    label: Text(
-                      _isTranslated ? l10n.showOriginal : l10n.translate,
+                    child: Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Icon(
+                          _isTranslated ? Icons.close : Icons.translate,
+                          size: 18,
+                        ),
+                        const SizedBox(width: 4),
+                        Text(
+                          _isTranslated ? l10n.showOriginal : l10n.translate,
+                        ),
+                      ],
                     ),
                   ),
               ],
             ),
           ],
         ),
-      ),
     );
   }
 }

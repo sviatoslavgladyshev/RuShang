@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:shop/components/custom_ui.dart';
 
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:shop/l10n/app_localizations.dart';
@@ -29,7 +30,7 @@ class SearchForm extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Form(
-      child: TextFormField(
+      child: AppTextFormField(
         autofocus: autofocus,
         focusNode: focusNode,
         enabled: isEnabled,
@@ -38,39 +39,34 @@ class SearchForm extends StatelessWidget {
         onFieldSubmitted: onFieldSubmitted,
         validator: validator,
         textInputAction: TextInputAction.search,
-        decoration: InputDecoration(
-          hintText: AppLocalizations.of(context)?.findPlace ?? "Find something...",
-          filled: false,
-          border: secodaryOutlineInputBorder(context),
-          enabledBorder: secodaryOutlineInputBorder(context),
-          prefixIcon: Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 10),
-            child: SvgPicture.asset(
-              "assets/icons/Search.svg",
-              height: 24,
-              color: Theme.of(context).iconTheme.color!.withOpacity(0.3),
-            ),
+        hintText: AppLocalizations.of(context)?.findPlace ?? "Find something...",
+        prefixIcon: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 10),
+          child: SvgPicture.asset(
+            "assets/icons/Search.svg",
+            height: 24,
+            color: Theme.of(context).iconTheme.color!.withOpacity(0.3),
           ),
-          suffixIcon: SizedBox(
-            width: 40,
-            child: Row(
-              children: [
-                const SizedBox(
-                  height: 24,
-                  child: VerticalDivider(width: 1),
-                ),
-                Expanded(
-                  child: IconButton(
-                    onPressed: onTabFilter,
-                    icon: SvgPicture.asset(
-                      "assets/icons/Filter.svg",
-                      height: 24,
-                      color: Theme.of(context).iconTheme.color,
-                    ),
+        ),
+        suffixIcon: SizedBox(
+          width: 40,
+          child: Row(
+            children: [
+              const SizedBox(
+                height: 24,
+                child: VerticalDivider(width: 1),
+              ),
+              Expanded(
+                child: AppIconButton(
+                  onPressed: onTabFilter,
+                  icon: SvgPicture.asset(
+                    "assets/icons/Filter.svg",
+                    height: 24,
+                    color: Theme.of(context).iconTheme.color,
                   ),
                 ),
-              ],
-            ),
+              ),
+            ],
           ),
         ),
       ),

@@ -889,6 +889,9 @@ class AppLocalizationsZh extends AppLocalizations {
   String get verificationCodeSentToPhone => '验证码已发送！';
 
   @override
+  String get verificationCodeSentToEmail => '验证码已发送到您的邮箱！';
+
+  @override
   String codeSentToPhoneMessage(String phoneNumber) {
     return '代码已发送至：$phoneNumber\n\n请检查您的短信。代码应在几秒钟内到达。';
   }
@@ -2014,4 +2017,13 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get ok => '确定';
+
+  @override
+  String get signInWithAlibabaCloud => '使用阿里云登录';
+
+  @override
+  String get continueWithAlibabaCloud => '使用阿里云继续';
+
+  @override
+  String get or => '或';
 }

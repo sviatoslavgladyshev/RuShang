@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:shop/components/shadcn_widgets.dart';
 import 'package:shop/l10n/app_localizations.dart';
 
 import '../../../../constants.dart';
@@ -31,10 +32,9 @@ class ProductQuantity extends StatelessWidget {
             SizedBox(
               height: 40,
               width: 40,
-              child: OutlinedButton(
+              child: ShadcnGhostButton(
                 onPressed: onDecrement,
-                style: OutlinedButton.styleFrom(
-                    padding: const EdgeInsets.all(defaultPadding / 2)),
+                padding: const EdgeInsets.all(defaultPadding / 2),
                 child: SvgPicture.asset(
                   "assets/icons/Minus.svg",
                   color: Theme.of(context).iconTheme.color,
@@ -56,10 +56,9 @@ class ProductQuantity extends StatelessWidget {
             SizedBox(
               height: 40,
               width: 40,
-              child: OutlinedButton(
+              child: ShadcnGhostButton(
                 onPressed: onIncrement,
-                style: OutlinedButton.styleFrom(
-                    padding: const EdgeInsets.all(defaultPadding / 2)),
+                padding: const EdgeInsets.all(defaultPadding / 2),
                 child: SvgPicture.asset(
                   "assets/icons/Plus1.svg",
                   color: Theme.of(context).iconTheme.color,

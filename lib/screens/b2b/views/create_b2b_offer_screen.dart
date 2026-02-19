@@ -1,4 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:shop/components/custom_ui.dart';
+import 'package:shop/components/shadcn_widgets.dart';
+import 'package:shop/components/app_toast.dart';
 import 'package:shop/constants.dart';
 import 'package:shop/l10n/app_localizations.dart';
 import 'package:shop/services/b2b_offer_service.dart';
@@ -93,15 +96,11 @@ class _CreateB2BOfferScreenState extends State<CreateB2BOfferScreen> {
       if (mounted) {
         if (offer != null) {
           final l10n = AppLocalizations.of(context)!;
-          ScaffoldMessenger.of(context).showSnackBar(
-            SnackBar(content: Text(l10n.offerSentSuccessfully)),
-          );
+          AppToast.show(context, message: l10n.offerSentSuccessfully);
           Navigator.pop(context, true);
         } else {
           final l10n = AppLocalizations.of(context)!;
-          ScaffoldMessenger.of(context).showSnackBar(
-            SnackBar(content: Text(l10n.errorOccurred)),
-          );
+          AppToast.show(context, message: l10n.errorOccurred);
           setState(() => _isSubmitting = false);
         }
       }
@@ -109,9 +108,7 @@ class _CreateB2BOfferScreenState extends State<CreateB2BOfferScreen> {
       print('Error creating B2B offer: $e');
       if (mounted) {
         final l10n = AppLocalizations.of(context)!;
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text(l10n.errorOccurred)),
-        );
+        AppToast.show(context, message: l10n.errorOccurred);
         setState(() => _isSubmitting = false);
       }
     }
@@ -121,16 +118,16 @@ class _CreateB2BOfferScreenState extends State<CreateB2BOfferScreen> {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
 
-    return Scaffold(
-      appBar: AppBar(
+    return AppScaffold(
+      appBar: AppTopBar(
         title: Text(l10n.sendOffer),
+        showBackButton: true,
       ),
       body: Form(
         key: _formKey,
         child: ListView(
           padding: const EdgeInsets.all(defaultPadding),
           children: [
-            // Target business info
             Container(
               padding: const EdgeInsets.all(defaultPadding),
               decoration: BoxDecoration(
@@ -161,7 +158,6 @@ class _CreateB2BOfferScreenState extends State<CreateB2BOfferScreen> {
             ),
             const SizedBox(height: defaultPadding * 1.5),
 
-            // Offer type
             Text(
               l10n.offerType,
               style: Theme.of(context).textTheme.titleSmall,
@@ -182,20 +178,14 @@ class _CreateB2BOfferScreenState extends State<CreateB2BOfferScreen> {
             ),
             const SizedBox(height: defaultPadding * 1.5),
 
-            // Title
             Text(
               l10n.title,
               style: Theme.of(context).textTheme.titleSmall,
             ),
             const SizedBox(height: defaultPadding / 2),
-            TextFormField(
+            AppTextFormField(
               controller: _titleController,
-              decoration: InputDecoration(
-                hintText: l10n.offerTitle,
-                border: OutlineInputBorder(
-                  borderRadius: BorderRadius.circular(defaultBorderRadious),
-                ),
-              ),
+              hintText: l10n.offerTitle,
               validator: (value) {
                 if (value == null || value.trim().isEmpty) {
                   return l10n.pleaseEnterTitle;
@@ -205,88 +195,56 @@ class _CreateB2BOfferScreenState extends State<CreateB2BOfferScreen> {
             ),
             const SizedBox(height: defaultPadding * 1.5),
 
-            // Description
             Text(
               l10n.description,
               style: Theme.of(context).textTheme.titleSmall,
             ),
             const SizedBox(height: defaultPadding / 2),
-            TextFormField(
+            AppTextFormField(
               controller: _descriptionController,
               maxLines: 4,
-              decoration: InputDecoration(
-                hintText: l10n.offerDescription,
-                border: OutlineInputBorder(
-                  borderRadius: BorderRadius.circular(defaultBorderRadious),
-                ),
-              ),
+              hintText: l10n.offerDescription,
             ),
             const SizedBox(height: defaultPadding * 1.5),
 
-            // Terms
             Text(
               l10n.terms,
               style: Theme.of(context).textTheme.titleSmall,
             ),
             const SizedBox(height: defaultPadding / 2),
-            TextFormField(
+            AppTextFormField(
               controller: _termsController,
               maxLines: 3,
-              decoration: InputDecoration(
-                hintText: l10n.offerTerms,
-                border: OutlineInputBorder(
-                  borderRadius: BorderRadius.circular(defaultBorderRadious),
-                ),
-              ),
+              hintText: l10n.offerTerms,
             ),
             const SizedBox(height: defaultPadding * 1.5),
 
-            // Proposed value
             Text(
               l10n.proposedValue,
               style: Theme.of(context).textTheme.titleSmall,
             ),
             const SizedBox(height: defaultPadding / 2),
-            TextFormField(
+            AppTextFormField(
               controller: _valueController,
               keyboardType: TextInputType.number,
-              decoration: InputDecoration(
-                hintText: '0.00',
-                prefixText: 'CNY ',
-                border: OutlineInputBorder(
-                  borderRadius: BorderRadius.circular(defaultBorderRadious),
-                ),
-              ),
+              hintText: '0.00',
+              prefixText: 'CNY ',
             ),
             const SizedBox(height: defaultPadding * 2),
 
-            // Submit button
             SizedBox(
               height: 50,
-              child: ElevatedButton(
+              child: ShadcnPrimaryButton(
                 onPressed: _isSubmitting ? null : _submitOffer,
-                style: ElevatedButton.styleFrom(
-                  backgroundColor: primaryColor,
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(defaultBorderRadious),
+                color: primaryColor,
+                loading: _isSubmitting,
+                child: Text(
+                  l10n.sendOffer,
+                  style: const TextStyle(
+                    color: Colors.white,
+                    fontWeight: FontWeight.bold,
                   ),
                 ),
-                child: _isSubmitting
-                    ? const SizedBox(
-                        width: 24,
-                        height: 24,
-                        child: CircularProgressIndicator(
-                          color: Colors.white,
-                          strokeWidth: 2,
-                        ),
-                      )
-                    : Text(
-                        l10n.sendOffer,
-                        style: const TextStyle(
-                          color: Colors.white,
-                          fontWeight: FontWeight.bold,
-                        ),
-                      ),
               ),
             ),
           ],
@@ -295,4 +253,3 @@ class _CreateB2BOfferScreenState extends State<CreateB2BOfferScreen> {
     );
   }
 }
-

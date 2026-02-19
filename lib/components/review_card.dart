@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_rating_bar/flutter_rating_bar.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:shop/l10n/app_localizations.dart';
+import 'package:shop/components/shadcn_widgets.dart';
 
 import '../constants.dart';
 
@@ -125,14 +126,9 @@ class RateBar extends StatelessWidget {
               borderRadius: const BorderRadius.all(
                 Radius.circular(defaultBorderRadious),
               ),
-              child: LinearProgressIndicator(
-                minHeight: 6,
+              child: ShadProgress(
+                height: 6,
                 color: warningColor,
-                backgroundColor: Theme.of(context)
-                    .textTheme
-                    .bodyLarge!
-                    .color!
-                    .withOpacity(0.05),
                 value: value,
               ),
             ),

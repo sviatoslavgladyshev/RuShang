@@ -1,8 +1,12 @@
 import 'package:flutter/material.dart';
+import 'package:shop/route/custom_page_route.dart';
+import 'package:shop/components/shadcn_widgets.dart';
+import 'package:shop/components/app_toast.dart';
 import 'package:shop/constants.dart';
 import 'package:shop/l10n/app_localizations.dart';
 import 'package:shop/screens/messages/views/chat_screen.dart';
 import 'package:shop/services/chat_service.dart';
+import 'package:shop/components/custom_ui.dart';
 
 /// Screen to start a new chat with a business
 /// Supports both user-to-business and B2B chats
@@ -57,8 +61,7 @@ class _StartChatScreenState extends State<StartChatScreen> {
       if (mounted) {
         Navigator.pushReplacement(
           context,
-          MaterialPageRoute(
-            builder: (_) => ChatScreen(
+          createCustomPageRoute(child: ChatScreen(
               chatId: chat.id,
               otherName: widget.businessName,
               otherImage: widget.businessImage,
@@ -70,12 +73,7 @@ class _StartChatScreenState extends State<StartChatScreen> {
       }
     } catch (e) {
       if (mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(
-            content: Text('Error: $e'),
-            backgroundColor: errorColor,
-          ),
-        );
+        AppToast.show(context, message: 'Error: $e');
       }
     } finally {
       if (mounted) {
@@ -88,8 +86,9 @@ class _StartChatScreenState extends State<StartChatScreen> {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
 
-    return Scaffold(
-      appBar: AppBar(
+    return AppScaffold(
+      appBar: AppTopBar(
+        showBackButton: true,
         title: Text(l10n.newMessage),
       ),
       body: Padding(
@@ -158,16 +157,11 @@ class _StartChatScreenState extends State<StartChatScreen> {
                   ),
             ),
             const SizedBox(height: defaultPadding),
-            TextField(
+            AppTextField(
               controller: _messageController,
               maxLines: 5,
               textCapitalization: TextCapitalization.sentences,
-              decoration: InputDecoration(
-                hintText: l10n.writeYourMessage,
-                border: OutlineInputBorder(
-                  borderRadius: BorderRadius.circular(12),
-                ),
-              ),
+              hintText: l10n.writeYourMessage,
             ),
             const Spacer(),
 
@@ -175,24 +169,10 @@ class _StartChatScreenState extends State<StartChatScreen> {
             SizedBox(
               width: double.infinity,
               height: 50,
-              child: ElevatedButton(
+              child: ShadcnPrimaryButton(
                 onPressed: _isLoading ? null : _startChat,
-                style: ElevatedButton.styleFrom(
-                  backgroundColor: primaryColor,
-                  foregroundColor: Colors.white,
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(12),
-                  ),
-                ),
                 child: _isLoading
-                    ? const SizedBox(
-                        height: 24,
-                        width: 24,
-                        child: CircularProgressIndicator(
-                          strokeWidth: 2,
-                          color: Colors.white,
-                        ),
-                      )
+                    ? const AppSpinner(size: 5)
                     : Text(
                         l10n.sendMessage,
                         style: const TextStyle(

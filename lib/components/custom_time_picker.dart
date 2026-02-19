@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:shop/constants.dart';
 import 'package:shop/l10n/app_localizations.dart';
+import 'package:shop/components/custom_ui.dart';
+import 'package:shop/components/app_toast.dart';
 import 'text_styles.dart';
 
 class CustomTimePicker extends StatefulWidget {
@@ -75,27 +77,14 @@ class _CustomTimePickerState extends State<CustomTimePicker> {
       if (modalHour == 0) modalHour = 12;
     }
 
-    showModalBottomSheet(
-      context: context,
-      backgroundColor: Colors.transparent,
-      isScrollControlled: true,
-      builder: (context) {
-        final l10n = AppLocalizations.of(context)!;
-        return StatefulBuilder(
-          builder: (context, setModalState) {
-            return Container(
-              decoration: BoxDecoration(
-                color: Theme.of(context).scaffoldBackgroundColor,
-                borderRadius: const BorderRadius.vertical(top: Radius.circular(28)),
-                boxShadow: [
-                  BoxShadow(
-                    color: Colors.black.withValues(alpha: 0.15),
-                    blurRadius: 20,
-                    offset: const Offset(0, -6),
-                  ),
-                ],
-              ),
-              child: Padding(
+    showAppBottomSheet(
+      context,
+      child: Builder(
+        builder: (context) {
+          final l10n = AppLocalizations.of(context)!;
+          return StatefulBuilder(
+            builder: (context, setModalState) {
+              return Padding(
                 padding: EdgeInsets.only(
                   bottom: MediaQuery.of(context).viewInsets.bottom + defaultPadding * 2,
                   left: defaultPadding * 1.25,
@@ -105,16 +94,6 @@ class _CustomTimePickerState extends State<CustomTimePicker> {
                 child: Column(
                   mainAxisSize: MainAxisSize.min,
                   children: [
-                    // Handle bar
-                    Container(
-                      width: 40,
-                      height: 4,
-                      decoration: BoxDecoration(
-                        color: Theme.of(context).colorScheme.onSurface.withValues(alpha: 0.15),
-                        borderRadius: BorderRadius.circular(2),
-                      ),
-                    ),
-                    const SizedBox(height: defaultPadding * 1.25),
                     
                     // Title with icon
                     Row(
@@ -315,11 +294,11 @@ class _CustomTimePickerState extends State<CustomTimePicker> {
                     ),
                   ],
                 ),
-              ),
-            );
-          },
-        );
-      },
+              );
+            },
+          );
+        },
+      ),
     );
   }
 
@@ -646,7 +625,7 @@ class _CustomTimePickerState extends State<CustomTimePicker> {
             onTap: () {
               final uses24 = MediaQuery.of(context).alwaysUse24HourFormat;
               final msg = uses24 ? 'Device uses 24-hour format' : 'Device uses 12-hour format';
-              ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(msg)));
+              AppToast.show(context, message: msg);
             },
             child: Container(
               padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),

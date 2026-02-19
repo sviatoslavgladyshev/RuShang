@@ -8,8 +8,6 @@ import 'package:shop/route/router.dart' as router;
 import 'package:shop/theme/app_theme.dart';
 import 'package:shop/constants.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:firebase_core/firebase_core.dart';
-import 'package:shop/firebase_options.dart';
 import 'package:shop/services/user_service.dart';
 import 'package:shop/utils/translation_service.dart';
 import 'package:shop/dev_preview.dart';
@@ -31,10 +29,6 @@ void main() async {
     print('Warning: Could not load .env file: $e');
   }
   
-  await Firebase.initializeApp(
-    options: DefaultFirebaseOptions.currentPlatform,
-  );
-
   final translateApiKey = dotenv.env['GOOGLE_TRANSLATE_API_KEY'] ?? 
       const String.fromEnvironment('GOOGLE_TRANSLATE_API_KEY', defaultValue: '');
   if (translateApiKey.isNotEmpty) {

@@ -1,5 +1,6 @@
 import 'dart:async';
 import 'package:flutter/material.dart';
+import 'package:shop/components/custom_ui.dart';
 import 'package:shop/constants.dart';
 import 'package:shop/services/google_places_service.dart';
 import 'text_styles.dart';
@@ -147,17 +148,11 @@ class _CustomAddressFieldState extends State<CustomAddressField> {
                         ),
                     prefixIcon: null,
                     suffixIcon: _isLoading
-                        ? SizedBox(
-                            width: 20,
-                            height: 20,
-                            child: Padding(
-                              padding: const EdgeInsets.all(12.0),
-                              child: CircularProgressIndicator(
-                                strokeWidth: 2,
-                                valueColor: AlwaysStoppedAnimation<Color>(
-                                    Theme.of(context).colorScheme.secondary,
-                                  ),
-                              ),
+                        ? Padding(
+                            padding: const EdgeInsets.all(12.0),
+                            child: AppSpinner(
+                              size: 5,
+                              color: Theme.of(context).colorScheme.secondary,
                             ),
                           )
                         : null,
@@ -182,9 +177,17 @@ class _CustomAddressFieldState extends State<CustomAddressField> {
                 top: 60, // Position below the input field
                 left: 0,
                 right: 0,
-                child: Material(
-                  elevation: 4,
-                  borderRadius: BorderRadius.circular(20),
+                    child: Container(
+                  decoration: BoxDecoration(
+                    borderRadius: BorderRadius.circular(20),
+                    boxShadow: [
+                      BoxShadow(
+                        color: Colors.black.withOpacity(0.12),
+                        blurRadius: 8,
+                        offset: const Offset(0, 4),
+                      ),
+                    ],
+                  ),
                   child: Container(
                     constraints: const BoxConstraints(maxHeight: 300),
                     decoration: BoxDecoration(
@@ -202,7 +205,7 @@ class _CustomAddressFieldState extends State<CustomAddressField> {
                         itemCount: _predictions.length,
                         itemBuilder: (context, index) {
                           final prediction = _predictions[index];
-                          return InkWell(
+                          return GestureDetector(
                             onTap: () => _selectPlace(prediction),
                             child: Container(
                               padding: const EdgeInsets.symmetric(

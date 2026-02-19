@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:shop/components/custom_ui.dart';
 import 'package:shop/l10n/app_localizations.dart';
 
 import '../constants.dart';
@@ -123,7 +124,7 @@ class CardInfo extends StatelessWidget {
           if (isSelected) const SizedBox(height: defaultPadding),
           if (isSelected)
             Form(
-              child: TextFormField(
+              child: AppTextFormField(
                 validator: (value) {
                   return null;
                 },
@@ -133,21 +134,18 @@ class CardInfo extends StatelessWidget {
                 inputFormatters: [
                   FilteringTextInputFormatter.digitsOnly,
                 ],
-                decoration: InputDecoration(
-                  hintText: AppLocalizations.of(context)!.cvv,
-                  counterText: "",
-                  prefixIcon: Padding(
-                    padding: const EdgeInsets.symmetric(
-                        vertical: defaultPadding * 0.75),
-                    child: SvgPicture.asset(
-                      "assets/icons/CVV.svg",
-                      colorFilter: ColorFilter.mode(
-                          Theme.of(context)
-                              .inputDecorationTheme
-                              .hintStyle!
-                              .color!,
-                          BlendMode.srcIn),
-                    ),
+                hintText: AppLocalizations.of(context)!.cvv,
+                prefixIcon: Padding(
+                  padding: const EdgeInsets.symmetric(
+                      vertical: defaultPadding * 0.75),
+                  child: SvgPicture.asset(
+                    "assets/icons/CVV.svg",
+                    colorFilter: ColorFilter.mode(
+                        Theme.of(context)
+                            .inputDecorationTheme
+                            .hintStyle!
+                            .color!,
+                        BlendMode.srcIn),
                   ),
                 ),
               ),

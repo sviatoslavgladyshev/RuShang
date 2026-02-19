@@ -2,7 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:shop/components/cart_button.dart';
 import 'package:shop/components/custom_modal_bottom_sheet.dart';
+import 'package:shop/components/custom_ui.dart';
 import 'package:shop/components/network_image_with_loader.dart';
+import 'package:shop/components/shadcn_back_button.dart';
 import 'package:shop/l10n/app_localizations.dart';
 import 'package:shop/screens/product/views/added_to_cart_message_screen.dart';
 import 'package:shop/screens/product/views/components/product_list_tile.dart';
@@ -25,7 +27,7 @@ class ProductBuyNowScreen extends StatefulWidget {
 class _ProductBuyNowScreenState extends State<ProductBuyNowScreen> {
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
+    return AppScaffold(
       bottomNavigationBar: CartButton(
         price: 269.4,
         title: AppLocalizations.of(context)!.addToCart,
@@ -48,12 +50,12 @@ class _ProductBuyNowScreenState extends State<ProductBuyNowScreen> {
             child: Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                const BackButton(),
+                const ShadcnBackButton(),
                 Text(
                   sampleProductName,
                   style: Theme.of(context).textTheme.titleSmall,
                 ),
-                IconButton(
+                AppIconButton(
                   onPressed: () {},
                   icon: SvgPicture.asset(
                     "assets/icons/Bookmark.svg",
@@ -96,7 +98,7 @@ class _ProductBuyNowScreenState extends State<ProductBuyNowScreen> {
                     ),
                   ),
                 ),
-                const SliverToBoxAdapter(child: Divider()),
+                const SliverToBoxAdapter(child: AppDivider()),
                 SliverToBoxAdapter(
                   child: SelectedColors(
                     colors: const [

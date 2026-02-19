@@ -3,6 +3,8 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:shop/components/custom_ui.dart';
+import 'package:shop/components/shadcn_widgets.dart';
 import 'package:shop/l10n/app_localizations.dart';
 import 'package:url_launcher/url_launcher.dart';
 
@@ -62,7 +64,7 @@ class _BuyFullKitState extends State<BuyFullKit> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
+    return AppScaffold(
       body: Stack(
         fit: StackFit.expand,
         children: [
@@ -113,7 +115,7 @@ class _BuyFullKitState extends State<BuyFullKit> {
                       Row(
                         children: [
                           Expanded(
-                            child: ElevatedButton.icon(
+                            child: ShadcnPrimaryButton(
                               onPressed: () async {
                                 await Clipboard.setData(const ClipboardData(
                                         text:
@@ -130,34 +132,41 @@ class _BuyFullKitState extends State<BuyFullKit> {
                                   });
                                 });
                               },
-                              // child: Text("Get full kit"),
-                              label:
+                              child: Row(
+                                mainAxisSize: MainAxisSize.min,
+                                children: [
+                                  SvgPicture.asset(
+                                    "assets/icons/world_map.svg",
+                                    colorFilter: const ColorFilter.mode(
+                                      Colors.white,
+                                      BlendMode.srcIn,
+                                    ),
+                                  ),
+                                  const SizedBox(width: 8),
                                   Text(_isCopied ? "Link Copyed" : "Copy link"),
-                              icon: SvgPicture.asset(
-                                "assets/icons/world_map.svg",
-                                colorFilter: const ColorFilter.mode(
-                                  Colors.white,
-                                  BlendMode.srcIn,
-                                ),
+                                ],
                               ),
                             ),
                           ),
                           const SizedBox(width: defaultPadding),
                           Expanded(
-                            child: OutlinedButton.icon(
+                            child: ShadcnGhostButton(
                               onPressed: () async {
                                 buyLink();
                               },
-                              // child: Text("Get full kit"),
-                              label: Text(AppLocalizations.of(context)!.getFullCode),
-                              icon: SvgPicture.asset(
-                                "assets/icons/Bag.svg",
-                                colorFilter: const ColorFilter.mode(
-                                  primaryColor,
-                                  BlendMode.srcIn,
-                                ),
-                                // height: 24,
-                                // width: 24,
+                              child: Row(
+                                mainAxisSize: MainAxisSize.min,
+                                children: [
+                                  SvgPicture.asset(
+                                    "assets/icons/Bag.svg",
+                                    colorFilter: const ColorFilter.mode(
+                                      primaryColor,
+                                      BlendMode.srcIn,
+                                    ),
+                                  ),
+                                  const SizedBox(width: 8),
+                                  Text(AppLocalizations.of(context)!.getFullCode),
+                                ],
                               ),
                             ),
                           ),

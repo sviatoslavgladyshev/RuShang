@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:shop/components/shadcn_widgets.dart';
 import 'package:shop/components/business/business_card.dart';
+import 'package:shop/components/custom_ui.dart';
 import 'package:shop/l10n/app_localizations.dart';
 import 'package:shop/models/product_model.dart';
 import 'package:shop/route/route_constants.dart';
@@ -204,38 +206,20 @@ class _BookmarkScreenState extends State<BookmarkScreen> {
   }
 
   void _showFilterDialog() {
-    showModalBottomSheet(
-      context: context,
-      isScrollControlled: true,
-      shape: const RoundedRectangleBorder(
-        borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
-      ),
-      builder: (context) => StatefulBuilder(
-        builder: (context, setModalState) => Container(
+    showAppBottomSheet(
+      context,
+      child: StatefulBuilder(
+        builder: (context, setModalState) => Padding(
           padding: EdgeInsets.only(
             left: defaultPadding,
             right: defaultPadding,
             top: defaultPadding,
             bottom: MediaQuery.of(context).viewInsets.bottom + defaultPadding,
           ),
-          decoration: const BoxDecoration(
-            borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
-          ),
           child: Column(
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Center(
-                child: Container(
-                  width: 40,
-                  height: 4,
-                  margin: const EdgeInsets.only(bottom: defaultPadding),
-                  decoration: BoxDecoration(
-                    color: Colors.grey[300],
-                    borderRadius: BorderRadius.circular(2),
-                  ),
-                ),
-              ),
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
@@ -245,7 +229,7 @@ class _BookmarkScreenState extends State<BookmarkScreen> {
                       fontWeight: FontWeight.bold,
                     ),
                   ),
-                  TextButton.icon(
+                  AppTextButton(
                     onPressed: () {
                       setModalState(() {
                         _selectedCategory = null;
@@ -254,12 +238,18 @@ class _BookmarkScreenState extends State<BookmarkScreen> {
                       });
                       setState(() {});
                     },
-                    icon: const Icon(Icons.refresh, size: 18),
-                    label: Text(AppLocalizations.of(context)!.reset),
+                    child: Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        const Icon(Icons.refresh, size: 18),
+                        const SizedBox(width: 4),
+                        Text(AppLocalizations.of(context)!.reset),
+                      ],
+                    ),
                   ),
                 ],
               ),
-              const Divider(),
+              const AppDivider(),
               const SizedBox(height: defaultPadding),
               _buildFilterSection(
                 context,
@@ -365,12 +355,7 @@ class _BookmarkScreenState extends State<BookmarkScreen> {
               SizedBox(
                 width: double.infinity,
                 height: 50,
-                child: ElevatedButton(
-                  style: ElevatedButton.styleFrom(
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(12),
-                    ),
-                  ),
+                child: ShadcnPrimaryButton(
                   onPressed: () {
                     setState(() {});
                     Navigator.pop(context);
@@ -429,8 +414,8 @@ class _BookmarkScreenState extends State<BookmarkScreen> {
   @override
   Widget build(BuildContext context) {
     if (_isLoading) {
-      return const Scaffold(
-        body: Center(child: CircularProgressIndicator()),
+      return const AppScaffold(
+        body: Center(child: AppSpinner()),
       );
     }
 
@@ -442,7 +427,7 @@ class _BookmarkScreenState extends State<BookmarkScreen> {
         ? _filteredOtherBusinesses 
         : <BusinessModel>[];
     
-    return Scaffold(
+    return AppScaffold(
       body: CustomScrollView(
         slivers: [
           SliverAppBar(
@@ -457,7 +442,7 @@ class _BookmarkScreenState extends State<BookmarkScreen> {
                       : AppLocalizations.of(context)!.favorites,
                   style: Theme.of(context).textTheme.titleLarge,
                 ),
-                IconButton(
+                AppIconButton(
                   icon: const Icon(Icons.filter_list),
                   onPressed: _showFilterDialog,
                   tooltip: AppLocalizations.of(context)!.filters,

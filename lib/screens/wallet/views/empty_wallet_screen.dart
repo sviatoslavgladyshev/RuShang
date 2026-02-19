@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:shop/components/custom_ui.dart';
 import 'package:shop/l10n/app_localizations.dart';
 
 import '../../../constants.dart';
@@ -9,12 +10,13 @@ class EmptyWalletScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(
+    return AppScaffold(
+      appBar: AppTopBar(
+        showBackButton: true,
         title: Text(AppLocalizations.of(context)!.wallet),
       ),
-      body: SafeArea(
-        child: Column(
+      useSafeArea: true,
+      body: Column(
           children: [
             Padding(
               padding: const EdgeInsets.all(defaultPadding),
@@ -46,7 +48,6 @@ class EmptyWalletScreen extends StatelessWidget {
             const Spacer(flex: 2),
           ],
         ),
-      ),
     );
   }
 }

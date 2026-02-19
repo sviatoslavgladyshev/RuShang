@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:cached_network_image/cached_network_image.dart';
+import 'package:shop/components/custom_ui.dart';
 import 'package:shop/constants.dart';
+import 'package:shop/route/custom_page_route.dart';
 import 'package:shop/l10n/app_localizations.dart';
 import 'package:shop/screens/messages/views/chat_screen.dart';
 import 'package:shop/utils/account_type_manager.dart';
@@ -9,6 +11,8 @@ import 'package:shop/services/presence_service.dart';
 import 'package:shop/route/route_constants.dart';
 import 'package:shop/utils/translation_service.dart';
 import 'package:shop/services/chat_service.dart';
+import 'package:shop/services/auth_service.dart';
+import 'package:cloud_firestore/cloud_firestore.dart';
 
 class MessagesDisplayHome extends StatefulWidget {
   const MessagesDisplayHome({super.key});
@@ -22,6 +26,18 @@ class _MessagesDisplayHomeState extends State<MessagesDisplayHome> {
   final Map<String, String> _messageSourceLang = {};
   List<dynamic>? _lastChats;
   String? _lastLocale;
+  String? _currentUserId;
+
+  @override
+  void initState() {
+    super.initState();
+    _loadCurrentUserId();
+  }
+
+  Future<void> _loadCurrentUserId() async {
+    final id = await AuthService.currentUserId();
+    if (mounted) setState(() => _currentUserId = id);
+  }
 
   @override
   void didChangeDependencies() {
@@ -75,7 +91,7 @@ class _MessagesDisplayHomeState extends State<MessagesDisplayHome> {
         if (snapshot.connectionState == ConnectionState.waiting) {
           return const SizedBox(
             height: 200,
-            child: Center(child: CircularProgressIndicator()),
+            child: Center(child: AppSpinner()),
           );
         }
 
@@ -121,15 +137,14 @@ class _MessagesDisplayHomeState extends State<MessagesDisplayHome> {
         final isDark = Theme.of(context).brightness == Brightness.dark;
         return Padding(
           padding: const EdgeInsets.symmetric(horizontal: defaultPadding),
-          child: Card(
+          child: AppCard(
             color: isDark ? Theme.of(context).cardColor : Colors.white,
-            shape: RoundedRectangleBorder(
-              borderRadius: BorderRadius.circular(defaultBorderRadious),
-              side: BorderSide(
-                color: isDark ? Colors.grey[700]! : Colors.grey.shade300,
-                width: 1.0,
-              ),
+            borderRadius: defaultBorderRadious,
+            border: Border.all(
+              color: isDark ? Colors.grey[700]! : Colors.grey.shade300,
+              width: 1.0,
             ),
+            padding: EdgeInsets.zero,
             child: ListView.builder(
               shrinkWrap: true,
               physics: const NeverScrollableScrollPhysics(),
@@ -166,13 +181,12 @@ class _MessagesDisplayHomeState extends State<MessagesDisplayHome> {
 
                 return Column(
                   children: [
-                    InkWell(
+                    GestureDetector(
                       onTap: () {
-                        // Navigate to chat screen instead of showing detail modal
                         Navigator.push(
                           context,
-                          MaterialPageRoute(
-                            builder: (_) => ChatScreen(
+                          createCustomPageRoute(
+                            child: ChatScreen(
                               chatId: chatId,
                               otherName: otherName,
                               otherImage: otherImage,
@@ -315,8 +329,7 @@ class _MessagesDisplayHomeState extends State<MessagesDisplayHome> {
                     if (index < (displayChats.length > 5 ? 5 : displayChats.length) - 1)
                       Padding(
                         padding: const EdgeInsets.symmetric(horizontal: defaultPadding),
-                        child: Divider(
-                          height: 1,
+                        child: AppDivider(
                           color: Theme.of(context).brightness == Brightness.dark
                               ? Colors.grey[700]
                               : Colors.grey[200],
@@ -428,29 +441,11 @@ class _MessagesDisplayHomeState extends State<MessagesDisplayHome> {
   }) {
     final l10n = AppLocalizations.of(context)!;
     
-    showModalBottomSheet(
-      context: context,
-      isScrollControlled: true,
-      backgroundColor: Colors.transparent,
-      builder: (context) => Container(
-        height: MediaQuery.of(context).size.height * 0.6,
-        decoration: const BoxDecoration(
-          color: Colors.white,
-          borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
-        ),
-        child: Column(
+    showAppBottomSheet(
+      context,
+      height: MediaQuery.of(context).size.height * 0.6,
+      child: Column(
           children: [
-            // Handle bar
-            Container(
-              margin: const EdgeInsets.only(top: 12),
-              width: 40,
-              height: 4,
-              decoration: BoxDecoration(
-                color: Colors.grey[300],
-                borderRadius: BorderRadius.circular(2),
-              ),
-            ),
-            // Header
             Padding(
               padding: const EdgeInsets.all(defaultPadding),
               child: Row(
@@ -493,7 +488,7 @@ class _MessagesDisplayHomeState extends State<MessagesDisplayHome> {
                         ),
                         if (lastMessageAt != null)
                           Text(
-                            _formatTime(lastMessageAt.toDate()),
+                            _formatTime(lastMessageAt),
                             style: Theme.of(context).textTheme.bodySmall?.copyWith(
                                   color: Colors.grey[600],
                                 ),
@@ -519,19 +514,19 @@ class _MessagesDisplayHomeState extends State<MessagesDisplayHome> {
                     ),
                   ),
                   if (!chatId.startsWith('sample_'))
-                    IconButton(
+                    AppIconButton(
                       icon: const Icon(Icons.chat),
                       onPressed: () {
                         Navigator.pop(context);
                         Navigator.push(
                           context,
-                          MaterialPageRoute(
-                            builder: (_) => ChatScreen(
+                          createCustomPageRoute(
+                            child: ChatScreen(
                               chatId: chatId,
                               otherName: otherName,
                               otherImage: otherImage,
                               otherId: otherId,
-                              isBusiness: !isBusiness, // If current user is business, other is user; if current user is user, other is business
+                              isBusiness: !isBusiness,
                             ),
                           ),
                         );
@@ -540,8 +535,7 @@ class _MessagesDisplayHomeState extends State<MessagesDisplayHome> {
                 ],
               ),
             ),
-            const Divider(),
-            // Message content
+            const AppDivider(),
             Expanded(
               child: SingleChildScrollView(
                 padding: const EdgeInsets.all(defaultPadding),
@@ -623,7 +617,6 @@ class _MessagesDisplayHomeState extends State<MessagesDisplayHome> {
             ),
           ],
         ),
-      ),
     );
   }
 

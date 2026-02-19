@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:shop/components/shadcn_separator.dart';
+import 'package:shop/components/custom_ui.dart';
 import 'package:shop/constants.dart';
 
 class DividerListTile extends StatelessWidget {
@@ -25,26 +26,19 @@ class DividerListTile extends StatelessWidget {
   Widget build(BuildContext context) {
     return Column(
       children: [
-        Theme(
-          data: Theme.of(context).copyWith(
-            splashColor: Colors.transparent,
-            highlightColor: Colors.transparent,
-            hoverColor: lightGreyColor.withOpacity(0.06),
-          ),
-          child: ListTile(
-            minLeadingWidth: minLeadingWidth,
-            leading: leading,
-            onTap: press,
-            title: title,
-            trailing: isShowForwordArrow
-                ? SvgPicture.asset(
-                    "assets/icons/miniRight.svg",
-                    colorFilter: ColorFilter.mode(
-                        Theme.of(context).iconTheme.color!.withOpacity(0.4),
-                        BlendMode.srcIn),
-                  )
-                : null,
-          ),
+        AppListTile(
+          minLeadingWidth: minLeadingWidth ?? 24,
+          leading: leading,
+          onTap: press,
+          title: title,
+          trailing: isShowForwordArrow
+              ? SvgPicture.asset(
+                  "assets/icons/miniRight.svg",
+                  colorFilter: ColorFilter.mode(
+                      Theme.of(context).iconTheme.color!.withOpacity(0.4),
+                      BlendMode.srcIn),
+                )
+              : null,
         ),
         if (isShowDivider)
           ShadSeparator.horizontal(
@@ -77,45 +71,38 @@ class DividerListTileWithTrilingText extends StatelessWidget {
   Widget build(BuildContext context) {
     return Column(
       children: [
-        Theme(
-          data: Theme.of(context).copyWith(
-            splashColor: Colors.transparent,
-            highlightColor: Colors.transparent,
-            hoverColor: lightGreyColor.withOpacity(0.06),
+        AppListTile(
+          onTap: press,
+          minLeadingWidth: 24,
+          leading: SvgPicture.asset(
+            svgSrc,
+            height: 24,
+            width: 24,
+            colorFilter: ColorFilter.mode(
+                Theme.of(context).iconTheme.color!, BlendMode.srcIn),
           ),
-          child: ListTile(
-            onTap: press,
-            minLeadingWidth: 24,
-            leading: SvgPicture.asset(
-              svgSrc,
-              height: 24,
-              width: 24,
-              colorFilter: ColorFilter.mode(
-                  Theme.of(context).iconTheme.color!, BlendMode.srcIn),
-            ),
-            title: Text(
-              title,
-              style: const TextStyle(fontSize: 14, height: 1),
-            ),
-            trailing: Row(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                Flexible(
-                  child: Text(
-                    trilingText,
-                    overflow: TextOverflow.ellipsis,
-                    maxLines: 1,
-                  ),
+          title: Text(
+            title,
+            style: const TextStyle(fontSize: 14, height: 1),
+          ),
+          trailing: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Flexible(
+                child: Text(
+                  trilingText,
+                  overflow: TextOverflow.ellipsis,
+                  maxLines: 1,
                 ),
-                const SizedBox(width: 4),
-                SvgPicture.asset(
-                  "assets/icons/miniRight.svg",
-                  colorFilter: ColorFilter.mode(
-                      Theme.of(context).iconTheme.color!.withOpacity(0.4),
-                      BlendMode.srcIn),
-                ),
-              ],
-            ),
+              ),
+              const SizedBox(width: 4),
+              SvgPicture.asset(
+                "assets/icons/miniRight.svg",
+                colorFilter: ColorFilter.mode(
+                    Theme.of(context).iconTheme.color!.withOpacity(0.4),
+                    BlendMode.srcIn),
+              ),
+            ],
           ),
         ),
         if (isShowArrow)

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:shop/l10n/app_localizations.dart';
+import 'package:shop/components/shadcn_widgets.dart';
 import '../banner_discount_tag.dart';
 import 'banner_m.dart';
 
@@ -64,12 +65,9 @@ class BannerMStyle2 extends StatelessWidget {
               SizedBox(
                 height: 48,
                 width: 48,
-                child: ElevatedButton(
+                child: ShadcnPrimaryButton(
                   onPressed: press,
-                  style: ElevatedButton.styleFrom(
-                    shape: const CircleBorder(),
-                    backgroundColor: Colors.white,
-                  ),
+                  color: Colors.white,
                   child: SvgPicture.asset(
                     "assets/icons/Arrow - Right.svg",
                     colorFilter:

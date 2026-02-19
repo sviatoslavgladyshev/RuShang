@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart' as intl;
+import 'package:shop/components/custom_ui.dart';
+import 'package:shop/components/shadcn_widgets.dart';
 import 'package:shop/constants.dart';
 import 'package:shop/l10n/app_localizations.dart';
 
@@ -258,32 +260,21 @@ class _MetricCalendarState extends State<MetricCalendar> {
             children: [
               // Cancel
               SizedBox(
-                height: 32, // Smaller height
-                child: OutlinedButton(
-                  style: OutlinedButton.styleFrom(
-                    foregroundColor: textColor,
-                    side: BorderSide(color: borderColor),
-                    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(6)),
-                    padding: const EdgeInsets.symmetric(horizontal: 16),
-                    minimumSize: const Size(64, 32),
-                  ),
+                height: 32,
+                child: ShadcnGhostButton(
                   onPressed: () => Navigator.of(context).pop(),
+                  borderColor: borderColor,
+                  textColor: textColor,
+                  padding: const EdgeInsets.symmetric(horizontal: 16),
                   child: Text(l10n.cancel, style: const TextStyle(fontWeight: FontWeight.w500, fontSize: 13)),
                 ),
               ),
               
               // OK
               SizedBox(
-                height: 32, // Smaller height
-                child: ElevatedButton(
-                  style: ElevatedButton.styleFrom(
-                    backgroundColor: isDark ? Colors.white : Colors.black,
-                    foregroundColor: isDark ? Colors.black : Colors.white,
-                    elevation: 0,
-                    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(6)),
-                    padding: const EdgeInsets.symmetric(horizontal: 16),
-                    minimumSize: const Size(64, 32),
-                  ),
+                height: 32,
+                child: ShadcnPrimaryButton(
+                  color: isDark ? Colors.white : Colors.black,
                   onPressed: () {
                     if (_start != null) {
                       Navigator.of(context).pop([_start!, _end ?? _start!]);
@@ -291,7 +282,7 @@ class _MetricCalendarState extends State<MetricCalendar> {
                        Navigator.of(context).pop();
                     }
                   },
-                  child: Text(l10n.ok, style: const TextStyle(fontWeight: FontWeight.w600, fontSize: 13)),
+                  child: Text(l10n.ok, style: TextStyle(fontWeight: FontWeight.w600, fontSize: 13, color: isDark ? Colors.black : Colors.white)),
                 ),
               ),
             ],
@@ -400,26 +391,21 @@ class _ShadcnPickerButton extends StatelessWidget {
   Widget build(BuildContext context) {
     final isDark = Theme.of(context).brightness == Brightness.dark;
     
-    return Material(
-      color: Colors.transparent,
-      child: InkWell(
-        borderRadius: BorderRadius.circular(6),
-        onTap: onTap,
-        child: Container(
-          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
-          decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(6),
-            border: Border.all(color: isDark ? Colors.grey[700]! : Colors.grey[300]!),
-            color: isDark ? Colors.transparent : Colors.white,
-          ),
-          child: Text(
-            label,
-            style: TextStyle(
-              fontWeight: isBold ? FontWeight.bold : FontWeight.w500,
-              fontSize: 14,
-              // Forced black in light mode as requested
-              color: isDark ? Colors.white : Colors.black, 
-            ),
+    return GestureDetector(
+      onTap: onTap,
+      child: Container(
+        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+        decoration: BoxDecoration(
+          borderRadius: BorderRadius.circular(6),
+          border: Border.all(color: isDark ? Colors.grey[700]! : Colors.grey[300]!),
+          color: isDark ? Colors.transparent : Colors.white,
+        ),
+        child: Text(
+          label,
+          style: TextStyle(
+            fontWeight: isBold ? FontWeight.bold : FontWeight.w500,
+            fontSize: 14,
+            color: isDark ? Colors.white : Colors.black, 
           ),
         ),
       ),
@@ -436,20 +422,16 @@ class _ShadcnIconButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final isDark = Theme.of(context).brightness == Brightness.dark;
-    return Material(
-      color: Colors.transparent,
-      child: InkWell(
-        borderRadius: BorderRadius.circular(8),
-        onTap: onTap,
-        child: Container(
-          width: 32,
-          height: 32,
-          decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(8),
-            border: Border.all(color: isDark ? Colors.grey[700]! : Colors.grey[300]!),
-          ),
-          child: Icon(icon, size: 16, color: isDark ? Colors.white : Colors.black),
+    return GestureDetector(
+      onTap: onTap,
+      child: Container(
+        width: 32,
+        height: 32,
+        decoration: BoxDecoration(
+          borderRadius: BorderRadius.circular(8),
+          border: Border.all(color: isDark ? Colors.grey[700]! : Colors.grey[300]!),
         ),
+        child: Icon(icon, size: 16, color: isDark ? Colors.white : Colors.black),
       ),
     );
   }
@@ -465,29 +447,25 @@ class _ShadcnOption extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final isDark = Theme.of(context).brightness == Brightness.dark;
-    return Material(
-      color: Colors.transparent,
-      child: InkWell(
-        borderRadius: BorderRadius.circular(6),
-        onTap: onTap,
-        child: Container(
-          decoration: BoxDecoration(
-            color: isSelected ? (isDark ? Colors.white : Colors.black) : Colors.transparent,
-            borderRadius: BorderRadius.circular(6),
-            border: Border.all(
-              color: isSelected 
-                  ? (isDark ? Colors.white : Colors.black) 
-                  : (isDark ? Colors.grey[800]! : Colors.grey[300]!)
-            ),
+    return GestureDetector(
+      onTap: onTap,
+      child: Container(
+        decoration: BoxDecoration(
+          color: isSelected ? (isDark ? Colors.white : Colors.black) : Colors.transparent,
+          borderRadius: BorderRadius.circular(6),
+          border: Border.all(
+            color: isSelected 
+                ? (isDark ? Colors.white : Colors.black) 
+                : (isDark ? Colors.grey[800]! : Colors.grey[300]!)
           ),
-          child: Center(
-            child: Text(
-              label,
-              style: TextStyle(
-                fontSize: 13,
-                fontWeight: isSelected ? FontWeight.w600 : FontWeight.normal,
-                color: isSelected ? (isDark ? Colors.black : Colors.white) : (isDark ? Colors.white : Colors.black87),
-              ),
+        ),
+        child: Center(
+          child: Text(
+            label,
+            style: TextStyle(
+              fontSize: 13,
+              fontWeight: isSelected ? FontWeight.w600 : FontWeight.normal,
+              color: isSelected ? (isDark ? Colors.black : Colors.white) : (isDark ? Colors.white : Colors.black87),
             ),
           ),
         ),

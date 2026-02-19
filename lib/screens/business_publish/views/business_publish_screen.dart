@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:shop/components/app_toast.dart';
+import 'package:shop/components/custom_ui.dart';
 import 'package:shop/constants.dart';
 import 'package:shop/l10n/app_localizations.dart';
 import 'package:shop/models/product_model.dart';
@@ -164,37 +166,11 @@ class _BusinessPublishScreenState extends State<BusinessPublishScreen> {
   // Custom business selector
   void _showBusinessSelector() {
     final l10n = AppLocalizations.of(context)!;
-    showModalBottomSheet(
-      context: context,
-      backgroundColor: Colors.transparent,
-      isScrollControlled: true,
-      builder: (context) => Container(
-        height: MediaQuery.of(context).size.height * 0.7,
-        decoration: BoxDecoration(
-          color: Theme.of(context).scaffoldBackgroundColor,
-          borderRadius: const BorderRadius.vertical(
-            top: Radius.circular(24),
-          ),
-          boxShadow: [
-            BoxShadow(
-              color: Colors.black.withValues(alpha: 0.1),
-              blurRadius: 16,
-              offset: const Offset(0, -4),
-            ),
-          ],
-        ),
-        child: Column(
-          children: [
-            // Handle bar
-            Container(
-              margin: const EdgeInsets.only(top: defaultPadding * 0.75),
-              width: 48,
-              height: 5,
-              decoration: BoxDecoration(
-                color: Theme.of(context).colorScheme.onSurface.withValues(alpha: 0.2),
-                borderRadius: BorderRadius.circular(2.5),
-              ),
-            ),
+    showAppBottomSheet(
+      context,
+      height: MediaQuery.of(context).size.height * 0.7,
+      child: Column(
+        children: [
             Padding(
               padding: const EdgeInsets.symmetric(
                 horizontal: defaultPadding,
@@ -219,9 +195,8 @@ class _BusinessPublishScreenState extends State<BusinessPublishScreen> {
                           color: Theme.of(context).colorScheme.surface,
                           shape: BoxShape.circle,
                         ),
-                        child: IconButton(
+                        child: AppIconButton(
                           padding: EdgeInsets.zero,
-                          iconSize: 20,
                           onPressed: () => Navigator.pop(context),
                           icon: const Icon(Icons.arrow_back),
                         ),
@@ -232,12 +207,7 @@ class _BusinessPublishScreenState extends State<BusinessPublishScreen> {
             ),
             Expanded(
               child: _isLoadingBusinesses
-                  ? Center(
-                      child: CircularProgressIndicator(
-                        color: Theme.of(context).colorScheme.primary,
-                        strokeWidth: 2.5,
-                      ),
-                    )
+                  ? const Center(child: AppSpinner())
                   : _availableBusinesses.isEmpty
                       ? Center(
                           child: Column(
@@ -268,7 +238,7 @@ class _BusinessPublishScreenState extends State<BusinessPublishScreen> {
                             final business = _availableBusinesses[index];
                             final isSelected = _selectedBusinessId == business.id;
 
-                            return InkWell(
+                            return GestureDetector(
                               onTap: () {
                                 setState(() {
                                   _selectedBusinessId = business.id;
@@ -277,7 +247,6 @@ class _BusinessPublishScreenState extends State<BusinessPublishScreen> {
                                 });
                                 Navigator.pop(context);
                               },
-                              borderRadius: BorderRadius.circular(12),
                               child: Container(
                                 padding: const EdgeInsets.symmetric(
                                   horizontal: defaultPadding,
@@ -365,7 +334,6 @@ class _BusinessPublishScreenState extends State<BusinessPublishScreen> {
             SizedBox(height: MediaQuery.of(context).padding.bottom),
           ],
         ),
-      ),
     );
   }
 
@@ -441,20 +409,10 @@ class _BusinessPublishScreenState extends State<BusinessPublishScreen> {
 
         if (mounted) {
           if (offer != null) {
-            ScaffoldMessenger.of(context).showSnackBar(
-              SnackBar(
-                content: Text(l10n.offerCreated),
-                backgroundColor: Colors.green,
-              ),
-            );
+            AppToast.show(context, message: l10n.offerCreated);
             Navigator.pop(context, true);
           } else {
-            ScaffoldMessenger.of(context).showSnackBar(
-              SnackBar(
-                content: Text(l10n.failedToSaveUserData),
-                backgroundColor: Colors.red,
-              ),
-            );
+            AppToast.show(context, message: l10n.failedToSaveUserData);
           }
         }
       } else {
@@ -471,31 +429,16 @@ class _BusinessPublishScreenState extends State<BusinessPublishScreen> {
 
         if (mounted) {
           if (request != null) {
-            ScaffoldMessenger.of(context).showSnackBar(
-              SnackBar(
-                content: Text(l10n.bookingRequestSent),
-                backgroundColor: Colors.green,
-              ),
-            );
+            AppToast.show(context, message: l10n.bookingRequestSent);
             Navigator.pop(context, true);
           } else {
-            ScaffoldMessenger.of(context).showSnackBar(
-              SnackBar(
-                content: Text(l10n.failedToSaveUserData),
-                backgroundColor: Colors.red,
-              ),
-            );
+            AppToast.show(context, message: l10n.failedToSaveUserData);
           }
         }
       }
     } catch (e) {
       if (mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(
-            content: Text('${l10n.errorOccurred}: $e'),
-            backgroundColor: Colors.red,
-          ),
-        );
+        AppToast.show(context, message: '${l10n.errorOccurred}: $e');
       }
     } finally {
       if (mounted) {
@@ -603,16 +546,7 @@ class _BusinessPublishScreenState extends State<BusinessPublishScreen> {
                                     ),
                                     child: Center(
                                       child: _isPublishing
-                                          ? SizedBox(
-                                              width: 20,
-                                              height: 20,
-                                              child: CircularProgressIndicator(
-                                                strokeWidth: 2,
-                                                valueColor: AlwaysStoppedAnimation<Color>(
-                                                  Theme.of(context).colorScheme.primary,
-                                                ),
-                                              ),
-                                            )
+                                          ? const AppSpinner(size: 5)
                                           : Text(
                                               l10n.publish,
                                               style: Theme.of(context).textTheme.bodySmall?.copyWith(
@@ -787,16 +721,8 @@ class _BusinessPublishScreenState extends State<BusinessPublishScreen> {
                 width: 1.6,
               ),
       ),
-      child: Material(
-        color: Colors.transparent,
-        borderRadius: BorderRadius.circular(20),
-        child: InkWell(
-          borderRadius: BorderRadius.circular(20),
+      child: GestureDetector(
           onTap: () => _selectType(mode),
-          splashColor: Colors.transparent,
-          highlightColor: Colors.transparent,
-          hoverColor: Colors.transparent,
-          splashFactory: NoSplash.splashFactory,
           child: Column(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
@@ -844,7 +770,6 @@ class _BusinessPublishScreenState extends State<BusinessPublishScreen> {
             ],
           ),
         ),
-      ),
     );
   }
 
@@ -860,9 +785,7 @@ class _BusinessPublishScreenState extends State<BusinessPublishScreen> {
     final List<Color> modeGradient = _getModeGradient();
     final Color accentColor = modeGradient[0];
 
-    return Material(
-      color: Colors.transparent,
-      child: SingleChildScrollView(
+    return SingleChildScrollView(
         padding: const EdgeInsets.symmetric(horizontal: defaultPadding, vertical: defaultPadding * 0.5),
         child: Form(
           key: _formKey,
@@ -999,7 +922,6 @@ class _BusinessPublishScreenState extends State<BusinessPublishScreen> {
             ],
           ),
         ),
-      ),
     );
   }
 

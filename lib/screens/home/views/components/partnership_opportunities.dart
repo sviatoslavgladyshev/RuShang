@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:shop/components/business/business_card.dart';
+import 'package:shop/components/custom_ui.dart';
 import 'package:shop/constants.dart';
 import 'package:shop/models/product_model.dart';
 import 'package:shop/route/route_constants.dart';
@@ -59,7 +60,7 @@ class _PartnershipOpportunitiesState extends State<PartnershipOpportunities> {
     if (_isLoading) {
       return const SizedBox(
         height: 220,
-        child: Center(child: CircularProgressIndicator()),
+        child: Center(child: AppSpinner()),
       );
     }
 

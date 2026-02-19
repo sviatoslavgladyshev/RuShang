@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:shop/components/custom_ui.dart';
 import 'package:shop/constants.dart';
 import 'package:shop/l10n/app_localizations.dart';
 import 'package:shop/models/product_model.dart';
@@ -60,12 +61,12 @@ class _IndividualHomeScreenState extends State<IndividualHomeScreen> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      body: SafeArea(
-        child: RefreshIndicator(
-          onRefresh: widget.onRefresh,
-          child: CustomScrollView(
-            slivers: [
+    return AppScaffold(
+      useSafeArea: true,
+      body: RefreshIndicator(
+        onRefresh: widget.onRefresh,
+        child: CustomScrollView(
+          slivers: [
               const SliverToBoxAdapter(child: OffersCarouselAndCategories()),
 
               // Show recent requests for individual users
@@ -167,8 +168,7 @@ class _IndividualHomeScreenState extends State<IndividualHomeScreen> {
                   businesses: widget.recommendedBusinesses,
                 ),
               ),
-            ],
-          ),
+          ],
         ),
       ),
     );

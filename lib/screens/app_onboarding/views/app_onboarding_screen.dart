@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:shop/components/custom_ui.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:shop/components/dot_indicators.dart';
 import 'package:shop/constants.dart';
@@ -73,34 +74,13 @@ class _AppOnboardingScreenState extends State<AppOnboardingScreen> {
   void _showLanguageDialog(BuildContext context) {
     final currentLocale = Localizations.localeOf(context);
 
-    showModalBottomSheet(
-      context: context,
-      backgroundColor: Colors.transparent,
-      builder: (context) => Container(
-        decoration: BoxDecoration(
-          color: Theme.of(context).scaffoldBackgroundColor,
-          borderRadius: BorderRadius.only(
-            topLeft: Radius.circular(defaultBorderRadious * 2),
-            topRight: Radius.circular(defaultBorderRadious * 2),
-          ),
-        ),
+    showAppBottomSheet(
+      context,
+      child: Padding(
+        padding: EdgeInsets.all(defaultPadding * 1.5),
         child: Column(
-          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Container(
-              margin: EdgeInsets.only(top: defaultPadding / 2),
-              width: 40,
-              height: 4,
-              decoration: BoxDecoration(
-                color: blackColor20,
-                borderRadius: BorderRadius.circular(2),
-              ),
-            ),
-            Padding(
-              padding: EdgeInsets.all(defaultPadding * 1.5),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
                   Text(
                     AppLocalizations.of(context)!.language,
                     style: Theme.of(context).textTheme.titleLarge,
@@ -179,24 +159,21 @@ class _AppOnboardingScreenState extends State<AppOnboardingScreen> {
                 ],
               ),
             ),
-          ],
-        ),
-      ),
     );
   }
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      body: SafeArea(
-        child: Padding(
+    return AppScaffold(
+      useSafeArea: true,
+      body: Padding(
           padding: EdgeInsets.symmetric(horizontal: defaultPadding),
           child: Column(
             children: [
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
-                  IconButton(
+                  AppIconButton(
                     onPressed: () => _showLanguageDialog(context),
                     icon: SvgPicture.asset(
                       "assets/icons/Language.svg",
@@ -304,7 +281,6 @@ class _AppOnboardingScreenState extends State<AppOnboardingScreen> {
             ],
           ),
         ),
-      ),
     );
   }
 }
@@ -376,11 +352,8 @@ class _LanguageOption extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Material(
-      color: Colors.transparent,
-      child: InkWell(
+    return GestureDetector(
         onTap: onTap,
-        borderRadius: BorderRadius.circular(defaultBorderRadious),
         child: Container(
           padding: EdgeInsets.all(defaultPadding),
           decoration: BoxDecoration(
@@ -426,7 +399,6 @@ class _LanguageOption extends StatelessWidget {
             ],
           ),
         ),
-      ),
     );
   }
 }

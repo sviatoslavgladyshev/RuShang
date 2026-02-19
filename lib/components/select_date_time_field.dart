@@ -33,9 +33,8 @@ class SelectDateTimeField extends StatelessWidget {
           ),
         ),
         const SizedBox(height: defaultPadding * 0.5),
-        InkWell(
+        GestureDetector(
           onTap: onTap,
-          borderRadius: BorderRadius.circular(20),
           child: Container(
             padding: const EdgeInsets.symmetric(
               horizontal: defaultPadding,

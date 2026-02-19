@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:shop/l10n/app_localizations.dart';
+import 'package:shop/components/custom_ui.dart';
 import 'banner_m.dart';
 
 import '../../../constants.dart';
@@ -50,7 +51,7 @@ class BannerMStyle1 extends StatelessWidget {
               ),
               const SizedBox(
                 width: 64,
-                child: Divider(
+                child: AppDivider(
                   color: Colors.white,
                   thickness: 2,
                 ),

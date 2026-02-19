@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:shop/components/custom_ui.dart';
 import 'package:shop/constants.dart';
 
 class CustomLoader extends StatelessWidget {
@@ -13,7 +14,7 @@ class CustomLoader extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
+    return AppScaffold(
       backgroundColor: Theme.of(context).scaffoldBackgroundColor,
       body: Center(
         child: Column(
@@ -28,15 +29,9 @@ class CustomLoader extends StatelessWidget {
                 color: (color ?? Theme.of(context).colorScheme.primary).withOpacity(0.1),
               ),
               child: Center(
-                child: SizedBox(
-                  width: 50,
-                  height: 50,
-                  child: CircularProgressIndicator(
-                    strokeWidth: 4,
-                    valueColor: AlwaysStoppedAnimation<Color>(
-                      color ?? Theme.of(context).colorScheme.primary,
-                    ),
-                  ),
+                child: AppSpinner(
+                  size: 12,
+                  color: color ?? Theme.of(context).colorScheme.primary,
                 ),
               ),
             ),

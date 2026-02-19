@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:shop/components/custom_ui.dart';
 import 'package:shop/constants.dart';
 import 'package:shop/l10n/app_localizations.dart';
 import 'package:shop/services/business_offer_service.dart';
@@ -141,7 +142,7 @@ class OfferCard extends StatelessWidget {
                   ),
 
                   const SizedBox(height: 12),
-                  const Divider(height: 1, thickness: 1, color: Color(0xFFF4F4F5)), // Separator
+                  const AppDivider(thickness: 1, color: Color(0xFFF4F4F5)),
                   const SizedBox(height: 12),
 
                   // Actions Row
@@ -269,26 +270,22 @@ class _ShadcnButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Material(
-      color: backgroundColor,
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(6), // radius-sm
-        side: BorderSide(color: borderColor),
-      ),
-      child: InkWell(
-        onTap: onPressed,
-        borderRadius: BorderRadius.circular(6),
-        hoverColor: isDark ? Colors.white.withOpacity(0.1) : Colors.black.withOpacity(0.05),
-        child: Container(
-          height: 32, // h-8
-          alignment: Alignment.center,
-          child: Text(
-            label,
-            style: TextStyle(
-              fontSize: 12,
-              fontWeight: FontWeight.w500,
-              color: textColor,
-            ),
+    return GestureDetector(
+      onTap: onPressed,
+      child: Container(
+        height: 32,
+        alignment: Alignment.center,
+        decoration: BoxDecoration(
+          color: backgroundColor,
+          borderRadius: BorderRadius.circular(6),
+          border: Border.all(color: borderColor),
+        ),
+        child: Text(
+          label,
+          style: TextStyle(
+            fontSize: 12,
+            fontWeight: FontWeight.w500,
+            color: textColor,
           ),
         ),
       ),
@@ -311,21 +308,16 @@ class _ShadcnIconButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Material(
-      color: Colors.transparent,
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(6),
-      ),
-      child: InkWell(
-        onTap: onPressed,
-        borderRadius: BorderRadius.circular(6),
-        hoverColor: hoverBg,
-        child: Container(
-          height: 32,
-          width: 32,
-          alignment: Alignment.center,
-          child: Icon(icon, size: 16, color: color),
+    return GestureDetector(
+      onTap: onPressed,
+      child: Container(
+        height: 32,
+        width: 32,
+        alignment: Alignment.center,
+        decoration: BoxDecoration(
+          borderRadius: BorderRadius.circular(6),
         ),
+        child: Icon(icon, size: 16, color: color),
       ),
     );
   }

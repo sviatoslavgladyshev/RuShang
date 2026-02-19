@@ -25,20 +25,16 @@ class TimeframeButton extends StatelessWidget {
     final textColor = selected ? Colors.white : Colors.black87;
     final textStyle = theme.textTheme.bodyMedium?.copyWith(fontWeight: FontWeight.w600, color: textColor);
 
-    return Material(
-      color: Colors.transparent,
-      child: InkWell(
-        onTap: onTap,
-        borderRadius: BorderRadius.circular(8),
-        child: Container(
-          constraints: const BoxConstraints(minWidth: 0),
-          padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 6),
-          decoration: BoxDecoration(
-            color: bgColor,
-            borderRadius: BorderRadius.circular(8),
-          ),
-          child: Text(label, style: textStyle),
+    return GestureDetector(
+      onTap: onTap,
+      child: Container(
+        constraints: const BoxConstraints(minWidth: 0),
+        padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 6),
+        decoration: BoxDecoration(
+          color: bgColor,
+          borderRadius: BorderRadius.circular(8),
         ),
+        child: Text(label, style: textStyle),
       ),
     );
   }

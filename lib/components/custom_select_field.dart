@@ -41,9 +41,8 @@ class _CustomSelectFieldState extends State<CustomSelectField> {
           ),
         ),
         const SizedBox(height: defaultPadding * 0.5),
-        InkWell(
+        GestureDetector(
           onTap: widget.enabled ? widget.onTap : null,
-          borderRadius: BorderRadius.circular(20),
           child: Container(
             padding: const EdgeInsets.symmetric(
               horizontal: defaultPadding,

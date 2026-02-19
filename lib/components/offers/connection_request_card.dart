@@ -231,13 +231,8 @@ class _ShadcnIconButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Material(
-      color: Colors.transparent, // Outline/Ghost style
-      child: InkWell(
+    return GestureDetector(
         onTap: onPressed,
-        borderRadius: BorderRadius.circular(6), // radius-md
-        splashColor: hoverColor,
-        highlightColor: hoverColor.withOpacity(0.5),
         child: Container(
           width: 32, // h-8
           height: 32, // w-8
@@ -252,7 +247,6 @@ class _ShadcnIconButton extends StatelessWidget {
             size: 16,
           ),
         ),
-      ),
     );
   }
 }

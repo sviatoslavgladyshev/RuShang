@@ -449,6 +449,7 @@
   "phoneNumberRequired": "Phone number is required",
   "invalidVerificationCode": "Invalid verification code",
   "verificationCodeSentToPhone": "Verification code sent!",
+  "verificationCodeSentToEmail": "Verification code sent to your email!",
   "codeSentToPhoneMessage": "Code sent to: {phoneNumber}\n\nPlease check your SMS messages. The code should arrive within a few seconds.",
   "@codeSentToPhoneMessage": {
     "description": "Message shown when verification code is sent to phone",
@@ -1066,6 +1067,12 @@
   "custom": "Custom",
   "@custom": { "description": "Custom label" },
   "ok": "OK",
-  "@ok": { "description": "OK button text" }
+  "@ok": { "description": "OK button text" },
+  "signInWithAlibabaCloud": "Sign in with Alibaba Cloud",
+  "@signInWithAlibabaCloud": { "description": "Button text for Alibaba Cloud OAuth login" },
+  "continueWithAlibabaCloud": "Continue with Alibaba Cloud",
+  "@continueWithAlibabaCloud": { "description": "Button text for Alibaba Cloud OAuth signup" },
+  "or": "or",
+  "@or": { "description": "Divider text between login methods" }
 }
 

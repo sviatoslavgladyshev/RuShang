@@ -18,6 +18,8 @@ import 'package:shop/route/route_constants.dart';
 import 'package:shop/main.dart';
 import 'account_screen.dart';
 import 'package:shop/components/shadcn_separator.dart';
+import 'package:shop/components/custom_ui.dart';
+import 'package:shop/route/custom_page_route.dart';
 
 import 'components/profile_card.dart';
 import 'components/profile_menu_item_list_tile.dart';
@@ -102,8 +104,8 @@ class _ProfileScreenState extends State<ProfileScreen> {
   Future<void> _openLocationPicker() async {
     final result = await Navigator.push<LocationData>(
       context,
-      MaterialPageRoute(
-        builder: (context) => LocationPicker(
+      createCustomPageRoute(
+        child: LocationPicker(
           initialLocation: _currentLocation,
           onLocationSelected: (LocationData location) {
             setState(() {
@@ -159,7 +161,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
     
     return Column(
       children: [
-        ListTile(
+        AppListTile(
           onTap: _toggleTheme,
           minLeadingWidth: 24,
           leading: Icon(
@@ -171,7 +173,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
             'Dark Theme',
             style: TextStyle(fontSize: 14, height: 1),
           ),
-          trailing: Switch(
+          trailing: AppSwitch(
             value: isDark,
             onChanged: (value) {
               _toggleTheme();
@@ -247,11 +249,11 @@ final isBusiness = _userData?['accountType'] == 'business' || AccountTypeManager
     final email = _userData?['email'] as String? ?? 'user@example.com';
     final profileImageUrl = _userData?['profileImageUrl'] as String? ?? '';
     
-    return Scaffold(
-      body: SafeArea(
-        child: _isLoading
-            ? const Center(child: CircularProgressIndicator())
-            : Column(
+    return AppScaffold(
+      useSafeArea: true,
+      body: _isLoading
+          ? const Center(child: AppSpinner())
+          : Column(
                 children: [
                   // Add space between header and content
                   SizedBox(height: defaultPadding),
@@ -270,7 +272,7 @@ final isBusiness = _userData?['accountType'] == 'business' || AccountTypeManager
                             if (isBusiness) {
                               final result = await Navigator.push(
                                 context,
-                                MaterialPageRoute(builder: (context) => const AccountScreen()),
+                                createCustomPageRoute(child: const AccountScreen()),
                               );
                               if (result == true) {
                                 _refreshUserData();
@@ -390,7 +392,6 @@ final isBusiness = _userData?['accountType'] == 'business' || AccountTypeManager
                   ),
                 ],
               ),
-      ),
     );
   }
 }

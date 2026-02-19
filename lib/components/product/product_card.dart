@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:shop/l10n/app_localizations.dart';
 import 'package:shop/constants.dart';
+import 'package:shop/components/shadcn_widgets.dart';
 import '../network_image_with_loader.dart';
 
 class ProductCard extends StatelessWidget {
@@ -24,14 +25,15 @@ class ProductCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
-    return OutlinedButton(
-      onPressed: press,
-      style: OutlinedButton.styleFrom(
-          minimumSize: const Size(140, 220),
-          maximumSize: const Size(140, 220),
-        padding: EdgeInsets.all(defaultPadding / 2),
+    return ConstrainedBox(
+      constraints: const BoxConstraints(
+        minWidth: 140, minHeight: 220,
+        maxWidth: 140, maxHeight: 220,
       ),
-      child: Column(
+      child: ShadcnGhostButton(
+        onPressed: press,
+        padding: EdgeInsets.all(defaultPadding / 2),
+        child: Column(
         children: [
           AspectRatio(
             aspectRatio: 1.15,
@@ -131,6 +133,7 @@ class ProductCard extends StatelessWidget {
             ),
           ),
         ],
+      ),
       ),
     );
   }

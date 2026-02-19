@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_rating_bar/flutter_rating_bar.dart';
 import 'package:shop/l10n/app_localizations.dart';
 import 'package:shop/utils/category_translator.dart';
+import 'package:shop/components/shadcn_widgets.dart';
 
 import '../../constants.dart';
 import '../network_image_with_loader.dart';
@@ -26,14 +27,15 @@ class SecondaryBusinessCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return OutlinedButton(
-      onPressed: press ?? () {},
-      style: style ??
-          OutlinedButton.styleFrom(
-              minimumSize: const Size(256, 114),
-              maximumSize: const Size(256, 114),
-              padding: const EdgeInsets.all(8)),
-      child: Row(
+    return ConstrainedBox(
+      constraints: const BoxConstraints(
+        minWidth: 256, minHeight: 114,
+        maxWidth: 256, maxHeight: 114,
+      ),
+      child: ShadcnGhostButton(
+        onPressed: press ?? () {},
+        padding: const EdgeInsets.all(8),
+        child: Row(
         children: [
           AspectRatio(
             aspectRatio: 1.15,
@@ -106,6 +108,7 @@ class SecondaryBusinessCard extends StatelessWidget {
             ),
           ),
         ],
+      ),
       ),
     );
   }

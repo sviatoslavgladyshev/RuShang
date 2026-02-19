@@ -455,6 +455,7 @@
   "phoneNumberRequired": "Номер телефона обязателен",
   "invalidVerificationCode": "Неверный код подтверждения",
   "verificationCodeSentToPhone": "Код подтверждения отправлен!",
+  "verificationCodeSentToEmail": "Код подтверждения отправлен на ваш email!",
   "codeSentToPhoneMessage": "Код отправлен на: {phoneNumber}\n\nПожалуйста, проверьте ваши SMS сообщения. Код должен прийти в течение нескольких секунд.",
   "@codeSentToPhoneMessage": {
     "description": "Сообщение, показываемое при отправке кода подтверждения на телефон",
@@ -1016,6 +1017,12 @@
   "custom": "Пользовательский",
   "@custom": { "description": "Custom label" },
   "ok": "ОК",
-  "@ok": { "description": "OK button text" }
+  "@ok": { "description": "OK button text" },
+  "signInWithAlibabaCloud": "Войти через Alibaba Cloud",
+  "@signInWithAlibabaCloud": { "description": "Button text for Alibaba Cloud OAuth login" },
+  "continueWithAlibabaCloud": "Продолжить с Alibaba Cloud",
+  "@continueWithAlibabaCloud": { "description": "Button text for Alibaba Cloud OAuth signup" },
+  "or": "или",
+  "@or": { "description": "Divider text between login methods" }
 }
 

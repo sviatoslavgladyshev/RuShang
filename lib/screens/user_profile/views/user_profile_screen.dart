@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:shop/components/custom_ui.dart';
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:shop/components/online_status_indicator.dart';
 import 'package:shop/screens/profile/views/components/profile_card.dart';
@@ -60,12 +61,13 @@ class _UserProfileScreenState extends State<UserProfileScreen> {
     final email = _userData?['email'] as String? ?? '';
     final profileImageUrl = _userData?['profileImageUrl'] as String? ?? widget.userImage ?? '';
 
-    return Scaffold(
-      appBar: AppBar(
+    return AppScaffold(
+      appBar: AppTopBar(
+        showBackButton: true,
         title: Text(l10n.profile),
       ),
       body: _isLoading
-          ? const Center(child: CircularProgressIndicator())
+          ? const Center(child: AppSpinner())
           : ListView(
               children: [
                 ProfileCard(

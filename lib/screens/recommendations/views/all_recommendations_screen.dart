@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:shop/components/shadcn_widgets.dart';
+import 'package:shop/components/custom_ui.dart';
 import 'package:shop/components/business/business_card.dart';
 import 'package:shop/constants.dart';
 import 'package:shop/l10n/app_localizations.dart';
@@ -75,12 +77,13 @@ class _AllRecommendationsScreenState extends State<AllRecommendationsScreen> {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
 
-    return Scaffold(
-      appBar: AppBar(
+    return AppScaffold(
+      appBar: AppTopBar(
+        showBackButton: true,
         title: Text(l10n.recommendedForYou),
       ),
       body: _isLoading
-          ? const Center(child: CircularProgressIndicator())
+          ? const Center(child: AppSpinner())
           : _error != null
               ? Center(
                   child: Column(
@@ -91,7 +94,7 @@ class _AllRecommendationsScreenState extends State<AllRecommendationsScreen> {
                         style: Theme.of(context).textTheme.bodyLarge,
                       ),
                       const SizedBox(height: defaultPadding),
-                      ElevatedButton(
+                      ShadcnPrimaryButton(
                         onPressed: _loadRecommendations,
                         child: Text(l10n.retry),
                       ),

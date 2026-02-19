@@ -1,5 +1,7 @@
 import 'dart:async';
 import 'package:flutter/material.dart';
+import 'package:shop/components/custom_ui.dart';
+import 'package:shop/components/shadcn_widgets.dart';
 import 'package:shop/constants.dart';
 import 'package:shop/l10n/app_localizations.dart';
 import 'package:shop/services/location_service.dart';
@@ -227,8 +229,9 @@ class _LocationPickerState extends State<LocationPicker> {
     final displayCity = _translatedCity ?? _selectedLocation?.city ?? '';
     final displayCountry = _translatedCountry ?? _selectedLocation?.country ?? '';
 
-    return Scaffold(
-      appBar: AppBar(
+    return AppScaffold(
+      appBar: AppTopBar(
+        showBackButton: true,
         title: Text(l10n?.location ?? 'Location'),
       ),
       body: Column(
@@ -236,21 +239,18 @@ class _LocationPickerState extends State<LocationPicker> {
           if (widget.showAutoLocateButton)
             Padding(
               padding: const EdgeInsets.all(defaultPadding),
-              child: ElevatedButton.icon(
+              child: ShadcnPrimaryButton(
                 onPressed: _isLoading ? null : _autoLocate,
-                icon: _isLoading
-                    ? const SizedBox(
-                        width: 16,
-                        height: 16,
-                        child: CircularProgressIndicator(strokeWidth: 2),
-                      )
-                    : const Icon(Icons.my_location),
-                label: Text(l10n?.autoLocate ?? 'Auto Locate'),
-                style: ElevatedButton.styleFrom(
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: defaultPadding,
-                    vertical: defaultPadding / 2,
-                  ),
+                child: Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    if (_isLoading)
+                      const AppSpinner(size: 5)
+                    else
+                      const Icon(Icons.my_location, color: Colors.white, size: 18),
+                    const SizedBox(width: 8),
+                    Text(l10n?.autoLocate ?? 'Auto Locate'),
+                  ],
                 ),
               ),
             ),
@@ -285,11 +285,7 @@ class _LocationPickerState extends State<LocationPicker> {
                         ),
                         const SizedBox(height: 4),
                         if (_isLoading)
-                          const SizedBox(
-                            width: 16,
-                            height: 16,
-                            child: CircularProgressIndicator(strokeWidth: 2),
-                          )
+                          const AppSpinner(size: 5)
                         else
                           Text(
                             '$displayCity, $displayCountry',
@@ -307,15 +303,10 @@ class _LocationPickerState extends State<LocationPicker> {
           const SizedBox(height: defaultPadding),
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: defaultPadding),
-            child: TextField(
+            child: AppTextField(
               controller: _searchController,
-              decoration: InputDecoration(
-                hintText: l10n?.searchLocations ?? 'Search locations...',
-                prefixIcon: const Icon(Icons.search),
-                border: OutlineInputBorder(
-                  borderRadius: BorderRadius.circular(defaultBorderRadious),
-                ),
-              ),
+              hintText: l10n?.searchLocations ?? 'Search locations...',
+              prefixIcon: const Icon(Icons.search),
             ),
           ),
           const SizedBox(height: defaultPadding),
@@ -324,7 +315,7 @@ class _LocationPickerState extends State<LocationPicker> {
                 ? const Center(
                     child: Padding(
                       padding: EdgeInsets.all(defaultPadding),
-                      child: CircularProgressIndicator(),
+                      child: AppSpinner(),
                     ),
                   )
                 : _filteredLocations.isEmpty
@@ -360,7 +351,7 @@ class _LocationPickerState extends State<LocationPicker> {
                           final displayCountry =
                               translated?['country'] ?? location.country;
 
-                          return ListTile(
+                          return AppListTile(
                             leading: Icon(
                               Icons.location_city,
                               color: isSelected ? primaryColor : null,
@@ -369,17 +360,11 @@ class _LocationPickerState extends State<LocationPicker> {
                                 ? Row(
                                     children: [
                                       Expanded(child: Text(location.city)),
-                                      const SizedBox(
-                                        width: 16,
-                                        height: 16,
-                                        child: CircularProgressIndicator(
-                                            strokeWidth: 2),
-                                      ),
+                                      const AppSpinner(size: 5),
                                     ],
                                   )
                                 : Text(displayCity),
                             subtitle: Text(displayCountry),
-                            selected: isSelected,
                             onTap: () => _selectLocation(location),
                             trailing: isSelected
                                 ? Icon(Icons.check, color: primaryColor)

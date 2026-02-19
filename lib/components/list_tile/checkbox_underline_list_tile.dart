@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:shop/components/custom_ui.dart';
 
 import '../../constants.dart';
 
@@ -55,7 +56,7 @@ class CheckboxUnderlineListTile extends StatelessWidget {
           contentPadding:
               const EdgeInsets.symmetric(horizontal: defaultPadding / 2),
         ),
-        const Divider(height: 1),
+        const AppDivider(thickness: 1),
       ],
     );
   }

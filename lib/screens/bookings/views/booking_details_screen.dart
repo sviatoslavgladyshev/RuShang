@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:shop/components/custom_ui.dart';
 import 'package:shop/constants.dart';
 import 'package:shop/l10n/app_localizations.dart';
 import 'package:shop/services/service_request_service.dart';
@@ -63,8 +64,9 @@ class BookingDetailsScreen extends StatelessWidget {
     final dateTimeFormat = DateFormat.yMMMMd(localeStr);
     final isBusiness = AccountTypeManager.isBusiness();
 
-    return Scaffold(
-      appBar: AppBar(
+    return AppScaffold(
+      appBar: AppTopBar(
+        showBackButton: true,
         title: Text(l10n.bookingDetails),
       ),
       body: SingleChildScrollView(
@@ -137,7 +139,7 @@ class BookingDetailsScreen extends StatelessWidget {
               ],
             ),
             const SizedBox(height: defaultPadding),
-            const Divider(),
+            const AppDivider(),
             const SizedBox(height: defaultPadding),
             Row(
               children: [
@@ -188,7 +190,7 @@ class BookingDetailsScreen extends StatelessWidget {
               ],
             ),
             const SizedBox(height: defaultPadding),
-            const Divider(),
+            const AppDivider(),
             const SizedBox(height: defaultPadding),
             Text(l10n.serviceDetails, style: Theme.of(context).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w700)),
             const SizedBox(height: defaultPadding / 1.5),
@@ -207,7 +209,7 @@ class BookingDetailsScreen extends StatelessWidget {
             ],
             if (request.description != null && request.description!.isNotEmpty) ...[
               const SizedBox(height: defaultPadding),
-              const Divider(),
+              const AppDivider(),
               const SizedBox(height: defaultPadding),
               Text(l10n.description, style: Theme.of(context).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w700)),
               const SizedBox(height: defaultPadding / 1.5),
@@ -215,7 +217,7 @@ class BookingDetailsScreen extends StatelessWidget {
             ],
             if (isBusiness && (request.userEmail != null || request.userPhone != null)) ...[
               const SizedBox(height: defaultPadding),
-              const Divider(),
+              const AppDivider(),
               const SizedBox(height: defaultPadding),
               Text(l10n.contactInformation, style: Theme.of(context).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w700)),
               const SizedBox(height: defaultPadding / 1.5),
@@ -228,7 +230,7 @@ class BookingDetailsScreen extends StatelessWidget {
             ],
             if (request.estimatedPrice != null || request.finalPrice != null) ...[
               const SizedBox(height: defaultPadding),
-              const Divider(),
+              const AppDivider(),
               const SizedBox(height: defaultPadding),
               Text(l10n.pricing, style: Theme.of(context).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w700)),
               const SizedBox(height: defaultPadding / 1.5),
@@ -249,7 +251,7 @@ class BookingDetailsScreen extends StatelessWidget {
             ],
             if (isBusiness && request.businessNotes != null && request.businessNotes!.isNotEmpty) ...[
               const SizedBox(height: defaultPadding),
-              const Divider(),
+              const AppDivider(),
               const SizedBox(height: defaultPadding),
               Text(l10n.businessNotes, style: Theme.of(context).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w700)),
               const SizedBox(height: defaultPadding / 1.5),

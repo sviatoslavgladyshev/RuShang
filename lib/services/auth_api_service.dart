@@ -3,6 +3,36 @@ import 'package:shop/services/api_service.dart';
 /// Service for handling user registration and authentication with the API
 /// TODO: Backend authentication disabled for development - all methods return mock data
 class AuthApiService {
+  /// Send email verification code
+  static Future<Map<String, dynamic>> sendEmailCode({required String email}) async {
+    try {
+      final response = await ApiService.post('/auth/send-email-code', body: {
+        'email': email,
+      });
+      return response;
+    } catch (e) {
+      print('Error sending email code: $e');
+      return {'success': false, 'error': e.toString()};
+    }
+  }
+
+  /// Verify email code
+  static Future<Map<String, dynamic>> verifyEmailCode({
+    required String email,
+    required String code,
+  }) async {
+    try {
+      final response = await ApiService.post('/auth/verify-email-code', body: {
+        'email': email,
+        'code': code,
+      });
+      return response;
+    } catch (e) {
+      print('Error verifying email code: $e');
+      return {'success': false, 'error': e.toString()};
+    }
+  }
+
   /// Register a new individual user (server-side email/password)
   static Future<Map<String, dynamic>> registerEmail({
     required String email,
@@ -146,10 +176,70 @@ class AuthApiService {
     }
   }
 
+  /// Request password reset code
+  static Future<Map<String, dynamic>> forgotPassword({required String email}) async {
+    try {
+      final response = await ApiService.post('/auth/forgot-password', body: {
+        'email': email,
+      });
+      return response;
+    } catch (e) {
+      print('Error requesting password reset: $e');
+      return {'success': false, 'error': e.toString()};
+    }
+  }
+
+  /// Reset password with code
+  static Future<Map<String, dynamic>> resetPassword({
+    required String email,
+    required String code,
+    required String newPassword,
+  }) async {
+    try {
+      final response = await ApiService.post('/auth/reset-password', body: {
+        'email': email,
+        'code': code,
+        'newPassword': newPassword,
+      });
+      return response;
+    } catch (e) {
+      print('Error resetting password: $e');
+      return {'success': false, 'error': e.toString()};
+    }
+  }
+
+  /// Change password (authenticated)
+  static Future<Map<String, dynamic>> changePassword({
+    required String currentPassword,
+    required String newPassword,
+  }) async {
+    try {
+      final response = await ApiService.post('/auth/change-password', body: {
+        'currentPassword': currentPassword,
+        'newPassword': newPassword,
+      });
+      return response;
+    } catch (e) {
+      print('Error changing password: $e');
+      return {'success': false, 'error': e.toString()};
+    }
+  }
+
+  /// Delete account (authenticated)
+  static Future<Map<String, dynamic>> deleteAccount() async {
+    try {
+      final response = await ApiService.delete('/auth/account');
+      return response;
+    } catch (e) {
+      print('Error deleting account: $e');
+      return {'success': false, 'error': e.toString()};
+    }
+  }
+
   /// Get current user profile
   static Future<Map<String, dynamic>> getProfile() async {
     try {
-      final response = await ApiService.get('/users/me');
+      final response = await ApiService.get('/auth/me');
       return response;
     } catch (e) {
       print('Error getting profile: $e');

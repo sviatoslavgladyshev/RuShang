@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:shop/components/custom_ui.dart';
+import 'package:shop/components/shadcn_widgets.dart';
 import 'package:shop/components/business/business_card.dart';
 import 'package:shop/constants.dart';
 import 'package:shop/l10n/app_localizations.dart';
@@ -13,8 +15,9 @@ class MyBusinessesScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final businesses = BusinessStorage.getPublishedBusinesses();
     
-    return Scaffold(
-      appBar: AppBar(
+    return AppScaffold(
+      appBar: AppTopBar(
+        showBackButton: true,
         title: Text(AppLocalizations.of(context)!.myBusinesses),
       ),
       body: businesses.isEmpty
@@ -36,12 +39,18 @@ class MyBusinessesScreen extends StatelessWidget {
                     textAlign: TextAlign.center,
                   ),
                   const SizedBox(height: defaultPadding),
-                  ElevatedButton.icon(
+                  ShadcnPrimaryButton(
                     onPressed: () {
                       Navigator.pushNamed(context, businessPublishScreenRoute);
                     },
-                    icon: const Icon(Icons.add),
-                    label: Text(AppLocalizations.of(context)!.publishBusiness),
+                    child: Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        const Icon(Icons.add, size: 18, color: Colors.white),
+                        const SizedBox(width: 8),
+                        Text(AppLocalizations.of(context)!.publishBusiness),
+                      ],
+                    ),
                   ),
                 ],
               ),

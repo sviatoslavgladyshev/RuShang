@@ -1,5 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:shop/components/custom_ui.dart';
+import 'package:shop/components/app_toast.dart';
+import 'package:shop/route/custom_page_route.dart';
 import 'package:shop/constants.dart';
 import 'package:shop/l10n/app_localizations.dart';
 import 'package:shop/screens/offers/views/create_offer_screen.dart';
@@ -307,23 +310,14 @@ class _MyOffersScreenState extends State<MyOffersScreen> {
   }
 
   Future<void> _deleteOffer(BusinessOfferModel offer) async {
-    final confirmed = await showDialog<bool>(
+    final confirmed = await showAppDialog<bool>(
       context: context,
-      builder: (context) => AlertDialog(
-        title: Text(AppLocalizations.of(context)!.deleteOffer),
-        content: Text(AppLocalizations.of(context)!.deleteOfferConfirmation),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.pop(context, false),
-            child: Text(AppLocalizations.of(context)!.cancel),
-          ),
-          TextButton(
-            onPressed: () => Navigator.pop(context, true),
-            style: TextButton.styleFrom(foregroundColor: errorColor),
-            child: Text(AppLocalizations.of(context)!.delete),
-          ),
-        ],
-      ),
+      title: AppLocalizations.of(context)!.deleteOffer,
+      content: AppLocalizations.of(context)!.deleteOfferConfirmation,
+      actions: [
+        AppDialogAction(label: AppLocalizations.of(context)!.cancel, onPressed: () => Navigator.pop(context, false)),
+        AppDialogAction(label: AppLocalizations.of(context)!.delete, isDestructive: true, onPressed: () => Navigator.pop(context, true)),
+      ],
     );
 
     if (confirmed == true) {
@@ -331,12 +325,9 @@ class _MyOffersScreenState extends State<MyOffersScreen> {
       if (success) {
         _loadOffers();
         if (mounted) {
-          ScaffoldMessenger.of(context).showSnackBar(
-            SnackBar(
-              content: Text(AppLocalizations.of(context)!.offerDeleted),
-              backgroundColor: successColor,
-            ),
-          );
+          AppToast.show(context,
+              message: AppLocalizations.of(context)!.offerDeleted,
+              backgroundColor: successColor);
         }
       }
     }
@@ -367,10 +358,10 @@ class _MyOffersScreenState extends State<MyOffersScreen> {
         systemNavigationBarColor: Colors.white,
         systemNavigationBarIconBrightness: Brightness.dark,
       ),
-      child: Scaffold(
-        body: SafeArea(
-        child: _isLoading
-            ? const Center(child: CircularProgressIndicator())
+      child: AppScaffold(
+        useSafeArea: true,
+        body: _isLoading
+            ? const Center(child: AppSpinner())
             : RefreshIndicator(
                 onRefresh: _loadOffers,
                 child: CustomScrollView(
@@ -491,7 +482,6 @@ class _MyOffersScreenState extends State<MyOffersScreen> {
                 ),
               ),
       ),
-      ),
     );
   }
 
@@ -604,12 +594,12 @@ class _MyOffersScreenState extends State<MyOffersScreen> {
                           left: defaultPadding,
                           right: defaultPadding,
                         ),
-                        child: InkWell(
+                        child: GestureDetector(
                           onTap: () {
                             Navigator.push(
                               context,
-                              MaterialPageRoute(
-                                builder: (_) => ConnectionRequestDetailsScreen(
+                              createCustomPageRoute(
+                                child: ConnectionRequestDetailsScreen(
                                   request: request,
                                   onAccept: () {
                                     Navigator.pop(context);
@@ -651,12 +641,12 @@ class _MyOffersScreenState extends State<MyOffersScreen> {
                       horizontal: defaultPadding,
                       vertical: defaultPadding / 4,
                     ),
-                    child: InkWell(
+                    child: GestureDetector(
                       onTap: () {
                         Navigator.push(
                           context,
-                          MaterialPageRoute(
-                            builder: (_) => OfferDetailsScreen(offer: offer),
+                          createCustomPageRoute(
+                            child: OfferDetailsScreen(offer: offer),
                           ),
                         );
                       },
@@ -665,8 +655,8 @@ class _MyOffersScreenState extends State<MyOffersScreen> {
                         onEdit: () async {
                           final result = await Navigator.push<bool>(
                             context,
-                            MaterialPageRoute(
-                              builder: (_) => CreateOfferScreen(existingOffer: offer),
+                            createCustomPageRoute(
+                              child: CreateOfferScreen(existingOffer: offer),
                             ),
                           );
                           if (result == true) {
@@ -692,12 +682,12 @@ class _MyOffersScreenState extends State<MyOffersScreen> {
                       horizontal: defaultPadding,
                       vertical: defaultPadding / 4,
                     ),
-                    child: InkWell(
+                    child: GestureDetector(
                       onTap: () {
                         Navigator.push(
                           context,
-                          MaterialPageRoute(
-                            builder: (_) => OfferDetailsScreen(offer: offer),
+                          createCustomPageRoute(
+                            child: OfferDetailsScreen(offer: offer),
                           ),
                         );
                       },
@@ -706,8 +696,8 @@ class _MyOffersScreenState extends State<MyOffersScreen> {
                         onEdit: () async {
                           final result = await Navigator.push<bool>(
                             context,
-                            MaterialPageRoute(
-                              builder: (_) => CreateOfferScreen(existingOffer: offer),
+                            createCustomPageRoute(
+                              child: CreateOfferScreen(existingOffer: offer),
                             ),
                           );
                           if (result == true) {
@@ -783,12 +773,12 @@ class _MyOffersScreenState extends State<MyOffersScreen> {
                   top: index == 0 ? defaultPadding / 2 : 0,
                   bottom: defaultPadding * 0.75,
                 ),
-                child: InkWell(
+                child: GestureDetector(
                   onTap: () {
                     Navigator.push(
                       context,
-                      MaterialPageRoute(
-                        builder: (_) => ConnectionRequestDetailsScreen(
+                      createCustomPageRoute(
+                        child: ConnectionRequestDetailsScreen(
                           request: request,
                           onAccept: () {
                             Navigator.pop(context);
@@ -819,25 +809,13 @@ class _MyOffersScreenState extends State<MyOffersScreen> {
             child: Padding(
               padding: const EdgeInsets.symmetric(horizontal: defaultPadding),
               child: Center(
-                child: TextButton(
+                child: AppTextButton(
                   onPressed: () {
                     setState(() {
                       _selectedFilter = 'connections';
                     });
                   },
-                  style: TextButton.styleFrom(
-                    backgroundColor: Colors.white,
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(20),
-                      side: BorderSide(
-                        color: Colors.grey.withOpacity(0.3),
-                        width: 1,
-                      ),
-                    ),
-                    padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 4),
-                    minimumSize: const Size(0, 0),
-                    tapTargetSize: MaterialTapTargetSize.shrinkWrap,
-                  ),
+                  padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 4),
                   child: Row(
                     mainAxisSize: MainAxisSize.min,
                     mainAxisAlignment: MainAxisAlignment.center,
@@ -878,12 +856,12 @@ class _MyOffersScreenState extends State<MyOffersScreen> {
                   horizontal: defaultPadding,
                   vertical: defaultPadding / 2,
                 ),
-                child: InkWell(
+                child: GestureDetector(
                   onTap: () {
                     Navigator.push(
                       context,
-                      MaterialPageRoute(
-                        builder: (_) => OfferDetailsScreen(offer: offer),
+                      createCustomPageRoute(
+                        child: OfferDetailsScreen(offer: offer),
                       ),
                     );
                   },
@@ -892,8 +870,8 @@ class _MyOffersScreenState extends State<MyOffersScreen> {
                     onEdit: () async {
                       final result = await Navigator.push<bool>(
                         context,
-                        MaterialPageRoute(
-                          builder: (_) => CreateOfferScreen(existingOffer: offer),
+                        createCustomPageRoute(
+                          child: CreateOfferScreen(existingOffer: offer),
                         ),
                       );
                       if (result == true) {
@@ -921,12 +899,12 @@ class _MyOffersScreenState extends State<MyOffersScreen> {
                   horizontal: defaultPadding,
                   vertical: defaultPadding / 2,
                 ),
-                child: InkWell(
+                child: GestureDetector(
                   onTap: () {
                     Navigator.push(
                       context,
-                      MaterialPageRoute(
-                        builder: (_) => OfferDetailsScreen(offer: offer),
+                      createCustomPageRoute(
+                        child: OfferDetailsScreen(offer: offer),
                       ),
                     );
                   },
@@ -935,8 +913,8 @@ class _MyOffersScreenState extends State<MyOffersScreen> {
                     onEdit: () async {
                       final result = await Navigator.push<bool>(
                         context,
-                        MaterialPageRoute(
-                          builder: (_) => CreateOfferScreen(existingOffer: offer),
+                        createCustomPageRoute(
+                          child: CreateOfferScreen(existingOffer: offer),
                         ),
                       );
                       if (result == true) {
@@ -993,12 +971,12 @@ class _MyOffersScreenState extends State<MyOffersScreen> {
           final request = _filteredConnectionRequests[index];
           return Padding(
             padding: const EdgeInsets.only(bottom: defaultPadding),
-            child: InkWell(
+            child: GestureDetector(
               onTap: () {
                 Navigator.push(
                   context,
-                  MaterialPageRoute(
-                    builder: (_) => ConnectionRequestDetailsScreen(
+                  createCustomPageRoute(
+                    child: ConnectionRequestDetailsScreen(
                       request: request,
                       onAccept: () {
                         Navigator.pop(context);
@@ -1073,12 +1051,12 @@ class _MyOffersScreenState extends State<MyOffersScreen> {
                 top: index == 0 ? defaultPadding / 2 : 0,
                 bottom: defaultPadding * 0.75,
               ),
-              child: InkWell(
+              child: GestureDetector(
                 onTap: () {
                   Navigator.push(
                     context,
-                    MaterialPageRoute(
-                      builder: (_) => ConnectionRequestDetailsScreen(
+                    createCustomPageRoute(
+                      child: ConnectionRequestDetailsScreen(
                         request: request,
                         onAccept: () {
                           Navigator.pop(context);
@@ -1153,12 +1131,12 @@ class _MyOffersScreenState extends State<MyOffersScreen> {
           final offer = offers[index];
           return Padding(
             padding: const EdgeInsets.only(bottom: defaultPadding / 2),
-            child: InkWell(
+            child: GestureDetector(
               onTap: () {
                 Navigator.push(
                   context,
-                  MaterialPageRoute(
-                    builder: (_) => OfferDetailsScreen(offer: offer),
+                  createCustomPageRoute(
+                    child: OfferDetailsScreen(offer: offer),
                   ),
                 );
               },
@@ -1167,8 +1145,8 @@ class _MyOffersScreenState extends State<MyOffersScreen> {
                 onEdit: () async {
                   final result = await Navigator.push<bool>(
                     context,
-                    MaterialPageRoute(
-                      builder: (_) => CreateOfferScreen(existingOffer: offer),
+                    createCustomPageRoute(
+                      child: CreateOfferScreen(existingOffer: offer),
                     ),
                   );
                   if (result == true) {
@@ -1242,12 +1220,12 @@ class _MyOffersScreenState extends State<MyOffersScreen> {
                 horizontal: defaultPadding,
                 vertical: defaultPadding / 2,
               ),
-              child: InkWell(
+              child: GestureDetector(
                 onTap: () {
                   Navigator.push(
                     context,
-                    MaterialPageRoute(
-                      builder: (_) => OfferDetailsScreen(offer: offer),
+                    createCustomPageRoute(
+                      child: OfferDetailsScreen(offer: offer),
                     ),
                   );
                 },
@@ -1256,8 +1234,8 @@ class _MyOffersScreenState extends State<MyOffersScreen> {
                   onEdit: () async {
                     final result = await Navigator.push<bool>(
                       context,
-                      MaterialPageRoute(
-                        builder: (_) => CreateOfferScreen(existingOffer: offer),
+                      createCustomPageRoute(
+                        child: CreateOfferScreen(existingOffer: offer),
                       ),
                     );
                     if (result == true) {
@@ -1279,39 +1257,26 @@ class _MyOffersScreenState extends State<MyOffersScreen> {
   Future<void> _handleAcceptRequest(B2BOfferModel request) async {
     try {
       // TODO: Implement accept request API call
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
-          content: Text('Connection request accepted'),
-          backgroundColor: successColor,
-        ),
-      );
+      AppToast.show(context,
+          message: 'Connection request accepted',
+          backgroundColor: successColor);
       _loadOffers();
     } catch (e) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
-          content: Text('Error accepting request: $e'),
-          backgroundColor: errorColor,
-        ),
-      );
+      AppToast.show(context,
+          message: 'Error accepting request: $e',
+          backgroundColor: errorColor);
     }
   }
 
   Future<void> _handleRejectRequest(B2BOfferModel request) async {
     try {
       // TODO: Implement reject request API call
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
-          content: Text('Connection request rejected'),
-        ),
-      );
+      AppToast.show(context, message: 'Connection request rejected');
       _loadOffers();
     } catch (e) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
-          content: Text('Error rejecting request: $e'),
-          backgroundColor: errorColor,
-        ),
-      );
+      AppToast.show(context,
+          message: 'Error rejecting request: $e',
+          backgroundColor: errorColor);
     }
   }
 }

@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:shop/components/custom_ui.dart';
+import 'package:shop/components/shadcn_widgets.dart';
 import 'package:shop/constants.dart';
 import 'package:shop/core/text_styles.dart';
 import 'package:shop/l10n/app_localizations.dart';
@@ -13,27 +15,33 @@ Widget buildQuickActions(BuildContext context) {
         Row(
           children: [
             Expanded(
-              child: ElevatedButton.icon(
+              child: ShadcnPrimaryButton(
                 onPressed: () {
                   Navigator.pushNamed(context, businessPublishScreenRoute);
                 },
-                icon: const Icon(Icons.add),
-                label: Text(l10n.createOffer ?? 'Create Offer'),
-                style: ElevatedButton.styleFrom(
-                  padding: const EdgeInsets.symmetric(vertical: defaultPadding),
+                child: Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    const Icon(Icons.add, color: Colors.white, size: 18),
+                    const SizedBox(width: 8),
+                    Text(l10n.createOffer ?? 'Create Offer'),
+                  ],
                 ),
               ),
             ),
             const SizedBox(width: defaultPadding / 2),
             Expanded(
-              child: OutlinedButton.icon(
+              child: ShadcnGhostButton(
                 onPressed: () {
                   Navigator.pushNamed(context, myOffersScreenRoute);
                 },
-                icon: const Icon(Icons.local_offer),
-                label: Text(l10n.myOffers),
-                style: OutlinedButton.styleFrom(
-                  padding: const EdgeInsets.symmetric(vertical: defaultPadding),
+                child: Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    const Icon(Icons.local_offer, size: 18),
+                    const SizedBox(width: 8),
+                    Text(l10n.myOffers),
+                  ],
                 ),
               ),
             ),
@@ -43,27 +51,33 @@ Widget buildQuickActions(BuildContext context) {
         Row(
           children: [
             Expanded(
-              child: OutlinedButton.icon(
+              child: ShadcnGhostButton(
                 onPressed: () {
                   Navigator.pushNamed(context, ordersScreenRoute);
                 },
-                icon: const Icon(Icons.request_quote),
-                label: Text(l10n.serviceRequests),
-                style: OutlinedButton.styleFrom(
-                  padding: const EdgeInsets.symmetric(vertical: defaultPadding),
+                child: Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    const Icon(Icons.request_quote, size: 18),
+                    const SizedBox(width: 8),
+                    Text(l10n.serviceRequests),
+                  ],
                 ),
               ),
             ),
             const SizedBox(width: defaultPadding / 2),
             Expanded(
-              child: OutlinedButton.icon(
+              child: ShadcnGhostButton(
                 onPressed: () {
                   Navigator.pushNamed(context, conversationsScreenRoute);
                 },
-                icon: const Icon(Icons.message),
-                label: Text(l10n.messages),
-                style: OutlinedButton.styleFrom(
-                  padding: const EdgeInsets.symmetric(vertical: defaultPadding),
+                child: Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    const Icon(Icons.message, size: 18),
+                    const SizedBox(width: 8),
+                    Text(l10n.messages),
+                  ],
                 ),
               ),
             ),

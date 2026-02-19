@@ -28,16 +28,16 @@ class CartButton extends StatelessWidget {
             horizontal: defaultPadding, vertical: defaultBorderRadious / 2),
         child: SizedBox(
           height: 64,
-          child: Material(
-            color: primaryColor,
-            clipBehavior: Clip.hardEdge,
-            shape: const RoundedRectangleBorder(
-              borderRadius: BorderRadius.all(
-                Radius.circular(defaultBorderRadious),
+          child: GestureDetector(
+            onTap: press,
+            child: Container(
+              clipBehavior: Clip.hardEdge,
+              decoration: const BoxDecoration(
+                color: primaryColor,
+                borderRadius: BorderRadius.all(
+                  Radius.circular(defaultBorderRadious),
+                ),
               ),
-            ),
-            child: InkWell(
-              onTap: press,
               child: Row(
                 children: [
                   Expanded(

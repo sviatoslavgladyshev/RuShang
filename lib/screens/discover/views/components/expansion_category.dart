@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:shop/components/custom_ui.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:shop/route/screen_export.dart';
 
@@ -17,7 +18,7 @@ class ExpansionCategory extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return ExpansionTile(
+    return AppExpansionTile(
       iconColor: Theme.of(context).textTheme.bodyLarge!.color,
       collapsedIconColor: Theme.of(context).textTheme.bodyMedium!.color,
       leading: SvgPicture.asset(
@@ -39,7 +40,7 @@ class ExpansionCategory extends StatelessWidget {
         subCategory.length,
         (index) => Column(
           children: [
-            ListTile(
+            AppListTile(
               onTap: () {
                 Navigator.pushNamed(context, onSaleScreenRoute);
               },
@@ -48,7 +49,7 @@ class ExpansionCategory extends StatelessWidget {
                 style: const TextStyle(fontSize: 14),
               ),
             ),
-            if (index < subCategory.length - 1) const Divider(height: 1),
+            if (index < subCategory.length - 1) const AppDivider(height: 1),
           ],
         ),
       ),

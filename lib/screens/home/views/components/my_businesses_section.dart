@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:shop/components/business/business_card.dart';
+import 'package:shop/components/custom_ui.dart';
 import 'package:shop/constants.dart';
 import 'package:shop/l10n/app_localizations.dart';
 import 'package:shop/models/product_model.dart';
@@ -29,7 +30,7 @@ class MyBusinessesSection extends StatelessWidget {
                 AppLocalizations.of(context)!.myBusinesses,
                 style: Theme.of(context).textTheme.titleSmall,
               ),
-              TextButton(
+              AppTextButton(
                 onPressed: () {
                   Navigator.pushNamed(context, myBusinessesScreenRoute);
                 },

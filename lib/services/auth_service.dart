@@ -34,6 +34,28 @@ class AuthService {
     }
   }
 
+  /// Send email verification code
+  static Future<bool> sendEmailCode(String email) async {
+    try {
+      final resp = await AuthApiService.sendEmailCode(email: email);
+      return resp['success'] == true;
+    } catch (e) {
+      print('AuthService.sendEmailCode error: $e');
+      return false;
+    }
+  }
+
+  /// Verify email code
+  static Future<bool> verifyEmailCode(String email, String code) async {
+    try {
+      final resp = await AuthApiService.verifyEmailCode(email: email, code: code);
+      return resp['success'] == true;
+    } catch (e) {
+      print('AuthService.verifyEmailCode error: $e');
+      return false;
+    }
+  }
+
   /// Login with email/password using backend
   static Future<bool> loginWithEmail(String email, String password) async {
     try {
@@ -62,6 +84,54 @@ class AuthService {
       return false;
     } catch (e) {
       print('AuthService.registerWithEmail error: $e');
+      return false;
+    }
+  }
+
+  /// Request password reset code
+  static Future<bool> forgotPassword(String email) async {
+    try {
+      final resp = await AuthApiService.forgotPassword(email: email);
+      return resp['success'] == true;
+    } catch (e) {
+      print('AuthService.forgotPassword error: $e');
+      return false;
+    }
+  }
+
+  /// Reset password with code
+  static Future<bool> resetPassword(String email, String code, String newPassword) async {
+    try {
+      final resp = await AuthApiService.resetPassword(email: email, code: code, newPassword: newPassword);
+      return resp['success'] == true;
+    } catch (e) {
+      print('AuthService.resetPassword error: $e');
+      return false;
+    }
+  }
+
+  /// Change password (authenticated)
+  static Future<bool> changePassword(String currentPassword, String newPassword) async {
+    try {
+      final resp = await AuthApiService.changePassword(currentPassword: currentPassword, newPassword: newPassword);
+      return resp['success'] == true;
+    } catch (e) {
+      print('AuthService.changePassword error: $e');
+      return false;
+    }
+  }
+
+  /// Delete the current user account
+  static Future<bool> deleteAccount() async {
+    try {
+      final resp = await AuthApiService.deleteAccount();
+      if (resp['success'] == true) {
+        await AuthStorage.clearToken();
+        return true;
+      }
+      return false;
+    } catch (e) {
+      print('AuthService.deleteAccount error: $e');
       return false;
     }
   }

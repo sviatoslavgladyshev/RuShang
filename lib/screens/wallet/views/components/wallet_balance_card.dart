@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:shop/components/shadcn_widgets.dart';
+import 'package:shop/components/custom_ui.dart';
 import 'package:shop/l10n/app_localizations.dart';
 
 import '../../../../constants.dart';
@@ -52,17 +54,8 @@ class WalletBalanceCard extends StatelessWidget {
               ),
             ),
           ),
-          ElevatedButton(
+          ShadcnPrimaryButton(
             onPressed: onTabChargeBalance,
-            style: ElevatedButton.styleFrom(
-              backgroundColor: const Color(0xFF9581FF),
-              shape: const RoundedRectangleBorder(
-                borderRadius: BorderRadius.only(
-                  bottomLeft: Radius.circular(defaultBorderRadious),
-                  bottomRight: Radius.circular(defaultBorderRadious),
-                ),
-              ),
-            ),
             child: Text(AppLocalizations.of(context)!.chargeBalance),
           )
         ],

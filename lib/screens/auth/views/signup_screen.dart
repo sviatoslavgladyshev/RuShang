@@ -4,6 +4,7 @@ import 'dart:io';
 import 'dart:async';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
+import 'package:shop/components/custom_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:hugeicons/hugeicons.dart';
@@ -22,6 +23,7 @@ import 'package:shop/services/google_places_service.dart';
 import 'package:shop/screens/auth/views/components/custom_phone_input.dart';
 import 'package:shop/components/custom_country_picker.dart';
 import 'package:shop/components/shadcn_widgets.dart';
+import 'package:shop/components/app_toast.dart';
 import 'package:shop/utils/phone_formatter.dart';
 import 'package:shop/main.dart';
 import 'package:shop/models/category_model.dart';
@@ -51,14 +53,13 @@ class _SignUpScreenState extends State<SignUpScreen> {
   final TextEditingController _confirmPasswordController = TextEditingController();
   String? _verificationId;
   bool _isSendingCode = false;
-  String? _emailVerificationCode; // Store the generated email code
-  bool _hasAttemptedSubmit = false; // Track if user tried to submit step 3
-  bool _passwordsMatch = false; // Track if passwords match
-  bool _confirmPasswordHasText = false; // Track if confirm password field has text
-  bool _obscurePassword = true; // Track password visibility
-  bool _obscureConfirmPassword = true; // Track confirm password visibility
+  String? _emailVerificationCode;
+  bool _hasAttemptedSubmit = false;
+  bool _passwordsMatch = false;
+  bool _confirmPasswordHasText = false;
+  bool _obscurePassword = true;
+  bool _obscureConfirmPassword = true;
   
-  // Business details fields (step 4)
   final TextEditingController _businessDescriptionController = TextEditingController();
   final TextEditingController _businessAddressController = TextEditingController();
   final TextEditingController _businessPhoneController = TextEditingController();
@@ -69,31 +70,23 @@ class _SignUpScreenState extends State<SignUpScreen> {
   Country? _businessPhoneCountry;
   String? _businessPhoneCountryCode;
   
-  // Google Places Autocomplete
   List<PlacePrediction> _addressPredictions = [];
   bool _isLoadingAddress = false;
   Timer? _addressDebounce;
   
-  // Carousel page tracking for status bar
   int _carouselPage = 0;
 
-  // Helper function to encode email for use as Firestore document ID
-  // This ensures special characters in emails don't cause issues
   String _encodeEmailForDocId(String email) {
-    // Use base64url encoding (URL-safe) to handle any email format
     final bytes = utf8.encode(email);
-    return base64Url.encode(bytes).replaceAll('=', ''); // Remove padding
+    return base64Url.encode(bytes).replaceAll('=', '');
   }
 
-  // Helper function to decode email from document ID
   String _decodeEmailFromDocId(String encodedEmail) {
     try {
-      // Add padding if needed
       final padded = encodedEmail + '=' * (4 - encodedEmail.length % 4);
       final bytes = base64Url.decode(padded);
       return utf8.decode(bytes);
     } catch (e) {
-      // If decoding fails, return as-is (fallback)
       return encodedEmail;
     }
   }
@@ -101,10 +94,8 @@ class _SignUpScreenState extends State<SignUpScreen> {
   @override
   void initState() {
     super.initState();
-    // Initialize business phone country to China (default)
     _businessPhoneCountry = Country(name: 'China', code: 'CN', dialCode: '+86');
     _businessPhoneCountryCode = '+86';
-    // Initialize status bar for initial carousel image (page 0 is dark)
     _updateStatusBarForCarousel(0);
   }
 
@@ -124,31 +115,23 @@ class _SignUpScreenState extends State<SignUpScreen> {
     if (_formKey.currentState!.validate()) {
       _formKey.currentState!.save();
       
-      // Data should already be collected via _handleStep1Data callback
       if ((_isEmailAuth && _email != null && _email!.isNotEmpty) ||
           (!_isEmailAuth && _fullPhoneNumber != null && _fullPhoneNumber!.isNotEmpty)) {
         
-        // If phone authentication, send verification code
         if (!_isEmailAuth && _fullPhoneNumber != null) {
           await _sendVerificationCode();
         } else if (_isEmailAuth && _email != null) {
-          // Email sign-up: skip Firestore-backed verification and go to step 2 (password)
-          setState(() {
-            _currentStep = 2;
-          });
+          await _sendEmailVerificationCode();
         } else {
           setState(() {
             _currentStep = 2;
           });
         }
       } else {
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(
-            content: Text(
-              AppLocalizations.of(context)!.requiredField ?? 'Please fill all fields',
-            ),
-            backgroundColor: Theme.of(context).colorScheme.error,
-          ),
+        AppToast.show(
+          context,
+          message: AppLocalizations.of(context)!.requiredField ?? 'Please fill all fields',
+          backgroundColor: Theme.of(context).colorScheme.error,
         );
       }
     }
@@ -158,11 +141,10 @@ class _SignUpScreenState extends State<SignUpScreen> {
   Future<void> _sendVerificationCode() async {
     if (_fullPhoneNumber == null || _fullPhoneNumber!.isEmpty) {
       if (mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(
-            content: Text(AppLocalizations.of(context)!.pleaseEnterValidPhone),
-            backgroundColor: Theme.of(context).colorScheme.error,
-          ),
+        AppToast.show(
+          context,
+          message: AppLocalizations.of(context)!.pleaseEnterValidPhone,
+          backgroundColor: Theme.of(context).colorScheme.error,
         );
       }
       return;
@@ -170,18 +152,15 @@ class _SignUpScreenState extends State<SignUpScreen> {
     
     if (!mounted) return;
     
-    // Ensure we're in phone auth mode
     setState(() {
       _isEmailAuth = false;
     });
     
-    // Ensure phone number is in E.164 format (starts with +)
     String phoneNumber = _fullPhoneNumber!;
     if (!phoneNumber.startsWith('+')) {
       phoneNumber = '+$phoneNumber';
     }
     
-    // Debug: Print phone number being used
     print('📱 Sending verification code to: $phoneNumber');
     print('   - isEmailAuth: $_isEmailAuth (should be false)');
     print('   - fullPhoneNumber: $_fullPhoneNumber');
@@ -191,7 +170,6 @@ class _SignUpScreenState extends State<SignUpScreen> {
     });
 
     try {
-      // Use backend OTP (Alibaba SMS) instead of Firebase phone verifier
       final sent = await AuthService.sendOtp(phoneNumber);
       if (!sent) {
         throw Exception('Failed to send OTP');
@@ -199,46 +177,16 @@ class _SignUpScreenState extends State<SignUpScreen> {
 
       if (mounted) {
         setState(() {
-          _isEmailAuth = false; // Ensure phone auth mode
-          _verificationId = null; // backend doesn't use Firebase verificationId
+          _isEmailAuth = false;
+          _verificationId = null;
           _isSendingCode = false;
           _currentStep = 2;
         });
 
-        // Show success message to user (same UI as before)
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(
-            content: Column(
-              mainAxisSize: MainAxisSize.min,
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Row(
-                  children: [
-                    const Icon(Icons.check_circle, color: Colors.white, size: 20),
-                    const SizedBox(width: 8),
-                    Expanded(
-                      child: Text(
-                        AppLocalizations.of(context)!.verificationCodeSentToPhone,
-                        style: const TextStyle(
-                          fontWeight: FontWeight.bold,
-                          fontSize: 16,
-                        ),
-                      ),
-                    ),
-                  ],
-                ),
-                const SizedBox(height: 8),
-                Text(
-                  AppLocalizations.of(context)!.codeSentToPhoneMessage(phoneNumber),
-                  style: const TextStyle(fontSize: 14),
-                ),
-              ],
-            ),
-            backgroundColor: Colors.green,
-            duration: const Duration(seconds: 6),
-            behavior: SnackBarBehavior.floating,
-            margin: const EdgeInsets.all(16),
-          ),
+        AppToast.show(
+          context,
+          message: AppLocalizations.of(context)!.verificationCodeSentToPhone,
+          backgroundColor: Colors.green,
         );
       }
     } catch (e, stackTrace) {
@@ -248,21 +196,50 @@ class _SignUpScreenState extends State<SignUpScreen> {
         setState(() {
           _isSendingCode = false;
         });
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(
-            content: Text(AppLocalizations.of(context)!.unexpectedError),
-            backgroundColor: Theme.of(context).colorScheme.error,
-            duration: const Duration(seconds: 5),
-          ),
+        AppToast.show(
+          context,
+          message: AppLocalizations.of(context)!.unexpectedError,
+          backgroundColor: Theme.of(context).colorScheme.error,
         );
       }
     }
   }
 
-  // Email verification via Firestore has been removed. Backend handles email registration/verification.
   Future<void> _sendEmailVerificationCode() async {
-    // No-op placeholder to keep UI flow compatible.
-    if (mounted) setState(() => _currentStep = 2);
+    if (_email == null || _email!.isEmpty) return;
+
+    setState(() {
+      _isSendingCode = true;
+    });
+
+    try {
+      final sent = await AuthService.sendEmailCode(_email!);
+      if (!sent) throw Exception('Failed to send email code');
+
+      if (mounted) {
+        setState(() {
+          _isSendingCode = false;
+          _currentStep = 2;
+        });
+        AppToast.show(
+          context,
+          message: AppLocalizations.of(context)!.verificationCodeSentToEmail,
+          backgroundColor: Colors.green,
+        );
+      }
+    } catch (e) {
+      print('Error sending email verification code: $e');
+      if (mounted) {
+        setState(() {
+          _isSendingCode = false;
+        });
+        AppToast.show(
+          context,
+          message: AppLocalizations.of(context)!.unexpectedError,
+          backgroundColor: Theme.of(context).colorScheme.error,
+        );
+      }
+    }
   }
 
   void _handleStep1Data({
@@ -291,32 +268,28 @@ class _SignUpScreenState extends State<SignUpScreen> {
 
   Future<void> _handleResendCode() async {
     if (_isEmailAuth) {
-      // Resend email verification code
       if (_email != null && _email!.isNotEmpty) {
         print('📧 Resending email verification code to: $_email');
         await _sendEmailVerificationCode();
       } else {
         if (mounted) {
-          ScaffoldMessenger.of(context).showSnackBar(
-            SnackBar(
-              content: Text(AppLocalizations.of(context)!.unexpectedError),
-              backgroundColor: Theme.of(context).colorScheme.error,
-            ),
+          AppToast.show(
+            context,
+            message: AppLocalizations.of(context)!.unexpectedError,
+            backgroundColor: Theme.of(context).colorScheme.error,
           );
         }
       }
     } else {
-      // Resend phone verification code
     if (_fullPhoneNumber != null && _fullPhoneNumber!.isNotEmpty) {
         print('📱 Resending verification code to: $_fullPhoneNumber');
       await _sendVerificationCode();
     } else {
       if (mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(
-            content: Text(AppLocalizations.of(context)!.phoneNumberMissing),
-            backgroundColor: Theme.of(context).colorScheme.error,
-          ),
+        AppToast.show(
+          context,
+          message: AppLocalizations.of(context)!.phoneNumberMissing,
+          backgroundColor: Theme.of(context).colorScheme.error,
         );
         }
       }
@@ -324,56 +297,43 @@ class _SignUpScreenState extends State<SignUpScreen> {
   }
 
   Future<void> _handleStep3Complete() async {
-    // Mark that user has attempted to submit
     setState(() {
       _hasAttemptedSubmit = true;
     });
     
-    // Validate password fields manually since step 3 doesn't use _formKey
     final password = _passwordController.text;
     final confirmPassword = _confirmPasswordController.text;
     
-    // Validate password
     final passwordError = passwordValidator(context)(password);
     if (passwordError != null) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
-          content: Text(passwordError),
-          backgroundColor: Theme.of(context).colorScheme.error,
-        ),
+      AppToast.show(
+        context,
+        message: passwordError,
+        backgroundColor: Theme.of(context).colorScheme.error,
       );
       return;
     }
     
-    // Validate password match
     if (password != confirmPassword) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
-          content: Text(
-            AppLocalizations.of(context)!.passwordsDoNotMatch,
-          ),
-          backgroundColor: Theme.of(context).colorScheme.error,
-        ),
+      AppToast.show(
+        context,
+        message: AppLocalizations.of(context)!.passwordsDoNotMatch,
+        backgroundColor: Theme.of(context).colorScheme.error,
       );
       return;
     }
     
     if (!_agreeToTerms) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
-          content: Text(
-            AppLocalizations.of(context)!.agreeToTermsError,
-          ),
-          backgroundColor: Theme.of(context).colorScheme.error,
-        ),
+      AppToast.show(
+        context,
+        message: AppLocalizations.of(context)!.agreeToTermsError,
+        backgroundColor: Theme.of(context).colorScheme.error,
       );
       return;
     }
 
-    // Save account type
     AccountTypeManager.setAccountType(_accountType);
     
-    // If business account, go to step 4 for business details
     if (_accountType == 'business') {
       setState(() {
         _currentStep = 4;
@@ -382,7 +342,6 @@ class _SignUpScreenState extends State<SignUpScreen> {
       return;
     }
     
-    // Get current language from app state or SharedPreferences
     String language;
     try {
       final appState = MyApp.of(context);
@@ -395,24 +354,18 @@ class _SignUpScreenState extends State<SignUpScreen> {
       language = await UserService.getCurrentLanguage();
     }
 
-    // Save user data to Firestore
     try {
-      // Extract first name from full name (take first word)
       final firstName = _name?.split(' ').first ?? _name ?? '';
       
       if (firstName.isEmpty) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(
-            content: Text(
-              AppLocalizations.of(context)!.requiredField ?? 'First name is required',
-            ),
-            backgroundColor: Theme.of(context).colorScheme.error,
-          ),
+        AppToast.show(
+          context,
+          message: AppLocalizations.of(context)!.requiredField ?? 'First name is required',
+          backgroundColor: Theme.of(context).colorScheme.error,
         );
         return;
       }
 
-      // Prepare additional user data
       final additionalData = <String, dynamic>{
         'accountType': _accountType,
         'email': _email,
@@ -422,23 +375,17 @@ class _SignUpScreenState extends State<SignUpScreen> {
         'isEmailAuth': _isEmailAuth,
       };
 
-      // Show loading indicator
       if (mounted) {
         showDialog(
           context: context,
           barrierDismissible: false,
-          builder: (context) => const Center(
-            child: CircularProgressIndicator(),
-          ),
+          builder: (context) => const AppLoadingOverlay(),
         );
       }
 
-      // Register / authenticate the user via backend (no Firebase)
       if (_isEmailAuth && _email != null && _email!.isNotEmpty) {
-        // Extract last name from full name (take remaining words after first)
         final lastName = _name?.split(' ').skip(1).join(' ') ?? '';
         
-        // Register with backend (email/password)
         final registered = await AuthService.registerWithEmail(
           email: _email!,
           password: password,
@@ -448,7 +395,6 @@ class _SignUpScreenState extends State<SignUpScreen> {
         );
         if (!registered) throw Exception('registration_failed');
       } else if (!_isEmailAuth && _fullPhoneNumber != null) {
-        // For phone auth, verify OTP should have stored JWT already
         final loggedIn = await AuthService.isLoggedIn();
         if (!loggedIn) {
           throw Exception('Phone authentication user not found. Please verify your phone number again.');
@@ -457,32 +403,26 @@ class _SignUpScreenState extends State<SignUpScreen> {
         throw Exception('No valid authentication method');
       }
 
-      // If business account, we'll handle registration in step 4
       if (_accountType == 'business') {
-        // Close loading indicator
         if (mounted) {
-          Navigator.of(context).pop(); // Close loading dialog
+          Navigator.of(context).pop();
         }
-        // Go to step 4 for business details
         setState(() {
           _currentStep = 4;
         });
         return;
       }
 
-      // Save user data to Firestore for individual accounts
       await UserService.saveUserData(
         firstName: firstName,
         language: language,
         additionalData: additionalData,
       );
 
-      // Close loading indicator
       if (mounted) {
-        Navigator.of(context).pop(); // Close loading dialog
+        Navigator.of(context).pop();
       }
 
-      // Navigate to main app
       if (mounted) {
         Navigator.pushNamedAndRemoveUntil(
           context,
@@ -491,21 +431,15 @@ class _SignUpScreenState extends State<SignUpScreen> {
         );
       }
     } catch (e) {
-      // Close loading indicator if still open
       if (mounted) {
-        Navigator.of(context).pop(); // Close loading dialog if open
+        Navigator.of(context).pop();
       }
 
-      // Show error message
       if (mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(
-            content: Text(
-              AppLocalizations.of(context)!.failedToSaveUserData,
-            ),
-            backgroundColor: Theme.of(context).colorScheme.error,
-            duration: const Duration(seconds: 5),
-          ),
+        AppToast.show(
+          context,
+          message: AppLocalizations.of(context)!.failedToSaveUserData,
+          backgroundColor: Theme.of(context).colorScheme.error,
         );
       }
     }
@@ -521,11 +455,10 @@ class _SignUpScreenState extends State<SignUpScreen> {
       }
     } catch (e) {
       if (mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(
-            content: Text(AppLocalizations.of(context)!.failedToPickImage),
-            backgroundColor: Theme.of(context).colorScheme.error,
-          ),
+        AppToast.show(
+          context,
+          message: AppLocalizations.of(context)!.failedToPickImage,
+          backgroundColor: Theme.of(context).colorScheme.error,
         );
       }
     }
@@ -533,92 +466,73 @@ class _SignUpScreenState extends State<SignUpScreen> {
 
   Future<void> _pickBusinessImageFromFiles() async {
     try {
-      // For file picker, we'll use a platform channel or file_picker package
-      // For now, show a dialog explaining to use file manager
-      // Note: This requires file_picker package to be added
       if (mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(
-            content: const Text('Please use your device file manager to select a JPG or PNG file'),
-            backgroundColor: Theme.of(context).colorScheme.error,
-          ),
+        AppToast.show(
+          context,
+          message: 'Please use your device file manager to select a JPG or PNG file',
+          backgroundColor: Theme.of(context).colorScheme.error,
         );
       }
-      // TODO: Implement proper file picker when file_picker package is added
     } catch (e) {
       if (mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(
-            content: Text(AppLocalizations.of(context)!.failedToPickImage),
-            backgroundColor: Theme.of(context).colorScheme.error,
-          ),
+        AppToast.show(
+          context,
+          message: AppLocalizations.of(context)!.failedToPickImage,
+          backgroundColor: Theme.of(context).colorScheme.error,
         );
       }
     }
   }
 
   void _showCategoryPicker() {
-    showModalBottomSheet(
-      context: context,
-      backgroundColor: Colors.transparent,
-      builder: (BuildContext context) {
-        return Container(
-          decoration: BoxDecoration(
-            color: Theme.of(context).scaffoldBackgroundColor,
-            borderRadius: const BorderRadius.only(
-              topLeft: Radius.circular(defaultBorderRadious * 2),
-              topRight: Radius.circular(defaultBorderRadious * 2),
+    showAppBottomSheet(
+      context,
+      child: SafeArea(
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Container(
+              margin: const EdgeInsets.only(top: defaultPadding / 2),
+              width: 40,
+              height: 4,
+              decoration: BoxDecoration(
+                color: Theme.of(context).dividerColor.withOpacity(0.3),
+                borderRadius: BorderRadius.circular(2),
+              ),
             ),
-          ),
-          child: SafeArea(
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                Container(
-                  margin: const EdgeInsets.only(top: defaultPadding / 2),
-                  width: 40,
-                  height: 4,
-                  decoration: BoxDecoration(
-                    color: Theme.of(context).dividerColor.withOpacity(0.3),
-                    borderRadius: BorderRadius.circular(2),
-                  ),
-                ),
-                const SizedBox(height: defaultPadding),
-                Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: defaultPadding),
-                  child: Text(
-                    'Select Category',
-                    style: Theme.of(context).textTheme.titleLarge?.copyWith(
-                          fontWeight: FontWeight.bold,
-                        ),
-                  ),
-                ),
-                const SizedBox(height: defaultPadding),
-                Flexible(
-                  child: ListView.builder(
-                    shrinkWrap: true,
-                    itemCount: getDemoCategoriesWithImage(context).length,
-                    itemBuilder: (context, index) {
-                      final category = getDemoCategoriesWithImage(context)[index];
-                      return ListTile(
-                        title: Text(category.title),
-                        onTap: () {
-                          setState(() {
-                            _businessCategory = category.title;
-                          });
-                          Navigator.pop(context);
-                        },
-                        selected: _businessCategory == category.title,
-                      );
+            const SizedBox(height: defaultPadding),
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: defaultPadding),
+              child: Text(
+                'Select Category',
+                style: Theme.of(context).textTheme.titleLarge?.copyWith(
+                      fontWeight: FontWeight.bold,
+                    ),
+              ),
+            ),
+            const SizedBox(height: defaultPadding),
+            Flexible(
+              child: ListView.builder(
+                shrinkWrap: true,
+                itemCount: getDemoCategoriesWithImage(context).length,
+                itemBuilder: (context, index) {
+                  final category = getDemoCategoriesWithImage(context)[index];
+                  return AppListTile(
+                    title: Text(category.title),
+                    onTap: () {
+                      setState(() {
+                        _businessCategory = category.title;
+                      });
+                      Navigator.pop(context);
                     },
-                  ),
-                ),
-                const SizedBox(height: defaultPadding),
-              ],
+                  );
+                },
+              ),
             ),
-          ),
-        );
-      },
+            const SizedBox(height: defaultPadding),
+          ],
+        ),
+      ),
     );
   }
 
@@ -658,7 +572,6 @@ class _SignUpScreenState extends State<SignUpScreen> {
       _addressPredictions = [];
     });
 
-    // Optionally fetch place details for more precise address
     final details = await GooglePlacesService.getPlaceDetails(prediction.placeId);
     if (details != null && mounted) {
       setState(() {
@@ -668,133 +581,112 @@ class _SignUpScreenState extends State<SignUpScreen> {
   }
 
   Future<void> _showImageSourceDialog() async {
-    showModalBottomSheet(
-      context: context,
-      backgroundColor: Colors.transparent,
-      builder: (BuildContext context) {
-        return Container(
-          decoration: BoxDecoration(
-            color: Theme.of(context).scaffoldBackgroundColor,
-            borderRadius: const BorderRadius.only(
-              topLeft: Radius.circular(defaultBorderRadious * 2),
-              topRight: Radius.circular(defaultBorderRadious * 2),
+    showAppBottomSheet(
+      context,
+      child: SafeArea(
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Container(
+              margin: const EdgeInsets.only(top: defaultPadding / 2),
+              width: 40,
+              height: 4,
+              decoration: BoxDecoration(
+                color: Theme.of(context).dividerColor.withOpacity(0.3),
+                borderRadius: BorderRadius.circular(2),
+              ),
             ),
-          ),
-          child: SafeArea(
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                Container(
-                  margin: const EdgeInsets.only(top: defaultPadding / 2),
-                  width: 40,
-                  height: 4,
-                  decoration: BoxDecoration(
-                    color: Theme.of(context).dividerColor.withOpacity(0.3),
-                    borderRadius: BorderRadius.circular(2),
-                  ),
-                ),
-                const SizedBox(height: defaultPadding),
-                Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: defaultPadding),
-                  child: Text(
-                    'Select Photo',
-                    style: Theme.of(context).textTheme.titleLarge?.copyWith(
-                          fontWeight: FontWeight.bold,
-                        ),
-                  ),
-                ),
-                const SizedBox(height: defaultPadding * 1.5),
-                ListTile(
-                  leading: const Icon(Icons.photo_library),
-                  title: const Text('Choose from Gallery'),
-                  subtitle: const Text('Select a photo from your gallery'),
-                  onTap: () {
-                    Navigator.pop(context);
-                    _pickBusinessImage(ImageSource.gallery);
-                  },
-                ),
-                ListTile(
-                  leading: const Icon(Icons.camera_alt),
-                  title: const Text('Take a Picture'),
-                  subtitle: const Text('Capture a new photo with camera'),
-                  onTap: () {
-                    Navigator.pop(context);
-                    _pickBusinessImage(ImageSource.camera);
-                  },
-                ),
-                ListTile(
-                  leading: const Icon(Icons.folder),
-                  title: const Text('Choose from Files'),
-                  subtitle: const Text('Select JPG or PNG file from device'),
-                  onTap: () {
-                    Navigator.pop(context);
-                    _pickBusinessImageFromFiles();
-                  },
-                ),
-                const SizedBox(height: defaultPadding),
-              ],
+            const SizedBox(height: defaultPadding),
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: defaultPadding),
+              child: Text(
+                'Select Photo',
+                style: Theme.of(context).textTheme.titleLarge?.copyWith(
+                      fontWeight: FontWeight.bold,
+                    ),
+              ),
             ),
-          ),
-        );
-      },
+            const SizedBox(height: defaultPadding * 1.5),
+            AppListTile(
+              leading: const Icon(Icons.photo_library),
+              title: const Text('Choose from Gallery'),
+              subtitle: const Text('Select a photo from your gallery'),
+              onTap: () {
+                Navigator.pop(context);
+                _pickBusinessImage(ImageSource.gallery);
+              },
+            ),
+            AppListTile(
+              leading: const Icon(Icons.camera_alt),
+              title: const Text('Take a Picture'),
+              subtitle: const Text('Capture a new photo with camera'),
+              onTap: () {
+                Navigator.pop(context);
+                _pickBusinessImage(ImageSource.camera);
+              },
+            ),
+            AppListTile(
+              leading: const Icon(Icons.folder),
+              title: const Text('Choose from Files'),
+              subtitle: const Text('Select JPG or PNG file from device'),
+              onTap: () {
+                Navigator.pop(context);
+                _pickBusinessImageFromFiles();
+              },
+            ),
+            const SizedBox(height: defaultPadding),
+          ],
+        ),
+      ),
     );
   }
 
   Future<void> _handleStep4Complete() async {
     final l10n = AppLocalizations.of(context);
-    // Validate business fields
     if (_businessCategory == null || _businessCategory!.isEmpty) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
-          content: Text(l10n?.pleaseSelectCategory ?? 'Please select a category'),
-          backgroundColor: Theme.of(context).colorScheme.error,
-        ),
+      AppToast.show(
+        context,
+        message: l10n?.pleaseSelectCategory ?? 'Please select a category',
+        backgroundColor: Theme.of(context).colorScheme.error,
       );
       return;
     }
 
-    // Show loading indicator
     if (mounted) {
       showDialog(
         context: context,
         barrierDismissible: false,
-        builder: (context) => const Center(
-          child: CircularProgressIndicator(),
-        ),
+        builder: (context) => const AppLoadingOverlay(),
       );
     }
 
     try {
-      // Upload business image if selected
       String? uploadedImageUrl = _businessImageUrl;
       if (_selectedBusinessImage != null) {
         try {
           uploadedImageUrl = await ImageUploadService.uploadProfileImage(_selectedBusinessImage!);
         } catch (e) {
           if (mounted) {
-            Navigator.of(context).pop(); // Close loading
-            ScaffoldMessenger.of(context).showSnackBar(
-              SnackBar(
-                content: Text('${l10n?.failedToPickImage ?? "Failed to upload image"}: $e'),
-                backgroundColor: Theme.of(context).colorScheme.error,
-              ),
+            Navigator.of(context).pop();
+            AppToast.show(
+              context,
+              message: '${l10n?.failedToPickImage ?? "Failed to upload image"}: $e',
+              backgroundColor: Theme.of(context).colorScheme.error,
             );
           }
           return;
         }
       }
 
-      // Extract first name from full name
       final firstName = _name?.split(' ').first ?? _name ?? '';
       final lastName = _name?.split(' ').skip(1).join(' ') ?? '';
 
-      // Register business user via API
       final response = await AuthApiService.registerBusiness(
         email: _email ?? '',
         firstName: firstName,
         lastName: lastName.isNotEmpty ? lastName : null,
         phone: _phone,
-        businessName: firstName, // Use first name as business name
+        businessName: firstName,
         businessCategory: _businessCategory!,
         businessDescription: _businessDescriptionController.text.isNotEmpty 
             ? _businessDescriptionController.text 
@@ -813,13 +705,11 @@ class _SignUpScreenState extends State<SignUpScreen> {
         businessImage: uploadedImageUrl,
       );
 
-      // Close loading indicator
       if (mounted) {
         Navigator.of(context).pop();
       }
 
       if (response['success'] == true) {
-        // Navigate to main app
         if (mounted) {
           Navigator.pushNamedAndRemoveUntil(
             context,
@@ -829,27 +719,24 @@ class _SignUpScreenState extends State<SignUpScreen> {
         }
       } else {
         if (mounted) {
-          ScaffoldMessenger.of(context).showSnackBar(
-            SnackBar(
-              content: Text(response['error'] ?? (l10n?.failedToSaveUserData ?? 'Failed to register business')),
-              backgroundColor: Theme.of(context).colorScheme.error,
-            ),
+          AppToast.show(
+            context,
+            message: response['error'] ?? (l10n?.failedToSaveUserData ?? 'Failed to register business'),
+            backgroundColor: Theme.of(context).colorScheme.error,
           );
         }
       }
     } catch (e) {
-      // Close loading indicator
       if (mounted) {
         Navigator.of(context).pop();
       }
 
       if (mounted) {
         final l10n = AppLocalizations.of(context)!;
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(
-            content: Text('${l10n.errorOccurred}: $e'),
-            backgroundColor: Theme.of(context).colorScheme.error,
-          ),
+        AppToast.show(
+          context,
+          message: '${l10n.errorOccurred}: $e',
+          backgroundColor: Theme.of(context).colorScheme.error,
         );
       }
     }
@@ -878,8 +765,6 @@ class _SignUpScreenState extends State<SignUpScreen> {
   }
 
   void _updateStatusBarForCarousel(int pageIndex) {
-    // Shanghai skyline images: pages 0-2 are darker (night), pages 3-4 are brighter (day)
-    // Use light icons for dark images, dark icons for bright images
     final isDarkImage = pageIndex <= 2;
     SystemChrome.setSystemUIOverlayStyle(SystemUiOverlayStyle(
       statusBarColor: Colors.transparent,
@@ -888,48 +773,12 @@ class _SignUpScreenState extends State<SignUpScreen> {
     ));
   }
 
-  // Standardized input decoration for all text fields
-  InputDecoration _standardizedInputDecoration({
-    required String hintText,
-    String? helperText,
-    Widget? prefixIcon,
-    Widget? suffixIcon,
-    Color? helperTextColor,
-  }) {
-    return InputDecoration(
-      hintText: hintText,
-      helperText: helperText,
-      helperMaxLines: 1,
-      helperStyle: helperTextColor != null
-          ? TextStyle(color: helperTextColor)
-          : null,
-      filled: true,
-      fillColor: Theme.of(context).brightness == Brightness.dark ? Colors.black : Colors.white,
-      enabledBorder: OutlineInputBorder(
-        borderRadius: BorderRadius.circular(12),
-        borderSide: const BorderSide(color: blackColor20, width: 1),
-      ),
-      focusedBorder: OutlineInputBorder(
-        borderRadius: BorderRadius.circular(12),
-        borderSide: const BorderSide(color: blackColor, width: 1),
-      ),
-      border: OutlineInputBorder(
-        borderRadius: BorderRadius.circular(12),
-        borderSide: const BorderSide(color: blackColor20, width: 1),
-      ),
-      contentPadding: const EdgeInsets.symmetric(horizontal: 12, vertical: 14),
-      prefixIcon: prefixIcon,
-      suffixIcon: suffixIcon,
-    );
-  }
-
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     final screenHeight = MediaQuery.of(context).size.height;
     final screenWidth = MediaQuery.of(context).size.width;
     
-    // Determine status bar style based on carousel image
     final isDarkImage = _carouselPage <= 2;
 
     return AnnotatedRegion<SystemUiOverlayStyle>(
@@ -938,10 +787,9 @@ class _SignUpScreenState extends State<SignUpScreen> {
         statusBarIconBrightness: isDarkImage ? Brightness.light : Brightness.dark,
         statusBarBrightness: isDarkImage ? Brightness.dark : Brightness.light,
       ),
-      child: Scaffold(
+      child: AppScaffold(
         body: Column(
           children: [
-            // Image carousel (ignores top safe area)
             SizedBox(
               height: screenHeight * 0.25,
               child: AuthImageCarousel(
@@ -988,114 +836,106 @@ class _SignUpScreenState extends State<SignUpScreen> {
                   Row(
                     children: [
                       Expanded(
-                        child: Material(
-                          color: Colors.transparent,
-                          child: InkWell(
-                            onTap: () {
-                              setState(() {
-                                _accountType = 'individual';
-                              });
-                            },
-                            borderRadius: BorderRadius.circular(defaultBorderRadious),
-                            child: Container(
-                              padding: const EdgeInsets.symmetric(
-                                horizontal: defaultPadding * 0.5,
-                                vertical: defaultPadding * 0.5,
-                              ),
-                              decoration: BoxDecoration(
-                                border: Border.all(
-                                  color: _accountType == 'individual'
-                                      ? blackColor
-                                      : blackColor20,
-                                  width: 1,
-                                ),
-                                borderRadius: BorderRadius.circular(defaultBorderRadious * 1.5),
+                        child: GestureDetector(
+                          onTap: () {
+                            setState(() {
+                              _accountType = 'individual';
+                            });
+                          },
+                          child: Container(
+                            padding: const EdgeInsets.symmetric(
+                              horizontal: defaultPadding * 0.5,
+                              vertical: defaultPadding * 0.5,
+                            ),
+                            decoration: BoxDecoration(
+                              border: Border.all(
                                 color: _accountType == 'individual'
                                     ? blackColor
-                                    : Colors.transparent,
+                                    : blackColor20,
+                                width: 1,
                               ),
-                              child: Row(
-                                mainAxisAlignment: MainAxisAlignment.center,
-                                children: [
-                                  Icon(
-                                    Icons.person_outline,
+                              borderRadius: BorderRadius.circular(defaultBorderRadious * 1.5),
+                              color: _accountType == 'individual'
+                                  ? blackColor
+                                  : Colors.transparent,
+                            ),
+                            child: Row(
+                              mainAxisAlignment: MainAxisAlignment.center,
+                              children: [
+                                Icon(
+                                  Icons.person_outline,
+                                  color: _accountType == 'individual'
+                                      ? Colors.white
+                                      : blackColor60,
+                                  size: 20,
+                                ),
+                                const SizedBox(width: 8),
+                              Text(
+                                  l10n?.individual ?? "Individual",
+                                  style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                                    fontSize: 14,
+                                    fontWeight: _accountType == 'individual'
+                                        ? FontWeight.w600
+                                        : FontWeight.w500,
                                     color: _accountType == 'individual'
                                         ? Colors.white
-                                        : blackColor60,
-                                    size: 20,
+                                        : blackColor80,
                                   ),
-                                  const SizedBox(width: 8),
-                                Text(
-                                    l10n?.individual ?? "Individual",
-                                    style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                                      fontSize: 14,
-                                      fontWeight: _accountType == 'individual'
-                                          ? FontWeight.w600
-                                          : FontWeight.w500,
-                                      color: _accountType == 'individual'
-                                          ? Colors.white
-                                          : blackColor80,
-                                    ),
-                                  ),
-                                ],
-                              ),
+                                ),
+                              ],
                             ),
                           ),
                         ),
                       ),
                       const SizedBox(width: defaultPadding),
                       Expanded(
-                        child: Material(
-                          color: Colors.transparent,
-                          child: InkWell(
-                            onTap: () {
-                              setState(() {
-                                _accountType = 'business';
-                              });
-                            },
-                            borderRadius: BorderRadius.circular(defaultBorderRadious),
-                            child: Container(
-                              padding: const EdgeInsets.symmetric(
-                                horizontal: defaultPadding * 0.5,
-                                vertical: defaultPadding * 0.5,
-                              ),
-                              decoration: BoxDecoration(
-                                border: Border.all(
-                                  color: _accountType == 'business'
-                                      ? blackColor
-                                      : blackColor20,
-                                  width: 1,
-                                ),
-                                borderRadius: BorderRadius.circular(defaultBorderRadious * 1.5),
+                        child: GestureDetector(
+                          onTap: () {
+                            setState(() {
+                              _accountType = 'business';
+                            });
+                          },
+                          child: Container(
+                            padding: const EdgeInsets.symmetric(
+                              horizontal: defaultPadding * 0.5,
+                              vertical: defaultPadding * 0.5,
+                            ),
+                            decoration: BoxDecoration(
+                              border: Border.all(
                                 color: _accountType == 'business'
                                     ? blackColor
-                                    : Colors.transparent,
+                                    : blackColor20,
+                                width: 1,
                               ),
-                              child: Row(
-                                mainAxisAlignment: MainAxisAlignment.center,
-                                children: [
-                                  Icon(
-                                    Icons.business_outlined,
+                              borderRadius: BorderRadius.circular(defaultBorderRadious * 1.5),
+                              color: _accountType == 'business'
+                                  ? blackColor
+                                  : Colors.transparent,
+                            ),
+                            child: Row(
+                              mainAxisAlignment: MainAxisAlignment.center,
+                              children: [
+                                Icon(
+                                  Icons.business_outlined,
+                                  color: _accountType == 'business'
+                                      ? Colors.white
+                                      : blackColor60,
+                                  size: 20,
+                                ),
+                                const SizedBox(width: 8),
+                              Text(
+                                  l10n?.business ?? "Business",
+                                  style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                                    fontSize: 14,
+                                    fontWeight: _accountType == 'business'
+                                        ? FontWeight.w600
+                                        : FontWeight.w500,
                                     color: _accountType == 'business'
                                         ? Colors.white
-                                        : blackColor60,
-                                    size: 20,
+                                        : blackColor80,
                                   ),
-                                  const SizedBox(width: 8),
-                                Text(
-                                    l10n?.business ?? "Business",
-                                    style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                                      fontSize: 14,
-                                      fontWeight: _accountType == 'business'
-                                          ? FontWeight.w600
-                                          : FontWeight.w500,
-                                      color: _accountType == 'business'
-                                          ? Colors.white
-                                          : blackColor80,
-                                    ),
-                                  ),
-                                ],
-                              ),
+                                ),
+                              ],
                             ),
                           ),
                         ),
@@ -1126,29 +966,15 @@ class _SignUpScreenState extends State<SignUpScreen> {
 
                               // Step 2: Verification
                               if (_currentStep == 2) ...[
-                                Builder(
-                                  builder: (context) {
-                                    print('📱 Rendering verification screen (step 2)');
-                                    print('   - isEmail: $_isEmailAuth');
-                                    print('   - contactInfo: ${_isEmailAuth ? (_email ?? '') : (_fullPhoneNumber ?? '')}');
-                                    final verIdPreview = _verificationId != null
-                                      ? (_verificationId!.length > 20
-                                        ? '${_verificationId!.substring(0, 20)}...'
-                                        : _verificationId!)
-                                      : 'null';
-                                    print('   - verificationId: ${_verificationId != null ? "set ($verIdPreview)" : "null"}');
-                                    return const SizedBox.shrink();
-                                  },
-                                ),
                                 Row(
                                   children: [
-                                    IconButton(
-                                      icon: const Icon(Icons.arrow_back),
+                                    AppIconButton(
                                       onPressed: () {
                                         setState(() {
                                           _currentStep = 1;
                                         });
                                       },
+                                      icon: const Icon(Icons.arrow_back),
                                     ),
                                     Expanded(
                                       child: Text(
@@ -1176,13 +1002,13 @@ class _SignUpScreenState extends State<SignUpScreen> {
                               if (_currentStep == 3) ...[
                                 Row(
                                   children: [
-                                    IconButton(
-                                      icon: const Icon(Icons.arrow_back),
+                                    AppIconButton(
                                       onPressed: () {
                                         setState(() {
                                           _currentStep = 2;
                                         });
                                       },
+                                      icon: const Icon(Icons.arrow_back),
                                     ),
                                     Expanded(
                                       child: Text(
@@ -1195,51 +1021,57 @@ class _SignUpScreenState extends State<SignUpScreen> {
                                   ],
                                 ),
                                 const SizedBox(height: defaultPadding),
-                                TextFormField(
+                                AppTextFormField(
                                   controller: _passwordController,
                                   validator: passwordValidator(context),
                                   obscureText: _obscurePassword,
                                   textInputAction: TextInputAction.next,
                                   onChanged: (value) {
-                                    // Check if passwords match when password field changes
                                     setState(() {
                                       _passwordsMatch = value.isNotEmpty 
                                           && _confirmPasswordController.text.isNotEmpty
                                           && value == _confirmPasswordController.text;
                                     });
                                   },
-                                  decoration: _standardizedInputDecoration(
-                                    hintText: l10n?.password ?? 'Password',
-                                    helperText: l10n?.passwordHelperText,
-                                    prefixIcon: Padding(
-                                      padding: const EdgeInsets.symmetric(vertical: 12, horizontal: 10),
-                                      child: HugeIcon(
-                                        icon: HugeIcons.strokeRoundedLock,
-                                        size: 20,
-                                        color: blackColor60,
-                                      ),
+                                  hintText: l10n?.password ?? 'Password',
+                                  prefixIcon: Padding(
+                                    padding: const EdgeInsets.symmetric(vertical: 12, horizontal: 10),
+                                    child: HugeIcon(
+                                      icon: HugeIcons.strokeRoundedLock,
+                                      size: 20,
+                                      color: blackColor60,
                                     ),
-                                    suffixIcon: GestureDetector(
-                                      onTap: () {
-                                        setState(() {
-                                          _obscurePassword = !_obscurePassword;
-                                        });
-                                      },
-                                      child: Padding(
-                                        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 12),
-                                        child: Icon(
-                                          _obscurePassword
-                                              ? Icons.visibility_outlined
-                                              : Icons.visibility_off_outlined,
-                                          size: 18,
-                                          color: blackColor60,
-                                        ),
+                                  ),
+                                  suffixIcon: GestureDetector(
+                                    onTap: () {
+                                      setState(() {
+                                        _obscurePassword = !_obscurePassword;
+                                      });
+                                    },
+                                    child: Padding(
+                                      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 12),
+                                      child: Icon(
+                                        _obscurePassword
+                                            ? Icons.visibility_outlined
+                                            : Icons.visibility_off_outlined,
+                                        size: 18,
+                                        color: blackColor60,
                                       ),
                                     ),
                                   ),
                                 ),
+                                if (l10n?.passwordHelperText != null)
+                                  Padding(
+                                    padding: const EdgeInsets.only(top: 4, left: 2),
+                                    child: Text(
+                                      l10n!.passwordHelperText!,
+                                      style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                                        color: Theme.of(context).colorScheme.onSurface.withOpacity(0.5),
+                                      ),
+                                    ),
+                                  ),
                                 const SizedBox(height: defaultPadding),
-                                TextFormField(
+                                AppTextFormField(
                                   controller: _confirmPasswordController,
                                   validator: (value) {
                                     if (value == null || value.isEmpty) {
@@ -1255,7 +1087,6 @@ class _SignUpScreenState extends State<SignUpScreen> {
                                   obscureText: _obscureConfirmPassword,
                                   textInputAction: TextInputAction.done,
                                   onChanged: (value) {
-                                    // Check if passwords match when confirm password field changes
                                     setState(() {
                                       _confirmPasswordHasText = value.isNotEmpty;
                                       _passwordsMatch = value.isNotEmpty 
@@ -1263,75 +1094,79 @@ class _SignUpScreenState extends State<SignUpScreen> {
                                           && value == _passwordController.text;
                                     });
                                   },
-                                  decoration: _standardizedInputDecoration(
-                                    hintText: l10n?.confirmPasswordHint ?? 'Confirm password',
-                                    helperText: _confirmPasswordHasText
-                                        ? (_passwordsMatch 
-                                            ? (l10n?.passwordsMatch ?? 'Passwords match') 
-                                            : (l10n?.passwordsDoNotMatch ?? 'Passwords do not match'))
-                                        : null,
-                                    helperTextColor: _confirmPasswordHasText
-                                        ? (_passwordsMatch 
-                                            ? Colors.green 
-                                            : Theme.of(context).colorScheme.error)
-                                        : null,
-                                    prefixIcon: Padding(
-                                      padding: const EdgeInsets.symmetric(vertical: 12, horizontal: 10),
-                                      child: HugeIcon(
-                                        icon: HugeIcons.strokeRoundedLock,
-                                        size: 20,
-                                        color: blackColor60,
-                                      ),
-                                    ),
-                                    suffixIcon: Row(
-                                      mainAxisSize: MainAxisSize.min,
-                                      children: [
-                                        if (_confirmPasswordHasText)
-                                          Padding(
-                                            padding: const EdgeInsets.only(left: 8),
-                                            child: Icon(
-                                              _passwordsMatch 
-                                                  ? Icons.check_circle_outline
-                                                  : Icons.error_outline,
-                                              size: 20,
-                                              color: _passwordsMatch 
-                                                  ? Colors.green 
-                                                  : Theme.of(context).colorScheme.error,
-                                            ),
-                                          ),
-                                        GestureDetector(
-                                          onTap: () {
-                                            setState(() {
-                                              _obscureConfirmPassword = !_obscureConfirmPassword;
-                                            });
-                                          },
-                                          child: Padding(
-                                            padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 12),
-                                            child: Icon(
-                                              _obscureConfirmPassword
-                                                  ? Icons.visibility_outlined
-                                                  : Icons.visibility_off_outlined,
-                                              size: 18,
-                                              color: blackColor60,
-                                            ),
-                                          ),
-                                        ),
-                                      ],
+                                  hintText: l10n?.confirmPasswordHint ?? 'Confirm password',
+                                  prefixIcon: Padding(
+                                    padding: const EdgeInsets.symmetric(vertical: 12, horizontal: 10),
+                                    child: HugeIcon(
+                                      icon: HugeIcons.strokeRoundedLock,
+                                      size: 20,
+                                      color: blackColor60,
                                     ),
                                   ),
-                  ),
+                                  suffixIcon: Row(
+                                    mainAxisSize: MainAxisSize.min,
+                                    children: [
+                                      if (_confirmPasswordHasText)
+                                        Padding(
+                                          padding: const EdgeInsets.only(left: 8),
+                                          child: Icon(
+                                            _passwordsMatch 
+                                                ? Icons.check_circle_outline
+                                                : Icons.error_outline,
+                                            size: 20,
+                                            color: _passwordsMatch 
+                                                ? Colors.green 
+                                                : Theme.of(context).colorScheme.error,
+                                          ),
+                                        ),
+                                      GestureDetector(
+                                        onTap: () {
+                                          setState(() {
+                                            _obscureConfirmPassword = !_obscureConfirmPassword;
+                                          });
+                                        },
+                                        child: Padding(
+                                          padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 12),
+                                          child: Icon(
+                                            _obscureConfirmPassword
+                                                ? Icons.visibility_outlined
+                                                : Icons.visibility_off_outlined,
+                                            size: 18,
+                                            color: blackColor60,
+                                          ),
+                                        ),
+                                      ),
+                                    ],
+                                  ),
+                                ),
+                                if (_confirmPasswordHasText)
+                                  Padding(
+                                    padding: const EdgeInsets.only(top: 4, left: 2),
+                                    child: Text(
+                                      _passwordsMatch 
+                                          ? (l10n?.passwordsMatch ?? 'Passwords match') 
+                                          : (l10n?.passwordsDoNotMatch ?? 'Passwords do not match'),
+                                      style: TextStyle(
+                                        fontSize: 12,
+                                        color: _passwordsMatch 
+                                            ? Colors.green 
+                                            : Theme.of(context).colorScheme.error,
+                                      ),
+                                    ),
+                                  ),
                   const SizedBox(height: defaultPadding),
                   Row(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Checkbox(
+                      AppCheckbox(
                         onChanged: (value) {
                           setState(() {
-                            _agreeToTerms = value ?? false;
+                            _agreeToTerms = value;
                           });
                         },
                         value: _agreeToTerms,
-                                      materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                        activeColor: primaryColor,
+                        borderColor: Theme.of(context).colorScheme.onSurface.withOpacity(0.5),
                       ),
                       const SizedBox(width: 4),
                       Expanded(
@@ -1339,8 +1174,10 @@ class _SignUpScreenState extends State<SignUpScreen> {
                           padding: const EdgeInsets.only(top: 12),
                           child: Text.rich(
                             TextSpan(
-                                            text: "${l10n?.agreeWith} ",
-                                            style: Theme.of(context).textTheme.bodySmall,
+                              text: "${l10n?.agreeWith} ",
+                              style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                                color: Theme.of(context).colorScheme.onSurface.withOpacity(0.7),
+                              ),
                               children: [
                                 TextSpan(
                                   recognizer: TapGestureRecognizer()
@@ -1348,14 +1185,17 @@ class _SignUpScreenState extends State<SignUpScreen> {
                                       Navigator.pushNamed(
                                           context, termsOfServicesScreenRoute);
                                     },
-                                                text: "${l10n?.termsOfService} ",
+                                  text: "${l10n?.termsOfService} ",
                                   style: const TextStyle(
                                     color: primaryColor,
                                     fontWeight: FontWeight.w500,
                                   ),
                                 ),
                                 TextSpan(
-                                                text: l10n?.privacyPolicy,
+                                  text: l10n?.privacyPolicy,
+                                  style: TextStyle(
+                                    color: Theme.of(context).colorScheme.onSurface.withOpacity(0.7),
+                                  ),
                                 ),
                               ],
                             ),
@@ -1387,17 +1227,17 @@ class _SignUpScreenState extends State<SignUpScreen> {
                                 ),
                               ],
 
-                              // Step 4: Business Details (only for business accounts)
+                              // Step 4: Business Details
                               if (_currentStep == 4) ...[
                                 Row(
                                   children: [
-                                    IconButton(
-                                      icon: const Icon(Icons.arrow_back),
+                                    AppIconButton(
                                       onPressed: () {
                                         setState(() {
                                           _currentStep = 3;
                                         });
                                       },
+                                      icon: const Icon(Icons.arrow_back),
                                     ),
                                     Expanded(
                                       child: Text(
@@ -1418,7 +1258,6 @@ class _SignUpScreenState extends State<SignUpScreen> {
                                       crossAxisAlignment: CrossAxisAlignment.start,
                                       mainAxisSize: MainAxisSize.min,
                                       children: [
-                                        // Category Label (no margin)
                                         Text(
                                           'Category *',
                                           style: Theme.of(context).textTheme.bodyMedium?.copyWith(
@@ -1426,7 +1265,6 @@ class _SignUpScreenState extends State<SignUpScreen> {
                                               ),
                                         ),
                                         const SizedBox(height: defaultPadding / 2),
-                                        // Category Dropdown (no left margin, custom UI)
                                         SizedBox(
                                           width: 200,
                                           child: GestureDetector(
@@ -1463,49 +1301,40 @@ class _SignUpScreenState extends State<SignUpScreen> {
                                           ),
                                         ),
                                         const SizedBox(height: defaultPadding),
-                                        TextFormField(
+                                        AppTextFormField(
                                           controller: _businessDescriptionController,
                                           maxLines: 4,
-                                          decoration: _standardizedInputDecoration(
-                                            hintText: l10n?.describeBusinessHint ?? 'Describe your business',
-                                          ),
+                                          hintText: l10n?.describeBusinessHint ?? 'Describe your business',
                                         ),
                                         const SizedBox(height: defaultPadding),
-                                        // Address with Google Places Autocomplete
                                         Column(
                                           crossAxisAlignment: CrossAxisAlignment.start,
                                           children: [
-                                            TextFormField(
+                                            AppTextFormField(
                                               controller: _businessAddressController,
                                               onChanged: _onAddressChanged,
-                                              decoration: _standardizedInputDecoration(
-                                                hintText: l10n?.enterAddressHint ?? 'Enter business address',
-                                                prefixIcon: Padding(
-                                                  padding: const EdgeInsets.symmetric(vertical: 12, horizontal: 10),
-                                                  child: Icon(
-                                                    Icons.location_on_outlined,
-                                                    size: 20,
-                                                    color: blackColor60,
-                                                  ),
+                                              hintText: l10n?.enterAddressHint ?? 'Enter business address',
+                                              prefixIcon: Padding(
+                                                padding: const EdgeInsets.symmetric(vertical: 12, horizontal: 10),
+                                                child: Icon(
+                                                  Icons.location_on_outlined,
+                                                  size: 20,
+                                                  color: blackColor60,
                                                 ),
-                                                suffixIcon: _isLoadingAddress
-                                                    ? const SizedBox(
-                                                        width: 20,
-                                                        height: 20,
-                                                        child: Padding(
-                                                          padding: EdgeInsets.all(12.0),
-                                                          child: CircularProgressIndicator(strokeWidth: 2),
-                                                        ),
-                                                      )
-                                                    : Padding(
-                                                        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 12),
-                                                        child: Icon(
-                                                          Icons.search_outlined,
-                                                          size: 18,
-                                                          color: blackColor60,
-                                                        ),
-                                                      ),
                                               ),
+                                              suffixIcon: _isLoadingAddress
+                                                  ? const Padding(
+                                                      padding: EdgeInsets.all(12.0),
+                                                      child: AppSpinner(size: 5),
+                                                    )
+                                                  : Padding(
+                                                      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 12),
+                                                      child: Icon(
+                                                        Icons.search_outlined,
+                                                        size: 18,
+                                                        color: blackColor60,
+                                                      ),
+                                                    ),
                                             ),
                                             if (_addressPredictions.isNotEmpty)
                                               Container(
@@ -1530,8 +1359,7 @@ class _SignUpScreenState extends State<SignUpScreen> {
                                                   itemCount: _addressPredictions.length,
                                                   itemBuilder: (context, index) {
                                                     final prediction = _addressPredictions[index];
-                                                    return ListTile(
-                                                      dense: true,
+                                                    return AppListTile(
                                                       leading: const Icon(Icons.location_on, size: 20),
                                                       title: Text(
                                                         prediction.mainText,
@@ -1549,7 +1377,6 @@ class _SignUpScreenState extends State<SignUpScreen> {
                                           ],
                                         ),
                                         const SizedBox(height: defaultPadding),
-                                        // Business Phone with Country Code (same UI as signup)
                                         CustomPhoneInput(
                                           controller: _businessPhoneController,
                                           initialCountryCode: 'CN',
@@ -1560,7 +1387,6 @@ class _SignUpScreenState extends State<SignUpScreen> {
                                                 _businessPhoneCountry = country;
                                                 _businessPhoneCountryCode = country.dialCode;
                                               });
-                                              // Reformat phone number when country changes
                                               WidgetsBinding.instance.addPostFrameCallback((_) {
                                                 if (mounted && _businessPhoneController.text.isNotEmpty) {
                                                   final unformatted = PhoneFormatter.unformatPhoneNumber(_businessPhoneController.text);
@@ -1577,23 +1403,20 @@ class _SignUpScreenState extends State<SignUpScreen> {
                                           },
                                         ),
                                         const SizedBox(height: defaultPadding),
-                                        TextFormField(
+                                        AppTextFormField(
                                           controller: _businessWebsiteController,
                                           keyboardType: TextInputType.url,
-                                          decoration: _standardizedInputDecoration(
-                                            hintText: 'https://example.com',
-                                            prefixIcon: Padding(
-                                              padding: const EdgeInsets.symmetric(vertical: 12, horizontal: 10),
-                                              child: HugeIcon(
-                                                icon: HugeIcons.strokeRoundedGlobe,
-                                                size: 20,
-                                                color: blackColor60,
-                                              ),
+                                          hintText: 'https://example.com',
+                                          prefixIcon: Padding(
+                                            padding: const EdgeInsets.symmetric(vertical: 12, horizontal: 10),
+                                            child: HugeIcon(
+                                              icon: HugeIcons.strokeRoundedGlobe,
+                                              size: 20,
+                                              color: blackColor60,
                                             ),
                                           ),
                                         ),
                                         const SizedBox(height: defaultPadding),
-                                        // Business Logo Upload
                                         Text(
                                           l10n?.businessLogo ?? 'Business Logo',
                                           style: Theme.of(context).textTheme.bodyMedium?.copyWith(
@@ -1660,10 +1483,7 @@ class _SignUpScreenState extends State<SignUpScreen> {
                                       l10n?.haveAccount ?? "Do you have an account?",
                                       style: Theme.of(context).textTheme.bodySmall,
                                     ),
-                      TextButton(
-                        style: TextButton.styleFrom(
-                          foregroundColor: blackColor,
-                        ),
+                      AppTextButton(
                         onPressed: () {
                           Navigator.pushNamed(context, logInScreenRoute);
                         },

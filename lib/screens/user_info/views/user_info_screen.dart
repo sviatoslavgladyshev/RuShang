@@ -1,5 +1,7 @@
 import 'dart:io';
 import 'package:flutter/material.dart';
+import 'package:shop/components/shadcn_widgets.dart';
+import 'package:shop/components/app_toast.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:shop/constants.dart';
 import 'package:shop/l10n/app_localizations.dart';
@@ -8,6 +10,7 @@ import 'package:shop/services/business_service.dart';
 import 'package:shop/services/image_upload_service.dart';
 import 'package:shop/components/network_image_with_loader.dart';
 import 'package:shop/utils/account_type_manager.dart';
+import 'package:shop/components/custom_ui.dart';
 
 class UserInfoScreen extends StatefulWidget {
   const UserInfoScreen({super.key});
@@ -81,57 +84,29 @@ class _UserInfoScreenState extends State<UserInfoScreen> {
       }
     } catch (e) {
       if (mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(
-            content: Text(AppLocalizations.of(context)!.failedToPickImage),
-            backgroundColor: Theme.of(context).colorScheme.error,
-          ),
-        );
+        AppToast.show(context, message: AppLocalizations.of(context)!.errorOccurred);
       }
     }
   }
 
   Future<void> _showImageSourceDialog() async {
-    showModalBottomSheet(
-      context: context,
-      backgroundColor: Colors.transparent,
+    showAppBottomSheet(
+      context,
       isDismissible: true,
-      enableDrag: true,
-      builder: (BuildContext context) {
-        return Container(
-          decoration: BoxDecoration(
-            color: Theme.of(context).scaffoldBackgroundColor,
-            borderRadius: const BorderRadius.only(
-              topLeft: Radius.circular(defaultBorderRadious * 2),
-              topRight: Radius.circular(defaultBorderRadious * 2),
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          const SizedBox(height: defaultPadding),
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: defaultPadding),
+            child: Text(
+              'Select Photo',
+              style: Theme.of(context).textTheme.titleLarge?.copyWith(
+                    fontWeight: FontWeight.bold,
+                  ),
             ),
           ),
-          child: SafeArea(
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                // Handle bar
-                Container(
-                  margin: const EdgeInsets.only(top: defaultPadding / 2),
-                  width: 40,
-                  height: 4,
-                  decoration: BoxDecoration(
-                    color: Theme.of(context).dividerColor.withOpacity(0.3),
-                    borderRadius: BorderRadius.circular(2),
-                  ),
-                ),
-                const SizedBox(height: defaultPadding),
-                // Title
-                Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: defaultPadding),
-                  child: Text(
-                    'Select Photo',
-                    style: Theme.of(context).textTheme.titleLarge?.copyWith(
-                          fontWeight: FontWeight.bold,
-                        ),
-                  ),
-                ),
-                const SizedBox(height: defaultPadding * 1.5),
+          const SizedBox(height: defaultPadding * 1.5),
                 // Options
                 _buildImageSourceOption(
                   context,
@@ -159,19 +134,10 @@ class _UserInfoScreenState extends State<UserInfoScreen> {
                   padding: const EdgeInsets.symmetric(horizontal: defaultPadding),
                   child: SizedBox(
                     width: double.infinity,
-                    child: OutlinedButton(
+                    child: ShadcnGhostButton(
                       onPressed: () {
                         Navigator.pop(context);
                       },
-                      style: OutlinedButton.styleFrom(
-                        padding: const EdgeInsets.symmetric(vertical: defaultPadding),
-                        side: BorderSide(
-                          color: Theme.of(context).dividerColor.withOpacity(0.3),
-                        ),
-                        shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(defaultBorderRadious),
-                        ),
-                      ),
                       child: Text(
                         'Cancel',
                         style: TextStyle(
@@ -181,12 +147,9 @@ class _UserInfoScreenState extends State<UserInfoScreen> {
                     ),
                   ),
                 ),
-                const SizedBox(height: defaultPadding),
-              ],
-            ),
-          ),
-        );
-      },
+          const SizedBox(height: defaultPadding),
+        ],
+      ),
     );
   }
 
@@ -197,7 +160,7 @@ class _UserInfoScreenState extends State<UserInfoScreen> {
     required String subtitle,
     required VoidCallback onTap,
   }) {
-    return InkWell(
+    return GestureDetector(
       onTap: onTap,
       child: Container(
         margin: const EdgeInsets.symmetric(
@@ -260,12 +223,7 @@ class _UserInfoScreenState extends State<UserInfoScreen> {
 
   Future<void> _saveUserData() async {
     if (_nameController.text.trim().isEmpty) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
-          content: Text(AppLocalizations.of(context)!.nameRequired),
-          backgroundColor: Theme.of(context).colorScheme.error,
-        ),
-      );
+      AppToast.show(context, message: AppLocalizations.of(context)!.enterYourName);
       return;
     }
 
@@ -310,12 +268,7 @@ class _UserInfoScreenState extends State<UserInfoScreen> {
       }
     } catch (e) {
       if (mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(
-            content: Text(AppLocalizations.of(context)!.failedToSaveUserData),
-            backgroundColor: Theme.of(context).colorScheme.error,
-          ),
-        );
+        AppToast.show(context, message: AppLocalizations.of(context)!.failedToSaveUserData);
       }
     } finally {
       if (mounted) {
@@ -336,20 +289,22 @@ class _UserInfoScreenState extends State<UserInfoScreen> {
   @override
   Widget build(BuildContext context) {
     if (_isLoading) {
-      return Scaffold(
-        appBar: AppBar(
+      return AppScaffold(
+        appBar: AppTopBar(
+        showBackButton: true,
           title: Text(AppLocalizations.of(context)!.editProfile),
         ),
-        body: const Center(child: CircularProgressIndicator()),
+        body: const Center(child: AppSpinner()),
       );
     }
 
-    return Scaffold(
-      appBar: AppBar(
+    return AppScaffold(
+      appBar: AppTopBar(
+        showBackButton: true,
         title: Text(AppLocalizations.of(context)!.editProfile),
       ),
-      body: SafeArea(
-        child: Padding(
+      useSafeArea: true,
+      body: Padding(
           padding: const EdgeInsets.all(defaultPadding),
           child: Column(
             children: [
@@ -406,33 +361,28 @@ class _UserInfoScreenState extends State<UserInfoScreen> {
                 ),
               ),
               const SizedBox(height: defaultPadding),
-              TextFormField(
+              AppTextFormField(
                 controller: _nameController,
-                decoration: InputDecoration(
-                  labelText: AppLocalizations.of(context)!.name,
-                  hintText: AppLocalizations.of(context)!.enterYourName,
-                ),
+                labelText: AppLocalizations.of(context)!.name,
+                hintText: AppLocalizations.of(context)!.enterYourName,
               ),
               const SizedBox(height: defaultPadding),
-              TextFormField(
+              AppTextFormField(
                 controller: _emailController,
-                decoration: InputDecoration(
-                  labelText: AppLocalizations.of(context)!.emailAddress,
-                  hintText: AppLocalizations.of(context)!.enterYourEmail,
-                ),
-                enabled: false, // Email is read-only
+                labelText: AppLocalizations.of(context)!.emailAddress,
+                hintText: AppLocalizations.of(context)!.enterYourEmail,
+                enabled: false,
               ),
               const Spacer(),
               _isSaving
-                  ? const CircularProgressIndicator()
-                  : ElevatedButton(
+                  ? const AppSpinner()
+                  : ShadcnPrimaryButton(
                       onPressed: _saveUserData,
                       child: Text(AppLocalizations.of(context)!.save),
                     ),
             ],
           ),
         ),
-      ),
     );
   }
 }

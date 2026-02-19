@@ -1822,6 +1822,12 @@ abstract class AppLocalizations {
   /// **'Verification code sent!'**
   String get verificationCodeSentToPhone;
 
+  /// No description provided for @verificationCodeSentToEmail.
+  ///
+  /// In en, this message translates to:
+  /// **'Verification code sent to your email!'**
+  String get verificationCodeSentToEmail;
+
   /// Message shown when verification code is sent to phone
   ///
   /// In en, this message translates to:
@@ -4053,6 +4059,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'OK'**
   String get ok;
+
+  /// Button text for Alibaba Cloud OAuth login
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in with Alibaba Cloud'**
+  String get signInWithAlibabaCloud;
+
+  /// Button text for Alibaba Cloud OAuth signup
+  ///
+  /// In en, this message translates to:
+  /// **'Continue with Alibaba Cloud'**
+  String get continueWithAlibabaCloud;
+
+  /// Divider text between login methods
+  ///
+  /// In en, this message translates to:
+  /// **'or'**
+  String get or;
 }
 
 class _AppLocalizationsDelegate

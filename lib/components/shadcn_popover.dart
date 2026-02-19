@@ -101,9 +101,7 @@ class _ShadPopoverState extends State<ShadPopover> {
                 return desiredLeft;
               })(),
               width: widget.width ?? math.min((size.width * 0.7), 240),
-              child: Material(
-                color: Colors.transparent,
-                child: Container(
+              child: Container(
                   decoration: BoxDecoration(
                     color: Theme.of(context).cardColor,
                     borderRadius: BorderRadius.circular(12),
@@ -123,7 +121,6 @@ class _ShadPopoverState extends State<ShadPopover> {
                     child: Align(alignment: Alignment.topLeft, child: widget.popover(ctx)),
                   ),
                 ),
-              ),
             ),
           ],
         ),

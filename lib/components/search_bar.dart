@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:shop/components/custom_ui.dart';
 import 'package:shop/constants.dart';
 
 class AppSearchBar extends StatelessWidget {
@@ -42,7 +43,7 @@ class AppSearchBar extends StatelessWidget {
           hintText: hintText,
           prefixIcon: const Icon(Icons.search, size: 20),
           suffixIcon: controller.text.isNotEmpty
-              ? IconButton(
+              ? AppIconButton(
                   icon: const Icon(Icons.clear, size: 20),
                   onPressed: onClear ?? () => controller.clear(),
                 )

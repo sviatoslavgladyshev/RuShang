@@ -486,6 +486,7 @@
   "phoneNumberRequired": "需要电话号码",
   "invalidVerificationCode": "验证码无效",
   "verificationCodeSentToPhone": "验证码已发送！",
+  "verificationCodeSentToEmail": "验证码已发送到您的邮箱！",
   "codeSentToPhoneMessage": "代码已发送至：{phoneNumber}\n\n请检查您的短信。代码应在几秒钟内到达。",
   "@codeSentToPhoneMessage": {
     "description": "验证码发送到手机时显示的消息",
@@ -1048,6 +1049,12 @@
   "custom": "自定义",
   "@custom": { "description": "Custom label" },
   "ok": "确定",
-  "@ok": { "description": "OK button text" }
+  "@ok": { "description": "OK button text" },
+  "signInWithAlibabaCloud": "使用阿里云登录",
+  "@signInWithAlibabaCloud": { "description": "Button text for Alibaba Cloud OAuth login" },
+  "continueWithAlibabaCloud": "使用阿里云继续",
+  "@continueWithAlibabaCloud": { "description": "Button text for Alibaba Cloud OAuth signup" },
+  "or": "或",
+  "@or": { "description": "Divider text between login methods" }
 }
 

@@ -3,8 +3,40 @@
  * Handles all business-related database operations
  */
 
-const admin = require("firebase-admin");
-const db = admin.firestore();
+// Lazy-load Firebase only when needed (for Alibaba Cloud compatibility)
+// Don't load Firebase at module load time - only load when methods are called
+let admin, db;
+
+function getFirebase() {
+  if (!admin) {
+    try {
+      admin = require("firebase-admin");
+      // Try to initialize if not already initialized
+      if (!admin.apps || admin.apps.length === 0) {
+        try {
+          admin.initializeApp();
+        } catch (initError) {
+          // Firebase not configured - this is OK for Alibaba Cloud
+          admin = null;
+          db = null;
+          throw new Error("Firebase not configured - services not available in Alibaba Cloud deployment");
+        }
+      }
+      if (admin) {
+        db = admin.firestore();
+      }
+    } catch (e) {
+      // Firebase not available (Alibaba Cloud deployment)
+      admin = null;
+      db = null;
+      throw new Error("Firebase services not available in Alibaba Cloud deployment");
+    }
+  }
+  if (!admin || !db) {
+    throw new Error("Firebase services not available in Alibaba Cloud deployment");
+  }
+  return { admin, db };
+}
 
 const COLLECTION = "businesses";
 
@@ -13,6 +45,7 @@ class BusinessService {
    * Get all businesses with optional filters
    */
   static async getAll({category, isPopular, isFeatured, isRecommended, limit = 50} = {}) {
+    const { db } = getFirebase();
     let query = db.collection(COLLECTION);
 
     if (category) {
@@ -38,6 +71,7 @@ class BusinessService {
    * Get a single business by ID
    */
   static async getById(businessId) {
+    const { db } = getFirebase();
     const doc = await db.collection(COLLECTION).doc(businessId).get();
     if (!doc.exists) {
       return null;
@@ -50,6 +84,7 @@ class BusinessService {
    * Saves to both businesses collection and users/{userId}/businesses subcollection
    */
   static async create(businessData, ownerId) {
+    const { admin, db } = getFirebase();
     const now = admin.firestore.FieldValue.serverTimestamp();
 
     // Create in businesses collection
@@ -99,6 +134,7 @@ class BusinessService {
       throw new Error("Unauthorized");
     }
 
+    const { admin, db } = getFirebase();
     await db.collection(COLLECTION).doc(businessId).update({
       ...updateData,
       updatedAt: admin.firestore.FieldValue.serverTimestamp(),
@@ -118,6 +154,7 @@ class BusinessService {
       throw new Error("Unauthorized");
     }
 
+    const { db } = getFirebase();
     await db.collection(COLLECTION).doc(businessId).delete();
     return {success: true};
   }
@@ -126,6 +163,7 @@ class BusinessService {
    * Search businesses by query
    */
   static async search(query, limit = 20) {
+    const { db } = getFirebase();
     const snapshot = await db.collection(COLLECTION)
         .where("isActive", "==", true)
         .get();
@@ -145,6 +183,7 @@ class BusinessService {
    * Get businesses owned by a user
    */
   static async getByOwner(ownerId) {
+    const { db } = getFirebase();
     const snapshot = await db.collection(COLLECTION)
         .where("ownerId", "==", ownerId)
         .orderBy("createdAt", "desc")
@@ -157,6 +196,7 @@ class BusinessService {
    * Update business rating based on reviews
    */
   static async updateRating(businessId) {
+    const { admin, db } = getFirebase();
     const reviewsSnapshot = await db.collection("reviews")
         .where("businessId", "==", businessId)
         .get();
@@ -176,6 +216,7 @@ class BusinessService {
    * Get business services
    */
   static async getServices(businessId) {
+    const { db } = getFirebase();
     const snapshot = await db.collection(COLLECTION)
         .doc(businessId)
         .collection("services")
@@ -194,6 +235,7 @@ class BusinessService {
       throw new Error("Unauthorized");
     }
 
+    const { admin, db } = getFirebase();
     const docRef = await db.collection(COLLECTION)
         .doc(businessId)
         .collection("services")
@@ -214,6 +256,7 @@ class BusinessService {
       throw new Error("Unauthorized");
     }
 
+    const { admin, db } = getFirebase();
     await db.collection(COLLECTION)
         .doc(businessId)
         .collection("services")
@@ -235,6 +278,7 @@ class BusinessService {
       throw new Error("Unauthorized");
     }
 
+    const { db } = getFirebase();
     await db.collection(COLLECTION)
         .doc(businessId)
         .collection("services")
@@ -253,6 +297,7 @@ class BusinessService {
       throw new Error("Unauthorized");
     }
 
+    const { admin, db } = getFirebase();
     const now = admin.firestore.FieldValue.serverTimestamp();
 
     const docRef = await db.collection(COLLECTION)
@@ -274,6 +319,7 @@ class BusinessService {
    * Get business posts/updates
    */
   static async getPosts(businessId, {limit = 20} = {}) {
+    const { db } = getFirebase();
     const snapshot = await db.collection(COLLECTION)
         .doc(businessId)
         .collection("posts")
@@ -294,6 +340,7 @@ class BusinessService {
       throw new Error("Unauthorized");
     }
 
+    const { admin, db } = getFirebase();
     await db.collection(COLLECTION)
         .doc(businessId)
         .collection("posts")
@@ -315,6 +362,7 @@ class BusinessService {
       throw new Error("Unauthorized");
     }
 
+    const { admin, db } = getFirebase();
     await db.collection(COLLECTION).doc(businessId).update({
       workingHours,
       updatedAt: admin.firestore.FieldValue.serverTimestamp(),
@@ -332,6 +380,7 @@ class BusinessService {
       throw new Error("Unauthorized");
     }
 
+    const { admin, db } = getFirebase();
     const docRef = await db.collection(COLLECTION)
         .doc(businessId)
         .collection("photos")
@@ -348,6 +397,7 @@ class BusinessService {
    * Get business photos
    */
   static async getPhotos(businessId) {
+    const { db } = getFirebase();
     const snapshot = await db.collection(COLLECTION)
         .doc(businessId)
         .collection("photos")
@@ -361,6 +411,7 @@ class BusinessService {
    * Get dashboard data for business owner
    */
   static async getDashboard(ownerId) {
+    const { db } = getFirebase();
     const businessSnapshot = await db.collection(COLLECTION)
         .where("ownerId", "==", ownerId)
         .limit(1)

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:shop/l10n/app_localizations.dart';
+import 'package:shop/components/custom_ui.dart';
 
 import '../constants.dart';
 import 'order_process.dart';
@@ -32,9 +33,7 @@ class OrderStatusCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return InkWell(
-      borderRadius:
-          const BorderRadius.all(Radius.circular(defaultBorderRadious)),
+    return GestureDetector(
       onTap: press,
       child: Column(
         mainAxisSize: MainAxisSize.min,
@@ -87,7 +86,7 @@ class OrderStatusCard extends StatelessWidget {
                     ],
                   ),
                 ),
-                const Divider(height: 1),
+                const AppDivider(thickness: 1),
                 Padding(
                   padding: const EdgeInsets.symmetric(vertical: defaultPadding),
                   child: OrderProgress(

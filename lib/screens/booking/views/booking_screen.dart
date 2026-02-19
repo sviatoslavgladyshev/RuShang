@@ -1,9 +1,12 @@
 import 'package:flutter/material.dart';
+import 'package:shop/components/shadcn_widgets.dart';
+import 'package:shop/components/app_toast.dart';
 import 'package:intl/intl.dart';
 import 'package:shop/l10n/app_localizations.dart';
 import 'package:shop/services/service_request_service.dart';
 import 'package:shop/services/api_service.dart';
 import 'package:shop/services/auth_service.dart';
+import 'package:shop/components/custom_ui.dart';
 
 import '../../../constants.dart';
 
@@ -76,16 +79,12 @@ class _BookingScreenState extends State<BookingScreen> {
     }
 
     if (_selectedDate == null) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text(AppLocalizations.of(context)!.pleaseSelectDate)),
-      );
+      AppToast.show(context, message: AppLocalizations.of(context)!.pleaseSelectDate);
       return;
     }
 
     if (_selectedTime == null) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text(AppLocalizations.of(context)!.pleaseSelectTime)),
-      );
+      AppToast.show(context, message: AppLocalizations.of(context)!.pleaseSelectTime);
       return;
     }
 
@@ -94,9 +93,7 @@ class _BookingScreenState extends State<BookingScreen> {
     try {
       final loggedIn = await AuthService.isLoggedIn();
       if (!loggedIn) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text(AppLocalizations.of(context)!.pleaseLogin)),
-        );
+        AppToast.show(context, message: AppLocalizations.of(context)!.pleaseLogin);
         return;
       }
 
@@ -121,12 +118,7 @@ class _BookingScreenState extends State<BookingScreen> {
       );
 
       if (request != null && mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(
-            content: Text(AppLocalizations.of(context)!.bookingRequestSent),
-            backgroundColor: Colors.green,
-          ),
-        );
+        AppToast.show(context, message: AppLocalizations.of(context)!.bookingRequestSent);
         Navigator.pop(context, true);
       } else {
         throw Exception('Failed to create booking request: No data returned');
@@ -140,26 +132,10 @@ class _BookingScreenState extends State<BookingScreen> {
                            errorMsg.contains('Authentication required') ||
                            errorMsg.contains('invalid_token');
         
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(
-            content: Text(
+        AppToast.show(context, message: 
               isAuthError 
                 ? '${AppLocalizations.of(context)!.pleaseLogin}. ${AppLocalizations.of(context)!.errorOccurred}'
-                : '${AppLocalizations.of(context)!.errorOccurred}: ${errorMsg.length > 100 ? errorMsg.substring(0, 100) + "..." : errorMsg}'
-            ),
-            backgroundColor: Colors.red,
-            duration: const Duration(seconds: 5),
-            action: isAuthError 
-              ? SnackBarAction(
-                  label: AppLocalizations.of(context)!.login,
-                  textColor: Colors.white,
-                  onPressed: () {
-                    // Could navigate to login screen here if needed
-                  },
-                )
-              : null,
-          ),
-        );
+                : '${AppLocalizations.of(context)!.errorOccurred}: ${errorMsg.length > 100 ? errorMsg.substring(0, 100) + "..." : errorMsg}');
       }
     } finally {
       if (mounted) {
@@ -172,18 +148,19 @@ class _BookingScreenState extends State<BookingScreen> {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
 
-    return Scaffold(
-      appBar: AppBar(
+    return AppScaffold(
+      appBar: AppTopBar(
+        showBackButton: true,
         title: Text(l10n.bookAppointment),
       ),
-      body: SafeArea(
-        child: Form(
+      useSafeArea: true,
+      body: Form(
           key: _formKey,
           child: ListView(
             padding: const EdgeInsets.all(defaultPadding),
             children: [
               // Business Info Card
-              Card(
+              AppCard(
                 child: Padding(
                   padding: const EdgeInsets.all(defaultPadding),
                   child: Row(
@@ -231,12 +208,8 @@ class _BookingScreenState extends State<BookingScreen> {
                 style: Theme.of(context).textTheme.titleSmall,
               ),
               const SizedBox(height: defaultPadding / 2),
-              OutlinedButton(
+              ShadcnGhostButton(
                 onPressed: _selectDate,
-                style: OutlinedButton.styleFrom(
-                  padding: const EdgeInsets.all(defaultPadding),
-                  alignment: Alignment.centerLeft,
-                ),
                 child: Row(
                   children: [
                     const Icon(Icons.calendar_today),
@@ -250,13 +223,11 @@ class _BookingScreenState extends State<BookingScreen> {
                       ),
                     ),
                     if (_selectedDate != null)
-                      IconButton(
+                      AppIconButton(
                         icon: const Icon(Icons.clear, size: 20),
                         onPressed: () {
                           setState(() => _selectedDate = null);
                         },
-                        padding: EdgeInsets.zero,
-                        constraints: const BoxConstraints(),
                       ),
                   ],
                 ),
@@ -269,12 +240,8 @@ class _BookingScreenState extends State<BookingScreen> {
                 style: Theme.of(context).textTheme.titleSmall,
               ),
               const SizedBox(height: defaultPadding / 2),
-              OutlinedButton(
+              ShadcnGhostButton(
                 onPressed: _selectTime,
-                style: OutlinedButton.styleFrom(
-                  padding: const EdgeInsets.all(defaultPadding),
-                  alignment: Alignment.centerLeft,
-                ),
                 child: Row(
                   children: [
                     const Icon(Icons.access_time),
@@ -288,13 +255,11 @@ class _BookingScreenState extends State<BookingScreen> {
                       ),
                     ),
                     if (_selectedTime != null)
-                      IconButton(
+                      AppIconButton(
                         icon: const Icon(Icons.clear, size: 20),
                         onPressed: () {
                           setState(() => _selectedTime = null);
                         },
-                        padding: EdgeInsets.zero,
-                        constraints: const BoxConstraints(),
                       ),
                   ],
                 ),
@@ -307,15 +272,10 @@ class _BookingScreenState extends State<BookingScreen> {
                 style: Theme.of(context).textTheme.titleSmall,
               ),
               const SizedBox(height: defaultPadding / 2),
-              TextFormField(
+              AppTextFormField(
                 controller: _descriptionController,
                 maxLines: 4,
-                decoration: InputDecoration(
-                  hintText: l10n.enterBookingDescription,
-                  border: OutlineInputBorder(
-                    borderRadius: BorderRadius.circular(defaultBorderRadious),
-                  ),
-                ),
+                hintText: l10n.enterBookingDescription,
                 validator: (value) {
                   if (value == null || value.trim().isEmpty) {
                     return l10n.pleaseEnterDescription;
@@ -326,28 +286,15 @@ class _BookingScreenState extends State<BookingScreen> {
               const SizedBox(height: defaultPadding * 2),
 
               // Submit Button
-              ElevatedButton(
+              ShadcnPrimaryButton(
                 onPressed: _isSubmitting ? null : _submitBooking,
-                style: ElevatedButton.styleFrom(
-                  padding: const EdgeInsets.symmetric(vertical: 16),
-                  backgroundColor: primaryColor,
-                  foregroundColor: Colors.white,
-                ),
                 child: _isSubmitting
-                    ? const SizedBox(
-                        height: 20,
-                        width: 20,
-                        child: CircularProgressIndicator(
-                          strokeWidth: 2,
-                          valueColor: AlwaysStoppedAnimation<Color>(Colors.white),
-                        ),
-                      )
+                    ? const AppSpinner(size: 5)
                     : Text(l10n.submitBooking),
               ),
             ],
           ),
         ),
-      ),
     );
   }
 }

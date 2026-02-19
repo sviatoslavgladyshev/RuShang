@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:shop/components/custom_ui.dart';
 import 'package:shop/l10n/app_localizations.dart';
 
 import '../constants.dart';
@@ -151,9 +152,9 @@ Widget statusWidget(BuildContext context, OrderProcessStatus status) {
         backgroundColor: successColor,
         child: Padding(
           padding: const EdgeInsets.all(8.0),
-          child: CircularProgressIndicator(
+          child: AppSpinner(
+            size: 5,
             color: Theme.of(context).scaffoldBackgroundColor,
-            strokeWidth: 2,
           ),
         ),
       );

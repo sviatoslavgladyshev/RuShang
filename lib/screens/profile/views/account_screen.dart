@@ -12,6 +12,7 @@ import 'package:shop/route/screen_export.dart';
 import 'package:shop/utils/account_type_manager.dart';
 import 'package:shop/components/shadcn_widgets.dart';
 import 'package:shop/components/shadcn_back_button.dart';
+import 'package:shop/components/custom_ui.dart';
 import 'package:shop/data/final_categories.dart';
 import 'package:shop/icons/category_icons.dart';
 
@@ -430,71 +431,41 @@ class _AccountScreenState extends State<AccountScreen> {
       _businessData = demoBusiness;
     }
 
-    return Scaffold(
-      backgroundColor: Theme.of(context).scaffoldBackgroundColor,
+    return AppScaffold(
+      appBar: AppTopBar(
+        showBackButton: true,
+        centerTitle: true,
+        title: Text(
+          l10n.account,
+          style: Theme.of(context).textTheme.titleLarge?.copyWith(fontWeight: FontWeight.w600),
+        ),
+        actions: [
+          Container(
+            width: 40,
+            height: 40,
+            decoration: const BoxDecoration(
+              color: Colors.black,
+              shape: BoxShape.circle,
+            ),
+            child: AppIconButton(
+              padding: EdgeInsets.zero,
+              icon: const Icon(Icons.edit, color: Colors.white, size: 18),
+              onPressed: () async {
+                final route = isBusiness ? businessSetupTutorialScreenRoute : userInfoScreenRoute;
+                final result = await Navigator.pushNamed(context, route);
+                if (result == true && mounted) {
+                  clearCache();
+                  _loadUserData(forceRefresh: true);
+                }
+              },
+            ),
+          ),
+        ],
+      ),
       body: _isLoading
-          ? Center(
-              child: Container(
-                width: 50,
-                height: 50,
-                child: CircularProgressIndicator(
-                  strokeWidth: 3,
-                  valueColor: AlwaysStoppedAnimation<Color>(
-                    Theme.of(context).colorScheme.primary,
-                  ),
-                ),
-              ),
-            )
+          ? const Center(child: AppSpinner())
           : Column(
               children: [
-                // Header (Shadcn-style) — title is centered regardless of buttons
-                SafeArea(
-                  bottom: false,
-                  child: Padding(
-                    padding: const EdgeInsets.all(defaultPadding),
-                    child: SizedBox(
-                      height: 40,
-                      child: Stack(
-                        alignment: Alignment.center,
-                        children: [
-                          Align(
-                            alignment: Alignment.centerLeft,
-                            child: ShadcnBackButton(onPressed: () => Navigator.pop(context)),
-                          ),
-                          Center(
-                            child: Text(
-                              l10n.account,
-                              style: Theme.of(context).textTheme.titleLarge?.copyWith(fontWeight: FontWeight.w600),
-                            ),
-                          ),
-                          Align(
-                            alignment: Alignment.centerRight,
-                            child: Container(
-                              width: 40,
-                              height: 40,
-                              decoration: const BoxDecoration(
-                                color: Colors.black,
-                                shape: BoxShape.circle,
-                              ),
-                              child: IconButton(
-                                padding: EdgeInsets.zero,
-                                icon: const Icon(Icons.edit, color: Colors.white, size: 18),
-                                onPressed: () async {
-                                  final route = isBusiness ? businessSetupTutorialScreenRoute : userInfoScreenRoute;
-                                  final result = await Navigator.pushNamed(context, route);
-                                  if (result == true && mounted) {
-                                    clearCache();
-                                    _loadUserData(forceRefresh: true);
-                                  }
-                                },
-                              ),
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),
-                  ),
-                ),
                 Expanded(
                   child: SingleChildScrollView(
                     child: Column(
@@ -819,31 +790,37 @@ class _AccountScreenState extends State<AccountScreen> {
                               const SizedBox(height: 12),
                               ShadcnGhostButton(
                                 onPressed: () async {
-                                  final confirm = await showDialog<bool>(
+                                  final confirm = await showAppDialog<bool>(
                                     context: context,
-                                    builder: (ctx) => AlertDialog(
-                                      title: const Text('Delete account'),
-                                      content: const Text('This will permanently delete your account. This action cannot be undone.'),
-                                      actions: [
-                                        TextButton(onPressed: () => Navigator.of(ctx).pop(false), child: const Text('Cancel')),
-                                        TextButton(onPressed: () => Navigator.of(ctx).pop(true), child: const Text('Delete', style: TextStyle(color: Colors.red))),
-                                      ],
-                                    ),
+                                    title: 'Delete account',
+                                    content: 'This will permanently delete your account. This action cannot be undone.',
+                                    actions: [
+                                      AppDialogAction(label: 'Cancel', onPressed: () => Navigator.of(context).pop(false)),
+                                      AppDialogAction(label: 'Delete', onPressed: () => Navigator.of(context).pop(true), isDestructive: true),
+                                    ],
                                   );
                                   if (confirm != true) return;
-
-                                  // Account deletion is not yet supported via backend API.
                                   if (!mounted) return;
-                                  await showDialog<void>(
-                                    context: context,
-                                    builder: (ctx) => AlertDialog(
-                                      title: const Text('Not supported'),
-                                      content: const Text('Account deletion is not yet supported. Please contact support.'),
+
+                                  showAppLoading(context);
+
+                                  final success = await AuthService.deleteAccount();
+
+                                  if (!mounted) return;
+                                  Navigator.of(context).pop();
+
+                                  if (success) {
+                                    Navigator.pushNamedAndRemoveUntil(context, logInScreenRoute, (r) => false);
+                                  } else {
+                                    await showAppDialog<void>(
+                                      context: context,
+                                      title: 'Error',
+                                      content: 'Failed to delete account. Please try again.',
                                       actions: [
-                                        TextButton(onPressed: () => Navigator.of(ctx).pop(), child: const Text('OK')),
+                                        AppDialogAction(label: 'OK', onPressed: () => Navigator.of(context).pop(), isPrimary: true),
                                       ],
-                                    ),
-                                  );
+                                    );
+                                  }
                                 },
                                 textColor: errorColor,
                                 child: const Text('Delete account'),

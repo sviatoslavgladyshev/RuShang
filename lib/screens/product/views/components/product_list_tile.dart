@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:shop/components/custom_ui.dart';
 
 class ProductListTile extends StatelessWidget {
   const ProductListTile({
@@ -19,8 +20,8 @@ class ProductListTile extends StatelessWidget {
     return SliverToBoxAdapter(
       child: Column(
         children: [
-          const Divider(height: 1),
-          ListTile(
+          const AppDivider(),
+          AppListTile(
             onTap: press,
             minLeadingWidth: 24,
             leading: SvgPicture.asset(
@@ -34,7 +35,7 @@ class ProductListTile extends StatelessWidget {
               color: Theme.of(context).textTheme.bodyMedium!.color,
             ),
           ),
-          if (isShowBottomBorder) const Divider(height: 1),
+          if (isShowBottomBorder) const AppDivider(),
         ],
       ),
     );

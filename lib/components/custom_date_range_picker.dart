@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:shop/constants.dart';
 import 'package:shop/l10n/app_localizations.dart';
+import 'package:shop/components/custom_ui.dart';
 import 'text_styles.dart';
 
 class CustomDateRangePicker extends StatefulWidget {
@@ -103,27 +104,14 @@ class _CustomDateRangePickerState extends State<CustomDateRangePicker> {
   void _showCustomDateRangePicker() {
     _selectingEndDate = false;
     
-    showModalBottomSheet(
-      context: context,
-      backgroundColor: Colors.transparent,
-      isScrollControlled: true,
-      builder: (context) {
-        final l10n = AppLocalizations.of(context)!;
-        return StatefulBuilder(
-          builder: (context, setModalState) {
-            return Container(
-              decoration: BoxDecoration(
-                color: Theme.of(context).scaffoldBackgroundColor,
-                borderRadius: const BorderRadius.vertical(top: Radius.circular(28)),
-                boxShadow: [
-                  BoxShadow(
-                    color: Colors.black.withValues(alpha: 0.15),
-                    blurRadius: 20,
-                    offset: const Offset(0, -6),
-                  ),
-                ],
-              ),
-              child: SingleChildScrollView(
+    showAppBottomSheet(
+      context,
+      child: Builder(
+        builder: (context) {
+          final l10n = AppLocalizations.of(context)!;
+          return StatefulBuilder(
+            builder: (context, setModalState) {
+              return SingleChildScrollView(
                 child: Padding(
                   padding: EdgeInsets.only(
                     bottom: MediaQuery.of(context).viewInsets.bottom + defaultPadding * 2,
@@ -134,16 +122,6 @@ class _CustomDateRangePickerState extends State<CustomDateRangePicker> {
                   child: Column(
                     mainAxisSize: MainAxisSize.min,
                     children: [
-                      // Handle bar
-                      Container(
-                        width: 40,
-                        height: 4,
-                        decoration: BoxDecoration(
-                          color: Theme.of(context).colorScheme.onSurface.withValues(alpha: 0.15),
-                          borderRadius: BorderRadius.circular(2),
-                        ),
-                      ),
-                      const SizedBox(height: defaultPadding * 1.25),
                       
                       // Title with icon
                       Row(
@@ -322,11 +300,11 @@ class _CustomDateRangePickerState extends State<CustomDateRangePicker> {
                     ],
                   ),
                 ),
-              ),
-            );
-          },
-        );
-      },
+              );
+            },
+          );
+        },
+      ),
     );
   }
 

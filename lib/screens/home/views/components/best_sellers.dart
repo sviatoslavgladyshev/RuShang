@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:shop/components/business/business_card.dart';
+import 'package:shop/components/custom_ui.dart';
 import 'package:shop/l10n/app_localizations.dart';
 import 'package:shop/models/product_model.dart';
 import 'package:shop/services/business_service.dart';
@@ -61,7 +62,7 @@ class _BestSellersState extends State<BestSellers> {
         if (_isLoading)
           const SizedBox(
             height: 220,
-            child: Center(child: CircularProgressIndicator()),
+            child: Center(child: AppSpinner()),
           )
         else if (_businesses.isEmpty)
           const SizedBox.shrink()

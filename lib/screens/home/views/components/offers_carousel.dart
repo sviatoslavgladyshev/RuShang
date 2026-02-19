@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:shop/components/Banner/M/banner_m_style_1.dart';
+import 'package:shop/components/custom_ui.dart';
 import 'package:shop/components/Banner/M/banner_m_style_2.dart';
 import 'package:shop/components/Banner/M/banner_m_style_3.dart';
 import 'package:shop/components/Banner/M/banner_m_style_4.dart';
@@ -130,7 +131,7 @@ class _OffersCarouselState extends State<OffersCarousel> {
     if (_isLoading) {
       return AspectRatio(
         aspectRatio: 1.87,
-        child: const Center(child: CircularProgressIndicator()),
+        child: const Center(child: AppSpinner()),
       );
     }
 

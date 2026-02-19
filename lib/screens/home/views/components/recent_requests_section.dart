@@ -1,8 +1,10 @@
 import 'package:flutter/material.dart';
+import 'package:shop/components/custom_ui.dart';
 import 'package:shop/constants.dart';
 import 'package:shop/l10n/app_localizations.dart';
 import 'package:shop/services/service_request_service.dart';
 import 'package:shop/route/route_constants.dart';
+import 'package:shop/route/custom_page_route.dart';
 import 'package:shop/screens/bookings/views/bookings_screen.dart';
 import 'package:shop/core/text_styles.dart';
 import 'package:intl/intl.dart';
@@ -33,14 +35,11 @@ class RecentRequestsSection extends StatelessWidget {
       children: [
         SectionTitle(
           title: sectionTitle,
-          action: TextButton(
-            style: TextButton.styleFrom(foregroundColor: Colors.black),
+          action: AppTextButton(
             onPressed: onViewAll ?? () {
               Navigator.push(
                 context,
-                MaterialPageRoute(
-                  builder: (_) => const BookingsScreen(),
-                ),
+                createCustomPageRoute(child: const BookingsScreen()),
               );
             },
             child: Text(l10n.viewAll),

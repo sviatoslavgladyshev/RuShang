@@ -1,7 +1,8 @@
 import 'dart:ui';
 import 'package:flutter/material.dart';
+import 'package:shop/components/custom_ui.dart';
+import 'package:shop/components/app_toast.dart';
 import 'package:intl/intl.dart';
-// Keep your original imports
 import 'package:shop/constants.dart';
 import 'package:shop/l10n/app_localizations.dart';
 import 'package:shop/services/business_offer_service.dart';
@@ -65,13 +66,12 @@ class OfferDetailsScreen extends StatefulWidget {
   State<OfferDetailsScreen> createState() => _OfferDetailsScreenState();
 }
 
-class _OfferDetailsScreenState extends State<OfferDetailsScreen> with TickerProviderStateMixin {
-  late TabController _tabController;
+class _OfferDetailsScreenState extends State<OfferDetailsScreen> {
+  int _selectedTab = 0;
   List<PageVisitModel> _pageVisits = [];
   List<OfferBookingModel> _bookings = [];
   bool _isLoadingBookings = false;
 
-  // --- Shadcn Theme Tokens ---
   bool get isDark => Theme.of(context).brightness == Brightness.dark;
   Color get bgPrimary => isDark ? const Color(0xFF09090B) : Colors.white;
   Color get bgSecondary => isDark ? const Color(0xFF27272A) : const Color(0xFFF4F4F5);
@@ -82,15 +82,8 @@ class _OfferDetailsScreenState extends State<OfferDetailsScreen> with TickerProv
   @override
   void initState() {
     super.initState();
-    _tabController = TabController(length: 3, vsync: this);
     _loadSamplePageVisits();
     _loadBookings();
-  }
-
-  @override
-  void dispose() {
-    _tabController.dispose();
-    super.dispose();
   }
 
   void _loadSamplePageVisits() {
@@ -114,9 +107,9 @@ class _OfferDetailsScreenState extends State<OfferDetailsScreen> with TickerProv
 
   void _handleMenuAction(String value) {
     if (value == 'edit') {
-       ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text("Edit Offer")));
+       AppToast.show(context, message: "Edit Offer");
     } else if (value == 'delete') {
-       ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text("Delete Offer")));
+       AppToast.show(context, message: "Delete Offer");
     }
   }
 
@@ -124,15 +117,13 @@ class _OfferDetailsScreenState extends State<OfferDetailsScreen> with TickerProv
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
 
-    // Using SafeArea + Column instead of Scaffold/AppBar to remove Material feel
     return Container(
       color: bgPrimary,
       child: SafeArea(
-        child: Scaffold(
+        child: AppScaffold(
           backgroundColor: bgPrimary,
           body: Column(
             children: [
-              // Custom Header
               Container(
                 padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
                 decoration: BoxDecoration(
@@ -158,59 +149,49 @@ class _OfferDetailsScreenState extends State<OfferDetailsScreen> with TickerProv
                         ),
                       ),
                     ),
-                    _ShadcnMenuButton(
+                    AppPopupMenu<String>(
                       onSelected: _handleMenuAction,
-                      isDark: isDark,
+                      icon: Container(
+                        width: 36,
+                        height: 36,
+                        decoration: BoxDecoration(
+                          borderRadius: BorderRadius.circular(6),
+                          border: Border.all(color: isDark ? const Color(0xFF27272A) : const Color(0xFFE4E4E7)),
+                        ),
+                        child: Icon(Icons.more_horiz, size: 18, color: isDark ? const Color(0xFFFAFAFA) : const Color(0xFF09090B)),
+                      ),
+                      items: [
+                        AppPopupMenuItem<String>(
+                          value: 'edit',
+                          icon: Icon(Icons.edit, size: 14, color: isDark ? const Color(0xFFFAFAFA) : const Color(0xFF09090B)),
+                          child: Text('Edit Offer', style: TextStyle(fontSize: 13, color: isDark ? const Color(0xFFFAFAFA) : const Color(0xFF09090B))),
+                        ),
+                        AppPopupMenuItem<String>(
+                          value: 'delete',
+                          icon: const Icon(Icons.delete_outline, size: 14, color: Colors.red),
+                          child: const Text('Delete', style: TextStyle(fontSize: 13, color: Colors.red)),
+                        ),
+                      ],
                     ),
                   ],
                 ),
               ),
 
-              // Segmented Control Tabs
               Container(
                 width: double.infinity,
                 padding: const EdgeInsets.fromLTRB(20, 20, 20, 0),
-                child: Container(
-                  height: 40,
-                  padding: const EdgeInsets.all(4),
-                  decoration: BoxDecoration(
-                    color: bgSecondary,
-                    borderRadius: BorderRadius.circular(8),
-                  ),
-                  child: TabBar(
-                    controller: _tabController,
-                    indicatorSize: TabBarIndicatorSize.tab,
-                    dividerColor: Colors.transparent,
-                    indicator: BoxDecoration(
-                      color: bgPrimary,
-                      borderRadius: BorderRadius.circular(6),
-                      boxShadow: [
-                        if (!isDark)
-                          BoxShadow(
-                            color: Colors.black.withOpacity(0.04),
-                            blurRadius: 2,
-                            offset: const Offset(0, 1),
-                          ),
-                      ],
-                    ),
-                    labelColor: textMain,
-                    unselectedLabelColor: textMuted,
-                    labelStyle: const TextStyle(fontWeight: FontWeight.w600, fontSize: 13),
-                    tabs: [
-                      Tab(text: l10n.details),
-                      Tab(text: l10n.analytics),
-                      Tab(text: l10n.bookings),
-                    ],
-                  ),
+                child: AppTabBar(
+                  tabs: [l10n.details, l10n.analytics, l10n.bookings],
+                  selectedIndex: _selectedTab,
+                  onTabChanged: (i) => setState(() => _selectedTab = i),
                 ),
               ),
 
               const SizedBox(height: 16),
 
-              // Tab Views
               Expanded(
-                child: TabBarView(
-                  controller: _tabController,
+                child: IndexedStack(
+                  index: _selectedTab,
                   children: [
                     _DetailsTab(offer: widget.offer),
                     _AnalyticsTab(pageVisits: _pageVisits),
@@ -240,7 +221,6 @@ class _DetailsTab extends StatelessWidget {
     final l10n = AppLocalizations.of(context)!;
     final isDark = Theme.of(context).brightness == Brightness.dark;
     
-    // Tokens
     final textMain = isDark ? const Color(0xFFFAFAFA) : const Color(0xFF09090B);
     final textMuted = isDark ? const Color(0xFFA1A1AA) : const Color(0xFF71717A);
     final borderColor = isDark ? const Color(0xFF27272A) : const Color(0xFFE4E4E7);
@@ -251,7 +231,6 @@ class _DetailsTab extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          // 1. HERO CARD (Image + Title + Stats)
           Container(
             decoration: BoxDecoration(
               border: Border.all(color: borderColor),
@@ -261,7 +240,6 @@ class _DetailsTab extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                // Image area
                 SizedBox(
                   height: 200,
                   width: double.infinity,
@@ -271,7 +249,6 @@ class _DetailsTab extends StatelessWidget {
                       offer.image != null
                           ? NetworkImageWithLoader(offer.image!, fit: BoxFit.cover)
                           : Container(color: bgSecondary, child: Icon(Icons.image, color: textMuted)),
-                      // Gradient overlay
                       Positioned.fill(
                         child: Container(
                           decoration: BoxDecoration(
@@ -283,7 +260,6 @@ class _DetailsTab extends StatelessWidget {
                           ),
                         ),
                       ),
-                      // Status Badge
                       Positioned(
                         top: 12,
                         right: 12,
@@ -293,7 +269,6 @@ class _DetailsTab extends StatelessWidget {
                           isSuccess: !offer.isExpired,
                         ),
                       ),
-                      // Title Overlay
                       Positioned(
                         bottom: 16,
                         left: 16,
@@ -324,7 +299,6 @@ class _DetailsTab extends StatelessWidget {
                     ],
                   ),
                 ),
-                // Quick Stats Strip
                 Container(
                   padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
                   color: isDark ? Colors.black26 : Colors.grey[50],
@@ -348,7 +322,6 @@ class _DetailsTab extends StatelessWidget {
 
           const SizedBox(height: 24),
 
-          // 2. PRICING & OFFER DETAILS
           Row(
             children: [
               Expanded(
@@ -457,7 +430,6 @@ class _DetailsTab extends StatelessWidget {
 
           const SizedBox(height: 32),
           
-          // 3. SELLER PROFILE (FIXED ERROR HERE)
           Container(
             padding: const EdgeInsets.all(16),
             decoration: BoxDecoration(
@@ -484,7 +456,7 @@ class _DetailsTab extends StatelessWidget {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
-                        l10n.business.toUpperCase(), // FIXED: using .toUpperCase() on the string
+                        l10n.business.toUpperCase(),
                         style: TextStyle(fontSize: 10, fontWeight: FontWeight.w600, color: textMuted),
                       ),
                       const SizedBox(height: 2),
@@ -505,7 +477,6 @@ class _DetailsTab extends StatelessWidget {
                style: TextStyle(fontSize: 13, color: textMuted, height: 1.5),
              ),
           ],
-          // Bottom padding
           const SizedBox(height: 40),
         ],
       ),
@@ -547,12 +518,10 @@ class _AnalyticsTab extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    // Calculations
     final converted = pageVisits.where((v) => v.converted).length;
     final totalRevenue = pageVisits.where((v) => v.converted).fold(0.0, (sum, v) => sum + (v.conversionAmount ?? 0));
     final conversionRate = pageVisits.isEmpty ? 0 : (converted / pageVisits.length * 100).toStringAsFixed(1);
     
-    // Theme
     final isDark = Theme.of(context).brightness == Brightness.dark;
     final borderColor = isDark ? const Color(0xFF27272A) : const Color(0xFFE4E4E7);
     final textMain = isDark ? const Color(0xFFFAFAFA) : const Color(0xFF09090B);
@@ -563,7 +532,6 @@ class _AnalyticsTab extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          // KPI Grid
           GridView.count(
             crossAxisCount: 2,
             crossAxisSpacing: 12,
@@ -582,7 +550,6 @@ class _AnalyticsTab extends StatelessWidget {
           const SizedBox(height: 32),
           _SectionHeader(title: 'Recent Activity'),
           
-          // Transaction List (Table style)
           Container(
             decoration: BoxDecoration(
               border: Border.all(color: borderColor),
@@ -592,7 +559,7 @@ class _AnalyticsTab extends StatelessWidget {
               shrinkWrap: true,
               physics: const NeverScrollableScrollPhysics(),
               itemCount: pageVisits.length,
-              separatorBuilder: (_, __) => Divider(height: 1, color: borderColor),
+              separatorBuilder: (_, __) => AppDivider(color: borderColor),
               itemBuilder: (context, index) {
                 final visit = pageVisits[index];
                 return Padding(
@@ -680,15 +647,14 @@ class _BookingsTab extends StatelessWidget {
   Widget build(BuildContext context) {
     final isDark = Theme.of(context).brightness == Brightness.dark;
     
-    // Tokens
     final borderColor = isDark ? const Color(0xFF27272A) : const Color(0xFFE4E4E7);
     final textMain = isDark ? const Color(0xFFFAFAFA) : const Color(0xFF09090B);
     final textMuted = isDark ? const Color(0xFFA1A1AA) : const Color(0xFF71717A);
     final bgCard = isDark ? const Color(0xFF09090B) : Colors.white;
 
     if (isLoading) {
-      return Center(
-        child: CircularProgressIndicator(strokeWidth: 2, color: textMain),
+      return const Center(
+        child: AppSpinner(),
       );
     }
 
@@ -721,7 +687,6 @@ class _BookingsTab extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              // Card Header
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
@@ -742,9 +707,8 @@ class _BookingsTab extends StatelessWidget {
                   _StatusBadge(status: booking.status),
                 ],
               ),
-              const Padding(padding: EdgeInsets.symmetric(vertical: 12), child: Divider(height: 1)),
+              Padding(padding: const EdgeInsets.symmetric(vertical: 12), child: AppDivider()),
               
-              // Contact Details
               _BookingInfoRow(icon: Icons.email_outlined, text: booking.clientEmail),
               const SizedBox(height: 6),
               _BookingInfoRow(icon: Icons.phone_outlined, text: booking.clientPhone),
@@ -776,7 +740,6 @@ class _BookingsTab extends StatelessWidget {
               ],
               
               const SizedBox(height: 20),
-              // Action Buttons
               Row(
                 mainAxisAlignment: MainAxisAlignment.end,
                 children: [
@@ -825,7 +788,7 @@ class _BookingInfoRow extends StatelessWidget {
 }
 
 // -----------------------------------------------------------------------------
-// SHADCN UI COMPONENT LIBRARY (NO MATERIAL STYLE REFERENCES)
+// SHADCN UI COMPONENT LIBRARY
 // -----------------------------------------------------------------------------
 
 class _ShadcnIconButton extends StatelessWidget {
@@ -849,62 +812,6 @@ class _ShadcnIconButton extends StatelessWidget {
         ),
         child: Icon(icon, size: 18, color: isDark ? const Color(0xFFFAFAFA) : const Color(0xFF09090B)),
       ),
-    );
-  }
-}
-
-class _ShadcnMenuButton extends StatelessWidget {
-  final Function(String) onSelected;
-  final bool isDark;
-
-  const _ShadcnMenuButton({required this.onSelected, required this.isDark});
-
-  @override
-  Widget build(BuildContext context) {
-    return PopupMenuButton<String>(
-      onSelected: onSelected,
-      color: isDark ? const Color(0xFF09090B) : Colors.white,
-      surfaceTintColor: Colors.transparent,
-      elevation: 0,
-      padding: EdgeInsets.zero,
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(8),
-        side: BorderSide(color: isDark ? const Color(0xFF27272A) : const Color(0xFFE4E4E7)),
-      ),
-      icon: Container(
-        width: 36,
-        height: 36,
-        decoration: BoxDecoration(
-          borderRadius: BorderRadius.circular(6),
-          border: Border.all(color: isDark ? const Color(0xFF27272A) : const Color(0xFFE4E4E7)),
-        ),
-        child: Icon(Icons.more_horiz, size: 18, color: isDark ? const Color(0xFFFAFAFA) : const Color(0xFF09090B)),
-      ),
-      itemBuilder: (BuildContext context) => <PopupMenuEntry<String>>[
-        PopupMenuItem<String>(
-          value: 'edit',
-          height: 36,
-          child: Row(
-            children: [
-              Icon(Icons.edit, size: 14, color: isDark ? const Color(0xFFFAFAFA) : const Color(0xFF09090B)),
-              const SizedBox(width: 8),
-              Text('Edit Offer', style: TextStyle(fontSize: 13, color: isDark ? const Color(0xFFFAFAFA) : const Color(0xFF09090B))),
-            ],
-          ),
-        ),
-        const PopupMenuDivider(height: 1),
-        PopupMenuItem<String>(
-          value: 'delete',
-          height: 36,
-          child: Row(
-            children: [
-              const Icon(Icons.delete_outline, size: 14, color: Colors.red),
-              const SizedBox(width: 8),
-              const Text('Delete', style: TextStyle(fontSize: 13, color: Colors.red)),
-            ],
-          ),
-        ),
-      ],
     );
   }
 }
