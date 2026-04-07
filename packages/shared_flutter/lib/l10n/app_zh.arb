@@ -1,0 +1,1066 @@
+{
+  "@@locale": "zh",
+  "appTitle": "Rushang",
+  "@appTitle": {
+    "description": "The app title"
+  },
+  "home": "首页",
+  "categories": "分类",
+  "favorites": "收藏",
+  "search": "搜索",
+  "profile": "个人资料",
+  "popularPlaces": "热门地点",
+  "recommendedPlaces": "推荐地点",
+  "bestPlaces": "最佳地点",
+  "mostPopular": "最受欢迎",
+  "allCategories": "所有分类",
+  "entertainment": "娱乐",
+  "restaurants": "餐厅",
+  "services": "服务",
+  "legalServices": "法律服务",
+  "businesses": "商业",
+  "shops": "商店",
+  "education": "教育",
+  "health": "健康",
+  "sports": "体育",
+  "beauty": "美容",
+  "statistics": "指标",
+  "welcomeBack": "欢迎回来！",
+  "loginDescription": "使用您注册时输入的数据登录。",
+  "googleAuthDescription": "使用您的 Google 账号继续进入 RuShang。",
+  "chooseAccountTypeDescription": "请选择账户类型，然后使用 Google 继续。",
+  "forgotPassword": "忘记密码？",
+  "signInWithGoogle": "使用 Google 登录",
+  "continueWithGoogle": "使用 Google 继续",
+  "googleSignInFailed": "Google 登录失败，请重试。",
+  "googleAuthNotConfigured": "Google Sign-In 尚未配置完成，请先完成 Firebase 配置。",
+  "passwordSignInRemoved": "密码登录已移除，请改用 Google 继续。",
+  "login": "登录",
+  "noAccount": "没有账户？",
+  "signUp": "注册",
+  "emailAddress": "电子邮件地址",
+  "emailOrPhone": "电子邮件或电话",
+  "@emailOrPhone": {
+    "description": "Placeholder text for email or phone input field"
+  },
+  "password": "密码",
+  "findPlace": "找点什么...",
+  "account": "账户",
+  "myPlaces": "我的地点",
+  "addresses": "地址",
+  "settings": "设置",
+  "personalization": "个性化",
+  "notifications": "通知",
+  "off": "关闭",
+  "language": "语言",
+  "location": "位置",
+  "helpSupport": "帮助和支持",
+  "getHelp": "获取帮助",
+  "faq": "常见问题",
+  "logOut": "退出",
+  "skip": "跳过",
+  "wallet": "钱包",
+  "walletHistory": "钱包历史",
+  "returnText": "返回",
+  "@returnText": {
+    "description": "Return text for wallet"
+  },
+  "visit": "访问",
+  "letsGetStarted": "让我们开始吧！",
+  "signUpDescription": "请输入您的有效数据以创建账户。",
+  "agreeWith": "我同意",
+  "termsOfService": "服务条款",
+  "privacyPolicy": "和隐私政策。",
+  "profileTermsOfService": "服务条款",
+  "profilePrivacyPolicy": "隐私政策",
+  "continueButton": "继续",
+  "@continueButton": {
+    "description": "Continue button text"
+  },
+  "haveAccount": "您有账户吗？",
+  "fullName": "全名",
+  "firstName": "名字",
+  "businessName": "企业名称",
+  "confirmPassword": "确认密码",
+  "enterFullName": "请输入您的全名",
+  "enterFirstName": "请输入您的名字",
+  "enterBusinessName": "请输入企业名称",
+  "enterPassword": "请输入密码",
+  "confirmPasswordHint": "确认密码",
+  "agreeToTermsError": "请同意服务条款和隐私政策",
+  "newItemsFreeShipping": "新地点 \n免费",
+  "blackFriday": "黑色 \n星期五",
+  "collection": "收藏",
+  "grabYoursNow": "立即 \n获取",
+  "summerSale": "夏季 \n促销",
+  "specialOffer": "特别优惠",
+  "shopNow": "立即查看",
+  "percentOff": "{percent}% 折扣",
+  "@percentOff": {
+    "description": "Discount percentage text - converted to Chinese format (75折 for 25% off)",
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "upToPercentOff": "高达 {percent}% 折扣",
+  "@upToPercentOff": {
+    "description": "Up to discount percentage",
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "requiredField": "必填字段",
+  "minimumCharacters": "最少8个字符",
+  "passwordRequirements": "必须包含字母、数字和特殊符号",
+  "passwordHelperText": "字母、数字和特殊符号",
+  "invalidEmail": "无效的电子邮件",
+  "accountType": "账户类型",
+  "individual": "个人",
+  "business": "企业",
+  "selectAccountType": "请选择账户类型",
+  "onboardingTitle0": "寻找娱乐和 \n服务场所",
+  "onboardingDescription0": "在这里，您会发现各种各样的场所：餐厅、娱乐、服务和上海俄罗斯社区的企业。",
+  "onboardingTitle1": "保存您喜爱的 \n场所",
+  "onboardingDescription1": "将任何场所添加到收藏夹，这样您就不会错过它们。",
+  "onboardingTitle2": "评论和评分",
+  "onboardingDescription2": "阅读其他用户的评论和评分，以选择最佳场所。",
+  "onboardingTitle3": "地图和导航",
+  "onboardingDescription3": "轻松在地图上找到场所，并获取如何到达那里的信息。",
+  "onboardingTitle4": "附近场所",
+  "onboardingDescription4": "轻松找到附近的场所，查看相关信息并获取联系方式。",
+  "phoneNumber": "电话号码",
+  "enterPhoneNumber": "请输入您的电话号码",
+  "invalidPhoneNumber": "无效的电话号码",
+  "loginWithEmail": "使用电子邮件登录",
+  "loginWithPhone": "使用电话登录",
+  "signUpWithEmail": "使用电子邮件注册",
+  "signUpWithPhone": "使用电话注册",
+  "authenticationMethod": "身份验证方式",
+  "verificationCode": "验证码",
+  "enterVerificationCode": "请输入验证码",
+  "verificationCodeSent": "验证码已发送",
+  "verificationCodeSentTo": "我们已向以下地址发送验证码",
+  "resendCode": "重新发送验证码",
+  "resendCodeIn": "{seconds}秒后重新发送",
+  "@resendCodeIn": {
+    "description": "重新发送验证码倒计时",
+    "placeholders": {
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
+  "verify": "验证",
+  "step": "步骤",
+  "stepOf": "共",
+  "step1": "基本信息",
+  "step2": "验证",
+  "step3": "密码和条款",
+  "next": "下一步",
+  "back": "返回",
+  "invalidVerificationCode": "验证码无效",
+  "codeExpired": "验证码已过期",
+  "pleaseEnterCode": "请输入验证码",
+  "verificationCodeSentTitle": "验证码已发送！",
+  "verificationCodeEmailMessage": "请检查您的收件箱并在下方输入6位验证码：",
+  "verificationCodePhoneMessage": "请在下方输入6位验证码：",
+  "checkEmailForCode": "请检查您的电子邮件 {email} 以获取6位验证码。",
+  "@checkEmailForCode": {
+    "description": "检查电子邮件验证码的消息",
+    "placeholders": {
+      "email": {
+        "type": "String"
+      }
+    }
+  },
+  "checkSpamFolder": "如果您没有收到，请检查您的垃圾邮件文件夹。",
+  "rememberMe": "记住我",
+  "passwordsMatch": "密码匹配",
+  "passwordsDoNotMatch": "密码不匹配",
+  "preferences": "偏好设置",
+  "selectLanguage": "选择语言",
+  "cookiePreferences": "Cookie 偏好设置",
+  "analytics": "分析",
+  "analyticsDescription": "分析 Cookie 通过收集和报告您如何使用应用程序的信息来帮助我们改进应用程序。它们以不直接识别任何人的方式收集信息。",
+  "personalization": "个性化",
+  "settingsDescription": "个性化 Cookie 收集有关您使用此应用程序的信息，以便显示与您相关的内容和体验。",
+  "marketing": "营销",
+  "marketingDescription": "营销 Cookie 收集有关您使用此应用程序和其他应用程序的信息，以启用与您更相关的展示广告和其他营销。",
+  "socialMediaCookies": "社交媒体 Cookie",
+  "socialMediaCookiesDescription": "这些 Cookie 由我们添加到网站的一系列社交媒体服务设置，使您能够与朋友和网络分享我们的内容。",
+  "myBusinesses": "我的企业",
+  "myBusiness": "我的企业",
+  "businessAccount": "企业账户",
+  "visits": "访问",
+  "conversion": "转化率",
+  "visitors": "访客",
+  "time": "时长",
+  "noResultsFound": "未找到结果",
+  "newPlaces": "新 \n地点",
+  "recommended": "推荐",
+  "russianCommunity": "俄罗斯 \n社区",
+  "shanghai": "上海",
+  "community": "社区",
+  "category": "类别",
+  "selectCategory": "选择类别",
+  "@selectCategory": {
+    "description": "类别选择对话框的标题"
+  },
+    "select": "选择",
+    "@select": {
+      "description": "通用选择标签"
+    },
+  "allCategories": "所有类别",
+  "allLocations": "所有位置",
+  "sortBy": "排序",
+  "noSort": "不排序",
+  "sortByRating": "按评分",
+  "sortByReviews": "按评论数",
+  "sortByName": "按名称",
+  "applyFilters": "应用筛选",
+  "filters": "筛选",
+  "myPublishedBusinesses": "我发布的企业",
+  "businessPublishedSuccessfully": "企业发布成功！",
+  "publishBusiness": "发布企业",
+  "businessInformation": "企业信息",
+  "businessNameLabel": "企业名称",
+  "enterBusinessNameHint": "请输入您的企业名称",
+  "pleaseEnterBusinessName": "请输入企业名称",
+  "pleaseSelectCategory": "请选择类别",
+  "pleaseSelectTargetAudience": "请选择您的目标受众",
+  "descriptionLabel": "描述",
+  "describeBusinessHint": "描述您的企业或服务",
+  "pleaseEnterDescription": "请输入描述",
+  "contactInformation": "联系信息",
+  "addressLabel": "地址",
+  "enterAddressHint": "请输入您的企业地址",
+  "pleaseEnterAddress": "请输入地址",
+  "phoneLabel": "电话",
+  "pleaseEnterPhone": "请输入电话",
+  "websiteLabel": "网站",
+  "stepBusinessDetailsDescription": "告诉我们您的业务和您服务的对象",
+  "stepLogoDescription": "添加您的标志和照片来展现视觉形象",
+  "stepContactDescription": "分享客户如何联系您",
+  "stepAvailabilityDescription": "设置您的营业时间和可用性",
+  "hintBusinessName": "输入您的企业名称",
+  "hintBusinessDescription": "描述您的业务",
+  "hintTargetAudience": "选择您的目标受众",
+  "hintWebsite": "https://example.com",
+  "hintTelegram": "@用户名 或 https://t.me/用户名",
+  "hintWeChat": "微信号或电话号码",
+  "hintWhatsApp": "+1234567890",
+  "hintInstagram": "@用户名 或个人资料URL",
+  "imageLabel": "图片",
+  "imageUrlLabel": "图片URL（可选）",
+  "createPost": "创建帖子",
+  "whatWouldYouLikeToPost": "您想发布什么？",
+  "chooseContentType": "选择内容类型",
+  "postTypeEvent": "活动",
+  "postTypeEventSubtitle": "发布活动信息",
+  "postTypeService": "服务",
+  "postTypeServiceSubtitle": "发布服务或服务信息",
+  "postTypeProduct": "商品",
+  "postTypeProductSubtitle": "发布商品信息",
+  "postTypeRequest": "请求",
+  "postTypeRequestSubtitle": "发布服务请求或帮助请求",
+  "pleaseSelectTypeFirst": "请先选择类型",
+  "requestFromBusiness": "来自商家的请求",
+  "whatDoYouNeed": "您需要什么？",
+  "whatDoYouNeedHint": "描述您需要的服务或商品",
+  "preferredDateRange": "首选日期范围",
+  "image_chooseFromGallery": "从相册选择",
+  "image_uploadFromFile": "从文件上传",
+  "image_takePhoto": "拍照",
+  "image_removeImage": "删除图片",
+  "image_changeImage": "更改图片",
+  "image_uploadImage": "上传图片",
+  "image_tapToReplaceOrPreview": "点击替换或预览",
+  "image_chooseFromGalleryOrCamera": "从相册或相机选择",
+  "image_tapToUpload": "点击上传",
+  "image_uploading": "上传中...",
+  "upload": "上传",
+  "remove": "移除",
+  "publishProductService": "发布产品/服务",
+  "@publishProductService": {
+    "description": "发布产品或服务屏幕的标题"
+  },
+  
+  "@publish": {
+    "description": "发布按钮文本"
+  },
+  "productServiceInformation": "产品/服务信息",
+  "@productServiceInformation": {
+    "description": "产品/服务信息的章节标题"
+  },
+  "productServiceName": "产品/服务名称 *",
+  "@productServiceName": {
+    "description": "产品/服务名称字段的标签"
+  },
+  "pleaseEnterProductServiceName": "请输入产品/服务名称",
+  "@pleaseEnterProductServiceName": {
+    "description": "产品/服务名称的验证消息"
+  },
+  "enterProductServiceNameHint": "输入产品或服务名称",
+  "@enterProductServiceNameHint": {
+    "description": "产品/服务名称字段的提示文本"
+  },
+  
+  "businessName": "企业名称 *",
+  "@businessName": {
+    "description": "注册时企业名称字段的标签"
+  },
+  "pleaseEnterBusinessNameSignup": "请输入企业名称",
+  "@pleaseEnterBusinessNameSignup": {
+    "description": "注册时企业名称的验证消息"
+  },
+  "enterBusinessNameHintSignup": "请输入您的企业名称",
+  "@enterBusinessNameHintSignup": {
+    "description": "注册时企业名称字段的提示文本"
+  },
+  "completeRegistration": "完成注册",
+  "@completeRegistration": {
+    "description": "完成企业注册的按钮文本"
+  },
+  "completeBusinessSetupToGetStarted": "完成您的企业设置以开始使用",
+  "@completeBusinessSetupToGetStarted": {
+    "description": "在企业设置教程屏幕上显示的消息"
+  },
+  "completeLater": "稍后",
+  "@completeLater": {
+    "description": "暂时跳过企业设置的按钮文本"
+  },
+  "completeBusinessSetup": "设置企业",
+  "@completeBusinessSetup": {
+    "description": "从个人资料完成企业设置的按钮文本"
+  },
+  "businessSetupDescription": "完善您的企业资料，开始与客户建立联系并发展您的业务。",
+  "@businessSetupDescription": {
+    "description": "企业设置表单上方的描述文本"
+  },
+  "targetAudience": "目标受众",
+  "@targetAudience": {
+    "description": "目标受众选择标签 (B2C, B2B, 两者都有)"
+  },
+  "b2c": "企业对消费者 (B2C)",
+  "@b2c": {
+    "description": "企业对消费者选项"
+  },
+  "b2b": "企业对企业 (B2B)",
+  "@b2b": {
+    "description": "企业对企业选项"
+  },
+  "both": "两者都有 (B2C 和 B2B)",
+  "@both": {
+    "description": "B2C 和 B2B 都有选项"
+  },
+  "telegram": "Telegram",
+  "@telegram": {
+    "description": "Telegram 用户名字段标签"
+  },
+  "wechat": "微信",
+  "@wechat": {
+    "description": "微信字段标签"
+  },
+  "companyPhotos": "公司照片",
+  "@companyPhotos": {
+    "description": "公司照片字段标签"
+  },
+  "addCompanyPhoto": "添加公司照片",
+  "@addCompanyPhoto": {
+    "description": "添加公司照片按钮标签"
+  },
+  "availability": "营业时间",
+  "@availability": {
+    "description": "营业时间字段标签"
+  },
+  "step": "步骤",
+  "@step": {
+    "description": "步骤指示器文本"
+  },
+  "stepOf": "/",
+  "@stepOf": {
+    "description": "步骤指示器分隔符"
+  },
+  "next": "下一步",
+  "@next": {
+    "description": "下一步按钮文本"
+  },
+  "previous": "上一步",
+  "@previous": {
+    "description": "上一步按钮文本"
+  },
+  "publish": "发布",
+  "noRecommendations": "暂无推荐",
+  "@noRecommendations": {
+    "description": "没有推荐时显示的消息"
+  },
+  "favoritesEmpty": "收藏为空",
+  "addToFavorites": "将地点添加到收藏",
+  "noPublishedBusinesses": "您还没有发布任何企业",
+  "recommendedForYou": "推荐 \n特别为您",
+  "noRatings": "暂无评分",
+  "editProfile": "编辑个人资料",
+  "name": "姓名",
+  "enterYourName": "请输入您的姓名",
+  "enterYourEmail": "请输入您的电子邮件",
+  "save": "保存",
+  "nameRequired": "姓名是必填项",
+  "failedToSave": "保存失败",
+  "reset": "重置",
+  "noResults": "无结果",
+  "passwordRecovery": "密码恢复",
+  "enterEmailForRecovery": "请输入您的电子邮件以恢复密码",
+  "passwordResetEmailSent": "密码重置链接已发送到您的电子邮件。",
+  "send": "发送",
+  "placeDetails": "地点详情",
+  "locationInformation": "位置信息",
+  "wallet": "钱包",
+  "notificationsEnabled": "通知已启用",
+  "emailNotifications": "电子邮件通知",
+  "enable": "启用",
+  "reviews": "评论",
+  "information": "信息",
+  "order": "订单",
+  "getFullCode": "获取完整代码",
+  "settings": "设置",
+  "continueShopping": "继续购物",
+  "checkout": "结账",
+  "chargeBalance": "+ 充值余额",
+  "all": "全部",
+  "searchCountries": "搜索国家...",
+  "cvv": "CVV",
+  "pleaseEnterValidPhone": "请输入有效的电话号码",
+  "pleaseEnterValidEmail": "请输入有效的电子邮件地址",
+  "phoneNumberMissing": "缺少电话号码。请返回并重新输入您的电话号码。",
+  "enableNotifications": "启用通知",
+  "noReviews": "暂无评论",
+  "reviewsWillAppearHere": "评论将显示在这里",
+  "placeInformation": "地点信息",
+  "noSavedPlaces": "没有保存的地点",
+  "savedPlacesWillAppearHere": "您保存的地点将显示在这里",
+  "shippingInformation": "配送信息",
+  "placedOn": "下单日期 {date}",
+  "@placedOn": {
+    "description": "订单下单日期",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "addedToCart": "已添加到购物车",
+  "clickCheckoutToComplete": "点击结账按钮以完成购买过程。",
+  "turnOnLocationServices": "在设备设置中打开定位服务，以便按当前位置搜索商店。您仍然可以按国家/地区、城市或邮政编码搜索。",
+  "locationServicesTurnedOff": "您的定位服务已关闭。",
+  "storePickupAvailability": "商店取货可用性",
+  "yourCurrentBalance": "您当前的余额",
+  "emptyWalletHistory": "空钱包历史",
+  "emptyWalletDescription": "您的钱包交易历史将在您进行第一笔交易后显示在这里。",
+  "ordered": "已下单",
+  "processing": "处理中",
+  "packed": "已打包",
+  "shipped": "已发货",
+  "delivered": "已送达",
+  "canceled": "已取消",
+  "basedOnReviews": "基于 {count} 条评论",
+  "@basedOnReviews": {
+    "description": "评论数量文本",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "starRating": "{count} 星",
+  "@starRating": {
+    "description": "星级评分文本",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "failedToSendVerificationCode": "发送验证码失败",
+  "invalidPhoneNumberFormat": "电话号码格式无效。请检查您的号码。",
+  "tooManyVerificationAttempts": "验证尝试过多",
+  "tooManyAttemptsMessage": "验证尝试次数过多。请等待1-2小时后再试，或尝试使用其他设备或网络。",
+  "smsQuotaExceeded": "SMS配额已超出",
+  "smsQuotaExceededMessage": "SMS发送配额已超出。请联系支持或稍后再试。",
+  "phoneNumberRequired": "需要电话号码",
+  "invalidVerificationCode": "验证码无效",
+  "verificationCodeSentToPhone": "验证码已发送！",
+  "verificationCodeSentToEmail": "验证码已发送到您的邮箱！",
+  "codeSentToPhoneMessage": "代码已发送至：{phoneNumber}\n\n请检查您的短信。代码应在几秒钟内到达。",
+  "@codeSentToPhoneMessage": {
+    "description": "验证码发送到手机时显示的消息",
+    "placeholders": {
+      "phoneNumber": {
+        "type": "String"
+      }
+    }
+  },
+  "errorOccurred": "发生错误。请重试。",
+  "failedToSaveUserData": "无法保存您的信息。请稍后再试。",
+  "unexpectedError": "发生意外错误。请重试，如果问题仍然存在，请联系支持。",
+  "translate": "翻译",
+  "translating": "翻译中...",
+  "translationFailed": "翻译失败",
+  "originalText": "原文",
+  "translatedText": "翻译文本",
+  "showOriginal": "显示原文",
+  "verificationCodeExpired": "验证码已过期。请申请新的验证码。",
+  "verificationError": "验证错误。请重试。",
+  "emailNotVerifiedYet": "电子邮件尚未验证",
+  "emailVerificationInstructions": "请点击发送至 {email} 的电子邮件中的验证链接，然后点击\"再次检查\"。",
+  "@emailVerificationInstructions": {
+    "description": "电子邮件验证说明",
+    "placeholders": {
+      "email": {
+        "type": "String"
+      }
+    }
+  },
+  "failedToPickImage": "无法选择图像。请重试。",
+  "businessLogo": "企业标志",
+  "invalidImageFormat": "请选择 JPG 或 PNG 文件。",
+  "imageFormatHint": "JPG、PNG 最大 10MB",
+  "buyNow": "立即购买",
+  "unitPrice": "单价",
+  "totalPrice": "总价",
+  "addToCart": "添加到购物车",
+  "productDetails": "服务详情",
+  "returns": "退货",
+  "youMayAlsoLike": "您可能还喜欢",
+  "productInfo": "服务信息",
+  "reviewsCount": "({count} 条评论)",
+  "@reviewsCount": {
+    "description": "括号中的评论数",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "size": "尺寸",
+  "bust": "胸围",
+  "waist": "腰围",
+  "hips": "臀围",
+  "sizeGuide": "尺码指南",
+  "storePickupAvailability": "商店取货可用性",
+  "selectSizeToCheck": "选择尺寸以检查商店可用性和店内取货选项。",
+  "checkStores": "检查商店",
+  "showOriginal": "显示原文",
+  "showTranslated": "显示翻译",
+  "availableInStock": "有库存",
+  "currentlyUnavailable": "目前缺货",
+  "selectSize": "选择尺寸",
+  "quantity": "数量",
+  "selectColor": "选择颜色",
+  "returnPolicy": "运往美国的订单可免费预付退货和换货。通过简单的在线退货更快获得退款，并在线打印免费的预付退货智能标签！通过邮寄或在我们位于美国或加拿大的任何商店地点退回或更换任何未使用或有缺陷的商品。定制商品不能取消、更换或退货。",
+  "autoLocate": "自动定位",
+  "currentLocation": "当前位置",
+  "searchLocations": "搜索位置...",
+  "selectLocation": "选择位置",
+  "appName": "定向",
+  "@appName": {
+    "description": "显示在徽标旁边的应用程序名称"
+  },
+  "myOffers": "我的优惠",
+  "createOffer": "创建优惠",
+  "offerTitle": "优惠标题",
+  "offerDescription": "优惠描述",
+  "discountPercentage": "折扣百分比",
+  "promoCode": "促销码",
+  "originalPrice": "原价",
+  "offerPrice": "优惠价",
+  "expiresAt": "过期时间",
+  "termsAndConditions": "条款和条件",
+  "publishOffer": "发布优惠",
+  "activeOffers": "优惠",
+  "expiredOffers": "已过期优惠",
+  "views": "浏览量",
+  "clicks": "点击量",
+  "daysRemaining": "剩余天数",
+  "editOffer": "编辑优惠",
+  "deactivate": "停用",
+  "reactivate": "重新激活",
+  "deleteOffer": "删除优惠",
+  "noOffersFound": "未找到优惠",
+  "offerPublishedSuccessfully": "优惠发布成功！",
+  "offerUpdatedSuccessfully": "优惠更新成功！",
+  "offerDeactivatedSuccessfully": "优惠已停用！",
+  "offerReactivatedSuccessfully": "优惠已重新激活！",
+  "offerDeletedSuccessfully": "优惠已删除！",
+  "messages": "消息",
+  "sendMessage": "发送消息",
+  "typeMessage": "输入消息...",
+  "noConversations": "暂无对话",
+  "startConversation": "开始对话",
+  "chatWith": "与 {name} 聊天",
+  "@chatWith": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "online": "在线",
+  "offline": "离线",
+  "lastSeen": "最后上线",
+  "unreadMessages": "未读消息",
+  "businessIdNotFound": "未找到企业ID",
+  "offers": "优惠",
+  "description": "描述",
+  "cancel": "取消",
+  "delete": "删除",
+  "edit": "编辑",
+  "imageUrl": "图片链接",
+  "enterOfferTitle": "请输入优惠标题",
+  "enterOfferDescription": "请输入优惠描述",
+  "selectExpirationDate": "选择过期日期",
+  "optional": "可选",
+  "required": "必填",
+  "saving": "保存中...",
+  "loading": "加载中...",
+  "error": "错误",
+  "success": "成功",
+  "confirm": "确认",
+  "areYouSure": "您确定吗？",
+  "yes": "是",
+  "no": "否",
+  "newOffer": "新优惠",
+  "offerDetails": "优惠详情",
+  "pleaseEnterOfferTitle": "请输入优惠标题",
+  "pricing": "定价",
+  "discountPercent": "折扣 %",
+  "validity": "有效期",
+  "expirationDate": "过期日期",
+  "selectDate": "选择日期",
+  "dateLabel": "日期",
+  "enterTerms": "输入条款和条件",
+  "updateOffer": "更新优惠",
+  "offerCreated": "优惠创建成功！",
+  "offerUpdated": "优惠更新成功！",
+  "offerDeleted": "优惠删除成功！",
+  "deleteOfferConfirmation": "您确定要删除此优惠吗？",
+  "active": "有效",
+  "expired": "已过期",
+  "noActiveOffers": "暂无有效优惠",
+  "noExpiredOffers": "暂无过期优惠",
+  "connectionRequestsTitle": "连接请求",
+  "activeOffersTitle": "有效优惠",
+  "expiredOffersTitle": "过期优惠",
+  "createFirstOffer": "创建您的第一个优惠来吸引客户！",
+  "daysLeft": "剩余天数",
+  "pause": "暂停",
+  "activate": "激活",
+  "noMessages": "暂无消息",
+  "noMessagesBusinessDescription": "当客户联系您时，他们的消息将显示在这里。",
+  "noMessagesUserDescription": "开始与企业对话，消息将显示在这里。",
+  "pleaseLogin": "请登录以查看消息",
+  "newMessage": "新消息",
+  "sendingMessageTo": "发送消息给",
+  "yourMessage": "您的消息",
+  "writeYourMessage": "在这里写下您的消息...",
+  "bookAppointment": "预约",
+  "selectDate": "选择日期",
+  "selectTime": "选择时间",
+  "pleaseSelectDate": "请选择日期",
+  "pleaseSelectTime": "请选择时间",
+  "pleaseSelectBusiness": "请选择商家",
+  "publishType": "发布类型",
+  "selectType": "选择类型",
+  "@selectType": {
+    "description": "类型选择下拉框的标签"
+  },
+  "businessServiceProposal": "服务",
+  "request": "请求",
+  "serviceRequestInformation": "服务请求信息",
+  "loadingBusinesses": "正在加载商家...",
+  "selectBusiness": "选择商家",
+  "selectBusinessHint": "选择一个商家",
+  "serviceName": "服务名称",
+  "enterServiceName": "输入服务名称",
+  "pleaseEnterServiceName": "请输入服务名称",
+  "preferredDate": "首选日期",
+  "preferredTime": "首选时间",
+  "enterBookingDescription": "输入预约描述或特殊要求...",
+  "submitBooking": "提交预约",
+  "bookingRequestSent": "预约请求已成功发送！",
+  "myRecentBookings": "我的最近预约",
+  "viewAll": "查看全部",
+  "pending": "待处理",
+  "accepted": "已接受",
+  "inProgress": "进行中",
+  "completed": "已完成",
+  "rejected": "已拒绝",
+  "cancelled": "已取消",
+  "myBookings": "预约",
+  "noBookings": "暂无预约",
+  "created": "创建于",
+  "bookingDetails": "预约详情",
+  "status": "状态",
+  "serviceDetails": "服务详情",
+  "service": "服务",
+  "scheduledDate": "预定日期",
+  "scheduledTime": "预定时间",
+  "estimatedPrice": "预估价格",
+  "finalPrice": "最终价格",
+  "businessNotes": "商家备注",
+  "customer": "客户",
+  "general": "常规",
+  "accountInformation": "账户信息",
+  
+  "b2bOffers": "B2B报价",
+  "incoming": "收到的",
+  "outgoing": "发出的",
+  "noIncomingOffers": "没有收到的报价",
+  "noOutgoingOffers": "没有发出的报价",
+  "sendOffer": "发送报价",
+  "bookService": "预约服务",
+  "noBusinessSelected": "未选择商家",
+  "offerAccepted": "报价已接受",
+  "offerRejected": "报价已拒绝",
+  "offerCancelled": "报价已取消",
+  "offerSentSuccessfully": "报价发送成功",
+  "reject": "拒绝",
+  "accept": "接受",
+  "partnership": "合作伙伴",
+  "collaboration": "协作",
+  "wholesale": "批发",
+  "referral": "推荐",
+  "other": "其他",
+  "sendingTo": "发送给",
+  "offerType": "报价类型",
+  "title": "标题",
+  "offerTitle": "标题",
+  "pleaseEnterTitle": "请输入标题",
+  "offerDescription": "描述您的报价...",
+  "terms": "条款",
+  "offerTerms": "输入条款和条件...",
+  "proposedValue": "建议价值",
+  "timeline": "时间线",
+  "discount": "折扣",
+  "from": "来自",
+  "connectionRequestDetails": "连接请求",
+  "validUntil": "有效期至",
+  "respondedAt": "回复时间",
+  "responseMessage": "回复消息",
+  "businessId": "商家ID",
+  
+  "recommendedForYou": "为您推荐",
+  "trendingNow": "热门趋势",
+  "potentialPartners": "潜在合作伙伴",
+  "messages": "信息",
+  "matchesYourPreferences": "符合您的偏好",
+  "highlyRated": "评分很高",
+  "popular": "热门",
+  "nearYou": "在您附近",
+  "inYourArea": "在您的区域",
+  "featured": "精选",
+  "newBusiness": "新商家",
+  "hasOffers": "有优惠",
+  "complementaryServices": "互补服务",
+  "sameIndustry": "同行业",
+  "similarScale": "规模相似",
+  "partnerDetails": "合作伙伴详情",
+  "whyRecommended": "推荐原因",
+  "partnershipOpportunity": "合作机会",
+  "considerCollaboration": "这家企业可能是很好的合作伙伴",
+  "connect": "联系",
+  "similarTargetMarket": "目标市场相似",
+  "geographicProximity": "地理位置接近",
+  "successfulPastCollaborations": "过往合作成功",
+  "industryLeader": "行业领先",
+  "growthPotential": "增长潜力",
+  "youMightAlsoLike": "您可能还喜欢",
+  "basedOnYourHistory": "根据您的历史",
+  "similarBusinesses": "类似商家",
+  "retry": "重试",
+  "noRecommendations": "暂无推荐",
+  "userNotFound": "未找到此电子邮件的账户。",
+  "@userNotFound": {
+    "description": "找不到用户账户时的错误消息"
+  },
+  "wrongPassword": "密码不正确。",
+  "@wrongPassword": {
+    "description": "密码错误时的错误消息"
+  },
+  "userDisabled": "此账户已被禁用。",
+  "@userDisabled": {
+    "description": "用户账户被禁用时的错误消息"
+  },
+  "tooManyRequests": "失败尝试次数过多。请稍后再试。",
+  "@tooManyRequests": {
+    "description": "登录尝试过多时的错误消息"
+  },
+  "signInFailed": "登录失败。请重试。",
+  "@signInFailed": {
+    "description": "通用登录错误消息"
+  },
+  "phoneSignInNotSupported": "手机登录需要验证。请使用电子邮件。",
+  "@phoneSignInNotSupported": {
+    "description": "登录屏幕不支持手机登录时的消息"
+  },
+  "partnershipSuggestions": "可能的合作伙伴",
+  "recommendation": "推荐",
+  "metricDetailDescription": "{metric} 的详细视图和趋势。使用时间范围选择查看历史数据和关键摘要指标。",
+  "@metricDetailDescription": {
+    "description": "Metric detail screen description in Chinese",
+    "placeholders": { "metric": { "type": "String" } }
+  },
+  "timeframe7": "7天",
+  "timeframe30": "30天",
+  "timeframe90": "90天",
+  "lastPoints": "最近 {count} 个点",
+  "@lastPoints": {
+    "description": "Label showing how many points are displayed",
+    "placeholders": { "count": { "type": "int" } }
+  },
+  "updatedJustNow": "刚刚更新",
+  "minLabel": "最小",
+  "avgLabel": "平均",
+  "maxLabel": "最大",
+  "periodLabel": "周期",
+  "changeLabel": "变化",
+  "peakLabel": "峰值",
+  "lowestLabel": "最低",
+  "pendingRequests": "待处理",
+  "totalRequests": "总请求数",
+  "rating": "评分",
+  "quickActions": "快速操作",
+  "serviceRequests": "服务请求",
+  "lastMessage": "最后一条消息",
+  "@lastMessage": {
+    "description": "Label for the last message in a conversation"
+  },
+  "originalMessage": "原文",
+  "@originalMessage": {
+    "description": "Label for the original message before translation"
+  },
+  "hiddenMessages": "隐藏的消息",
+  "@hiddenMessages": {
+    "description": "Title for hidden messages section"
+  },
+  "unhideChat": "取消隐藏",
+  "@unhideChat": {
+    "description": "Button to unhide a chat"
+  },
+  "noMessagesYet": "还没有消息",
+  "@noMessagesYet": {
+    "description": "Message shown when there are no messages in a conversation"
+  },
+  "unread": "未读",
+  "@unread": {
+    "description": "Label for unread message count"
+  },
+  "viewProfile": "查看个人资料",
+  "@viewProfile": {
+    "description": "Menu option to view user profile"
+  },
+  "moreOptions": "更多选项",
+  "@moreOptions": {
+    "description": "Menu option for more chat options"
+  },
+  "camera": "相机",
+  "@camera": {
+    "description": "Camera option for image picker"
+  },
+  "gallery": "图库",
+  "@gallery": {
+    "description": "Gallery option for image picker"
+  },
+  "blockUser": "屏蔽用户",
+  "@blockUser": {
+    "description": "Option to block a user"
+  },
+  "deleteChat": "删除聊天",
+  "@deleteChat": {
+    "description": "Option to delete a chat"
+  },
+  "report": "举报",
+  "@report": {
+    "description": "Option to report a user or chat"
+  },
+  "imageAttachmentComingSoon": "图片附件功能即将推出",
+  "@imageAttachmentComingSoon": {
+    "description": "Message shown when image attachment is not yet implemented"
+  },
+  "blockUserComingSoon": "屏蔽用户功能即将推出",
+  "@blockUserComingSoon": {
+    "description": "Message shown when block user feature is not yet implemented"
+  },
+  "deleteChatComingSoon": "删除聊天功能即将推出",
+  "@deleteChatComingSoon": {
+    "description": "Message shown when delete chat feature is not yet implemented"
+  },
+  "reportComingSoon": "举报功能即将推出",
+  "@reportComingSoon": {
+    "description": "Message shown when report feature is not yet implemented"
+  },
+  "userProfileComingSoon": "用户个人资料视图即将推出",
+  "@userProfileComingSoon": {
+    "description": "Message shown when user profile view is not yet implemented"
+  },
+  "failedToSendMessage": "发送消息失败",
+  "@failedToSendMessage": {
+    "description": "Error message when message sending fails"
+  },
+  "attachFile": "附加文件",
+  "@attachFile": {
+    "description": "Menu option to attach a file"
+  },
+  "attachImage": "附加图片",
+  "@attachImage": {
+    "description": "Menu option to attach an image"
+  },
+  "attachDocument": "附加文档",
+  "@attachDocument": {
+    "description": "Menu option to attach a document"
+  },
+  "allChats": "所有聊天",
+  "@allChats": {
+    "description": "Filter option to show all chats"
+  },
+  "unreadOnly": "仅未读",
+  "@unreadOnly": {
+    "description": "Filter option to show only unread chats"
+  },
+  "markAsUnread": "标记为未读",
+  "@markAsUnread": {
+    "description": "Action to mark a chat as unread"
+  },
+  "hideChat": "隐藏聊天",
+  "@hideChat": {
+    "description": "Action to hide a chat"
+  },
+  "messageDelivered": "已送达",
+  "@messageDelivered": {
+    "description": "Indicator that message was delivered"
+  },
+  "messageRead": "已读",
+  "@messageRead": {
+    "description": "Indicator that message was read"
+  },
+  "messageSent": "已发送",
+  "@messageSent": {
+    "description": "Indicator that message was sent"
+  },
+  "reply": "回复",
+  "@reply": {
+    "description": "Action to reply to a message"
+  },
+  "forward": "转发",
+  "@forward": {
+    "description": "Action to forward a message"
+  },
+  "copy": "复制",
+  "@copy": {
+    "description": "Action to copy a message"
+  },
+  "deleteMessage": "删除",
+  "@deleteMessage": {
+    "description": "Action to delete a message"
+  },
+  "messageCopied": "消息已复制",
+  "@messageCopied": {
+    "description": "Notification that message was copied"
+  },
+  "areYouSure": "你确定吗?",
+  "selectDateRange": "选择日期范围",
+  "startDate": "开始日期",
+  "endDate": "结束日期",
+  "quickPresets": "快速预设",
+  "done": "完成",
+  "sundayShort": "周日",
+  "mondayShort": "周一",
+  "tuesdayShort": "周二",
+  "wednesdayShort": "周三",
+  "thursdayShort": "周四",
+  "fridayShort": "周五",
+  "saturdayShort": "周六",
+  "january": "一月",
+  "february": "二月",
+  "march": "三月",
+  "april": "四月",
+  "may": "五月",
+  "june": "六月",
+  "july": "七月",
+  "august": "八月",
+  "september": "九月",
+  "october": "十月",
+  "november": "十一月",
+  "december": "十二月",
+  "selectMonthYear": "选择月份和年份",
+  "selectMonth": "选择月份",
+  "selectYear": "选择年份",
+  "today": "今天",
+  "tomorrow": "明天",
+  "week": "周",
+  "weeks": "周",
+  "month": "月",
+  "months": "月",
+  "days": "天",
+  "morning": "上午",
+  "afternoon": "下午",
+  "evening": "傍晚",
+  "night": "夜晚",
+  "monday": "周一",
+  "tuesday": "周二",
+  "wednesday": "周三",
+  "thursday": "周四",
+  "friday": "周五",
+  "saturday": "周六",
+  "sunday": "周日",
+  "startTime": "开始时间",
+  "endTime": "结束时间",
+  "hour": "小时",
+  "minute": "分钟",
+  "confirm": "确认",
+  "ticketPrice": "票价",
+  "chooseCategoryDescription": "选择最能描述您业务的类别。",
+  "provideBusinessDetails": "提供您的业务详细信息。",
+  "uploadLogoDescription": "上传徽标使您的业务脱颖而出。",
+  "tellUsAboutCustomers": "告诉我们您的客户。",
+  "addContactInformation": "添加联系信息以便客户联系您。",
+  "completeBusinessProfile": "添加照片并设置营业时间以完成业务资料。",
+  "food": "食品",
+  "business": "企业",
+  "@business": {
+    "description": "Business tab label"
+  },
+  "bookings": "预订",
+  "confirmed": "已确认",
+  "details": "详细信息",
+  "applyToAllSelectedDays": "应用于所有选定的日期",
+  "prev": "上一步",
+  "select": "选择",
+  "timeframe24h": "24小时",
+  "@timeframe24h": { "description": "24 hour label" },
+  "timeframe7d": "7天",
+  "@timeframe7d": { "description": "7 day label" },
+  "timeframe30": "30天",
+  "@timeframe30": { "description": "30 day label" },
+  "timeframe30d": "30天",
+  "@timeframe30d": { "description": "30 day label (duplicate key for compatibility)" },
+  "timeframe90": "90天",
+  "@timeframe90": { "description": "90 day label" },
+  "timeframe90d": "90天",
+  "@timeframe90d": { "description": "90 day label (duplicate key for compatibility)" },
+  "calendar": "日历",
+  "@calendar": { "description": "Calendar barrier label" },
+  "custom": "自定义",
+  "@custom": { "description": "Custom label" },
+  "ok": "确定",
+  "@ok": { "description": "OK button text" },
+  "signInWithGoogle": "使用Google登录",
+  "@signInWithGoogle": { "description": "Button text for Google OAuth login" },
+  "continueWithGoogle": "使用Google继续",
+  "@continueWithGoogle": { "description": "Button text for Google OAuth signup" },
+  "or": "或",
+  "@or": { "description": "Divider text between login methods" }
+}

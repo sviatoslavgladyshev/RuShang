@@ -241,7 +241,7 @@ class _ChatScreenState extends State<ChatScreen> {
         
         // Store detected language if not already stored (only for received messages)
         if (shouldTranslate && _messageSourceLang[messageKey] == null && originalText.isNotEmpty && detectedSourceLang != null) {
-          _messageSourceLang[messageKey] = detectedSourceLang!;
+          _messageSourceLang[messageKey] = detectedSourceLang;
         }
         
         // For sent messages, always use original text (no translation)
@@ -1127,7 +1127,7 @@ class _ChatScreenState extends State<ChatScreen> {
                           
                           // Store detected language if not already stored (only for received messages)
                           if (shouldTranslate && _messageSourceLang[messageId] == null && originalText.isNotEmpty && detectedSourceLang != null) {
-                            _messageSourceLang[messageId] = detectedSourceLang!;
+                            _messageSourceLang[messageId] = detectedSourceLang;
                           }
                           
                           // For sent messages, always use original text (no translation)

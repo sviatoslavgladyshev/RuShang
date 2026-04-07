@@ -115,7 +115,7 @@ class _EntryPointState extends State<EntryPoint> {
     final unreadField = isBusiness ? 'unreadByBusiness' : 'unreadByUser';
     int total = 0;
     for (var chat in sampleChats) {
-      total += chat[unreadField] as int? ?? 0;
+      total += chat[unreadField] ?? 0;
     }
     return total;
   }

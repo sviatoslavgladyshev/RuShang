@@ -5,7 +5,7 @@
         "default": {
           "projectId": "orienta-cn",
           "appId": "1:91931949948:android:87aca010c1f2816fed82f9",
-          "fileOutput": "android/app/google-services.json"
+          "fileOutput": "apps/client_app/android/app/google-services.json"
         }
       },
       "ios": {
@@ -13,11 +13,11 @@
           "projectId": "orienta-cn",
           "appId": "1:91931949948:ios:dacb3dda1319066ced82f9",
           "uploadDebugSymbols": false,
-          "fileOutput": "ios/Runner/GoogleService-Info.plist"
+          "fileOutput": "apps/client_app/ios/Runner/GoogleService-Info.plist"
         }
       },
       "dart": {
-        "lib/firebase_options.dart": {
+        "packages/shared_flutter/lib/firebase_options.dart": {
           "projectId": "orienta-cn",
           "configurations": {
             "android": "1:91931949948:android:87aca010c1f2816fed82f9",
@@ -29,8 +29,8 @@
   },
   "functions": [
     {
-      "source": "functions",
-      "codebase": "default",
+      "source": "backends/client_backend",
+      "codebase": "client-backend",
       "disallowLegacyRuntimeConfig": true,
       "ignore": [
         "node_modules",
@@ -38,9 +38,18 @@
         "firebase-debug.log",
         "firebase-debug.*.log",
         "*.local"
-      ],
-      "predeploy": [
-        "npm --prefix \"$RESOURCE_DIR\" run lint"
+      ]
+    },
+    {
+      "source": "backends/business_backend",
+      "codebase": "business-backend",
+      "disallowLegacyRuntimeConfig": true,
+      "ignore": [
+        "node_modules",
+        ".git",
+        "firebase-debug.log",
+        "firebase-debug.*.log",
+        "*.local"
       ]
     }
   ],

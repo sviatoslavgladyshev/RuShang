@@ -47,7 +47,7 @@ class _ConversationsScreenState extends State<ConversationsScreen> {
     final List<ImageProvider> imagesToPreload = [];
     for (final chat in chats) {
       final Map<String, dynamic> chatData = chat is Map<String, dynamic>
-          ? chat as Map<String, dynamic>
+          ? chat
           : (chat is ChatModel
               ? {
                   'userImage': chat.userImage,

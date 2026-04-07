@@ -1,6 +1,4 @@
 import 'package:shop/services/backend/storage_provider.dart';
-import 'package:shop/services/backend/firebase_storage_provider.dart';
-import 'package:shop/services/backend/alibaba_oss_provider.dart';
 import 'package:shop/services/backend/backend_api_storage_provider.dart';
 import 'package:shop/services/region_service.dart';
 
@@ -18,15 +16,12 @@ class BackendProviderFactory {
       return _storageProvider!;
     }
 
-    // Create new provider based on region
+    // Firebase storage is removed. Always use the backend API provider.
     switch (provider) {
       case BackendProvider.alibabaCloud:
-        // Use backend API for uploads in Alibaba region (server-side OSS)
-        _storageProvider = BackendApiStorageProvider();
-        break;
       case BackendProvider.firebase:
       default:
-        _storageProvider = FirebaseStorageProvider();
+        _storageProvider = BackendApiStorageProvider();
         break;
     }
 

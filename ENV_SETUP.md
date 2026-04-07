@@ -34,8 +34,10 @@ This project uses environment variables to securely store API keys and sensitive
 
 The Flutter app loads environment variables from `.env` file on startup. Make sure:
 - `.env` file exists in the project root
-- `.env` is listed in `pubspec.yaml` assets section
-- Run `flutter pub get` after adding `flutter_dotenv` package
+- `.env` is listed in both app asset sections:
+  - `apps/client_app/pubspec.yaml`
+  - `apps/business_app/pubspec.yaml`
+- Run `flutter pub get` inside each app package after updating dependencies
 
 ## Firebase Functions
 
@@ -44,4 +46,3 @@ Firebase Functions use Firebase's built-in parameter and secret management:
 - **Secrets** (for sensitive data): `firebase functions:secrets:set`
 
 The email triggers already use this system, so you don't need to add email credentials to `.env` for functions.
-

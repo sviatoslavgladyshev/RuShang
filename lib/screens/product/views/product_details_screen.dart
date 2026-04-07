@@ -681,7 +681,6 @@ class _ActionButton extends StatelessWidget {
     required this.label,
     required this.onPressed,
     this.isPrimary = false,
-    this.isIconOnly = false,
   });
 
   final IconData icon;

@@ -424,7 +424,7 @@ class _BusinessSetupTutorialScreenState extends State<BusinessSetupTutorialScree
     );
   }
 
-  Widget _buildPopoverOption(BuildContext ctx, String value, String label, {bool isLast = false}) {
+  Widget _buildPopoverOption(BuildContext ctx, String value, String label) {
     final selected = _targetAudience == value;
     final TextStyle optionStyle = Theme.of(ctx).textTheme.bodyMedium?.copyWith(
           fontSize: 13,

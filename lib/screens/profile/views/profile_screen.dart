@@ -221,7 +221,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
       setState(() {
         _userData = userData;
         // For business accounts, use business logo if available, otherwise use profileImageUrl
-        if (isBusiness && businessLogoUrl != null && businessLogoUrl!.isNotEmpty) {
+        if (isBusiness && businessLogoUrl != null && businessLogoUrl.isNotEmpty) {
           _userData?['profileImageUrl'] = businessLogoUrl;
         }
         _isLoading = false;

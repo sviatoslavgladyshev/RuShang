@@ -194,7 +194,6 @@ class _BookingsScreenState extends State<BookingsScreen> {
       DateTime? dateToCheck;
       // Prefer scheduledDate, fallback to preferredDate, then createdAt
       dateToCheck = _parseDate(r.scheduledDate) ?? _parseDate(r.preferredDate) ?? r.createdAt;
-      if (dateToCheck == null) return false;
       return dateToCheck.year == _selectedDate!.year &&
           dateToCheck.month == _selectedDate!.month &&
           dateToCheck.day == _selectedDate!.day;
@@ -305,7 +304,7 @@ class _BookingsScreenState extends State<BookingsScreen> {
         });
         _filterRequests();
       } else if (result is DateTime) {
-        final picked = result as DateTime;
+        final picked = result;
         setState(() {
           _selectedDate = DateTime(picked.year, picked.month, picked.day);
         });
@@ -702,19 +701,19 @@ class _BookingsScreenState extends State<BookingsScreen> {
                                   ],
                                 ),
                               ],
-                              if (request.createdAt != null) ...[
-                                const SizedBox(height: 4),
-                                Text(
-                                  '${l10n.created}: ${dateFormat.format(request.createdAt!)}',
-                                  style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                                        color: Theme.of(context)
-                                            .textTheme
-                                            .bodySmall
-                                            ?.color
-                                            ?.withOpacity(0.6),
-                                      ),
-                                ),
-                              ],
+                              ...[
+                              const SizedBox(height: 4),
+                              Text(
+                                '${l10n.created}: ${dateFormat.format(request.createdAt!)}',
+                                style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                                      color: Theme.of(context)
+                                          .textTheme
+                                          .bodySmall
+                                          ?.color
+                                          ?.withOpacity(0.6),
+                                    ),
+                              ),
+                            ],
                             ],
                           ),
                         ),

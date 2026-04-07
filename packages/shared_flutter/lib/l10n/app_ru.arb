@@ -1,0 +1,1034 @@
+{
+  "@@locale": "ru",
+  "appTitle": "РуШан",
+  "@appTitle": {
+    "description": "The app title"
+  },
+  "home": "Главная",
+  "categories": "Категории",
+  "favorites": "Избранное",
+  "search": "Поиск",
+  "profile": "Профиль",
+  "popularPlaces": "Популярные места",
+  "recommendedPlaces": "Рекомендуемые места",
+  "bestPlaces": "Лучшие места",
+  "mostPopular": "Самые популярные",
+  "allCategories": "Все категории",
+  "entertainment": "Развлечения",
+  "restaurants": "Рестораны",
+  "services": "Услуги",
+  "legalServices": "Юридические услуги",
+  "businesses": "Бизнесы",
+  "shops": "Магазины",
+  "education": "Образование",
+  "health": "Здоровье",
+  "sports": "Спорт",
+  "beauty": "Красота",
+  "welcomeBack": "Добро пожаловать!",
+  "loginDescription": "Войдите, используя данные, которые вы указали при регистрации.",
+  "googleAuthDescription": "Продолжите с помощью своего аккаунта Google в RuShang.",
+  "chooseAccountTypeDescription": "Выберите тип аккаунта и продолжите через Google.",
+  "forgotPassword": "Забыли пароль?",
+  "signInWithGoogle": "Войти через Google",
+  "continueWithGoogle": "Продолжить через Google",
+  "googleSignInFailed": "Не удалось войти через Google. Попробуйте еще раз.",
+  "googleAuthNotConfigured": "Google Sign-In еще не настроен. Сначала завершите настройку Firebase.",
+  "passwordSignInRemoved": "Вход по паролю отключен. Используйте вход через Google.",
+  "login": "Войти",
+  "noAccount": "Нет аккаунта?",
+  "signUp": "Зарегистрироваться",
+  "emailAddress": "Email адрес",
+  "emailOrPhone": "Email или телефон",
+  "@emailOrPhone": {
+    "description": "Placeholder text for email or phone input field"
+  },
+  "password": "Пароль",
+  "findPlace": "Найти место...",
+  "account": "Аккаунт",
+  "myPlaces": "Мои места",
+  "addresses": "Адреса",
+  "settings": "Настройки",
+  "personalization": "Персонализация",
+  "notifications": "Уведомления",
+  "off": "Выкл",
+  "language": "Язык",
+  "location": "Местоположение",
+  "helpSupport": "Помощь и поддержка",
+  "getHelp": "Получить помощь",
+  "faq": "Часто задаваемые вопросы",
+  "logOut": "Выйти",
+  "skip": "Позже",
+  "wallet": "Кошелек",
+  "walletHistory": "История кошелька",
+  "returnText": "Возврат",
+  "@returnText": {
+    "description": "Return text for wallet"
+  },
+  "visit": "Посещение",
+  "letsGetStarted": "Давайте начнем!",
+  "signUpDescription": "Пожалуйста, введите ваши данные для создания аккаунта.",
+  "agreeWith": "Я согласен с",
+  "termsOfService": "Условиями использования",
+  "privacyPolicy": "политикой конфиденциальности",
+  "profileTermsOfService": "Условия использования",
+  "profilePrivacyPolicy": "Политика конфиденциальности",
+  "continueButton": "Продолжить",
+  "@continueButton": {
+    "description": "Continue button text"
+  },
+  "haveAccount": "У вас уже есть аккаунт?",
+  "fullName": "Полное имя",
+  "firstName": "Имя",
+  "businessName": "Название бизнеса",
+  "confirmPassword": "Подтвердите пароль",
+  "enterFullName": "Введите ваше полное имя",
+  "enterFirstName": "Введите ваше имя",
+  "enterBusinessName": "Введите название бизнеса",
+  "enterPassword": "Введите пароль",
+  "confirmPasswordHint": "Подтвердите пароль",
+  "agreeToTermsError": "Пожалуйста, согласитесь с условиями использования и политикой конфиденциальности",
+  "newItemsFreeShipping": "Новые места \nБесплатно",
+  "blackFriday": "Черная \nпятница",
+  "collection": "Коллекция",
+  "grabYoursNow": "Получите \nсейчас",
+  "summerSale": "ЛЕТНЯЯ \nРАСПРОДАЖА",
+  "specialOffer": "СПЕЦИАЛЬНОЕ ПРЕДЛОЖЕНИЕ",
+  "shopNow": "Смотреть сейчас",
+  "percentOff": "{percent}% скидка",
+  "@percentOff": {
+    "description": "Discount percentage text",
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "upToPercentOff": "ДО {percent}% СКИДКА",
+  "@upToPercentOff": {
+    "description": "Up to discount percentage",
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "requiredField": "Обязательное поле",
+  "minimumCharacters": "Минимум 8 символов",
+  "passwordRequirements": "Должен содержать буквы, цифры и спец. символы",
+  "passwordHelperText": "Буквы, цифры и спец. символы",
+  "invalidEmail": "Неверный email",
+  "accountType": "Тип аккаунта",
+  "individual": "Частное лицо",
+  "business": "Бизнес",
+  "selectAccountType": "Пожалуйста, выберите тип аккаунта",
+  "onboardingTitle0": "Найдите места для \nразвлечений и услуг",
+  "onboardingDescription0": "Здесь вы найдете богатое разнообразие мест: рестораны, развлечения, услуги и бизнесы для русской общины в Шанхае.",
+  "onboardingTitle1": "Сохраняйте любимые \nместа",
+  "onboardingDescription1": "Добавляйте любые места в избранное, чтобы не пропустить их в будущем.",
+  "onboardingTitle2": "Отзывы и рейтинги",
+  "onboardingDescription2": "Читайте отзывы и оценки других пользователей, чтобы выбрать лучшее место.",
+  "onboardingTitle3": "Карта и навигация",
+  "onboardingDescription3": "Легко находите места на карте и получайте информацию о том, как до них добраться.",
+  "onboardingTitle4": "Близлежащие места",
+  "onboardingDescription4": "Легко находите близлежащие места, просматривайте информацию о них и получайте контакты.",
+  "phoneNumber": "Номер телефона",
+  "enterPhoneNumber": "Введите номер телефона",
+  "invalidPhoneNumber": "Неверный номер телефона",
+  "loginWithEmail": "Войти по Email",
+  "loginWithPhone": "Войти по телефону",
+  "signUpWithEmail": "Регистрация по Email",
+  "signUpWithPhone": "Регистрация по телефону",
+  "authenticationMethod": "Способ аутентификации",
+  "verificationCode": "Код подтверждения",
+  "enterVerificationCode": "Введите код подтверждения",
+  "verificationCodeSent": "Код подтверждения отправлен",
+  "verificationCodeSentTo": "Мы отправили код подтверждения на",
+  "resendCode": "Отправить код повторно",
+  "resendCodeIn": "Отправить код повторно через {seconds}с",
+  "@resendCodeIn": {
+    "description": "Обратный отсчет для повторной отправки кода",
+    "placeholders": {
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
+  "verify": "Подтвердить",
+  "step": "Шаг",
+  "stepOf": "из",
+  "step1": "Основная информация",
+  "step2": "Подтверждение",
+  "step3": "Пароль и условия",
+  "next": "Далее",
+  "back": "Назад",
+  "invalidVerificationCode": "Неверный код подтверждения",
+  "codeExpired": "Код подтверждения истек",
+  "pleaseEnterCode": "Пожалуйста, введите код подтверждения",
+  "verificationCodeSentTitle": "Код подтверждения отправлен!",
+  "verificationCodeEmailMessage": "Пожалуйста, проверьте свою почту и введите 6-значный код ниже:",
+  "verificationCodePhoneMessage": "Введите 6-значный код ниже:",
+  "checkEmailForCode": "Пожалуйста, проверьте вашу электронную почту {email} для получения 6-значного кода подтверждения.",
+  "@checkEmailForCode": {
+    "description": "Сообщение о проверке электронной почты для кода подтверждения",
+    "placeholders": {
+      "email": {
+        "type": "String"
+      }
+    }
+  },
+  "checkSpamFolder": "Если вы не получили его, проверьте папку со спамом.",
+  "rememberMe": "Запомнить меня",
+  "passwordsMatch": "Пароли совпадают",
+  "passwordsDoNotMatch": "Пароли не совпадают",
+  "preferences": "Настройки",
+  "selectLanguage": "Выберите язык",
+  "cookiePreferences": "Настройки cookie",
+  "analytics": "Аналитика",
+  "analyticsDescription": "Файлы cookie аналитики помогают нам улучшать приложение, собирая и сообщая информацию о том, как вы его используете. Они собирают информацию таким образом, который не позволяет напрямую идентифицировать кого-либо.",
+  "personalization": "Персонализация",
+  "settingsDescription": "Файлы cookie персонализации собирают информацию о вашем использовании этого приложения, чтобы отображать контент и опыт, которые актуальны для вас.",
+  "marketing": "Маркетинг",
+  "marketingDescription": "Маркетинговые файлы cookie собирают информацию о вашем использовании этого и других приложений, чтобы включать рекламу и другой маркетинг, который более актуален для вас.",
+  "socialMediaCookies": "Файлы cookie социальных сетей",
+  "socialMediaCookiesDescription": "Эти файлы cookie устанавливаются рядом сервисов социальных сетей, которые мы добавили на сайт, чтобы вы могли делиться нашим контентом с друзьями и сетями.",
+  "myBusinesses": "Мои бизнесы",
+  "myBusiness": "Мой бизнес",
+  "businessAccount": "Бизнес аккаунт",
+  "visits": "Посещения",
+  "conversion": "Конверсия",
+  "visitors": "Посетители",
+  "time": "Время",
+  "noResultsFound": "Ничего не найдено",
+  "newPlaces": "Новые \nместа",
+  "recommended": "РЕКОМЕНДУЕМ",
+  "russianCommunity": "Русское \nсообщество",
+  "shanghai": "Шанхай",
+  "community": "СООБЩЕСТВО",
+  "category": "Категория",
+  "selectCategory": "Выбрать категорию",
+  "@selectCategory": {
+    "description": "Заголовок диалога выбора категории"
+  },
+  "select": "Выбрать",
+  "@select": {
+    "description": "Generic select label"
+  },
+  "allCategories": "Все категории",
+  "allLocations": "Все местоположения",
+  "sortBy": "Сортировка",
+  "noSort": "Без сортировки",
+  "sortByRating": "По рейтингу",
+  "sortByReviews": "По количеству отзывов",
+  "sortByName": "По названию",
+  "applyFilters": "Применить фильтры",
+  "filters": "Фильтры",
+  "myPublishedBusinesses": "Мои опубликованные бизнесы",
+  "businessPublishedSuccessfully": "Бизнес успешно опубликован!",
+  "publishBusiness": "Опубликовать бизнес",
+  "businessInformation": "Информация о бизнесе",
+  "businessNameLabel": "Название бизнеса",
+  "enterBusinessNameHint": "Введите название вашего бизнеса",
+  "pleaseEnterBusinessName": "Пожалуйста, введите название бизнеса",
+  "pleaseSelectCategory": "Пожалуйста, выберите категорию",
+  "pleaseSelectTargetAudience": "Пожалуйста, выберите вашу целевую аудиторию",
+  "descriptionLabel": "Описание",
+  "describeBusinessHint": "Опишите ваш бизнес или услуги",
+  "pleaseEnterDescription": "Пожалуйста, введите описание",
+  "contactInformation": "Контактная информация",
+  "addressLabel": "Адрес",
+  "enterAddressHint": "Введите адрес вашего бизнеса",
+  "pleaseEnterAddress": "Пожалуйста, введите адрес",
+  "phoneLabel": "Телефон",
+  "pleaseEnterPhone": "Пожалуйста, введите телефон",
+  "websiteLabel": "Веб-сайт",
+  "stepBusinessDetailsDescription": "Расскажите о вашем бизнесе и кого вы обслуживаете",
+  "stepLogoDescription": "Добавьте визуальную идентичность с вашим логотипом и фотографиями",
+  "stepContactDescription": "Поделитесь тем, как клиенты могут связаться с вами",
+  "stepAvailabilityDescription": "Установите часы работы и доступность вашего бизнеса",
+  "hintBusinessName": "Введите название вашего бизнеса",
+  "hintBusinessDescription": "Опишите ваш бизнес",
+  "hintTargetAudience": "Выберите вашу целевую аудиторию",
+  "hintWebsite": "https://пример.com",
+  "hintTelegram": "@имяпользователя или https://t.me/имяпользователя",
+  "hintWeChat": "ID WeChat или номер телефона",  "hintWhatsApp": "+1234567890",
+  "hintInstagram": "@имя_пользователя или URL профиля",  "imageLabel": "Изображение",
+  "imageUrlLabel": "URL изображения (необязательно)",
+  "publishProductService": "Опубликовать товар/услугу",
+  "@publishProductService": {
+    "description": "Заголовок экрана публикации товара или услуги"
+  },
+  
+  "@publish": {
+    "description": "Текст кнопки публикации"
+  },
+  "productServiceInformation": "Информация о товаре/услуге",
+  "@productServiceInformation": {
+    "description": "Заголовок раздела информации о товаре/услуге"
+  },
+  "productServiceName": "Название товара/услуги *",
+  "@productServiceName": {
+    "description": "Метка поля названия товара/услуги"
+  },
+  "pleaseEnterProductServiceName": "Пожалуйста, введите название товара/услуги",
+  "@pleaseEnterProductServiceName": {
+    "description": "Сообщение валидации для названия товара/услуги"
+  },
+  "enterProductServiceNameHint": "Введите название товара или услуги",
+  "@enterProductServiceNameHint": {
+    "description": "Подсказка для поля названия товара/услуги"
+  },
+  
+  "businessName": "Название бизнеса *",
+  "@businessName": {
+    "description": "Метка поля названия бизнеса при регистрации"
+  },
+  "pleaseEnterBusinessNameSignup": "Пожалуйста, введите название бизнеса",
+  "@pleaseEnterBusinessNameSignup": {
+    "description": "Сообщение валидации для названия бизнеса при регистрации"
+  },
+  "enterBusinessNameHintSignup": "Введите название вашего бизнеса",
+  "@enterBusinessNameHintSignup": {
+    "description": "Подсказка для поля названия бизнеса при регистрации"
+  },
+  "completeRegistration": "Завершить регистрацию",
+  "@completeRegistration": {
+    "description": "Текст кнопки для завершения регистрации бизнеса"
+  },
+  "completeBusinessSetupToGetStarted": "Завершите настройку бизнеса, чтобы начать работу",
+  "@completeBusinessSetupToGetStarted": {
+    "description": "Сообщение, отображаемое на экране обучения настройке бизнеса"
+  },
+  "completeLater": "Позже",
+  "@completeLater": {
+    "description": "Текст кнопки для пропуска настройки бизнеса на данный момент"
+  },
+  "completeBusinessSetup": "Настроить бизнес",
+  "@completeBusinessSetup": {
+    "description": "Текст кнопки для завершения настройки бизнеса из профиля"
+  },
+  "businessSetupDescription": "Заполните профиль вашего бизнеса, чтобы начать привлекать клиентов и развивать свой бизнес.",
+  "@businessSetupDescription": {
+    "description": "Описание формы настройки бизнеса"
+  },
+  "targetAudience": "Целевая аудитория",
+  "@targetAudience": {
+    "description": "Метка для выбора целевой аудитории (B2C, B2B, Оба)"
+  },
+  "b2c": "Бизнес для потребителя (B2C)",
+  "@b2c": {
+    "description": "Опция Бизнес для потребителя"
+  },
+  "b2b": "Бизнес для бизнеса (B2B)",
+  "@b2b": {
+    "description": "Опция Бизнес для бизнеса"
+  },
+  "both": "Оба варианта (B2C и B2B)",
+  "@both": {
+    "description": "Вариант И B2C и B2B"
+  },
+  "telegram": "Telegram",
+  "@telegram": {
+    "description": "Метка поля имени пользователя Telegram"
+  },
+  "wechat": "WeChat",
+  "@wechat": {
+    "description": "Метка поля WeChat"
+  },
+  "companyPhotos": "Фото компании",
+  "@companyPhotos": {
+    "description": "Метка поля фото компании"
+  },
+  "addCompanyPhoto": "Добавить фото компании",
+  "@addCompanyPhoto": {
+    "description": "Метка кнопки добавления фото компании"
+  },
+  "availability": "Время работы",
+  "@availability": {
+    "description": "Метка поля времени работы"
+  },
+  "step": "Шаг",
+  "@step": {
+    "description": "Текст индикатора шага"
+  },
+  "stepOf": "из",
+  "@stepOf": {
+    "description": "Разделитель индикатора шага"
+  },
+  "next": "Далее",
+  "@next": {
+    "description": "Текст кнопки Далее"
+  },
+  "previous": "Назад",
+  "@previous": {
+    "description": "Текст кнопки Назад"
+  },
+  "publish": "Опубликовать",
+  "noRecommendations": "Рекомендации недоступны",
+  "@noRecommendations": {
+    "description": "Сообщение, отображаемое когда нет рекомендаций"
+  },
+  "favoritesEmpty": "Избранное пусто",
+  "addToFavorites": "Добавьте места в избранное",
+  "noPublishedBusinesses": "У вас пока нет опубликованных бизнесов",
+  "recommendedForYou": "Рекомендуем \nСпециально для вас",
+  "noRatings": "Нет оценок",
+  "editProfile": "Редактировать профиль",
+  "name": "Имя",
+  "enterYourName": "Введите ваше имя",
+  "enterYourEmail": "Введите ваш email",
+  "save": "Сохранить",
+  "nameRequired": "Имя обязательно",
+  "failedToSave": "Не удалось сохранить",
+  "reset": "Сбросить",
+  "noResults": "Нет результатов",
+  "passwordRecovery": "Восстановление пароля",
+  "enterEmailForRecovery": "Введите ваш email для восстановления пароля",
+  "passwordResetEmailSent": "Ссылка для сброса пароля была отправлена на ваш email.",
+  "send": "Отправить",
+  "placeDetails": "Детали места",
+  "locationInformation": "Информация о местоположении",
+  "wallet": "Кошелек",
+  "notificationsEnabled": "Уведомления включены",
+  "emailNotifications": "Email уведомления",
+  "enable": "Включить",
+  "reviews": "Отзывы",
+  "information": "Информация",
+  "order": "Заказ",
+  "getFullCode": "Получить полный код",
+  "settings": "Настройки",
+  "continueShopping": "Продолжить покупки",
+  "checkout": "Оформить заказ",
+  "chargeBalance": "+ Пополнить баланс",
+  "all": "Все",
+  "searchCountries": "Поиск стран...",
+  "cvv": "CVV",
+  "pleaseEnterValidPhone": "Пожалуйста, введите действительный номер телефона",
+  "pleaseEnterValidEmail": "Пожалуйста, введите действительный email адрес",
+  "phoneNumberMissing": "Номер телефона отсутствует. Пожалуйста, вернитесь назад и введите номер телефона снова.",
+  "enableNotifications": "Включить уведомления",
+  "noReviews": "Нет отзывов",
+  "reviewsWillAppearHere": "Отзывы появятся здесь",
+  "placeInformation": "Информация о месте",
+  "noSavedPlaces": "Нет сохраненных мест",
+  "savedPlacesWillAppearHere": "Ваши сохраненные места появятся здесь",
+  "shippingInformation": "Информация о доставке",
+  "placedOn": "Размещено {date}",
+  "@placedOn": {
+    "description": "Дата размещения заказа",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "addedToCart": "Добавлено в корзину",
+  "clickCheckoutToComplete": "Нажмите кнопку оформления заказа, чтобы завершить процесс покупки.",
+  "turnOnLocationServices": "Включите службы геолокации в настройках устройства, чтобы искать магазины по текущему местоположению. Вы все еще можете искать по стране/региону, городу или почтовому индексу.",
+  "locationServicesTurnedOff": "Ваши службы геолокации отключены.",
+  "storePickupAvailability": "Доступность самовывоза",
+  "yourCurrentBalance": "Ваш текущий баланс",
+  "emptyWalletHistory": "Пустая история кошелька",
+  "emptyWalletDescription": "История транзакций вашего кошелька появится здесь после первой транзакции.",
+  "ordered": "Заказано",
+  "processing": "Обработка",
+  "packed": "Упаковано",
+  "shipped": "Отправлено",
+  "delivered": "Доставлено",
+  "canceled": "Отменено",
+  "basedOnReviews": "На основе {count} отзывов",
+  "@basedOnReviews": {
+    "description": "Текст количества отзывов",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "starRating": "{count} звезд",
+  "@starRating": {
+    "description": "Текст рейтинга звезд",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "failedToSendVerificationCode": "Не удалось отправить код подтверждения",
+  "invalidPhoneNumberFormat": "Неверный формат номера телефона. Пожалуйста, проверьте ваш номер.",
+  "tooManyVerificationAttempts": "Слишком много попыток подтверждения",
+  "tooManyAttemptsMessage": "Слишком много попыток подтверждения. Пожалуйста, подождите 1-2 часа перед повторной попыткой или попробуйте с другого устройства или сети.",
+  "smsQuotaExceeded": "Превышена квота SMS",
+  "smsQuotaExceededMessage": "Превышена квота отправки SMS. Пожалуйста, свяжитесь со службой поддержки или попробуйте позже.",
+  "phoneNumberRequired": "Номер телефона обязателен",
+  "invalidVerificationCode": "Неверный код подтверждения",
+  "verificationCodeSentToPhone": "Код подтверждения отправлен!",
+  "verificationCodeSentToEmail": "Код подтверждения отправлен на ваш email!",
+  "codeSentToPhoneMessage": "Код отправлен на: {phoneNumber}\n\nПожалуйста, проверьте ваши SMS сообщения. Код должен прийти в течение нескольких секунд.",
+  "@codeSentToPhoneMessage": {
+    "description": "Сообщение, показываемое при отправке кода подтверждения на телефон",
+    "placeholders": {
+      "phoneNumber": {
+        "type": "String"
+      }
+    }
+  },
+  "errorOccurred": "Произошла ошибка. Пожалуйста, попробуйте снова.",
+  "failedToSaveUserData": "Не удалось сохранить вашу информацию. Пожалуйста, попробуйте позже.",
+  "unexpectedError": "Произошла непредвиденная ошибка. Пожалуйста, попробуйте снова или свяжитесь со службой поддержки, если проблема сохраняется.",
+  "translate": "Перевести",
+  "translating": "Перевод...",
+  "createPost": "Создать публикацию",
+  "whatWouldYouLikeToPost": "Что вы хотите опубликовать?",
+  "chooseContentType": "Выберите тип контента, который хотите опубликовать",
+  "postTypeEvent": "Событие",
+  "postTypeEventSubtitle": "Мастерская, встреча, распродажа",
+  "postTypeService": "Услуга",
+  "postTypeServiceSubtitle": "Консультация, ремонт и т.д.",
+  "postTypeProduct": "Товар",
+  "postTypeProductSubtitle": "Продажа товаров и предметов",
+  "postTypeRequest": "Запрос",
+  "postTypeRequestSubtitle": "Запросите материалы/помощь",
+  "pleaseSelectTypeFirst": "Пожалуйста, сначала выберите тип",
+
+  "requestFromBusiness": "Запрос от (бизнеса) *",
+  "whatDoYouNeed": "Что вам нужно? *",
+  "whatDoYouNeedHint": "Напр., Ищу канцелярские товары",
+  "preferredDateRange": "Предпочитаемый диапазон дат",
+  "preferredTime": "Предпочитаемое время",
+
+  "image_chooseFromGallery": "Выбрать из галереи",
+  "image_uploadFromFile": "Загрузить файл",
+  "image_takePhoto": "Сделать фото",
+  "image_removeImage": "Удалить изображение",
+  "image_changeImage": "Изменить изображение",
+  "image_uploadImage": "Загрузить изображение",
+  "image_tapToReplaceOrPreview": "Нажмите, чтобы заменить или просмотреть",
+  "image_chooseFromGalleryOrCamera": "Выберите из галереи или камеры",
+  "image_tapToUpload": "Нажмите для загрузки",
+  "image_uploading": "Загрузка...",
+  "upload": "Загрузить",
+  "remove": "Удалить",
+  "translationFailed": "Ошибка перевода",
+  "originalText": "Оригинальный текст",
+  "translatedText": "Переведенный текст",
+  "showOriginal": "Показать оригинал",
+  "verificationCodeExpired": "Код подтверждения истек. Пожалуйста, запросите новый.",
+  "verificationError": "Ошибка подтверждения. Пожалуйста, попробуйте снова.",
+  "emailNotVerifiedYet": "Email еще не подтвержден",
+  "emailVerificationInstructions": "Пожалуйста, нажмите на ссылку подтверждения в письме, отправленном на {email}, затем нажмите \"Проверить снова\".",
+  "@emailVerificationInstructions": {
+    "description": "Инструкции по подтверждению email",
+    "placeholders": {
+      "email": {
+        "type": "String"
+      }
+    }
+  },
+  "failedToPickImage": "Не удалось выбрать изображение. Пожалуйста, попробуйте снова.",
+  "businessLogo": "Логотип бизнеса",
+  "invalidImageFormat": "Пожалуйста, выберите файл JPG или PNG.",
+  "imageFormatHint": "JPG, PNG до 10 МБ",
+  "buyNow": "Купить сейчас",
+  "unitPrice": "Цена за единицу",
+  "totalPrice": "Общая цена",
+  "addToCart": "Добавить в корзину",
+  "productDetails": "Детали услуги",
+  "returns": "Возвраты",
+  "youMayAlsoLike": "Вам также может понравиться",
+  "productInfo": "Информация об услуге",
+  "reviewsCount": "({count} отзывов)",
+  "@reviewsCount": {
+    "description": "Количество отзывов в скобках",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "size": "Размер",
+  "bust": "Обхват груди",
+  "waist": "Талия",
+  "hips": "Бедра",
+  "sizeGuide": "Таблица размеров",
+  "storePickupAvailability": "Доступность самовывоза",
+  "selectSizeToCheck": "Выберите размер, чтобы проверить наличие в магазинах и варианты самовывоза.",
+  "checkStores": "Проверить магазины",
+  "showOriginal": "Показать оригинал",
+  "showTranslated": "Показать перевод",
+  "availableInStock": "В наличии",
+  "currentlyUnavailable": "Временно недоступно",
+  "selectSize": "Выберите размер",
+  "quantity": "Количество",
+  "selectColor": "Выберите цвет",
+  "returnPolicy": "Бесплатный предоплаченный возврат и обмен для заказов, отправленных в США. Получите возврат средств быстрее с помощью простого онлайн-возврата и распечатайте БЕСПЛАТНУЮ предоплаченную этикетку возврата SmartLabel@ онлайн! Верните или обменяйте любой неиспользованный или дефектный товар по почте или в одном из наших магазинов в США или Канаде. Товары, изготовленные на заказ, не могут быть отменены, обменены или возвращены.",
+  "autoLocate": "Автоматическое определение",
+  "currentLocation": "Текущее местоположение",
+  "searchLocations": "Поиск местоположений...",
+  "selectLocation": "Выбрать местоположение",
+  "appName": "Ориента",
+  "@appName": {
+    "description": "Название приложения, отображаемое рядом с логотипом"
+  },
+  "myOffers": "Мои предложения",
+  "createOffer": "Создать предложение",
+  "editOffer": "Редактировать предложение",
+  "newOffer": "Новое предложение",
+  "offerDetails": "Детали предложения",
+  "offerTitle": "Название предложения",
+  "enterOfferTitle": "Введите название предложения",
+  "pleaseEnterOfferTitle": "Пожалуйста, введите название предложения",
+  "enterOfferDescription": "Опишите ваше предложение",
+  "pricing": "Цены",
+  "discountPercent": "Скидка %",
+  "promoCode": "Промокод",
+  "originalPrice": "Оригинальная цена",
+  "offerPrice": "Цена по акции",
+  "validity": "Срок действия",
+  "expirationDate": "Дата окончания",
+  "selectDate": "Выберите дату",
+  "dateLabel": "Дата",
+  "termsAndConditions": "Условия и правила",
+  "enterTerms": "Введите условия и правила",
+  "publishOffer": "Опубликовать предложение",
+  "updateOffer": "Обновить предложение",
+  "offerCreated": "Предложение успешно создано!",
+  "offerUpdated": "Предложение успешно обновлено!",
+  "offerDeleted": "Предложение успешно удалено!",
+  "deleteOffer": "Удалить предложение",
+  "deleteOfferConfirmation": "Вы уверены, что хотите удалить это предложение?",
+  "active": "Активные",
+  "expired": "Истёкшие",
+  "noActiveOffers": "Нет активных предложений",
+  "noExpiredOffers": "Нет истекших предложений",
+  "createFirstOffer": "Создайте первое предложение, чтобы привлечь клиентов!",
+  "connectionRequestsTitle": "Запросы на подключение",
+  "activeOffersTitle": "Активные предложения",
+  "expiredOffersTitle": "Истекшие предложения",
+  "views": "просмотров",
+  "clicks": "кликов",
+  "daysLeft": "дней осталось",
+  "pause": "Приостановить",
+  "activate": "Активировать",
+  "messages": "Сообщения",
+  "noMessages": "Пока нет сообщений",
+  "noMessagesBusinessDescription": "Когда клиенты свяжутся с вами, их сообщения появятся здесь.",
+  "noMessagesUserDescription": "Начните разговор с бизнесом, чтобы увидеть сообщения здесь.",
+  "pleaseLogin": "Пожалуйста, войдите, чтобы просмотреть сообщения",
+  "newMessage": "Новое сообщение",
+  "sendingMessageTo": "Отправка сообщения",
+  "yourMessage": "Ваше сообщение",
+  "writeYourMessage": "Напишите ваше сообщение здесь...",
+  "sendMessage": "Отправить сообщение",
+  "typeMessage": "Введите сообщение...",
+  "startConversation": "Начните разговор",
+  "imageUrl": "URL изображения",
+  "noReviews": "Пока нет отзывов",
+  "reviewsWillAppearHere": "Отзывы появятся здесь, когда клиенты оставят их.",
+  "offers": "Акции",
+  "description": "Описание",
+  "cancel": "Отмена",
+  "delete": "Удалить",
+  "edit": "Редактировать",
+  "bookAppointment": "Забронировать встречу",
+  "selectDate": "Выбрать дату",
+  "selectTime": "Выбрать время",
+  "pleaseSelectDate": "Пожалуйста, выберите дату",
+  "pleaseSelectTime": "Пожалуйста, выберите время",
+  "pleaseSelectBusiness": "Пожалуйста, выберите бизнес",
+  "publishType": "Тип публикации",
+  "selectType": "Выберите тип",
+  "@selectType": {
+    "description": "Метка для выпадающего списка выбора типа"
+  },
+  "businessServiceProposal": "Услуга",
+  "request": "Запрос",
+  "serviceRequestInformation": "Информация о запросе на услугу",
+  "loadingBusinesses": "Загрузка бизнесов...",
+  "selectBusiness": "Выбрать бизнес",
+  "selectBusinessHint": "Выберите бизнес",
+  "serviceName": "Название услуги",
+  "enterServiceName": "Введите название услуги",
+  "pleaseEnterServiceName": "Пожалуйста, введите название услуги",
+  "preferredDate": "Предпочтительная дата",
+  "preferredTime": "Предпочтительное время",
+  "enterBookingDescription": "Введите описание бронирования или особые пожелания...",
+  "submitBooking": "Отправить запрос",
+  "bookingRequestSent": "Запрос на бронирование успешно отправлен!",
+  "myRecentBookings": "Мои недавние бронирования",
+  "viewAll": "Посмотреть все",
+  "pending": "В ожидании",
+  "accepted": "Принято",
+  "inProgress": "В процессе",
+  "completed": "Завершено",
+  "rejected": "Отклонено",
+  "cancelled": "Отменено",
+  "myBookings": "Бронь",
+  "noBookings": "Пока нет бронирований",
+  "created": "Создано",
+  "bookingDetails": "Детали бронирования",
+  "status": "Статус",
+  "serviceDetails": "Детали услуги",
+  "service": "Услуга",
+  "scheduledDate": "Запланированная дата",
+  "scheduledTime": "Запланированное время",
+  "estimatedPrice": "Предварительная цена",
+  "finalPrice": "Итоговая цена",
+  "businessNotes": "Заметки бизнеса",
+  "customer": "Клиент",
+  "general": "Общие",
+  "accountInformation": "Информация об аккаунте",
+  
+  "b2bOffers": "B2B Предложения",
+  "incoming": "Входящие",
+  "outgoing": "Исходящие",
+  "noIncomingOffers": "Нет входящих предложений",
+  "noOutgoingOffers": "Нет исходящих предложений",
+  "sendOffer": "Отправить предложение",
+  "bookService": "Забронировать услугу",
+  "noBusinessSelected": "Бизнес не выбран",
+  "offerAccepted": "Предложение принято",
+  "offerRejected": "Предложение отклонено",
+  "offerCancelled": "Предложение отменено",
+  "offerSentSuccessfully": "Предложение успешно отправлено",
+  "reject": "Отклонить",
+  "accept": "Принять",
+  "partnership": "Партнёрство",
+  "collaboration": "Сотрудничество",
+  "wholesale": "Оптовая продажа",
+  "referral": "Реферал",
+  "other": "Другое",
+  "sendingTo": "Отправка для",
+  "offerType": "Тип предложения",
+  "title": "Название",
+  "offerTitle": "Название",
+  "pleaseEnterTitle": "Пожалуйста, введите название",
+  "offerDescription": "Опишите ваше предложение...",
+  "terms": "Условия",
+  "offerTerms": "Введите условия...",
+  "proposedValue": "Предлагаемая сумма",
+  "timeline": "Временная шкала",
+  "discount": "Скидка",
+  "from": "От",
+  "connectionRequestDetails": "Запрос на подключение",
+  "validUntil": "Действительно до",
+  "respondedAt": "Ответ получен",
+  "responseMessage": "Сообщение ответа",
+  "businessId": "ID бизнеса",
+  
+  "recommendedForYou": "Рекомендовано для вас",
+  "trendingNow": "В тренде",
+  "potentialPartners": "Потенциальные партнёры",
+  "messages": "Сообщения",
+  "matchesYourPreferences": "Соответствует вашим предпочтениям",
+  "highlyRated": "Высокий рейтинг",
+  "popular": "Популярный",
+  "nearYou": "Рядом с вами",
+  "inYourArea": "В вашем районе",
+  "featured": "Рекомендуемый",
+  "newBusiness": "Новый",
+  "hasOffers": "Есть акции",
+  "complementaryServices": "Дополнительные услуги",
+  "sameIndustry": "Та же отрасль",
+  "similarScale": "Похожий масштаб",
+  "partnerDetails": "Детали партнера",
+  "whyRecommended": "Почему рекомендуется",
+  "partnershipOpportunity": "Возможность партнерства",
+  "considerCollaboration": "Эта компания может быть отличным партнером для сотрудничества",
+  "connect": "Связаться",
+  "similarTargetMarket": "Похожий целевой рынок",
+  "geographicProximity": "Географическая близость",
+  "successfulPastCollaborations": "Успешные прошлые сотрудничества",
+  "industryLeader": "Лидер отрасли",
+  "growthPotential": "Потенциал роста",
+  "youMightAlsoLike": "Вам также может понравиться",
+  "basedOnYourHistory": "На основе вашей истории",
+  "similarBusinesses": "Похожие компании",
+  "retry": "Повторить",
+  "noRecommendations": "Рекомендации недоступны",
+  "pendingRequests": "В ожидании",
+  "activeOffers": "Предложения",
+  "totalRequests": "Запросы",
+  "rating": "Рейтинг",
+  "quickActions": "Быстрые действия",
+  "serviceRequests": "Запросы на услуги",
+  "userNotFound": "Аккаунт с этим email не найден.",
+  "statistics": "Метрики",
+  "partnershipSuggestions": "Возможные партнеры",
+  "recommendation": "Рекомендации",
+  "metricDetailDescription": "Подробный обзор и тенденции для {metric}. Используйте выбор периода для просмотра исторических данных и ключевых метрик ниже.",
+  "@metricDetailDescription": {
+    "description": "Описание для экрана подробной метрики",
+    "placeholders": { "metric": { "type": "String" } }
+  },
+  "timeframe7": "7д",
+  "timeframe30": "30д",
+  "timeframe90": "90д",
+  "lastPoints": "Последние {count} точек",
+  "@lastPoints": {
+    "description": "Подпись, показывающая количество точек",
+    "placeholders": { "count": { "type": "int" } }
+  },
+  "updatedJustNow": "Обновлено только что",
+  "minLabel": "Мин",
+  "avgLabel": "Среднее",
+  "maxLabel": "Макс",
+  "periodLabel": "Период",
+  "changeLabel": "Изменение",
+  "peakLabel": "Пик",
+  "lowestLabel": "Минимум",
+  "@userNotFound": {
+    "description": "Сообщение об ошибке, когда аккаунт пользователя не найден"
+  },
+  "wrongPassword": "Неверный пароль.",
+  "@wrongPassword": {
+    "description": "Сообщение об ошибке, когда пароль неверен"
+  },
+  "userDisabled": "Этот аккаунт был отключен.",
+  "@userDisabled": {
+    "description": "Сообщение об ошибке, когда аккаунт пользователя отключен"
+  },
+  "tooManyRequests": "Слишком много неудачных попыток. Пожалуйста, попробуйте позже.",
+  "@tooManyRequests": {
+    "description": "Сообщение об ошибке при слишком большом количестве попыток входа"
+  },
+  "signInFailed": "Вход не выполнен. Пожалуйста, попробуйте снова.",
+  "@signInFailed": {
+    "description": "Общее сообщение об ошибке входа"
+  },
+  "phoneSignInNotSupported": "Вход по телефону требует проверки. Пожалуйста, используйте email.",
+  "@phoneSignInNotSupported": {
+    "description": "Сообщение, когда вход по телефону не поддерживается на экране входа"
+  },
+  "lastMessage": "Последнее сообщение",
+  "@lastMessage": {
+    "description": "Label for the last message in a conversation"
+  },
+  "originalMessage": "Оригинал",
+  "@originalMessage": {
+    "description": "Label for the original message before translation"
+  },
+  "hiddenMessages": "Скрытые сообщения",
+  "@hiddenMessages": {
+    "description": "Title for hidden messages section"
+  },
+  "unhideChat": "Показать",
+  "@unhideChat": {
+    "description": "Button to unhide a chat"
+  },
+  "noMessagesYet": "Пока нет сообщений",
+  "@noMessagesYet": {
+    "description": "Message shown when there are no messages in a conversation"
+  },
+  "unread": "непрочитанных",
+  "@unread": {
+    "description": "Label for unread message count"
+  },
+  "viewProfile": "Просмотр профиля",
+  "@viewProfile": {
+    "description": "Menu option to view user profile"
+  },
+  "moreOptions": "Больше опций",
+  "@moreOptions": {
+    "description": "Menu option for more chat options"
+  },
+  "camera": "Камера",
+  "@camera": {
+    "description": "Camera option for image picker"
+  },
+  "gallery": "Галерея",
+  "@gallery": {
+    "description": "Gallery option for image picker"
+  },
+  "blockUser": "Заблокировать пользователя",
+  "@blockUser": {
+    "description": "Option to block a user"
+  },
+  "deleteChat": "Удалить чат",
+  "@deleteChat": {
+    "description": "Option to delete a chat"
+  },
+  "report": "Пожаловаться",
+  "@report": {
+    "description": "Option to report a user or chat"
+  },
+  "imageAttachmentComingSoon": "Функция прикрепления изображений скоро появится",
+  "@imageAttachmentComingSoon": {
+    "description": "Message shown when image attachment is not yet implemented"
+  },
+  "blockUserComingSoon": "Функция блокировки пользователя скоро появится",
+  "@blockUserComingSoon": {
+    "description": "Message shown when block user feature is not yet implemented"
+  },
+  "deleteChatComingSoon": "Функция удаления чата скоро появится",
+  "@deleteChatComingSoon": {
+    "description": "Message shown when delete chat feature is not yet implemented"
+  },
+  "reportComingSoon": "Функция жалобы скоро появится",
+  "@reportComingSoon": {
+    "description": "Message shown when report feature is not yet implemented"
+  },
+  "userProfileComingSoon": "Просмотр профиля пользователя скоро появится",
+  "@userProfileComingSoon": {
+    "description": "Message shown when user profile view is not yet implemented"
+  },
+  "failedToSendMessage": "Не удалось отправить сообщение",
+  "@failedToSendMessage": {
+    "description": "Error message when message sending fails"
+  },
+  "attachFile": "Прикрепить файл",
+  "@attachFile": {
+    "description": "Menu option to attach a file"
+  },
+  "attachImage": "Прикрепить изображение",
+  "@attachImage": {
+    "description": "Menu option to attach an image"
+  },
+  "attachDocument": "Прикрепить документ",
+  "@attachDocument": {
+    "description": "Menu option to attach a document"
+  },
+  "allChats": "Все чаты",
+  "@allChats": {
+    "description": "Filter option to show all chats"
+  },
+  "unreadOnly": "Только непрочитанные",
+  "@unreadOnly": {
+    "description": "Filter option to show only unread chats"
+  },
+  "markAsUnread": "Пометить как непрочитанное",
+  "@markAsUnread": {
+    "description": "Action to mark a chat as unread"
+  },
+  "hideChat": "Скрыть чат",
+  "@hideChat": {
+    "description": "Action to hide a chat"
+  },
+  "messageDelivered": "Доставлено",
+  "@messageDelivered": {
+    "description": "Indicator that message was delivered"
+  },
+  "messageRead": "Прочитано",
+  "@messageRead": {
+    "description": "Indicator that message was read"
+  },
+  "messageSent": "Отправлено",
+  "@messageSent": {
+    "description": "Indicator that message was sent"
+  },
+  "reply": "Ответить",
+  "@reply": {
+    "description": "Action to reply to a message"
+  },
+  "forward": "Переслать",
+  "@forward": {
+    "description": "Action to forward a message"
+  },
+  "copy": "Копировать",
+  "@copy": {
+    "description": "Action to copy a message"
+  },
+  "deleteMessage": "Удалить",
+  "@deleteMessage": {
+    "description": "Action to delete a message"
+  },
+  "messageCopied": "Сообщение скопировано",
+  "@messageCopied": {
+    "description": "Notification that message was copied"
+  },
+  "areYouSure": "Вы уверены?",
+  "@areYouSure": {
+    "description": "Confirmation question"
+  },
+  "selectDateRange": "Выберите диапазон дат",
+  "startDate": "Дата начала",
+  "endDate": "Дата окончания",
+  "quickPresets": "Быстрые предустановки",
+  "done": "Готово",
+  "sundayShort": "Вс",
+  "mondayShort": "Пн",
+  "tuesdayShort": "Вт",
+  "wednesdayShort": "Ср",
+  "thursdayShort": "Чт",
+  "fridayShort": "Пт",
+  "saturdayShort": "Сб",
+  "january": "Январь",
+  "february": "Февраль",
+  "march": "Март",
+  "april": "Апрель",
+  "may": "Май",
+  "june": "Июнь",
+  "july": "Июль",
+  "august": "Август",
+  "september": "Сентябрь",
+  "october": "Октябрь",
+  "november": "Ноябрь",
+  "december": "Декабрь",
+  "selectMonthYear": "Выбрать месяц и год",
+  "selectMonth": "Выбрать месяц",
+  "selectYear": "Выбрать год",
+  "today": "Сегодня",
+  "tomorrow": "Завтра",
+  "week": "Неделя",
+  "weeks": "Недели",
+  "month": "Месяц",
+  "months": "Месяцы",
+  "days": "дней",
+  "morning": "Утро",
+  "afternoon": "День",
+  "evening": "Вечер",
+  "night": "Ночь",
+  "monday": "Понедельник",
+  "tuesday": "Вторник",
+  "wednesday": "Среда",
+  "thursday": "Четверг",
+  "friday": "Пятница",
+  "saturday": "Суббота",
+  "sunday": "Воскресенье",
+  "startTime": "Время начала",
+  "endTime": "Время окончания",
+  "hour": "Час",
+  "minute": "Минута",
+  "confirm": "Подтвердить",
+  "ticketPrice": "Цена билета",
+  "chooseCategoryDescription": "Выберите категорию, которая лучше всего описывает ваш бизнес.",
+  "provideBusinessDetails": "Укажите детали вашего бизнеса.",
+  "uploadLogoDescription": "Загрузите логотип, чтобы выделить ваш бизнес.",
+  "tellUsAboutCustomers": "Расскажите нам о ваших клиентах.",
+  "addContactInformation": "Добавьте контактную информацию, чтобы клиенты могли с вами связаться.",
+  "completeBusinessProfile": "Добавьте фотографии и укажите часы работы, чтобы завершить профиль бизнеса.",
+  "food": "Еда",
+  "business": "Бизнес",
+  "@business": {
+    "description": "Business tab label"
+  },
+  "bookings": "Бронирования",
+  "confirmed": "Подтверждено",
+  "details": "Детали",
+  "applyToAllSelectedDays": "Применить ко всем выбранным дням",
+  "prev": "Назад",
+  "select": "Выбрать",
+  "timeframe24h": "24ч",
+  "@timeframe24h": { "description": "24 hour label" },
+  "timeframe7d": "7д",
+  "@timeframe7d": { "description": "7 day label" },
+  "timeframe30": "30д",
+  "@timeframe30": { "description": "30 day label" },
+  "timeframe30d": "30д",
+  "@timeframe30d": { "description": "30 day label (duplicate key for compatibility)" },
+  "timeframe90": "90д",
+  "@timeframe90": { "description": "90 day label" },
+  "timeframe90d": "90д",
+  "@timeframe90d": { "description": "90 day label (duplicate key for compatibility)" },
+  "calendar": "Календарь",
+  "@calendar": { "description": "Calendar barrier label" },
+  "custom": "Пользовательский",
+  "@custom": { "description": "Custom label" },
+  "ok": "ОК",
+  "@ok": { "description": "OK button text" },
+  "signInWithGoogle": "Войти через Google",
+  "@signInWithGoogle": { "description": "Button text for Google OAuth login" },
+  "continueWithGoogle": "Продолжить с Google",
+  "@continueWithGoogle": { "description": "Button text for Google OAuth signup" },
+  "or": "или",
+  "@or": { "description": "Divider text between login methods" }
+}

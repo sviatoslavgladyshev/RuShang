@@ -13,22 +13,27 @@ This project has been configured to use Firebase. Follow these steps to complete
 1. In Firebase Console, click the Android icon to add an Android app
 2. Enter your package name: `com.example.shop`
 3. Download the `google-services.json` file
-4. Place it in: `android/app/google-services.json`
+4. Place it in:
+   - `apps/client_app/android/app/google-services.json`
+   - `apps/business_app/android/app/google-services.json`
 
 ## Step 3: Add iOS App to Firebase
 
 1. In Firebase Console, click the iOS icon to add an iOS app
 2. Enter your bundle ID (check your iOS project settings)
 3. Download the `GoogleService-Info.plist` file
-4. Place it in: `ios/Runner/GoogleService-Info.plist`
-5. Open Xcode and add the file to the Runner target
+4. Place it in:
+   - `apps/client_app/ios/Runner/GoogleService-Info.plist`
+   - `apps/business_app/ios/Runner/GoogleService-Info.plist`
+5. Open Xcode and add the file to each Runner target
 
 ## Step 4: Install Dependencies
 
 Run the following command to install Flutter dependencies:
 
 ```bash
-flutter pub get
+cd apps/client_app && flutter pub get
+cd ../business_app && flutter pub get
 ```
 
 ## Step 5: For iOS - Install Pods
@@ -36,9 +41,8 @@ flutter pub get
 If you're developing for iOS, run:
 
 ```bash
-cd ios
-pod install
-cd ..
+cd apps/client_app/ios && pod install
+cd ../../business_app/ios && pod install
 ```
 
 ## Step 6: Verify Setup
@@ -53,8 +57,7 @@ The app should now be connected to Firebase. The following Firebase services are
 
 ## Troubleshooting
 
-- Make sure `google-services.json` is in `android/app/` directory
-- Make sure `GoogleService-Info.plist` is added to the iOS project in Xcode
-- Run `flutter clean` and `flutter pub get` if you encounter build issues
-- For iOS, ensure you've run `pod install` in the `ios` directory
-
+- Make sure `google-services.json` exists in both app packages under `apps/*/android/app/`
+- Make sure `GoogleService-Info.plist` is added to both iOS app targets
+- Run `flutter clean` and `flutter pub get` inside the affected app package if you encounter build issues
+- For iOS, ensure you've run `pod install` inside each app's `ios` directory

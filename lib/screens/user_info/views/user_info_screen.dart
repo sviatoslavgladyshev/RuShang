@@ -61,7 +61,7 @@ class _UserInfoScreenState extends State<UserInfoScreen> {
         }
         _emailController.text = userData?['email'] as String? ?? '';
         // For business accounts, use business logo if available, otherwise use profileImageUrl
-        _profileImageUrl = (isBusiness && businessLogoUrl != null && businessLogoUrl!.isNotEmpty)
+        _profileImageUrl = (isBusiness && businessLogoUrl != null && businessLogoUrl.isNotEmpty)
             ? businessLogoUrl
             : (userData?['profileImageUrl'] as String?);
         _isLoading = false;

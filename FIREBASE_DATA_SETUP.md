@@ -135,9 +135,8 @@ Write access is restricted to admin (via Firebase Console or Admin SDK).
 
 To add more businesses, categories, or offers:
 
-1. Edit `functions/populate-data.js`
-2. Add items to the respective arrays (`categories`, `businesses`, `offers`)
-3. Run `npm run populate-data` again
+1. Use the Firebase Console or a dedicated Admin SDK script.
+2. Add items to the respective collections (`categories`, `businesses`, `offers`).
+3. Re-run the script or import flow you use for your Firebase project.
 
-**Warning:** The script clears existing data before populating. Comment out the `clearCollection` calls if you want to keep existing data.
-
+**Warning:** If your import script clears collections before seeding, remove that behavior before running it against production data.

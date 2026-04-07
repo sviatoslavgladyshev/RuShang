@@ -1,0 +1,49 @@
+name: shop
+description: Shared Flutter package for the RuShang client and business apps.
+publish_to: "none"
+
+version: 1.0.0+1
+
+environment:
+  sdk: ">=3.2.0 <4.0.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_localizations:
+    sdk: flutter
+  intl: any
+  cupertino_icons: ^1.0.2
+  flutter_svg: ^2.0.10+1
+  form_field_validator: ^1.1.0
+  cached_network_image: ^3.4.1
+  flutter_rating_bar: ^4.0.1
+  flutter_widget_from_html_core: ^0.15.1
+  animations: ^2.0.11
+  url_launcher: ^6.3.0
+  shared_preferences: ^2.2.2
+  intl_phone_field: ^3.2.0
+  image_picker: ^1.0.7
+  file_picker: ^10.3.10
+  http: ^1.1.0
+  flutter_dotenv: ^5.1.0
+  firebase_core: ^3.8.0
+  firebase_auth: ^5.4.0
+  cloud_firestore: ^5.5.0
+  firebase_storage: ^12.4.0
+  firebase_analytics: ^11.4.0
+  firebase_messaging: ^15.2.0
+  shadcn_ui: 0.43.4
+  hugeicons: any
+  flutter_customizable_calendar:
+    path: ../flutter_customizable_calendar
+  google_sign_in: ^7.2.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^4.0.0
+
+flutter:
+  uses-material-design: true
+  generate: true

@@ -288,7 +288,7 @@ class _AccountScreenState extends State<AccountScreen> {
       
       // Check if data actually changed
       final newUserData = userData != null ? Map<String, dynamic>.from(userData) : null;
-      if (isBusiness && businessLogoUrl != null && businessLogoUrl!.isNotEmpty) {
+      if (isBusiness && businessLogoUrl != null && businessLogoUrl.isNotEmpty) {
         newUserData?['profileImageUrl'] = businessLogoUrl;
       }
       
@@ -481,10 +481,10 @@ class _AccountScreenState extends State<AccountScreen> {
                                     radius: 48,
                                     backgroundColor:
                                         Theme.of(context).dividerColor.withOpacity(0.08),
-                                    backgroundImage: profileImageUrl != null && profileImageUrl.isNotEmpty
+                                    backgroundImage: profileImageUrl.isNotEmpty
                                         ? CachedNetworkImageProvider(profileImageUrl) as ImageProvider
                                         : null,
-                                    child: (profileImageUrl == null || profileImageUrl.isEmpty)
+                                    child: (profileImageUrl.isEmpty)
                                         ? const Icon(Icons.person, size: 42)
                                         : null,
                                   ),
@@ -534,13 +534,13 @@ class _AccountScreenState extends State<AccountScreen> {
                                 
                                 
                                 // Business Details Grid
-                                if (_businessData?.category != null && _businessData!.category!.isNotEmpty) ...[
+                                if (_businessData?.category != null && _businessData!.category.isNotEmpty) ...[
                                   Padding(
                                     padding: const EdgeInsets.symmetric(vertical: 8.0),
                                     child: Builder(builder: (context) {
                                       final categories = getFinalCategories(context);
 
-                                      final categoryText = _businessData!.category!;
+                                      final categoryText = _businessData!.category;
                                       final matched = categories.firstWhere((c) => c.title == categoryText, orElse: () => categories.first);
                                       final imageUrl = matched.image ?? '';
 

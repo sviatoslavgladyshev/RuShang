@@ -1,0 +1,184 @@
+import 'dart:ui';
+import 'package:firebase_core/firebase_core.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+import 'package:flutter_dotenv/flutter_dotenv.dart';
+import 'package:shop/app/product_context.dart';
+import 'package:shop/l10n/app_localizations.dart';
+import 'package:shop/route/router.dart' as router;
+import 'package:shop/theme/app_theme.dart';
+import 'package:shop/constants.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+import 'package:shop/services/user_service.dart';
+import 'package:shop/utils/translation_service.dart';
+import 'package:shop/dev_preview.dart';
+import 'package:shop/firebase_options.dart';
+import 'package:shop/services/auth_service.dart';
+
+Future<void> bootstrapRuShangApp(RuShangProduct product) async {
+  WidgetsFlutterBinding.ensureInitialized();
+  ProductContext.configure(product);
+
+  SystemChrome.setSystemUIOverlayStyle(const SystemUiOverlayStyle(
+    statusBarColor: Colors.transparent,
+    statusBarIconBrightness: Brightness.light,
+    statusBarBrightness: Brightness.light,
+    systemNavigationBarColor: Colors.white,
+    systemNavigationBarIconBrightness: Brightness.dark,
+  ));
+
+  try {
+    await dotenv.load(fileName: ".env");
+  } catch (e) {
+    debugPrint('Warning: Could not load .env file: $e');
+  }
+
+  final translateApiKey = dotenv.env['GOOGLE_TRANSLATE_API_KEY'] ??
+      const String.fromEnvironment('GOOGLE_TRANSLATE_API_KEY',
+          defaultValue: '');
+  if (translateApiKey.isNotEmpty) {
+    TranslationService.setApiKey(translateApiKey);
+  }
+
+  await Firebase.initializeApp(
+    options: DefaultFirebaseOptions.currentPlatform,
+  );
+  await AuthService.initialize();
+
+  runApp(MyApp(product: product));
+}
+
+class MyApp extends StatefulWidget {
+  const MyApp({
+    super.key,
+    required this.product,
+  });
+
+  final RuShangProduct product;
+
+  @override
+  State<MyApp> createState() => _MyAppState();
+
+  static _MyAppState? of(BuildContext context) =>
+      context.findAncestorStateOfType<_MyAppState>();
+}
+
+class _MyAppState extends State<MyApp> {
+  late Locale _locale;
+  ThemeMode _themeMode = ThemeMode.light;
+
+  Locale get locale => _locale;
+  ThemeMode get themeMode => _themeMode;
+
+  void setLocale(Locale locale) {
+    setState(() => _locale = locale);
+    _saveLocale(locale);
+    _updateLanguageInFirestore(locale.languageCode);
+  }
+
+  void setThemeMode(ThemeMode mode) {
+    setState(() => _themeMode = mode);
+    _saveThemeMode(mode);
+    _updateStatusBar(mode);
+  }
+
+  void _updateStatusBar(ThemeMode mode) {
+    final isDark = mode == ThemeMode.dark;
+    SystemChrome.setSystemUIOverlayStyle(SystemUiOverlayStyle(
+      statusBarColor: isDark ? Colors.white : Colors.transparent,
+      statusBarIconBrightness: isDark ? Brightness.dark : Brightness.light,
+      statusBarBrightness: isDark ? Brightness.dark : Brightness.light,
+      systemNavigationBarColor: isDark ? backgroundDarkColor : Colors.white,
+      systemNavigationBarIconBrightness:
+          isDark ? Brightness.light : Brightness.dark,
+    ));
+  }
+
+  Future<void> _updateLanguageInFirestore(String languageCode) async {
+    try {
+      await UserService.updateUserLanguage(languageCode);
+    } catch (_) {}
+  }
+
+  Locale _getDeviceLocale() {
+    final deviceLocale = PlatformDispatcher.instance.locale;
+    final supportedLanguageCodes = AppLocalizations.supportedLocales
+        .map((locale) => locale.languageCode)
+        .toList();
+
+    if (supportedLanguageCodes.contains(deviceLocale.languageCode)) {
+      return Locale(deviceLocale.languageCode);
+    }
+
+    return const Locale('en');
+  }
+
+  Future<void> _loadLocale() async {
+    final prefs = await SharedPreferences.getInstance();
+    final languageCode = prefs.getString('language_code');
+
+    if (languageCode != null) {
+      setState(() => _locale = Locale(languageCode));
+    } else {
+      final deviceLocale = _getDeviceLocale();
+      setState(() => _locale = deviceLocale);
+    }
+  }
+
+  Future<void> _saveLocale(Locale locale) async {
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setString('language_code', locale.languageCode);
+  }
+
+  Future<void> _loadThemeMode() async {
+    final prefs = await SharedPreferences.getInstance();
+    final themeModeIndex = prefs.getInt('theme_mode');
+    if (themeModeIndex != null) {
+      final mode = ThemeMode.values[themeModeIndex];
+      setState(() => _themeMode = mode);
+      _updateStatusBar(mode);
+    }
+  }
+
+  Future<void> _saveThemeMode(ThemeMode mode) async {
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setInt('theme_mode', mode.index);
+  }
+
+  @override
+  void initState() {
+    super.initState();
+    _locale = _getDeviceLocale();
+    _loadLocale();
+    _loadThemeMode();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final isDark = _themeMode == ThemeMode.dark;
+    return AnnotatedRegion<SystemUiOverlayStyle>(
+      value: SystemUiOverlayStyle(
+        statusBarColor: isDark ? Colors.white : Colors.transparent,
+        statusBarIconBrightness: isDark ? Brightness.dark : Brightness.light,
+        statusBarBrightness: isDark ? Brightness.dark : Brightness.light,
+        systemNavigationBarColor: isDark ? backgroundDarkColor : Colors.white,
+        systemNavigationBarIconBrightness:
+            isDark ? Brightness.light : Brightness.dark,
+      ),
+      child: MaterialApp(
+        debugShowCheckedModeBanner: false,
+        title: ProductContext.appTitle,
+        theme: AppTheme.lightTheme(context, locale: _locale),
+        darkTheme: AppTheme.darkTheme(context, locale: _locale),
+        themeMode: _themeMode,
+        onGenerateRoute: ProductContext.isBusinessApp
+            ? router.generateBusinessRoute
+            : router.generateClientRoute,
+        initialRoute: getInitialRoute(),
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
+        locale: _locale,
+      ),
+    );
+  }
+}

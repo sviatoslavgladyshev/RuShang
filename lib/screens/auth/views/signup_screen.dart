@@ -1064,7 +1064,7 @@ class _SignUpScreenState extends State<SignUpScreen> {
                                   Padding(
                                     padding: const EdgeInsets.only(top: 4, left: 2),
                                     child: Text(
-                                      l10n!.passwordHelperText!,
+                                      l10n!.passwordHelperText,
                                       style: Theme.of(context).textTheme.bodySmall?.copyWith(
                                         color: Theme.of(context).colorScheme.onSurface.withOpacity(0.5),
                                       ),

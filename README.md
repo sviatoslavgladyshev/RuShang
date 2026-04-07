@@ -222,47 +222,43 @@ The app includes 100+ carefully crafted screens covering all aspects of business
 
 ### Installation
 1. Clone the repository
-2. Run `flutter pub get` to install dependencies
-3. Run `flutter run` to start the app
+2. Run `flutter pub get` inside `apps/client_app`
+3. Run `flutter pub get` inside `apps/business_app`
+4. Run `flutter run` from the app you want to launch
 
 ### Backend Integration
-The UI is complete and ready for backend integration. Connect to your preferred backend:
-- Firebase
-- WordPress
-- Custom REST API
-- GraphQL API
+RuShang is now standardized on Firebase only:
+- Firebase Auth
+- Cloud Firestore
+- Firebase Storage
+- Firebase Functions
 
 ## Project Structure
 
 ```
-lib/
-├── components/          # Reusable UI components
-├── screens/            # All app screens organized by feature
-│   ├── auth/          # Authentication screens
-│   ├── home/          # Home screen and components
-│   ├── business_publish/  # Business publishing (business accounts)
-│   ├── product/       # Product/business detail screens
-│   ├── search/        # Search functionality
-│   ├── cart/          # Shopping cart and checkout
-│   ├── profile/       # Profile and account management
-│   └── ...
-├── models/            # Data models
-├── route/             # Navigation and routing
-├── theme/             # Theme configuration
-├── l10n/              # Localization files (ARB)
-└── utils/             # Utility functions
+apps/
+├── client_app/            # Customer-facing Flutter app
+└── business_app/          # Business-facing Flutter app
+backends/
+├── client_backend/        # Customer-facing Firebase Functions codebase
+└── business_backend/      # Business-facing Firebase Functions codebase
+packages/
+├── shared_flutter/        # Shared Flutter UI, models, Firebase helpers, routing
+├── shared_backend_core/   # Shared Firebase Admin backend helpers
+└── flutter_customizable_calendar/
 ```
 
 ## Features Summary
 
 ✅ **100+ Screens** covering all e-commerce and business directory needs  
-✅ **Dual Account Types** - Individual users and business owners  
+✅ **Two Product Apps** - Dedicated client and business app shells  
 ✅ **Business Publishing** - Complete business listing management  
 ✅ **Advanced Search** - With filters, suggestions, and history  
 ✅ **Shopping Cart** - Full checkout flow with multiple payment methods  
 ✅ **Order Management** - Track orders and manage history  
 ✅ **Wallet System** - Balance tracking and transaction history  
 ✅ **Multi-language** - Russian default with extensible localization  
+✅ **Firebase-only Architecture** - No alternate cloud/provider branches  
 ✅ **Modern UI/UX** - Smooth animations and custom loading states  
 ✅ **Responsive Design** - Works on both Android and iOS  
 
@@ -273,6 +269,5 @@ This app is designed specifically for the Russian community in Shanghai. Contrib
 ## License
 
 [Add your license information here]
-
 
 

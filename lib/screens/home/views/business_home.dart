@@ -365,8 +365,7 @@ class BusinessHomeScreen extends StatelessWidget {
         subtitle: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            if (request.serviceName != null)
-              Text(request.serviceName!),
+            Text(request.serviceName!),
             if (request.description != null)
               Text(
                 request.description!,

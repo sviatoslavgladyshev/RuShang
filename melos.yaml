@@ -1,0 +1,6 @@
+name: rushang
+
+packages:
+  - apps/**
+  - backends/**
+  - packages/**

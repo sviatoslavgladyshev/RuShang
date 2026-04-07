@@ -1,5 +1,4 @@
 // For demo only
-import 'package:shop/constants.dart';
 
 class BusinessModel {
   final String? id;
