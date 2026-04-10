@@ -1,15 +1,31 @@
 class BusinessModel {
   final String? id;
   final String image, category, title, description;
-  final String? address, phone, website, ownerId;
+  final String? address,
+      phone,
+      website,
+      ownerId,
+      subcategory,
+      cuisine,
+      email,
+      priceRange,
+      status;
+  final double? latitude, longitude;
+  final Map<String, dynamic> socialLinks;
+  final List<Map<String, dynamic>> openingHours;
+  final List<String> photos;
+  final List<String> amenities;
+  final List<String> tags;
   final String? targetAudience,
       telegram,
       wechat,
       whatsapp,
       instagram,
       availability;
-  final double? rating;
-  final int? reviewCount;
+  final double? rating, ratingAverage;
+  final int? reviewCount, ratingCount;
+  final bool isVerified;
+  final bool isVisible;
   final bool isPopular;
   final bool isFeatured;
   final bool isRecommended;
@@ -24,6 +40,18 @@ class BusinessModel {
     this.phone,
     this.website,
     this.ownerId,
+    this.subcategory,
+    this.cuisine,
+    this.email,
+    this.priceRange,
+    this.status,
+    this.latitude,
+    this.longitude,
+    this.socialLinks = const <String, dynamic>{},
+    this.openingHours = const <Map<String, dynamic>>[],
+    this.photos = const <String>[],
+    this.amenities = const <String>[],
+    this.tags = const <String>[],
     this.targetAudience,
     this.telegram,
     this.wechat,
@@ -31,16 +59,81 @@ class BusinessModel {
     this.instagram,
     this.availability,
     this.rating,
+    this.ratingAverage,
     this.reviewCount,
+    this.ratingCount,
+    this.isVerified = false,
+    this.isVisible = true,
     this.isPopular = false,
     this.isFeatured = false,
     this.isRecommended = false,
   });
 
+  static List<Map<String, dynamic>> _parseOpeningHours(dynamic raw) {
+    if (raw is List) {
+      return raw
+          .whereType<Map>()
+          .map((entry) => Map<String, dynamic>.from(entry))
+          .toList();
+    }
+    return const <Map<String, dynamic>>[];
+  }
+
+  static List<String> _parseStringList(dynamic raw) {
+    if (raw is List) {
+      return raw
+          .where((item) => item != null)
+          .map((item) => item.toString())
+          .where((item) => item.trim().isNotEmpty)
+          .toList();
+    }
+    return const <String>[];
+  }
+
+  static Map<String, dynamic> _parseSocialLinks(Map<String, dynamic> map) {
+    final raw = map['socialLinks'];
+    final links = raw is Map<String, dynamic>
+        ? Map<String, dynamic>.from(raw)
+        : <String, dynamic>{};
+    if ((map['telegram'] as String?)?.isNotEmpty == true) {
+      links['telegram'] = map['telegram'];
+    }
+    if ((map['wechat'] as String?)?.isNotEmpty == true) {
+      links['wechat'] = map['wechat'];
+    }
+    if ((map['whatsapp'] as String?)?.isNotEmpty == true) {
+      links['whatsapp'] = map['whatsapp'];
+    }
+    if ((map['instagram'] as String?)?.isNotEmpty == true) {
+      links['instagram'] = map['instagram'];
+    }
+    return links;
+  }
+
+  static String? _buildAvailabilityText(
+      List<Map<String, dynamic>> openingHours) {
+    if (openingHours.isEmpty) return null;
+    final openEntries = openingHours.where((entry) => entry['isOpen'] == true);
+    if (openEntries.isEmpty) return null;
+    return openEntries.map((entry) {
+      final weekday = entry['weekday'];
+      final openTime = entry['openTime'];
+      final closeTime = entry['closeTime'];
+      return '$weekday: $openTime-$closeTime';
+    }).join(' | ');
+  }
+
   factory BusinessModel.fromMap(Map<String, dynamic> map, String id) {
+    final openingHours = _parseOpeningHours(map['openingHours']);
+    final photos = _parseStringList(map['photos']);
+    final fallbackImage = map['image'] as String? ?? '';
+    final socialLinks = _parseSocialLinks(map);
+
     return BusinessModel(
       id: id,
-      image: map['image'] as String? ?? '',
+      image: fallbackImage.isNotEmpty
+          ? fallbackImage
+          : (photos.isNotEmpty ? photos.first : ''),
       category: map['category'] as String? ?? '',
       title: map['title'] as String? ?? '',
       description: map['description'] as String? ?? '',
@@ -48,14 +141,38 @@ class BusinessModel {
       phone: map['phone'] as String?,
       website: map['website'] as String?,
       ownerId: map['ownerId'] as String?,
+      subcategory: map['subcategory'] as String?,
+      cuisine: map['cuisine'] as String?,
+      email: map['email'] as String?,
+      priceRange: map['priceRange'] as String?,
+      status: map['status'] as String?,
+      latitude: (map['latitude'] as num?)?.toDouble(),
+      longitude: (map['longitude'] as num?)?.toDouble(),
+      socialLinks: socialLinks,
+      openingHours: openingHours,
+      photos: photos.isNotEmpty
+          ? photos
+          : (fallbackImage.isNotEmpty ? <String>[fallbackImage] : const []),
+      amenities: _parseStringList(map['amenities']),
+      tags: _parseStringList(map['tags']),
       targetAudience: map['targetAudience'] as String?,
-      telegram: map['telegram'] as String?,
-      wechat: map['wechat'] as String?,
-      whatsapp: map['whatsapp'] as String?,
-      instagram: map['instagram'] as String?,
-      availability: map['availability'] as String?,
-      rating: (map['rating'] as num?)?.toDouble(),
-      reviewCount: map['reviewCount'] as int?,
+      telegram:
+          socialLinks['telegram'] as String? ?? map['telegram'] as String?,
+      wechat: socialLinks['wechat'] as String? ?? map['wechat'] as String?,
+      whatsapp:
+          socialLinks['whatsapp'] as String? ?? map['whatsapp'] as String?,
+      instagram:
+          socialLinks['instagram'] as String? ?? map['instagram'] as String?,
+      availability: map['availability'] as String? ??
+          _buildAvailabilityText(openingHours),
+      rating: (map['rating'] as num?)?.toDouble() ??
+          (map['ratingAverage'] as num?)?.toDouble(),
+      ratingAverage: (map['ratingAverage'] as num?)?.toDouble() ??
+          (map['rating'] as num?)?.toDouble(),
+      reviewCount: map['reviewCount'] as int? ?? map['ratingCount'] as int?,
+      ratingCount: map['ratingCount'] as int? ?? map['reviewCount'] as int?,
+      isVerified: map['isVerified'] as bool? ?? false,
+      isVisible: map['isVisible'] as bool? ?? true,
       isPopular: map['isPopular'] as bool? ?? false,
       isFeatured: map['isFeatured'] as bool? ?? false,
       isRecommended: map['isRecommended'] as bool? ?? false,
@@ -70,8 +187,20 @@ class BusinessModel {
       'description': description,
       'address': address,
       'phone': phone,
+      'email': email,
       'website': website,
       'ownerId': ownerId,
+      'subcategory': subcategory,
+      'cuisine': cuisine,
+      'priceRange': priceRange,
+      'status': status,
+      'latitude': latitude,
+      'longitude': longitude,
+      'socialLinks': socialLinks,
+      'openingHours': openingHours,
+      'photos': photos,
+      'amenities': amenities,
+      'tags': tags,
       'targetAudience': targetAudience,
       'telegram': telegram,
       'wechat': wechat,
@@ -79,7 +208,11 @@ class BusinessModel {
       'instagram': instagram,
       'availability': availability,
       'rating': rating,
+      'ratingAverage': ratingAverage ?? rating,
       'reviewCount': reviewCount,
+      'ratingCount': ratingCount ?? reviewCount,
+      'isVerified': isVerified,
+      'isVisible': isVisible,
       'isPopular': isPopular,
       'isFeatured': isFeatured,
       'isRecommended': isRecommended,

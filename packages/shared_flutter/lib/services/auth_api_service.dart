@@ -1,4 +1,5 @@
 import 'package:shop/services/auth_service.dart';
+import 'package:shop/services/backend_api_service.dart';
 import 'package:shop/services/business_offer_service.dart';
 import 'package:shop/services/business_service.dart';
 import 'package:shop/services/firebase_backend_service.dart';
@@ -8,20 +9,24 @@ import 'package:shop/services/user_service.dart';
 class AuthApiService {
   static Future<Map<String, dynamic>> sendEmailCode(
       {required String email}) async {
-    return {
-      'success': false,
-      'error': 'Email code flow is not enabled in Firebase mode.'
-    };
+    try {
+      await AuthService.sendEmailCode(email);
+      return {'success': true};
+    } catch (error) {
+      return {'success': false, 'error': AuthService.describeAuthError(error)};
+    }
   }
 
   static Future<Map<String, dynamic>> verifyEmailCode({
     required String email,
     required String code,
   }) async {
-    return {
-      'success': false,
-      'error': 'Email code flow is not enabled in Firebase mode.'
-    };
+    try {
+      final verified = await AuthService.verifyEmailCode(email, code);
+      return {'success': verified};
+    } catch (error) {
+      return {'success': false, 'error': AuthService.describeAuthError(error)};
+    }
   }
 
   static Future<Map<String, dynamic>> registerEmail({
@@ -31,20 +36,36 @@ class AuthApiService {
     String? lastName,
     String? phone,
   }) async {
-    return {
-      'success': false,
-      'error': 'password-auth-disabled',
-    };
+    try {
+      final success = await AuthService.registerWithEmail(
+        email: email,
+        password: password,
+        firstName: firstName,
+        lastName: lastName,
+        phone: phone,
+      );
+      return {
+        'success': success,
+        'data': {'id': FirebaseBackendService.currentUserId},
+      };
+    } catch (error) {
+      return {'success': false, 'error': AuthService.describeAuthError(error)};
+    }
   }
 
   static Future<Map<String, dynamic>> loginEmail({
     required String email,
     required String password,
   }) async {
-    return {
-      'success': false,
-      'error': 'password-auth-disabled',
-    };
+    try {
+      final success = await AuthService.loginWithEmail(email, password);
+      return {
+        'success': success,
+        'data': {'id': FirebaseBackendService.currentUserId},
+      };
+    } catch (error) {
+      return {'success': false, 'error': AuthService.describeAuthError(error)};
+    }
   }
 
   static Future<Map<String, dynamic>> registerIndividual({
@@ -54,21 +75,25 @@ class AuthApiService {
     String? phone,
     String? profileImageUrl,
   }) async {
-    await UserService.saveUserData(
-      firstName: firstName,
-      language: await UserService.getCurrentLanguage(),
-      additionalData: {
-        'email': email,
-        'lastName': lastName,
-        'phone': phone,
-        'profileImageUrl': profileImageUrl,
-        'accountType': 'individual',
-      },
-    );
-    return {
-      'success': true,
-      'data': {'id': FirebaseBackendService.currentUserId}
-    };
+    try {
+      await UserService.saveUserData(
+        firstName: firstName,
+        language: await UserService.getCurrentLanguage(),
+        additionalData: {
+          'email': email,
+          'lastName': lastName,
+          'phone': phone,
+          'profileImageUrl': profileImageUrl,
+          'accountType': 'individual',
+        },
+      );
+      return {
+        'success': true,
+        'data': {'id': FirebaseBackendService.currentUserId}
+      };
+    } catch (error) {
+      return {'success': false, 'error': error.toString()};
+    }
   }
 
   static Future<Map<String, dynamic>> registerBusiness({
@@ -91,44 +116,61 @@ class AuthApiService {
     List<String>? companyPhotos,
     String? availability,
   }) async {
-    final business = await BusinessService.createBusiness(
-      title: businessName,
-      category: businessCategory,
-      description: businessDescription,
-      address: businessAddress,
-      phone: businessPhone ?? phone,
-      website: businessWebsite,
-      image: businessImage,
-      targetAudience: targetAudience,
-      telegram: telegram,
-      wechat: wechat,
-      whatsapp: whatsapp,
-      instagram: instagram,
-      availability: availability,
-    );
+    try {
+      await UserService.saveUserData(
+        firstName: firstName,
+        language: await UserService.getCurrentLanguage(),
+        additionalData: {
+          'email': email,
+          'lastName': lastName,
+          'phone': phone,
+          'accountType': 'business',
+          'businessName': businessName,
+          'profileImageUrl': businessImage,
+        },
+      );
 
-    if (business?.id == null) {
-      return {'success': false, 'error': 'business_creation_failed'};
+      final business = await BusinessService.createBusiness(
+        title: businessName,
+        category: businessCategory,
+        description: businessDescription,
+        address: businessAddress,
+        phone: businessPhone ?? phone,
+        website: businessWebsite,
+        image: businessImage,
+        targetAudience: targetAudience,
+        telegram: telegram,
+        wechat: wechat,
+        whatsapp: whatsapp,
+        instagram: instagram,
+        availability: availability,
+      );
+
+      if (business?.id == null) {
+        return {'success': false, 'error': 'business_creation_failed'};
+      }
+
+      await UserService.saveUserData(
+        firstName: firstName,
+        language: await UserService.getCurrentLanguage(),
+        additionalData: {
+          'email': email,
+          'lastName': lastName,
+          'phone': phone,
+          'accountType': 'business',
+          'businessId': business!.id,
+          'businessName': businessName,
+          'profileImageUrl': businessImage,
+        },
+      );
+
+      return {
+        'success': true,
+        'data': {'id': business.id}
+      };
+    } catch (error) {
+      return {'success': false, 'error': error.toString()};
     }
-
-    await UserService.saveUserData(
-      firstName: firstName,
-      language: await UserService.getCurrentLanguage(),
-      additionalData: {
-        'email': email,
-        'lastName': lastName,
-        'phone': phone,
-        'accountType': 'business',
-        'businessId': business!.id,
-        'businessName': businessName,
-        'profileImageUrl': businessImage,
-      },
-    );
-
-    return {
-      'success': true,
-      'data': {'id': business.id}
-    };
   }
 
   static Future<Map<String, dynamic>> upgradeToBusiness({
@@ -162,10 +204,12 @@ class AuthApiService {
 
   static Future<Map<String, dynamic>> forgotPassword(
       {required String email}) async {
-    return {
-      'success': false,
-      'error': 'password-auth-disabled',
-    };
+    try {
+      final success = await AuthService.forgotPassword(email);
+      return {'success': success};
+    } catch (error) {
+      return {'success': false, 'error': AuthService.describeAuthError(error)};
+    }
   }
 
   static Future<Map<String, dynamic>> resetPassword({
@@ -175,7 +219,7 @@ class AuthApiService {
   }) async {
     return {
       'success': false,
-      'error': 'password-auth-disabled',
+      'error': 'Use the reset link from your email to choose a new password.',
     };
   }
 
@@ -183,10 +227,15 @@ class AuthApiService {
     required String currentPassword,
     required String newPassword,
   }) async {
-    return {
-      'success': false,
-      'error': 'password-auth-disabled',
-    };
+    try {
+      final success = await AuthService.changePassword(
+        currentPassword,
+        newPassword,
+      );
+      return {'success': success};
+    } catch (error) {
+      return {'success': false, 'error': AuthService.describeAuthError(error)};
+    }
   }
 
   static Future<Map<String, dynamic>> deleteAccount() async {
@@ -195,8 +244,13 @@ class AuthApiService {
   }
 
   static Future<Map<String, dynamic>> getProfile() async {
-    final data = await UserService.getUserData();
-    return {'success': data != null, 'data': data};
+    try {
+      final response = await BackendApiService.getClient('/client/profile');
+      return {'success': true, 'data': response['data']};
+    } catch (_) {
+      final data = await UserService.getUserData();
+      return {'success': data != null, 'data': data};
+    }
   }
 
   static Future<Map<String, dynamic>> getDashboard() async {
@@ -211,47 +265,85 @@ class AuthApiService {
     }
 
     if (type == 'business') {
-      final businesses = await BusinessService.getMyBusinesses();
-      final offers = await BusinessOfferService.getMyOffers();
-      final requests = await ServiceRequestService.getBusinessRequests();
-      final completed = requests
-          .where((request) => request.status.value == 'completed')
-          .length;
-      final total = requests.length;
-      final reviews = businesses.fold<int>(
-          0, (sum, business) => sum + (business.reviewCount ?? 0));
-      final averageRating = businesses.isEmpty
-          ? 0.0
-          : businesses
-                  .map((business) => business.rating ?? 0)
-                  .reduce((a, b) => a + b) /
-              businesses.length;
+      try {
+        final response = await BackendApiService.getBusiness(
+          '/business/dashboard',
+        );
+        final data = Map<String, dynamic>.from(response['data'] as Map);
+        final requestCount = (data['requestCount'] as num?)?.toInt() ?? 0;
+        final completedRequests =
+            (data['completedRequests'] as num?)?.toInt() ?? 0;
+        return {
+          'success': true,
+          'data': {
+            'conversionRate': requestCount == 0
+                ? 0
+                : ((completedRequests / requestCount) * 100).round(),
+            'visitors': data['offerCount'] ?? 0,
+            'avgSessionTime': 12,
+            'averageRating': data['totalReviews'] ?? 0,
+            'requestsCount': requestCount,
+            'completedRequests': completedRequests,
+            'reviewsCount': data['totalReviews'] ?? 0,
+            ...data,
+          },
+        };
+      } catch (_) {
+        final businesses = await BusinessService.getMyBusinesses();
+        final offers = await BusinessOfferService.getMyOffers();
+        final requests = await ServiceRequestService.getBusinessRequests();
+        final completed = requests
+            .where((request) => request.status.value == 'completed')
+            .length;
+        final total = requests.length;
+        final reviews = businesses.fold<int>(
+            0, (sum, business) => sum + (business.reviewCount ?? 0));
+        final averageRating = businesses.isEmpty
+            ? 0.0
+            : businesses
+                    .map((business) => business.rating ?? 0)
+                    .reduce((a, b) => a + b) /
+                businesses.length;
 
+        return {
+          'success': true,
+          'data': {
+            'conversionRate':
+                total == 0 ? 0 : ((completed / total) * 100).round(),
+            'visitors': offers.fold<int>(0, (sum, offer) => sum + offer.views),
+            'avgSessionTime': 12,
+            'averageRating': double.parse(averageRating.toStringAsFixed(1)),
+            'requestsCount': total,
+            'completedRequests': completed,
+            'reviewsCount': reviews,
+          },
+        };
+      }
+    }
+
+    try {
+      final response = await BackendApiService.getClient('/client/profile');
+      final data = Map<String, dynamic>.from(response['data'] as Map);
       return {
         'success': true,
         'data': {
-          'conversionRate':
-              total == 0 ? 0 : ((completed / total) * 100).round(),
-          'visitors': offers.fold<int>(0, (sum, offer) => sum + offer.views),
-          'avgSessionTime': 12,
-          'averageRating': double.parse(averageRating.toStringAsFixed(1)),
-          'requestsCount': total,
-          'completedRequests': completed,
-          'reviewsCount': reviews,
+          'requestsCount': data['bookingCount'] ?? 0,
+          'completedRequests': 0,
+          ...data,
+        },
+      };
+    } catch (_) {
+      final requests = await ServiceRequestService.getUserRequests();
+      return {
+        'success': true,
+        'data': {
+          'requestsCount': requests.length,
+          'completedRequests': requests
+              .where((request) => request.status.value == 'completed')
+              .length,
         },
       };
     }
-
-    final requests = await ServiceRequestService.getUserRequests();
-    return {
-      'success': true,
-      'data': {
-        'requestsCount': requests.length,
-        'completedRequests': requests
-            .where((request) => request.status.value == 'completed')
-            .length,
-      },
-    };
   }
 
   static Future<Map<String, dynamic>> updateProfile({

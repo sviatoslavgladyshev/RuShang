@@ -126,7 +126,7 @@ class _EntryPointState extends State<EntryPoint> {
           if (!mounted) return;
           Navigator.pushNamedAndRemoveUntil(
             context,
-            onboardingScreenRoute,
+            logInScreenRoute,
             (route) => false,
           );
         });
@@ -136,7 +136,7 @@ class _EntryPointState extends State<EntryPoint> {
       if (mounted) {
         Navigator.pushNamedAndRemoveUntil(
           context,
-          onboardingScreenRoute,
+          logInScreenRoute,
           (route) => false,
         );
       }
@@ -145,14 +145,16 @@ class _EntryPointState extends State<EntryPoint> {
 
   Future<void> _loadAccountType() async {
     try {
-      final userId = await AuthService.currentUserId();
-      if (userId == null) {
+      final session = await AuthService.resolveSession(
+        expectedAccountType: ProductContext.expectedAccountType,
+      );
+      if (!session.isReady) {
         if (mounted) {
           WidgetsBinding.instance.addPostFrameCallback((_) {
             if (!mounted) return;
             Navigator.pushNamedAndRemoveUntil(
               context,
-              onboardingScreenRoute,
+              authCheckScreenRoute,
               (route) => false,
             );
           });
@@ -160,48 +162,20 @@ class _EntryPointState extends State<EntryPoint> {
         return;
       }
 
-      final userData = await UserService.getUserData();
-      if (userData == null) {
-        debugPrint('User $userId not found on backend - signing out');
-        AccountTypeManager.setAccountType(null);
-        if (mounted) {
-          WidgetsBinding.instance.addPostFrameCallback((_) {
-            if (!mounted) return;
-            Navigator.pushNamedAndRemoveUntil(
-              context,
-              onboardingScreenRoute,
-              (route) => false,
-            );
-          });
-        }
-        return;
-      }
-
-      final accountType = userData['accountType'] as String?;
-      if (accountType != ProductContext.expectedAccountType) {
-        await _handleUserDeleted();
-        return;
-      }
-
-      AccountTypeManager.setAccountType(accountType);
+      AccountTypeManager.setAccountType(session.accountType);
       _configurePages();
       if (mounted) {
         setState(() {});
       }
     } catch (e) {
       debugPrint('Error loading account type: $e');
-      final userId = await AuthService.currentUserId();
-      if (userId == null ||
-          e.toString().contains('permission-denied') ||
-          e.toString().contains('not-found')) {
-        AccountTypeManager.setAccountType(null);
-        if (mounted) {
-          Navigator.pushNamedAndRemoveUntil(
-            context,
-            onboardingScreenRoute,
-            (route) => false,
-          );
-        }
+      AccountTypeManager.setAccountType(null);
+      if (mounted) {
+        Navigator.pushNamedAndRemoveUntil(
+          context,
+          authCheckScreenRoute,
+          (route) => false,
+        );
       }
     }
   }

@@ -4,14 +4,14 @@ import 'package:shop/components/custom_ui.dart';
 import 'package:shop/constants.dart';
 import 'package:shop/models/product_model.dart';
 import 'package:shop/route/route_constants.dart';
-import 'package:shop/utils/business_storage.dart';
 import 'package:shop/services/business_service.dart';
 
 class PartnershipOpportunities extends StatefulWidget {
   const PartnershipOpportunities({super.key});
 
   @override
-  State<PartnershipOpportunities> createState() => _PartnershipOpportunitiesState();
+  State<PartnershipOpportunities> createState() =>
+      _PartnershipOpportunitiesState();
 }
 
 class _PartnershipOpportunitiesState extends State<PartnershipOpportunities> {
@@ -26,19 +26,17 @@ class _PartnershipOpportunitiesState extends State<PartnershipOpportunities> {
 
   Future<void> _loadBusinesses() async {
     try {
-      // Get all businesses from Firebase
       final allBusinesses = await BusinessService.getBusinesses(limit: 20);
-      
-      // Get my businesses to filter out
-    final myBusinessTitles = BusinessStorage.getPublishedBusinesses()
-        .map((b) => b.title)
-        .toSet();
-    
-    // Filter out own businesses
-    final otherBusinesses = allBusinesses
-        .where((b) => !myBusinessTitles.contains(b.title))
-        .toList();
-    
+      final ownBusinesses = await BusinessService.getMyBusinesses();
+      final ownBusinessIds = ownBusinesses
+          .map((business) => business.id)
+          .whereType<String>()
+          .toSet();
+
+      final otherBusinesses = allBusinesses
+          .where((business) => !ownBusinessIds.contains(business.id))
+          .toList();
+
       if (mounted) {
         setState(() {
           _businesses = otherBusinesses;
@@ -67,7 +65,7 @@ class _PartnershipOpportunitiesState extends State<PartnershipOpportunities> {
     if (_businesses.isEmpty) {
       return const SizedBox.shrink();
     }
-    
+
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -95,7 +93,11 @@ class _PartnershipOpportunitiesState extends State<PartnershipOpportunities> {
                 rating: _businesses[index].rating,
                 reviewCount: _businesses[index].reviewCount,
                 press: () {
-                  Navigator.pushNamed(context, productDetailsScreenRoute);
+                  Navigator.pushNamed(
+                    context,
+                    productDetailsScreenRoute,
+                    arguments: _businesses[index].id,
+                  );
                 },
               ),
             ),
@@ -105,12 +107,3 @@ class _PartnershipOpportunitiesState extends State<PartnershipOpportunities> {
     );
   }
 }
-
-
-
-
-
-
-
-
-

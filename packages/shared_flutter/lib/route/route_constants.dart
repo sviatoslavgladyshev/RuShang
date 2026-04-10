@@ -69,11 +69,13 @@ const String conversationsScreenRoute = "conversations";
 const String chatDetailScreenRoute = "chat_detail";
 const String startChatScreenRoute = "start_chat";
 const String bookingScreenRoute = "booking";
+const String bookingsScreenRoute = "bookings";
 const String bookingDetailsScreenRoute = "booking_details";
 const String b2bOffersScreenRoute = "b2b_offers";
 const String createB2BOfferScreenRoute = "create_b2b_offer";
 const String allRecommendationsScreenRoute = "all_recommendations";
-const String allPartnershipSuggestionsScreenRoute = "all_partnership_suggestions";
+const String allPartnershipSuggestionsScreenRoute =
+    "all_partnership_suggestions";
 const String businessSetupTutorialScreenRoute = "business_setup_tutorial";
 const String userProfileScreenRoute = "user_profile";
 const String partnerDetailsScreenRoute = "partner_details";

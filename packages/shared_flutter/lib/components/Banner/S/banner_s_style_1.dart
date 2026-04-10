@@ -68,7 +68,7 @@ class BannerSStyle1 extends StatelessWidget {
                   onPressed: press,
                   color: Colors.white,
                   child: SvgPicture.asset(
-                    "assets/icons/Arrow - Right.svg",
+                    "assets/icons/Arrow-Right.svg",
                     colorFilter:
                         const ColorFilter.mode(Colors.black, BlendMode.srcIn),
                   ),

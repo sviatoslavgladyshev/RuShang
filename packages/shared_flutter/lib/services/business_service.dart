@@ -1,78 +1,123 @@
-import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:shop/models/product_model.dart';
-import 'package:shop/services/firebase_backend_service.dart';
+import 'package:shop/services/availability_service.dart';
+import 'package:shop/services/backend_api_service.dart';
 
 class BusinessService {
   static Future<List<BusinessModel>> getBusinesses({
     String? category,
     int? limit,
+    String? query,
+    String? tag,
+    String? amenity,
+    bool? featured,
+    bool? recommended,
   }) async {
-    Query<Map<String, dynamic>> query = FirebaseBackendService.businesses;
-    if (category != null && category.isNotEmpty) {
-      query = query.where('category', isEqualTo: category);
-    }
-    if (limit != null) {
-      query = query.limit(limit);
-    }
+    final response = await BackendApiService.getClient(
+      '/client/businesses',
+      queryParameters: {
+        if (category != null && category.isNotEmpty) 'category': category,
+        if (query != null && query.isNotEmpty) 'q': query,
+        if (tag != null && tag.isNotEmpty) 'tag': tag,
+        if (amenity != null && amenity.isNotEmpty) 'amenity': amenity,
+        if (featured != null) 'featured': featured,
+        if (recommended != null) 'recommended': recommended,
+        if (limit != null) 'limit': limit,
+      },
+    );
 
-    final snapshot = await query.get();
-    final items = snapshot.docs
-        .map((doc) => BusinessModel.fromMap(doc.data(), doc.id))
+    final items = (response['data'] as List<dynamic>? ?? const [])
+        .whereType<Map>()
+        .map((doc) => BusinessModel.fromMap(
+              Map<String, dynamic>.from(doc),
+              (doc as Map)['id']?.toString() ?? '',
+            ))
         .toList();
-    items.sort((a, b) => a.title.toLowerCase().compareTo(b.title.toLowerCase()));
+    items
+        .sort((a, b) => a.title.toLowerCase().compareTo(b.title.toLowerCase()));
     return items;
   }
 
-  static Future<List<BusinessModel>> getPopularBusinesses({int limit = 10}) async {
+  static Future<List<BusinessModel>> getPopularBusinesses(
+      {int limit = 10}) async {
     final items = await getBusinesses(limit: limit * 3);
     final filtered = items.where((item) => item.isPopular).toList();
     filtered.sort((a, b) => (b.reviewCount ?? 0).compareTo(a.reviewCount ?? 0));
     return filtered.take(limit).toList();
   }
 
-  static Future<List<BusinessModel>> getFeaturedBusinesses({int limit = 10}) async {
-    final items = await getBusinesses(limit: limit * 3);
-    final filtered = items.where((item) => item.isFeatured).toList();
-    filtered.sort((a, b) => (b.rating ?? 0).compareTo(a.rating ?? 0));
-    return filtered.take(limit).toList();
+  static Future<List<BusinessModel>> getFeaturedBusinesses(
+      {int limit = 10}) async {
+    final items = await getBusinesses(limit: limit, featured: true);
+    if (items.isNotEmpty) return items.take(limit).toList();
+    final fallback = await getBusinesses(limit: limit * 2);
+    return fallback.where((item) => item.isFeatured).take(limit).toList();
   }
 
-  static Future<List<BusinessModel>> getRecommendedBusinesses({int limit = 10}) async {
-    final items = await getBusinesses(limit: limit * 5);
-    final recommended = items.where((item) => item.isRecommended).toList();
-    final fallback = items
-        .where((item) => item.isPopular || item.isFeatured)
+  static Future<List<BusinessModel>> getRecommendedBusinesses(
+      {int limit = 10}) async {
+    final response = await BackendApiService.getClient(
+      '/client/recommendations',
+      queryParameters: {'limit': limit},
+    );
+    final recommended = (response['data'] as List<dynamic>? ?? const [])
+        .whereType<Map>()
+        .map((doc) => BusinessModel.fromMap(
+              Map<String, dynamic>.from(doc),
+              (doc as Map)['id']?.toString() ?? '',
+            ))
         .toList();
-    final result = recommended.isNotEmpty ? recommended : fallback;
-    result.sort((a, b) => (b.rating ?? 0).compareTo(a.rating ?? 0));
-    return result.take(limit).toList();
+    if (recommended.isNotEmpty) return recommended;
+
+    final fallback = await getBusinesses(limit: limit * 3);
+    fallback.sort((a, b) => (b.rating ?? 0).compareTo(a.rating ?? 0));
+    return fallback.take(limit).toList();
   }
 
-  static Future<BusinessModel?> getBusinessById(String businessId) {
-    return FirebaseBackendService.getBusinessById(businessId);
-  }
+  static Future<BusinessModel?> getBusinessById(String businessId) async {
+    final response = await BackendApiService.getClient(
+      '/client/businesses/$businessId',
+    );
+    final data = response['data'];
+    if (data is! Map) return null;
 
-  static Future<List<BusinessModel>> searchBusinesses(String query) async {
-    final items = await getBusinesses(limit: 200);
-    final lowerQuery = query.trim().toLowerCase();
-    if (lowerQuery.isEmpty) return items;
-    return items.where((item) {
-      final haystacks = <String?>[
-        item.title,
-        item.description,
-        item.category,
-        item.address,
-      ];
-      return haystacks.any(
-        (value) => value != null && value.toLowerCase().contains(lowerQuery),
+    final business = BusinessModel.fromMap(
+      Map<String, dynamic>.from(data),
+      data['id']?.toString() ?? businessId,
+    );
+
+    if (business.availability == null || business.availability!.isEmpty) {
+      final schedule =
+          await AvailabilityService.getBusinessSchedule(businessId);
+      return BusinessModel.fromMap(
+        {
+          ...business.toMap(),
+          'id': business.id,
+          'openingHours': schedule.map((item) => item.toMap()).toList(),
+          'availability': AvailabilityService.formatScheduleSummary(schedule),
+        },
+        business.id ?? businessId,
       );
-    }).toList();
+    }
+    return business;
+  }
+
+  static Future<List<BusinessModel>> searchBusinesses(String query) {
+    return getBusinesses(query: query, limit: 50);
   }
 
   static Future<List<BusinessModel>> getMyBusinesses() async {
-    final userId = FirebaseBackendService.currentUserId;
-    if (userId == null) return [];
-    return FirebaseBackendService.getBusinessesForOwner(userId);
+    final response =
+        await BackendApiService.getBusiness('/business/businesses');
+    final items = (response['data'] as List<dynamic>? ?? const [])
+        .whereType<Map>()
+        .map((doc) => BusinessModel.fromMap(
+              Map<String, dynamic>.from(doc),
+              (doc as Map)['id']?.toString() ?? '',
+            ))
+        .toList();
+    items
+        .sort((a, b) => a.title.toLowerCase().compareTo(b.title.toLowerCase()));
+    return items;
   }
 
   static Future<BusinessModel?> createBusiness({
@@ -90,46 +135,44 @@ class BusinessService {
     String? instagram,
     String? availability,
   }) async {
-    final ownerId = FirebaseBackendService.currentUserId;
-    if (ownerId == null) {
-      throw Exception('No authenticated user found');
-    }
+    final response = await BackendApiService.postBusiness(
+      '/business/businesses',
+      body: {
+        'title': title,
+        'category': category,
+        if (description != null) 'description': description,
+        if (address != null) 'address': address,
+        if (phone != null) 'phone': phone,
+        if (website != null) 'website': website,
+        if (image != null) 'image': image,
+        if (image != null && image.isNotEmpty) 'photos': [image],
+        if (targetAudience != null) 'targetAudience': targetAudience,
+        if (telegram != null) 'telegram': telegram,
+        if (wechat != null) 'wechat': wechat,
+        if (whatsapp != null) 'whatsapp': whatsapp,
+        if (instagram != null) 'instagram': instagram,
+        if (availability != null) 'availability': availability,
+      },
+    );
 
-    final doc = FirebaseBackendService.businesses.doc();
-    final payload = <String, dynamic>{
-      'ownerId': ownerId,
-      'title': title,
-      'category': category,
-      'description': description ?? '',
-      'address': address,
-      'phone': phone,
-      'website': website,
-      'image': image,
-      'targetAudience': targetAudience,
-      'telegram': telegram,
-      'wechat': wechat,
-      'whatsapp': whatsapp,
-      'instagram': instagram,
-      'availability': availability,
-      'rating': 0,
-      'reviewCount': 0,
-      'isPopular': false,
-      'isFeatured': false,
-      'isRecommended': false,
-      'createdAt': FieldValue.serverTimestamp(),
-      'updatedAt': FieldValue.serverTimestamp(),
-    }..removeWhere((_, value) => value == null);
-
-    await doc.set(payload);
-    return BusinessModel.fromMap(payload, doc.id);
+    final data = response['data'];
+    if (data is! Map) return null;
+    return BusinessModel.fromMap(
+      Map<String, dynamic>.from(data),
+      data['id']?.toString() ?? '',
+    );
   }
 
   static Future<Map<String, dynamic>> updateBusiness({
     required String businessId,
+    String? title,
     String? category,
+    String? subcategory,
+    String? cuisine,
     String? description,
     String? address,
     String? phone,
+    String? email,
     String? website,
     String? image,
     String? targetAudience,
@@ -138,13 +181,23 @@ class BusinessService {
     String? whatsapp,
     String? instagram,
     List<String>? companyPhotos,
+    List<String>? amenities,
+    List<String>? tags,
     String? availability,
+    String? priceRange,
+    double? latitude,
+    double? longitude,
+    bool? isVisible,
   }) async {
     final body = <String, dynamic>{
+      if (title != null) 'title': title,
       if (category != null) 'category': category,
+      if (subcategory != null) 'subcategory': subcategory,
+      if (cuisine != null) 'cuisine': cuisine,
       if (description != null) 'description': description,
       if (address != null) 'address': address,
       if (phone != null) 'phone': phone,
+      if (email != null) 'email': email,
       if (website != null) 'website': website,
       if (image != null) 'image': image,
       if (targetAudience != null) 'targetAudience': targetAudience,
@@ -152,16 +205,34 @@ class BusinessService {
       if (wechat != null) 'wechat': wechat,
       if (whatsapp != null) 'whatsapp': whatsapp,
       if (instagram != null) 'instagram': instagram,
-      if (companyPhotos != null) 'companyPhotos': companyPhotos,
+      if (companyPhotos != null) 'photos': companyPhotos,
+      if (amenities != null) 'amenities': amenities,
+      if (tags != null) 'tags': tags,
       if (availability != null) 'availability': availability,
-      'updatedAt': FieldValue.serverTimestamp(),
-    };
+      if (priceRange != null) 'priceRange': priceRange,
+      if (latitude != null) 'latitude': latitude,
+      if (longitude != null) 'longitude': longitude,
+      if (isVisible != null) 'isVisible': isVisible,
+      'socialLinks': {
+        if (telegram != null && telegram.isNotEmpty) 'telegram': telegram,
+        if (wechat != null && wechat.isNotEmpty) 'wechat': wechat,
+        if (whatsapp != null && whatsapp.isNotEmpty) 'whatsapp': whatsapp,
+        if (instagram != null && instagram.isNotEmpty) 'instagram': instagram,
+      },
+    }..removeWhere((key, value) {
+        if (value == null) return true;
+        if (key == 'socialLinks' && (value as Map).isEmpty) return true;
+        return false;
+      });
 
-    await FirebaseBackendService.businesses.doc(businessId).set(
-      body,
-      SetOptions(merge: true),
+    final response = await BackendApiService.patchBusiness(
+      '/business/businesses/$businessId',
+      body: body,
     );
 
-    return {'success': true, 'data': {'id': businessId}};
+    return {
+      'success': true,
+      'data': response['data'],
+    };
   }
 }

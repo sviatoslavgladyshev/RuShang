@@ -1,0 +1,16 @@
+module.exports = {
+  ...require('./src/firebase'),
+  ...require('./src/http'),
+  ...require('./src/middleware/auth'),
+  ...require('./src/middleware/account'),
+  ...require('./src/utils/asyncHandler'),
+  ...require('./src/utils/httpError'),
+  businessesDomain: require('./src/domain/businesses'),
+  bookingsDomain: require('./src/domain/bookings'),
+  couponsDomain: require('./src/domain/coupons'),
+  availabilityDomain: require('./src/domain/availability'),
+  connectionsDomain: require('./src/domain/connections'),
+  favoritesDomain: require('./src/domain/favorites'),
+  notificationsDomain: require('./src/domain/notifications'),
+  helpers: require('./src/utils/helpers'),
+};

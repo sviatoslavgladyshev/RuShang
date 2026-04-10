@@ -57,6 +57,7 @@
 			<string>Editor</string>
 			<key>CFBundleURLSchemes</key>
 			<array>
+				<string>com.googleusercontent.apps.91931949948-cv8g0hpbn196m64s53d0qq15u13ebo10</string>
 				<string>app-1-91931949948-ios-dacb3dda1319066ced82f9</string>
 			</array>
 		</dict>

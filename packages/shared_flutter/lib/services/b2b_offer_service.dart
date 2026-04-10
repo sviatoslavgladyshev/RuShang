@@ -1,5 +1,4 @@
-import 'package:cloud_firestore/cloud_firestore.dart';
-import 'package:shop/services/business_service.dart';
+import 'package:shop/services/backend_api_service.dart';
 import 'package:shop/services/firebase_backend_service.dart';
 
 class B2BOfferModel {
@@ -50,28 +49,50 @@ class B2BOfferModel {
   });
 
   factory B2BOfferModel.fromMap(Map<String, dynamic> map, String id) {
+    final currentUserId = FirebaseBackendService.currentUserId;
+    final sourceOwnerId = map['sourceBusinessOwnerId'] as String? ??
+        map['senderBusinessOwnerId'] as String? ??
+        '';
+    final targetOwnerId = map['targetBusinessOwnerId'] as String? ??
+        map['targetBusinessOwnerId'] as String? ??
+        '';
+    final direction = sourceOwnerId == currentUserId ? 'outgoing' : 'incoming';
+    final notes = map['notes'] as String? ?? map['description'] as String?;
+    final relationshipType = map['relationshipType'] as String? ??
+        map['offerType'] as String? ??
+        'partnership';
+
     return B2BOfferModel(
       id: id,
-      senderBusinessId: map['senderBusinessId'] as String? ?? '',
-      senderBusinessName: map['senderBusinessName'] as String? ?? '',
-      senderBusinessImage: map['senderBusinessImage'] as String?,
-      senderBusinessOwnerId: map['senderBusinessOwnerId'] as String? ?? '',
+      senderBusinessId: map['sourceBusinessId'] as String? ??
+          map['senderBusinessId'] as String? ??
+          '',
+      senderBusinessName: map['sourceBusinessTitle'] as String? ??
+          map['senderBusinessName'] as String? ??
+          '',
+      senderBusinessImage: map['sourceBusinessImage'] as String? ??
+          map['senderBusinessImage'] as String?,
+      senderBusinessOwnerId: sourceOwnerId,
       targetBusinessId: map['targetBusinessId'] as String? ?? '',
-      targetBusinessName: map['targetBusinessName'] as String? ?? '',
+      targetBusinessName: map['targetBusinessTitle'] as String? ??
+          map['targetBusinessName'] as String? ??
+          '',
       targetBusinessImage: map['targetBusinessImage'] as String?,
-      targetBusinessOwnerId: map['targetBusinessOwnerId'] as String? ?? '',
-      offerType: map['offerType'] as String? ?? 'other',
-      title: map['title'] as String? ?? '',
-      description: map['description'] as String?,
-      terms: map['terms'] as String?,
+      targetBusinessOwnerId: targetOwnerId,
+      offerType: relationshipType,
+      title: map['title'] as String? ?? 'Connection request',
+      description: notes,
+      terms:
+          map['crossPromoEnabled'] == true ? 'Cross-promotion enabled' : null,
       proposedValue: (map['proposedValue'] as num?)?.toDouble(),
       currency: map['currency'] as String? ?? 'CNY',
-      validUntil: FirebaseBackendService.parseTimestamp(map['validUntil']),
+      validUntil: DateTime.tryParse(map['validUntil']?.toString() ?? ''),
       status: map['status'] as String? ?? 'pending',
-      responseMessage: map['responseMessage'] as String?,
-      respondedAt: FirebaseBackendService.parseTimestamp(map['respondedAt']),
-      createdAt: FirebaseBackendService.parseTimestamp(map['createdAt']) ?? DateTime.now(),
-      direction: map['direction'] as String? ?? 'incoming',
+      responseMessage: map['responseMessage'] as String? ?? notes,
+      respondedAt: DateTime.tryParse(map['respondedAt']?.toString() ?? ''),
+      createdAt: DateTime.tryParse(map['createdAt']?.toString() ?? '') ??
+          DateTime.now(),
+      direction: map['direction'] as String? ?? direction,
     );
   }
 
@@ -130,79 +151,60 @@ class B2BOfferService {
     String currency = 'CNY',
     DateTime? validUntil,
   }) async {
-    final currentUserId = FirebaseBackendService.currentUserId;
-    if (currentUserId == null) return null;
+    final response = await BackendApiService.postBusiness(
+      '/business/connections',
+      body: {
+        'sourceBusinessId': senderBusinessId,
+        'targetBusinessId': targetBusinessId,
+        'relationshipType': offerType,
+        'notes': [
+          title.trim(),
+          if (description != null && description.trim().isNotEmpty)
+            description.trim(),
+          if (terms != null && terms.trim().isNotEmpty)
+            'Terms: ${terms.trim()}',
+          if (proposedValue != null)
+            'Value: $currency ${proposedValue.toStringAsFixed(2)}',
+          if (validUntil != null)
+            'Valid until: ${validUntil.toIso8601String()}',
+        ].join('\n\n'),
+        'crossPromoEnabled':
+            offerType == 'partnership' || offerType == 'collaboration',
+      },
+    );
 
-    final senderBusiness = await BusinessService.getBusinessById(senderBusinessId);
-    final targetBusiness = await BusinessService.getBusinessById(targetBusinessId);
-    if (senderBusiness?.id == null || targetBusiness?.id == null) return null;
-
-    final doc = FirebaseBackendService.b2bOffers.doc();
-    final payload = <String, dynamic>{
-      'senderBusinessId': senderBusiness!.id,
-      'senderBusinessName': senderBusiness.title,
-      'senderBusinessImage': senderBusiness.image,
-      'senderBusinessOwnerId': senderBusiness.ownerId ?? currentUserId,
-      'targetBusinessId': targetBusiness!.id,
-      'targetBusinessName': targetBusiness.title,
-      'targetBusinessImage': targetBusiness.image,
-      'targetBusinessOwnerId': targetBusiness.ownerId ?? '',
-      'offerType': offerType,
-      'title': title,
-      'description': description,
-      'terms': terms,
-      'proposedValue': proposedValue,
-      'currency': currency,
-      'validUntil': validUntil?.toIso8601String(),
-      'status': 'pending',
-      'createdAt': FieldValue.serverTimestamp(),
-      'updatedAt': FieldValue.serverTimestamp(),
-    }..removeWhere((_, value) => value == null);
-
-    await doc.set(payload);
+    final data = response['data'];
+    if (data is! Map) return null;
     return B2BOfferModel.fromMap(
       {
-        ...payload,
-        'direction': 'outgoing',
-        'createdAt': DateTime.now().toIso8601String(),
+        ...Map<String, dynamic>.from(data),
+        'title': title,
+        'description': description,
+        'terms': terms,
+        'proposedValue': proposedValue,
+        'currency': currency,
+        'validUntil': validUntil?.toIso8601String(),
       },
-      doc.id,
+      data['id']?.toString() ?? '',
     );
   }
 
   static Future<List<B2BOfferModel>> getMyOffers({String? status}) async {
-    final currentUserId = FirebaseBackendService.currentUserId;
-    if (currentUserId == null) return [];
-
-    final incoming = await FirebaseBackendService.b2bOffers
-        .where('targetBusinessOwnerId', isEqualTo: currentUserId)
-        .get();
-    final outgoing = await FirebaseBackendService.b2bOffers
-        .where('senderBusinessOwnerId', isEqualTo: currentUserId)
-        .get();
-
-    final merged = <String, B2BOfferModel>{};
-    for (final doc in incoming.docs) {
-      final data = doc.data();
-      final item = B2BOfferModel.fromMap({
-        ...data,
-        'direction': 'incoming',
-      }, doc.id);
-      merged[item.id] = item;
-    }
-    for (final doc in outgoing.docs) {
-      final data = doc.data();
-      final item = B2BOfferModel.fromMap({
-        ...data,
-        'direction': 'outgoing',
-      }, doc.id);
-      merged[item.id] = item;
-    }
-
-    final items = merged.values.toList()
-      ..sort((a, b) => b.createdAt.compareTo(a.createdAt));
-    if (status == null) return items;
-    return items.where((item) => item.status == status).toList();
+    final response = await BackendApiService.getBusiness(
+      '/business/connections',
+      queryParameters: {
+        if (status != null && status.isNotEmpty) 'status': status,
+      },
+    );
+    final items = (response['data'] as List<dynamic>? ?? const [])
+        .whereType<Map>()
+        .map((doc) => B2BOfferModel.fromMap(
+              Map<String, dynamic>.from(doc),
+              (doc as Map)['id']?.toString() ?? '',
+            ))
+        .toList();
+    items.sort((a, b) => b.createdAt.compareTo(a.createdAt));
+    return items;
   }
 
   static Future<List<B2BOfferModel>> getByBusiness(
@@ -212,58 +214,61 @@ class B2BOfferService {
   }) async {
     final items = await getMyOffers(status: status);
     return items.where((item) {
-      final matchesBusiness =
-          item.senderBusinessId == businessId || item.targetBusinessId == businessId;
-      final matchesDirection = direction == 'all' || item.direction == direction;
+      final matchesBusiness = item.senderBusinessId == businessId ||
+          item.targetBusinessId == businessId;
+      final matchesDirection =
+          direction == 'all' || item.direction == direction;
       return matchesBusiness && matchesDirection;
     }).toList();
   }
 
   static Future<B2BOfferModel?> getById(String offerId) async {
-    final doc = await FirebaseBackendService.b2bOffers.doc(offerId).get();
-    if (!doc.exists) return null;
-
-    final currentUserId = FirebaseBackendService.currentUserId;
-    final direction = doc.data()!['targetBusinessOwnerId'] == currentUserId
-        ? 'incoming'
-        : 'outgoing';
-    return B2BOfferModel.fromMap({
-      ...doc.data()!,
-      'direction': direction,
-    }, doc.id);
+    final items = await getMyOffers();
+    for (final item in items) {
+      if (item.id == offerId) return item;
+    }
+    return null;
   }
 
-  static Future<bool> accept(String offerId, {String? responseMessage}) {
-    return _updateOffer(offerId, status: 'accepted', responseMessage: responseMessage);
+  static Future<bool> accept(String offerId, {String? responseMessage}) async {
+    await BackendApiService.postBusiness(
+      '/business/connections/$offerId/respond',
+      body: {
+        'status': 'accepted',
+        if (responseMessage != null && responseMessage.isNotEmpty)
+          'notes': responseMessage,
+        'crossPromoEnabled': true,
+      },
+    );
+    return true;
   }
 
-  static Future<bool> reject(String offerId, {String? responseMessage}) {
-    return _updateOffer(offerId, status: 'rejected', responseMessage: responseMessage);
+  static Future<bool> reject(String offerId, {String? responseMessage}) async {
+    await BackendApiService.postBusiness(
+      '/business/connections/$offerId/respond',
+      body: {
+        'status': 'rejected',
+        if (responseMessage != null && responseMessage.isNotEmpty)
+          'notes': responseMessage,
+      },
+    );
+    return true;
   }
 
-  static Future<bool> cancel(String offerId, {String? reason}) {
-    return _updateOffer(offerId, status: 'cancelled', responseMessage: reason);
-  }
-
-  static Future<bool> _updateOffer(
-    String offerId, {
-    required String status,
-    String? responseMessage,
-  }) async {
-    await FirebaseBackendService.b2bOffers.doc(offerId).set(
-      {
-        'status': status,
-        'responseMessage': responseMessage,
-        'respondedAt': FieldValue.serverTimestamp(),
-        'updatedAt': FieldValue.serverTimestamp(),
-      }..removeWhere((_, value) => value == null),
-      SetOptions(merge: true),
+  static Future<bool> cancel(String offerId, {String? reason}) async {
+    await BackendApiService.postBusiness(
+      '/business/connections/$offerId/cancel',
+      body: {
+        if (reason != null && reason.isNotEmpty) 'notes': reason,
+      },
     );
     return true;
   }
 
   static Future<int> getPendingCount() async {
-    final items = await getMyOffers(status: 'pending');
-    return items.where((item) => item.direction == 'incoming').length;
+    final response =
+        await BackendApiService.getBusiness('/business/connections/pending');
+    final items = response['data'] as List<dynamic>? ?? const [];
+    return items.length;
   }
 }

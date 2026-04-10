@@ -102,6 +102,7 @@ class UserService {
       'language': language,
       'email': additionalData?['email'] ?? user.email,
       'phone': additionalData?['phone'] ?? user.phoneNumber,
+      'emailVerified': user.emailVerified,
       'profileImageUrl': additionalData?['profileImageUrl'],
       'updatedAt': FieldValue.serverTimestamp(),
       ...?additionalData,
@@ -155,7 +156,7 @@ class UserService {
 
     final data = await FirebaseBackendService.getCurrentUserData();
     if (data != null) {
-      return data;
+      return ensureBusinessProfileLinked(data);
     }
 
     return <String, dynamic>{
@@ -164,6 +165,7 @@ class UserService {
       'phone': user.phoneNumber,
       'firstName': user.displayName,
       'accountType': AccountTypeManager.getAccountType(),
+      'emailVerified': user.emailVerified,
     }..removeWhere((_, value) => value == null);
   }
 
@@ -184,5 +186,73 @@ class UserService {
 
   static Future<Map<String, dynamic>?> getUserDataById(String userId) async {
     return FirebaseBackendService.getUserDataById(userId);
+  }
+
+  static Future<Map<String, dynamic>?> ensureBusinessProfileLinked(
+    Map<String, dynamic>? userData,
+  ) async {
+    final user = FirebaseBackendService.auth.currentUser;
+    if (user == null || userData == null) return userData;
+    if (userData['accountType'] != 'business') return userData;
+
+    final linkedBusinessId = userData['businessId'] as String?;
+    var business = linkedBusinessId == null || linkedBusinessId.isEmpty
+        ? null
+        : await FirebaseBackendService.getBusinessById(linkedBusinessId);
+
+    business ??= await FirebaseBackendService.getPrimaryBusinessForOwner(user.uid);
+    if (business == null || business.id == null) {
+      return userData;
+    }
+
+    final needsUpdate =
+        linkedBusinessId != business.id ||
+        userData['businessName'] != business.title ||
+        userData['profileImageUrl'] != business.image;
+    if (!needsUpdate) {
+      return {
+        ...userData,
+        'businessId': business.id,
+        'businessName': business.title,
+        'profileImageUrl': business.image,
+      };
+    }
+
+    final updated = {
+      ...userData,
+      'businessId': business.id,
+      'businessName': business.title,
+      'profileImageUrl': business.image,
+      'accountType': 'business',
+    };
+
+    await saveUserData(
+      firstName: userData['firstName'] as String? ?? business.title,
+      language: await getCurrentLanguage(),
+      additionalData: updated,
+    );
+
+    return updated;
+  }
+
+  static Future<bool> currentBusinessProfileExists() async {
+    final userData = await getUserData();
+    if (userData == null || userData['accountType'] != 'business') {
+      return false;
+    }
+
+    final businessId = userData['businessId'] as String?;
+    if (businessId != null && businessId.isNotEmpty) {
+      final business = await FirebaseBackendService.getBusinessById(businessId);
+      if (business != null) {
+        return true;
+      }
+    }
+
+    final ownerId = FirebaseBackendService.currentUserId;
+    if (ownerId == null) return false;
+    final primaryBusiness =
+        await FirebaseBackendService.getPrimaryBusinessForOwner(ownerId);
+    return primaryBusiness != null;
   }
 }

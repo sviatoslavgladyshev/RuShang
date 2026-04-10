@@ -7,7 +7,6 @@ import 'package:shop/route/route_constants.dart';
 import 'package:shop/services/auth_service.dart';
 import 'package:shop/services/notification_service.dart';
 import 'package:shop/services/presence_service.dart';
-import 'package:shop/services/user_service.dart';
 import 'package:shop/utils/account_type_manager.dart';
 
 class AuthCheckScreen extends StatefulWidget {
@@ -35,33 +34,28 @@ class _AuthCheckScreenState extends State<AuthCheckScreen> {
         return;
       }
 
-      final loggedIn = await AuthService.isLoggedIn();
-      if (!loggedIn) {
+      final session = await AuthService.resolveSession(
+        expectedAccountType: ProductContext.expectedAccountType,
+      );
+
+      if (!session.isAuthenticated) {
         AccountTypeManager.setAccountType(null);
-        _navigate(onboardingScreenRoute);
+        _navigate(logInScreenRoute);
         return;
       }
 
-      final hasUserProfile = await UserService.currentUserDocumentExists();
-      if (!hasUserProfile) {
-        AccountTypeManager.setAccountType(null);
+      if (session.state == AuthResolutionState.missingProfile ||
+          session.state == AuthResolutionState.needsBusinessProfile) {
         _navigate(signUpScreenRoute);
         return;
       }
 
-      final userData = await UserService.getUserData();
-      if (userData == null) {
+      if (session.state == AuthResolutionState.wrongProductAccountType) {
         await _signOutToOnboarding();
         return;
       }
 
-      final accountType = userData['accountType'] as String?;
-      if (accountType != ProductContext.expectedAccountType) {
-        await _signOutToOnboarding();
-        return;
-      }
-
-      AccountTypeManager.setAccountType(accountType);
+      AccountTypeManager.setAccountType(session.accountType);
 
       await PresenceService.initialize();
       await NotificationService.initialize();
@@ -76,7 +70,7 @@ class _AuthCheckScreenState extends State<AuthCheckScreen> {
     AccountTypeManager.setAccountType(null);
     PresenceService.dispose();
     await AuthService.signOut();
-    _navigate(onboardingScreenRoute);
+    _navigate(logInScreenRoute);
   }
 
   void _navigate(String routeName) {

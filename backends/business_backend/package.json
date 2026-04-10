@@ -10,7 +10,7 @@
     "start": "node src/index.js"
   },
   "dependencies": {
-    "@rushang/shared-backend-core": "file:../../packages/shared_backend_core",
+    "@rushang/shared-backend-core": "file:./shared_backend_core",
     "cors": "^2.8.5",
     "express": "^4.21.2",
     "firebase-admin": "^13.0.1",

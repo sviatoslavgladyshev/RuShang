@@ -186,9 +186,22 @@ Route<dynamic> _generateRoute(
           ? _route(const B2BOffersScreen(), settings)
           : _unsupportedRoute(settings);
     case createB2BOfferScreenRoute:
-      return isBusinessApp
-          ? _route(const CreateB2BOfferScreen(), settings)
-          : _unsupportedRoute(settings);
+      if (!isBusinessApp) {
+        return _unsupportedRoute(settings);
+      }
+      final args = settings.arguments as Map<String, dynamic>?;
+      if (args == null) {
+        return _route(const MyOffersScreen(), settings);
+      }
+      return _route(
+        CreateB2BOfferScreen(
+          targetBusinessId: args['targetBusinessId'] as String? ?? '',
+          targetBusinessName: args['targetBusinessName'] as String? ?? '',
+          senderBusinessId: args['senderBusinessId'] as String? ?? '',
+          senderBusinessName: args['senderBusinessName'] as String? ?? '',
+        ),
+        settings,
+      );
     case allPartnershipSuggestionsScreenRoute:
       return isBusinessApp
           ? _route(const AllPartnershipSuggestionsScreen(), settings)
@@ -205,7 +218,7 @@ Route<dynamic> _unsupportedRoute(RouteSettings settings) {
 Route<dynamic> _route(
   Widget child,
   RouteSettings settings, {
-  TransitionType transitionType = TransitionType.rightToLeft,
+  TransitionType transitionType = TransitionType.slideFade,
 }) {
   return createCustomPageRoute(
     child: child,

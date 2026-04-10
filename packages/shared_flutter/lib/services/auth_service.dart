@@ -1,9 +1,12 @@
 import 'dart:async';
 
 import 'package:firebase_auth/firebase_auth.dart';
+import 'package:flutter/services.dart';
 import 'package:google_sign_in/google_sign_in.dart';
 import 'package:shop/services/auth_storage.dart';
 import 'package:shop/services/firebase_backend_service.dart';
+import 'package:shop/services/user_service.dart';
+import 'package:shop/utils/account_type_manager.dart';
 
 enum GoogleAuthFlowError { notConfigured, failed }
 
@@ -15,6 +18,31 @@ class GoogleAuthFlowException implements Exception {
 
   @override
   String toString() => message ?? error.name;
+}
+
+enum AuthResolutionState {
+  unauthenticated,
+  missingProfile,
+  needsBusinessProfile,
+  wrongProductAccountType,
+  ready,
+}
+
+class AuthResolvedSession {
+  const AuthResolvedSession({
+    required this.state,
+    this.user,
+    this.profile,
+    this.accountType,
+  });
+
+  final AuthResolutionState state;
+  final User? user;
+  final Map<String, dynamic>? profile;
+  final String? accountType;
+
+  bool get isAuthenticated => user != null;
+  bool get isReady => state == AuthResolutionState.ready;
 }
 
 class AuthService {
@@ -109,19 +137,70 @@ class AuthService {
         GoogleAuthFlowError.failed,
         error.message,
       );
+    } on PlatformException catch (error) {
+      final details = '${error.code} ${error.message}'.toLowerCase();
+      if (details.contains('gidclientid') ||
+          details.contains('no active configuration')) {
+        throw GoogleAuthFlowException(
+          GoogleAuthFlowError.notConfigured,
+          error.message,
+        );
+      }
+      throw GoogleAuthFlowException(
+        GoogleAuthFlowError.failed,
+        error.message,
+      );
+    } catch (error) {
+      throw GoogleAuthFlowException(
+        GoogleAuthFlowError.failed,
+        error.toString(),
+      );
     }
   }
 
-  static Future<bool> sendOtp(String phone) async => false;
+  static Future<bool> sendOtp(String phone) async {
+    throw UnsupportedError('Phone OTP auth is not enabled in this build.');
+  }
 
-  static Future<bool> verifyOtp(String phone, String code) async => false;
+  static Future<bool> verifyOtp(String phone, String code) async {
+    throw UnsupportedError('Phone OTP auth is not enabled in this build.');
+  }
 
-  static Future<bool> sendEmailCode(String email) async => false;
+  static Future<bool> sendEmailCode(String email) async {
+    final user = _auth.currentUser;
+    if (user == null || user.email == null || user.email != email) {
+      throw FirebaseAuthException(
+        code: 'user-mismatch',
+        message: 'Sign in with the target email before requesting verification.',
+      );
+    }
+    if (!user.emailVerified) {
+      await user.sendEmailVerification();
+    }
+    return true;
+  }
 
-  static Future<bool> verifyEmailCode(String email, String code) async => false;
+  static Future<bool> verifyEmailCode(String email, String code) async {
+    final user = _auth.currentUser;
+    if (user == null || user.email == null || user.email != email) {
+      throw FirebaseAuthException(
+        code: 'user-mismatch',
+        message: 'Sign in with the target email before verifying it.',
+      );
+    }
+    await user.reload();
+    return _auth.currentUser?.emailVerified ?? false;
+  }
 
-  static Future<bool> loginWithEmail(String email, String password) async =>
-      false;
+  static Future<bool> loginWithEmail(String email, String password) async {
+    await AuthStorage.clearToken();
+    final credential = await _auth.signInWithEmailAndPassword(
+      email: email.trim(),
+      password: password,
+    );
+    await _syncStoredToken(credential.user);
+    return credential.user != null;
+  }
 
   static Future<bool> registerWithEmail({
     required String email,
@@ -129,23 +208,69 @@ class AuthService {
     required String firstName,
     String? lastName,
     String? phone,
-  }) async =>
-      false;
+  }) async {
+    await AuthStorage.clearToken();
+    final credential = await _auth.createUserWithEmailAndPassword(
+      email: email.trim(),
+      password: password,
+    );
+    final user = credential.user;
+    if (user == null) {
+      throw FirebaseAuthException(
+        code: 'user-creation-failed',
+        message: 'Account creation failed.',
+      );
+    }
 
-  static Future<bool> forgotPassword(String email) async => false;
+    final displayName = [
+      firstName.trim(),
+      if (lastName != null && lastName.trim().isNotEmpty) lastName.trim(),
+    ].join(' ');
+    if (displayName.isNotEmpty) {
+      await user.updateDisplayName(displayName);
+    }
+    if (!user.emailVerified) {
+      await user.sendEmailVerification();
+    }
+    await _syncStoredToken(user);
+    return true;
+  }
+
+  static Future<bool> forgotPassword(String email) async {
+    await _auth.sendPasswordResetEmail(email: email.trim());
+    return true;
+  }
 
   static Future<bool> resetPassword(
     String email,
     String code,
     String newPassword,
-  ) async =>
-      false;
+  ) async {
+    throw UnsupportedError(
+      'Firebase password reset should be completed from the email reset link.',
+    );
+  }
 
   static Future<bool> changePassword(
     String currentPassword,
     String newPassword,
-  ) async =>
-      false;
+  ) async {
+    final user = _auth.currentUser;
+    if (user == null || user.email == null) {
+      throw FirebaseAuthException(
+        code: 'not-authenticated',
+        message: 'You must be signed in to change your password.',
+      );
+    }
+
+    final credential = EmailAuthProvider.credential(
+      email: user.email!,
+      password: currentPassword,
+    );
+    await user.reauthenticateWithCredential(credential);
+    await user.updatePassword(newPassword);
+    return true;
+  }
 
   static Future<bool> deleteAccount() async {
     final user = _auth.currentUser;
@@ -164,6 +289,7 @@ class AuthService {
       }
       await user.delete();
       await AuthStorage.clearToken();
+      AccountTypeManager.setAccountType(null);
 
       try {
         await _ensureGoogleInitialized();
@@ -192,6 +318,7 @@ class AuthService {
   static Future<void> signOut() async {
     await _auth.signOut();
     await AuthStorage.clearToken();
+    AccountTypeManager.setAccountType(null);
 
     try {
       await _ensureGoogleInitialized();
@@ -208,5 +335,110 @@ class AuthService {
 
   static Future<String?> currentUserId() async {
     return _auth.currentUser?.uid;
+  }
+
+  static Future<bool> sendEmailVerificationIfNeeded() async {
+    final user = _auth.currentUser;
+    if (user == null || user.emailVerified) return false;
+    await user.sendEmailVerification();
+    return true;
+  }
+
+  static Future<AuthResolvedSession> resolveSession({
+    String? expectedAccountType,
+  }) async {
+    final user = _auth.currentUser;
+    if (user == null) {
+      return const AuthResolvedSession(
+        state: AuthResolutionState.unauthenticated,
+      );
+    }
+
+    await user.reload();
+    final refreshedUser = _auth.currentUser ?? user;
+    var profile = await UserService.getUserData();
+    if (profile == null) {
+      return AuthResolvedSession(
+        state: AuthResolutionState.missingProfile,
+        user: refreshedUser,
+      );
+    }
+
+    profile = await UserService.ensureBusinessProfileLinked(profile);
+    final accountType = profile?['accountType'] as String?;
+    if (accountType != null) {
+      AccountTypeManager.setAccountType(accountType);
+    }
+
+    if (expectedAccountType != null &&
+        accountType != null &&
+        accountType != expectedAccountType) {
+      return AuthResolvedSession(
+        state: AuthResolutionState.wrongProductAccountType,
+        user: refreshedUser,
+        profile: profile,
+        accountType: accountType,
+      );
+    }
+
+    if (accountType == null || accountType.isEmpty) {
+      return AuthResolvedSession(
+        state: AuthResolutionState.missingProfile,
+        user: refreshedUser,
+        profile: profile,
+      );
+    }
+
+    if (accountType == 'business') {
+      final hasBusinessProfile =
+          await UserService.currentBusinessProfileExists();
+      if (!hasBusinessProfile) {
+        return AuthResolvedSession(
+          state: AuthResolutionState.needsBusinessProfile,
+          user: refreshedUser,
+          profile: profile,
+          accountType: accountType,
+        );
+      }
+    }
+
+    return AuthResolvedSession(
+      state: AuthResolutionState.ready,
+      user: refreshedUser,
+      profile: profile,
+      accountType: accountType,
+    );
+  }
+
+  static String describeAuthError(Object error) {
+    if (error is FirebaseAuthException) {
+      switch (error.code) {
+        case 'invalid-email':
+          return 'Please enter a valid email address.';
+        case 'user-disabled':
+          return 'This account has been disabled.';
+        case 'user-not-found':
+          return 'No account was found for that email address.';
+        case 'wrong-password':
+        case 'invalid-credential':
+          return 'Your email or password is incorrect.';
+        case 'email-already-in-use':
+          return 'An account already exists for that email address.';
+        case 'weak-password':
+          return 'Your password is too weak. Use at least 6 characters.';
+        case 'too-many-requests':
+          return 'Too many attempts. Please try again later.';
+        case 'requires-recent-login':
+          return 'Please sign in again before performing this action.';
+        case 'network-request-failed':
+          return 'Network error. Please check your connection and try again.';
+        default:
+          return error.message ?? 'Authentication failed.';
+      }
+    }
+    if (error is GoogleAuthFlowException) {
+      return error.message ?? 'Google sign-in failed.';
+    }
+    return error.toString();
   }
 }

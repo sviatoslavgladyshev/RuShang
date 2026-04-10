@@ -27,14 +27,26 @@ Future<void> bootstrapRuShangApp(RuShangProduct product) async {
     systemNavigationBarIconBrightness: Brightness.dark,
   ));
 
-  try {
-    await dotenv.load(fileName: ".env");
-  } catch (e) {
-    debugPrint('Warning: Could not load .env file: $e');
+  var dotenvLoaded = false;
+  for (final envPath in const ['.env', '../../.env']) {
+    try {
+      await dotenv.load(fileName: envPath);
+      dotenvLoaded = true;
+      break;
+    } catch (_) {
+      // Try the next known asset location.
+    }
+  }
+  if (!dotenvLoaded) {
+    debugPrint('Warning: Could not load .env file from known asset paths.');
   }
 
-  final translateApiKey = dotenv.env['GOOGLE_TRANSLATE_API_KEY'] ??
-      const String.fromEnvironment('GOOGLE_TRANSLATE_API_KEY',
+  final translateApiKey = (dotenvLoaded
+          ? (dotenv.env['GOOGLE_TRANSLATE_API_KEY'] ?? '')
+          : '')
+      .isNotEmpty
+      ? (dotenv.env['GOOGLE_TRANSLATE_API_KEY'] ?? '')
+      : const String.fromEnvironment('GOOGLE_TRANSLATE_API_KEY',
           defaultValue: '');
   if (translateApiKey.isNotEmpty) {
     TranslationService.setApiKey(translateApiKey);

@@ -5,19 +5,52 @@ import 'package:shop/constants.dart';
 import 'package:shop/l10n/app_localizations.dart';
 import 'package:shop/models/product_model.dart';
 import 'package:shop/route/route_constants.dart';
-import 'package:shop/utils/business_storage.dart';
+import 'package:shop/services/business_service.dart';
 
-class MyBusinessesSection extends StatelessWidget {
+class MyBusinessesSection extends StatefulWidget {
   const MyBusinessesSection({super.key});
 
   @override
+  State<MyBusinessesSection> createState() => _MyBusinessesSectionState();
+}
+
+class _MyBusinessesSectionState extends State<MyBusinessesSection> {
+  List<BusinessModel> _businesses = [];
+  bool _isLoading = true;
+
+  @override
+  void initState() {
+    super.initState();
+    _loadBusinesses();
+  }
+
+  Future<void> _loadBusinesses() async {
+    try {
+      final businesses = await BusinessService.getMyBusinesses();
+      if (!mounted) return;
+      setState(() {
+        _businesses = businesses;
+        _isLoading = false;
+      });
+    } catch (_) {
+      if (!mounted) return;
+      setState(() => _isLoading = false);
+    }
+  }
+
+  @override
   Widget build(BuildContext context) {
-    final businesses = BusinessStorage.getPublishedBusinesses();
-    
-    if (businesses.isEmpty) {
+    if (_isLoading) {
+      return const SizedBox(
+        height: 220,
+        child: Center(child: AppSpinner()),
+      );
+    }
+
+    if (_businesses.isEmpty) {
       return const SizedBox.shrink();
     }
-    
+
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -43,20 +76,24 @@ class MyBusinessesSection extends StatelessWidget {
           height: 220,
           child: ListView.builder(
             scrollDirection: Axis.horizontal,
-            itemCount: businesses.length,
+            itemCount: _businesses.length,
             itemBuilder: (context, index) => Padding(
               padding: EdgeInsets.only(
                 left: defaultPadding,
-                right: index == businesses.length - 1 ? defaultPadding : 0,
+                right: index == _businesses.length - 1 ? defaultPadding : 0,
               ),
               child: BusinessCard(
-                image: businesses[index].image,
-                category: businesses[index].category,
-                title: businesses[index].title,
-                rating: businesses[index].rating,
-                reviewCount: businesses[index].reviewCount,
+                image: _businesses[index].image,
+                category: _businesses[index].category,
+                title: _businesses[index].title,
+                rating: _businesses[index].rating,
+                reviewCount: _businesses[index].reviewCount,
                 press: () {
-                  Navigator.pushNamed(context, productDetailsScreenRoute);
+                  Navigator.pushNamed(
+                    context,
+                    productDetailsScreenRoute,
+                    arguments: _businesses[index].id,
+                  );
                 },
               ),
             ),
@@ -66,4 +103,3 @@ class MyBusinessesSection extends StatelessWidget {
     );
   }
 }
-

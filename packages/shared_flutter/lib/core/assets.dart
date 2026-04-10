@@ -21,8 +21,8 @@ class AppAssets {
   static const String wishlist = "assets/icons/Wishlist.svg";
   static const String share = "assets/icons/Share.svg";
   static const String close = "assets/icons/Close.svg";
-  static const String arrowLeft = "assets/icons/Arrow - Left.svg";
-  static const String arrowRight = "assets/icons/Arrow - Right.svg";
+    static const String arrowLeft = "assets/icons/Arrow-Left.svg";
+    static const String arrowRight = "assets/icons/Arrow-Right.svg";
 }
 
 class DemoImages {

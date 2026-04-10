@@ -9,6 +9,7 @@ import 'package:shop/components/Banner/M/banner_m_style_4.dart';
 import 'package:shop/components/dot_indicators.dart';
 import 'package:shop/l10n/app_localizations.dart';
 import 'package:shop/models/offer_model.dart';
+import 'package:shop/route/route_constants.dart';
 import 'package:shop/services/offer_service.dart';
 
 import '../../../../constants.dart';
@@ -37,30 +38,30 @@ class _OffersCarouselState extends State<OffersCarousel> {
         case 'style1':
           return BannerMStyle1(
             image: offer.image,
-            press: () {},
+            press: () => Navigator.pushNamed(context, discoverScreenRoute),
           );
         case 'style2':
           return BannerMStyle2(
             image: offer.image,
             discountParcent: offer.discountPercent ?? 0,
-        press: () {},
+            press: () => Navigator.pushNamed(context, discoverScreenRoute),
           );
         case 'style3':
           return BannerMStyle3(
             image: offer.image,
             discountParcent: offer.discountPercent ?? 0,
-        press: () {},
+            press: () => Navigator.pushNamed(context, discoverScreenRoute),
           );
         case 'style4':
           return BannerMStyle4(
             image: offer.image,
             discountParcent: offer.discountPercent ?? 0,
-        press: () {},
+            press: () => Navigator.pushNamed(context, discoverScreenRoute),
           );
         default:
           return BannerMStyle1(
             image: offer.image,
-        press: () {},
+            press: () => Navigator.pushNamed(context, discoverScreenRoute),
           );
       }
     }).toList();

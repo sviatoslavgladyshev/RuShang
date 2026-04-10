@@ -18,7 +18,27 @@ class SearchScreen extends StatefulWidget {
 class _SearchScreenState extends State<SearchScreen> {
   String _searchQuery = '';
   List<BusinessModel> _searchResults = [];
+  String? _selectedCategory;
   bool _isSearching = false;
+
+  List<String> get _categories {
+    final categories = _searchResults
+        .map((item) => item.category)
+        .where((item) => item.trim().isNotEmpty)
+        .toSet()
+        .toList()
+      ..sort();
+    return categories;
+  }
+
+  List<BusinessModel> get _visibleResults {
+    if (_selectedCategory == null || _selectedCategory!.isEmpty) {
+      return _searchResults;
+    }
+    return _searchResults
+        .where((item) => item.category == _selectedCategory)
+        .toList();
+  }
 
   Future<void> _performSearch(String? query) async {
     final searchQuery = query ?? '';
@@ -48,7 +68,7 @@ class _SearchScreenState extends State<SearchScreen> {
           setState(() {
             _isSearching = false;
           });
-      }
+        }
       }
     }
   }
@@ -62,60 +82,92 @@ class _SearchScreenState extends State<SearchScreen> {
       ),
       useSafeArea: true,
       body: Padding(
-          padding: const EdgeInsets.all(defaultPadding),
-          child: Column(
-            children: [
-              SearchForm(
-                onChanged: _performSearch,
-              ),
-              const SizedBox(height: defaultPadding * 2),
-              Expanded(
-                child: _searchQuery.isEmpty
-                    ? Center(
-                        child: Text(
-                          AppLocalizations.of(context)!.search,
-                          style: Theme.of(context).textTheme.bodyLarge,
-                          textAlign: TextAlign.center,
-                        ),
-                      )
-                    : _isSearching
-                        ? const Center(child: AppSpinner())
-                    : _searchResults.isEmpty
-                        ? Center(
-                            child: Text(
-                              AppLocalizations.of(context)!.noResultsFound,
-                              style: Theme.of(context).textTheme.bodyLarge,
-                              textAlign: TextAlign.center,
-                            ),
-                          )
-                        : GridView.builder(
-                            gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-                              crossAxisCount: 3,
-                              childAspectRatio: 0.7,
-                              crossAxisSpacing: defaultPadding / 2,
-                              mainAxisSpacing: defaultPadding / 2,
-                            ),
-                            itemCount: _searchResults.length,
-                            itemBuilder: (context, index) {
-                              final business = _searchResults[index];
-                              return BusinessCard(
-                                image: business.image,
-                                category: business.category,
-                                title: business.title,
-                                rating: business.rating,
-                                reviewCount: business.reviewCount,
-                                press: () {
-                                  Navigator.pushNamed(
-                                      context, productDetailsScreenRoute,
-                                      arguments: index.isEven);
-                                },
-                              );
+        padding: const EdgeInsets.all(defaultPadding),
+        child: Column(
+          children: [
+            SearchForm(
+              onChanged: _performSearch,
+            ),
+            if (_categories.isNotEmpty) ...[
+              const SizedBox(height: defaultPadding),
+              SingleChildScrollView(
+                scrollDirection: Axis.horizontal,
+                child: Row(
+                  children: [
+                    ChoiceChip(
+                      label: Text(AppLocalizations.of(context)!.all),
+                      selected: _selectedCategory == null,
+                      onSelected: (_) {
+                        setState(() => _selectedCategory = null);
+                      },
+                    ),
+                    const SizedBox(width: defaultPadding / 2),
+                    ..._categories.map((category) => Padding(
+                          padding:
+                              const EdgeInsets.only(right: defaultPadding / 2),
+                          child: ChoiceChip(
+                            label: Text(category),
+                            selected: _selectedCategory == category,
+                            onSelected: (_) {
+                              setState(() => _selectedCategory = category);
                             },
                           ),
+                        )),
+                  ],
+                ),
               ),
             ],
-          ),
+            const SizedBox(height: defaultPadding * 2),
+            Expanded(
+              child: _searchQuery.isEmpty
+                  ? Center(
+                      child: Text(
+                        AppLocalizations.of(context)!.search,
+                        style: Theme.of(context).textTheme.bodyLarge,
+                        textAlign: TextAlign.center,
+                      ),
+                    )
+                  : _isSearching
+                      ? const Center(child: AppSpinner())
+                      : _visibleResults.isEmpty
+                          ? Center(
+                              child: Text(
+                                AppLocalizations.of(context)!.noResultsFound,
+                                style: Theme.of(context).textTheme.bodyLarge,
+                                textAlign: TextAlign.center,
+                              ),
+                            )
+                          : GridView.builder(
+                              gridDelegate:
+                                  const SliverGridDelegateWithFixedCrossAxisCount(
+                                crossAxisCount: 3,
+                                childAspectRatio: 0.7,
+                                crossAxisSpacing: defaultPadding / 2,
+                                mainAxisSpacing: defaultPadding / 2,
+                              ),
+                              itemCount: _visibleResults.length,
+                              itemBuilder: (context, index) {
+                                final business = _visibleResults[index];
+                                return BusinessCard(
+                                  image: business.image,
+                                  category: business.category,
+                                  title: business.title,
+                                  rating: business.rating,
+                                  reviewCount: business.reviewCount,
+                                  press: () {
+                                    Navigator.pushNamed(
+                                      context,
+                                      productDetailsScreenRoute,
+                                      arguments: business.id,
+                                    );
+                                  },
+                                );
+                              },
+                            ),
+            ),
+          ],
         ),
+      ),
     );
   }
 }

@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:cached_network_image/cached_network_image.dart';
-import 'package:shared_preferences/shared_preferences.dart';
 import 'package:shop/constants.dart';
 import 'package:shop/l10n/app_localizations.dart';
 import 'package:shop/services/user_service.dart';
@@ -161,8 +160,8 @@ class ShadcnSocialCard extends StatelessWidget {
   }
 }
 
-// Toggle this to show hardcoded demo data for faster UI iteration
-const bool kDevAccountPreview = true;
+// Keep production screens bound to backend data instead of demo fixtures.
+const bool kDevAccountPreview = false;
 
 class AccountScreen extends StatefulWidget {
   const AccountScreen({super.key});
@@ -244,69 +243,20 @@ class _AccountScreenState extends State<AccountScreen> {
       final isBusiness = userData?['accountType'] == 'business' ||
           AccountTypeManager.isBusiness();
 
-      // For business accounts, fetch the full business information
+      // For business accounts, fetch the canonical business information first.
       BusinessModel? businessData;
       String? businessLogoUrl;
       if (isBusiness) {
-        // First try to load from SharedPreferences (for testing without auth)
-        try {
-          final prefs = await SharedPreferences.getInstance();
-          final tutorialCompleted = prefs.getBool('tutorialCompleted') ?? false;
-
-          if (tutorialCompleted) {
-            // Load tutorial data from local storage
-            final businessName = prefs.getString('tutorial_businessName') ?? '';
-            final category = prefs.getString('tutorial_businessCategory') ?? '';
-            final description =
-                prefs.getString('tutorial_businessDescription') ?? '';
-            final targetAudience = prefs.getString('tutorial_targetAudience');
-            final website = prefs.getString('tutorial_businessWebsite');
-            final phone = prefs.getString('tutorial_businessPhone');
-            final telegram = prefs.getString('tutorial_telegram');
-            final wechat = prefs.getString('tutorial_wechat');
-            final whatsapp = prefs.getString('tutorial_whatsapp');
-            final instagram = prefs.getString('tutorial_instagram');
-            final availability = prefs.getString('tutorial_availability');
-            final imageUrl = prefs.getString('tutorial_businessImageUrl');
-
-            // Create BusinessModel from local data
-            if (businessName.isNotEmpty || category.isNotEmpty) {
-              businessData = BusinessModel(
-                id: 'local',
-                image: imageUrl ?? '',
-                category: category,
-                title: businessName,
-                description: description,
-                website: website,
-                phone: phone,
-                targetAudience: targetAudience,
-                telegram: telegram,
-                wechat: wechat,
-                whatsapp: whatsapp,
-                instagram: instagram,
-                availability: availability,
-              );
-              businessLogoUrl = imageUrl;
+        final businessId = userData?['businessId'] as String?;
+        if (businessId != null) {
+          try {
+            final business = await BusinessService.getBusinessById(businessId);
+            if (business != null) {
+              businessData = business;
+              businessLogoUrl = business.image;
             }
-          }
-        } catch (e) {
-          print('Error loading tutorial data from SharedPreferences: $e');
-        }
-
-        // If no local data, try Firebase
-        if (businessData == null) {
-          final businessId = userData?['businessId'] as String?;
-          if (businessId != null) {
-            try {
-              final business =
-                  await BusinessService.getBusinessById(businessId);
-              if (business != null) {
-                businessData = business;
-                businessLogoUrl = business.image;
-              }
-            } catch (e) {
-              print('Error fetching business data: $e');
-            }
+          } catch (e) {
+            print('Error fetching business data: $e');
           }
         }
       }
@@ -400,7 +350,7 @@ class _AccountScreenState extends State<AccountScreen> {
         AccountTypeManager.isBusiness() ||
         businessDataLocal != null;
 
-    // DEV: override with hardcoded demo data for UI iteration
+    // DEV preview is intentionally disabled for production flows.
     if (kDevAccountPreview) {
       final demoBusiness = BusinessModel(
         id: 'demo',
@@ -430,13 +380,13 @@ class _AccountScreenState extends State<AccountScreen> {
         : '${_userData?['firstName'] as String? ?? 'User'} ${_userData?['lastName'] as String? ?? ''}'
             .trim();
     String email = isBusiness
-        ? (businessDataLocal?.website ?? _userData?['email'] as String? ?? '')
+        ? (_userData?['email'] as String? ?? '')
         : (_userData?['email'] as String? ?? '');
     String profileImageUrl = businessDataLocal?.image ??
         _userData?['profileImageUrl'] as String? ??
         '';
 
-    // DEV: override with hardcoded demo data for UI iteration
+    // DEV preview is intentionally disabled for production flows.
     if (kDevAccountPreview) {
       isBusiness = true;
       final demoBusiness = BusinessModel(
@@ -487,9 +437,8 @@ class _AccountScreenState extends State<AccountScreen> {
               padding: EdgeInsets.zero,
               icon: const Icon(Icons.edit, color: Colors.white, size: 18),
               onPressed: () async {
-                final route = isBusiness
-                    ? businessSetupTutorialScreenRoute
-                    : userInfoScreenRoute;
+                final route =
+                    isBusiness ? myBusinessesScreenRoute : userInfoScreenRoute;
                 final result = await Navigator.pushNamed(context, route);
                 if (result == true && mounted) {
                   clearCache();

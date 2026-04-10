@@ -27,7 +27,7 @@ List<HomeCategoryModel> getHomeCategories() {
     HomeCategoryModel(
       nameGetter: (context) => AppLocalizations.of(context)!.entertainment,
       icon: Icons.music_note,
-      route: onSaleScreenRoute,
+      route: discoverScreenRoute,
     ),
     HomeCategoryModel(
       nameGetter: (context) => AppLocalizations.of(context)!.restaurants,
@@ -44,7 +44,7 @@ List<HomeCategoryModel> getHomeCategories() {
     HomeCategoryModel(
       nameGetter: (context) => AppLocalizations.of(context)!.businesses,
       icon: Icons.business,
-      route: kidsScreenRoute,
+      route: discoverScreenRoute,
     ),
     HomeCategoryModel(
       nameGetter: (context) => AppLocalizations.of(context)!.education,
@@ -136,9 +136,8 @@ class CategoryBtn extends StatelessWidget {
             Icon(
               icon,
               size: 20,
-              color: isActive
-                  ? Colors.white
-                  : Theme.of(context).iconTheme.color,
+              color:
+                  isActive ? Colors.white : Theme.of(context).iconTheme.color,
             ),
             const SizedBox(width: defaultPadding / 2),
             Text(

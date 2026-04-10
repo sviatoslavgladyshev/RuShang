@@ -8,7 +8,7 @@ class AccountTypeManager {
   }
 
   static String? getAccountType() {
-    return _accountType ?? ProductContext.defaultAccountType;
+    return _accountType;
   }
 
   static bool isBusiness() {
@@ -17,5 +17,10 @@ class AccountTypeManager {
 
   static bool isIndividual() {
     return getAccountType() == 'individual';
+  }
+
+  static bool matchesCurrentProduct() {
+    final accountType = getAccountType();
+    return accountType == null || accountType == ProductContext.expectedAccountType;
   }
 }

@@ -1,9 +1,15 @@
-import 'dart:convert';
 import 'package:http/http.dart' as http;
 import 'package:flutter_dotenv/flutter_dotenv.dart';
+import 'package:shop/core/http_json.dart';
 
 class GooglePlacesService {
-  static String get _apiKey => dotenv.env['GOOGLE_PLACES_API_KEY'] ?? '';
+  static String get _apiKey {
+    try {
+      return dotenv.env['GOOGLE_PLACES_API_KEY'] ?? '';
+    } catch (_) {
+      return '';
+    }
+  }
   static const String _baseUrl = 'https://maps.googleapis.com/maps/api/place';
 
   /// Get autocomplete predictions for an address query
@@ -29,7 +35,10 @@ class GooglePlacesService {
       );
 
       if (response.statusCode == 200) {
-        final data = json.decode(response.body);
+        final data = HttpJson.decode(
+          response.body,
+          context: 'Google Places autocomplete',
+        );
         if (data['status'] == 'OK' || data['status'] == 'ZERO_RESULTS') {
           final predictions = data['predictions'] as List<dynamic>? ?? [];
           return predictions
@@ -78,7 +87,10 @@ class GooglePlacesService {
       );
 
       if (response.statusCode == 200) {
-        final data = json.decode(response.body);
+        final data = HttpJson.decode(
+          response.body,
+          context: 'Google Places details',
+        );
         if (data['status'] == 'OK') {
           final result = data['result'] as Map<String, dynamic>?;
           if (result != null) {

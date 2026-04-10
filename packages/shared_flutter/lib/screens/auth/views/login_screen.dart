@@ -7,7 +7,6 @@ import 'package:shop/constants.dart';
 import 'package:shop/l10n/app_localizations.dart';
 import 'package:shop/route/route_constants.dart';
 import 'package:shop/services/auth_service.dart';
-import 'package:shop/services/user_service.dart';
 
 import 'components/auth_image_carousel.dart';
 import 'components/google_mark.dart';
@@ -20,82 +19,106 @@ class LoginScreen extends StatefulWidget {
 }
 
 class _LoginScreenState extends State<LoginScreen> {
-  bool _isSigningIn = false;
+  final _formKey = GlobalKey<FormState>();
+  final _emailController = TextEditingController();
+  final _passwordController = TextEditingController();
 
-  Future<void> _handleGoogleSignIn() async {
-    if (_isSigningIn) return;
+  bool _isEmailSigningIn = false;
+  bool _isGoogleSigningIn = false;
+  bool _obscurePassword = true;
 
-    setState(() => _isSigningIn = true);
+  @override
+  void dispose() {
+    _emailController.dispose();
+    _passwordController.dispose();
+    super.dispose();
+  }
 
-    try {
-      final user = await AuthService.signInWithGoogle();
-      if (!mounted || user == null) return;
+  Future<void> _completeLoginFlow() async {
+    final session = await AuthService.resolveSession(
+      expectedAccountType: ProductContext.expectedAccountType,
+    );
+    if (!mounted) return;
 
-      final hasProfile = await UserService.currentUserDocumentExists();
-      if (!mounted) return;
-
-      if (hasProfile) {
-        final profile = await UserService.getUserData();
-        if (!mounted) return;
-
-        final accountType = profile?['accountType'] as String?;
-        if (accountType != ProductContext.expectedAccountType) {
-          await AuthService.signOut();
-          if (!mounted) return;
-
-          AppToast.show(
-            context,
-            message: ProductContext.isBusinessApp
-                ? 'This account belongs in the client app.'
-                : 'This account belongs in the business app.',
-            backgroundColor: Theme.of(context).colorScheme.error,
-          );
-          return;
-        }
-
-        await UserService.ensureCurrentUserDocument();
-        if (!mounted) return;
-
+    switch (session.state) {
+      case AuthResolutionState.ready:
         Navigator.pushNamedAndRemoveUntil(
           context,
           authCheckScreenRoute,
           (route) => false,
         );
         return;
-      }
+      case AuthResolutionState.missingProfile:
+      case AuthResolutionState.needsBusinessProfile:
+        Navigator.pushNamedAndRemoveUntil(
+          context,
+          signUpScreenRoute,
+          (route) => false,
+        );
+        return;
+      case AuthResolutionState.wrongProductAccountType:
+        await AuthService.signOut();
+        if (!mounted) return;
+        AppToast.show(
+          context,
+          message: ProductContext.isBusinessApp
+              ? 'This account belongs in the client app.'
+              : 'This account belongs in the business app.',
+          backgroundColor: Theme.of(context).colorScheme.error,
+        );
+        return;
+      case AuthResolutionState.unauthenticated:
+        AppToast.show(
+          context,
+          message: 'Please sign in to continue.',
+          backgroundColor: Theme.of(context).colorScheme.error,
+        );
+        return;
+    }
+  }
 
-      Navigator.pushNamedAndRemoveUntil(
-        context,
-        signUpScreenRoute,
-        (route) => false,
+  Future<void> _handleEmailSignIn() async {
+    if (_isEmailSigningIn || !_formKey.currentState!.validate()) return;
+    setState(() => _isEmailSigningIn = true);
+
+    try {
+      await AuthService.loginWithEmail(
+        _emailController.text.trim(),
+        _passwordController.text,
       );
-    } on GoogleAuthFlowException catch (error) {
+      await _completeLoginFlow();
+    } catch (error) {
       if (!mounted) return;
-
-      final l10n = AppLocalizations.of(context);
-      final message = error.error == GoogleAuthFlowError.notConfigured
-          ? (l10n?.googleAuthNotConfigured ??
-              'Google Sign-In is not configured yet. Finish the Firebase setup first.')
-          : (l10n?.googleSignInFailed ??
-              'Google sign-in failed. Please try again.');
-
       AppToast.show(
         context,
-        message: message,
-        backgroundColor: Theme.of(context).colorScheme.error,
-      );
-    } catch (_) {
-      if (!mounted) return;
-
-      AppToast.show(
-        context,
-        message: AppLocalizations.of(context)?.googleSignInFailed ??
-            'Google sign-in failed. Please try again.',
+        message: AuthService.describeAuthError(error),
         backgroundColor: Theme.of(context).colorScheme.error,
       );
     } finally {
       if (mounted) {
-        setState(() => _isSigningIn = false);
+        setState(() => _isEmailSigningIn = false);
+      }
+    }
+  }
+
+  Future<void> _handleGoogleSignIn() async {
+    if (_isGoogleSigningIn) return;
+    setState(() => _isGoogleSigningIn = true);
+
+    try {
+      final user = await AuthService.signInWithGoogle();
+      if (user == null || !mounted) return;
+      await _completeLoginFlow();
+    } catch (error) {
+      if (!mounted) return;
+      AppToast.show(
+        context,
+        message: AuthService.describeAuthError(error),
+        backgroundColor: Theme.of(context).colorScheme.error,
+      );
+    } finally {
+      if (mounted) {
+        setState(() => _isGoogleSigningIn = false);
       }
     }
   }
@@ -113,66 +136,156 @@ class _LoginScreenState extends State<LoginScreen> {
               top: false,
               child: Padding(
                 padding: const EdgeInsets.all(defaultPadding * 1.5),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      l10n?.welcomeBack ?? 'Welcome back!',
-                      style: Theme.of(context).textTheme.headlineSmall,
-                    ),
-                    const SizedBox(height: defaultPadding),
-                    Text(
-                      ProductContext.isBusinessApp
-                          ? 'Use your Google account to sign in to the business workspace.'
-                          : (l10n?.googleAuthDescription ??
-                              'Use your Google account to continue into RuShang.'),
-                      style: Theme.of(context).textTheme.bodyMedium,
-                    ),
-                    const SizedBox(height: defaultPadding * 1.5),
-                    SizedBox(
-                      width: double.infinity,
-                      child: ShadcnPrimaryButton(
-                        color: blackColor,
-                        onPressed: _isSigningIn ? null : _handleGoogleSignIn,
-                        loading: _isSigningIn,
-                        child: Row(
-                          mainAxisSize: MainAxisSize.min,
-                          children: [
-                            const GoogleMark(onDark: true),
-                            const SizedBox(width: 12),
-                            Text(
-                              l10n?.signInWithGoogle ?? 'Sign in with Google',
-                            ),
-                          ],
+                child: Form(
+                  key: _formKey,
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        l10n?.welcomeBack ?? 'Welcome back!',
+                        style: Theme.of(context).textTheme.headlineSmall,
+                      ),
+                      const SizedBox(height: defaultPadding),
+                      Text(
+                        ProductContext.isBusinessApp
+                            ? 'Sign in to manage your business profile, bookings, coupons, and connections.'
+                            : 'Sign in to discover places, manage bookings, and save your favorites.',
+                        style: Theme.of(context).textTheme.bodyMedium,
+                      ),
+                      const SizedBox(height: defaultPadding * 1.5),
+                      AppTextFormField(
+                        controller: _emailController,
+                        hintText: l10n?.emailAddress ?? 'Email address',
+                        keyboardType: TextInputType.emailAddress,
+                        validator: (value) {
+                          final email = value?.trim() ?? '';
+                          if (email.isEmpty) {
+                            return l10n?.enterYourEmail ??
+                                'Please enter your email';
+                          }
+                          if (!email.contains('@')) {
+                            return l10n?.pleaseEnterValidEmail ??
+                                'Please enter a valid email address';
+                          }
+                          return null;
+                        },
+                      ),
+                      const SizedBox(height: defaultPadding),
+                      AppTextFormField(
+                        controller: _passwordController,
+                        hintText: l10n?.password ?? 'Password',
+                        obscureText: _obscurePassword,
+                        validator: (value) {
+                          if ((value ?? '').isEmpty) {
+                            return l10n?.enterPassword ??
+                                'Please enter your password';
+                          }
+                          return null;
+                        },
+                        suffixIcon: IconButton(
+                          onPressed: () {
+                            setState(() => _obscurePassword = !_obscurePassword);
+                          },
+                          icon: Icon(
+                            _obscurePassword
+                                ? Icons.visibility_off_outlined
+                                : Icons.visibility_outlined,
+                          ),
                         ),
                       ),
-                    ),
-                    const SizedBox(height: defaultPadding),
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: [
-                        Text(l10n?.noAccount ?? "Don't have an account?"),
-                        GestureDetector(
-                          onTap: () {
-                            Navigator.pushNamed(context, signUpScreenRoute);
+                      const SizedBox(height: defaultPadding / 2),
+                      Align(
+                        alignment: Alignment.centerRight,
+                        child: AppTextButton(
+                          onPressed: () {
+                            Navigator.pushNamed(
+                              context,
+                              passwordRecoveryScreenRoute,
+                            );
                           },
-                          child: Padding(
-                            padding: const EdgeInsets.symmetric(
-                              horizontal: 8,
-                              vertical: 4,
-                            ),
-                            child: Text(
-                              l10n?.signUp ?? 'Sign up',
-                              style: const TextStyle(
-                                color: blackColor,
-                                fontWeight: FontWeight.w600,
-                              ),
+                          child: Text(
+                            l10n?.forgotPassword ?? 'Forgot password?',
+                            style: const TextStyle(
+                              color: blackColor,
+                              fontWeight: FontWeight.w600,
                             ),
                           ),
                         ),
-                      ],
-                    ),
-                  ],
+                      ),
+                      const SizedBox(height: defaultPadding / 2),
+                      SizedBox(
+                        width: double.infinity,
+                        child: ShadcnPrimaryButton(
+                          color: blackColor,
+                          onPressed:
+                              _isEmailSigningIn ? null : _handleEmailSignIn,
+                          loading: _isEmailSigningIn,
+                          child: Text(l10n?.login ?? 'Log in'),
+                        ),
+                      ),
+                      const SizedBox(height: defaultPadding * 1.5),
+                      Row(
+                        children: [
+                          const Expanded(child: Divider()),
+                          Padding(
+                            padding: const EdgeInsets.symmetric(
+                              horizontal: defaultPadding,
+                            ),
+                            child: Text(
+                              'or',
+                              style: Theme.of(context).textTheme.bodySmall,
+                            ),
+                          ),
+                          const Expanded(child: Divider()),
+                        ],
+                      ),
+                      const SizedBox(height: defaultPadding * 1.5),
+                      SizedBox(
+                        width: double.infinity,
+                        child: ShadcnPrimaryButton(
+                          color: blackColor,
+                          onPressed:
+                              _isGoogleSigningIn ? null : _handleGoogleSignIn,
+                          loading: _isGoogleSigningIn,
+                          child: Row(
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              const GoogleMark(onDark: true),
+                              const SizedBox(width: 12),
+                              Text(
+                                l10n?.signInWithGoogle ?? 'Sign in with Google',
+                              ),
+                            ],
+                          ),
+                        ),
+                      ),
+                      const SizedBox(height: defaultPadding),
+                      Row(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: [
+                          Text(l10n?.noAccount ?? "Don't have an account?"),
+                          GestureDetector(
+                            onTap: () {
+                              Navigator.pushNamed(context, signUpScreenRoute);
+                            },
+                            child: Padding(
+                              padding: const EdgeInsets.symmetric(
+                                horizontal: 8,
+                                vertical: 4,
+                              ),
+                              child: Text(
+                                l10n?.signUp ?? 'Sign up',
+                                style: const TextStyle(
+                                  color: blackColor,
+                                  fontWeight: FontWeight.w600,
+                                ),
+                              ),
+                            ),
+                          ),
+                        ],
+                      ),
+                    ],
+                  ),
                 ),
               ),
             ),

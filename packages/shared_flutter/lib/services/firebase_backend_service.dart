@@ -10,8 +10,18 @@ class FirebaseBackendService {
       firestore.collection('users');
   static CollectionReference<Map<String, dynamic>> get businesses =>
       firestore.collection('businesses');
+  static CollectionReference<Map<String, dynamic>> get bookings =>
+      firestore.collection('bookings');
   static CollectionReference<Map<String, dynamic>> get serviceRequests =>
       firestore.collection('serviceRequests');
+  static CollectionReference<Map<String, dynamic>> get coupons =>
+      firestore.collection('coupons');
+  static CollectionReference<Map<String, dynamic>> get favorites =>
+      firestore.collection('favorites');
+  static CollectionReference<Map<String, dynamic>> get availabilitySchedules =>
+      firestore.collection('availabilitySchedules');
+  static CollectionReference<Map<String, dynamic>> get businessConnections =>
+      firestore.collection('businessConnections');
   static CollectionReference<Map<String, dynamic>> get businessOffers =>
       firestore.collection('businessOffers');
   static CollectionReference<Map<String, dynamic>> get b2bOffers =>

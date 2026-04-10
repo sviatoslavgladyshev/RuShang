@@ -1,12 +1,10 @@
 import 'dart:async';
 
-import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:intl/intl.dart';
-import 'package:shop/services/business_service.dart';
-import 'package:shop/services/firebase_backend_service.dart';
-import 'package:shop/services/user_service.dart';
+import 'package:shop/services/backend_api_service.dart';
+import 'package:shop/utils/account_type_manager.dart';
 
-/// Status of a service request
+/// Compatibility layer over the canonical backend booking API.
 enum ServiceRequestStatus {
   pending,
   accepted,
@@ -34,11 +32,28 @@ extension ServiceRequestStatusExtension on ServiceRequestStatus {
     }
   }
 
+  String get apiValue {
+    switch (this) {
+      case ServiceRequestStatus.pending:
+        return 'pending';
+      case ServiceRequestStatus.accepted:
+      case ServiceRequestStatus.inProgress:
+        return 'confirmed';
+      case ServiceRequestStatus.rejected:
+        return 'rejected';
+      case ServiceRequestStatus.completed:
+        return 'completed';
+      case ServiceRequestStatus.cancelled:
+        return 'cancelled';
+    }
+  }
+
   static ServiceRequestStatus fromString(String value) {
     switch (value) {
       case 'pending':
         return ServiceRequestStatus.pending;
       case 'accepted':
+      case 'confirmed':
         return ServiceRequestStatus.accepted;
       case 'rejected':
         return ServiceRequestStatus.rejected;
@@ -82,6 +97,9 @@ class ServiceRequestModel {
   final DateTime createdAt;
   final DateTime? acceptedAt;
   final DateTime? completedAt;
+  final int partySize;
+  final String? couponId;
+  final String? couponCode;
 
   ServiceRequestModel({
     required this.id,
@@ -111,13 +129,23 @@ class ServiceRequestModel {
     required this.createdAt,
     this.acceptedAt,
     this.completedAt,
+    this.partySize = 1,
+    this.couponId,
+    this.couponCode,
   });
 
-  static DateTime? _parseTimestamp(dynamic value) {
-    return FirebaseBackendService.parseTimestamp(value);
+  static DateTime? _parseDate(dynamic value) {
+    final raw = value?.toString() ?? '';
+    if (raw.isEmpty) return null;
+    return DateTime.tryParse(raw);
   }
 
   factory ServiceRequestModel.fromMap(Map<String, dynamic> map, String id) {
+    final discountSnapshot = map['discountSnapshot'] is Map<String, dynamic>
+        ? Map<String, dynamic>.from(
+            map['discountSnapshot'] as Map<String, dynamic>)
+        : null;
+
     return ServiceRequestModel(
       id: id,
       businessId: map['businessId'] as String? ?? '',
@@ -125,32 +153,43 @@ class ServiceRequestModel {
       businessName: map['businessName'] as String? ?? '',
       businessImage: map['businessImage'] as String?,
       serviceId: map['serviceId'] as String?,
-      serviceName: map['serviceName'] as String? ?? 'Service',
-      description: map['description'] as String?,
-      userId: map['userId'] as String? ?? '',
-      userName: map['userName'] as String? ?? '',
-      userEmail: map['userEmail'] as String?,
-      userPhone: map['userPhone'] as String?,
-      userImage: map['userImage'] as String?,
-      preferredDate: map['preferredDate'] as String?,
-      preferredTime: map['preferredTime'] as String?,
-      scheduledDate: map['scheduledDate'] as String?,
-      scheduledTime: map['scheduledTime'] as String?,
+      serviceName: map['serviceName'] as String? ?? 'Reservation',
+      description: map['description'] as String? ?? map['notes'] as String?,
+      userId: map['userId'] as String? ?? map['clientUserId'] as String? ?? '',
+      userName:
+          map['userName'] as String? ?? map['clientName'] as String? ?? '',
+      userEmail: map['userEmail'] as String? ?? map['clientEmail'] as String?,
+      userPhone: map['userPhone'] as String? ?? map['clientPhone'] as String?,
+      userImage: map['userImage'] as String? ?? map['clientImage'] as String?,
+      preferredDate:
+          map['preferredDate'] as String? ?? map['bookingDate'] as String?,
+      preferredTime:
+          map['preferredTime'] as String? ?? map['bookingTime'] as String?,
+      scheduledDate:
+          map['scheduledDate'] as String? ?? map['bookingDate'] as String?,
+      scheduledTime:
+          map['scheduledTime'] as String? ?? map['bookingTime'] as String?,
       status: ServiceRequestStatusExtension.fromString(
         map['status'] as String? ?? 'pending',
       ),
-      statusHistory: (map['statusHistory'] as List<dynamic>?)
-              ?.map((entry) => Map<String, dynamic>.from(entry as Map))
-              .toList() ??
-          const [],
+      statusHistory: (map['statusHistory'] as List<dynamic>? ?? const [])
+          .map((entry) => Map<String, dynamic>.from(entry as Map))
+          .toList(),
       estimatedPrice: (map['estimatedPrice'] as num?)?.toDouble(),
       finalPrice: (map['finalPrice'] as num?)?.toDouble(),
-      currency: map['currency'] as String? ?? 'CNY',
-      userNotes: map['userNotes'] as String?,
+      currency: discountSnapshot?['currency'] as String? ??
+          map['currency'] as String? ??
+          'CNY',
+      userNotes: map['userNotes'] as String? ?? map['notes'] as String?,
       businessNotes: map['businessNotes'] as String?,
-      createdAt: _parseTimestamp(map['createdAt']) ?? DateTime.now(),
-      acceptedAt: _parseTimestamp(map['acceptedAt']),
-      completedAt: _parseTimestamp(map['completedAt']),
+      createdAt: _parseDate(map['createdAt']) ?? DateTime.now(),
+      acceptedAt:
+          _parseDate(map['confirmedAt']) ?? _parseDate(map['acceptedAt']),
+      completedAt: _parseDate(map['completedAt']),
+      partySize: (map['partySize'] as num?)?.toInt() ?? 1,
+      couponId: map['couponId'] as String?,
+      couponCode:
+          map['couponCode'] as String? ?? discountSnapshot?['code'] as String?,
     );
   }
 }
@@ -164,87 +203,69 @@ class ServiceRequestService {
     String? preferredDate,
     String? preferredTime,
     Map<String, String>? contactInfo,
+    int partySize = 2,
+    String? couponId,
+    String? couponCode,
   }) async {
-    final userId = FirebaseBackendService.currentUserId;
-    if (userId == null) {
-      throw Exception('Authentication required');
-    }
+    final response = await BackendApiService.postClient(
+      '/client/bookings',
+      body: {
+        'businessId': businessId,
+        'serviceId': serviceId,
+        'serviceName': serviceName,
+        'bookingDate': preferredDate,
+        'bookingTime': preferredTime,
+        'notes': description,
+        'partySize': partySize,
+        'couponId': couponId,
+        'couponCode': couponCode,
+        'source': 'client_app',
+        if (contactInfo != null) 'contactInfo': contactInfo,
+      }..removeWhere((key, value) => value == null),
+    );
 
-    final user = await UserService.getUserData();
-    final business = await BusinessService.getBusinessById(businessId);
-    if (business == null) {
-      throw Exception('Business not found');
-    }
-
-    final doc = FirebaseBackendService.serviceRequests.doc();
-    final payload = <String, dynamic>{
-      'businessId': businessId,
-      'businessOwnerId': business.ownerId ?? '',
-      'businessName': business.title,
-      'businessImage': business.image,
-      'serviceId': serviceId,
-      'serviceName': serviceName,
-      'description': description,
-      'userId': userId,
-      'userName': user?['businessName'] as String? ??
-          user?['firstName'] as String? ??
-          FirebaseBackendService.auth.currentUser?.displayName ??
-          'User',
-      'userEmail': contactInfo?['email'] ?? user?['email'],
-      'userPhone': contactInfo?['phone'] ?? user?['phone'],
-      'userImage': user?['profileImageUrl'],
-      'preferredDate': preferredDate,
-      'preferredTime': preferredTime,
-      'status': ServiceRequestStatus.pending.value,
-      'statusHistory': [
-        {
-          'status': ServiceRequestStatus.pending.value,
-          'note': 'created',
-          'createdAt': DateTime.now().toIso8601String(),
-        },
-      ],
-      'currency': 'CNY',
-      'userNotes': description,
-      'createdAt': FieldValue.serverTimestamp(),
-      'updatedAt': FieldValue.serverTimestamp(),
-    }..removeWhere((_, value) => value == null);
-
-    await doc.set(payload);
+    final data = response['data'];
+    if (data is! Map) return null;
     return ServiceRequestModel.fromMap(
-      {
-        ...payload,
-        'createdAt': DateTime.now().toIso8601String(),
-      },
-      doc.id,
+      Map<String, dynamic>.from(data),
+      data['id']?.toString() ?? '',
     );
   }
 
-  static Future<List<ServiceRequestModel>> getUserRequests({String? status}) async {
-    final userId = FirebaseBackendService.currentUserId;
-    if (userId == null) return [];
-
-    final snapshot = await FirebaseBackendService.serviceRequests
-        .where('userId', isEqualTo: userId)
-        .get();
-
-    final items = snapshot.docs
-        .map((doc) => ServiceRequestModel.fromMap(doc.data(), doc.id))
+  static Future<List<ServiceRequestModel>> getUserRequests(
+      {String? status}) async {
+    final response = await BackendApiService.getClient(
+      '/client/bookings',
+      queryParameters: {
+        if (status != null && status.isNotEmpty) 'status': _statusToApi(status),
+      },
+    );
+    final items = (response['data'] as List<dynamic>? ?? const [])
+        .whereType<Map>()
+        .map((doc) => ServiceRequestModel.fromMap(
+              Map<String, dynamic>.from(doc),
+              (doc as Map)['id']?.toString() ?? '',
+            ))
         .toList();
     items.sort((a, b) => b.createdAt.compareTo(a.createdAt));
     if (status == null) return items;
     return items.where((item) => item.status.value == status).toList();
   }
 
-  static Future<List<ServiceRequestModel>> getBusinessRequests({String? status}) async {
-    final userId = FirebaseBackendService.currentUserId;
-    if (userId == null) return [];
-
-    final snapshot = await FirebaseBackendService.serviceRequests
-        .where('businessOwnerId', isEqualTo: userId)
-        .get();
-
-    final items = snapshot.docs
-        .map((doc) => ServiceRequestModel.fromMap(doc.data(), doc.id))
+  static Future<List<ServiceRequestModel>> getBusinessRequests(
+      {String? status}) async {
+    final response = await BackendApiService.getBusiness(
+      '/business/bookings',
+      queryParameters: {
+        if (status != null && status.isNotEmpty) 'status': _statusToApi(status),
+      },
+    );
+    final items = (response['data'] as List<dynamic>? ?? const [])
+        .whereType<Map>()
+        .map((doc) => ServiceRequestModel.fromMap(
+              Map<String, dynamic>.from(doc),
+              (doc as Map)['id']?.toString() ?? '',
+            ))
         .toList();
     items.sort((a, b) => b.createdAt.compareTo(a.createdAt));
     if (status == null) return items;
@@ -262,8 +283,8 @@ class ServiceRequestService {
         businessName: 'My Business',
         businessImage: null,
         serviceId: 'svc_001',
-        serviceName: 'Haircut',
-        description: 'Basic haircut with style',
+        serviceName: 'Reservation',
+        description: 'Window table if possible',
         userId: 'user_001',
         userName: 'Alice Zhang',
         userEmail: 'alice@example.com',
@@ -272,10 +293,10 @@ class ServiceRequestService {
         preferredDate: DateFormat('yyyy-MM-dd').format(now),
         preferredTime: '14:30',
         scheduledDate: DateFormat('yyyy-MM-dd').format(now),
-        scheduledTime: '15:00',
+        scheduledTime: '14:30',
         status: ServiceRequestStatus.pending,
         statusHistory: const [],
-        estimatedPrice: 88,
+        estimatedPrice: null,
         finalPrice: null,
         currency: 'CNY',
         userNotes: 'Prefer afternoon slot',
@@ -283,6 +304,7 @@ class ServiceRequestService {
         createdAt: now.subtract(const Duration(days: 1)),
         acceptedAt: null,
         completedAt: null,
+        partySize: 2,
       ),
       ServiceRequestModel(
         id: 'sample_req_2',
@@ -291,20 +313,22 @@ class ServiceRequestService {
         businessName: 'My Business',
         businessImage: null,
         serviceId: 'svc_002',
-        serviceName: 'Facial Treatment',
-        description: 'Deep cleansing and hydration',
+        serviceName: 'Reservation',
+        description: 'Birthday dinner',
         userId: 'user_002',
         userName: 'Boris Ivanov',
         userEmail: 'boris@example.com',
         userPhone: '+7 900 000 00 00',
         userImage: null,
-        preferredDate: DateFormat('yyyy-MM-dd').format(now.add(const Duration(days: 1))),
+        preferredDate:
+            DateFormat('yyyy-MM-dd').format(now.add(const Duration(days: 1))),
         preferredTime: '10:00',
-        scheduledDate: DateFormat('yyyy-MM-dd').format(now.add(const Duration(days: 1))),
-        scheduledTime: '10:30',
+        scheduledDate:
+            DateFormat('yyyy-MM-dd').format(now.add(const Duration(days: 1))),
+        scheduledTime: '10:00',
         status: ServiceRequestStatus.accepted,
         statusHistory: const [],
-        estimatedPrice: 120,
+        estimatedPrice: null,
         finalPrice: null,
         currency: 'CNY',
         userNotes: null,
@@ -312,6 +336,7 @@ class ServiceRequestService {
         createdAt: now.subtract(const Duration(days: 3)),
         acceptedAt: now.subtract(const Duration(days: 1)),
         completedAt: null,
+        partySize: 4,
       ),
     ];
 
@@ -333,8 +358,7 @@ class ServiceRequestService {
         'estimatedPrice': estimatedPrice,
         'scheduledDate': scheduledDate,
         'scheduledTime': scheduledTime,
-        'businessNotes': businessNotes,
-        'acceptedAt': FieldValue.serverTimestamp(),
+        'notes': businessNotes,
       },
     );
   }
@@ -343,23 +367,33 @@ class ServiceRequestService {
     return _updateStatus(
       requestId,
       status: ServiceRequestStatus.rejected,
-      extra: {'businessNotes': reason},
+      extra: {'notes': reason},
     );
   }
 
-  static Future<bool> cancel(String requestId, {String? reason}) {
-    return _updateStatus(
-      requestId,
-      status: ServiceRequestStatus.cancelled,
-      extra: {'businessNotes': reason},
+  static Future<bool> cancel(String requestId, {String? reason}) async {
+    if (AccountTypeManager.isBusiness()) {
+      return _updateStatus(
+        requestId,
+        status: ServiceRequestStatus.cancelled,
+        extra: {'cancellationReason': reason, 'notes': reason},
+      );
+    }
+
+    await BackendApiService.postClient(
+      '/client/bookings/$requestId/cancel',
+      body: {
+        if (reason != null && reason.isNotEmpty) 'cancellationReason': reason,
+      },
     );
+    return true;
   }
 
   static Future<bool> startProgress(String requestId, {String? note}) {
     return _updateStatus(
       requestId,
-      status: ServiceRequestStatus.inProgress,
-      extra: {'businessNotes': note},
+      status: ServiceRequestStatus.accepted,
+      extra: {'notes': note},
     );
   }
 
@@ -373,8 +407,7 @@ class ServiceRequestService {
       status: ServiceRequestStatus.completed,
       extra: {
         'finalPrice': finalPrice,
-        'businessNotes': completionNotes,
-        'completedAt': FieldValue.serverTimestamp(),
+        'notes': completionNotes,
       },
     );
   }
@@ -384,60 +417,48 @@ class ServiceRequestService {
     required ServiceRequestStatus status,
     Map<String, dynamic>? extra,
   }) async {
-    final ref = FirebaseBackendService.serviceRequests.doc(requestId);
-    final snapshot = await ref.get();
-    if (!snapshot.exists) return false;
-
-    final current = snapshot.data()!;
-    final history = (current['statusHistory'] as List<dynamic>?)
-            ?.map((entry) => Map<String, dynamic>.from(entry as Map))
-            .toList() ??
-        <Map<String, dynamic>>[];
-    history.add({
-      'status': status.value,
-      'note': extra?['businessNotes'] ?? extra?['note'],
-      'createdAt': DateTime.now().toIso8601String(),
-    });
-
-    await ref.set(
-      {
-        'status': status.value,
-        'statusHistory': history,
-        'updatedAt': FieldValue.serverTimestamp(),
+    await BackendApiService.postBusiness(
+      '/business/bookings/$requestId/status',
+      body: {
+        'status': status.apiValue,
         ...?extra,
-      }..removeWhere((_, value) => value == null),
-      SetOptions(merge: true),
+      }..removeWhere((key, value) => value == null),
     );
-
     return true;
   }
 
   static Future<int> getPendingCount() async {
-    final items = await getBusinessRequests(status: ServiceRequestStatus.pending.value);
+    final items =
+        await getBusinessRequests(status: ServiceRequestStatus.pending.value);
     return items.length;
   }
 
-  static Future<List<ServiceRequestModel>> getRecentUserRequests({int limit = 5}) async {
+  static Future<List<ServiceRequestModel>> getRecentUserRequests(
+      {int limit = 5}) async {
     final items = await getUserRequests();
     return items.take(limit).toList();
   }
 
-  static Stream<List<ServiceRequestModel>> getRequestsStream({String type = 'user'}) {
-    final userId = FirebaseBackendService.currentUserId;
-    if (userId == null) {
-      return const Stream.empty();
+  static Stream<List<ServiceRequestModel>> getRequestsStream(
+      {String type = 'user'}) async* {
+    yield await _loadRequestsByType(type: type);
+    yield* Stream.periodic(const Duration(seconds: 30)).asyncMap(
+      (_) => _loadRequestsByType(type: type),
+    );
+  }
+
+  static Future<List<ServiceRequestModel>> _loadRequestsByType(
+      {required String type}) {
+    return type == 'business' ? getBusinessRequests() : getUserRequests();
+  }
+
+  static String _statusToApi(String status) {
+    switch (status) {
+      case 'accepted':
+      case 'in_progress':
+        return 'confirmed';
+      default:
+        return status;
     }
-
-    final query = type == 'business'
-        ? FirebaseBackendService.serviceRequests.where('businessOwnerId', isEqualTo: userId)
-        : FirebaseBackendService.serviceRequests.where('userId', isEqualTo: userId);
-
-    return query.snapshots().map((snapshot) {
-      final items = snapshot.docs
-          .map((doc) => ServiceRequestModel.fromMap(doc.data(), doc.id))
-          .toList();
-      items.sort((a, b) => b.createdAt.compareTo(a.createdAt));
-      return items;
-    });
   }
 }

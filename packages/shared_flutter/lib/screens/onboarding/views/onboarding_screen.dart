@@ -264,7 +264,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                         width: 16,
                         height: 16,
                         child: SvgPicture.asset(
-                          "assets/icons/Arrow - Right.svg",
+                          "assets/icons/Arrow-Right.svg",
                           colorFilter: const ColorFilter.mode(whiteColor, BlendMode.srcIn),
                         ),
                       ),

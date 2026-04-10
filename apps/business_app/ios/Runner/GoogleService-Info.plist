@@ -2,6 +2,10 @@
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
 <dict>
+	<key>CLIENT_ID</key>
+	<string>91931949948-cv8g0hpbn196m64s53d0qq15u13ebo10.apps.googleusercontent.com</string>
+	<key>REVERSED_CLIENT_ID</key>
+	<string>com.googleusercontent.apps.91931949948-cv8g0hpbn196m64s53d0qq15u13ebo10</string>
 	<key>API_KEY</key>
 	<string>AIzaSyBA9izn_n2nE3cUVEy6otJbofM-3RWB9YQ</string>
 	<key>GCM_SENDER_ID</key>
@@ -9,7 +13,7 @@
 	<key>PLIST_VERSION</key>
 	<string>1</string>
 	<key>BUNDLE_ID</key>
-	<string>com.example.shop</string>
+	<string>com.orienta.app</string>
 	<key>PROJECT_ID</key>
 	<string>orienta-cn</string>
 	<key>STORAGE_BUCKET</key>
@@ -25,6 +29,6 @@
 	<key>IS_SIGNIN_ENABLED</key>
 	<true></true>
 	<key>GOOGLE_APP_ID</key>
-	<string>1:91931949948:ios:dacb3dda1319066ced82f9</string>
+	<string>1:91931949948:ios:9d44e412f3ef5ed0ed82f9</string>
 </dict>
 </plist>

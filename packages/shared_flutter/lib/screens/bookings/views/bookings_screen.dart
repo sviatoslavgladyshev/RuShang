@@ -86,8 +86,10 @@ class _BookingsScreenState extends State<BookingsScreen> {
 
   final List<String?> _statusOrder = [
     null,
-    'in_progress',
+    'pending',
+    'accepted',
     'completed',
+    'cancelled',
   ];
 
   @override
@@ -181,9 +183,8 @@ class _BookingsScreenState extends State<BookingsScreen> {
     final query = _searchController.text.trim().toLowerCase();
 
     bool matchesStatus(ServiceRequestModel r) {
-      // In the bookings tab we only show in-progress and completed bookings by default.
       if (_selectedStatus == null) {
-        return r.status.value == 'in_progress' || r.status.value == 'completed';
+        return true;
       }
       return r.status.value == _selectedStatus;
     }
@@ -705,13 +706,16 @@ class _BookingsScreenState extends State<BookingsScreen> {
                       color: Colors.white,
                       margin: const EdgeInsets.only(bottom: defaultPadding),
                       child: GestureDetector(
-                        onTap: () {
-                          Navigator.push(
+                        onTap: () async {
+                          final updated = await Navigator.push(
                             context,
                             createCustomPageRoute(
                               child: BookingDetailsScreen(request: request),
                             ),
                           );
+                          if (updated == true) {
+                            _loadRequests();
+                          }
                         },
                         child: Padding(
                           padding: const EdgeInsets.all(defaultPadding),

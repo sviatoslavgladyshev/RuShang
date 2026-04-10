@@ -1,5 +1,6 @@
 import 'dart:convert';
 import 'package:http/http.dart' as http;
+import 'package:shop/core/http_json.dart';
 
 class TranslationService {
   static String? _googleApiKey;
@@ -136,7 +137,10 @@ class TranslationService {
         .timeout(const Duration(seconds: 10));
 
     if (response.statusCode == 200) {
-      final data = jsonDecode(response.body);
+      final data = HttpJson.decode(
+        response.body,
+        context: 'Google Translate API',
+      );
       final translations = data['data']['translations'] as List;
       return translations.map((t) => t['translatedText'] as String).toList();
     } else {
@@ -336,7 +340,10 @@ class TranslationService {
       final response = await http.get(url).timeout(const Duration(seconds: 10));
       
       if (response.statusCode == 200) {
-        final data = json.decode(response.body);
+        final data = HttpJson.decode(
+          response.body,
+          context: 'MyMemory translate API',
+        );
       final responseStatus = data['responseStatus'] as int?;
 
       if (responseStatus == 200 && data['responseData'] != null) {

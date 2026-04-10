@@ -35,7 +35,16 @@ class _SignUpScreenState extends State<SignUpScreen> {
   int _currentStep = 1;
   String _accountType = 'individual';
   bool _isSigningIn = false;
+  bool _isCreatingEmailAccount = false;
   bool _isSubmittingBusiness = false;
+  bool _obscurePassword = true;
+  bool _obscureConfirmPassword = true;
+
+  final TextEditingController _fullNameController = TextEditingController();
+  final TextEditingController _emailController = TextEditingController();
+  final TextEditingController _passwordController = TextEditingController();
+  final TextEditingController _confirmPasswordController =
+      TextEditingController();
 
   final TextEditingController _businessNameController = TextEditingController();
   final TextEditingController _businessDescriptionController =
@@ -62,12 +71,16 @@ class _SignUpScreenState extends State<SignUpScreen> {
     _businessPhoneCountryCode = '+86';
     _updateStatusBarForCarousel(0);
     WidgetsBinding.instance.addPostFrameCallback((_) {
-      _redirectIfProfileExists();
+      _bootstrapExistingSession();
     });
   }
 
   @override
   void dispose() {
+    _fullNameController.dispose();
+    _emailController.dispose();
+    _passwordController.dispose();
+    _confirmPasswordController.dispose();
     _businessNameController.dispose();
     _businessDescriptionController.dispose();
     _businessAddressController.dispose();
@@ -77,15 +90,226 @@ class _SignUpScreenState extends State<SignUpScreen> {
     super.dispose();
   }
 
-  Future<void> _redirectIfProfileExists() async {
-    final hasProfile = await UserService.currentUserDocumentExists();
-    if (!mounted || !hasProfile) return;
+  Future<void> _bootstrapExistingSession() async {
+    final authProfile = UserService.getCurrentAuthUserProfile();
+    if (authProfile != null) {
+      _prefillFromAuthProfile(authProfile);
+    }
 
-    Navigator.pushNamedAndRemoveUntil(
-      context,
-      authCheckScreenRoute,
-      (route) => false,
+    final session = await AuthService.resolveSession(
+      expectedAccountType: ProductContext.expectedAccountType,
     );
+    if (!mounted) return;
+
+    if (session.state == AuthResolutionState.ready) {
+      Navigator.pushNamedAndRemoveUntil(
+        context,
+        authCheckScreenRoute,
+        (route) => false,
+      );
+      return;
+    }
+
+    if (session.state == AuthResolutionState.wrongProductAccountType) {
+      await AuthService.signOut();
+      if (!mounted) return;
+      AppToast.show(
+        context,
+        message: ProductContext.isBusinessApp
+            ? 'This account belongs in the client app.'
+            : 'This account belongs in the business app.',
+        backgroundColor: Theme.of(context).colorScheme.error,
+      );
+      return;
+    }
+
+    if (ProductContext.isBusinessApp && session.isAuthenticated) {
+      final profile =
+          session.profile ?? authProfile ?? const <String, dynamic>{};
+      _prefillFromProfile(profile);
+      setState(() => _currentStep = 2);
+    }
+  }
+
+  void _prefillFromAuthProfile(Map<String, dynamic> profile) {
+    final firstName = (profile['firstName'] as String? ?? '').trim();
+    final lastName = (profile['lastName'] as String? ?? '').trim();
+    final fullName =
+        [firstName, lastName].where((part) => part.isNotEmpty).join(' ').trim();
+    if (fullName.isNotEmpty && _fullNameController.text.trim().isEmpty) {
+      _fullNameController.text = fullName;
+    }
+    final email = (profile['email'] as String? ?? '').trim();
+    if (email.isNotEmpty && _emailController.text.trim().isEmpty) {
+      _emailController.text = email;
+    }
+    final businessName = (profile['businessName'] as String? ?? '').trim();
+    if (businessName.isNotEmpty &&
+        _businessNameController.text.trim().isEmpty) {
+      _businessNameController.text = businessName;
+    }
+  }
+
+  void _prefillFromProfile(Map<String, dynamic> profile) {
+    _prefillFromAuthProfile(profile);
+    if (_businessCategory == null) {
+      _businessCategory = (profile['businessCategory'] as String?)?.trim();
+    }
+    if (_businessDescriptionController.text.trim().isEmpty) {
+      _businessDescriptionController.text =
+          (profile['businessDescription'] as String? ?? '').trim();
+    }
+    if (_businessAddressController.text.trim().isEmpty) {
+      _businessAddressController.text =
+          (profile['businessAddress'] as String? ?? '').trim();
+    }
+    if (_businessPhoneController.text.trim().isEmpty) {
+      _businessPhoneController.text =
+          (profile['businessPhone'] as String? ?? '').trim();
+    }
+    if (_businessWebsiteController.text.trim().isEmpty) {
+      _businessWebsiteController.text =
+          (profile['businessWebsite'] as String? ?? '').trim();
+    }
+  }
+
+  ({String firstName, String? lastName}) _splitFullName(String value) {
+    final trimmed = value.trim();
+    if (trimmed.isEmpty) {
+      return (firstName: 'User', lastName: null);
+    }
+    final parts = trimmed.split(RegExp(r'\s+'));
+    return (
+      firstName: parts.first,
+      lastName: parts.length > 1 ? parts.skip(1).join(' ') : null,
+    );
+  }
+
+  Future<void> _prepareBusinessBootstrap({
+    required String firstName,
+    String? lastName,
+    String? email,
+  }) async {
+    await UserService.saveUserData(
+      firstName: firstName,
+      language: await UserService.getCurrentLanguage(),
+      additionalData: {
+        'email': email,
+        'lastName': lastName,
+        'accountType': 'business',
+      },
+    );
+  }
+
+  Future<void> _handleEmailContinue() async {
+    if (_isCreatingEmailAccount) return;
+
+    final fullName = _fullNameController.text.trim();
+    final email = _emailController.text.trim();
+    final password = _passwordController.text;
+    final confirmPassword = _confirmPasswordController.text;
+
+    if (fullName.isEmpty) {
+      AppToast.show(
+        context,
+        message: 'Please enter your full name.',
+        backgroundColor: Theme.of(context).colorScheme.error,
+      );
+      return;
+    }
+    if (email.isEmpty || !email.contains('@')) {
+      AppToast.show(
+        context,
+        message: 'Please enter a valid email address.',
+        backgroundColor: Theme.of(context).colorScheme.error,
+      );
+      return;
+    }
+
+    final authProfile = UserService.getCurrentAuthUserProfile();
+    final hasExistingAuthSession = authProfile != null;
+    if (!hasExistingAuthSession) {
+      if (password.length < 6) {
+        AppToast.show(
+          context,
+          message: 'Use a password with at least 6 characters.',
+          backgroundColor: Theme.of(context).colorScheme.error,
+        );
+        return;
+      }
+      if (password != confirmPassword) {
+        AppToast.show(
+          context,
+          message: 'Passwords do not match.',
+          backgroundColor: Theme.of(context).colorScheme.error,
+        );
+        return;
+      }
+    }
+
+    setState(() => _isCreatingEmailAccount = true);
+    final names = _splitFullName(fullName);
+
+    try {
+      if (!hasExistingAuthSession) {
+        await AuthService.registerWithEmail(
+          email: email,
+          password: password,
+          firstName: names.firstName,
+          lastName: names.lastName,
+        );
+      }
+
+      final activeProfile = UserService.getCurrentAuthUserProfile();
+      final resolvedEmail = (activeProfile?['email'] as String?) ?? email;
+      await AuthService.sendEmailVerificationIfNeeded();
+
+      if (ProductContext.isBusinessApp) {
+        await _prepareBusinessBootstrap(
+          firstName: names.firstName,
+          lastName: names.lastName,
+          email: resolvedEmail,
+        );
+        if (!mounted) return;
+        setState(() => _currentStep = 2);
+        return;
+      }
+
+      final response = await AuthApiService.registerIndividual(
+        email: resolvedEmail,
+        firstName: names.firstName,
+        lastName: names.lastName,
+        phone: activeProfile?['phone'] as String?,
+        profileImageUrl: activeProfile?['profileImageUrl'] as String?,
+      );
+      if (!mounted) return;
+
+      if (response['success'] == true) {
+        Navigator.pushNamedAndRemoveUntil(
+          context,
+          authCheckScreenRoute,
+          (route) => false,
+        );
+        return;
+      }
+
+      AppToast.show(
+        context,
+        message: response['error'] as String? ?? 'Failed to create account.',
+        backgroundColor: Theme.of(context).colorScheme.error,
+      );
+    } catch (error) {
+      if (!mounted) return;
+      AppToast.show(
+        context,
+        message: AuthService.describeAuthError(error),
+        backgroundColor: Theme.of(context).colorScheme.error,
+      );
+    } finally {
+      if (mounted) {
+        setState(() => _isCreatingEmailAccount = false);
+      }
+    }
   }
 
   Future<void> _handleGoogleContinue() async {
@@ -97,10 +321,12 @@ class _SignUpScreenState extends State<SignUpScreen> {
       final user = await AuthService.signInWithGoogle();
       if (!mounted || user == null) return;
 
-      final hasProfile = await UserService.currentUserDocumentExists();
+      final session = await AuthService.resolveSession(
+        expectedAccountType: ProductContext.expectedAccountType,
+      );
       if (!mounted) return;
 
-      if (hasProfile) {
+      if (session.state == AuthResolutionState.ready) {
         Navigator.pushNamedAndRemoveUntil(
           context,
           authCheckScreenRoute,
@@ -109,13 +335,64 @@ class _SignUpScreenState extends State<SignUpScreen> {
         return;
       }
 
+      if (session.state == AuthResolutionState.wrongProductAccountType) {
+        await AuthService.signOut();
+        if (!mounted) return;
+        AppToast.show(
+          context,
+          message: ProductContext.isBusinessApp
+              ? 'This account belongs in the client app.'
+              : 'This account belongs in the business app.',
+          backgroundColor: Theme.of(context).colorScheme.error,
+        );
+        return;
+      }
+
       if (ProductContext.isBusinessApp) {
+        final profile = UserService.getCurrentAuthUserProfile();
+        if (profile != null) {
+          final names = _splitFullName(
+            [
+              profile['firstName'] as String? ?? '',
+              profile['lastName'] as String? ?? '',
+            ].where((part) => part.trim().isNotEmpty).join(' '),
+          );
+          await _prepareBusinessBootstrap(
+            firstName: names.firstName,
+            lastName: names.lastName,
+            email: profile['email'] as String?,
+          );
+          _prefillFromAuthProfile(profile);
+        }
+        if (!mounted) return;
         setState(() => _currentStep = 2);
         return;
       }
 
-      await UserService.ensureCurrentUserDocument(accountType: 'individual');
+      final profile = UserService.getCurrentAuthUserProfile();
+      final names = _splitFullName(
+        [
+          profile?['firstName'] as String? ?? '',
+          profile?['lastName'] as String? ?? '',
+        ].where((part) => part.trim().isNotEmpty).join(' '),
+      );
+      final response = await AuthApiService.registerIndividual(
+        email: profile?['email'] as String? ?? '',
+        firstName: names.firstName,
+        lastName: names.lastName,
+        phone: profile?['phone'] as String?,
+        profileImageUrl: profile?['profileImageUrl'] as String?,
+      );
       if (!mounted) return;
+
+      if (response['success'] != true) {
+        AppToast.show(
+          context,
+          message: response['error'] as String? ?? 'Failed to create account.',
+          backgroundColor: Theme.of(context).colorScheme.error,
+        );
+        return;
+      }
 
       Navigator.pushNamedAndRemoveUntil(
         context,
@@ -190,6 +467,7 @@ class _SignUpScreenState extends State<SignUpScreen> {
     setState(() => _isSubmittingBusiness = true);
 
     try {
+      final names = _splitFullName(_fullNameController.text);
       String? uploadedImageUrl = authProfile['profileImageUrl'] as String?;
       if (_selectedBusinessImage != null) {
         uploadedImageUrl = await ImageUploadService.uploadProfileImage(
@@ -198,9 +476,8 @@ class _SignUpScreenState extends State<SignUpScreen> {
 
       final response = await AuthApiService.registerBusiness(
         email: authProfile['email'] as String? ?? '',
-        firstName: authProfile['firstName'] as String? ??
-            _businessNameController.text.trim(),
-        lastName: authProfile['lastName'] as String?,
+        firstName: (authProfile['firstName'] as String?) ?? names.firstName,
+        lastName: (authProfile['lastName'] as String?) ?? names.lastName,
         phone: authProfile['phone'] as String?,
         businessName: _businessNameController.text.trim(),
         businessCategory: _businessCategory!,
@@ -492,10 +769,9 @@ class _SignUpScreenState extends State<SignUpScreen> {
                           ),
                           const SizedBox(height: defaultPadding),
                           Text(
-                            l10n?.chooseAccountTypeDescription ??
-                                (ProductContext.isBusinessApp
-                                    ? 'Continue with Google, then complete your business profile.'
-                                    : 'Continue with Google to create your client account.'),
+                            ProductContext.isBusinessApp
+                                ? 'Create your business account, then finish your business profile so customers can discover and book with you.'
+                                : 'Create your account to discover businesses, book tables, and save your favorites.',
                           ),
                           const SizedBox(height: defaultPadding),
                           Container(
@@ -538,6 +814,105 @@ class _SignUpScreenState extends State<SignUpScreen> {
                             ),
                           ),
                           const SizedBox(height: defaultPadding * 1.5),
+                          AppTextFormField(
+                            controller: _fullNameController,
+                            hintText: 'Full name',
+                            textInputAction: TextInputAction.next,
+                          ),
+                          const SizedBox(height: defaultPadding),
+                          AppTextFormField(
+                            controller: _emailController,
+                            hintText: l10n?.emailAddress ?? 'Email address',
+                            keyboardType: TextInputType.emailAddress,
+                            enabled:
+                                UserService.getCurrentAuthUserProfile() == null,
+                          ),
+                          const SizedBox(height: defaultPadding),
+                          AppTextFormField(
+                            controller: _passwordController,
+                            hintText: l10n?.password ?? 'Password',
+                            obscureText: _obscurePassword,
+                            enabled:
+                                UserService.getCurrentAuthUserProfile() == null,
+                            suffixIcon: IconButton(
+                              onPressed: () {
+                                setState(() {
+                                  _obscurePassword = !_obscurePassword;
+                                });
+                              },
+                              icon: Icon(
+                                _obscurePassword
+                                    ? Icons.visibility_off_outlined
+                                    : Icons.visibility_outlined,
+                              ),
+                            ),
+                          ),
+                          const SizedBox(height: defaultPadding),
+                          AppTextFormField(
+                            controller: _confirmPasswordController,
+                            hintText: 'Confirm password',
+                            obscureText: _obscureConfirmPassword,
+                            enabled:
+                                UserService.getCurrentAuthUserProfile() == null,
+                            suffixIcon: IconButton(
+                              onPressed: () {
+                                setState(() {
+                                  _obscureConfirmPassword =
+                                      !_obscureConfirmPassword;
+                                });
+                              },
+                              icon: Icon(
+                                _obscureConfirmPassword
+                                    ? Icons.visibility_off_outlined
+                                    : Icons.visibility_outlined,
+                              ),
+                            ),
+                          ),
+                          if (UserService.getCurrentAuthUserProfile() != null)
+                            Padding(
+                              padding: const EdgeInsets.only(
+                                  top: defaultPadding / 2),
+                              child: Text(
+                                'You are already signed in. Finish setting up this account below.',
+                                style: Theme.of(context)
+                                    .textTheme
+                                    .bodySmall
+                                    ?.copyWith(color: blackColor60),
+                              ),
+                            ),
+                          const SizedBox(height: defaultPadding * 1.5),
+                          SizedBox(
+                            width: double.infinity,
+                            child: ShadcnPrimaryButton(
+                              color: blackColor,
+                              onPressed: _isCreatingEmailAccount
+                                  ? null
+                                  : _handleEmailContinue,
+                              loading: _isCreatingEmailAccount,
+                              child: Text(
+                                ProductContext.isBusinessApp
+                                    ? 'Continue to business setup'
+                                    : 'Create account',
+                              ),
+                            ),
+                          ),
+                          const SizedBox(height: defaultPadding * 1.5),
+                          Row(
+                            children: [
+                              const Expanded(child: Divider()),
+                              Padding(
+                                padding: const EdgeInsets.symmetric(
+                                  horizontal: defaultPadding,
+                                ),
+                                child: Text(
+                                  'or',
+                                  style: Theme.of(context).textTheme.bodySmall,
+                                ),
+                              ),
+                              const Expanded(child: Divider()),
+                            ],
+                          ),
+                          const SizedBox(height: defaultPadding * 1.5),
                           SizedBox(
                             width: double.infinity,
                             child: ShadcnPrimaryButton(
@@ -551,8 +926,9 @@ class _SignUpScreenState extends State<SignUpScreen> {
                                   const GoogleMark(onDark: true),
                                   const SizedBox(width: 12),
                                   Text(
-                                    l10n?.continueWithGoogle ??
-                                        'Continue with Google',
+                                    ProductContext.isBusinessApp
+                                        ? 'Continue with Google'
+                                        : 'Sign up with Google',
                                   ),
                                 ],
                               ),

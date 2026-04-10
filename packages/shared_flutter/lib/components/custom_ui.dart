@@ -801,6 +801,43 @@ Future<T?> showAppBottomSheet<T>(
 // ---------------------------------------------------------------------------
 // AppTextField – replaces Material TextField
 // ---------------------------------------------------------------------------
+class _AppInputTokens {
+  static Color borderColor(ThemeData theme, bool hasFocus) {
+    return hasFocus
+        ? theme.colorScheme.onSurface.withValues(alpha: 0.5)
+        : theme.colorScheme.onSurface.withValues(alpha: 0.15);
+  }
+
+  static List<BoxShadow>? boxShadow(ThemeData theme, bool hasFocus) {
+    if (!hasFocus) return null;
+    return [
+      BoxShadow(
+        color: theme.colorScheme.onSurface.withValues(alpha: 0.05),
+        blurRadius: 6,
+        offset: const Offset(0, 1),
+      ),
+    ];
+  }
+
+  static TextStyle inputTextStyle(ThemeData theme) {
+    return TextStyle(
+      fontSize: 15,
+      fontWeight: FontWeight.w500,
+      color: theme.colorScheme.onSurface,
+    );
+  }
+
+  static TextStyle hintStyle(ThemeData theme) {
+    return TextStyle(
+      color: theme.colorScheme.onSurface.withValues(alpha: 0.4),
+      fontWeight: FontWeight.w400,
+    );
+  }
+
+  static const EdgeInsets contentPadding =
+      EdgeInsets.symmetric(horizontal: 14, vertical: 12);
+}
+
 class AppTextField extends StatefulWidget {
   final TextEditingController? controller;
   final FocusNode? focusNode;
@@ -892,9 +929,7 @@ class _AppTextFieldState extends State<AppTextField> {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    final borderColor = _hasFocus
-        ? theme.colorScheme.onSurface.withValues(alpha: 0.5)
-        : theme.colorScheme.onSurface.withValues(alpha: 0.15);
+    final borderColor = _AppInputTokens.borderColor(theme, _hasFocus);
 
     return AnimatedContainer(
       duration: const Duration(milliseconds: 150),
@@ -902,15 +937,7 @@ class _AppTextFieldState extends State<AppTextField> {
         color: theme.colorScheme.surface,
         borderRadius: BorderRadius.circular(10),
         border: Border.all(color: borderColor, width: _hasFocus ? 1.5 : 1),
-        boxShadow: _hasFocus
-            ? [
-                BoxShadow(
-                  color: theme.colorScheme.onSurface.withValues(alpha: 0.05),
-                  blurRadius: 6,
-                  offset: const Offset(0, 1),
-                ),
-              ]
-            : null,
+        boxShadow: _AppInputTokens.boxShadow(theme, _hasFocus),
       ),
       child: TextField(
         controller: widget.controller,
@@ -932,18 +959,10 @@ class _AppTextFieldState extends State<AppTextField> {
         textAlign: widget.textAlign,
         textAlignVertical: widget.textAlignVertical,
         cursorColor: widget.cursorColor ?? theme.colorScheme.onSurface,
-        style: widget.style ??
-            TextStyle(
-              fontSize: 15,
-              fontWeight: FontWeight.w500,
-              color: theme.colorScheme.onSurface,
-            ),
+        style: widget.style ?? _AppInputTokens.inputTextStyle(theme),
         decoration: InputDecoration(
           hintText: widget.hintText,
-          hintStyle: TextStyle(
-            color: theme.colorScheme.onSurface.withValues(alpha: 0.4),
-            fontWeight: FontWeight.w400,
-          ),
+          hintStyle: _AppInputTokens.hintStyle(theme),
           prefixIcon: widget.prefixIcon,
           suffixIcon: widget.suffixIcon,
           prefixText: widget.prefixText,
@@ -954,8 +973,8 @@ class _AppTextFieldState extends State<AppTextField> {
           disabledBorder: InputBorder.none,
           filled: false,
           isDense: true,
-          contentPadding: widget.contentPadding ??
-              const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
+          contentPadding:
+              widget.contentPadding ?? _AppInputTokens.contentPadding,
           counterText: '',
         ),
       ),
@@ -1063,9 +1082,7 @@ class _AppTextFormFieldState extends State<AppTextFormField> {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    final borderColor = _hasFocus
-        ? theme.colorScheme.onSurface.withValues(alpha: 0.5)
-        : theme.colorScheme.onSurface.withValues(alpha: 0.15);
+    final borderColor = _AppInputTokens.borderColor(theme, _hasFocus);
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -1089,16 +1106,7 @@ class _AppTextFormFieldState extends State<AppTextFormField> {
             borderRadius: BorderRadius.circular(10),
             border: Border.all(
                 color: borderColor, width: _hasFocus ? 1.5 : 1),
-            boxShadow: _hasFocus
-                ? [
-                    BoxShadow(
-                      color:
-                          theme.colorScheme.onSurface.withValues(alpha: 0.05),
-                      blurRadius: 6,
-                      offset: const Offset(0, 1),
-                    ),
-                  ]
-                : null,
+            boxShadow: _AppInputTokens.boxShadow(theme, _hasFocus),
           ),
           child: TextFormField(
             controller: widget.controller,
@@ -1123,18 +1131,10 @@ class _AppTextFormFieldState extends State<AppTextFormField> {
             textAlign: widget.textAlign,
             textAlignVertical: widget.textAlignVertical,
             cursorColor: theme.colorScheme.onSurface,
-            style: widget.style ??
-                TextStyle(
-                  fontSize: 15,
-                  fontWeight: FontWeight.w500,
-                  color: theme.colorScheme.onSurface,
-                ),
+            style: widget.style ?? _AppInputTokens.inputTextStyle(theme),
             decoration: InputDecoration(
               hintText: widget.hintText,
-              hintStyle: TextStyle(
-                color: theme.colorScheme.onSurface.withValues(alpha: 0.4),
-                fontWeight: FontWeight.w400,
-              ),
+              hintStyle: _AppInputTokens.hintStyle(theme),
               prefixIcon: widget.prefixIcon,
               suffixIcon: widget.suffixIcon,
               prefixText: widget.prefixText,
@@ -1147,8 +1147,8 @@ class _AppTextFormFieldState extends State<AppTextFormField> {
               focusedErrorBorder: InputBorder.none,
               filled: false,
               isDense: true,
-              contentPadding: widget.contentPadding ??
-                  const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
+              contentPadding:
+                  widget.contentPadding ?? _AppInputTokens.contentPadding,
               counterText: '',
             ),
           ),

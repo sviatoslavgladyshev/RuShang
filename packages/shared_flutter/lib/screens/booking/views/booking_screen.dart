@@ -3,6 +3,7 @@ import 'package:shop/components/shadcn_widgets.dart';
 import 'package:shop/components/app_toast.dart';
 import 'package:intl/intl.dart';
 import 'package:shop/l10n/app_localizations.dart';
+import 'package:shop/services/coupon_service.dart';
 import 'package:shop/services/service_request_service.dart';
 import 'package:shop/services/auth_service.dart';
 import 'package:shop/services/user_service.dart';
@@ -29,13 +30,17 @@ class BookingScreen extends StatefulWidget {
 class _BookingScreenState extends State<BookingScreen> {
   final _formKey = GlobalKey<FormState>();
   final _descriptionController = TextEditingController();
+  final _couponCodeController = TextEditingController();
   DateTime? _selectedDate;
   TimeOfDay? _selectedTime;
+  int _partySize = 2;
+  CouponModel? _validatedCoupon;
   bool _isSubmitting = false;
 
   @override
   void dispose() {
     _descriptionController.dispose();
+    _couponCodeController.dispose();
     super.dispose();
   }
 
@@ -114,6 +119,9 @@ class _BookingScreenState extends State<BookingScreen> {
         description: _descriptionController.text.trim(),
         preferredDate: dateStr,
         preferredTime: timeStr,
+        partySize: _partySize,
+        couponId: _validatedCoupon?.id,
+        couponCode: _validatedCoupon?.code,
         contactInfo: {
           'email': userData?['email'] as String? ?? '',
           'phone': userData?['phone'] as String? ?? '',
@@ -145,6 +153,29 @@ class _BookingScreenState extends State<BookingScreen> {
       if (mounted) {
         setState(() => _isSubmitting = false);
       }
+    }
+  }
+
+  Future<void> _validateCoupon() async {
+    final code = _couponCodeController.text.trim();
+    if (code.isEmpty) {
+      setState(() => _validatedCoupon = null);
+      return;
+    }
+
+    try {
+      final coupon = await CouponService.validateCoupon(
+        businessId: widget.businessId,
+        couponCode: code,
+        partySize: _partySize,
+      );
+      if (!mounted) return;
+      setState(() => _validatedCoupon = coupon);
+      AppToast.show(context, message: 'Coupon ${coupon.code} applied');
+    } catch (error) {
+      if (!mounted) return;
+      setState(() => _validatedCoupon = null);
+      AppToast.show(context, message: error.toString());
     }
   }
 
@@ -270,6 +301,70 @@ class _BookingScreenState extends State<BookingScreen> {
                 ],
               ),
             ),
+            const SizedBox(height: defaultPadding * 1.5),
+
+            Text(
+              'Party Size',
+              style: Theme.of(context).textTheme.titleSmall,
+            ),
+            const SizedBox(height: defaultPadding / 2),
+            Row(
+              children: [
+                IconButton(
+                  onPressed: _partySize > 1
+                      ? () => setState(() => _partySize -= 1)
+                      : null,
+                  icon: const Icon(Icons.remove_circle_outline),
+                ),
+                Expanded(
+                  child: Center(
+                    child: Text(
+                      '$_partySize ${_partySize == 1 ? 'guest' : 'guests'}',
+                      style: Theme.of(context).textTheme.titleMedium,
+                    ),
+                  ),
+                ),
+                IconButton(
+                  onPressed: _partySize < 20
+                      ? () => setState(() => _partySize += 1)
+                      : null,
+                  icon: const Icon(Icons.add_circle_outline),
+                ),
+              ],
+            ),
+            const SizedBox(height: defaultPadding * 1.5),
+
+            Text(
+              'Coupon Code',
+              style: Theme.of(context).textTheme.titleSmall,
+            ),
+            const SizedBox(height: defaultPadding / 2),
+            Row(
+              children: [
+                Expanded(
+                  child: AppTextFormField(
+                    controller: _couponCodeController,
+                    hintText: 'Optional',
+                    textCapitalization: TextCapitalization.characters,
+                  ),
+                ),
+                const SizedBox(width: defaultPadding / 2),
+                ShadcnGhostButton(
+                  onPressed: _validateCoupon,
+                  child: const Text('Apply'),
+                ),
+              ],
+            ),
+            if (_validatedCoupon != null) ...[
+              const SizedBox(height: defaultPadding / 2),
+              Text(
+                'Applied ${_validatedCoupon!.code}: ${_validatedCoupon!.title}',
+                style: Theme.of(context)
+                    .textTheme
+                    .bodyMedium
+                    ?.copyWith(color: Colors.green[700]),
+              ),
+            ],
             const SizedBox(height: defaultPadding * 1.5),
 
             // Description

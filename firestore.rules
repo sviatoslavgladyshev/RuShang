@@ -2,18 +2,22 @@ rules_version = '2';
 
 service cloud.firestore {
   match /databases/{database}/documents {
-    
     // Helper functions
     function isAuthenticated() {
       return request.auth != null;
     }
-    
+
     function isOwner(userId) {
       return isAuthenticated() && request.auth.uid == userId;
     }
-    
+
+    function isAdmin() {
+      return isAuthenticated() &&
+        get(/databases/$(database)/documents/users/$(request.auth.uid)).data.accountType == 'admin';
+    }
+
     function isBusinessOwner(businessId) {
-      return isAuthenticated() && 
+      return isAuthenticated() &&
         get(/databases/$(database)/documents/businesses/$(businessId)).data.ownerId == request.auth.uid;
     }
 
@@ -21,9 +25,9 @@ service cloud.firestore {
     match /users/{userId} {
       allow read: if true;
       allow create: if isOwner(userId);
-      allow update: if isOwner(userId);
+      allow update: if isOwner(userId) || isAdmin();
       allow delete: if false;
-      
+
       // User's requests subcollection
       match /requests/{requestId} {
         allow read: if isAuthenticated() && isOwner(userId);
@@ -40,22 +44,23 @@ service cloud.firestore {
     // ============= BUSINESSES =============
     match /businesses/{businessId} {
       allow read: if true;
-      allow create: if isAuthenticated();
-      allow update: if isBusinessOwner(businessId);
-      allow delete: if isBusinessOwner(businessId);
-      
+      allow create: if isAuthenticated() &&
+        request.resource.data.ownerId == request.auth.uid;
+      allow update: if isBusinessOwner(businessId) || isAdmin();
+      allow delete: if isBusinessOwner(businessId) || isAdmin();
+
       // Business services subcollection
       match /services/{serviceId} {
         allow read: if true;
-        allow write: if isBusinessOwner(businessId);
+        allow write: if isBusinessOwner(businessId) || isAdmin();
       }
-      
+
       // Business's requests subcollection
       match /requests/{requestId} {
         allow read: if isAuthenticated() && isBusinessOwner(businessId);
         allow write: if false; // Only written by backend functions
       }
-      
+
       // Business's B2B offers subcollection
       match /b2bOffers/{offerId} {
         allow read: if isAuthenticated() && isBusinessOwner(businessId);
@@ -112,20 +117,61 @@ service cloud.firestore {
     // ============= SERVICE REQUESTS =============
     match /serviceRequests/{requestId} {
       // Allow read only to request participants
-      allow read: if isAuthenticated() && 
-        (resource.data.userId == request.auth.uid || 
+      allow read: if isAuthenticated() &&
+        (resource.data.userId == request.auth.uid ||
          resource.data.businessOwnerId == request.auth.uid);
-      allow create: if isAuthenticated();
-      allow update: if isAuthenticated() && 
-        (resource.data.userId == request.auth.uid || 
-         resource.data.businessOwnerId == request.auth.uid);
+      allow create, update, delete: if false;
+    }
+
+    // ============= BOOKINGS =============
+    match /bookings/{bookingId} {
+      allow read: if isAuthenticated() &&
+        (resource.data.clientUserId == request.auth.uid ||
+         resource.data.businessOwnerId == request.auth.uid ||
+         isAdmin());
+      allow create, update, delete: if false;
+    }
+
+    // ============= COUPONS =============
+    match /coupons/{couponId} {
+      allow read: if resource.data.isPublic == true ||
+        isBusinessOwner(resource.data.businessId) ||
+        isAdmin();
+      allow create, update, delete: if false;
+    }
+
+    // ============= FAVORITES =============
+    match /favorites/{favoriteId} {
+      allow read: if isAuthenticated() &&
+        (resource.data.userId == request.auth.uid || isAdmin());
+      allow create, update, delete: if false;
+    }
+
+    // ============= AVAILABILITY =============
+    match /availabilitySchedules/{scheduleId} {
+      allow read: if true;
+      allow create, update, delete: if false;
+    }
+
+    match /availabilitySlots/{slotId} {
+      allow read: if true;
+      allow create, update, delete: if false;
+    }
+
+    // ============= BUSINESS CONNECTIONS =============
+    match /businessConnections/{connectionId} {
+      allow read: if isAuthenticated() &&
+        (resource.data.sourceBusinessOwnerId == request.auth.uid ||
+         resource.data.targetBusinessOwnerId == request.auth.uid ||
+         isAdmin());
       allow delete: if false;
+      allow create, update: if false;
     }
 
     // ============= NOTIFICATIONS =============
     match /notifications/{notificationId} {
       allow read: if isAuthenticated() && resource.data.recipientId == request.auth.uid;
-      allow create: if isAuthenticated(); // System can create notifications
+      allow create: if false;
       allow update: if isAuthenticated() && resource.data.recipientId == request.auth.uid;
       allow delete: if isAuthenticated() && resource.data.recipientId == request.auth.uid;
     }
@@ -134,19 +180,20 @@ service cloud.firestore {
     match /businessOffers/{offerId} {
       allow read: if true; // Public read
       allow create: if isAuthenticated();
-      allow update, delete: if isAuthenticated() && resource.data.ownerId == request.auth.uid;
+      allow update, delete: if isAuthenticated() &&
+        (resource.data.ownerId == request.auth.uid || isAdmin());
     }
 
     // ============= B2B OFFERS =============
     match /b2bOffers/{offerId} {
       // Only participants can read B2B offers
-      allow read: if isAuthenticated() && 
-        (resource.data.senderBusinessOwnerId == request.auth.uid || 
+      allow read: if isAuthenticated() &&
+        (resource.data.senderBusinessOwnerId == request.auth.uid ||
          resource.data.targetBusinessOwnerId == request.auth.uid);
       allow create: if isAuthenticated();
       // Only participants can update (accept/reject/cancel)
-      allow update: if isAuthenticated() && 
-        (resource.data.senderBusinessOwnerId == request.auth.uid || 
+      allow update: if isAuthenticated() &&
+        (resource.data.senderBusinessOwnerId == request.auth.uid ||
          resource.data.targetBusinessOwnerId == request.auth.uid);
       allow delete: if false;
     }

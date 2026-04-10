@@ -3,19 +3,19 @@ import 'package:shop/components/custom_ui.dart';
 import 'package:shop/components/shadcn_widgets.dart';
 import 'package:shop/components/app_toast.dart';
 import 'package:shop/route/custom_page_route.dart';
-import 'package:flutter_svg/svg.dart';
 import 'package:shop/components/custom_modal_bottom_sheet.dart';
-import 'package:shop/components/product/product_card.dart';
 import 'package:shop/constants.dart';
 import 'package:shop/l10n/app_localizations.dart';
 import 'package:shop/screens/product/views/product_returns_screen.dart';
 import 'package:shop/screens/messages/views/start_chat_screen.dart';
 import 'package:shop/screens/b2b/views/create_b2b_offer_screen.dart';
+import 'package:shop/screens/booking/views/booking_screen.dart';
 import 'package:shop/utils/account_type_manager.dart';
 import 'package:shop/services/business_service.dart';
 import 'package:shop/services/chat_service.dart';
+import 'package:shop/services/coupon_service.dart';
+import 'package:shop/services/favorite_service.dart';
 import 'package:shop/models/product_model.dart';
-import 'package:shop/route/route_constants.dart';
 import 'package:shop/utils/category_translator.dart';
 import 'package:url_launcher/url_launcher.dart';
 
@@ -41,8 +41,10 @@ class ProductDetailsScreen extends StatefulWidget {
 class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
   BusinessModel? _business;
   bool _isLoadingBusiness = false;
+  bool _isFavorite = false;
   String? _userBusinessId;
   String? _userBusinessName;
+  List<CouponModel> _publicCoupons = [];
   static BusinessModel? _cachedBusiness;
   static String? _cachedBusinessId;
 
@@ -79,9 +81,14 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
     try {
       final business =
           await BusinessService.getBusinessById(widget.businessId!);
+      final coupons =
+          await CouponService.getBusinessCoupons(widget.businessId!);
+      final isFavorite = await FavoriteService.isFavorite(widget.businessId!);
       if (mounted) {
         setState(() {
           _business = business;
+          _publicCoupons = coupons;
+          _isFavorite = isFavorite;
           _isLoadingBusiness = false;
         });
         _cachedBusiness = business;
@@ -92,6 +99,28 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
       if (mounted) {
         setState(() => _isLoadingBusiness = false);
       }
+    }
+  }
+
+  Future<void> _toggleFavorite() async {
+    final businessId = widget.businessId;
+    if (businessId == null) return;
+
+    try {
+      if (_isFavorite) {
+        await FavoriteService.removeFavorite(businessId);
+      } else {
+        await FavoriteService.addFavorite(businessId);
+      }
+      if (!mounted) return;
+      setState(() => _isFavorite = !_isFavorite);
+      AppToast.show(
+        context,
+        message: _isFavorite ? 'Saved to favorites' : 'Removed from favorites',
+      );
+    } catch (error) {
+      if (!mounted) return;
+      AppToast.show(context, message: error.toString());
     }
   }
 
@@ -202,16 +231,39 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
             const SizedBox(height: defaultPadding / 2),
             _ContactOptionTile(
               icon: Icons.description_outlined,
-              title: 'Fill up the form',
+              title: actionType == 'offer' ? 'Send proposal' : 'Book online',
               subtitle: actionType == 'offer'
-                  ? 'Send offer details'
-                  : 'Book service details',
+                  ? 'Open the partnership request form'
+                  : 'Open the booking form',
               onTap: () {
                 Navigator.pop(context);
-                _showContactForm(
-                    actionType: actionType,
-                    businessId: businessId,
-                    businessName: businessName);
+                if (actionType == 'offer' &&
+                    businessId != null &&
+                    _userBusinessId != null &&
+                    _userBusinessName != null) {
+                  Navigator.push(
+                    context,
+                    createCustomPageRoute(
+                      child: CreateB2BOfferScreen(
+                        targetBusinessId: businessId,
+                        targetBusinessName: businessName,
+                        senderBusinessId: _userBusinessId!,
+                        senderBusinessName: _userBusinessName!,
+                      ),
+                    ),
+                  );
+                } else if (businessId != null) {
+                  Navigator.push(
+                    context,
+                    createCustomPageRoute(
+                      child: BookingScreen(
+                        businessId: businessId,
+                        businessName: businessName,
+                        businessImage: image,
+                      ),
+                    ),
+                  );
+                }
               },
             ),
           ],
@@ -220,26 +272,8 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
     );
   }
 
-  void _showContactForm({
-    required String actionType,
-    required String? businessId,
-    required String businessName,
-  }) {
-    customModalBottomSheet(
-      context,
-      height: MediaQuery.of(context).size.height * 0.85,
-      child: _ContactForm(
-        actionType: actionType,
-        businessId: businessId,
-        businessName: businessName,
-        businessImage: _business?.image,
-      ),
-    );
-  }
-
   @override
   Widget build(BuildContext context) {
-    final l10n = AppLocalizations.of(context)!;
     final businessId = widget.businessId ?? _business?.id;
     final businessName = _business?.title ?? 'Business';
     final businessImage = _business?.image;
@@ -354,13 +388,10 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
             floating: true,
             actions: [
               AppIconButton(
-                onPressed: () {},
-                icon: SvgPicture.asset(
-                  "assets/icons/Bookmark.svg",
-                  colorFilter: ColorFilter.mode(
-                    Theme.of(context).textTheme.bodyLarge!.color!,
-                    BlendMode.srcIn,
-                  ),
+                onPressed: widget.businessId == null ? null : _toggleFavorite,
+                icon: Icon(
+                  _isFavorite ? Icons.bookmark : Icons.bookmark_border,
+                  color: Theme.of(context).textTheme.bodyLarge!.color!,
                 ),
               ),
             ],
@@ -374,7 +405,9 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
             )
           else if (_business != null) ...[
             ProductImages(
-              images: [_business!.image],
+              images: _business!.photos.isNotEmpty
+                  ? _business!.photos
+                  : [_business!.image],
             ),
             ProductInfo(
               brand: translateCategory(context, _business!.category),
@@ -386,149 +419,174 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
               brandColor: _getCategoryColor(_business!.category),
             ),
           ] else ...[
-            ProductImages(
-              images: [
-                "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=800&q=80"
-              ],
-            ),
-            ProductInfo(
-              brand: sampleBrandName,
-              title: sampleProductName,
-              isAvailable: widget.isProductAvailable,
-              description:
-                  "A cool gray cap in soft corduroy. Watch me.' By buying cotton products from Lindex, you're supporting more responsibly...",
-              rating: 4.4,
-              numOfReviews: 126,
+            SliverFillRemaining(
+              hasScrollBody: false,
+              child: Center(
+                child: Padding(
+                  padding: const EdgeInsets.all(defaultPadding * 2),
+                  child: Text(
+                    'This business is no longer available.',
+                    style: Theme.of(context).textTheme.titleMedium,
+                    textAlign: TextAlign.center,
+                  ),
+                ),
+              ),
             ),
           ],
-          ProductListTile(
-            svgSrc: "assets/icons/Product.svg",
-            title: AppLocalizations.of(context)!.productDetails,
-            press: () {
-              customModalBottomSheet(
-                context,
-                height: MediaQuery.of(context).size.height * 0.92,
-                child: Padding(
-                  padding: const EdgeInsets.all(defaultPadding),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        AppLocalizations.of(context)!.placeDetails,
-                        style: Theme.of(context).textTheme.titleLarge,
+          if (_business != null)
+            SliverToBoxAdapter(
+              child: Padding(
+                padding: const EdgeInsets.all(defaultPadding),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    AppCard(
+                      child: Padding(
+                        padding: const EdgeInsets.all(defaultPadding),
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              AppLocalizations.of(context)!.placeDetails,
+                              style: Theme.of(context).textTheme.titleMedium,
+                            ),
+                            const SizedBox(height: defaultPadding),
+                            if (_business!.address?.isNotEmpty == true)
+                              _BusinessMetaRow(
+                                icon: Icons.location_on_outlined,
+                                label: 'Address',
+                                value: _business!.address!,
+                              ),
+                            if (_business!.phone?.isNotEmpty == true) ...[
+                              const SizedBox(height: defaultPadding / 1.5),
+                              _BusinessMetaRow(
+                                icon: Icons.phone_outlined,
+                                label: 'Phone',
+                                value: _business!.phone!,
+                              ),
+                            ],
+                            if (_business!.website?.isNotEmpty == true) ...[
+                              const SizedBox(height: defaultPadding / 1.5),
+                              _BusinessMetaRow(
+                                icon: Icons.public_outlined,
+                                label: 'Website',
+                                value: _business!.website!,
+                              ),
+                            ],
+                            if (_business!.availability?.isNotEmpty ==
+                                true) ...[
+                              const SizedBox(height: defaultPadding / 1.5),
+                              _BusinessMetaRow(
+                                icon: Icons.schedule_outlined,
+                                label: 'Hours',
+                                value: _business!.availability!,
+                              ),
+                            ],
+                            if (_business!.priceRange?.isNotEmpty == true) ...[
+                              const SizedBox(height: defaultPadding / 1.5),
+                              _BusinessMetaRow(
+                                icon: Icons.payments_outlined,
+                                label: 'Price range',
+                                value: _business!.priceRange!,
+                              ),
+                            ],
+                            if (_business!.amenities.isNotEmpty) ...[
+                              const SizedBox(height: defaultPadding),
+                              Wrap(
+                                spacing: 8,
+                                runSpacing: 8,
+                                children: _business!.amenities
+                                    .map(
+                                      (item) => Chip(
+                                        label: Text(item),
+                                        visualDensity: VisualDensity.compact,
+                                      ),
+                                    )
+                                    .toList(),
+                              ),
+                            ],
+                          ],
+                        ),
                       ),
-                      const SizedBox(height: defaultPadding),
-                      if (_business != null) ...[
-                        if (_business!.description.isNotEmpty)
-                          Text(
-                            _business!.description,
-                            style: Theme.of(context).textTheme.bodyMedium,
+                    ),
+                    if (_publicCoupons.isNotEmpty)
+                      AppCard(
+                        margin: const EdgeInsets.only(top: defaultPadding),
+                        child: Padding(
+                          padding: const EdgeInsets.all(defaultPadding),
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text(
+                                'Active offers',
+                                style: Theme.of(context).textTheme.titleMedium,
+                              ),
+                              const SizedBox(height: defaultPadding / 2),
+                              ..._publicCoupons.take(4).map(
+                                    (coupon) => Padding(
+                                      padding: const EdgeInsets.only(
+                                        bottom: defaultPadding / 2,
+                                      ),
+                                      child: Text(
+                                        '${coupon.code} · ${coupon.title}',
+                                        style: Theme.of(context)
+                                            .textTheme
+                                            .bodyMedium,
+                                      ),
+                                    ),
+                                  ),
+                            ],
                           ),
-                        if (_business!.address != null &&
-                            _business!.address!.isNotEmpty) ...[
-                          const SizedBox(height: defaultPadding),
-                          Text(
-                            '${l10n.addressLabel.replaceAll(' *', '')}: ${_business!.address}',
-                            style: Theme.of(context).textTheme.bodyMedium,
-                          ),
-                        ],
-                        if (_business!.website != null &&
-                            _business!.website!.isNotEmpty) ...[
-                          const SizedBox(height: defaultPadding / 2),
-                          Text(
-                            'Website: ${_business!.website}',
-                            style: Theme.of(context).textTheme.bodyMedium,
-                          ),
-                        ],
-                      ],
-                    ],
-                  ),
-                ),
-              );
-            },
-          ),
-          ProductListTile(
-            svgSrc: "assets/icons/Return.svg",
-            title: AppLocalizations.of(context)!.returns,
-            isShowBottomBorder: true,
-            press: () {
-              customModalBottomSheet(
-                context,
-                height: MediaQuery.of(context).size.height * 0.92,
-                child: const ProductReturnsScreen(),
-              );
-            },
-          ),
-          SliverToBoxAdapter(
-            child: Padding(
-              padding: const EdgeInsets.all(defaultPadding),
-              child: ReviewCard(
-                rating: _business?.rating ?? 4.3,
-                numOfReviews: _business?.reviewCount ?? 128,
-                numOfFiveStar:
-                    _business != null && _business!.reviewCount != null
-                        ? ((_business!.reviewCount! * 0.625).round())
-                        : 80,
-                numOfFourStar:
-                    _business != null && _business!.reviewCount != null
-                        ? ((_business!.reviewCount! * 0.234).round())
-                        : 30,
-                numOfThreeStar:
-                    _business != null && _business!.reviewCount != null
-                        ? ((_business!.reviewCount! * 0.039).round())
-                        : 5,
-                numOfTwoStar:
-                    _business != null && _business!.reviewCount != null
-                        ? ((_business!.reviewCount! * 0.031).round())
-                        : 4,
-                numOfOneStar:
-                    _business != null && _business!.reviewCount != null
-                        ? ((_business!.reviewCount! * 0.008).round())
-                        : 1,
-              ),
-            ),
-          ),
-          ProductListTile(
-            svgSrc: "assets/icons/Chat.svg",
-            title: AppLocalizations.of(context)!.reviews,
-            isShowBottomBorder: true,
-            press: () {
-              Navigator.pushNamed(context, productReviewsScreenRoute);
-            },
-          ),
-          SliverPadding(
-            padding: const EdgeInsets.all(defaultPadding),
-            sliver: SliverToBoxAdapter(
-              child: Text(
-                AppLocalizations.of(context)!.youMayAlsoLike,
-                style: Theme.of(context).textTheme.titleSmall!,
-              ),
-            ),
-          ),
-          SliverToBoxAdapter(
-            child: SizedBox(
-              height: 220,
-              child: ListView.builder(
-                scrollDirection: Axis.horizontal,
-                itemCount: 5,
-                itemBuilder: (context, index) => Padding(
-                  padding: EdgeInsets.only(
-                      left: defaultPadding,
-                      right: index == 4 ? defaultPadding : 0),
-                  child: ProductCard(
-                    image:
-                        "https://images.unsplash.com/photo-1555396273-367ea4eb4db5?w=800&q=80",
-                    title: sampleProductNameAlt,
-                    brandName: sampleBrandName,
-                    price: 24.65,
-                    priceAfetDiscount: index.isEven ? 20.99 : null,
-                    dicountpercent: index.isEven ? 25 : null,
-                    press: () {},
-                  ),
+                        ),
+                      ),
+                    const SizedBox(height: defaultPadding),
+                    ReviewCard(
+                      rating: _business?.rating ?? 0,
+                      numOfReviews: _business?.reviewCount ?? 0,
+                      numOfFiveStar:
+                          ((_business?.reviewCount ?? 0) * 0.6).round(),
+                      numOfFourStar:
+                          ((_business?.reviewCount ?? 0) * 0.22).round(),
+                      numOfThreeStar:
+                          ((_business?.reviewCount ?? 0) * 0.1).round(),
+                      numOfTwoStar:
+                          ((_business?.reviewCount ?? 0) * 0.05).round(),
+                      numOfOneStar:
+                          ((_business?.reviewCount ?? 0) * 0.03).round(),
+                    ),
+                  ],
                 ),
               ),
             ),
-          ),
+          if (_business != null)
+            ProductListTile(
+              svgSrc: "assets/icons/Chat.svg",
+              title: AppLocalizations.of(context)!.reviews,
+              isShowBottomBorder: true,
+              press: () {
+                Navigator.push(
+                  context,
+                  createCustomPageRoute(
+                    child: ProductReviewsScreen(
+                      businessId: businessId,
+                    ),
+                  ),
+                );
+              },
+            ),
+          if (_business != null)
+            ProductListTile(
+              svgSrc: "assets/icons/Return.svg",
+              title: 'Booking and cancellation policy',
+              isShowBottomBorder: true,
+              press: () {
+                customModalBottomSheet(
+                  context,
+                  height: MediaQuery.of(context).size.height * 0.92,
+                  child: const ProductReturnsScreen(),
+                );
+              },
+            ),
           const SliverToBoxAdapter(
             child: SizedBox(height: defaultPadding),
           )
@@ -574,6 +632,39 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
     } else {
       return primaryColor;
     }
+  }
+}
+
+class _BusinessMetaRow extends StatelessWidget {
+  const _BusinessMetaRow({
+    required this.icon,
+    required this.label,
+    required this.value,
+  });
+
+  final IconData icon;
+  final String label;
+  final String value;
+
+  @override
+  Widget build(BuildContext context) {
+    return Row(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Icon(icon, size: 18, color: Theme.of(context).colorScheme.primary),
+        const SizedBox(width: defaultPadding / 2),
+        Expanded(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(label, style: Theme.of(context).textTheme.bodySmall),
+              const SizedBox(height: 2),
+              Text(value, style: Theme.of(context).textTheme.bodyMedium),
+            ],
+          ),
+        ),
+      ],
+    );
   }
 }
 
@@ -828,173 +919,6 @@ class _ContactOptionTile extends StatelessWidget {
             ),
             Icon(Icons.arrow_forward_ios,
                 size: 16, color: Colors.grey.shade400),
-          ],
-        ),
-      ),
-    );
-  }
-}
-
-class _ContactForm extends StatefulWidget {
-  const _ContactForm({
-    required this.actionType,
-    required this.businessId,
-    required this.businessName,
-    this.businessImage,
-  });
-
-  final String actionType;
-  final String? businessId;
-  final String businessName;
-  final String? businessImage;
-
-  @override
-  State<_ContactForm> createState() => _ContactFormState();
-}
-
-class _ContactFormState extends State<_ContactForm> {
-  final _formKey = GlobalKey<FormState>();
-  final _nameController = TextEditingController();
-  final _emailController = TextEditingController();
-  final _phoneController = TextEditingController();
-  final _messageController = TextEditingController();
-  bool _isSubmitting = false;
-
-  @override
-  void dispose() {
-    _nameController.dispose();
-    _emailController.dispose();
-    _phoneController.dispose();
-    _messageController.dispose();
-    super.dispose();
-  }
-
-  Future<void> _submitForm() async {
-    if (!_formKey.currentState!.validate()) {
-      return;
-    }
-
-    setState(() => _isSubmitting = true);
-
-    // TODO: Implement form submission logic
-
-    await Future.delayed(const Duration(seconds: 1));
-
-    if (mounted) {
-      setState(() => _isSubmitting = false);
-      Navigator.pop(context);
-      AppToast.show(
-        context,
-        message: widget.actionType == 'offer'
-            ? 'Your offer has been sent successfully!'
-            : 'Your booking request has been sent successfully!',
-        backgroundColor: Colors.green,
-      );
-    }
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    return Form(
-      key: _formKey,
-      child: Padding(
-        padding: const EdgeInsets.all(defaultPadding),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Row(
-              children: [
-                Expanded(
-                  child: Text(
-                    widget.actionType == 'offer'
-                        ? 'Send Offer Form'
-                        : 'Book Service Form',
-                    style: Theme.of(context).textTheme.titleLarge,
-                  ),
-                ),
-                AppIconButton(
-                  icon: const Icon(Icons.close),
-                  onPressed: () => Navigator.pop(context),
-                ),
-              ],
-            ),
-            const SizedBox(height: defaultPadding),
-            Text(
-              'Contact ${widget.businessName}',
-              style: Theme.of(context).textTheme.bodyMedium,
-            ),
-            const SizedBox(height: defaultPadding * 1.5),
-            Expanded(
-              child: SingleChildScrollView(
-                child: Column(
-                  children: [
-                    AppTextFormField(
-                      controller: _nameController,
-                      hintText: 'Your Name *',
-                      validator: (value) {
-                        if (value == null || value.isEmpty) {
-                          return 'Please enter your name';
-                        }
-                        return null;
-                      },
-                    ),
-                    const SizedBox(height: defaultPadding),
-                    AppTextFormField(
-                      controller: _emailController,
-                      hintText: 'Email *',
-                      keyboardType: TextInputType.emailAddress,
-                      validator: (value) {
-                        if (value == null || value.isEmpty) {
-                          return 'Please enter your email';
-                        }
-                        if (!value.contains('@')) {
-                          return 'Please enter a valid email';
-                        }
-                        return null;
-                      },
-                    ),
-                    const SizedBox(height: defaultPadding),
-                    AppTextFormField(
-                      controller: _phoneController,
-                      hintText: 'Phone Number',
-                      keyboardType: TextInputType.phone,
-                    ),
-                    const SizedBox(height: defaultPadding),
-                    AppTextFormField(
-                      controller: _messageController,
-                      hintText: widget.actionType == 'offer'
-                          ? 'Describe your offer...'
-                          : 'Describe what service you need...',
-                      labelText: widget.actionType == 'offer'
-                          ? 'Offer Details *'
-                          : 'Booking Details *',
-                      maxLines: 5,
-                      validator: (value) {
-                        if (value == null || value.isEmpty) {
-                          return 'Please enter details';
-                        }
-                        return null;
-                      },
-                    ),
-                  ],
-                ),
-              ),
-            ),
-            const SizedBox(height: defaultPadding),
-            SizedBox(
-              width: double.infinity,
-              child: ShadcnPrimaryButton(
-                onPressed: _isSubmitting ? null : _submitForm,
-                color: primaryColor,
-                loading: _isSubmitting,
-                child: Text(
-                  widget.actionType == 'offer'
-                      ? 'Send Offer'
-                      : 'Submit Booking',
-                  style: const TextStyle(fontSize: 16, color: Colors.white),
-                ),
-              ),
-            ),
           ],
         ),
       ),

@@ -66,32 +66,33 @@ class _PopularProductsState extends State<PopularProducts> {
         else if (_businesses.isEmpty)
           const SizedBox.shrink()
         else
-        SizedBox(
-          height: 220,
-          child: ListView.builder(
-            scrollDirection: Axis.horizontal,
+          SizedBox(
+            height: 220,
+            child: ListView.builder(
+              scrollDirection: Axis.horizontal,
               itemCount: _businesses.length,
-            itemBuilder: (context, index) => Padding(
-              padding: EdgeInsets.only(
-                left: defaultPadding,
-                  right: index == _businesses.length - 1
-                    ? defaultPadding
-                    : 0,
-              ),
-              child: BusinessCard(
+              itemBuilder: (context, index) => Padding(
+                padding: EdgeInsets.only(
+                  left: defaultPadding,
+                  right: index == _businesses.length - 1 ? defaultPadding : 0,
+                ),
+                child: BusinessCard(
                   image: _businesses[index].image,
                   category: _businesses[index].category,
                   title: _businesses[index].title,
                   rating: _businesses[index].rating,
                   reviewCount: _businesses[index].reviewCount,
-                press: () {
-                  Navigator.pushNamed(context, productDetailsScreenRoute,
-                      arguments: index.isEven);
-                },
+                  press: () {
+                    Navigator.pushNamed(
+                      context,
+                      productDetailsScreenRoute,
+                      arguments: _businesses[index].id,
+                    );
+                  },
+                ),
               ),
             ),
-          ),
-        )
+          )
       ],
     );
   }
