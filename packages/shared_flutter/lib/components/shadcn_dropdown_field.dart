@@ -13,7 +13,7 @@ class ShadcnDropdownField extends StatelessWidget {
   final EdgeInsetsGeometry? contentPadding;
 
   const ShadcnDropdownField({
-    Key? key,
+    super.key,
     required this.items,
     this.label,
     this.errorText,
@@ -21,7 +21,7 @@ class ShadcnDropdownField extends StatelessWidget {
     this.hint,
     this.onChanged,
     this.contentPadding,
-  }) : super(key: key);
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -44,7 +44,8 @@ class ShadcnDropdownField extends StatelessWidget {
         GestureDetector(
           onTap: () => _openPicker(context),
           child: Container(
-            padding: contentPadding ?? const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+            padding: contentPadding ??
+                const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
             decoration: BoxDecoration(
               color: theme.cardColor,
               borderRadius: BorderRadius.circular(12),
@@ -60,11 +61,16 @@ class ShadcnDropdownField extends StatelessWidget {
                 Expanded(
                   child: DefaultTextStyle(
                     style: value != null
-                        ? theme.textTheme.bodyLarge!.copyWith(fontWeight: FontWeight.w500, color: Colors.black)
-                        : theme.textTheme.bodyMedium!.copyWith(color: theme.colorScheme.onSurface.withValues(alpha: 0.5)),
+                        ? theme.textTheme.bodyLarge!.copyWith(
+                            fontWeight: FontWeight.w500, color: Colors.black)
+                        : theme.textTheme.bodyMedium!.copyWith(
+                            color: theme.colorScheme.onSurface
+                                .withValues(alpha: 0.5)),
                     child: Builder(builder: (context) {
                       if (value != null) {
-                        final found = items.firstWhere((it) => it.value == value, orElse: () => items.first);
+                        final found = items.firstWhere(
+                            (it) => it.value == value,
+                            orElse: () => items.first);
                         return found.child;
                       }
                       return Text(hint ?? 'Select');
@@ -72,7 +78,9 @@ class ShadcnDropdownField extends StatelessWidget {
                   ),
                 ),
                 const SizedBox(width: 8),
-                Icon(Icons.keyboard_arrow_down, color: theme.colorScheme.onSurface.withValues(alpha: 0.6), size: 20),
+                Icon(Icons.keyboard_arrow_down,
+                    color: theme.colorScheme.onSurface.withValues(alpha: 0.6),
+                    size: 20),
               ],
             ),
           ),
@@ -82,9 +90,9 @@ class ShadcnDropdownField extends StatelessWidget {
           Text(
             errorText!,
             style: theme.textTheme.bodySmall?.copyWith(
-                  color: theme.colorScheme.error,
-                  fontWeight: FontWeight.w500,
-                ),
+              color: theme.colorScheme.error,
+              fontWeight: FontWeight.w500,
+            ),
           ),
         ],
       ],
@@ -99,11 +107,12 @@ class ShadcnDropdownField extends StatelessWidget {
         child: Builder(
           builder: (ctx) {
             return Padding(
-              padding: EdgeInsets.only(bottom: MediaQuery.of(ctx).viewInsets.bottom),
+              padding:
+                  EdgeInsets.only(bottom: MediaQuery.of(ctx).viewInsets.bottom),
               child: Column(
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  ...items.map((it) => _buildOption(ctx, it)).toList(),
+                  ...items.map((it) => _buildOption(ctx, it)),
                   const SizedBox(height: 12),
                 ],
               ),
@@ -150,7 +159,8 @@ class _CheckCircle extends StatelessWidget {
   final Color color;
   final double strokeWidth;
 
-  const _CheckCircle({required this.size, required this.color, this.strokeWidth = 2.0});
+  const _CheckCircle(
+      {required this.size, required this.color, this.strokeWidth = 2.0});
 
   @override
   Widget build(BuildContext context) {

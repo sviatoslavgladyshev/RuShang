@@ -129,12 +129,14 @@ class _BusinessSetupTutorialScreenState
       // Persist tutorial data so Account screen can display user's selections
       await prefs.setString(
           'tutorial_businessName', _businessNameController.text.trim());
-      if (_businessCategory != null)
+      if (_businessCategory != null) {
         await prefs.setString('tutorial_businessCategory', _businessCategory!);
+      }
       await prefs.setString('tutorial_businessDescription',
           _businessDescriptionController.text.trim());
-      if (_targetAudience != null)
+      if (_targetAudience != null) {
         await prefs.setString('tutorial_targetAudience', _targetAudience!);
+      }
       await prefs.setString(
           'tutorial_businessWebsite', _businessWebsiteController.text.trim());
       await prefs.setString(
@@ -148,8 +150,9 @@ class _BusinessSetupTutorialScreenState
           'tutorial_instagram', _instagramController.text.trim());
       await prefs.setString(
           'tutorial_availability', _availabilityController.text.trim());
-      if (_businessImageUrl != null)
+      if (_businessImageUrl != null) {
         await prefs.setString('tutorial_businessImageUrl', _businessImageUrl!);
+      }
       await prefs.setBool('tutorialCompleted', true);
     } catch (e) {
       debugPrint('Could not update tutorialCompleted flag: $e');
@@ -364,8 +367,8 @@ class _BusinessSetupTutorialScreenState
   Widget _buildCategoryCard(CategoryModel category, bool isSelected) {
     // Adjust image corner radius to account for the card border width.
     // Subtract the full border stroke so the image corner aligns with the inner edge of the border.
-    final double _borderWidth = isSelected ? 2.5 : 1.5;
-    final double _imageCornerRadius = (defaultBorderRadious - _borderWidth)
+    final double borderWidth = isSelected ? 2.5 : 1.5;
+    final double imageCornerRadius = (defaultBorderRadious - borderWidth)
         .clamp(0.0, defaultBorderRadious)
         .toDouble();
     return GestureDetector(
@@ -437,8 +440,8 @@ class _BusinessSetupTutorialScreenState
                 child: Container(
                   decoration: BoxDecoration(
                     borderRadius: BorderRadius.only(
-                      topLeft: Radius.circular(_imageCornerRadius),
-                      topRight: Radius.circular(_imageCornerRadius),
+                      topLeft: Radius.circular(imageCornerRadius),
+                      topRight: Radius.circular(imageCornerRadius),
                     ),
                     gradient: LinearGradient(
                       begin: Alignment.topCenter,
@@ -464,8 +467,8 @@ class _BusinessSetupTutorialScreenState
                   decoration: BoxDecoration(
                     color: Theme.of(context).colorScheme.surface,
                     borderRadius: BorderRadius.only(
-                      bottomLeft: Radius.circular(_imageCornerRadius),
-                      bottomRight: Radius.circular(_imageCornerRadius),
+                      bottomLeft: Radius.circular(imageCornerRadius),
+                      bottomRight: Radius.circular(imageCornerRadius),
                     ),
                   ),
                   child: Text(
@@ -756,7 +759,7 @@ class _BusinessSetupTutorialScreenState
               ],
             ),
           );
-        }).toList(),
+        }),
       ],
     );
   }

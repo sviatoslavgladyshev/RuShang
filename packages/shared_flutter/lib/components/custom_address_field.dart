@@ -14,14 +14,14 @@ class CustomAddressField extends StatefulWidget {
   final ValueChanged<PlacePrediction>? onPlaceSelected;
 
   const CustomAddressField({
-    Key? key,
+    super.key,
     required this.controller,
     required this.label,
     this.hint,
     this.errorText,
     this.onChanged,
     this.onPlaceSelected,
-  }) : super(key: key);
+  });
 
   @override
   State<CustomAddressField> createState() => _CustomAddressFieldState();

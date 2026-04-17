@@ -13,35 +13,35 @@ class HomeSkeleton extends StatelessWidget {
           // Carousel skeleton
           const _SkeletonCarousel(),
           const SizedBox(height: defaultPadding),
-          
+
           // Categories skeleton
           const _SkeletonCategories(),
           const SizedBox(height: defaultPadding * 1.5),
-          
+
           // Section title skeleton
           _buildSectionTitleSkeleton(context),
           const SizedBox(height: defaultPadding / 2),
-          
+
           // Horizontal cards skeleton
           const _SkeletonHorizontalCards(),
           const SizedBox(height: defaultPadding * 1.5),
-          
+
           // Banner skeleton
           const _SkeletonBanner(),
           const SizedBox(height: defaultPadding * 1.5),
-          
+
           // Section title skeleton
           _buildSectionTitleSkeleton(context),
           const SizedBox(height: defaultPadding / 2),
-          
+
           // Horizontal cards skeleton
           const _SkeletonHorizontalCards(),
           const SizedBox(height: defaultPadding * 1.5),
-          
-          // Section title skeleton  
+
+          // Section title skeleton
           _buildSectionTitleSkeleton(context),
           const SizedBox(height: defaultPadding / 2),
-          
+
           // Secondary cards skeleton
           const _SkeletonSecondaryCards(),
           const SizedBox(height: defaultPadding * 2),
@@ -51,8 +51,8 @@ class HomeSkeleton extends StatelessWidget {
   }
 
   Widget _buildSectionTitleSkeleton(BuildContext context) {
-    return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: defaultPadding),
+    return const Padding(
+      padding: EdgeInsets.symmetric(horizontal: defaultPadding),
       child: _SkeletonBox(
         width: 120,
         height: 16,
@@ -67,10 +67,10 @@ class _SkeletonCarousel extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return AspectRatio(
+    return const AspectRatio(
       aspectRatio: 1.87,
       child: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: defaultPadding),
+        padding: EdgeInsets.symmetric(horizontal: defaultPadding),
         child: _SkeletonBox(
           borderRadius: defaultBorderRadious,
         ),
@@ -90,8 +90,8 @@ class _SkeletonCategories extends StatelessWidget {
         scrollDirection: Axis.horizontal,
         itemCount: 6,
         padding: const EdgeInsets.symmetric(horizontal: defaultPadding),
-        itemBuilder: (context, index) => Padding(
-          padding: const EdgeInsets.only(right: defaultPadding / 2),
+        itemBuilder: (context, index) => const Padding(
+          padding: EdgeInsets.only(right: defaultPadding / 2),
           child: _SkeletonBox(
             width: 80,
             height: 36,
@@ -148,8 +148,8 @@ class _SkeletonBanner extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: defaultPadding),
+    return const Padding(
+      padding: EdgeInsets.symmetric(horizontal: defaultPadding),
       child: _SkeletonBox(
         height: 100,
         borderRadius: defaultBorderRadious,
@@ -173,7 +173,7 @@ class _SkeletonCard extends StatelessWidget {
         ),
         borderRadius: BorderRadius.circular(defaultBorderRadious),
       ),
-      child: Column(
+      child: const Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           // Image placeholder
@@ -181,21 +181,21 @@ class _SkeletonCard extends StatelessWidget {
             height: 100,
             borderRadius: defaultBorderRadious,
           ),
-          const SizedBox(height: 8),
+          SizedBox(height: 8),
           // Category
           _SkeletonBox(
             width: 50,
             height: 10,
             borderRadius: 4,
           ),
-          const SizedBox(height: 6),
+          SizedBox(height: 6),
           // Title
           _SkeletonBox(
             width: 100,
             height: 12,
             borderRadius: 4,
           ),
-          const Spacer(),
+          Spacer(),
           // Rating
           _SkeletonBox(
             width: 80,
@@ -223,7 +223,7 @@ class _SkeletonSecondaryCard extends StatelessWidget {
         ),
         borderRadius: BorderRadius.circular(defaultBorderRadious),
       ),
-      child: Row(
+      child: const Row(
         children: [
           // Image placeholder
           _SkeletonBox(
@@ -231,7 +231,7 @@ class _SkeletonSecondaryCard extends StatelessWidget {
             height: 80,
             borderRadius: defaultBorderRadious,
           ),
-          const SizedBox(width: 12),
+          SizedBox(width: 12),
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -242,13 +242,13 @@ class _SkeletonSecondaryCard extends StatelessWidget {
                   height: 10,
                   borderRadius: 4,
                 ),
-                const SizedBox(height: 8),
+                SizedBox(height: 8),
                 _SkeletonBox(
                   width: 120,
                   height: 14,
                   borderRadius: 4,
                 ),
-                const SizedBox(height: 8),
+                SizedBox(height: 8),
                 _SkeletonBox(
                   width: 80,
                   height: 12,
@@ -290,7 +290,7 @@ class _SkeletonBoxState extends State<_SkeletonBox>
       duration: const Duration(milliseconds: 1500),
       vsync: this,
     )..repeat(reverse: true);
-    
+
     _animation = Tween<double>(begin: 0.3, end: 0.6).animate(
       CurvedAnimation(parent: _controller, curve: Curves.easeInOut),
     );
@@ -305,7 +305,7 @@ class _SkeletonBoxState extends State<_SkeletonBox>
   @override
   Widget build(BuildContext context) {
     final isDark = Theme.of(context).brightness == Brightness.dark;
-    
+
     return AnimatedBuilder(
       animation: _animation,
       builder: (context, child) {
@@ -323,4 +323,3 @@ class _SkeletonBoxState extends State<_SkeletonBox>
     );
   }
 }
-

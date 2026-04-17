@@ -37,12 +37,12 @@ class ShadPopover extends StatefulWidget {
   final double? width;
 
   const ShadPopover({
-    Key? key,
+    super.key,
     required this.controller,
     required this.popover,
     required this.child,
     this.width,
-  }) : super(key: key);
+  });
 
   @override
   State<ShadPopover> createState() => _ShadPopoverState();

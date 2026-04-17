@@ -1,7 +1,5 @@
 import 'package:flutter/material.dart';
 
-import '../../../../constants.dart';
-
 class OnboardingContent extends StatelessWidget {
   const OnboardingContent({
     super.key,

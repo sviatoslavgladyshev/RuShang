@@ -1,0 +1,12 @@
+{
+  "dart.analysisExcludedFolders": [
+    "lib",
+    "backends",
+    "readme image",
+    "apps/business_app/build",
+    "apps/client_app/build",
+    "packages/shared_flutter/build"
+  ],
+  "python.terminal.useEnvFile": true,
+  "python.envFile": "${workspaceFolder}/.env"
+}

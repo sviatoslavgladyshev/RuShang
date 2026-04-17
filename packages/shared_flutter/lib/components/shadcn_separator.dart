@@ -7,12 +7,12 @@ class ShadSeparator extends StatelessWidget {
   final Color? color;
 
   const ShadSeparator._internal({
-    Key? key,
+    super.key,
     required this.thickness,
     required this.margin,
     required this.radius,
     this.color,
-  }) : super(key: key);
+  });
 
   factory ShadSeparator.horizontal({
     double thickness = 2,
@@ -30,7 +30,8 @@ class ShadSeparator extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final sepColor = color ?? Theme.of(context).dividerColor.withValues(alpha: 0.2);
+    final sepColor =
+        color ?? Theme.of(context).dividerColor.withValues(alpha: 0.2);
     return Padding(
       padding: margin,
       child: Container(

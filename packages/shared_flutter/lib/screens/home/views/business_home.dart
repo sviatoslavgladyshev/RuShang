@@ -35,7 +35,7 @@ class BusinessHomeScreen extends StatelessWidget {
     final rawData = stats?['data'] as Map<dynamic, dynamic>? ?? {};
     final statsData = rawData.cast<String, dynamic>();
     final today = DateTime.now();
-    DateTime? _parseDate(String value) {
+    DateTime? parseDate(String value) {
       try {
         return DateTime.parse(value);
       } catch (_) {
@@ -43,12 +43,12 @@ class BusinessHomeScreen extends StatelessWidget {
       }
     }
 
-    DateTime? _extractDate(ServiceRequestModel r) {
+    DateTime? extractDate(ServiceRequestModel r) {
       DateTime? parsed;
       if (r.scheduledDate != null && r.scheduledDate!.isNotEmpty) {
-        parsed = _parseDate(r.scheduledDate!);
+        parsed = parseDate(r.scheduledDate!);
       } else if (r.preferredDate != null && r.preferredDate!.isNotEmpty) {
-        parsed = _parseDate(r.preferredDate!);
+        parsed = parseDate(r.preferredDate!);
       } else {
         parsed = r.createdAt;
       }
@@ -57,7 +57,7 @@ class BusinessHomeScreen extends StatelessWidget {
     }
 
     final pendingTodayRequests = businessRequests.where((r) {
-      final date = _extractDate(r);
+      final date = extractDate(r);
       final isToday = date != null &&
           date.year == today.year &&
           date.month == today.month &&
@@ -72,7 +72,7 @@ class BusinessHomeScreen extends StatelessWidget {
         child: CustomScrollView(
           slivers: [
             // Add space between header and stats cards
-            SliverToBoxAdapter(
+            const SliverToBoxAdapter(
               child: SizedBox(height: defaultPadding),
             ),
             // Stats section title

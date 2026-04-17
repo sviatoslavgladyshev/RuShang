@@ -8,14 +8,13 @@ import 'package:shop/l10n/app_localizations.dart';
 import 'package:shop/components/shadcn_widgets.dart';
 import 'package:shop/components/metric_calendar.dart';
 import 'package:shop/components/time_frame_button.dart';
-import 'package:shop/core/text_styles.dart';
 
 // --- HELPERS ---
 
 List<int> computeLabelIndices(int dataLength, int maxLabels) {
   if (dataLength == 0) return [];
   if (dataLength <= maxLabels) return List.generate(dataLength, (i) => i);
-  
+
   final List<int> indices = [];
   double step = (dataLength - 1) / (maxLabels - 1);
   for (int i = 0; i < maxLabels; i++) {
@@ -38,12 +37,11 @@ class MetricDetailScreen extends StatefulWidget {
   final String value;
   final Color color;
 
-  const MetricDetailScreen({
-    super.key,
-    required this.title,
-    required this.value,
-    required this.color
-  });
+  const MetricDetailScreen(
+      {super.key,
+      required this.title,
+      required this.value,
+      required this.color});
 
   @override
   State<MetricDetailScreen> createState() => _MetricDetailScreenState();
@@ -52,7 +50,7 @@ class MetricDetailScreen extends StatefulWidget {
 class _MetricDetailScreenState extends State<MetricDetailScreen> {
   String _timeframe = '24h';
   bool _chartLoading = false;
-  
+
   DateTime? _customStart;
   DateTime? _customEnd;
 
@@ -79,11 +77,15 @@ class _MetricDetailScreenState extends State<MetricDetailScreen> {
       final days = end.difference(start).inDays + 1;
       return List.generate(days, (i) => start.add(Duration(days: i)));
     }
-    
+
     final now = DateTime.now();
-    if (timeframe == '24h') return List.generate(24, (i) => now.subtract(Duration(hours: 23 - i)));
-    if (timeframe == '7d') return List.generate(12, (i) => now.subtract(Duration(days: (12 - 1 - i) * 7)));
-    if (timeframe == '30d') return List.generate(30, (i) => now.subtract(Duration(days: 29 - i)));
+    if (timeframe == '24h')
+      return List.generate(24, (i) => now.subtract(Duration(hours: 23 - i)));
+    if (timeframe == '7d')
+      return List.generate(
+          12, (i) => now.subtract(Duration(days: (12 - 1 - i) * 7)));
+    if (timeframe == '30d')
+      return List.generate(30, (i) => now.subtract(Duration(days: 29 - i)));
     return List.generate(90, (i) => now.subtract(Duration(days: 89 - i)));
   }
 
@@ -94,14 +96,22 @@ class _MetricDetailScreenState extends State<MetricDetailScreen> {
       count = end.difference(_customStart!).inDays + 1;
       if (count < 1) count = 1;
     } else {
-      switch(timeframe) {
-        case '24h': count = 24; break;
-        case '7d':  count = 12; break;
-        case '30d': count = 30; break;
-        default:    count = 90; break;
+      switch (timeframe) {
+        case '24h':
+          count = 24;
+          break;
+        case '7d':
+          count = 12;
+          break;
+        case '30d':
+          count = 30;
+          break;
+        default:
+          count = 90;
+          break;
       }
     }
-    
+
     final rng = <double>[];
     for (var i = 0; i < count; i++) {
       rng.add(((i * 13) % 120) - 30 + (i.isEven ? 5 : -3));
@@ -114,7 +124,8 @@ class _MetricDetailScreenState extends State<MetricDetailScreen> {
 
   double get _min => _data.isEmpty ? 0 : _data.reduce(math.min);
   double get _max => _data.isEmpty ? 0 : _data.reduce(math.max);
-  double get _avg => _data.isEmpty ? 0 : _data.reduce((a, b) => a + b) / _data.length;
+  double get _avg =>
+      _data.isEmpty ? 0 : _data.reduce((a, b) => a + b) / _data.length;
 
   @override
   Widget build(BuildContext context) {
@@ -124,12 +135,13 @@ class _MetricDetailScreenState extends State<MetricDetailScreen> {
 
     final first = _data.isNotEmpty ? _data.first : 0.0;
     final changePct = first != 0 ? ((_data.last - first) / first) * 100 : 0.0;
-    
+
     String calendarLabel = l10n.calendar;
     if (_timeframe == 'Custom' && _customStart != null) {
       final df = intl.DateFormat('MMM d');
       if (_customEnd != null && _customEnd != _customStart) {
-        calendarLabel = '${df.format(_customStart!)} - ${df.format(_customEnd!)}';
+        calendarLabel =
+            '${df.format(_customStart!)} - ${df.format(_customEnd!)}';
       } else {
         calendarLabel = df.format(_customStart!);
       }
@@ -140,208 +152,237 @@ class _MetricDetailScreenState extends State<MetricDetailScreen> {
         showBackButton: true,
         title: Text(
           widget.title,
-          style: Theme.of(context).textTheme.titleMedium?.copyWith(fontSize: 16),
+          style:
+              Theme.of(context).textTheme.titleMedium?.copyWith(fontSize: 16),
         ),
       ),
       useSafeArea: true,
       body: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: defaultPadding),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              // --- HEADER ---
-              Row(
-                children: [
-                  Expanded(
-                    child: SingleChildScrollView(
-                      scrollDirection: Axis.horizontal,
-                      physics: const BouncingScrollPhysics(),
-                      child: Row(
-                        children: [
-                          TimeframeButton(label: '24h', selected: _timeframe == '24h', onTap: () => _setTimeframe('24h')),
-                          const SizedBox(width: 8),
-                          TimeframeButton(label: '7d', selected: _timeframe == '7d', onTap: () => _setTimeframe('7d')),
-                          const SizedBox(width: 8),
-                          TimeframeButton(label: '30d', selected: _timeframe == '30d', onTap: () => _setTimeframe('30d')),
-                          const SizedBox(width: 8),
-                          TimeframeButton(label: '90d', selected: _timeframe == '90d', onTap: () => _setTimeframe('90d')),
-                        ],
-                      ),
+        padding: const EdgeInsets.symmetric(horizontal: defaultPadding),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            // --- HEADER ---
+            Row(
+              children: [
+                Expanded(
+                  child: SingleChildScrollView(
+                    scrollDirection: Axis.horizontal,
+                    physics: const BouncingScrollPhysics(),
+                    child: Row(
+                      children: [
+                        TimeframeButton(
+                            label: '24h',
+                            selected: _timeframe == '24h',
+                            onTap: () => _setTimeframe('24h')),
+                        const SizedBox(width: 8),
+                        TimeframeButton(
+                            label: '7d',
+                            selected: _timeframe == '7d',
+                            onTap: () => _setTimeframe('7d')),
+                        const SizedBox(width: 8),
+                        TimeframeButton(
+                            label: '30d',
+                            selected: _timeframe == '30d',
+                            onTap: () => _setTimeframe('30d')),
+                        const SizedBox(width: 8),
+                        TimeframeButton(
+                            label: '90d',
+                            selected: _timeframe == '90d',
+                            onTap: () => _setTimeframe('90d')),
+                      ],
                     ),
                   ),
-                  const SizedBox(width: 8),
-                  
-                  // --- CALENDAR BADGE ---
-                  ShadBadge(
-                    child: Container(
-                      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
-                      decoration: BoxDecoration(
-                        color: _timeframe == 'Custom' ? widget.color : Colors.black,
-                        borderRadius: BorderRadius.circular(20),
-                      ),
-                      child: Row(
-                        mainAxisSize: MainAxisSize.min,
-                        children: [
-                          const Icon(Icons.calendar_today, size: 14, color: Colors.white),
-                          const SizedBox(width: 8),
-                          Text(
-                            calendarLabel,
-                            style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                              fontWeight: FontWeight.w700, 
-                              color: Colors.white,
-                              fontSize: 12,
-                            ),
+                ),
+                const SizedBox(width: 8),
+
+                // --- CALENDAR BADGE ---
+                ShadBadge(
+                  child: Container(
+                    padding:
+                        const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+                    decoration: BoxDecoration(
+                      color:
+                          _timeframe == 'Custom' ? widget.color : Colors.black,
+                      borderRadius: BorderRadius.circular(20),
+                    ),
+                    child: Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        const Icon(Icons.calendar_today,
+                            size: 14, color: Colors.white),
+                        const SizedBox(width: 8),
+                        Text(
+                          calendarLabel,
+                          style:
+                              Theme.of(context).textTheme.bodyMedium?.copyWith(
+                                    fontWeight: FontWeight.w700,
+                                    color: Colors.white,
+                                    fontSize: 12,
+                                  ),
+                        ),
+                      ],
+                    ),
+                  ),
+                  onTap: () async {
+                    final result = await showGeneralDialog(
+                      context: context,
+                      barrierDismissible: true,
+                      barrierLabel: l10n.calendar,
+                      barrierColor: Colors.black54,
+                      transitionDuration: const Duration(milliseconds: 240),
+                      pageBuilder: (ctx, a1, a2) {
+                        return Center(
+                          child: MetricCalendar(
+                            startDate: _customStart,
+                            endDate: _customEnd,
                           ),
-                        ],
-                      ),
-                    ),
-                    onTap: () async {
-                      final result = await showGeneralDialog(
-                        context: context,
-                        barrierDismissible: true,
-                        barrierLabel: l10n.calendar,
-                        barrierColor: Colors.black54,
-                        transitionDuration: const Duration(milliseconds: 240),
-                        pageBuilder: (ctx, a1, a2) {
-                          return Center(
-                            child: MetricCalendar(
-                              startDate: _customStart,
-                              endDate: _customEnd,
-                            ),
-                          );
-                        },
-                        transitionBuilder: (ctx, animation, secondaryAnimation, child) {
-                          final curved = CurvedAnimation(parent: animation, curve: Curves.easeOutCubic);
-                          return FadeTransition(
-                            opacity: curved,
-                            child: ScaleTransition(
-                              scale: Tween<double>(begin: 0.96, end: 1.0).animate(curved),
-                              child: child,
-                            ),
-                          );
-                        },
-                      );
+                        );
+                      },
+                      transitionBuilder:
+                          (ctx, animation, secondaryAnimation, child) {
+                        final curved = CurvedAnimation(
+                            parent: animation, curve: Curves.easeOutCubic);
+                        return FadeTransition(
+                          opacity: curved,
+                          child: ScaleTransition(
+                            scale: Tween<double>(begin: 0.96, end: 1.0)
+                                .animate(curved),
+                            child: child,
+                          ),
+                        );
+                      },
+                    );
 
-                      if (result != null && result is List<DateTime>) {
-                        setState(() {
-                          _customStart = result[0];
-                          _customEnd = (result.length > 1) ? result[1] : result[0];
-                          _timeframe = 'Custom'; 
-                          _chartLoading = true;
-                        });
-                        Future.delayed(const Duration(milliseconds: 300), () {
-                          if (mounted) setState(() => _chartLoading = false);
-                        });
-                      }
-                    },
-                  ),
-                ],
-              ),
-              const SizedBox(height: 4),
-              
-              // --- CHART ---
-              SizedBox(
-                height: 260,
-                child: AppCard(
-                  color: isDark ? Theme.of(context).cardColor : Colors.white,
-                  borderRadius: defaultBorderRadious,
-                  border: Border.all(color: isDark ? Colors.grey[800]! : Colors.grey[300]!, width: 1),
-                  boxShadow: const [],
-                  padding: EdgeInsets.zero,
-                  child: Padding(
-                    padding: const EdgeInsets.only(left: defaultPadding * 0.5, right: defaultPadding, top: defaultPadding + 2, bottom: defaultPadding + 2),
-                    child: SimpleSparkline(
-                      color: color,
-                      data: _data,
-                      dates: _dates,
-                      timeframe: _timeframe,
-                      showSkeleton: _chartLoading,
-                    ),
-                  ),
+                    if (result != null && result is List<DateTime>) {
+                      setState(() {
+                        _customStart = result[0];
+                        _customEnd =
+                            (result.length > 1) ? result[1] : result[0];
+                        _timeframe = 'Custom';
+                        _chartLoading = true;
+                      });
+                      Future.delayed(const Duration(milliseconds: 300), () {
+                        if (mounted) setState(() => _chartLoading = false);
+                      });
+                    }
+                  },
                 ),
-              ),
-              
-              const SizedBox(height: 20),
+              ],
+            ),
+            const SizedBox(height: 4),
 
-              // --- STATS GRID ---
-              // Clean, separate cards without heavy borders
-              Row(
-                children: [
-                  Expanded(
-                    child: _StatCard(
-                      label: l10n.minLabel, 
-                      value: _min.toStringAsFixed(0),
-                      icon: Icons.arrow_downward,
-                      iconColor: Colors.red[300],
-                    ),
-                  ),
-                  const SizedBox(width: 12),
-                  Expanded(
-                    child: _StatCard(
-                      label: l10n.avgLabel, 
-                      value: _avg.toStringAsFixed(1),
-                      icon: Icons.functions,
-                      iconColor: Colors.blue[300],
-                    ),
-                  ),
-                  const SizedBox(width: 12),
-                  Expanded(
-                    child: _StatCard(
-                      label: l10n.maxLabel, 
-                      value: _max.toStringAsFixed(0),
-                      icon: Icons.arrow_upward,
-                      iconColor: Colors.black,
-                    ),
-                  ),
-                ],
-              ),
-              
-              const SizedBox(height: 20),
-
-              // --- DETAILS LIST ---
-              // Continuous container with invisible/subtle separators
-              _ShadcnContainer(
+            // --- CHART ---
+            SizedBox(
+              height: 260,
+              child: AppCard(
+                color: isDark ? Theme.of(context).cardColor : Colors.white,
+                borderRadius: defaultBorderRadious,
+                border: Border.all(
+                    color: isDark ? Colors.grey[800]! : Colors.grey[300]!,
+                    width: 1),
+                boxShadow: const [],
                 padding: EdgeInsets.zero,
-                child: Column(
-                  children: [
-                    _DetailRowItem(
-                      label: l10n.periodLabel, 
-                      value: _timeframe == 'Custom' ? 'Custom Range' : _timeframe,
-                      icon: Icons.calendar_today_rounded,
-                      iconBg: Colors.orange.withValues(alpha: 0.1),
-                      iconColor: Colors.orange[700],
-                    ),
-                    _CustomDivider(),
-                    _DetailRowItem(
-                      label: l10n.changeLabel, 
-                      value: '${changePct > 0 ? '+' : ''}${changePct.toStringAsFixed(1)}%',
-                      icon: Icons.show_chart_rounded,
-                      iconBg: (changePct >= 0 ? Colors.black : Colors.red).withValues(alpha: 0.1),
-                      iconColor: changePct >= 0 ? Colors.black : Colors.red[700],
-                      valueColor: changePct >= 0 ? Colors.black : Colors.red[600],
-                    ),
-                    _CustomDivider(),
-                    _DetailRowItem(
-                      label: l10n.peakLabel, 
-                      value: _max.toStringAsFixed(0),
-                      icon: Icons.vertical_align_top_rounded,
-                      iconBg: Colors.blue.withValues(alpha: 0.1),
-                      iconColor: Colors.blue[700],
-                    ),
-                    _CustomDivider(),
-                    _DetailRowItem(
-                      label: l10n.lowestLabel, 
-                      value: _min.toStringAsFixed(0),
-                      icon: Icons.vertical_align_bottom_rounded,
-                      iconBg: Colors.purple.withValues(alpha: 0.1),
-                      iconColor: Colors.purple[700],
-                    ),
-                  ],
+                child: Padding(
+                  padding: const EdgeInsets.only(
+                      left: defaultPadding * 0.5,
+                      right: defaultPadding,
+                      top: defaultPadding + 2,
+                      bottom: defaultPadding + 2),
+                  child: SimpleSparkline(
+                    color: color,
+                    data: _data,
+                    dates: _dates,
+                    timeframe: _timeframe,
+                    showSkeleton: _chartLoading,
+                  ),
                 ),
               ),
-            ],
-          ),
+            ),
+
+            const SizedBox(height: 20),
+
+            // --- STATS GRID ---
+            // Clean, separate cards without heavy borders
+            Row(
+              children: [
+                Expanded(
+                  child: _StatCard(
+                    label: l10n.minLabel,
+                    value: _min.toStringAsFixed(0),
+                    icon: Icons.arrow_downward,
+                    iconColor: Colors.red[300],
+                  ),
+                ),
+                const SizedBox(width: 12),
+                Expanded(
+                  child: _StatCard(
+                    label: l10n.avgLabel,
+                    value: _avg.toStringAsFixed(1),
+                    icon: Icons.functions,
+                    iconColor: Colors.blue[300],
+                  ),
+                ),
+                const SizedBox(width: 12),
+                Expanded(
+                  child: _StatCard(
+                    label: l10n.maxLabel,
+                    value: _max.toStringAsFixed(0),
+                    icon: Icons.arrow_upward,
+                    iconColor: Colors.black,
+                  ),
+                ),
+              ],
+            ),
+
+            const SizedBox(height: 20),
+
+            // --- DETAILS LIST ---
+            // Continuous container with invisible/subtle separators
+            _ShadcnContainer(
+              padding: EdgeInsets.zero,
+              child: Column(
+                children: [
+                  _DetailRowItem(
+                    label: l10n.periodLabel,
+                    value: _timeframe == 'Custom' ? 'Custom Range' : _timeframe,
+                    icon: Icons.calendar_today_rounded,
+                    iconBg: Colors.orange.withValues(alpha: 0.1),
+                    iconColor: Colors.orange[700],
+                  ),
+                  _CustomDivider(),
+                  _DetailRowItem(
+                    label: l10n.changeLabel,
+                    value:
+                        '${changePct > 0 ? '+' : ''}${changePct.toStringAsFixed(1)}%',
+                    icon: Icons.show_chart_rounded,
+                    iconBg: (changePct >= 0 ? Colors.black : Colors.red)
+                        .withValues(alpha: 0.1),
+                    iconColor: changePct >= 0 ? Colors.black : Colors.red[700],
+                    valueColor: changePct >= 0 ? Colors.black : Colors.red[600],
+                  ),
+                  _CustomDivider(),
+                  _DetailRowItem(
+                    label: l10n.peakLabel,
+                    value: _max.toStringAsFixed(0),
+                    icon: Icons.vertical_align_top_rounded,
+                    iconBg: Colors.blue.withValues(alpha: 0.1),
+                    iconColor: Colors.blue[700],
+                  ),
+                  _CustomDivider(),
+                  _DetailRowItem(
+                    label: l10n.lowestLabel,
+                    value: _min.toStringAsFixed(0),
+                    icon: Icons.vertical_align_bottom_rounded,
+                    iconBg: Colors.purple.withValues(alpha: 0.1),
+                    iconColor: Colors.purple[700],
+                  ),
+                ],
+              ),
+            ),
+          ],
         ),
+      ),
     );
   }
 }
@@ -353,8 +394,9 @@ class _CustomDivider extends StatelessWidget {
   Widget build(BuildContext context) {
     final isDark = Theme.of(context).brightness == Brightness.dark;
     return AppDivider(
-      thickness: 1, 
-      color: isDark ? Colors.grey[800]!.withValues(alpha: 0.5) : Colors.grey[100],
+      thickness: 1,
+      color:
+          isDark ? Colors.grey[800]!.withValues(alpha: 0.5) : Colors.grey[100],
       indent: 56,
     );
   }
@@ -374,7 +416,8 @@ class _ShadcnContainer extends StatelessWidget {
       decoration: BoxDecoration(
         color: isDark ? Theme.of(context).cardColor : Colors.white,
         borderRadius: BorderRadius.circular(16), // Softer corners
-        border: Border.all(color: isDark ? Colors.grey[800]! : Colors.grey[200]!),
+        border:
+            Border.all(color: isDark ? Colors.grey[800]! : Colors.grey[200]!),
         boxShadow: [
           BoxShadow(
             color: Colors.black.withValues(alpha: 0.03),
@@ -394,7 +437,8 @@ class _StatCard extends StatelessWidget {
   final IconData? icon;
   final Color? iconColor;
 
-  const _StatCard({required this.label, required this.value, this.icon, this.iconColor});
+  const _StatCard(
+      {required this.label, required this.value, this.icon, this.iconColor});
 
   @override
   Widget build(BuildContext context) {
@@ -404,7 +448,8 @@ class _StatCard extends StatelessWidget {
       decoration: BoxDecoration(
         color: isDark ? Theme.of(context).cardColor : Colors.white,
         borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: isDark ? Colors.grey[800]! : Colors.grey[200]!),
+        border:
+            Border.all(color: isDark ? Colors.grey[800]! : Colors.grey[200]!),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -450,8 +495,8 @@ class _DetailRowItem extends StatelessWidget {
   final Color? iconColor;
 
   const _DetailRowItem({
-    required this.label, 
-    required this.value, 
+    required this.label,
+    required this.value,
     required this.icon,
     this.valueColor,
     this.iconBg,
@@ -536,7 +581,8 @@ class _SimpleSparklineState extends State<SimpleSparkline>
       vsync: this,
       duration: const Duration(milliseconds: 1200),
     );
-    _animation = CurvedAnimation(parent: _controller, curve: Curves.easeOutQuart);
+    _animation =
+        CurvedAnimation(parent: _controller, curve: Curves.easeOutQuart);
 
     if (!widget.showSkeleton) {
       _controller.forward();
@@ -550,7 +596,9 @@ class _SimpleSparklineState extends State<SimpleSparkline>
       _controller.reset();
       _controller.forward();
     }
-    if (!widget.showSkeleton && (oldWidget.data != widget.data || oldWidget.timeframe != widget.timeframe)) {
+    if (!widget.showSkeleton &&
+        (oldWidget.data != widget.data ||
+            oldWidget.timeframe != widget.timeframe)) {
       _controller.reset();
       _controller.forward();
     }
@@ -587,14 +635,17 @@ class _SimpleSparklineState extends State<SimpleSparkline>
 
           if (scrollableContentWidth < availableWidth) {
             finalChartWidth = availableWidth;
-            finalStepX = (availableWidth - (leftPadding * 2)) / math.max(1, count - 1);
+            finalStepX =
+                (availableWidth - (leftPadding * 2)) / math.max(1, count - 1);
           } else {
             finalChartWidth = scrollableContentWidth;
             finalStepX = baseStepX;
           }
 
-          final rawMax = widget.data.isNotEmpty ? widget.data.reduce(math.max) : 0.0;
-          final rawMin = widget.data.isNotEmpty ? widget.data.reduce(math.min) : 0.0;
+          final rawMax =
+              widget.data.isNotEmpty ? widget.data.reduce(math.max) : 0.0;
+          final rawMin =
+              widget.data.isNotEmpty ? widget.data.reduce(math.min) : 0.0;
           final maxAbs = [rawMax.abs(), rawMin.abs()].reduce(math.max);
           String valueSuffix = '';
           double valueScale = 1.0;
@@ -610,9 +661,11 @@ class _SimpleSparklineState extends State<SimpleSparkline>
           }
 
           final scaledData = widget.data.map((v) => v / valueScale).toList();
-          double scaledMax = scaledData.isNotEmpty ? scaledData.reduce(math.max) : 0.0;
-          double scaledMin = scaledData.isNotEmpty ? scaledData.reduce(math.min) : 0.0;
-          
+          double scaledMax =
+              scaledData.isNotEmpty ? scaledData.reduce(math.max) : 0.0;
+          double scaledMin =
+              scaledData.isNotEmpty ? scaledData.reduce(math.min) : 0.0;
+
           double curMin = math.min(scaledMin, 0.0);
           double curMax = math.max(scaledMax, 0.0);
           if (curMax == 0 && curMin == 0) curMax = 10;
@@ -627,7 +680,8 @@ class _SimpleSparklineState extends State<SimpleSparkline>
           const gridLines = 5;
           final finalMin = targetMin;
           final finalMax = targetMax;
-          final finalRange = (finalMax - finalMin) == 0 ? 1.0 : (finalMax - finalMin);
+          final finalRange =
+              (finalMax - finalMin) == 0 ? 1.0 : (finalMax - finalMin);
 
           final yLabels = List.generate(gridLines + 1, (gi) {
             final t = gi / gridLines;
@@ -638,9 +692,9 @@ class _SimpleSparklineState extends State<SimpleSparkline>
           final labelColor = Theme.of(context).brightness == Brightness.dark
               ? Colors.grey[400]
               : Colors.grey[600];
-          final labelStyle =
-              (Theme.of(context).textTheme.bodySmall ?? const TextStyle(fontSize: 12))
-                  .copyWith(color: labelColor);
+          final labelStyle = (Theme.of(context).textTheme.bodySmall ??
+                  const TextStyle(fontSize: 12))
+              .copyWith(color: labelColor);
 
           double maxLabelWidth = 0.0;
           for (var lbl in yLabels) {
@@ -672,9 +726,12 @@ class _SimpleSparklineState extends State<SimpleSparkline>
                     tp.layout();
                     final topPos =
                         (y - tp.height / 2).clamp(0.0, chartHeight - tp.height);
-                    final leftPos = math.max(0.0, yLabelAreaWidth - tp.width - 4);
+                    final leftPos =
+                        math.max(0.0, yLabelAreaWidth - tp.width - 4);
                     return Positioned(
-                        left: leftPos, top: topPos, child: Text(lbl, style: labelStyle));
+                        left: leftPos,
+                        top: topPos,
+                        child: Text(lbl, style: labelStyle));
                   }),
                 ),
               ),
@@ -683,7 +740,7 @@ class _SimpleSparklineState extends State<SimpleSparkline>
                   children: [
                     SingleChildScrollView(
                       scrollDirection: Axis.horizontal,
-                      reverse: scrollableContentWidth > availableWidth, 
+                      reverse: scrollableContentWidth > availableWidth,
                       physics: const BouncingScrollPhysics(),
                       child: AnimatedBuilder(
                           animation: _animation,
@@ -734,7 +791,9 @@ class _SimpleSparklineState extends State<SimpleSparkline>
                             gradient: LinearGradient(
                               colors: [
                                 Theme.of(context).cardColor,
-                                Theme.of(context).cardColor.withValues(alpha: 0.0)
+                                Theme.of(context)
+                                    .cardColor
+                                    .withValues(alpha: 0.0)
                               ],
                               begin: Alignment.centerLeft,
                               end: Alignment.centerRight,
@@ -753,7 +812,9 @@ class _SimpleSparklineState extends State<SimpleSparkline>
                           decoration: BoxDecoration(
                             gradient: LinearGradient(
                               colors: [
-                                Theme.of(context).cardColor.withValues(alpha: 0.0),
+                                Theme.of(context)
+                                    .cardColor
+                                    .withValues(alpha: 0.0),
                                 Theme.of(context).cardColor
                               ],
                               begin: Alignment.centerLeft,
@@ -809,8 +870,9 @@ class _SparklinePainter extends CustomPainter {
       ..strokeWidth = 3
       ..strokeCap = StrokeCap.round;
 
-    final gridColor =
-        theme.brightness == Brightness.dark ? Colors.grey[800]! : Colors.grey[300]!;
+    final gridColor = theme.brightness == Brightness.dark
+        ? Colors.grey[800]!
+        : Colors.grey[300]!;
     final range = (yMax - yMin) == 0 ? 1 : (yMax - yMin);
     final innerHeight = size.height - xLabelHeight;
 
@@ -889,7 +951,8 @@ class _SparklinePainter extends CustomPainter {
         ..strokeWidth = 1;
       final xLabelStyle = TextStyle(
           fontSize: 10,
-          color: theme.textTheme.bodySmall?.color?.withValues(alpha: 0.8 * labelOpacity));
+          color: theme.textTheme.bodySmall?.color
+              ?.withValues(alpha: 0.8 * labelOpacity));
 
       for (final idx in labelIndices) {
         final x = leftPadding + stepX * idx;
@@ -928,8 +991,9 @@ class _SkeletonGridPainter extends CustomPainter {
 
   @override
   void paint(Canvas canvas, Size size) {
-    final gridColor =
-        theme.brightness == Brightness.dark ? Colors.grey[800]! : Colors.grey[300]!;
+    final gridColor = theme.brightness == Brightness.dark
+        ? Colors.grey[800]!
+        : Colors.grey[300]!;
     final paint = Paint()
       ..color = gridColor.withValues(alpha: 0.6)
       ..strokeWidth = 1;

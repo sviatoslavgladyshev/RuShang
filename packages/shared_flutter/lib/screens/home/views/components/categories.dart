@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:shop/l10n/app_localizations.dart';
-import 'package:shop/models/category_model.dart';
 import 'package:shop/route/screen_export.dart';
 
 import '../../../../constants.dart';

@@ -130,9 +130,9 @@ class _OffersCarouselState extends State<OffersCarousel> {
   @override
   Widget build(BuildContext context) {
     if (_isLoading) {
-      return AspectRatio(
+      return const AspectRatio(
         aspectRatio: 1.87,
-        child: const Center(child: AppSpinner()),
+        child: Center(child: AppSpinner()),
       );
     }
 

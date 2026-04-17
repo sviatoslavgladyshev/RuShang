@@ -147,7 +147,7 @@ class _BookingScreenState extends State<BookingScreen> {
         AppToast.show(context,
             message: isAuthError
                 ? '${AppLocalizations.of(context)!.pleaseLogin}. ${AppLocalizations.of(context)!.errorOccurred}'
-                : '${AppLocalizations.of(context)!.errorOccurred}: ${errorMsg.length > 100 ? errorMsg.substring(0, 100) + "..." : errorMsg}');
+                : '${AppLocalizations.of(context)!.errorOccurred}: ${errorMsg.length > 100 ? "${errorMsg.substring(0, 100)}..." : errorMsg}');
       }
     } finally {
       if (mounted) {

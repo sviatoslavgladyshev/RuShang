@@ -152,9 +152,7 @@ class _SignUpScreenState extends State<SignUpScreen> {
 
   void _prefillFromProfile(Map<String, dynamic> profile) {
     _prefillFromAuthProfile(profile);
-    if (_businessCategory == null) {
-      _businessCategory = (profile['businessCategory'] as String?)?.trim();
-    }
+    _businessCategory ??= (profile['businessCategory'] as String?)?.trim();
     if (_businessDescriptionController.text.trim().isEmpty) {
       _businessDescriptionController.text =
           (profile['businessDescription'] as String? ?? '').trim();

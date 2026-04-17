@@ -244,7 +244,7 @@ class ServiceRequestService {
         .whereType<Map>()
         .map((doc) => ServiceRequestModel.fromMap(
               Map<String, dynamic>.from(doc),
-              (doc as Map)['id']?.toString() ?? '',
+              (doc)['id']?.toString() ?? '',
             ))
         .toList();
     items.sort((a, b) => b.createdAt.compareTo(a.createdAt));
@@ -264,7 +264,7 @@ class ServiceRequestService {
         .whereType<Map>()
         .map((doc) => ServiceRequestModel.fromMap(
               Map<String, dynamic>.from(doc),
-              (doc as Map)['id']?.toString() ?? '',
+              (doc)['id']?.toString() ?? '',
             ))
         .toList();
     items.sort((a, b) => b.createdAt.compareTo(a.createdAt));

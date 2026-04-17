@@ -15,7 +15,7 @@ class CustomTextField extends StatefulWidget {
   final ValueChanged<String>? onChanged;
 
   const CustomTextField({
-    Key? key,
+    super.key,
     required this.controller,
     required this.label,
     this.hint,
@@ -26,7 +26,7 @@ class CustomTextField extends StatefulWidget {
     this.prefixText,
     this.suffixText,
     this.onChanged,
-  }) : super(key: key);
+  });
 
   @override
   State<CustomTextField> createState() => _CustomTextFieldState();
@@ -84,7 +84,9 @@ class _CustomTextFieldState extends State<CustomTextField>
           widget.label,
           style: AppTextStyles.fieldLabel(
             context,
-            color: widget.errorText != null ? Theme.of(context).colorScheme.error : null,
+            color: widget.errorText != null
+                ? Theme.of(context).colorScheme.error
+                : null,
             weight: FontWeight.w700,
           ),
         ),
@@ -98,17 +100,22 @@ class _CustomTextFieldState extends State<CustomTextField>
                 borderRadius: BorderRadius.circular(12),
                 border: Border.all(
                   color: widget.errorText != null
-                      ? Theme.of(context).colorScheme.error.withValues(alpha: 0.6)
+                      ? Theme.of(context)
+                          .colorScheme
+                          .error
+                          .withValues(alpha: 0.6)
                       : _focusNode.hasFocus
-                        ? Colors.black.withValues(alpha: 0.8)
-                        : Colors.grey.shade300,
-                  width: widget.errorText != null ? 2 : _borderWidthAnimation.value,
+                          ? Colors.black.withValues(alpha: 0.8)
+                          : Colors.grey.shade300,
+                  width: widget.errorText != null
+                      ? 2
+                      : _borderWidthAnimation.value,
                 ),
                 boxShadow: [
                   BoxShadow(
                     color: _focusNode.hasFocus
-                      ? Colors.black.withValues(alpha: 0.08)
-                      : Colors.black.withValues(alpha: 0.03),
+                        ? Colors.black.withValues(alpha: 0.08)
+                        : Colors.black.withValues(alpha: 0.03),
                     blurRadius: _shadowBlurAnimation.value,
                     offset: const Offset(0, 1),
                   ),
@@ -130,18 +137,26 @@ class _CustomTextFieldState extends State<CustomTextField>
                   decoration: InputDecoration(
                     hintText: widget.hint,
                     hintStyle: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                          color: Theme.of(context).colorScheme.onSurface.withValues(alpha: 0.4),
+                          color: Theme.of(context)
+                              .colorScheme
+                              .onSurface
+                              .withValues(alpha: 0.4),
                         ),
                     prefixIcon: null,
                     prefixText: widget.prefixText,
-                    prefixStyle: Theme.of(context).textTheme.bodyLarge?.copyWith(
-                          fontWeight: FontWeight.w600,
-                        ),
+                    prefixStyle:
+                        Theme.of(context).textTheme.bodyLarge?.copyWith(
+                              fontWeight: FontWeight.w600,
+                            ),
                     suffixText: widget.suffixText,
-                    suffixStyle: Theme.of(context).textTheme.bodyLarge?.copyWith(
-                          color: Theme.of(context).colorScheme.onSurface.withValues(alpha: 0.6),
-                          fontWeight: FontWeight.w600,
-                        ),
+                    suffixStyle:
+                        Theme.of(context).textTheme.bodyLarge?.copyWith(
+                              color: Theme.of(context)
+                                  .colorScheme
+                                  .onSurface
+                                  .withValues(alpha: 0.6),
+                              fontWeight: FontWeight.w600,
+                            ),
                     border: InputBorder.none,
                     enabledBorder: InputBorder.none,
                     focusedBorder: InputBorder.none,

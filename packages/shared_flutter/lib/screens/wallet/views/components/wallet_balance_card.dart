@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:shop/components/shadcn_widgets.dart';
-import 'package:shop/components/custom_ui.dart';
 import 'package:shop/l10n/app_localizations.dart';
 
 import '../../../../constants.dart';

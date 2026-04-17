@@ -19,7 +19,7 @@ class AppTheme {
       fontFamily: fontFamily,
       primarySwatch: primaryMaterialColor,
       primaryColor: primaryColor,
-      colorScheme: ColorScheme.light(
+      colorScheme: const ColorScheme.light(
         primary: primaryColor,
         onPrimary: blackColor,
         surface: Colors.white,
@@ -61,7 +61,7 @@ class AppTheme {
       fontFamily: fontFamily,
       primarySwatch: primaryMaterialColor,
       primaryColor: primaryColor,
-      colorScheme: ColorScheme.dark(
+      colorScheme: const ColorScheme.dark(
         primary: primaryColor,
         onPrimary: Colors.black,
         surface: darkGreyColor,

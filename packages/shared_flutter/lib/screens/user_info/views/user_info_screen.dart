@@ -63,7 +63,7 @@ class _UserInfoScreenState extends State<UserInfoScreen> {
         // For business accounts, use business logo if available, otherwise use profileImageUrl
         _profileImageUrl = (isBusiness &&
                 businessLogoUrl != null &&
-                businessLogoUrl!.isNotEmpty)
+                businessLogoUrl.isNotEmpty)
             ? businessLogoUrl
             : (userData?['profileImageUrl'] as String?);
         _isLoading = false;

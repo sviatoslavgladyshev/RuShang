@@ -111,7 +111,7 @@ class _MyOffersScreenState extends State<MyOffersScreen> {
                   ),
                   const SizedBox(height: defaultPadding),
                   DropdownButtonFormField<String>(
-                    value: senderBusinessId,
+                    initialValue: senderBusinessId,
                     decoration:
                         const InputDecoration(labelText: 'From business'),
                     items: _businesses
@@ -126,7 +126,7 @@ class _MyOffersScreenState extends State<MyOffersScreen> {
                   ),
                   const SizedBox(height: defaultPadding),
                   DropdownButtonFormField<String>(
-                    value: targetBusinessId,
+                    initialValue: targetBusinessId,
                     decoration:
                         const InputDecoration(labelText: 'Target business'),
                     items: _candidateBusinesses
@@ -146,7 +146,7 @@ class _MyOffersScreenState extends State<MyOffersScreen> {
                   ),
                   const SizedBox(height: defaultPadding),
                   DropdownButtonFormField<String>(
-                    value: relationshipType,
+                    initialValue: relationshipType,
                     decoration: const InputDecoration(
                       labelText: 'Relationship type',
                     ),
@@ -330,7 +330,7 @@ class _MyOffersScreenState extends State<MyOffersScreen> {
                   ),
                   const SizedBox(height: defaultPadding),
                   DropdownButtonFormField<String>(
-                    value: type,
+                    initialValue: type,
                     items: const [
                       DropdownMenuItem(
                           value: 'percentage', child: Text('Percentage')),
@@ -459,7 +459,7 @@ class _MyOffersScreenState extends State<MyOffersScreen> {
                 children: [
                   if (_businesses.isNotEmpty)
                     DropdownButtonFormField<String>(
-                      value: _selectedBusinessId,
+                      initialValue: _selectedBusinessId,
                       decoration: const InputDecoration(labelText: 'Business'),
                       items: _businesses
                           .map(

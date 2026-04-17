@@ -3,7 +3,6 @@ import 'package:shop/components/business/business_card.dart';
 import 'package:shop/components/custom_ui.dart';
 import 'package:shop/constants.dart';
 import 'package:shop/l10n/app_localizations.dart';
-import 'package:shop/models/product_model.dart';
 import 'package:shop/route/route_constants.dart';
 import 'package:shop/services/recommendation_service.dart';
 import 'package:shop/core/text_styles.dart';
@@ -13,10 +12,12 @@ class PersonalizedRecommendations extends StatefulWidget {
   const PersonalizedRecommendations({super.key});
 
   @override
-  State<PersonalizedRecommendations> createState() => _PersonalizedRecommendationsState();
+  State<PersonalizedRecommendations> createState() =>
+      _PersonalizedRecommendationsState();
 }
 
-class _PersonalizedRecommendationsState extends State<PersonalizedRecommendations> {
+class _PersonalizedRecommendationsState
+    extends State<PersonalizedRecommendations> {
   List<RecommendedBusiness> _recommendations = [];
   bool _isLoading = true;
 
@@ -105,7 +106,8 @@ class _PersonalizedRecommendationsState extends State<PersonalizedRecommendation
               return Padding(
                 padding: EdgeInsets.only(
                   left: defaultPadding,
-                  right: index == _recommendations.length - 1 ? defaultPadding : 0,
+                  right:
+                      index == _recommendations.length - 1 ? defaultPadding : 0,
                 ),
                 child: SizedBox(
                   width: 180,
@@ -197,9 +199,9 @@ class _RecommendationCard extends StatelessWidget {
               child: Text(
                 reasonText!,
                 style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                  color: primaryColor,
-                  fontWeight: FontWeight.w500,
-                ),
+                      color: primaryColor,
+                      fontWeight: FontWeight.w500,
+                    ),
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
               ),
@@ -320,7 +322,8 @@ class B2BPartnerRecommendations extends StatefulWidget {
   final String businessId;
 
   @override
-  State<B2BPartnerRecommendations> createState() => _B2BPartnerRecommendationsState();
+  State<B2BPartnerRecommendations> createState() =>
+      _B2BPartnerRecommendationsState();
 }
 
 class _B2BPartnerRecommendationsState extends State<B2BPartnerRecommendations> {
@@ -427,4 +430,3 @@ class _B2BPartnerRecommendationsState extends State<B2BPartnerRecommendations> {
     );
   }
 }
-

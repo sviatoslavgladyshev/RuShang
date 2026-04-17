@@ -210,7 +210,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
         // For business accounts, use business logo if available, otherwise use profileImageUrl
         if (isBusiness &&
             businessLogoUrl != null &&
-            businessLogoUrl!.isNotEmpty) {
+            businessLogoUrl.isNotEmpty) {
           _userData?['profileImageUrl'] = businessLogoUrl;
         }
         _isLoading = false;
@@ -256,7 +256,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
           : Column(
               children: [
                 // Add space between header and content
-                SizedBox(height: defaultPadding),
+                const SizedBox(height: defaultPadding),
                 // Profile content
                 Expanded(
                   child: ListView(

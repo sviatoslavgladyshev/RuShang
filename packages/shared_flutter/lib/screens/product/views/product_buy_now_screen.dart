@@ -43,7 +43,7 @@ class _ProductBuyNowScreenState extends State<ProductBuyNowScreen> {
       body: Column(
         children: [
           Padding(
-            padding: EdgeInsets.symmetric(
+            padding: const EdgeInsets.symmetric(
               horizontal: defaultPadding / 2,
               vertical: defaultPadding,
             ),
@@ -71,7 +71,7 @@ class _ProductBuyNowScreenState extends State<ProductBuyNowScreen> {
           Expanded(
             child: CustomScrollView(
               slivers: [
-                SliverToBoxAdapter(
+                const SliverToBoxAdapter(
                   child: Padding(
                     padding: EdgeInsets.symmetric(horizontal: defaultPadding),
                     child: AspectRatio(
@@ -81,7 +81,7 @@ class _ProductBuyNowScreenState extends State<ProductBuyNowScreen> {
                   ),
                 ),
                 SliverPadding(
-                  padding: EdgeInsets.all(defaultPadding),
+                  padding: const EdgeInsets.all(defaultPadding),
                   sliver: SliverToBoxAdapter(
                     child: Row(
                       crossAxisAlignment: CrossAxisAlignment.start,
@@ -123,7 +123,7 @@ class _ProductBuyNowScreenState extends State<ProductBuyNowScreen> {
                   ),
                 ),
                 SliverPadding(
-                  padding: EdgeInsets.symmetric(vertical: defaultPadding),
+                  padding: const EdgeInsets.symmetric(vertical: defaultPadding),
                   sliver: ProductListTile(
                     title: AppLocalizations.of(context)!.sizeGuide,
                     svgSrc: "assets/icons/Sizeguid.svg",
@@ -138,24 +138,25 @@ class _ProductBuyNowScreenState extends State<ProductBuyNowScreen> {
                   ),
                 ),
                 SliverPadding(
-                  padding: EdgeInsets.symmetric(horizontal: defaultPadding),
+                  padding:
+                      const EdgeInsets.symmetric(horizontal: defaultPadding),
                   sliver: SliverToBoxAdapter(
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        SizedBox(height: defaultPadding / 2),
+                        const SizedBox(height: defaultPadding / 2),
                         Text(
                           AppLocalizations.of(context)!.storePickupAvailability,
                           style: Theme.of(context).textTheme.titleSmall,
                         ),
-                        SizedBox(height: defaultPadding / 2),
+                        const SizedBox(height: defaultPadding / 2),
                         Text(AppLocalizations.of(context)!.selectSizeToCheck)
                       ],
                     ),
                   ),
                 ),
                 SliverPadding(
-                  padding: EdgeInsets.symmetric(vertical: defaultPadding),
+                  padding: const EdgeInsets.symmetric(vertical: defaultPadding),
                   sliver: ProductListTile(
                     title: AppLocalizations.of(context)!.checkStores,
                     svgSrc: "assets/icons/Stores.svg",
@@ -169,7 +170,8 @@ class _ProductBuyNowScreenState extends State<ProductBuyNowScreen> {
                     },
                   ),
                 ),
-                SliverToBoxAdapter(child: SizedBox(height: defaultPadding))
+                const SliverToBoxAdapter(
+                    child: SizedBox(height: defaultPadding))
               ],
             ),
           )

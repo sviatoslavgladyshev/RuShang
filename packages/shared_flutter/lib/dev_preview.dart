@@ -29,6 +29,7 @@
 /// Note: Some routes require arguments (like chatScreenRoute, productDetailsScreenRoute).
 /// For those, you may need to modify the router or create a wrapper screen.
 /// See route_constants.dart for all available routes.
+library;
 
 import 'package:shop/route/route_constants.dart';
 

@@ -12,11 +12,11 @@ class CompleteButton extends StatelessWidget {
   final String? semanticLabel;
 
   const CompleteButton({
-    Key? key,
+    super.key,
     this.onPressed,
     this.size = 56.0,
     this.semanticLabel,
-  }) : super(key: key);
+  });
 
   @override
   Widget build(BuildContext context) {

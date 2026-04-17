@@ -11,7 +11,8 @@ class AllRecommendationsScreen extends StatefulWidget {
   const AllRecommendationsScreen({super.key});
 
   @override
-  State<AllRecommendationsScreen> createState() => _AllRecommendationsScreenState();
+  State<AllRecommendationsScreen> createState() =>
+      _AllRecommendationsScreenState();
 }
 
 class _AllRecommendationsScreenState extends State<AllRecommendationsScreen> {
@@ -32,7 +33,8 @@ class _AllRecommendationsScreenState extends State<AllRecommendationsScreen> {
     });
 
     try {
-      final recommendations = await RecommendationService.getForUser(limit: 100);
+      final recommendations =
+          await RecommendationService.getForUser(limit: 100);
       if (mounted) {
         setState(() {
           _recommendations = recommendations;
@@ -112,7 +114,8 @@ class _AllRecommendationsScreenState extends State<AllRecommendationsScreen> {
                       onRefresh: _loadRecommendations,
                       child: GridView.builder(
                         padding: const EdgeInsets.all(defaultPadding),
-                        gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+                        gridDelegate:
+                            const SliverGridDelegateWithFixedCrossAxisCount(
                           crossAxisCount: 2,
                           childAspectRatio: 0.7,
                           crossAxisSpacing: defaultPadding,
@@ -122,7 +125,8 @@ class _AllRecommendationsScreenState extends State<AllRecommendationsScreen> {
                         itemBuilder: (context, index) {
                           final recommendation = _recommendations[index];
                           final reasonText = recommendation.reasons.isNotEmpty
-                              ? _getReasonText(l10n, recommendation.reasons.first)
+                              ? _getReasonText(
+                                  l10n, recommendation.reasons.first)
                               : null;
 
                           return GestureDetector(
@@ -160,12 +164,13 @@ class _AllRecommendationsScreenState extends State<AllRecommendationsScreen> {
                                       vertical: 4,
                                     ),
                                     decoration: BoxDecoration(
-                                      color: primaryColor.withValues(alpha: 0.1),
+                                      color:
+                                          primaryColor.withValues(alpha: 0.1),
                                       borderRadius: BorderRadius.circular(8),
                                     ),
                                     child: Text(
                                       reasonText,
-                                      style: TextStyle(
+                                      style: const TextStyle(
                                         color: primaryColor,
                                         fontSize: 10,
                                         fontWeight: FontWeight.w600,

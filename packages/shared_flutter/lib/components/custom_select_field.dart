@@ -12,7 +12,7 @@ class CustomSelectField extends StatefulWidget {
   final IconData? icon;
 
   const CustomSelectField({
-    Key? key,
+    super.key,
     required this.label,
     this.selectedValue,
     this.hint,
@@ -20,7 +20,7 @@ class CustomSelectField extends StatefulWidget {
     this.onTap,
     this.enabled = true,
     this.icon,
-  }) : super(key: key);
+  });
 
   @override
   State<CustomSelectField> createState() => _CustomSelectFieldState();
@@ -36,7 +36,9 @@ class _CustomSelectFieldState extends State<CustomSelectField> {
           widget.label,
           style: AppTextStyles.fieldLabel(
             context,
-            color: widget.errorText != null ? Theme.of(context).colorScheme.error : null,
+            color: widget.errorText != null
+                ? Theme.of(context).colorScheme.error
+                : null,
             weight: FontWeight.w700,
           ),
         ),
@@ -70,13 +72,16 @@ class _CustomSelectFieldState extends State<CustomSelectField> {
                 if (widget.icon != null) ...[
                   Icon(
                     widget.icon,
-                    color: Theme.of(context).colorScheme.secondary.withValues(alpha: 0.9),
+                    color: Theme.of(context)
+                        .colorScheme
+                        .secondary
+                        .withValues(alpha: 0.9),
                     size: 20,
                   ),
                   const SizedBox(width: defaultPadding * 0.75),
                 ],
                 Expanded(
-                    child: Text(
+                  child: Text(
                     widget.selectedValue ?? (widget.hint ?? 'Select'),
                     style: widget.selectedValue != null
                         ? Theme.of(context).textTheme.bodyLarge?.copyWith(
@@ -84,13 +89,19 @@ class _CustomSelectFieldState extends State<CustomSelectField> {
                               color: Colors.black,
                             )
                         : Theme.of(context).textTheme.bodyMedium?.copyWith(
-                              color: Theme.of(context).colorScheme.onSurface.withValues(alpha: 0.4),
+                              color: Theme.of(context)
+                                  .colorScheme
+                                  .onSurface
+                                  .withValues(alpha: 0.4),
                             ),
                   ),
                 ),
                 Icon(
                   Icons.keyboard_arrow_down,
-                  color: Theme.of(context).colorScheme.onSurface.withValues(alpha: 0.5),
+                  color: Theme.of(context)
+                      .colorScheme
+                      .onSurface
+                      .withValues(alpha: 0.5),
                   size: 20,
                 ),
               ],

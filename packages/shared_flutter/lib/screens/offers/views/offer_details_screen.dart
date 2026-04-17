@@ -74,10 +74,14 @@ class _OfferDetailsScreenState extends State<OfferDetailsScreen> {
 
   bool get isDark => Theme.of(context).brightness == Brightness.dark;
   Color get bgPrimary => isDark ? const Color(0xFF09090B) : Colors.white;
-  Color get bgSecondary => isDark ? const Color(0xFF27272A) : const Color(0xFFF4F4F5);
-  Color get borderColor => isDark ? const Color(0xFF27272A) : const Color(0xFFE4E4E7);
-  Color get textMain => isDark ? const Color(0xFFFAFAFA) : const Color(0xFF09090B);
-  Color get textMuted => isDark ? const Color(0xFFA1A1AA) : const Color(0xFF71717A);
+  Color get bgSecondary =>
+      isDark ? const Color(0xFF27272A) : const Color(0xFFF4F4F5);
+  Color get borderColor =>
+      isDark ? const Color(0xFF27272A) : const Color(0xFFE4E4E7);
+  Color get textMain =>
+      isDark ? const Color(0xFFFAFAFA) : const Color(0xFF09090B);
+  Color get textMuted =>
+      isDark ? const Color(0xFFA1A1AA) : const Color(0xFF71717A);
 
   @override
   void initState() {
@@ -89,8 +93,17 @@ class _OfferDetailsScreenState extends State<OfferDetailsScreen> {
   void _loadSamplePageVisits() {
     final now = DateTime.now();
     _pageVisits = [
-      PageVisitModel(visitorId: 'visitor_001', visitedAt: now.subtract(const Duration(hours: 2)), duration: const Duration(minutes: 5, seconds: 30), converted: true, conversionAmount: 250.0),
-      PageVisitModel(visitorId: 'visitor_002', visitedAt: now.subtract(const Duration(hours: 1, minutes: 30)), duration: const Duration(minutes: 3, seconds: 15), converted: false),
+      PageVisitModel(
+          visitorId: 'visitor_001',
+          visitedAt: now.subtract(const Duration(hours: 2)),
+          duration: const Duration(minutes: 5, seconds: 30),
+          converted: true,
+          conversionAmount: 250.0),
+      PageVisitModel(
+          visitorId: 'visitor_002',
+          visitedAt: now.subtract(const Duration(hours: 1, minutes: 30)),
+          duration: const Duration(minutes: 3, seconds: 15),
+          converted: false),
     ];
   }
 
@@ -99,17 +112,32 @@ class _OfferDetailsScreenState extends State<OfferDetailsScreen> {
     await Future.delayed(const Duration(milliseconds: 500));
     final now = DateTime.now();
     _bookings = [
-      OfferBookingModel(id: 'booking_001', clientName: 'John Smith', clientEmail: 'john@example.com', clientPhone: '+86 150-1234-5678', bookingDate: now.subtract(const Duration(days: 3)), status: 'completed', notes: 'Great service', amount: 250.0),
-      OfferBookingModel(id: 'booking_002', clientName: 'Maria Garcia', clientEmail: 'maria@example.com', clientPhone: '+86 138-9876-5432', bookingDate: now.subtract(const Duration(days: 1)), status: 'confirmed', amount: 180.0),
+      OfferBookingModel(
+          id: 'booking_001',
+          clientName: 'John Smith',
+          clientEmail: 'john@example.com',
+          clientPhone: '+86 150-1234-5678',
+          bookingDate: now.subtract(const Duration(days: 3)),
+          status: 'completed',
+          notes: 'Great service',
+          amount: 250.0),
+      OfferBookingModel(
+          id: 'booking_002',
+          clientName: 'Maria Garcia',
+          clientEmail: 'maria@example.com',
+          clientPhone: '+86 138-9876-5432',
+          bookingDate: now.subtract(const Duration(days: 1)),
+          status: 'confirmed',
+          amount: 180.0),
     ];
     setState(() => _isLoadingBookings = false);
   }
 
   void _handleMenuAction(String value) {
     if (value == 'edit') {
-       AppToast.show(context, message: "Edit Offer");
+      AppToast.show(context, message: "Edit Offer");
     } else if (value == 'delete') {
-       AppToast.show(context, message: "Delete Offer");
+      AppToast.show(context, message: "Delete Offer");
     }
   }
 
@@ -125,7 +153,8 @@ class _OfferDetailsScreenState extends State<OfferDetailsScreen> {
           body: Column(
             children: [
               Container(
-                padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+                padding:
+                    const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
                 decoration: BoxDecoration(
                   border: Border(bottom: BorderSide(color: borderColor)),
                 ),
@@ -156,27 +185,45 @@ class _OfferDetailsScreenState extends State<OfferDetailsScreen> {
                         height: 36,
                         decoration: BoxDecoration(
                           borderRadius: BorderRadius.circular(6),
-                          border: Border.all(color: isDark ? const Color(0xFF27272A) : const Color(0xFFE4E4E7)),
+                          border: Border.all(
+                              color: isDark
+                                  ? const Color(0xFF27272A)
+                                  : const Color(0xFFE4E4E7)),
                         ),
-                        child: Icon(Icons.more_horiz, size: 18, color: isDark ? const Color(0xFFFAFAFA) : const Color(0xFF09090B)),
+                        child: Icon(Icons.more_horiz,
+                            size: 18,
+                            color: isDark
+                                ? const Color(0xFFFAFAFA)
+                                : const Color(0xFF09090B)),
                       ),
                       items: [
                         AppPopupMenuItem<String>(
                           value: 'edit',
-                          icon: Icon(Icons.edit, size: 14, color: isDark ? const Color(0xFFFAFAFA) : const Color(0xFF09090B)),
-                          child: Text('Edit Offer', style: TextStyle(fontSize: 13, color: isDark ? const Color(0xFFFAFAFA) : const Color(0xFF09090B))),
+                          icon: Icon(Icons.edit,
+                              size: 14,
+                              color: isDark
+                                  ? const Color(0xFFFAFAFA)
+                                  : const Color(0xFF09090B)),
+                          child: Text('Edit Offer',
+                              style: TextStyle(
+                                  fontSize: 13,
+                                  color: isDark
+                                      ? const Color(0xFFFAFAFA)
+                                      : const Color(0xFF09090B))),
                         ),
-                        AppPopupMenuItem<String>(
+                        const AppPopupMenuItem<String>(
                           value: 'delete',
-                          icon: const Icon(Icons.delete_outline, size: 14, color: Colors.red),
-                          child: const Text('Delete', style: TextStyle(fontSize: 13, color: Colors.red)),
+                          icon: Icon(Icons.delete_outline,
+                              size: 14, color: Colors.red),
+                          child: Text('Delete',
+                              style:
+                                  TextStyle(fontSize: 13, color: Colors.red)),
                         ),
                       ],
                     ),
                   ],
                 ),
               ),
-
               Container(
                 width: double.infinity,
                 padding: const EdgeInsets.fromLTRB(20, 20, 20, 0),
@@ -186,16 +233,15 @@ class _OfferDetailsScreenState extends State<OfferDetailsScreen> {
                   onTabChanged: (i) => setState(() => _selectedTab = i),
                 ),
               ),
-
               const SizedBox(height: 16),
-
               Expanded(
                 child: IndexedStack(
                   index: _selectedTab,
                   children: [
                     _DetailsTab(offer: widget.offer),
                     _AnalyticsTab(pageVisits: _pageVisits),
-                    _BookingsTab(bookings: _bookings, isLoading: _isLoadingBookings),
+                    _BookingsTab(
+                        bookings: _bookings, isLoading: _isLoadingBookings),
                   ],
                 ),
               ),
@@ -220,11 +266,14 @@ class _DetailsTab extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
     final isDark = Theme.of(context).brightness == Brightness.dark;
-    
+
     final textMain = isDark ? const Color(0xFFFAFAFA) : const Color(0xFF09090B);
-    final textMuted = isDark ? const Color(0xFFA1A1AA) : const Color(0xFF71717A);
-    final borderColor = isDark ? const Color(0xFF27272A) : const Color(0xFFE4E4E7);
-    final bgSecondary = isDark ? const Color(0xFF27272A) : const Color(0xFFF4F4F5);
+    final textMuted =
+        isDark ? const Color(0xFFA1A1AA) : const Color(0xFF71717A);
+    final borderColor =
+        isDark ? const Color(0xFF27272A) : const Color(0xFFE4E4E7);
+    final bgSecondary =
+        isDark ? const Color(0xFF27272A) : const Color(0xFFF4F4F5);
 
     return SingleChildScrollView(
       padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 12),
@@ -247,15 +296,21 @@ class _DetailsTab extends StatelessWidget {
                     fit: StackFit.expand,
                     children: [
                       offer.image != null
-                          ? NetworkImageWithLoader(offer.image!, fit: BoxFit.cover)
-                          : Container(color: bgSecondary, child: Icon(Icons.image, color: textMuted)),
+                          ? NetworkImageWithLoader(offer.image!,
+                              fit: BoxFit.cover)
+                          : Container(
+                              color: bgSecondary,
+                              child: Icon(Icons.image, color: textMuted)),
                       Positioned.fill(
                         child: Container(
                           decoration: BoxDecoration(
                             gradient: LinearGradient(
                               begin: Alignment.topCenter,
                               end: Alignment.bottomCenter,
-                              colors: [Colors.transparent, Colors.black.withValues(alpha: 0.6)],
+                              colors: [
+                                Colors.transparent,
+                                Colors.black.withValues(alpha: 0.6)
+                              ],
                             ),
                           ),
                         ),
@@ -300,18 +355,28 @@ class _DetailsTab extends StatelessWidget {
                   ),
                 ),
                 Container(
-                  padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+                  padding:
+                      const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
                   color: isDark ? Colors.black26 : Colors.grey[50],
                   child: Row(
                     children: [
-                      _StatItem(icon: Icons.visibility_outlined, value: '${offer.views}', label: l10n.views),
+                      _StatItem(
+                          icon: Icons.visibility_outlined,
+                          value: '${offer.views}',
+                          label: l10n.views),
                       const SizedBox(width: 24),
-                      _StatItem(icon: Icons.ads_click, value: '${offer.clicks}', label: l10n.clicks),
+                      _StatItem(
+                          icon: Icons.ads_click,
+                          value: '${offer.clicks}',
+                          label: l10n.clicks),
                       const Spacer(),
                       if (offer.expiresAt != null)
                         Text(
                           'Ends ${DateFormat('MMM dd').format(offer.expiresAt!)}',
-                          style: TextStyle(fontSize: 12, color: textMuted, fontWeight: FontWeight.w500),
+                          style: TextStyle(
+                              fontSize: 12,
+                              color: textMuted,
+                              fontWeight: FontWeight.w500),
                         ),
                     ],
                   ),
@@ -319,9 +384,7 @@ class _DetailsTab extends StatelessWidget {
               ],
             ),
           ),
-
           const SizedBox(height: 24),
-
           Row(
             children: [
               Expanded(
@@ -335,14 +398,22 @@ class _DetailsTab extends StatelessWidget {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text(l10n.offerPrice, style: TextStyle(fontSize: 12, color: textMuted, fontWeight: FontWeight.w500)),
+                      Text(l10n.offerPrice,
+                          style: TextStyle(
+                              fontSize: 12,
+                              color: textMuted,
+                              fontWeight: FontWeight.w500)),
                       const SizedBox(height: 4),
                       Row(
                         crossAxisAlignment: CrossAxisAlignment.end,
                         children: [
-                           Text(
+                          Text(
                             '¥${offer.offerPrice?.toStringAsFixed(0) ?? "0"}',
-                            style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold, color: textMain, height: 1.0),
+                            style: TextStyle(
+                                fontSize: 24,
+                                fontWeight: FontWeight.bold,
+                                color: textMain,
+                                height: 1.0),
                           ),
                           if (offer.originalPrice != null) ...[
                             const SizedBox(width: 8),
@@ -350,7 +421,10 @@ class _DetailsTab extends StatelessWidget {
                               padding: const EdgeInsets.only(bottom: 4),
                               child: Text(
                                 '¥${offer.originalPrice?.toStringAsFixed(0)}',
-                                style: TextStyle(fontSize: 14, color: textMuted, decoration: TextDecoration.lineThrough),
+                                style: TextStyle(
+                                    fontSize: 14,
+                                    color: textMuted,
+                                    decoration: TextDecoration.lineThrough),
                               ),
                             ),
                           ]
@@ -365,18 +439,35 @@ class _DetailsTab extends StatelessWidget {
                 Container(
                   padding: const EdgeInsets.all(16),
                   decoration: BoxDecoration(
-                    color: isDark ? const Color(0xFF064E3B) : const Color(0xFFECFDF5),
+                    color: isDark
+                        ? const Color(0xFF064E3B)
+                        : const Color(0xFFECFDF5),
                     borderRadius: BorderRadius.circular(12),
-                    border: Border.all(color: isDark ? const Color(0xFF065F46) : const Color(0xFF10B981).withValues(alpha: 0.2)),
+                    border: Border.all(
+                        color: isDark
+                            ? const Color(0xFF065F46)
+                            : const Color(0xFF10B981).withValues(alpha: 0.2)),
                   ),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text("Save", style: TextStyle(fontSize: 12, color: isDark ? const Color(0xFF34D399) : const Color(0xFF059669), fontWeight: FontWeight.w600)),
+                      Text("Save",
+                          style: TextStyle(
+                              fontSize: 12,
+                              color: isDark
+                                  ? const Color(0xFF34D399)
+                                  : const Color(0xFF059669),
+                              fontWeight: FontWeight.w600)),
                       const SizedBox(height: 4),
                       Text(
                         '${offer.discountPercent?.toStringAsFixed(0)}%',
-                        style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold, color: isDark ? const Color(0xFF34D399) : const Color(0xFF059669), height: 1.0),
+                        style: TextStyle(
+                            fontSize: 24,
+                            fontWeight: FontWeight.bold,
+                            color: isDark
+                                ? const Color(0xFF34D399)
+                                : const Color(0xFF059669),
+                            height: 1.0),
                       ),
                     ],
                   ),
@@ -384,14 +475,16 @@ class _DetailsTab extends StatelessWidget {
               ],
             ],
           ),
-
           const SizedBox(height: 24),
-          _SectionHeader(title: "About this Offer"),
+          const _SectionHeader(title: "About this Offer"),
           Text(
-            offer.description ?? "No detailed description available for this offer.",
-            style: TextStyle(fontSize: 14, color: textMain.withValues(alpha: 0.9), height: 1.6),
+            offer.description ??
+                "No detailed description available for this offer.",
+            style: TextStyle(
+                fontSize: 14,
+                color: textMain.withValues(alpha: 0.9),
+                height: 1.6),
           ),
-
           if (offer.promoCode != null) ...[
             const SizedBox(height: 24),
             _SectionHeader(title: l10n.promoCode),
@@ -427,9 +520,7 @@ class _DetailsTab extends StatelessWidget {
               ),
             ),
           ],
-
           const SizedBox(height: 32),
-          
           Container(
             padding: const EdgeInsets.all(16),
             decoration: BoxDecoration(
@@ -444,11 +535,15 @@ class _DetailsTab extends StatelessWidget {
                   decoration: BoxDecoration(
                     shape: BoxShape.circle,
                     color: bgSecondary,
-                    image: offer.businessImage != null 
-                        ? DecorationImage(image: NetworkImage(offer.businessImage!), fit: BoxFit.cover)
+                    image: offer.businessImage != null
+                        ? DecorationImage(
+                            image: NetworkImage(offer.businessImage!),
+                            fit: BoxFit.cover)
                         : null,
                   ),
-                  child: offer.businessImage == null ? Icon(Icons.store, color: textMuted) : null,
+                  child: offer.businessImage == null
+                      ? Icon(Icons.store, color: textMuted)
+                      : null,
                 ),
                 const SizedBox(width: 12),
                 Expanded(
@@ -457,25 +552,32 @@ class _DetailsTab extends StatelessWidget {
                     children: [
                       Text(
                         l10n.business.toUpperCase(),
-                        style: TextStyle(fontSize: 10, fontWeight: FontWeight.w600, color: textMuted),
+                        style: TextStyle(
+                            fontSize: 10,
+                            fontWeight: FontWeight.w600,
+                            color: textMuted),
                       ),
                       const SizedBox(height: 2),
-                      Text(offer.businessName, style: TextStyle(fontSize: 14, fontWeight: FontWeight.bold, color: textMain)),
+                      Text(offer.businessName,
+                          style: TextStyle(
+                              fontSize: 14,
+                              fontWeight: FontWeight.bold,
+                              color: textMain)),
                     ],
                   ),
                 ),
-                _ShadcnSmallButton(label: "Profile", isOutline: true, onTap: (){}),
+                _ShadcnSmallButton(
+                    label: "Profile", isOutline: true, onTap: () {}),
               ],
             ),
           ),
-          
           if (offer.termsAndConditions != null) ...[
-             const SizedBox(height: 32),
-             _SectionHeader(title: l10n.termsAndConditions),
-             Text(
-               offer.termsAndConditions!,
-               style: TextStyle(fontSize: 13, color: textMuted, height: 1.5),
-             ),
+            const SizedBox(height: 32),
+            _SectionHeader(title: l10n.termsAndConditions),
+            Text(
+              offer.termsAndConditions!,
+              style: TextStyle(fontSize: 13, color: textMuted, height: 1.5),
+            ),
           ],
           const SizedBox(height: 40),
         ],
@@ -489,7 +591,8 @@ class _StatItem extends StatelessWidget {
   final String value;
   final String label;
 
-  const _StatItem({required this.icon, required this.value, required this.label});
+  const _StatItem(
+      {required this.icon, required this.value, required this.label});
 
   @override
   Widget build(BuildContext context) {
@@ -498,14 +601,19 @@ class _StatItem extends StatelessWidget {
       children: [
         Icon(icon, size: 14, color: isDark ? Colors.white70 : Colors.black54),
         const SizedBox(width: 6),
-        Text(value, style: TextStyle(fontWeight: FontWeight.bold, fontSize: 13, color: isDark ? Colors.white : Colors.black)),
+        Text(value,
+            style: TextStyle(
+                fontWeight: FontWeight.bold,
+                fontSize: 13,
+                color: isDark ? Colors.white : Colors.black)),
         const SizedBox(width: 4),
-        Text(label, style: TextStyle(fontSize: 12, color: isDark ? Colors.white54 : Colors.black45)),
+        Text(label,
+            style: TextStyle(
+                fontSize: 12, color: isDark ? Colors.white54 : Colors.black45)),
       ],
     );
   }
 }
-
 
 // -----------------------------------------------------------------------------
 // TAB 2: ANALYTICS
@@ -519,13 +627,19 @@ class _AnalyticsTab extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final converted = pageVisits.where((v) => v.converted).length;
-    final totalRevenue = pageVisits.where((v) => v.converted).fold(0.0, (sum, v) => sum + (v.conversionAmount ?? 0));
-    final conversionRate = pageVisits.isEmpty ? 0 : (converted / pageVisits.length * 100).toStringAsFixed(1);
-    
+    final totalRevenue = pageVisits
+        .where((v) => v.converted)
+        .fold(0.0, (sum, v) => sum + (v.conversionAmount ?? 0));
+    final conversionRate = pageVisits.isEmpty
+        ? 0
+        : (converted / pageVisits.length * 100).toStringAsFixed(1);
+
     final isDark = Theme.of(context).brightness == Brightness.dark;
-    final borderColor = isDark ? const Color(0xFF27272A) : const Color(0xFFE4E4E7);
+    final borderColor =
+        isDark ? const Color(0xFF27272A) : const Color(0xFFE4E4E7);
     final textMain = isDark ? const Color(0xFFFAFAFA) : const Color(0xFF09090B);
-    final textMuted = isDark ? const Color(0xFFA1A1AA) : const Color(0xFF71717A);
+    final textMuted =
+        isDark ? const Color(0xFFA1A1AA) : const Color(0xFF71717A);
 
     return SingleChildScrollView(
       padding: const EdgeInsets.all(24),
@@ -540,16 +654,26 @@ class _AnalyticsTab extends StatelessWidget {
             childAspectRatio: 1.5,
             physics: const NeverScrollableScrollPhysics(),
             children: [
-              _KpiCard(title: 'Total Visitors', value: pageVisits.length.toString(), icon: Icons.people_outline),
-              _KpiCard(title: 'Conversion', value: '$conversionRate%', icon: Icons.trending_up),
-              _KpiCard(title: 'Total Revenue', value: '¥${totalRevenue.toStringAsFixed(0)}', icon: Icons.attach_money),
-              _KpiCard(title: 'Avg. Time', value: '4m 12s', icon: Icons.timer_outlined),
+              _KpiCard(
+                  title: 'Total Visitors',
+                  value: pageVisits.length.toString(),
+                  icon: Icons.people_outline),
+              _KpiCard(
+                  title: 'Conversion',
+                  value: '$conversionRate%',
+                  icon: Icons.trending_up),
+              _KpiCard(
+                  title: 'Total Revenue',
+                  value: '¥${totalRevenue.toStringAsFixed(0)}',
+                  icon: Icons.attach_money),
+              const _KpiCard(
+                  title: 'Avg. Time',
+                  value: '4m 12s',
+                  icon: Icons.timer_outlined),
             ],
           ),
-
           const SizedBox(height: 32),
-          _SectionHeader(title: 'Recent Activity'),
-          
+          const _SectionHeader(title: 'Recent Activity'),
           Container(
             decoration: BoxDecoration(
               border: Border.all(color: borderColor),
@@ -563,29 +687,36 @@ class _AnalyticsTab extends StatelessWidget {
               itemBuilder: (context, index) {
                 final visit = pageVisits[index];
                 return Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+                  padding:
+                      const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
                   child: Row(
                     children: [
                       Container(
                         width: 36,
                         height: 36,
                         decoration: BoxDecoration(
-                          color: visit.converted 
-                              ? (isDark ? const Color(0xFF064E3B) : const Color(0xFFECFDF5))
-                              : (isDark ? const Color(0xFF27272A) : const Color(0xFFF4F4F5)),
-                          shape: BoxShape.circle,
-                          border: Border.all(
-                             color: visit.converted 
-                               ? (isDark ? const Color(0xFF059669) : Colors.transparent)
-                               : Colors.transparent,
-                             width: 1
-                          )
-                        ),
+                            color: visit.converted
+                                ? (isDark
+                                    ? const Color(0xFF064E3B)
+                                    : const Color(0xFFECFDF5))
+                                : (isDark
+                                    ? const Color(0xFF27272A)
+                                    : const Color(0xFFF4F4F5)),
+                            shape: BoxShape.circle,
+                            border: Border.all(
+                                color: visit.converted
+                                    ? (isDark
+                                        ? const Color(0xFF059669)
+                                        : Colors.transparent)
+                                    : Colors.transparent,
+                                width: 1)),
                         child: Icon(
                           visit.converted ? Icons.check : Icons.person_outline,
                           size: 16,
-                          color: visit.converted 
-                              ? (isDark ? const Color(0xFF34D399) : const Color(0xFF059669))
+                          color: visit.converted
+                              ? (isDark
+                                  ? const Color(0xFF34D399)
+                                  : const Color(0xFF059669))
                               : textMuted,
                         ),
                       ),
@@ -596,11 +727,15 @@ class _AnalyticsTab extends StatelessWidget {
                           children: [
                             Text(
                               visit.visitorId,
-                              style: TextStyle(fontWeight: FontWeight.w500, fontSize: 13, color: textMain),
+                              style: TextStyle(
+                                  fontWeight: FontWeight.w500,
+                                  fontSize: 13,
+                                  color: textMain),
                             ),
                             const SizedBox(height: 2),
                             Text(
-                              DateFormat('MMM dd, HH:mm').format(visit.visitedAt),
+                              DateFormat('MMM dd, HH:mm')
+                                  .format(visit.visitedAt),
                               style: TextStyle(fontSize: 11, color: textMuted),
                             ),
                           ],
@@ -612,7 +747,10 @@ class _AnalyticsTab extends StatelessWidget {
                           if (visit.converted)
                             Text(
                               '+ ¥${visit.conversionAmount?.toStringAsFixed(0)}',
-                              style: TextStyle(fontWeight: FontWeight.w600, fontSize: 13, color: textMain),
+                              style: TextStyle(
+                                  fontWeight: FontWeight.w600,
+                                  fontSize: 13,
+                                  color: textMain),
                             ),
                           Text(
                             '${visit.duration.inMinutes}m ${visit.duration.inSeconds % 60}s',
@@ -646,10 +784,12 @@ class _BookingsTab extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final isDark = Theme.of(context).brightness == Brightness.dark;
-    
-    final borderColor = isDark ? const Color(0xFF27272A) : const Color(0xFFE4E4E7);
+
+    final borderColor =
+        isDark ? const Color(0xFF27272A) : const Color(0xFFE4E4E7);
     final textMain = isDark ? const Color(0xFFFAFAFA) : const Color(0xFF09090B);
-    final textMuted = isDark ? const Color(0xFFA1A1AA) : const Color(0xFF71717A);
+    final textMuted =
+        isDark ? const Color(0xFFA1A1AA) : const Color(0xFF71717A);
     final bgCard = isDark ? const Color(0xFF09090B) : Colors.white;
 
     if (isLoading) {
@@ -663,9 +803,12 @@ class _BookingsTab extends StatelessWidget {
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            Icon(Icons.calendar_today, size: 48, color: textMuted.withValues(alpha: 0.3)),
+            Icon(Icons.calendar_today,
+                size: 48, color: textMuted.withValues(alpha: 0.3)),
             const SizedBox(height: 16),
-            Text("No bookings yet", style: TextStyle(color: textMuted, fontWeight: FontWeight.w500)),
+            Text("No bookings yet",
+                style:
+                    TextStyle(color: textMuted, fontWeight: FontWeight.w500)),
           ],
         ),
       );
@@ -695,7 +838,10 @@ class _BookingsTab extends StatelessWidget {
                     children: [
                       Text(
                         booking.clientName,
-                        style: TextStyle(fontWeight: FontWeight.w600, fontSize: 14, color: textMain),
+                        style: TextStyle(
+                            fontWeight: FontWeight.w600,
+                            fontSize: 14,
+                            color: textMain),
                       ),
                       const SizedBox(height: 2),
                       Text(
@@ -707,21 +853,26 @@ class _BookingsTab extends StatelessWidget {
                   _StatusBadge(status: booking.status),
                 ],
               ),
-              Padding(padding: const EdgeInsets.symmetric(vertical: 12), child: AppDivider()),
-              
-              _BookingInfoRow(icon: Icons.email_outlined, text: booking.clientEmail),
+              const Padding(
+                  padding: EdgeInsets.symmetric(vertical: 12),
+                  child: AppDivider()),
+              _BookingInfoRow(
+                  icon: Icons.email_outlined, text: booking.clientEmail),
               const SizedBox(height: 6),
-              _BookingInfoRow(icon: Icons.phone_outlined, text: booking.clientPhone),
-              
+              _BookingInfoRow(
+                  icon: Icons.phone_outlined, text: booking.clientPhone),
               if (booking.notes != null) ...[
                 const SizedBox(height: 16),
                 Container(
                   width: double.infinity,
                   padding: const EdgeInsets.all(12),
                   decoration: BoxDecoration(
-                    color: isDark ? const Color(0xFF18181B) : const Color(0xFFF4F4F5),
+                    color: isDark
+                        ? const Color(0xFF18181B)
+                        : const Color(0xFFF4F4F5),
                     borderRadius: BorderRadius.circular(6),
-                    border: Border.all(color: borderColor.withValues(alpha: 0.5)),
+                    border:
+                        Border.all(color: borderColor.withValues(alpha: 0.5)),
                   ),
                   child: Row(
                     crossAxisAlignment: CrossAxisAlignment.start,
@@ -731,14 +882,14 @@ class _BookingsTab extends StatelessWidget {
                       Expanded(
                         child: Text(
                           booking.notes!,
-                          style: TextStyle(fontSize: 12, color: textMuted, height: 1.4),
+                          style: TextStyle(
+                              fontSize: 12, color: textMuted, height: 1.4),
                         ),
                       ),
                     ],
                   ),
                 ),
               ],
-              
               const SizedBox(height: 20),
               Row(
                 mainAxisAlignment: MainAxisAlignment.end,
@@ -769,13 +920,14 @@ class _BookingsTab extends StatelessWidget {
 class _BookingInfoRow extends StatelessWidget {
   final IconData icon;
   final String text;
-  
+
   const _BookingInfoRow({required this.icon, required this.text});
 
   @override
   Widget build(BuildContext context) {
     final isDark = Theme.of(context).brightness == Brightness.dark;
-    final textMuted = isDark ? const Color(0xFFA1A1AA) : const Color(0xFF71717A);
+    final textMuted =
+        isDark ? const Color(0xFFA1A1AA) : const Color(0xFF71717A);
 
     return Row(
       children: [
@@ -795,8 +947,9 @@ class _ShadcnIconButton extends StatelessWidget {
   final IconData icon;
   final VoidCallback onTap;
   final bool isDark;
-  
-  const _ShadcnIconButton({required this.icon, required this.onTap, required this.isDark});
+
+  const _ShadcnIconButton(
+      {required this.icon, required this.onTap, required this.isDark});
 
   @override
   Widget build(BuildContext context) {
@@ -808,9 +961,13 @@ class _ShadcnIconButton extends StatelessWidget {
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(6),
           color: Colors.transparent,
-          border: Border.all(color: isDark ? const Color(0xFF27272A) : const Color(0xFFE4E4E7)),
+          border: Border.all(
+              color:
+                  isDark ? const Color(0xFF27272A) : const Color(0xFFE4E4E7)),
         ),
-        child: Icon(icon, size: 18, color: isDark ? const Color(0xFFFAFAFA) : const Color(0xFF09090B)),
+        child: Icon(icon,
+            size: 18,
+            color: isDark ? const Color(0xFFFAFAFA) : const Color(0xFF09090B)),
       ),
     );
   }
@@ -843,14 +1000,17 @@ class _KpiCard extends StatelessWidget {
   final String value;
   final IconData icon;
 
-  const _KpiCard({required this.title, required this.value, required this.icon});
+  const _KpiCard(
+      {required this.title, required this.value, required this.icon});
 
   @override
   Widget build(BuildContext context) {
     final isDark = Theme.of(context).brightness == Brightness.dark;
-    final borderColor = isDark ? const Color(0xFF27272A) : const Color(0xFFE4E4E7);
+    final borderColor =
+        isDark ? const Color(0xFF27272A) : const Color(0xFFE4E4E7);
     final textMain = isDark ? const Color(0xFFFAFAFA) : const Color(0xFF09090B);
-    final textMuted = isDark ? const Color(0xFFA1A1AA) : const Color(0xFF71717A);
+    final textMuted =
+        isDark ? const Color(0xFFA1A1AA) : const Color(0xFF71717A);
 
     return Container(
       padding: const EdgeInsets.all(16),
@@ -866,15 +1026,19 @@ class _KpiCard extends StatelessWidget {
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              Text(title, style: TextStyle(fontSize: 12, fontWeight: FontWeight.w500, color: textMuted)),
+              Text(title,
+                  style: TextStyle(
+                      fontSize: 12,
+                      fontWeight: FontWeight.w500,
+                      color: textMuted)),
               Icon(icon, size: 14, color: textMuted),
             ],
           ),
           Text(
-            value, 
+            value,
             style: TextStyle(
-              fontSize: 20, 
-              fontWeight: FontWeight.bold, 
+              fontSize: 20,
+              fontWeight: FontWeight.bold,
               color: textMain,
               letterSpacing: -0.5,
             ),
@@ -895,7 +1059,6 @@ class _ShadcnBadge extends StatelessWidget {
     required this.label,
     this.isDestructive = false,
     this.isSuccess = false,
-    this.isOutline = false,
   });
 
   @override
@@ -904,11 +1067,15 @@ class _ShadcnBadge extends StatelessWidget {
     final isDark = Theme.of(context).brightness == Brightness.dark;
 
     if (isDestructive) {
-      bg = isDark ? const Color(0xFF7F1D1D).withValues(alpha: 0.9) : const Color(0xFFFEF2F2);
+      bg = isDark
+          ? const Color(0xFF7F1D1D).withValues(alpha: 0.9)
+          : const Color(0xFFFEF2F2);
       text = isDark ? const Color(0xFFFCA5A5) : const Color(0xFFDC2626);
       border = Colors.transparent;
     } else if (isSuccess) {
-      bg = isDark ? const Color(0xFF064E3B).withValues(alpha: 0.9) : const Color(0xFFECFDF5);
+      bg = isDark
+          ? const Color(0xFF064E3B).withValues(alpha: 0.9)
+          : const Color(0xFFECFDF5);
       text = isDark ? const Color(0xFF34D399) : const Color(0xFF059669);
       border = Colors.transparent;
     } else {
@@ -931,7 +1098,8 @@ class _ShadcnBadge extends StatelessWidget {
       ),
       child: Text(
         label,
-        style: TextStyle(fontSize: 11, fontWeight: FontWeight.w600, color: text),
+        style:
+            TextStyle(fontSize: 11, fontWeight: FontWeight.w600, color: text),
       ),
     );
   }
@@ -974,7 +1142,8 @@ class _StatusBadge extends StatelessWidget {
       ),
       child: Text(
         status.toUpperCase(),
-        style: TextStyle(fontSize: 10, fontWeight: FontWeight.w700, color: text),
+        style:
+            TextStyle(fontSize: 10, fontWeight: FontWeight.w700, color: text),
       ),
     );
   }
@@ -998,7 +1167,7 @@ class _ShadcnSmallButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final isDark = Theme.of(context).brightness == Brightness.dark;
-    
+
     Color bg = Colors.transparent;
     Color border = Colors.transparent;
     Color text = isDark ? Colors.white : const Color(0xFF09090B);

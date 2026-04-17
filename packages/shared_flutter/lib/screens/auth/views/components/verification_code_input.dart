@@ -1,9 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:flutter/widgets.dart';
 import 'package:shop/components/custom_ui.dart';
-import 'package:shop/l10n/app_localizations.dart';
-import 'package:shop/constants.dart';
 
 class VerificationCodeInput extends StatefulWidget {
   final int length;
@@ -60,26 +57,28 @@ class _VerificationCodeInputState extends State<VerificationCodeInput> {
 
   void _handlePaste(String pastedText) {
     final digitsOnly = pastedText.replaceAll(RegExp(r'[^0-9]'), '');
-    
+
     if (digitsOnly.length >= widget.length) {
       final code = digitsOnly.substring(0, widget.length);
-      
+
       for (int i = 0; i < widget.length; i++) {
         _codes[i] = code[i];
         _controllers[i].text = code[i];
       }
-      
+
       _pasteController.clear();
-      
+
       _focusNodes[widget.length - 1].requestFocus();
-      
+
       _checkCompletion();
     } else if (digitsOnly.isNotEmpty) {
       for (int i = 0; i < digitsOnly.length && i < widget.length; i++) {
         _codes[i] = digitsOnly[i];
         _controllers[i].text = digitsOnly[i];
       }
-      final nextIndex = digitsOnly.length < widget.length ? digitsOnly.length : widget.length - 1;
+      final nextIndex = digitsOnly.length < widget.length
+          ? digitsOnly.length
+          : widget.length - 1;
       _focusNodes[nextIndex].requestFocus();
       _checkCompletion();
     }
@@ -101,7 +100,6 @@ class _VerificationCodeInputState extends State<VerificationCodeInput> {
       _focusNodes[index - 1].requestFocus();
     }
   }
-
 
   void _checkCompletion() {
     final code = _codes.join('');
@@ -154,13 +152,17 @@ class _VerificationCodeInputState extends State<VerificationCodeInput> {
               child: Focus(
                 onKeyEvent: (node, event) {
                   if (event is KeyDownEvent) {
-                    final isMetaPressed = HardwareKeyboard.instance.isMetaPressed;
-                    final isControlPressed = HardwareKeyboard.instance.isControlPressed;
+                    final isMetaPressed =
+                        HardwareKeyboard.instance.isMetaPressed;
+                    final isControlPressed =
+                        HardwareKeyboard.instance.isControlPressed;
                     if (event.logicalKey == LogicalKeyboardKey.keyV &&
                         (isMetaPressed || isControlPressed)) {
                       _pasteFocusNode.requestFocus();
-                      Future.delayed(const Duration(milliseconds: 100), () async {
-                        final clipboardData = await Clipboard.getData(Clipboard.kTextPlain);
+                      Future.delayed(const Duration(milliseconds: 100),
+                          () async {
+                        final clipboardData =
+                            await Clipboard.getData(Clipboard.kTextPlain);
                         if (clipboardData?.text != null) {
                           _handlePaste(clipboardData!.text!);
                         }
@@ -191,7 +193,8 @@ class _VerificationCodeInputState extends State<VerificationCodeInput> {
                 },
                 child: GestureDetector(
                   onLongPress: () async {
-                    final clipboardData = await Clipboard.getData(Clipboard.kTextPlain);
+                    final clipboardData =
+                        await Clipboard.getData(Clipboard.kTextPlain);
                     if (clipboardData?.text != null) {
                       _handlePaste(clipboardData!.text!);
                     }
@@ -210,7 +213,8 @@ class _VerificationCodeInputState extends State<VerificationCodeInput> {
                           fontWeight: FontWeight.bold,
                           color: Theme.of(context).colorScheme.onSurface,
                         ),
-                    contentPadding: const EdgeInsets.symmetric(vertical: 0, horizontal: 4),
+                    contentPadding:
+                        const EdgeInsets.symmetric(vertical: 0, horizontal: 4),
                     onChanged: (value) => _onCodeChanged(index, value),
                   ),
                 ),

@@ -48,7 +48,7 @@ class _ConversationsScreenState extends State<ConversationsScreen> {
     final List<ImageProvider> imagesToPreload = [];
     for (final chat in chats) {
       final Map<String, dynamic> chatData = chat is Map<String, dynamic>
-          ? chat as Map<String, dynamic>
+          ? chat
           : (chat is ChatModel
               ? {
                   'otherName': chat.otherName,
@@ -192,7 +192,7 @@ class _ConversationsScreenState extends State<ConversationsScreen> {
       body: Column(
         children: [
           // Add space between header and section title (like home screen)
-          SizedBox(height: defaultPadding),
+          const SizedBox(height: defaultPadding),
           // Section title with filter button
           SectionTitle(
             title: l10n.messages,
@@ -634,18 +634,18 @@ class _ConversationTile extends StatelessWidget {
 
     final String originalMessage = chat['lastMessage'] ?? '';
     final String lastMessage = translatedMessage ?? originalMessage;
-    final dynamic _rawLastMessageAt = chat['lastMessageAt'];
+    final dynamic rawLastMessageAt = chat['lastMessageAt'];
     DateTime? lastMessageAt;
-    if (_rawLastMessageAt is DateTime) {
-      lastMessageAt = _rawLastMessageAt;
-    } else if (_rawLastMessageAt is String) {
+    if (rawLastMessageAt is DateTime) {
+      lastMessageAt = rawLastMessageAt;
+    } else if (rawLastMessageAt is String) {
       try {
-        lastMessageAt = DateTime.parse(_rawLastMessageAt);
+        lastMessageAt = DateTime.parse(rawLastMessageAt);
       } catch (_) {
         lastMessageAt = null;
       }
-    } else if (_rawLastMessageAt is int) {
-      lastMessageAt = DateTime.fromMillisecondsSinceEpoch(_rawLastMessageAt);
+    } else if (rawLastMessageAt is int) {
+      lastMessageAt = DateTime.fromMillisecondsSinceEpoch(rawLastMessageAt);
     }
     final int unreadCount = isBusiness
         ? (chat['unreadByBusiness'] ?? 0)
@@ -948,7 +948,7 @@ class _SwipeableChatTileState extends State<_SwipeableChatTile> {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
-    final maxSwipeDistance = 200.0; // Maximum swipe distance
+    const maxSwipeDistance = 200.0; // Maximum swipe distance
     final swipeProgress =
         (_dragOffset.abs() / maxSwipeDistance).clamp(0.0, 1.0);
 
@@ -1174,7 +1174,7 @@ class _SwipeableHiddenChatTileState extends State<_SwipeableHiddenChatTile> {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
-    final maxSwipeDistance = 150.0; // Maximum swipe distance for hidden chats
+    const maxSwipeDistance = 150.0; // Maximum swipe distance for hidden chats
     final swipeProgress =
         (_dragOffset.abs() / maxSwipeDistance).clamp(0.0, 1.0);
 
@@ -1359,7 +1359,7 @@ class _SwipeActionButton extends StatelessWidget {
           const SizedBox(height: 4),
           Text(
             label,
-            style: TextStyle(
+            style: const TextStyle(
               color: Colors.white,
               fontSize: 10,
               fontWeight: FontWeight.bold,

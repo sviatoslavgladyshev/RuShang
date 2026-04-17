@@ -80,7 +80,8 @@ class _PreferencesScreenState extends State<PreferencesScreen> {
   Future<void> _openLocationPicker() async {
     final result = await Navigator.push<LocationData>(
       context,
-      createCustomPageRoute(child: LocationPicker(
+      createCustomPageRoute(
+        child: LocationPicker(
           initialLocation: _currentLocation,
           onLocationSelected: (LocationData location) {
             setState(() {
@@ -111,7 +112,7 @@ class _PreferencesScreenState extends State<PreferencesScreen> {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     final currentLocale = Localizations.localeOf(context);
-    
+
     String currentLanguageName = 'English';
     if (currentLocale.languageCode == 'ru') {
       currentLanguageName = 'Русский';
@@ -125,12 +126,12 @@ class _PreferencesScreenState extends State<PreferencesScreen> {
         title: Text(l10n?.preferences ?? 'Preferences'),
       ),
       body: SingleChildScrollView(
-        padding: EdgeInsets.symmetric(vertical: defaultPadding),
+        padding: const EdgeInsets.symmetric(vertical: defaultPadding),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Padding(
-              padding: EdgeInsets.symmetric(horizontal: defaultPadding),
+              padding: const EdgeInsets.symmetric(horizontal: defaultPadding),
               child: Text(
                 l10n?.language ?? 'Language',
                 style: Theme.of(context).textTheme.titleMedium?.copyWith(
@@ -138,9 +139,9 @@ class _PreferencesScreenState extends State<PreferencesScreen> {
                     ),
               ),
             ),
-            SizedBox(height: defaultPadding),
+            const SizedBox(height: defaultPadding),
             Container(
-              margin: EdgeInsets.symmetric(horizontal: defaultPadding),
+              margin: const EdgeInsets.symmetric(horizontal: defaultPadding),
               decoration: BoxDecoration(
                 color: Theme.of(context).colorScheme.surface,
                 borderRadius: BorderRadius.circular(defaultBorderRadious),
@@ -155,7 +156,7 @@ class _PreferencesScreenState extends State<PreferencesScreen> {
                 },
                 minLeadingWidth: 24,
                 leading: Container(
-                  padding: EdgeInsets.all(defaultPadding / 2),
+                  padding: const EdgeInsets.all(defaultPadding / 2),
                   decoration: BoxDecoration(
                     color: primaryColor.withValues(alpha: 0.1),
                     borderRadius: BorderRadius.circular(defaultPadding / 2),
@@ -165,7 +166,7 @@ class _PreferencesScreenState extends State<PreferencesScreen> {
                     height: 24,
                     width: 24,
                     colorFilter:
-                        ColorFilter.mode(primaryColor, BlendMode.srcIn),
+                        const ColorFilter.mode(primaryColor, BlendMode.srcIn),
                   ),
                 ),
                 title: Text(
@@ -187,20 +188,22 @@ class _PreferencesScreenState extends State<PreferencesScreen> {
                                 ?.withValues(alpha: 0.6),
                           ),
                     ),
-                    SizedBox(width: defaultPadding / 4),
+                    const SizedBox(width: defaultPadding / 4),
                     Icon(
                       Icons.chevron_right,
                       size: 16,
-                      color:
-                          Theme.of(context).iconTheme.color?.withValues(alpha: 0.3),
+                      color: Theme.of(context)
+                          .iconTheme
+                          .color
+                          ?.withValues(alpha: 0.3),
                     ),
                   ],
                 ),
               ),
             ),
-            SizedBox(height: defaultPadding * 2),
+            const SizedBox(height: defaultPadding * 2),
             Padding(
-              padding: EdgeInsets.symmetric(horizontal: defaultPadding),
+              padding: const EdgeInsets.symmetric(horizontal: defaultPadding),
               child: Text(
                 l10n?.location ?? 'Location',
                 style: Theme.of(context).textTheme.titleMedium?.copyWith(
@@ -208,9 +211,9 @@ class _PreferencesScreenState extends State<PreferencesScreen> {
                     ),
               ),
             ),
-            SizedBox(height: defaultPadding),
+            const SizedBox(height: defaultPadding),
             Container(
-              margin: EdgeInsets.symmetric(horizontal: defaultPadding),
+              margin: const EdgeInsets.symmetric(horizontal: defaultPadding),
               decoration: BoxDecoration(
                 color: Theme.of(context).colorScheme.surface,
                 borderRadius: BorderRadius.circular(defaultBorderRadious),
@@ -225,7 +228,7 @@ class _PreferencesScreenState extends State<PreferencesScreen> {
                 },
                 minLeadingWidth: 24,
                 leading: Container(
-                  padding: EdgeInsets.all(defaultPadding / 2),
+                  padding: const EdgeInsets.all(defaultPadding / 2),
                   decoration: BoxDecoration(
                     color: primaryColor.withValues(alpha: 0.1),
                     borderRadius: BorderRadius.circular(defaultPadding / 2),
@@ -235,7 +238,7 @@ class _PreferencesScreenState extends State<PreferencesScreen> {
                     height: 24,
                     width: 24,
                     colorFilter:
-                        ColorFilter.mode(primaryColor, BlendMode.srcIn),
+                        const ColorFilter.mode(primaryColor, BlendMode.srcIn),
                   ),
                 ),
                 title: Text(
@@ -252,40 +255,39 @@ class _PreferencesScreenState extends State<PreferencesScreen> {
                     else
                       Flexible(
                         child: Text(
-                          _translatedCity != null &&
-                                  _translatedCountry != null
+                          _translatedCity != null && _translatedCountry != null
                               ? '$_translatedCity, $_translatedCountry'
                               : _currentLocation?.displayName ??
                                   l10n?.selectLocation ??
                                   'Select Location',
-                          style: Theme.of(context)
-                              .textTheme
-                              .bodyMedium
-                              ?.copyWith(
-                                color: Theme.of(context)
-                                    .textTheme
-                                    .bodyLarge
-                                    ?.color
-                                    ?.withValues(alpha: 0.6),
-                              ),
+                          style:
+                              Theme.of(context).textTheme.bodyMedium?.copyWith(
+                                    color: Theme.of(context)
+                                        .textTheme
+                                        .bodyLarge
+                                        ?.color
+                                        ?.withValues(alpha: 0.6),
+                                  ),
                           overflow: TextOverflow.ellipsis,
                           maxLines: 1,
                         ),
                       ),
-                    SizedBox(width: defaultPadding / 4),
+                    const SizedBox(width: defaultPadding / 4),
                     Icon(
                       Icons.chevron_right,
                       size: 16,
-                      color:
-                          Theme.of(context).iconTheme.color?.withValues(alpha: 0.3),
+                      color: Theme.of(context)
+                          .iconTheme
+                          .color
+                          ?.withValues(alpha: 0.3),
                     ),
                   ],
                 ),
               ),
             ),
-            SizedBox(height: defaultPadding * 2),
+            const SizedBox(height: defaultPadding * 2),
             Padding(
-              padding: EdgeInsets.symmetric(horizontal: defaultPadding),
+              padding: const EdgeInsets.symmetric(horizontal: defaultPadding),
               child: Text(
                 l10n?.cookiePreferences ?? 'Cookie Preferences',
                 style: Theme.of(context).textTheme.titleMedium?.copyWith(
@@ -293,15 +295,15 @@ class _PreferencesScreenState extends State<PreferencesScreen> {
                     ),
               ),
             ),
-            SizedBox(height: defaultPadding),
+            const SizedBox(height: defaultPadding),
             PreferencesListTile(
               titleText: l10n?.analytics ?? "Analytics",
-              subtitleTxt: l10n?.analyticsDescription ?? 
+              subtitleTxt: l10n?.analyticsDescription ??
                   "Analytics cookies help us improve our application by collecting and reporting info on how you use it.",
               isActive: true,
               press: () {},
             ),
-            AppDivider(height: defaultPadding * 2),
+            const AppDivider(height: defaultPadding * 2),
             PreferencesListTile(
               titleText: l10n?.settings ?? "Settings",
               subtitleTxt: l10n?.settingsDescription ??
@@ -309,18 +311,18 @@ class _PreferencesScreenState extends State<PreferencesScreen> {
               isActive: false,
               press: () {},
             ),
-            AppDivider(height: defaultPadding * 2),
+            const AppDivider(height: defaultPadding * 2),
             PreferencesListTile(
               titleText: l10n?.marketing ?? "Marketing",
-              subtitleTxt: l10n?.marketingDescription ?? 
+              subtitleTxt: l10n?.marketingDescription ??
                   "Marketing cookies collect information to enable display of relevant ads and marketing.",
               isActive: false,
               press: () {},
             ),
-            AppDivider(height: defaultPadding * 2),
+            const AppDivider(height: defaultPadding * 2),
             PreferencesListTile(
               titleText: l10n?.socialMediaCookies ?? "Social media cookies",
-              subtitleTxt: l10n?.socialMediaCookiesDescription ?? 
+              subtitleTxt: l10n?.socialMediaCookiesDescription ??
                   "These cookies enable you to share our content with your friends and networks.",
               isActive: false,
               press: () {},

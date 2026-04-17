@@ -11,14 +11,14 @@ class SelectDateTimeField extends StatelessWidget {
   final String? errorText;
 
   const SelectDateTimeField({
-    Key? key,
+    super.key,
     required this.label,
     this.value,
     this.onTap,
     this.icon = Icons.calendar_today,
     this.placeholder,
     this.errorText,
-  }) : super(key: key);
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -29,7 +29,8 @@ class SelectDateTimeField extends StatelessWidget {
           label,
           style: AppTextStyles.fieldLabel(
             context,
-            color: errorText != null ? Theme.of(context).colorScheme.error : null,
+            color:
+                errorText != null ? Theme.of(context).colorScheme.error : null,
           ),
         ),
         const SizedBox(height: defaultPadding * 0.5),
@@ -61,22 +62,37 @@ class SelectDateTimeField extends StatelessWidget {
               children: [
                 Icon(
                   icon,
-                  color: Theme.of(context).colorScheme.secondary.withValues(alpha: 0.9),
+                  color: Theme.of(context)
+                      .colorScheme
+                      .secondary
+                      .withValues(alpha: 0.9),
                   size: 20,
                 ),
                 const SizedBox(width: defaultPadding * 0.75),
                 Expanded(
                   child: Text(
-                    value ?? placeholder ?? (icon == Icons.calendar_today ? 'Select date' : 'Select time'),
-                        style: Theme.of(context).textTheme.bodyLarge?.copyWith(
-                              fontWeight: FontWeight.w500,
-                              color: value != null ? Colors.black : Theme.of(context).colorScheme.onSurface.withValues(alpha: 0.4),
-                            ),
+                    value ??
+                        placeholder ??
+                        (icon == Icons.calendar_today
+                            ? 'Select date'
+                            : 'Select time'),
+                    style: Theme.of(context).textTheme.bodyLarge?.copyWith(
+                          fontWeight: FontWeight.w500,
+                          color: value != null
+                              ? Colors.black
+                              : Theme.of(context)
+                                  .colorScheme
+                                  .onSurface
+                                  .withValues(alpha: 0.4),
+                        ),
                   ),
                 ),
                 Icon(
                   Icons.keyboard_arrow_down,
-                  color: Theme.of(context).colorScheme.onSurface.withValues(alpha: 0.5),
+                  color: Theme.of(context)
+                      .colorScheme
+                      .onSurface
+                      .withValues(alpha: 0.5),
                   size: 20,
                 ),
               ],

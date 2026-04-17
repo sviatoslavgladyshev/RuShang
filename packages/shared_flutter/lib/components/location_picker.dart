@@ -132,8 +132,8 @@ class _LocationPickerState extends State<LocationPicker> {
 
         final cityNeedsApi =
             translatedCity == location.city && location.city.isNotEmpty;
-        final countryNeedsApi =
-            translatedCountry == location.country && location.country.isNotEmpty;
+        final countryNeedsApi = translatedCountry == location.country &&
+            location.country.isNotEmpty;
 
         _translatedNames[locationKey] = {
           'city': translatedCity,
@@ -227,7 +227,8 @@ class _LocationPickerState extends State<LocationPicker> {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     final displayCity = _translatedCity ?? _selectedLocation?.city ?? '';
-    final displayCountry = _translatedCountry ?? _selectedLocation?.country ?? '';
+    final displayCountry =
+        _translatedCountry ?? _selectedLocation?.country ?? '';
 
     return AppScaffold(
       appBar: AppTopBar(
@@ -247,7 +248,8 @@ class _LocationPickerState extends State<LocationPicker> {
                     if (_isLoading)
                       const AppSpinner(size: 5)
                     else
-                      const Icon(Icons.my_location, color: Colors.white, size: 18),
+                      const Icon(Icons.my_location,
+                          color: Colors.white, size: 18),
                     const SizedBox(width: 8),
                     Text(l10n?.autoLocate ?? 'Auto Locate'),
                   ],
@@ -267,7 +269,7 @@ class _LocationPickerState extends State<LocationPicker> {
               ),
               child: Row(
                 children: [
-                  Icon(Icons.location_on, color: primaryColor),
+                  const Icon(Icons.location_on, color: primaryColor),
                   const SizedBox(width: defaultPadding),
                   Expanded(
                     child: Column(
@@ -275,13 +277,14 @@ class _LocationPickerState extends State<LocationPicker> {
                       children: [
                         Text(
                           l10n?.currentLocation ?? 'Current Location',
-                          style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                                color: Theme.of(context)
-                                    .textTheme
-                                    .bodyLarge
-                                    ?.color
-                                    ?.withValues(alpha: 0.6),
-                              ),
+                          style:
+                              Theme.of(context).textTheme.bodySmall?.copyWith(
+                                    color: Theme.of(context)
+                                        .textTheme
+                                        .bodyLarge
+                                        ?.color
+                                        ?.withValues(alpha: 0.6),
+                                  ),
                         ),
                         const SizedBox(height: 4),
                         if (_isLoading)
@@ -339,9 +342,9 @@ class _LocationPickerState extends State<LocationPicker> {
                         itemCount: _filteredLocations.length,
                         itemBuilder: (context, index) {
                           final location = _filteredLocations[index];
-                          final isSelected =
-                              _selectedLocation?.city == location.city &&
-                                  _selectedLocation?.country == location.country;
+                          final isSelected = _selectedLocation?.city ==
+                                  location.city &&
+                              _selectedLocation?.country == location.country;
 
                           final locationKey =
                               '${location.city}_${location.country}';
@@ -367,7 +370,7 @@ class _LocationPickerState extends State<LocationPicker> {
                             subtitle: Text(displayCountry),
                             onTap: () => _selectLocation(location),
                             trailing: isSelected
-                                ? Icon(Icons.check, color: primaryColor)
+                                ? const Icon(Icons.check, color: primaryColor)
                                 : null,
                           );
                         },

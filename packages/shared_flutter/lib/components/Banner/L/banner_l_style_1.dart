@@ -8,7 +8,8 @@ import '../../../constants.dart';
 class BannerLStyle1 extends StatelessWidget {
   const BannerLStyle1({
     super.key,
-    this.image = "https://images.unsplash.com/photo-1555396273-367ea4eb4db5?w=1200&q=80",
+    this.image =
+        "https://images.unsplash.com/photo-1555396273-367ea4eb4db5?w=1200&q=80",
     required this.title,
     required this.press,
     this.subtitle,
@@ -105,7 +106,7 @@ class BannerLStyle1 extends StatelessWidget {
               ),
               const Spacer(),
               Text(
-                AppLocalizations.of(context)!.shopNow + "  >",
+                "${AppLocalizations.of(context)!.shopNow}  >",
                 style: const TextStyle(
                   fontFamily: grandisExtendedFont,
                   fontSize: 12,

@@ -6,7 +6,6 @@ import 'package:shop/constants.dart';
 import 'package:shop/l10n/app_localizations.dart';
 import 'package:shop/services/b2b_offer_service.dart';
 import 'package:shop/components/shadcn_dropdown_field.dart';
-import 'package:shop/models/product_model.dart';
 
 class CreateB2BOfferScreen extends StatefulWidget {
   const CreateB2BOfferScreen({
@@ -157,7 +156,6 @@ class _CreateB2BOfferScreenState extends State<CreateB2BOfferScreen> {
               ),
             ),
             const SizedBox(height: defaultPadding * 1.5),
-
             Text(
               l10n.offerType,
               style: Theme.of(context).textTheme.titleSmall,
@@ -177,7 +175,6 @@ class _CreateB2BOfferScreenState extends State<CreateB2BOfferScreen> {
               },
             ),
             const SizedBox(height: defaultPadding * 1.5),
-
             Text(
               l10n.title,
               style: Theme.of(context).textTheme.titleSmall,
@@ -194,7 +191,6 @@ class _CreateB2BOfferScreenState extends State<CreateB2BOfferScreen> {
               },
             ),
             const SizedBox(height: defaultPadding * 1.5),
-
             Text(
               l10n.description,
               style: Theme.of(context).textTheme.titleSmall,
@@ -206,7 +202,6 @@ class _CreateB2BOfferScreenState extends State<CreateB2BOfferScreen> {
               hintText: l10n.offerDescription,
             ),
             const SizedBox(height: defaultPadding * 1.5),
-
             Text(
               l10n.terms,
               style: Theme.of(context).textTheme.titleSmall,
@@ -218,7 +213,6 @@ class _CreateB2BOfferScreenState extends State<CreateB2BOfferScreen> {
               hintText: l10n.offerTerms,
             ),
             const SizedBox(height: defaultPadding * 1.5),
-
             Text(
               l10n.proposedValue,
               style: Theme.of(context).textTheme.titleSmall,
@@ -231,7 +225,6 @@ class _CreateB2BOfferScreenState extends State<CreateB2BOfferScreen> {
               prefixText: 'CNY ',
             ),
             const SizedBox(height: defaultPadding * 2),
-
             SizedBox(
               height: 50,
               child: ShadcnPrimaryButton(

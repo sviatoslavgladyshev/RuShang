@@ -47,7 +47,7 @@ class BusinessCard extends StatelessWidget {
           mainAxisSize: MainAxisSize.max,
           children: [
             Padding(
-              padding: EdgeInsets.only(
+              padding: const EdgeInsets.only(
                 top: defaultPadding / 1.4,
                 bottom: defaultPadding / 2,
               ),
@@ -80,29 +80,36 @@ class BusinessCard extends StatelessWidget {
                         child: Text(
                           translateCategory(context, category).toUpperCase(),
                           textAlign: TextAlign.center,
-                          style: Theme.of(context)
-                              .textTheme
-                              .bodyMedium!
-                              .copyWith(
-                                fontSize: 9,
-                                color: _getCategoryColor(category),
-                                fontWeight: FontWeight.bold,
-                              ),
+                          style:
+                              Theme.of(context).textTheme.bodyMedium!.copyWith(
+                                    fontSize: 9,
+                                    color: _getCategoryColor(category),
+                                    fontWeight: FontWeight.bold,
+                                  ),
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
                         ),
                       ),
                     ),
-                    const SizedBox(height: 0), // Reduced spacing - title closer to category
+                    const SizedBox(
+                        height:
+                            0), // Reduced spacing - title closer to category
                     Container(
                       constraints: const BoxConstraints(
-                        minHeight: 32, // Increased height to accommodate 2 lines properly
-                        maxHeight: 34, // Reduced maxHeight slightly to prevent overflow
+                        minHeight:
+                            32, // Increased height to accommodate 2 lines properly
+                        maxHeight:
+                            34, // Reduced maxHeight slightly to prevent overflow
                       ),
                       width: double.infinity,
-                      color: isDark ? Theme.of(context).cardColor : Colors.white, // Theme-aware background to prevent overlay
+                      color: isDark
+                          ? Theme.of(context).cardColor
+                          : Colors
+                              .white, // Theme-aware background to prevent overlay
                       padding: EdgeInsets.only(
-                        bottom: showConnectButton ? 4 : 0, // Increased padding for more space between title and button
+                        bottom: showConnectButton
+                            ? 4
+                            : 0, // Increased padding for more space between title and button
                       ),
                       child: Align(
                         alignment: Alignment.center,
@@ -111,36 +118,46 @@ class BusinessCard extends StatelessWidget {
                           textAlign: TextAlign.center,
                           maxLines: 2,
                           overflow: TextOverflow.ellipsis,
-                          style: Theme.of(context)
-                              .textTheme
-                              .titleSmall!
-                              .copyWith(
-                                fontSize: 11,
-                                height: 1.2, // Explicit line height to ensure proper spacing
-                                color: Theme.of(context).textTheme.titleSmall?.color,
-                              ),
+                          style:
+                              Theme.of(context).textTheme.titleSmall!.copyWith(
+                                    fontSize: 11,
+                                    height:
+                                        1.2, // Explicit line height to ensure proper spacing
+                                    color: Theme.of(context)
+                                        .textTheme
+                                        .titleSmall
+                                        ?.color,
+                                  ),
                         ),
                       ),
                     ),
                     if (showConnectButton) ...[
-                      const SizedBox(height: 4), // Increased spacing between title and button
+                      const SizedBox(
+                          height:
+                              4), // Increased spacing between title and button
                       Container(
                         width: 100,
                         height: 24, // Fixed height for button
-                        margin: const EdgeInsets.only(bottom: 10), // Slightly reduced to prevent overflow
-                          child: ShadcnPrimaryButton(
+                        margin: const EdgeInsets.only(
+                            bottom: 10), // Slightly reduced to prevent overflow
+                        child: ShadcnPrimaryButton(
                           onPressed: press,
                           color: Colors.black,
-                          child: Text(
+                          child: const Text(
                             'Connect',
                             style: TextStyle(fontSize: 10),
                           ),
                         ),
                       ),
                     ],
-                    if (!showConnectButton) const Spacer(), // Only spacer when no button
+                    if (!showConnectButton)
+                      const Spacer(), // Only spacer when no button
                     if (!hideRating) ...[
-                      if (showConnectButton) const SizedBox(height: 2) else const SizedBox(height: 2), // Reduced spacing when button exists
+                      if (showConnectButton)
+                        const SizedBox(height: 2)
+                      else
+                        const SizedBox(
+                            height: 2), // Reduced spacing when button exists
                       if (rating != null)
                         Row(
                           mainAxisSize: MainAxisSize.min,
@@ -175,26 +192,27 @@ class BusinessCard extends StatelessWidget {
                         )
                       else
                         Text(
-                          AppLocalizations.of(context)?.noRatings ?? "No ratings",
+                          AppLocalizations.of(context)?.noRatings ??
+                              "No ratings",
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
                           style: TextStyle(
-                            color: Theme.of(context)
-                                .textTheme
-                                .bodyMedium!
-                                .color,
+                            color:
+                                Theme.of(context).textTheme.bodyMedium!.color,
                             fontSize: 9,
                           ),
                         ),
                     ],
-                    if (showConnectButton && !hideRating) 
-                      const SizedBox(height: 2), // Small spacing instead of Spacer to prevent overflow
+                    if (showConnectButton && !hideRating)
+                      const SizedBox(
+                          height:
+                              2), // Small spacing instead of Spacer to prevent overflow
                   ],
                 ),
               ),
             ),
-        ],
-      ),
+          ],
+        ),
       ),
     );
   }
@@ -202,30 +220,40 @@ class BusinessCard extends StatelessWidget {
   Color _getCategoryColor(String category) {
     // Map categories to specific vibrant colors
     final categoryLower = category.toLowerCase();
-    
-    if (categoryLower.contains('restaurant') || categoryLower.contains('food') || categoryLower.contains('еда')) {
+
+    if (categoryLower.contains('restaurant') ||
+        categoryLower.contains('food') ||
+        categoryLower.contains('еда')) {
       return const Color(0xFFE63946); // Vibrant Red
-    } else if (categoryLower.contains('entertainment') || categoryLower.contains('развлеч')) {
+    } else if (categoryLower.contains('entertainment') ||
+        categoryLower.contains('развлеч')) {
       return const Color(0xFF06FFA5); // Bright Teal
-    } else if (categoryLower.contains('beauty') || categoryLower.contains('красот')) {
+    } else if (categoryLower.contains('beauty') ||
+        categoryLower.contains('красот')) {
       return const Color(0xFFFF006E); // Hot Pink
-    } else if (categoryLower.contains('health') || categoryLower.contains('здоров')) {
+    } else if (categoryLower.contains('health') ||
+        categoryLower.contains('здоров')) {
       return const Color(0xFF4A90E2); // Soft Blue
-    } else if (categoryLower.contains('education') || categoryLower.contains('образован')) {
+    } else if (categoryLower.contains('education') ||
+        categoryLower.contains('образован')) {
       return const Color(0xFF8338EC); // Bright Purple
-    } else if (categoryLower.contains('sport') || categoryLower.contains('спорт')) {
+    } else if (categoryLower.contains('sport') ||
+        categoryLower.contains('спорт')) {
       return const Color(0xFF06FF00); // Bright Green
-    } else if (categoryLower.contains('shop') || categoryLower.contains('магазин')) {
+    } else if (categoryLower.contains('shop') ||
+        categoryLower.contains('магазин')) {
       return const Color(0xFFFF8500); // Bright Orange
-    } else if (categoryLower.contains('service') || categoryLower.contains('услуг')) {
+    } else if (categoryLower.contains('service') ||
+        categoryLower.contains('услуг')) {
       return const Color(0xFF3A86FF); // Bright Blue
-    } else if (categoryLower.contains('business') || categoryLower.contains('бизнес')) {
+    } else if (categoryLower.contains('business') ||
+        categoryLower.contains('бизнес')) {
       return const Color(0xFF8B5CF6); // Vibrant Purple
-    } else if (categoryLower.contains('legal') || categoryLower.contains('юридич')) {
+    } else if (categoryLower.contains('legal') ||
+        categoryLower.contains('юридич')) {
       return const Color(0xFF1A1A2E); // Dark Blue/Navy
     } else {
       return primaryColor; // Default primary color
     }
   }
 }
-

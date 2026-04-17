@@ -63,7 +63,8 @@ class PartnerDetailsScreen extends StatelessWidget {
         showBackButton: true,
         title: Text(
           l10n.partnerDetails,
-          style: TextStyle(color: Theme.of(context).textTheme.titleLarge?.color),
+          style:
+              TextStyle(color: Theme.of(context).textTheme.titleLarge?.color),
         ),
       ),
       body: SingleChildScrollView(
@@ -120,7 +121,6 @@ class PartnerDetailsScreen extends StatelessWidget {
                 ],
               ),
             ),
-
             Container(
               color: Theme.of(context).cardColor,
               padding: const EdgeInsets.all(defaultPadding),
@@ -131,7 +131,8 @@ class PartnerDetailsScreen extends StatelessWidget {
                     children: [
                       if (partner.image != null)
                         ClipRRect(
-                          borderRadius: BorderRadius.circular(defaultBorderRadious),
+                          borderRadius:
+                              BorderRadius.circular(defaultBorderRadious),
                           child: SizedBox(
                             width: 80,
                             height: 80,
@@ -146,10 +147,12 @@ class PartnerDetailsScreen extends StatelessWidget {
                           width: 80,
                           height: 80,
                           decoration: BoxDecoration(
-                            color: Theme.of(context).brightness == Brightness.dark
-                                ? Colors.grey[700]
-                                : Colors.grey[300],
-                            borderRadius: BorderRadius.circular(defaultBorderRadious),
+                            color:
+                                Theme.of(context).brightness == Brightness.dark
+                                    ? Colors.grey[700]
+                                    : Colors.grey[300],
+                            borderRadius:
+                                BorderRadius.circular(defaultBorderRadious),
                           ),
                           child: Icon(
                             Icons.business,
@@ -164,7 +167,10 @@ class PartnerDetailsScreen extends StatelessWidget {
                           children: [
                             Text(
                               partner.title,
-                              style: Theme.of(context).textTheme.headlineSmall?.copyWith(
+                              style: Theme.of(context)
+                                  .textTheme
+                                  .headlineSmall
+                                  ?.copyWith(
                                     fontWeight: FontWeight.bold,
                                   ),
                             ),
@@ -176,11 +182,12 @@ class PartnerDetailsScreen extends StatelessWidget {
                               ),
                               decoration: BoxDecoration(
                                 color: primaryColor.withValues(alpha: 0.1),
-                                borderRadius: BorderRadius.circular(defaultBorderRadious / 2),
+                                borderRadius: BorderRadius.circular(
+                                    defaultBorderRadious / 2),
                               ),
                               child: Text(
                                 partner.category.toUpperCase(),
-                                style: TextStyle(
+                                style: const TextStyle(
                                   color: primaryColor,
                                   fontSize: 12,
                                   fontWeight: FontWeight.w600,
@@ -193,20 +200,21 @@ class PartnerDetailsScreen extends StatelessWidget {
                     ],
                   ),
                   const SizedBox(height: defaultPadding),
-
                   Row(
                     children: [
-                      Icon(Icons.tag, size: 16, color: Theme.of(context).textTheme.bodySmall?.color),
+                      Icon(Icons.tag,
+                          size: 16,
+                          color: Theme.of(context).textTheme.bodySmall?.color),
                       const SizedBox(width: 8),
                       Text(
                         '${l10n.businessId}: ${partner.id}',
                         style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                              color: Theme.of(context).textTheme.bodySmall?.color,
+                              color:
+                                  Theme.of(context).textTheme.bodySmall?.color,
                             ),
                       ),
                     ],
                   ),
-
                   if (partner.rating != null) ...[
                     const SizedBox(height: defaultPadding),
                     Container(
@@ -215,7 +223,8 @@ class PartnerDetailsScreen extends StatelessWidget {
                         color: Theme.of(context).brightness == Brightness.dark
                             ? Colors.grey[800]
                             : Colors.grey[50],
-                        borderRadius: BorderRadius.circular(defaultBorderRadious),
+                        borderRadius:
+                            BorderRadius.circular(defaultBorderRadious),
                       ),
                       child: Row(
                         children: [
@@ -223,22 +232,30 @@ class PartnerDetailsScreen extends StatelessWidget {
                           const SizedBox(width: 8),
                           Text(
                             partner.rating!.toStringAsFixed(1),
-                            style: Theme.of(context).textTheme.titleMedium?.copyWith(
+                            style: Theme.of(context)
+                                .textTheme
+                                .titleMedium
+                                ?.copyWith(
                                   fontWeight: FontWeight.bold,
                                 ),
                           ),
                           const SizedBox(width: 8),
                           Text(
                             '(${partner.reviewCount ?? 0} ${l10n.reviews})',
-                            style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                                  color: Theme.of(context).textTheme.bodySmall?.color,
+                            style: Theme.of(context)
+                                .textTheme
+                                .bodyMedium
+                                ?.copyWith(
+                                  color: Theme.of(context)
+                                      .textTheme
+                                      .bodySmall
+                                      ?.color,
                                 ),
                           ),
                         ],
                       ),
                     ),
                   ],
-
                   if (partner.address != null) ...[
                     const SizedBox(height: defaultPadding),
                     Container(
@@ -247,18 +264,28 @@ class PartnerDetailsScreen extends StatelessWidget {
                         color: Theme.of(context).brightness == Brightness.dark
                             ? Colors.grey[800]
                             : Colors.grey[50],
-                        borderRadius: BorderRadius.circular(defaultBorderRadious),
+                        borderRadius:
+                            BorderRadius.circular(defaultBorderRadious),
                       ),
                       child: Row(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          Icon(Icons.location_on, size: 20, color: Theme.of(context).textTheme.bodySmall?.color),
+                          Icon(Icons.location_on,
+                              size: 20,
+                              color:
+                                  Theme.of(context).textTheme.bodySmall?.color),
                           const SizedBox(width: 8),
                           Expanded(
                             child: Text(
                               partner.address!,
-                              style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                                    color: Theme.of(context).textTheme.bodyMedium?.color,
+                              style: Theme.of(context)
+                                  .textTheme
+                                  .bodyMedium
+                                  ?.copyWith(
+                                    color: Theme.of(context)
+                                        .textTheme
+                                        .bodyMedium
+                                        ?.color,
                                   ),
                             ),
                           ),
@@ -266,7 +293,6 @@ class PartnerDetailsScreen extends StatelessWidget {
                       ),
                     ),
                   ],
-
                   if (partner.reasons.isNotEmpty) ...[
                     const SizedBox(height: defaultPadding * 1.5),
                     Text(
@@ -283,19 +309,24 @@ class PartnerDetailsScreen extends StatelessWidget {
                           padding: const EdgeInsets.all(defaultPadding),
                           decoration: BoxDecoration(
                             color: primaryColor.withValues(alpha: 0.05),
-                            borderRadius: BorderRadius.circular(defaultBorderRadious),
+                            borderRadius:
+                                BorderRadius.circular(defaultBorderRadious),
                             border: Border.all(
                               color: primaryColor.withValues(alpha: 0.2),
                             ),
                           ),
                           child: Row(
                             children: [
-                              Icon(Icons.check_circle, size: 20, color: primaryColor),
+                              const Icon(Icons.check_circle,
+                                  size: 20, color: primaryColor),
                               const SizedBox(width: 12),
                               Expanded(
                                 child: Text(
                                   _getReasonText(l10n, reason),
-                                  style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                                  style: Theme.of(context)
+                                      .textTheme
+                                      .bodyMedium
+                                      ?.copyWith(
                                         fontWeight: FontWeight.w500,
                                       ),
                                 ),
@@ -304,15 +335,17 @@ class PartnerDetailsScreen extends StatelessWidget {
                           ),
                         ),
                       );
-                    }).toList(),
+                    }),
                   ],
-
                   const SizedBox(height: defaultPadding * 1.5),
                   Container(
                     padding: const EdgeInsets.all(defaultPadding),
                     decoration: BoxDecoration(
                       gradient: LinearGradient(
-                        colors: [primaryColor.withValues(alpha: 0.1), primaryColor.withValues(alpha: 0.05)],
+                        colors: [
+                          primaryColor.withValues(alpha: 0.1),
+                          primaryColor.withValues(alpha: 0.05)
+                        ],
                         begin: Alignment.topLeft,
                         end: Alignment.bottomRight,
                       ),
@@ -323,7 +356,8 @@ class PartnerDetailsScreen extends StatelessWidget {
                     ),
                     child: Row(
                       children: [
-                        Icon(Icons.handshake, size: 24, color: primaryColor),
+                        const Icon(Icons.handshake,
+                            size: 24, color: primaryColor),
                         const SizedBox(width: 12),
                         Expanded(
                           child: Column(
@@ -331,7 +365,10 @@ class PartnerDetailsScreen extends StatelessWidget {
                             children: [
                               Text(
                                 l10n.partnershipOpportunity,
-                                style: Theme.of(context).textTheme.titleSmall?.copyWith(
+                                style: Theme.of(context)
+                                    .textTheme
+                                    .titleSmall
+                                    ?.copyWith(
                                       fontWeight: FontWeight.bold,
                                       color: primaryColor,
                                     ),
@@ -339,8 +376,14 @@ class PartnerDetailsScreen extends StatelessWidget {
                               const SizedBox(height: 4),
                               Text(
                                 l10n.considerCollaboration,
-                                style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                                      color: Theme.of(context).textTheme.bodyMedium?.color,
+                                style: Theme.of(context)
+                                    .textTheme
+                                    .bodySmall
+                                    ?.copyWith(
+                                      color: Theme.of(context)
+                                          .textTheme
+                                          .bodyMedium
+                                          ?.color,
                                     ),
                               ),
                             ],
@@ -349,7 +392,6 @@ class PartnerDetailsScreen extends StatelessWidget {
                       ],
                     ),
                   ),
-
                   const SizedBox(height: defaultPadding * 1.5),
                   Row(
                     children: [
@@ -361,7 +403,10 @@ class PartnerDetailsScreen extends StatelessWidget {
                           child: Row(
                             mainAxisAlignment: MainAxisAlignment.center,
                             children: [
-                              Icon(Icons.visibility, size: 18, color: Theme.of(context).colorScheme.secondary),
+                              Icon(Icons.visibility,
+                                  size: 18,
+                                  color:
+                                      Theme.of(context).colorScheme.secondary),
                               const SizedBox(width: 8),
                               Text(l10n.viewProfile),
                             ],
@@ -376,9 +421,11 @@ class PartnerDetailsScreen extends StatelessWidget {
                           child: Row(
                             mainAxisAlignment: MainAxisAlignment.center,
                             children: [
-                              const Icon(Icons.handshake, size: 18, color: Colors.white),
+                              const Icon(Icons.handshake,
+                                  size: 18, color: Colors.white),
                               const SizedBox(width: 8),
-                              Text(l10n.connect, style: const TextStyle(color: Colors.white)),
+                              Text(l10n.connect,
+                                  style: const TextStyle(color: Colors.white)),
                             ],
                           ),
                         ),

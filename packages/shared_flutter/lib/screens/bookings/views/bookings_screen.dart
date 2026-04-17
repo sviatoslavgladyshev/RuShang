@@ -197,7 +197,6 @@ class _BookingsScreenState extends State<BookingsScreen> {
       dateToCheck = _parseDate(r.scheduledDate) ??
           _parseDate(r.preferredDate) ??
           r.createdAt;
-      if (dateToCheck == null) return false;
       return dateToCheck.year == _selectedDate!.year &&
           dateToCheck.month == _selectedDate!.month &&
           dateToCheck.day == _selectedDate!.day;
@@ -309,7 +308,7 @@ class _BookingsScreenState extends State<BookingsScreen> {
         });
         _filterRequests();
       } else if (result is DateTime) {
-        final picked = result as DateTime;
+        final picked = result;
         setState(() {
           _selectedDate = DateTime(picked.year, picked.month, picked.day);
         });
@@ -373,7 +372,7 @@ class _BookingsScreenState extends State<BookingsScreen> {
                     ),
                   ),
                 ),
-                SizedBox(height: defaultPadding),
+                const SizedBox(height: defaultPadding),
                 // Compact date selector: Today, Tomorrow, Calendar
                 SizedBox(
                   height: 56,
@@ -575,7 +574,7 @@ class _BookingsScreenState extends State<BookingsScreen> {
                     ),
                   ),
                 ),
-                SizedBox(height: defaultPadding),
+                const SizedBox(height: defaultPadding),
                 // Status carousel
                 SizedBox(
                   height: 32,
@@ -792,7 +791,7 @@ class _BookingsScreenState extends State<BookingsScreen> {
                                   ],
                                 ),
                               ],
-                              if (request.createdAt != null) ...[
+                              ...[
                                 const SizedBox(height: 4),
                                 Text(
                                   '${l10n.created}: ${dateFormat.format(request.createdAt!)}',

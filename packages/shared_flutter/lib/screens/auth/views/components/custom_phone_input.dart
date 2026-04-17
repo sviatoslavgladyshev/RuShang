@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:flutter_svg/flutter_svg.dart';
 import 'package:shop/components/custom_ui.dart';
 import 'package:shop/components/custom_country_picker.dart';
 import 'package:shop/constants.dart';

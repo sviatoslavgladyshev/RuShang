@@ -23,21 +23,24 @@ class ShadcnPrimaryButton extends StatelessWidget {
   Widget build(BuildContext context) {
     final bgColor = color ?? Theme.of(context).colorScheme.secondary;
     final onColor = Theme.of(context).colorScheme.onSecondary;
+    final isDisabled = onPressed == null || loading;
+
     return GestureDetector(
-      onTap: onPressed,
+      onTap: isDisabled ? null : onPressed,
       child: AnimatedContainer(
         duration: const Duration(milliseconds: 120),
+        constraints: const BoxConstraints(minHeight: 48),
         padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 12),
         decoration: BoxDecoration(
-          color: onPressed == null ? bgColor.withValues(alpha: 0.22) : bgColor,
+          color: isDisabled ? bgColor.withValues(alpha: 0.22) : bgColor,
           borderRadius: BorderRadius.circular(12),
-          boxShadow: onPressed == null
+          boxShadow: isDisabled
               ? null
               : [
                   BoxShadow(
                       color: Colors.black.withValues(alpha: 0.06),
                       blurRadius: 10,
-                      offset: Offset(0, 3))
+                      offset: const Offset(0, 3))
                 ],
         ),
         clipBehavior: Clip.antiAlias,
@@ -45,7 +48,17 @@ class ShadcnPrimaryButton extends StatelessWidget {
           style: TextStyle(
               color: onColor, fontWeight: FontWeight.w700, fontSize: 14),
           child: Center(
-              child: loading ? AppSpinner(size: 5, color: onColor) : child),
+            child: Stack(
+              alignment: Alignment.center,
+              children: [
+                Opacity(
+                  opacity: loading ? 0 : 1,
+                  child: child,
+                ),
+                if (loading) AppSpinner(size: 5, color: onColor),
+              ],
+            ),
+          ),
         ),
       ),
     );
@@ -183,14 +196,13 @@ class ShadInputFormField extends FormField<String> {
     Widget? label,
     Widget? placeholder,
     Widget? description,
-    String? initialValue,
+    super.initialValue,
     FormFieldValidator<String?>? validator,
     ValueChanged<String?>? onChanged,
     bool enabled = true,
     TextInputType keyboardType = TextInputType.text,
     bool obscureText = false,
   }) : super(
-          initialValue: initialValue,
           validator: (val) => validator != null ? validator(val ?? '') : null,
           builder: (fieldState) {
             final theme = Theme.of(fieldState.context);

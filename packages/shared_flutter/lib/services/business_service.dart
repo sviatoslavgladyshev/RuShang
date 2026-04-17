@@ -29,7 +29,7 @@ class BusinessService {
         .whereType<Map>()
         .map((doc) => BusinessModel.fromMap(
               Map<String, dynamic>.from(doc),
-              (doc as Map)['id']?.toString() ?? '',
+              (doc)['id']?.toString() ?? '',
             ))
         .toList();
     items
@@ -63,7 +63,7 @@ class BusinessService {
         .whereType<Map>()
         .map((doc) => BusinessModel.fromMap(
               Map<String, dynamic>.from(doc),
-              (doc as Map)['id']?.toString() ?? '',
+              (doc)['id']?.toString() ?? '',
             ))
         .toList();
     if (recommended.isNotEmpty) return recommended;
@@ -112,7 +112,7 @@ class BusinessService {
         .whereType<Map>()
         .map((doc) => BusinessModel.fromMap(
               Map<String, dynamic>.from(doc),
-              (doc as Map)['id']?.toString() ?? '',
+              (doc)['id']?.toString() ?? '',
             ))
         .toList();
     items

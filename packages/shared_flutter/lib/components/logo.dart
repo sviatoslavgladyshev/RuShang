@@ -10,7 +10,7 @@ Widget buildLogo(BuildContext context) {
       Container(
         width: 8,
         height: 8,
-        decoration: BoxDecoration(
+        decoration: const BoxDecoration(
           color: Colors.black,
           shape: BoxShape.circle,
         ),

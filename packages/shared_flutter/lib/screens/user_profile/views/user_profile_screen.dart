@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:shop/components/custom_ui.dart';
-import 'package:cached_network_image/cached_network_image.dart';
 import 'package:shop/components/online_status_indicator.dart';
 import 'package:shop/screens/profile/views/components/profile_card.dart';
 import 'package:shop/constants.dart';
@@ -56,10 +55,12 @@ class _UserProfileScreenState extends State<UserProfileScreen> {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
-    
-    final displayName = _userData?['firstName'] as String? ?? widget.userName ?? 'User';
+
+    final displayName =
+        _userData?['firstName'] as String? ?? widget.userName ?? 'User';
     final email = _userData?['email'] as String? ?? '';
-    final profileImageUrl = _userData?['profileImageUrl'] as String? ?? widget.userImage ?? '';
+    final profileImageUrl =
+        _userData?['profileImageUrl'] as String? ?? widget.userImage ?? '';
 
     return AppScaffold(
       appBar: AppTopBar(
@@ -92,13 +93,16 @@ class _UserProfileScreenState extends State<UserProfileScreen> {
                       ),
                       const SizedBox(height: defaultPadding / 2),
                       StreamBuilder<OnlineStatus?>(
-                        stream: PresenceService.streamUserOnlineStatus(widget.userId),
+                        stream: PresenceService.streamUserOnlineStatus(
+                            widget.userId),
                         builder: (context, snapshot) {
                           final status = snapshot.data;
                           return Row(
                             children: [
                               OnlineStatusIndicator.fromStatus(
-                                status: status ?? OnlineStatus(isOnline: false, lastSeenAt: null),
+                                status: status ??
+                                    OnlineStatus(
+                                        isOnline: false, lastSeenAt: null),
                                 size: 16,
                               ),
                               const SizedBox(width: defaultPadding / 2),
@@ -118,4 +122,3 @@ class _UserProfileScreenState extends State<UserProfileScreen> {
     );
   }
 }
-

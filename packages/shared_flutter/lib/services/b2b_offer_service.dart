@@ -200,7 +200,7 @@ class B2BOfferService {
         .whereType<Map>()
         .map((doc) => B2BOfferModel.fromMap(
               Map<String, dynamic>.from(doc),
-              (doc as Map)['id']?.toString() ?? '',
+              (doc)['id']?.toString() ?? '',
             ))
         .toList();
     items.sort((a, b) => b.createdAt.compareTo(a.createdAt));

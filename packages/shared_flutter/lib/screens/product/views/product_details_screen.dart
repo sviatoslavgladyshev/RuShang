@@ -165,7 +165,7 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
             ),
             const SizedBox(height: defaultPadding),
             Text(
-              'Choose how you want to contact ${businessName}',
+              'Choose how you want to contact $businessName',
               style: Theme.of(context).textTheme.bodyMedium,
             ),
             const SizedBox(height: defaultPadding * 1.5),
@@ -735,11 +735,11 @@ class _B2BActionBar extends StatelessWidget {
                 child: Row(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
-                    Icon(Icons.calendar_today_outlined,
+                    const Icon(Icons.calendar_today_outlined,
                         size: 20, color: primaryColor),
                     const SizedBox(width: 8),
                     Text(l10n.bookService,
-                        style: TextStyle(color: primaryColor)),
+                        style: const TextStyle(color: primaryColor)),
                   ],
                 ),
               ),
@@ -808,32 +808,15 @@ class _ActionButton extends StatelessWidget {
     required this.label,
     required this.onPressed,
     this.isPrimary = false,
-    this.isIconOnly = false,
   });
 
   final IconData icon;
   final String label;
   final VoidCallback onPressed;
   final bool isPrimary;
-  final bool isIconOnly;
 
   @override
   Widget build(BuildContext context) {
-    if (isIconOnly) {
-      return Container(
-        decoration: BoxDecoration(
-          border: Border.all(color: primaryColor),
-          borderRadius: BorderRadius.circular(defaultBorderRadious),
-        ),
-        child: AppIconButton(
-          onPressed: onPressed,
-          icon: Icon(icon, color: primaryColor),
-          tooltip: label,
-          padding: const EdgeInsets.all(12),
-        ),
-      );
-    }
-
     if (isPrimary) {
       return ShadcnPrimaryButton(
         onPressed: onPressed,
@@ -858,7 +841,7 @@ class _ActionButton extends StatelessWidget {
         children: [
           Icon(icon, size: 20, color: primaryColor),
           const SizedBox(width: 8),
-          Text(label, style: TextStyle(color: primaryColor)),
+          Text(label, style: const TextStyle(color: primaryColor)),
         ],
       ),
     );

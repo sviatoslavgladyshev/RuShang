@@ -12,7 +12,20 @@
           "package_name": "com.example.shop"
         }
       },
-      "oauth_client": [],
+      "oauth_client": [
+        {
+          "client_id": "91931949948-2bip7jt5d1oqtnl86omodli5reh9h12r.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.example.shop",
+            "certificate_hash": "c23f513225165c1f186dc375e8420d26cee6770a"
+          }
+        },
+        {
+          "client_id": "91931949948-88pnfahhnm1ugjtfg7rqr1l71to1ko10.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
       "api_key": [
         {
           "current_key": "AIzaSyCvq10lgmesOUtppqevGC9YZJ2Gdr25AOs"
@@ -20,7 +33,19 @@
       ],
       "services": {
         "appinvite_service": {
-          "other_platform_oauth_client": []
+          "other_platform_oauth_client": [
+            {
+              "client_id": "91931949948-88pnfahhnm1ugjtfg7rqr1l71to1ko10.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "91931949948-cv8g0hpbn196m64s53d0qq15u13ebo10.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.orienta.app"
+              }
+            }
+          ]
         }
       }
     }

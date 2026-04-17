@@ -11,14 +11,14 @@ class SelectBusinessField extends StatelessWidget {
   final VoidCallback? onTap;
 
   const SelectBusinessField({
-    Key? key,
+    super.key,
     required this.label,
     this.selectedName,
     this.hint,
     this.isLoading = false,
     this.errorText,
     this.onTap,
-  }) : super(key: key);
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -29,7 +29,8 @@ class SelectBusinessField extends StatelessWidget {
           label,
           style: AppTextStyles.fieldLabel(
             context,
-            color: errorText != null ? Theme.of(context).colorScheme.error : null,
+            color:
+                errorText != null ? Theme.of(context).colorScheme.error : null,
           ),
         ),
         const SizedBox(height: defaultPadding * 0.5),
@@ -61,22 +62,36 @@ class SelectBusinessField extends StatelessWidget {
               children: [
                 Icon(
                   Icons.business,
-                  color: Theme.of(context).colorScheme.secondary.withValues(alpha: 0.9),
+                  color: Theme.of(context)
+                      .colorScheme
+                      .secondary
+                      .withValues(alpha: 0.9),
                   size: 20,
                 ),
                 const SizedBox(width: defaultPadding * 0.75),
                 Expanded(
-                      child: Text(
-                      selectedName ?? (isLoading ? (hint ?? 'Loading...') : (hint ?? 'Select')),
-                      style: Theme.of(context).textTheme.bodyLarge?.copyWith(
-                        fontWeight: FontWeight.w500,
-                        color: selectedName != null ? Colors.black : Theme.of(context).colorScheme.onSurface.withValues(alpha: 0.4),
-                      ),
-                    ),
+                  child: Text(
+                    selectedName ??
+                        (isLoading
+                            ? (hint ?? 'Loading...')
+                            : (hint ?? 'Select')),
+                    style: Theme.of(context).textTheme.bodyLarge?.copyWith(
+                          fontWeight: FontWeight.w500,
+                          color: selectedName != null
+                              ? Colors.black
+                              : Theme.of(context)
+                                  .colorScheme
+                                  .onSurface
+                                  .withValues(alpha: 0.4),
+                        ),
+                  ),
                 ),
                 Icon(
                   Icons.keyboard_arrow_down,
-                  color: Theme.of(context).colorScheme.onSurface.withValues(alpha: 0.5),
+                  color: Theme.of(context)
+                      .colorScheme
+                      .onSurface
+                      .withValues(alpha: 0.5),
                   size: 20,
                 ),
               ],

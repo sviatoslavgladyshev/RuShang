@@ -52,18 +52,13 @@ class _CustomizableCalendarState extends State<CustomizableCalendar> {
   }
 
   void _onDayTap(DateTime day) {
-    if (day.isBefore(_stripTime(widget.firstDate)) || day.isAfter(_stripTime(widget.lastDate))) return;
+    if (day.isBefore(_stripTime(widget.firstDate)) ||
+        day.isAfter(_stripTime(widget.lastDate))) return;
     setState(() => _selected = day);
     widget.onDateChanged?.call(day);
   }
 
   DateTime _stripTime(DateTime d) => DateTime(d.year, d.month, d.day);
-
-  void _goMonth(int delta) {
-    setState(() {
-      _visibleMonth = DateTime(_visibleMonth.year, _visibleMonth.month + delta, 1);
-    });
-  }
 
   @override
   Widget build(BuildContext context) {
@@ -71,20 +66,28 @@ class _CustomizableCalendarState extends State<CustomizableCalendar> {
     final color = widget.highlightColor ?? theme.colorScheme.primary;
     // Use a slightly larger, clearer text style for date numbers
     final textStyle = theme.textTheme.bodyMedium?.copyWith(fontSize: 14);
-    final localeName = widget.locale?.toLanguageTag() ?? Localizations.localeOf(context).toLanguageTag();
+    final localeName = widget.locale?.toLanguageTag() ??
+        Localizations.localeOf(context).toLanguageTag();
 
     final weekdayLabels = _weekdayLabels(localeName);
 
     return LayoutBuilder(builder: (context, constraints) {
-      final width = constraints.maxWidth.isFinite && constraints.maxWidth > 0 ? constraints.maxWidth : MediaQuery.of(context).size.width;
+      final width = constraints.maxWidth.isFinite && constraints.maxWidth > 0
+          ? constraints.maxWidth
+          : MediaQuery.of(context).size.width;
       final cellSize = width / 7.0;
       final gridHeight = cellSize * 6.0; // 6 weeks
 
       // reserve some height for weekday labels + padding
       const labelReserved = 40.0;
-      final maxH = constraints.maxHeight.isFinite && constraints.maxHeight > 0 ? constraints.maxHeight : double.infinity;
-      final availableForGrid = maxH.isFinite ? (maxH - labelReserved) : gridHeight;
-      final usedGridHeight = availableForGrid.isFinite ? availableForGrid.clamp(0.0, gridHeight) : gridHeight;
+      final maxH = constraints.maxHeight.isFinite && constraints.maxHeight > 0
+          ? constraints.maxHeight
+          : double.infinity;
+      final availableForGrid =
+          maxH.isFinite ? (maxH - labelReserved) : gridHeight;
+      final usedGridHeight = availableForGrid.isFinite
+          ? availableForGrid.clamp(0.0, gridHeight)
+          : gridHeight;
 
       return Column(
         mainAxisSize: MainAxisSize.min,
@@ -94,7 +97,8 @@ class _CustomizableCalendarState extends State<CustomizableCalendar> {
             padding: const EdgeInsets.symmetric(horizontal: 8.0, vertical: 6.0),
             child: Row(
               children: weekdayLabels
-                  .map((w) => Expanded(child: Center(child: Text(w, style: textStyle))))
+                  .map((w) =>
+                      Expanded(child: Center(child: Text(w, style: textStyle))))
                   .toList(),
             ),
           ),
@@ -118,13 +122,14 @@ class _CustomizableCalendarState extends State<CustomizableCalendar> {
     return labels;
   }
 
-  Widget _buildMonthGrid(Color highlightColor, TextStyle? textStyle, double cellSize) {
+  Widget _buildMonthGrid(
+      Color highlightColor, TextStyle? textStyle, double cellSize) {
     final firstOfMonth = _visibleMonth;
-    final daysInMonth = DateUtils.getDaysInMonth(firstOfMonth.year, firstOfMonth.month);
 
     // Determine the weekday index (1..7) of the 1st of month. We'll display
     // a 6x7 grid starting from the Monday of the first week containing day 1.
-    final firstWeekday = DateTime(firstOfMonth.year, firstOfMonth.month, 1).weekday;
+    final firstWeekday =
+        DateTime(firstOfMonth.year, firstOfMonth.month, 1).weekday;
     // offset from Monday (1) -> 0-based
     final leading = (firstWeekday - DateTime.monday) % 7;
 
@@ -146,7 +151,8 @@ class _CustomizableCalendarState extends State<CustomizableCalendar> {
       itemBuilder: (context, index) {
         final day = cells[index];
         final inMonth = day.month == _visibleMonth.month;
-        final disabled = day.isBefore(_stripTime(widget.firstDate)) || day.isAfter(_stripTime(widget.lastDate));
+        final disabled = day.isBefore(_stripTime(widget.firstDate)) ||
+            day.isAfter(_stripTime(widget.lastDate));
 
         // Do not render days that belong to previous/next month — leave the
         // grid cell empty so only current-month dates are shown.
@@ -157,14 +163,15 @@ class _CustomizableCalendarState extends State<CustomizableCalendar> {
         // only mark "today" when the day belongs to the currently visible month
         final isToday = inMonth && _isSameDay(day, DateTime.now());
 
-        final textColor = disabled ? Theme.of(context).disabledColor : Colors.black;
+        final textColor =
+            disabled ? Theme.of(context).disabledColor : Colors.black;
 
         return GestureDetector(
           onTap: disabled || !inMonth ? null : () => _onDayTap(day),
           behavior: HitTestBehavior.opaque,
           child: Container(
             alignment: Alignment.center,
-                child: isToday
+            child: isToday
                 ? SizedBox(
                     width: cellSize,
                     height: cellSize,
@@ -172,7 +179,8 @@ class _CustomizableCalendarState extends State<CustomizableCalendar> {
                       child: Container(
                         width: cellSize * 0.62,
                         height: cellSize * 0.62,
-                        decoration: const BoxDecoration(color: Colors.black, shape: BoxShape.circle),
+                        decoration: const BoxDecoration(
+                            color: Colors.black, shape: BoxShape.circle),
                         child: Center(
                           child: Text(
                             '${day.day}',
@@ -187,12 +195,14 @@ class _CustomizableCalendarState extends State<CustomizableCalendar> {
                         duration: const Duration(milliseconds: 200),
                         width: cellSize,
                         height: cellSize,
-                        decoration: BoxDecoration(color: highlightColor, shape: BoxShape.circle),
+                        decoration: BoxDecoration(
+                            color: highlightColor, shape: BoxShape.circle),
                         padding: const EdgeInsets.all(6),
                         child: Center(
                           child: Text(
                             '${day.day}',
-                            style: textStyle?.copyWith(color: Theme.of(context).colorScheme.onPrimary),
+                            style: textStyle?.copyWith(
+                                color: Theme.of(context).colorScheme.onPrimary),
                           ),
                         ),
                       )
@@ -214,6 +224,6 @@ class _CustomizableCalendarState extends State<CustomizableCalendar> {
     );
   }
 
-  bool _isSameDay(DateTime a, DateTime b) => a.year == b.year && a.month == b.month && a.day == b.day;
+  bool _isSameDay(DateTime a, DateTime b) =>
+      a.year == b.year && a.month == b.month && a.day == b.day;
 }
-

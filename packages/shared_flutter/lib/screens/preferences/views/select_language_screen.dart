@@ -26,84 +26,84 @@ class _SelectLanguageScreenState extends State<SelectLanguageScreen> {
       ),
       useSafeArea: true,
       body: Padding(
-          padding: EdgeInsets.all(defaultPadding * 1.5),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(
-                l10n?.selectLanguage ?? 'Select Language',
-                style: Theme.of(context).textTheme.titleLarge?.copyWith(
-                      fontWeight: FontWeight.bold,
-                    ),
-              ),
-              SizedBox(height: defaultPadding * 2),
-              _LanguageOption(
-                flag: Container(
-                  width: 48,
-                  height: 48,
-                  decoration: BoxDecoration(
-                    borderRadius: BorderRadius.circular(defaultPadding / 2),
-                    border: Border.all(color: blackColor20, width: 0.5),
+        padding: const EdgeInsets.all(defaultPadding * 1.5),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(
+              l10n?.selectLanguage ?? 'Select Language',
+              style: Theme.of(context).textTheme.titleLarge?.copyWith(
+                    fontWeight: FontWeight.bold,
                   ),
-                  child: ClipRRect(
-                    borderRadius: BorderRadius.circular(defaultPadding / 2),
-                    child: SvgPicture.asset(
-                      'assets/flags/England.svg',
-                      width: 48,
-                      height: 48,
-                      fit: BoxFit.cover,
-                    ),
+            ),
+            const SizedBox(height: defaultPadding * 2),
+            _LanguageOption(
+              flag: Container(
+                width: 48,
+                height: 48,
+                decoration: BoxDecoration(
+                  borderRadius: BorderRadius.circular(defaultPadding / 2),
+                  border: Border.all(color: blackColor20, width: 0.5),
+                ),
+                child: ClipRRect(
+                  borderRadius: BorderRadius.circular(defaultPadding / 2),
+                  child: SvgPicture.asset(
+                    'assets/flags/England.svg',
+                    width: 48,
+                    height: 48,
+                    fit: BoxFit.cover,
                   ),
                 ),
-                title: 'English',
-                subtitle: 'English',
-                isSelected: currentLocale.languageCode == 'en',
-                onTap: () {
-                  MyApp.of(context)?.setLocale(const Locale('en'));
-                  Navigator.pop(context);
-                },
               ),
-              SizedBox(height: defaultPadding),
-              _LanguageOption(
-                flag: _RussianFlag(width: 48, height: 48),
-                title: 'Русский',
-                subtitle: 'Russian',
-                isSelected: currentLocale.languageCode == 'ru',
-                onTap: () {
-                  MyApp.of(context)?.setLocale(const Locale('ru'));
-                  Navigator.pop(context);
-                },
-              ),
-              SizedBox(height: defaultPadding),
-              _LanguageOption(
-                flag: Container(
-                  width: 48,
-                  height: 48,
-                  decoration: BoxDecoration(
-                    borderRadius: BorderRadius.circular(defaultPadding / 2),
-                    border: Border.all(color: blackColor20, width: 0.5),
-                  ),
-                  child: ClipRRect(
-                    borderRadius: BorderRadius.circular(defaultPadding / 2),
-                    child: SvgPicture.asset(
-                      'assets/flags/China.svg',
-                      width: 48,
-                      height: 48,
-                      fit: BoxFit.cover,
-                    ),
+              title: 'English',
+              subtitle: 'English',
+              isSelected: currentLocale.languageCode == 'en',
+              onTap: () {
+                MyApp.of(context)?.setLocale(const Locale('en'));
+                Navigator.pop(context);
+              },
+            ),
+            const SizedBox(height: defaultPadding),
+            _LanguageOption(
+              flag: const _RussianFlag(width: 48, height: 48),
+              title: 'Русский',
+              subtitle: 'Russian',
+              isSelected: currentLocale.languageCode == 'ru',
+              onTap: () {
+                MyApp.of(context)?.setLocale(const Locale('ru'));
+                Navigator.pop(context);
+              },
+            ),
+            const SizedBox(height: defaultPadding),
+            _LanguageOption(
+              flag: Container(
+                width: 48,
+                height: 48,
+                decoration: BoxDecoration(
+                  borderRadius: BorderRadius.circular(defaultPadding / 2),
+                  border: Border.all(color: blackColor20, width: 0.5),
+                ),
+                child: ClipRRect(
+                  borderRadius: BorderRadius.circular(defaultPadding / 2),
+                  child: SvgPicture.asset(
+                    'assets/flags/China.svg',
+                    width: 48,
+                    height: 48,
+                    fit: BoxFit.cover,
                   ),
                 ),
-                title: '中文',
-                subtitle: 'Chinese',
-                isSelected: currentLocale.languageCode == 'zh',
-                onTap: () {
-                  MyApp.of(context)?.setLocale(const Locale('zh'));
-                  Navigator.pop(context);
-                },
               ),
-            ],
-          ),
+              title: '中文',
+              subtitle: 'Chinese',
+              isSelected: currentLocale.languageCode == 'zh',
+              onTap: () {
+                MyApp.of(context)?.setLocale(const Locale('zh'));
+                Navigator.pop(context);
+              },
+            ),
+          ],
         ),
+      ),
     );
   }
 }
@@ -176,60 +176,60 @@ class _LanguageOption extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return GestureDetector(
-        onTap: onTap,
-        child: Container(
-          padding: EdgeInsets.all(defaultPadding),
-          decoration: BoxDecoration(
-            border: Border.all(
-              color: isSelected
-                  ? primaryColor
-                  : Theme.of(context).dividerColor.withValues(alpha: 0.3),
-              width: isSelected ? 2 : 1.5,
-            ),
-            borderRadius: BorderRadius.circular(defaultBorderRadious),
+      onTap: onTap,
+      child: Container(
+        padding: const EdgeInsets.all(defaultPadding),
+        decoration: BoxDecoration(
+          border: Border.all(
             color: isSelected
-                ? primaryColor.withValues(alpha: 0.08)
-                : Colors.transparent,
+                ? primaryColor
+                : Theme.of(context).dividerColor.withValues(alpha: 0.3),
+            width: isSelected ? 2 : 1.5,
           ),
-          child: Row(
-            children: [
-              flag,
-              SizedBox(width: defaultPadding),
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      title,
-                      style: Theme.of(context).textTheme.bodyLarge?.copyWith(
-                            fontWeight:
-                                isSelected ? FontWeight.w600 : FontWeight.w500,
-                            color: isSelected ? primaryColor : null,
-                          ),
-                    ),
-                    SizedBox(height: defaultPadding / 4),
-                    Text(
-                      subtitle,
-                      style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                            color: Theme.of(context)
-                                .textTheme
-                                .bodyLarge
-                                ?.color
-                                ?.withValues(alpha: 0.6),
-                          ),
-                    ),
-                  ],
-                ),
-              ),
-              if (isSelected)
-                Icon(
-                  Icons.check_circle,
-                  color: primaryColor,
-                  size: 24,
-                ),
-            ],
-          ),
+          borderRadius: BorderRadius.circular(defaultBorderRadious),
+          color: isSelected
+              ? primaryColor.withValues(alpha: 0.08)
+              : Colors.transparent,
         ),
+        child: Row(
+          children: [
+            flag,
+            const SizedBox(width: defaultPadding),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    title,
+                    style: Theme.of(context).textTheme.bodyLarge?.copyWith(
+                          fontWeight:
+                              isSelected ? FontWeight.w600 : FontWeight.w500,
+                          color: isSelected ? primaryColor : null,
+                        ),
+                  ),
+                  const SizedBox(height: defaultPadding / 4),
+                  Text(
+                    subtitle,
+                    style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                          color: Theme.of(context)
+                              .textTheme
+                              .bodyLarge
+                              ?.color
+                              ?.withValues(alpha: 0.6),
+                        ),
+                  ),
+                ],
+              ),
+            ),
+            if (isSelected)
+              const Icon(
+                Icons.check_circle,
+                color: primaryColor,
+                size: 24,
+              ),
+          ],
+        ),
+      ),
     );
   }
 }

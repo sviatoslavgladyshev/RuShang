@@ -116,28 +116,27 @@ class BookingDetailsScreen extends StatelessWidget {
                   ),
                 ),
                 const Spacer(),
-                if (request.createdAt != null)
-                  Column(
-                    crossAxisAlignment: CrossAxisAlignment.end,
-                    children: [
-                      Text(l10n.created,
-                          style: Theme.of(context).textTheme.bodySmall),
-                      const SizedBox(height: 4),
-                      Text(
-                        dateTimeFormat.format(request.createdAt!),
-                        style: Theme.of(context)
-                            .textTheme
-                            .bodyMedium
-                            ?.copyWith(fontWeight: FontWeight.w600),
-                      ),
-                    ],
-                  ),
+                Column(
+                  crossAxisAlignment: CrossAxisAlignment.end,
+                  children: [
+                    Text(l10n.created,
+                        style: Theme.of(context).textTheme.bodySmall),
+                    const SizedBox(height: 4),
+                    Text(
+                      dateTimeFormat.format(request.createdAt!),
+                      style: Theme.of(context)
+                          .textTheme
+                          .bodyMedium
+                          ?.copyWith(fontWeight: FontWeight.w600),
+                    ),
+                  ],
+                ),
               ],
             ),
             const SizedBox(height: defaultPadding),
             Row(
               children: [
-                Icon(Icons.event_available, color: primaryColor),
+                const Icon(Icons.event_available, color: primaryColor),
                 const SizedBox(width: defaultPadding / 2),
                 Expanded(
                   child: Column(
@@ -155,7 +154,7 @@ class BookingDetailsScreen extends StatelessWidget {
                     ],
                   ),
                 ),
-                Icon(Icons.schedule, color: primaryColor),
+                const Icon(Icons.schedule, color: primaryColor),
                 const SizedBox(width: defaultPadding / 2),
                 Expanded(
                   child: Column(
@@ -200,7 +199,7 @@ class BookingDetailsScreen extends StatelessWidget {
                       color: primaryColor.withValues(alpha: 0.08),
                       borderRadius: BorderRadius.circular(14),
                     ),
-                    child: Icon(Icons.person, color: primaryColor),
+                    child: const Icon(Icons.person, color: primaryColor),
                   ),
                 const SizedBox(width: defaultPadding),
                 Expanded(
@@ -227,7 +226,7 @@ class BookingDetailsScreen extends StatelessWidget {
                         const SizedBox(height: 6),
                         Row(
                           children: [
-                            Icon(Icons.phone_outlined,
+                            const Icon(Icons.phone_outlined,
                                 size: 16, color: primaryColor),
                             const SizedBox(width: 6),
                             Text(request.userPhone!,

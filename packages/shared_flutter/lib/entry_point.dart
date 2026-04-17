@@ -37,7 +37,7 @@ class _EntryPointState extends State<EntryPoint> {
   String? _translatedCity;
   String? _translatedCountry;
   bool _isLoadingLocation = true;
-  double _scrollOffset = 0.0;
+  final double _scrollOffset = 0.0;
   StreamSubscription<User?>? _authStateSubscription;
   List<Widget>? _cachedPages;
 
@@ -293,7 +293,7 @@ class _EntryPointState extends State<EntryPoint> {
         appBar: AppTopBar(
           height: 48,
           backgroundColor: appBarBackgroundColor,
-          title: Row(
+          title: const Row(
             children: [
               Expanded(
                 child: Logo(),
@@ -309,8 +309,8 @@ class _EntryPointState extends State<EntryPoint> {
                   final offerState =
                       context.findAncestorStateOfType<_EntryPointState>();
                 }),
-                child: Padding(
-                  padding: const EdgeInsets.symmetric(
+                child: const Padding(
+                  padding: EdgeInsets.symmetric(
                     horizontal: defaultPadding / 2,
                     vertical: defaultPadding / 4,
                   ),
@@ -332,7 +332,8 @@ class _EntryPointState extends State<EntryPoint> {
                   child: Row(
                     mainAxisSize: MainAxisSize.min,
                     children: [
-                      Icon(Icons.location_on, size: 20, color: Colors.black),
+                      const Icon(Icons.location_on,
+                          size: 20, color: Colors.black),
                       const SizedBox(width: defaultPadding / 4),
                       if (_isLoadingLocation)
                         const AppSpinner(size: 5)
@@ -424,8 +425,8 @@ class _EntryPointState extends State<EntryPoint> {
                 : Colors.grey.shade600,
           ),
         ),
-        activeIcon: Padding(
-          padding: const EdgeInsets.only(bottom: 4),
+        activeIcon: const Padding(
+          padding: EdgeInsets.only(bottom: 4),
           child: HugeIcon(
               icon: HugeIcons.strokeRoundedHome04,
               size: 22,
@@ -454,8 +455,8 @@ class _EntryPointState extends State<EntryPoint> {
                   ? Colors.grey.shade400
                   : Colors.grey.shade600),
         ),
-        activeIcon: Padding(
-          padding: const EdgeInsets.only(bottom: 4),
+        activeIcon: const Padding(
+          padding: EdgeInsets.only(bottom: 4),
           child: HugeIcon(
               icon: HugeIcons.strokeRoundedNotebook,
               size: 20,
@@ -473,8 +474,8 @@ class _EntryPointState extends State<EntryPoint> {
                   ? Colors.grey.shade400
                   : Colors.grey.shade600),
         ),
-        activeIcon: Padding(
-          padding: const EdgeInsets.only(bottom: 4),
+        activeIcon: const Padding(
+          padding: EdgeInsets.only(bottom: 4),
           child: HugeIcon(
               icon: HugeIcons.strokeRoundedUserCircle,
               size: 20,
@@ -500,8 +501,8 @@ class _EntryPointState extends State<EntryPoint> {
                   ? Colors.grey.shade400.withValues(alpha: 0.3)
                   : Colors.grey.shade600.withValues(alpha: 1)),
         ),
-        activeIcon: Padding(
-          padding: const EdgeInsets.only(bottom: 4),
+        activeIcon: const Padding(
+          padding: EdgeInsets.only(bottom: 4),
           child: HugeIcon(
               icon: HugeIcons.strokeRoundedHome04,
               size: 22,
@@ -519,8 +520,8 @@ class _EntryPointState extends State<EntryPoint> {
                   ? Colors.grey.shade400.withValues(alpha: 0.3)
                   : Colors.grey.shade600.withValues(alpha: 1)),
         ),
-        activeIcon: Padding(
-          padding: const EdgeInsets.only(bottom: 4),
+        activeIcon: const Padding(
+          padding: EdgeInsets.only(bottom: 4),
           child: HugeIcon(
               icon: HugeIcons.strokeRoundedNotebook,
               size: 22,
@@ -538,8 +539,8 @@ class _EntryPointState extends State<EntryPoint> {
                   ? Colors.grey.shade400
                   : Colors.grey.shade600),
         ),
-        activeIcon: Padding(
-          padding: const EdgeInsets.only(bottom: 4),
+        activeIcon: const Padding(
+          padding: EdgeInsets.only(bottom: 4),
           child: HugeIcon(
               icon: HugeIcons.strokeRoundedBriefcase01,
               size: 22,
@@ -557,8 +558,8 @@ class _EntryPointState extends State<EntryPoint> {
                   ? Colors.grey.shade400.withValues(alpha: 0.3)
                   : Colors.grey.shade600.withValues(alpha: 1)),
         ),
-        activeIcon: Padding(
-          padding: const EdgeInsets.only(bottom: 4),
+        activeIcon: const Padding(
+          padding: EdgeInsets.only(bottom: 4),
           child: HugeIcon(
               icon: HugeIcons.strokeRoundedUserCircle,
               size: 22,
@@ -586,8 +587,8 @@ class _EntryPointState extends State<EntryPoint> {
                 : Colors.grey.shade600,
           ),
         ),
-        activeIcon: Padding(
-          padding: const EdgeInsets.only(bottom: 2),
+        activeIcon: const Padding(
+          padding: EdgeInsets.only(bottom: 2),
           child: HugeIcon(
               icon: HugeIcons.strokeRoundedHome04,
               size: 22,
@@ -618,8 +619,8 @@ class _EntryPointState extends State<EntryPoint> {
                   ? Colors.grey.shade400
                   : Colors.grey.shade600),
         ),
-        activeIcon: Padding(
-          padding: const EdgeInsets.only(bottom: 2),
+        activeIcon: const Padding(
+          padding: EdgeInsets.only(bottom: 2),
           child: HugeIcon(
               icon: HugeIcons.strokeRoundedNotebook,
               size: 20,
@@ -638,8 +639,8 @@ class _EntryPointState extends State<EntryPoint> {
                   ? Colors.grey.shade400
                   : Colors.grey.shade600),
         ),
-        activeIcon: Padding(
-          padding: const EdgeInsets.only(bottom: 2),
+        activeIcon: const Padding(
+          padding: EdgeInsets.only(bottom: 2),
           child: HugeIcon(
               icon: HugeIcons.strokeRoundedUserCircle,
               size: 20,
@@ -666,8 +667,8 @@ class _EntryPointState extends State<EntryPoint> {
                   ? Colors.grey.shade400
                   : Colors.grey.shade600),
         ),
-        activeIcon: Padding(
-          padding: const EdgeInsets.only(bottom: 2),
+        activeIcon: const Padding(
+          padding: EdgeInsets.only(bottom: 2),
           child: HugeIcon(
               icon: HugeIcons.strokeRoundedHome04,
               size: 20,
@@ -686,8 +687,8 @@ class _EntryPointState extends State<EntryPoint> {
                   ? Colors.grey.shade400
                   : Colors.grey.shade600),
         ),
-        activeIcon: Padding(
-          padding: const EdgeInsets.only(bottom: 2),
+        activeIcon: const Padding(
+          padding: EdgeInsets.only(bottom: 2),
           child: HugeIcon(
               icon: HugeIcons.strokeRoundedNotebook,
               size: 20,
@@ -706,8 +707,8 @@ class _EntryPointState extends State<EntryPoint> {
                   ? Colors.grey.shade400
                   : Colors.grey.shade600),
         ),
-        activeIcon: Padding(
-          padding: const EdgeInsets.only(bottom: 2),
+        activeIcon: const Padding(
+          padding: EdgeInsets.only(bottom: 2),
           child: HugeIcon(
               icon: HugeIcons.strokeRoundedBriefcase01,
               size: 20,
@@ -726,8 +727,8 @@ class _EntryPointState extends State<EntryPoint> {
                   ? Colors.grey.shade400
                   : Colors.grey.shade600),
         ),
-        activeIcon: Padding(
-          padding: const EdgeInsets.only(bottom: 2),
+        activeIcon: const Padding(
+          padding: EdgeInsets.only(bottom: 2),
           child: HugeIcon(
               icon: HugeIcons.strokeRoundedUserCircle,
               size: 20,

@@ -20,21 +20,33 @@ class ConnectionRequestDetailsScreen extends StatelessWidget {
   });
 
   // --- Theme Tokens (Matches OfferDetailsScreen) ---
-  bool isDark(BuildContext context) => Theme.of(context).brightness == Brightness.dark;
-  Color bgPrimary(BuildContext context) => isDark(context) ? const Color(0xFF09090B) : Colors.white;
-  Color bgSecondary(BuildContext context) => isDark(context) ? const Color(0xFF27272A) : const Color(0xFFF4F4F5);
-  Color borderColor(BuildContext context) => isDark(context) ? const Color(0xFF27272A) : const Color(0xFFE4E4E7);
-  Color textMain(BuildContext context) => isDark(context) ? const Color(0xFFFAFAFA) : const Color(0xFF09090B);
-  Color textMuted(BuildContext context) => isDark(context) ? const Color(0xFFA1A1AA) : const Color(0xFF71717A);
+  bool isDark(BuildContext context) =>
+      Theme.of(context).brightness == Brightness.dark;
+  Color bgPrimary(BuildContext context) =>
+      isDark(context) ? const Color(0xFF09090B) : Colors.white;
+  Color bgSecondary(BuildContext context) =>
+      isDark(context) ? const Color(0xFF27272A) : const Color(0xFFF4F4F5);
+  Color borderColor(BuildContext context) =>
+      isDark(context) ? const Color(0xFF27272A) : const Color(0xFFE4E4E7);
+  Color textMain(BuildContext context) =>
+      isDark(context) ? const Color(0xFFFAFAFA) : const Color(0xFF09090B);
+  Color textMuted(BuildContext context) =>
+      isDark(context) ? const Color(0xFFA1A1AA) : const Color(0xFF71717A);
 
   String _getOfferTypeLabel(String type) {
     switch (type.toLowerCase()) {
-      case 'partnership': return 'Partnership';
-      case 'collaboration': return 'Collaboration';
-      case 'wholesale': return 'Wholesale';
-      case 'referral': return 'Referral';
-      case 'service': return 'Service';
-      default: return 'Other';
+      case 'partnership':
+        return 'Partnership';
+      case 'collaboration':
+        return 'Collaboration';
+      case 'wholesale':
+        return 'Wholesale';
+      case 'referral':
+        return 'Referral';
+      case 'service':
+        return 'Service';
+      default:
+        return 'Other';
     }
   }
 
@@ -42,25 +54,27 @@ class ConnectionRequestDetailsScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
     final dateFormat = DateFormat('MMM dd, yyyy • HH:mm');
-    final _bgPrimary = bgPrimary(context);
-    final _borderColor = borderColor(context);
-    final _textMain = textMain(context);
+    final bgPrimary = bgPrimary(context);
+    final borderColor = borderColor(context);
+    final textMain = textMain(context);
 
     // Logic to show footer actions
-    final showActions = request.status == 'pending' && request.direction == 'incoming';
+    final showActions =
+        request.status == 'pending' && request.direction == 'incoming';
 
     return Container(
-      color: _bgPrimary,
+      color: bgPrimary,
       child: SafeArea(
         child: AppScaffold(
-          backgroundColor: _bgPrimary,
+          backgroundColor: bgPrimary,
           body: Column(
             children: [
               // 1. Custom Header
               Container(
-                padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+                padding:
+                    const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
                 decoration: BoxDecoration(
-                  border: Border(bottom: BorderSide(color: _borderColor)),
+                  border: Border(bottom: BorderSide(color: borderColor)),
                 ),
                 child: Row(
                   children: [
@@ -77,7 +91,7 @@ class ConnectionRequestDetailsScreen extends StatelessWidget {
                           Text(
                             l10n.connectionRequestDetails,
                             style: TextStyle(
-                              color: _textMain,
+                              color: textMain,
                               fontSize: 16,
                               fontWeight: FontWeight.w600,
                               letterSpacing: -0.4,
@@ -106,17 +120,17 @@ class ConnectionRequestDetailsScreen extends StatelessWidget {
                     children: [
                       // --- Hero: Business & Status ---
                       _buildBusinessHero(context),
-                      
+
                       const SizedBox(height: 32),
-                      
+
                       // --- Request Title & Description ---
-                      _SectionHeader(title: "Request Overview"),
+                      const _SectionHeader(title: "Request Overview"),
                       Text(
                         request.title,
                         style: TextStyle(
                           fontSize: 18,
                           fontWeight: FontWeight.bold,
-                          color: _textMain,
+                          color: textMain,
                           letterSpacing: -0.5,
                         ),
                       ),
@@ -134,17 +148,19 @@ class ConnectionRequestDetailsScreen extends StatelessWidget {
                       const SizedBox(height: 32),
 
                       // --- Commercial Terms (Value & Conditions) ---
-                      if (request.proposedValue != null || request.terms != null)
-                         _buildTermsSection(context, l10n),
+                      if (request.proposedValue != null ||
+                          request.terms != null)
+                        _buildTermsSection(context, l10n),
 
-                      if (request.proposedValue != null || request.terms != null)
-                         const SizedBox(height: 32),
+                      if (request.proposedValue != null ||
+                          request.terms != null)
+                        const SizedBox(height: 32),
 
                       // --- Timeline ---
                       _SectionHeader(title: l10n.timeline),
                       Container(
                         decoration: BoxDecoration(
-                          border: Border.all(color: _borderColor),
+                          border: Border.all(color: borderColor),
                           borderRadius: BorderRadius.circular(12),
                         ),
                         child: Column(
@@ -160,11 +176,14 @@ class ConnectionRequestDetailsScreen extends StatelessWidget {
                                 icon: Icons.event_busy_outlined,
                                 label: l10n.validUntil,
                                 date: dateFormat.format(request.validUntil!),
-                                isDestructive: request.validUntil!.isBefore(DateTime.now()),
+                                isDestructive: request.validUntil!
+                                    .isBefore(DateTime.now()),
                               ),
                             if (request.respondedAt != null)
                               _TimelineItem(
-                                icon: request.status == 'rejected' ? Icons.cancel_outlined : Icons.check_circle_outline,
+                                icon: request.status == 'rejected'
+                                    ? Icons.cancel_outlined
+                                    : Icons.check_circle_outline,
                                 label: l10n.respondedAt,
                                 date: dateFormat.format(request.respondedAt!),
                                 isLast: true,
@@ -182,13 +201,23 @@ class ConnectionRequestDetailsScreen extends StatelessWidget {
                           padding: const EdgeInsets.all(16),
                           decoration: BoxDecoration(
                             color: request.status == 'accepted'
-                                ? (isDark(context) ? const Color(0xFF064E3B) : const Color(0xFFECFDF5))
-                                : (isDark(context) ? const Color(0xFF450A0A) : const Color(0xFFFEF2F2)),
+                                ? (isDark(context)
+                                    ? const Color(0xFF064E3B)
+                                    : const Color(0xFFECFDF5))
+                                : (isDark(context)
+                                    ? const Color(0xFF450A0A)
+                                    : const Color(0xFFFEF2F2)),
                             borderRadius: BorderRadius.circular(8),
                             border: Border.all(
                               color: request.status == 'accepted'
-                                  ? (isDark(context) ? const Color(0xFF059669) : const Color(0xFF10B981).withValues(alpha: 0.3))
-                                  : (isDark(context) ? const Color(0xFFDC2626) : const Color(0xFFEF4444).withValues(alpha: 0.3)),
+                                  ? (isDark(context)
+                                      ? const Color(0xFF059669)
+                                      : const Color(0xFF10B981)
+                                          .withValues(alpha: 0.3))
+                                  : (isDark(context)
+                                      ? const Color(0xFFDC2626)
+                                      : const Color(0xFFEF4444)
+                                          .withValues(alpha: 0.3)),
                             ),
                           ),
                           child: Column(
@@ -197,21 +226,33 @@ class ConnectionRequestDetailsScreen extends StatelessWidget {
                               Row(
                                 children: [
                                   Icon(
-                                    request.status == 'accepted' ? Icons.check_circle : Icons.error_outline,
+                                    request.status == 'accepted'
+                                        ? Icons.check_circle
+                                        : Icons.error_outline,
                                     size: 16,
                                     color: request.status == 'accepted'
-                                        ? (isDark(context) ? const Color(0xFF34D399) : const Color(0xFF059669))
-                                        : (isDark(context) ? const Color(0xFFFCA5A5) : const Color(0xFFDC2626)),
+                                        ? (isDark(context)
+                                            ? const Color(0xFF34D399)
+                                            : const Color(0xFF059669))
+                                        : (isDark(context)
+                                            ? const Color(0xFFFCA5A5)
+                                            : const Color(0xFFDC2626)),
                                   ),
                                   const SizedBox(width: 8),
                                   Text(
-                                    request.status == 'accepted' ? "Accepted" : "Rejected",
+                                    request.status == 'accepted'
+                                        ? "Accepted"
+                                        : "Rejected",
                                     style: TextStyle(
                                       fontWeight: FontWeight.bold,
                                       fontSize: 12,
                                       color: request.status == 'accepted'
-                                          ? (isDark(context) ? const Color(0xFF34D399) : const Color(0xFF059669))
-                                          : (isDark(context) ? const Color(0xFFFCA5A5) : const Color(0xFFDC2626)),
+                                          ? (isDark(context)
+                                              ? const Color(0xFF34D399)
+                                              : const Color(0xFF059669))
+                                          : (isDark(context)
+                                              ? const Color(0xFFFCA5A5)
+                                              : const Color(0xFFDC2626)),
                                     ),
                                   )
                                 ],
@@ -241,8 +282,8 @@ class ConnectionRequestDetailsScreen extends StatelessWidget {
                 Container(
                   padding: const EdgeInsets.all(16),
                   decoration: BoxDecoration(
-                    color: _bgPrimary,
-                    border: Border(top: BorderSide(color: _borderColor)),
+                    color: bgPrimary,
+                    border: Border(top: BorderSide(color: borderColor)),
                   ),
                   child: Row(
                     children: [
@@ -295,7 +336,8 @@ class ConnectionRequestDetailsScreen extends StatelessWidget {
             ),
             clipBehavior: Clip.antiAlias,
             child: request.senderBusinessImage != null
-                ? NetworkImageWithLoader(request.senderBusinessImage!, fit: BoxFit.cover)
+                ? NetworkImageWithLoader(request.senderBusinessImage!,
+                    fit: BoxFit.cover)
                 : Icon(Icons.business, color: textMuted(context)),
           ),
           const SizedBox(width: 16),
@@ -330,7 +372,8 @@ class ConnectionRequestDetailsScreen extends StatelessWidget {
                 const SizedBox(height: 4),
                 Row(
                   children: [
-                    Icon(Icons.location_on, size: 12, color: textMuted(context)),
+                    Icon(Icons.location_on,
+                        size: 12, color: textMuted(context)),
                     const SizedBox(width: 4),
                     Text(
                       'Shanghai, China', // Placeholder
@@ -350,7 +393,7 @@ class ConnectionRequestDetailsScreen extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        _SectionHeader(title: "Commercial Terms"),
+        const _SectionHeader(title: "Commercial Terms"),
         Container(
           decoration: BoxDecoration(
             border: Border.all(color: borderColor(context)),
@@ -367,7 +410,9 @@ class ConnectionRequestDetailsScreen extends StatelessWidget {
                       Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          Text(l10n.proposedValue, style: TextStyle(fontSize: 12, color: textMuted(context))),
+                          Text(l10n.proposedValue,
+                              style: TextStyle(
+                                  fontSize: 12, color: textMuted(context))),
                           const SizedBox(height: 4),
                           Text(
                             '${request.proposedValue!.toStringAsFixed(2)} ${request.currency}',
@@ -383,21 +428,23 @@ class ConnectionRequestDetailsScreen extends StatelessWidget {
                       Container(
                         padding: const EdgeInsets.all(12),
                         decoration: BoxDecoration(
-                          color: isDark(context) ? const Color(0xFF064E3B) : const Color(0xFFECFDF5),
+                          color: isDark(context)
+                              ? const Color(0xFF064E3B)
+                              : const Color(0xFFECFDF5),
                           borderRadius: BorderRadius.circular(50),
                         ),
                         child: Icon(
                           Icons.attach_money,
-                          color: isDark(context) ? const Color(0xFF34D399) : const Color(0xFF059669),
+                          color: isDark(context)
+                              ? const Color(0xFF34D399)
+                              : const Color(0xFF059669),
                         ),
                       )
                     ],
                   ),
                 ),
-              
               if (request.proposedValue != null && request.terms != null)
                 AppDivider(color: borderColor(context)),
-
               if (request.terms != null)
                 Padding(
                   padding: const EdgeInsets.all(16),
@@ -406,15 +453,23 @@ class ConnectionRequestDetailsScreen extends StatelessWidget {
                     children: [
                       Row(
                         children: [
-                           Icon(Icons.description_outlined, size: 14, color: textMuted(context)),
-                           const SizedBox(width: 8),
-                           Text(l10n.termsAndConditions, style: TextStyle(fontSize: 12, fontWeight: FontWeight.w600, color: textMuted(context))),
+                          Icon(Icons.description_outlined,
+                              size: 14, color: textMuted(context)),
+                          const SizedBox(width: 8),
+                          Text(l10n.termsAndConditions,
+                              style: TextStyle(
+                                  fontSize: 12,
+                                  fontWeight: FontWeight.w600,
+                                  color: textMuted(context))),
                         ],
                       ),
                       const SizedBox(height: 8),
                       Text(
                         request.terms!,
-                        style: TextStyle(fontSize: 14, color: textMain(context), height: 1.5),
+                        style: TextStyle(
+                            fontSize: 14,
+                            color: textMain(context),
+                            height: 1.5),
                       ),
                     ],
                   ),
@@ -451,9 +506,11 @@ class _TimelineItem extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final isDark = Theme.of(context).brightness == Brightness.dark;
-    final borderColor = isDark ? const Color(0xFF27272A) : const Color(0xFFE4E4E7);
+    final borderColor =
+        isDark ? const Color(0xFF27272A) : const Color(0xFFE4E4E7);
     final textMain = isDark ? const Color(0xFFFAFAFA) : const Color(0xFF09090B);
-    final textMuted = isDark ? const Color(0xFFA1A1AA) : const Color(0xFF71717A);
+    final textMuted =
+        isDark ? const Color(0xFFA1A1AA) : const Color(0xFF71717A);
 
     return Container(
       decoration: BoxDecoration(
@@ -464,9 +521,15 @@ class _TimelineItem extends StatelessWidget {
         children: [
           Icon(icon, size: 16, color: isDestructive ? Colors.red : textMuted),
           const SizedBox(width: 12),
-          Text(label, style: TextStyle(fontSize: 13, color: textMuted, fontWeight: FontWeight.w500)),
+          Text(label,
+              style: TextStyle(
+                  fontSize: 13, color: textMuted, fontWeight: FontWeight.w500)),
           const Spacer(),
-          Text(date, style: TextStyle(fontSize: 13, color: isDestructive ? Colors.red : textMain, fontWeight: FontWeight.w600)),
+          Text(date,
+              style: TextStyle(
+                  fontSize: 13,
+                  color: isDestructive ? Colors.red : textMain,
+                  fontWeight: FontWeight.w600)),
         ],
       ),
     );
@@ -499,8 +562,9 @@ class _ShadcnIconButton extends StatelessWidget {
   final IconData icon;
   final VoidCallback onTap;
   final bool isDark;
-  
-  const _ShadcnIconButton({required this.icon, required this.onTap, required this.isDark});
+
+  const _ShadcnIconButton(
+      {required this.icon, required this.onTap, required this.isDark});
 
   @override
   Widget build(BuildContext context) {
@@ -512,9 +576,13 @@ class _ShadcnIconButton extends StatelessWidget {
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(6),
           color: Colors.transparent,
-          border: Border.all(color: isDark ? const Color(0xFF27272A) : const Color(0xFFE4E4E7)),
+          border: Border.all(
+              color:
+                  isDark ? const Color(0xFF27272A) : const Color(0xFFE4E4E7)),
         ),
-        child: Icon(icon, size: 18, color: isDark ? const Color(0xFFFAFAFA) : const Color(0xFF09090B)),
+        child: Icon(icon,
+            size: 18,
+            color: isDark ? const Color(0xFFFAFAFA) : const Color(0xFF09090B)),
       ),
     );
   }
@@ -557,7 +625,8 @@ class _StatusBadge extends StatelessWidget {
       ),
       child: Text(
         status.toUpperCase(),
-        style: TextStyle(fontSize: 10, fontWeight: FontWeight.w700, color: text),
+        style:
+            TextStyle(fontSize: 10, fontWeight: FontWeight.w700, color: text),
       ),
     );
   }
@@ -581,7 +650,7 @@ class _ShadcnButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final isDark = Theme.of(context).brightness == Brightness.dark;
-    
+
     Color bg = Colors.transparent;
     Color border = Colors.transparent;
     Color text = isDark ? Colors.white : const Color(0xFF09090B);

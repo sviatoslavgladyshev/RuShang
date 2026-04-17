@@ -185,7 +185,7 @@ class _RequestCard extends StatelessWidget {
             ),
           const SizedBox(height: 4),
           Text(
-            dateFormat.format(request.createdAt!),
+            dateFormat.format(request.createdAt),
             style: Theme.of(context).textTheme.bodySmall?.copyWith(
                   color: Theme.of(context)
                       .textTheme

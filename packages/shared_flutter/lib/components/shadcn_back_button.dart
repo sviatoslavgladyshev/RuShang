@@ -6,8 +6,8 @@ class ShadcnBackButton extends StatelessWidget {
   final double size;
 
   const ShadcnBackButton({
-    super.key, 
-    this.onPressed, 
+    super.key,
+    this.onPressed,
     this.size = 32,
   });
 
@@ -26,7 +26,7 @@ class ShadcnBackButton extends StatelessWidget {
             width: 1,
           ),
         ),
-        child: Icon(
+        child: const Icon(
           Icons.arrow_back,
           size: 16,
           color: blackColor,

@@ -3,59 +3,60 @@ import 'package:shop/components/custom_ui.dart';
 import 'package:shop/constants.dart';
 import 'package:shop/core/text_styles.dart';
 
-Widget buildStatCard(BuildContext context, String title, String value, IconData icon, Color color) {
-    final isDark = Theme.of(context).brightness == Brightness.dark;
-    return AppCard(
-      color: isDark ? Theme.of(context).cardColor : Colors.white,
-      borderRadius: defaultBorderRadious,
-      border: Border.all(
-        color: isDark ? Colors.grey[700]! : Colors.grey.shade300,
-        width: 1.0,
-      ),
-      padding: EdgeInsets.symmetric(
-        horizontal: defaultPadding,
-        vertical: defaultPadding / 3,
-      ),
-      child: Column(
-          mainAxisSize: MainAxisSize.max,
-          mainAxisAlignment: MainAxisAlignment.center,
-          crossAxisAlignment: CrossAxisAlignment.start,
+Widget buildStatCard(BuildContext context, String title, String value,
+    IconData icon, Color color) {
+  final isDark = Theme.of(context).brightness == Brightness.dark;
+  return AppCard(
+    color: isDark ? Theme.of(context).cardColor : Colors.white,
+    borderRadius: defaultBorderRadious,
+    border: Border.all(
+      color: isDark ? Colors.grey[700]! : Colors.grey.shade300,
+      width: 1.0,
+    ),
+    padding: const EdgeInsets.symmetric(
+      horizontal: defaultPadding,
+      vertical: defaultPadding / 3,
+    ),
+    child: Column(
+      mainAxisSize: MainAxisSize.max,
+      mainAxisAlignment: MainAxisAlignment.center,
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(
+          title,
+          style: AppTextStyles.statLabel(context),
+          maxLines: 1,
+          overflow: TextOverflow.ellipsis,
+        ),
+        const SizedBox(height: defaultPadding / 4),
+        Row(
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          crossAxisAlignment: CrossAxisAlignment.center,
           children: [
-            Text(
-              title,
-              style: AppTextStyles.statLabel(context),
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
+            Expanded(
+              child: Text(
+                value,
+                style: AppTextStyles.statValue(context, color),
+                textAlign: TextAlign.start,
+              ),
             ),
-            const SizedBox(height: defaultPadding / 4),
-            Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              crossAxisAlignment: CrossAxisAlignment.center,
-              children: [
-                Expanded(
-                  child: Text(
-                    value,
-                    style: AppTextStyles.statValue(context, color),
-                    textAlign: TextAlign.start,
-                  ),
-                ),
-                const SizedBox(width: defaultPadding / 2),
-                Container(
-                  width: 40,
-                  height: 40,
-                  decoration: BoxDecoration(
-                    color: color,
-                    shape: BoxShape.circle,
-                  ),
-                  child: Center(
-                    child: Icon(icon, color: Colors.white, size: 24),
-                  ),
-                ),
-              ],
+            const SizedBox(width: defaultPadding / 2),
+            Container(
+              width: 40,
+              height: 40,
+              decoration: BoxDecoration(
+                color: color,
+                shape: BoxShape.circle,
+              ),
+              child: Center(
+                child: Icon(icon, color: Colors.white, size: 24),
+              ),
             ),
           ],
         ),
-    );
+      ],
+    ),
+  );
 }
 
 class StatsCard extends StatelessWidget {

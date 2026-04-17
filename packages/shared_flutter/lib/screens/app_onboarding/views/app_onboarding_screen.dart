@@ -78,7 +78,7 @@ class _AppOnboardingScreenState extends State<AppOnboardingScreen> {
     showAppBottomSheet(
       context,
       child: Padding(
-        padding: EdgeInsets.all(defaultPadding * 1.5),
+        padding: const EdgeInsets.all(defaultPadding * 1.5),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
@@ -88,7 +88,7 @@ class _AppOnboardingScreenState extends State<AppOnboardingScreen> {
               softWrap: false,
               overflow: TextOverflow.visible,
             ),
-            SizedBox(height: defaultPadding * 1.5),
+            const SizedBox(height: defaultPadding * 1.5),
             _LanguageOption(
               flag: Container(
                 width: 40,
@@ -116,9 +116,9 @@ class _AppOnboardingScreenState extends State<AppOnboardingScreen> {
                 setState(() {});
               },
             ),
-            SizedBox(height: defaultPadding),
+            const SizedBox(height: defaultPadding),
             _LanguageOption(
-              flag: _RussianFlag(width: 40, height: 40),
+              flag: const _RussianFlag(width: 40, height: 40),
               title: 'Русский',
               subtitle: 'Russian',
               isSelected: currentLocale.languageCode == 'ru',
@@ -128,7 +128,7 @@ class _AppOnboardingScreenState extends State<AppOnboardingScreen> {
                 setState(() {});
               },
             ),
-            SizedBox(height: defaultPadding),
+            const SizedBox(height: defaultPadding),
             _LanguageOption(
               flag: Container(
                 width: 40,
@@ -168,7 +168,7 @@ class _AppOnboardingScreenState extends State<AppOnboardingScreen> {
     return AppScaffold(
       useSafeArea: true,
       body: Padding(
-        padding: EdgeInsets.symmetric(horizontal: defaultPadding),
+        padding: const EdgeInsets.symmetric(horizontal: defaultPadding),
         child: Column(
           children: [
             Row(
@@ -243,7 +243,7 @@ class _AppOnboardingScreenState extends State<AppOnboardingScreen> {
                 ...List.generate(
                   _getOnbordData(context).length,
                   (index) => Padding(
-                    padding: EdgeInsets.only(right: defaultPadding / 4),
+                    padding: const EdgeInsets.only(right: defaultPadding / 4),
                     child: DotIndicator(isActive: index == _pageIndex),
                   ),
                 ),
@@ -293,7 +293,7 @@ class _AppOnboardingScreenState extends State<AppOnboardingScreen> {
                 ),
               ],
             ),
-            SizedBox(height: defaultPadding),
+            const SizedBox(height: defaultPadding),
           ],
         ),
       ),
@@ -371,7 +371,7 @@ class _LanguageOption extends StatelessWidget {
     return GestureDetector(
       onTap: onTap,
       child: Container(
-        padding: EdgeInsets.all(defaultPadding),
+        padding: const EdgeInsets.all(defaultPadding),
         decoration: BoxDecoration(
           border: Border.all(
             color: isSelected ? blackColor : blackColor20,
@@ -383,7 +383,7 @@ class _LanguageOption extends StatelessWidget {
         child: Row(
           children: [
             flag,
-            SizedBox(width: defaultPadding),
+            const SizedBox(width: defaultPadding),
             Expanded(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -396,7 +396,7 @@ class _LanguageOption extends StatelessWidget {
                           color: isSelected ? blackColor : null,
                         ),
                   ),
-                  SizedBox(height: 2),
+                  const SizedBox(height: 2),
                   Text(
                     subtitle,
                     style: Theme.of(context).textTheme.bodySmall?.copyWith(
@@ -407,7 +407,7 @@ class _LanguageOption extends StatelessWidget {
               ),
             ),
             if (isSelected)
-              Icon(
+              const Icon(
                 Icons.check_circle,
                 color: blackColor,
                 size: 24,

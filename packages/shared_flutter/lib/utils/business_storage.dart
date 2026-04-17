@@ -3,7 +3,7 @@ import 'package:shop/models/product_model.dart';
 // Simple storage for published businesses
 // In a real app, this would be stored in a database
 class BusinessStorage {
-  static List<BusinessModel> _publishedBusinesses = [];
+  static final List<BusinessModel> _publishedBusinesses = [];
 
   static void addBusiness(BusinessModel business) {
     _publishedBusinesses.add(business);
@@ -21,4 +21,3 @@ class BusinessStorage {
     _publishedBusinesses.clear();
   }
 }
-

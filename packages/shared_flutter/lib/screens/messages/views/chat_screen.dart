@@ -652,7 +652,7 @@ class _ChatScreenState extends State<ChatScreen> {
                         else if (!isMe)
                           Text(
                             l10n.messageSent,
-                            style: TextStyle(
+                            style: const TextStyle(
                               fontWeight: FontWeight.bold,
                               color: Colors.grey,
                               fontSize: 14,
@@ -1260,7 +1260,7 @@ class _ChatScreenState extends State<ChatScreen> {
               ),
               child: Row(
                 children: [
-                  Icon(Icons.reply, size: 20, color: primaryColor),
+                  const Icon(Icons.reply, size: 20, color: primaryColor),
                   const SizedBox(width: 8),
                   Expanded(
                     child: Column(
@@ -1268,7 +1268,7 @@ class _ChatScreenState extends State<ChatScreen> {
                       children: [
                         Text(
                           l10n.reply,
-                          style: TextStyle(
+                          style: const TextStyle(
                             fontSize: 12,
                             fontWeight: FontWeight.bold,
                             color: primaryColor,
@@ -1571,7 +1571,7 @@ class _MessageBubble extends StatelessWidget {
                   : null,
               backgroundColor: Colors.white.withValues(alpha: 0.3),
               child: avatarImage == null || avatarImage!.isEmpty
-                  ? Icon(
+                  ? const Icon(
                       Icons.person,
                       size: 16,
                       color: Colors.white70,
@@ -1609,7 +1609,7 @@ class _MessageBubble extends StatelessWidget {
               color: primaryColor.withValues(alpha: 0.2),
               shape: BoxShape.circle,
             ),
-            child: Icon(Icons.reply, color: primaryColor, size: 24),
+            child: const Icon(Icons.reply, color: primaryColor, size: 24),
           ),
         ),
         onDismissed: (direction) {

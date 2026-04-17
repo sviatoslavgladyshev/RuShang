@@ -45,7 +45,7 @@ class _ProductInfoState extends State<ProductInfo> {
       // Use post-frame callback to ensure context is fully ready
       WidgetsBinding.instance.addPostFrameCallback((_) {
         if (mounted) {
-    _autoTranslate();
+          _autoTranslate();
         }
       });
     }
@@ -53,30 +53,31 @@ class _ProductInfoState extends State<ProductInfo> {
 
   Future<void> _autoTranslate() async {
     try {
-    final locale = Localizations.localeOf(context);
-    final targetLanguage = locale.languageCode;
-    
-    // Detect source language
-    _detectedSourceLanguage = TranslationService.detectSourceLanguage(
-      '${widget.title} ${widget.description}',
-    );
-      
-      print('Auto-translate: source=$_detectedSourceLanguage, target=$targetLanguage');
-    
-    // Only translate if target language is different from source
-    if (targetLanguage == _detectedSourceLanguage) {
+      final locale = Localizations.localeOf(context);
+      final targetLanguage = locale.languageCode;
+
+      // Detect source language
+      _detectedSourceLanguage = TranslationService.detectSourceLanguage(
+        '${widget.title} ${widget.description}',
+      );
+
+      print(
+          'Auto-translate: source=$_detectedSourceLanguage, target=$targetLanguage');
+
+      // Only translate if target language is different from source
+      if (targetLanguage == _detectedSourceLanguage) {
         print('Languages match, skipping translation');
         return;
       }
-      
+
       // Skip if description is empty
       if (widget.description.isEmpty) {
         print('Description is empty, skipping translation');
-      return;
-    }
-    
-    setState(() {
-      _isTranslating = true;
+        return;
+      }
+
+      setState(() {
+        _isTranslating = true;
         _translationError = null;
       });
 
@@ -86,19 +87,22 @@ class _ProductInfoState extends State<ProductInfo> {
         widget.brand,
         widget.title, // Product name should not be translated
       ];
-      
-      print('Translating description: "${widget.description.substring(0, widget.description.length > 50 ? 50 : widget.description.length)}..."');
-      
+
+      print(
+          'Translating description: "${widget.description.substring(0, widget.description.length > 50 ? 50 : widget.description.length)}..."');
+
       // Don't translate the title - it IS the product name and should remain unchanged
       // Only translate the description, preserving brand and product names within it
-      final translatedDescription = await TranslationService.translateWithProperNames(
+      final translatedDescription =
+          await TranslationService.translateWithProperNames(
         widget.description,
         _detectedSourceLanguage!,
         targetLanguage,
         explicitProperNames: properNames,
       );
 
-      print('Translation successful: "${translatedDescription.substring(0, translatedDescription.length > 50 ? 50 : translatedDescription.length)}..."');
+      print(
+          'Translation successful: "${translatedDescription.substring(0, translatedDescription.length > 50 ? 50 : translatedDescription.length)}..."');
 
       if (mounted) {
         setState(() {
@@ -162,7 +166,7 @@ class _ProductInfoState extends State<ProductInfo> {
                   ),
                 ),
               ],
-              ),
+            ),
             const SizedBox(height: defaultPadding),
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -174,8 +178,7 @@ class _ProductInfoState extends State<ProductInfo> {
                       .titleMedium!
                       .copyWith(fontWeight: FontWeight.w500),
                 ),
-                if (_isTranslating)
-                  const AppSpinner(size: 5),
+                if (_isTranslating) const AppSpinner(size: 5),
               ],
             ),
             const SizedBox(height: defaultPadding / 2),
@@ -194,7 +197,8 @@ class _ProductInfoState extends State<ProductInfo> {
                       _showOriginal ? Icons.translate : Icons.language,
                       size: 20,
                     ),
-                    tooltip: _showOriginal ? l10n.showTranslated : l10n.showOriginal,
+                    tooltip:
+                        _showOriginal ? l10n.showTranslated : l10n.showOriginal,
                     onPressed: _toggleOriginal,
                     padding: EdgeInsets.zero,
                     size: 24,
@@ -208,7 +212,11 @@ class _ProductInfoState extends State<ProductInfo> {
                   l10n.translatedText,
                   style: Theme.of(context).textTheme.bodySmall?.copyWith(
                         fontStyle: FontStyle.italic,
-                        color: Theme.of(context).textTheme.bodySmall?.color?.withValues(alpha: 0.6),
+                        color: Theme.of(context)
+                            .textTheme
+                            .bodySmall
+                            ?.color
+                            ?.withValues(alpha: 0.6),
                       ),
                 ),
               ),
@@ -216,7 +224,7 @@ class _ProductInfoState extends State<ProductInfo> {
               Padding(
                 padding: const EdgeInsets.only(top: 8),
                 child: Text(
-                  '${l10n.translationFailed}: ${_translationError}',
+                  '${l10n.translationFailed}: $_translationError',
                   style: Theme.of(context).textTheme.bodySmall?.copyWith(
                         color: Theme.of(context).colorScheme.error,
                       ),

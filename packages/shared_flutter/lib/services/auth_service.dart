@@ -1,6 +1,8 @@
 import 'dart:async';
 
 import 'package:firebase_auth/firebase_auth.dart';
+import 'package:flutter/foundation.dart';
+import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:flutter/services.dart';
 import 'package:google_sign_in/google_sign_in.dart';
 import 'package:shop/services/auth_storage.dart';
@@ -49,6 +51,8 @@ class AuthService {
   static final FirebaseAuth _auth = FirebaseBackendService.auth;
   static bool _googleInitialized = false;
   static StreamSubscription<User?>? _authTokenSyncSubscription;
+  static const String _fallbackGoogleClientId =
+      '91931949948-88pnfahhnm1ugjtfg7rqr1l71to1ko10.apps.googleusercontent.com';
 
   static Future<void> initialize() async {
     if (_authTokenSyncSubscription != null) return;
@@ -62,8 +66,76 @@ class AuthService {
 
   static Future<void> _ensureGoogleInitialized() async {
     if (_googleInitialized) return;
-    await GoogleSignIn.instance.initialize();
+
+    final configuredClientId = _resolveGoogleClientId();
+    final iosClientId = _resolveGoogleIosClientId();
+
+    if (defaultTargetPlatform == TargetPlatform.android &&
+        (configuredClientId == null || configuredClientId.isEmpty)) {
+      throw const GoogleAuthFlowException(
+        GoogleAuthFlowError.notConfigured,
+        'Google Sign-In is not configured: GOOGLE_ANDROID_CLIENT_ID (or GOOGLE_WEB_CLIENT_ID) must be provided for Android.',
+      );
+    }
+
+    await GoogleSignIn.instance.initialize(
+      // Android expects serverClientId (web OAuth client), while iOS uses
+      // clientId. Passing both with the same value can cause flaky behavior.
+      serverClientId: defaultTargetPlatform == TargetPlatform.android
+          ? configuredClientId
+          : null,
+      clientId: defaultTargetPlatform == TargetPlatform.iOS
+          ? (iosClientId ?? configuredClientId)
+          : null,
+    );
     _googleInitialized = true;
+  }
+
+  static String? _resolveGoogleClientId() {
+    String? normalize(String? value) {
+      if (value == null) return null;
+      final trimmed = value.trim();
+      return trimmed.isEmpty ? null : trimmed;
+    }
+
+    final candidates = <String?>[
+      normalize(dotenv.env['GOOGLE_ANDROID_CLIENT_ID']),
+      normalize(dotenv.env['GOOGLE_WEB_CLIENT_ID']),
+      normalize(dotenv.env['GOOGLE_CLIENT_ID']),
+      normalize(
+        const String.fromEnvironment('GOOGLE_ANDROID_CLIENT_ID'),
+      ),
+      normalize(
+        const String.fromEnvironment('GOOGLE_WEB_CLIENT_ID'),
+      ),
+      normalize(
+        const String.fromEnvironment('GOOGLE_CLIENT_ID'),
+      ),
+      normalize(_fallbackGoogleClientId),
+    ];
+
+    for (final candidate in candidates) {
+      if (candidate != null) return candidate;
+    }
+    return null;
+  }
+
+  static String? _resolveGoogleIosClientId() {
+    String? normalize(String? value) {
+      if (value == null) return null;
+      final trimmed = value.trim();
+      return trimmed.isEmpty ? null : trimmed;
+    }
+
+    final candidates = <String?>[
+      normalize(dotenv.env['GOOGLE_IOS_CLIENT_ID']),
+      normalize(const String.fromEnvironment('GOOGLE_IOS_CLIENT_ID')),
+    ];
+
+    for (final candidate in candidates) {
+      if (candidate != null) return candidate;
+    }
+    return null;
   }
 
   static Future<void> _syncStoredToken(User? user) async {
@@ -171,7 +243,8 @@ class AuthService {
     if (user == null || user.email == null || user.email != email) {
       throw FirebaseAuthException(
         code: 'user-mismatch',
-        message: 'Sign in with the target email before requesting verification.',
+        message:
+            'Sign in with the target email before requesting verification.',
       );
     }
     if (!user.emailVerified) {
