@@ -37,6 +37,7 @@ class _EntryPointState extends State<EntryPoint> {
   String? _translatedCity;
   String? _translatedCountry;
   bool _isLoadingLocation = true;
+  bool _isHandlingSignedOutState = false;
   final double _scrollOffset = 0.0;
   StreamSubscription<User?>? _authStateSubscription;
   List<Widget>? _cachedPages;
@@ -93,6 +94,7 @@ class _EntryPointState extends State<EntryPoint> {
         AuthService.authStateChanges().listen((user) async {
       if (!mounted) return;
       if (user == null) {
+        if (_isHandlingSignedOutState) return;
         debugPrint('User authentication state changed - not logged in');
         await _handleUserDeleted();
       } else {
@@ -115,11 +117,16 @@ class _EntryPointState extends State<EntryPoint> {
   }
 
   Future<void> _handleUserDeleted() async {
+    if (_isHandlingSignedOutState) return;
+    _isHandlingSignedOutState = true;
+
     try {
       AccountTypeManager.setAccountType(null);
       PresenceService.dispose();
 
-      await AuthService.signOut();
+      if (await AuthService.isLoggedIn()) {
+        await AuthService.signOut();
+      }
 
       if (mounted) {
         WidgetsBinding.instance.addPostFrameCallback((_) {
@@ -140,6 +147,8 @@ class _EntryPointState extends State<EntryPoint> {
           (route) => false,
         );
       }
+    } finally {
+      _isHandlingSignedOutState = false;
     }
   }
 
@@ -279,12 +288,20 @@ class _EntryPointState extends State<EntryPoint> {
         (isBusinessHome || isMessagesTab || isOffersTab || isProfileTab)
             ? (isDark ? backgroundDarkColor : whiteColor)
             : backgroundColor.withValues(alpha: 1.0 - headerOpacity);
+    final statusBarDarkIcons =
+        ThemeData.estimateBrightnessForColor(appBarBackgroundColor) ==
+            Brightness.light;
+    final topBarForegroundColor = statusBarDarkIcons
+        ? Colors.black.withValues(alpha: 0.88)
+        : Colors.white.withValues(alpha: 0.92);
 
     return AnnotatedRegion<SystemUiOverlayStyle>(
       value: SystemUiOverlayStyle(
-        statusBarColor: isDark ? Colors.white : Colors.transparent,
-        statusBarIconBrightness: isDark ? Brightness.dark : Brightness.light,
-        statusBarBrightness: isDark ? Brightness.dark : Brightness.light,
+        statusBarColor: Colors.transparent,
+        statusBarIconBrightness:
+            statusBarDarkIcons ? Brightness.dark : Brightness.light,
+        statusBarBrightness:
+            statusBarDarkIcons ? Brightness.light : Brightness.dark,
         systemNavigationBarColor: isDark ? backgroundDarkColor : Colors.white,
         systemNavigationBarIconBrightness:
             isDark ? Brightness.light : Brightness.dark,
@@ -309,7 +326,7 @@ class _EntryPointState extends State<EntryPoint> {
                   final offerState =
                       context.findAncestorStateOfType<_EntryPointState>();
                 }),
-                child: const Padding(
+                child: Padding(
                   padding: EdgeInsets.symmetric(
                     horizontal: defaultPadding / 2,
                     vertical: defaultPadding / 4,
@@ -317,7 +334,7 @@ class _EntryPointState extends State<EntryPoint> {
                   child: Icon(
                     Icons.add_circle,
                     size: 28,
-                    color: Colors.black,
+                    color: topBarForegroundColor,
                   ),
                 ),
               )
@@ -332,8 +349,11 @@ class _EntryPointState extends State<EntryPoint> {
                   child: Row(
                     mainAxisSize: MainAxisSize.min,
                     children: [
-                      const Icon(Icons.location_on,
-                          size: 20, color: Colors.black),
+                      Icon(
+                        Icons.location_on,
+                        size: 20,
+                        color: topBarForegroundColor,
+                      ),
                       const SizedBox(width: defaultPadding / 4),
                       if (_isLoadingLocation)
                         const AppSpinner(size: 5)
@@ -346,6 +366,7 @@ class _EntryPointState extends State<EntryPoint> {
                               Theme.of(context).textTheme.bodySmall?.copyWith(
                                     fontSize: 12,
                                     fontWeight: FontWeight.w500,
+                                    color: topBarForegroundColor,
                                   ),
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
@@ -354,7 +375,7 @@ class _EntryPointState extends State<EntryPoint> {
                       Icon(
                         Icons.arrow_drop_down,
                         size: 16,
-                        color: Theme.of(context).textTheme.bodyLarge?.color,
+                        color: topBarForegroundColor,
                       ),
                     ],
                   ),

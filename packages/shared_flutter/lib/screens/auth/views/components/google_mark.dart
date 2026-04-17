@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 
 class GoogleMark extends StatelessWidget {
   const GoogleMark({
@@ -18,12 +19,18 @@ class GoogleMark extends StatelessWidget {
         borderRadius: BorderRadius.circular(8),
       ),
       alignment: Alignment.center,
-      child: Text(
-        'G',
-        style: TextStyle(
-          color: Colors.black.withValues(alpha: 0.88),
-          fontSize: 16,
-          fontWeight: FontWeight.w700,
+      child: SvgPicture.asset(
+        'assets/icons/Google_Favicon_2025.svg',
+        width: 16,
+        height: 16,
+        fit: BoxFit.contain,
+        placeholderBuilder: (_) => Text(
+          'G',
+          style: TextStyle(
+            color: Colors.black.withValues(alpha: 0.88),
+            fontSize: 16,
+            fontWeight: FontWeight.w700,
+          ),
         ),
       ),
     );

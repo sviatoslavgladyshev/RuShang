@@ -32,12 +32,25 @@ class CustomCountryPicker extends StatefulWidget {
   final String? initialCountryCode;
   final ValueChanged<Country>? onCountrySelected;
   final bool enabled;
+  final Color backgroundColor;
+  final Color borderColor;
+  final double borderWidth;
+  final double borderRadius;
+  final EdgeInsetsGeometry padding;
 
   const CustomCountryPicker({
     super.key,
     this.initialCountryCode,
     this.onCountrySelected,
     this.enabled = true,
+    this.backgroundColor = Colors.white,
+    this.borderColor = greyColor,
+    this.borderWidth = 1,
+    this.borderRadius = 12,
+    this.padding = const EdgeInsets.symmetric(
+      horizontal: defaultPadding,
+      vertical: defaultPadding * 0.45,
+    ),
   });
 
   @override
@@ -436,16 +449,15 @@ class _CustomCountryPickerState extends State<CustomCountryPicker> {
     return GestureDetector(
       onTap: _showCountryPicker,
       child: Container(
-        padding: const EdgeInsets.symmetric(
-          horizontal: defaultPadding,
-          vertical: defaultPadding * 0.45,
-        ),
+        padding: widget.padding,
         decoration: BoxDecoration(
-          color: Colors.white,
-          borderRadius: BorderRadius.circular(12),
+          color: widget.backgroundColor,
+          borderRadius: BorderRadius.circular(widget.borderRadius),
           border: Border.all(
-            color: greyColor.withValues(alpha: 0.5),
-            width: 1,
+            color: widget.borderColor.withValues(
+              alpha: widget.borderWidth == 0 ? 0 : 0.5,
+            ),
+            width: widget.borderWidth,
           ),
         ),
         child: Row(
@@ -496,4 +508,3 @@ class _CustomCountryPickerState extends State<CustomCountryPicker> {
     );
   }
 }
-

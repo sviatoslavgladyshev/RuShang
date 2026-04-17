@@ -79,7 +79,16 @@ class _PersonalizedRecommendationsState
     }
 
     if (_recommendations.isEmpty) {
-      return const SizedBox.shrink();
+      return Padding(
+        padding: const EdgeInsets.symmetric(horizontal: defaultPadding),
+        child: AppCard(
+          padding: const EdgeInsets.all(defaultPadding),
+          child: Text(
+            'No recommendations available yet.',
+            style: Theme.of(context).textTheme.bodyMedium,
+          ),
+        ),
+      );
     }
 
     return Column(

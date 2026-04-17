@@ -1,6 +1,6 @@
 {
   "@@locale": "en",
-  "appTitle": "Rushang",
+  "appTitle": "Boostly",
   "@appTitle": {
     "description": "The app title"
   },
@@ -26,7 +26,7 @@
   "beauty": "Beauty",
   "welcomeBack": "Welcome back!",
   "loginDescription": "Log in with your data that you entered during your registration.",
-  "googleAuthDescription": "Use your Google account to continue into RuShang.",
+  "googleAuthDescription": "Use your Google account to continue into Boostly.",
   "chooseAccountTypeDescription": "Choose your account type, then continue with Google.",
   "forgotPassword": "Forgot password?",
   "signInWithGoogle": "Sign in with Google",
@@ -558,7 +558,7 @@
   "currentLocation": "Current Location",
   "searchLocations": "Search locations...",
   "selectLocation": "Select Location",
-  "appName": "Orienta",
+  "appName": "Boostly",
   "@appName": {
     "description": "The app name displayed next to the logo"
   },

@@ -109,7 +109,7 @@ class _HomeScreenState extends State<HomeScreen> {
 
     if (_isLoading) {
       return AppScaffold(
-        useSafeArea: true,
+        useSafeArea: false,
         body: isBusiness ? const BusinessHomeSkeleton() : const HomeSkeleton(),
       );
     }

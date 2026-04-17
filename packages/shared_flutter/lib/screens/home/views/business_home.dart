@@ -66,15 +66,11 @@ class BusinessHomeScreen extends StatelessWidget {
     }).toList();
 
     return AppScaffold(
-      useSafeArea: true,
+      useSafeArea: false,
       body: RefreshIndicator(
         onRefresh: onRefresh,
         child: CustomScrollView(
           slivers: [
-            // Add space between header and stats cards
-            const SliverToBoxAdapter(
-              child: SizedBox(height: defaultPadding),
-            ),
             // Stats section title
             SliverToBoxAdapter(
               child: SectionTitle(title: l10n.statistics),

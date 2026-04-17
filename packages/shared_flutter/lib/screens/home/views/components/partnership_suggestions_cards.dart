@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:shop/components/business/business_card.dart';
+import 'package:shop/components/custom_ui.dart';
 import 'package:shop/constants.dart';
 import 'package:shop/models/product_model.dart';
 import 'package:shop/route/route_constants.dart';
@@ -19,9 +20,15 @@ class PartnershipSuggestionsCards extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     if (businesses.isEmpty) {
-      return const SizedBox.shrink();
+      return const Padding(
+        padding: EdgeInsets.symmetric(horizontal: defaultPadding),
+        child: AppCard(
+          padding: EdgeInsets.all(defaultPadding),
+          child: Text('No partner recommendations yet.'),
+        ),
+      );
     }
-    
+
     return SizedBox(
       height: 200,
       child: ListView.builder(
@@ -30,7 +37,7 @@ class PartnershipSuggestionsCards extends StatelessWidget {
         itemBuilder: (context, index) {
           final isFirst = index == 0;
           final isLast = index == businesses.length - 1;
-          
+
           return Padding(
             padding: EdgeInsets.only(
               left: isFirst ? defaultPadding : defaultPadding / 4,

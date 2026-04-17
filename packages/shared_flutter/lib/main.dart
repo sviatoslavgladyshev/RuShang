@@ -21,7 +21,7 @@ Future<void> bootstrapRuShangApp(RuShangProduct product) async {
 
   SystemChrome.setSystemUIOverlayStyle(const SystemUiOverlayStyle(
     statusBarColor: Colors.transparent,
-    statusBarIconBrightness: Brightness.light,
+    statusBarIconBrightness: Brightness.dark,
     statusBarBrightness: Brightness.light,
     systemNavigationBarColor: Colors.white,
     systemNavigationBarIconBrightness: Brightness.dark,
@@ -41,13 +41,12 @@ Future<void> bootstrapRuShangApp(RuShangProduct product) async {
     debugPrint('Warning: Could not load .env file from known asset paths.');
   }
 
-  final translateApiKey = (dotenvLoaded
+  final translateApiKey =
+      (dotenvLoaded ? (dotenv.env['GOOGLE_TRANSLATE_API_KEY'] ?? '') : '')
+              .isNotEmpty
           ? (dotenv.env['GOOGLE_TRANSLATE_API_KEY'] ?? '')
-          : '')
-      .isNotEmpty
-      ? (dotenv.env['GOOGLE_TRANSLATE_API_KEY'] ?? '')
-      : const String.fromEnvironment('GOOGLE_TRANSLATE_API_KEY',
-          defaultValue: '');
+          : const String.fromEnvironment('GOOGLE_TRANSLATE_API_KEY',
+              defaultValue: '');
   if (translateApiKey.isNotEmpty) {
     TranslationService.setApiKey(translateApiKey);
   }
@@ -97,8 +96,8 @@ class _MyAppState extends State<MyApp> {
   void _updateStatusBar(ThemeMode mode) {
     final isDark = mode == ThemeMode.dark;
     SystemChrome.setSystemUIOverlayStyle(SystemUiOverlayStyle(
-      statusBarColor: isDark ? Colors.white : Colors.transparent,
-      statusBarIconBrightness: isDark ? Brightness.dark : Brightness.light,
+      statusBarColor: Colors.transparent,
+      statusBarIconBrightness: isDark ? Brightness.light : Brightness.dark,
       statusBarBrightness: isDark ? Brightness.dark : Brightness.light,
       systemNavigationBarColor: isDark ? backgroundDarkColor : Colors.white,
       systemNavigationBarIconBrightness:
@@ -170,8 +169,8 @@ class _MyAppState extends State<MyApp> {
     final isDark = _themeMode == ThemeMode.dark;
     return AnnotatedRegion<SystemUiOverlayStyle>(
       value: SystemUiOverlayStyle(
-        statusBarColor: isDark ? Colors.white : Colors.transparent,
-        statusBarIconBrightness: isDark ? Brightness.dark : Brightness.light,
+        statusBarColor: Colors.transparent,
+        statusBarIconBrightness: isDark ? Brightness.light : Brightness.dark,
         statusBarBrightness: isDark ? Brightness.dark : Brightness.light,
         systemNavigationBarColor: isDark ? backgroundDarkColor : Colors.white,
         systemNavigationBarIconBrightness:

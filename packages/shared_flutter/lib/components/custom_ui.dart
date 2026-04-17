@@ -40,7 +40,10 @@ class AppScaffold extends StatelessWidget {
 
     Widget content = body;
     if (useSafeArea) {
-      content = SafeArea(child: content);
+      content = SafeArea(
+        top: appBar == null,
+        child: content,
+      );
     }
 
     return Material(
@@ -60,8 +63,7 @@ class AppScaffold extends StatelessWidget {
                 child: content,
               ),
             ),
-            if (bottomNavigationBar != null)
-              bottomNavigationBar!,
+            if (bottomNavigationBar != null) bottomNavigationBar!,
           ],
         ),
       ),
@@ -109,7 +111,8 @@ class AppTopBar extends StatelessWidget implements PreferredSizeWidget {
         color: backgroundColor ?? Theme.of(context).scaffoldBackgroundColor,
         border: Border(
           bottom: BorderSide(
-            color: Theme.of(context).colorScheme.onSurface.withValues(alpha: 0.08),
+            color:
+                Theme.of(context).colorScheme.onSurface.withValues(alpha: 0.08),
             width: 0.5,
           ),
         ),
@@ -151,7 +154,8 @@ class _AppBackButton extends StatelessWidget {
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(10),
           border: Border.all(
-            color: Theme.of(context).colorScheme.onSurface.withValues(alpha: 0.15),
+            color:
+                Theme.of(context).colorScheme.onSurface.withValues(alpha: 0.15),
           ),
         ),
         child: Icon(
@@ -188,7 +192,8 @@ class AppTextButton extends StatelessWidget {
     return GestureDetector(
       onTap: onPressed,
       child: Padding(
-        padding: padding ?? const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+        padding:
+            padding ?? const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
         child: DefaultTextStyle(
           style: TextStyle(
             color: onPressed == null ? color.withValues(alpha: 0.4) : color,
@@ -280,16 +285,21 @@ class AppCard extends StatelessWidget {
       decoration: BoxDecoration(
         color: cardColor,
         borderRadius: BorderRadius.circular(borderRadius),
-        border: border ?? Border.all(
-          color: Theme.of(context).colorScheme.onSurface.withValues(alpha: 0.06),
-        ),
-        boxShadow: boxShadow ?? [
-          BoxShadow(
-            color: Colors.black.withValues(alpha: 0.04),
-            blurRadius: 8,
-            offset: const Offset(0, 2),
-          ),
-        ],
+        border: border ??
+            Border.all(
+              color: Theme.of(context)
+                  .colorScheme
+                  .onSurface
+                  .withValues(alpha: 0.06),
+            ),
+        boxShadow: boxShadow ??
+            [
+              BoxShadow(
+                color: Colors.black.withValues(alpha: 0.04),
+                blurRadius: 8,
+                offset: const Offset(0, 2),
+              ),
+            ],
       ),
       child: child,
     );
@@ -581,8 +591,16 @@ class _AppExpansionTileState extends State<AppExpansionTile>
                     Icons.expand_more,
                     size: 20,
                     color: _expanded
-                        ? (widget.iconColor ?? Theme.of(context).colorScheme.onSurface.withValues(alpha: 0.5))
-                        : (widget.collapsedIconColor ?? Theme.of(context).colorScheme.onSurface.withValues(alpha: 0.5)),
+                        ? (widget.iconColor ??
+                            Theme.of(context)
+                                .colorScheme
+                                .onSurface
+                                .withValues(alpha: 0.5))
+                        : (widget.collapsedIconColor ??
+                            Theme.of(context)
+                                .colorScheme
+                                .onSurface
+                                .withValues(alpha: 0.5)),
                   ),
                 ),
               ],
@@ -647,8 +665,7 @@ class AppPopupMenu<T> extends StatelessWidget {
 
   void _showMenu(BuildContext context) {
     final RenderBox button = context.findRenderObject() as RenderBox;
-    final overlay =
-        Overlay.of(context).context.findRenderObject() as RenderBox;
+    final overlay = Overlay.of(context).context.findRenderObject() as RenderBox;
     final position = RelativeRect.fromRect(
       Rect.fromPoints(
         button.localToGlobal(Offset.zero, ancestor: overlay),
@@ -701,7 +718,8 @@ class _AppPopupMenuContent<T> extends StatelessWidget {
         color: Theme.of(context).scaffoldBackgroundColor,
         borderRadius: BorderRadius.circular(12),
         border: Border.all(
-          color: Theme.of(context).colorScheme.onSurface.withValues(alpha: 0.08),
+          color:
+              Theme.of(context).colorScheme.onSurface.withValues(alpha: 0.08),
         ),
         boxShadow: [
           BoxShadow(
@@ -721,8 +739,8 @@ class _AppPopupMenuContent<T> extends StatelessWidget {
               onTap: () => onSelected(item.value),
               behavior: HitTestBehavior.opaque,
               child: Padding(
-                padding: const EdgeInsets.symmetric(
-                    horizontal: 16, vertical: 10),
+                padding:
+                    const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
                 child: Row(
                   children: [
                     if (item.icon != null) ...[
@@ -784,10 +802,8 @@ Future<T?> showAppBottomSheet<T>(
             width: 36,
             height: 4,
             decoration: BoxDecoration(
-              color: Theme.of(ctx)
-                  .colorScheme
-                  .onSurface
-                  .withValues(alpha: 0.15),
+              color:
+                  Theme.of(ctx).colorScheme.onSurface.withValues(alpha: 0.15),
               borderRadius: BorderRadius.circular(2),
             ),
           ),
@@ -1104,8 +1120,7 @@ class _AppTextFormFieldState extends State<AppTextFormField> {
           decoration: BoxDecoration(
             color: theme.colorScheme.surface,
             borderRadius: BorderRadius.circular(10),
-            border: Border.all(
-                color: borderColor, width: _hasFocus ? 1.5 : 1),
+            border: Border.all(color: borderColor, width: _hasFocus ? 1.5 : 1),
             boxShadow: _AppInputTokens.boxShadow(theme, _hasFocus),
           ),
           child: TextFormField(
@@ -1208,8 +1223,7 @@ class _AppSpinnerState extends State<AppSpinner>
               child: Container(
                 width: widget.size,
                 height: widget.size,
-                decoration:
-                    BoxDecoration(shape: BoxShape.circle, color: c),
+                decoration: BoxDecoration(shape: BoxShape.circle, color: c),
               ),
             ),
           );
@@ -1249,8 +1263,7 @@ class AppCheckbox extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final active =
-        activeColor ?? Theme.of(context).colorScheme.onSurface;
+    final active = activeColor ?? Theme.of(context).colorScheme.onSurface;
     final border = borderColor ??
         Theme.of(context).colorScheme.onSurface.withValues(alpha: 0.4);
     return GestureDetector(
@@ -1305,8 +1318,7 @@ class AppSwitch extends StatelessWidget {
         child: AnimatedAlign(
           duration: const Duration(milliseconds: 180),
           curve: Curves.easeInOut,
-          alignment:
-              value ? Alignment.centerRight : Alignment.centerLeft,
+          alignment: value ? Alignment.centerRight : Alignment.centerLeft,
           child: Container(
             width: 20,
             height: 20,
@@ -1369,8 +1381,7 @@ class AppDialog extends StatelessWidget {
                 ),
                 textAlign: TextAlign.center,
               ),
-            if (title != null &&
-                (content != null || contentWidget != null))
+            if (title != null && (content != null || contentWidget != null))
               const SizedBox(height: 12),
             if (contentWidget != null) contentWidget!,
             if (content != null && contentWidget == null)
@@ -1392,20 +1403,17 @@ class AppDialog extends StatelessWidget {
                 children: actions.map((a) {
                   return Expanded(
                     child: Padding(
-                      padding: EdgeInsets.only(
-                          left: actions.indexOf(a) > 0 ? 8 : 0),
+                      padding:
+                          EdgeInsets.only(left: actions.indexOf(a) > 0 ? 8 : 0),
                       child: GestureDetector(
                         onTap: a.onPressed,
                         child: Container(
-                          padding:
-                              const EdgeInsets.symmetric(vertical: 11),
+                          padding: const EdgeInsets.symmetric(vertical: 11),
                           decoration: BoxDecoration(
                             color: a.isDestructive
                                 ? errorColor
                                 : (a.isPrimary
-                                    ? Theme.of(context)
-                                        .colorScheme
-                                        .onSurface
+                                    ? Theme.of(context).colorScheme.onSurface
                                     : Colors.transparent),
                             borderRadius: BorderRadius.circular(10),
                             border: (!a.isPrimary && !a.isDestructive)
@@ -1425,9 +1433,7 @@ class AppDialog extends StatelessWidget {
                               fontWeight: FontWeight.w600,
                               color: (a.isPrimary || a.isDestructive)
                                   ? Colors.white
-                                  : Theme.of(context)
-                                      .colorScheme
-                                      .onSurface,
+                                  : Theme.of(context).colorScheme.onSurface,
                             ),
                           ),
                         ),

@@ -36,12 +36,10 @@ class IndividualHomeScreen extends StatefulWidget {
 }
 
 class _IndividualHomeScreenState extends State<IndividualHomeScreen> {
-  bool get _showRecommendations => widget.recommendedBusinesses.isNotEmpty;
-
   @override
   Widget build(BuildContext context) {
     return AppScaffold(
-      useSafeArea: true,
+      useSafeArea: false,
       body: RefreshIndicator(
         onRefresh: widget.onRefresh,
         child: CustomScrollView(
@@ -55,13 +53,12 @@ class _IndividualHomeScreenState extends State<IndividualHomeScreen> {
               ),
 
             // Personalized recommendations for individual users (only when targetAudience == 'b2b')
-            if (_showRecommendations)
-              const SliverToBoxAdapter(
-                child: Padding(
-                  padding: EdgeInsets.only(top: defaultPadding),
-                  child: PersonalizedRecommendations(),
-                ),
+            const SliverToBoxAdapter(
+              child: Padding(
+                padding: EdgeInsets.only(top: defaultPadding / 2),
+                child: PersonalizedRecommendations(),
               ),
+            ),
 
             // Trending section for all users
             const SliverToBoxAdapter(
