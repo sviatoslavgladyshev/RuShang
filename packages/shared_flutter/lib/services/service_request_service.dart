@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:convert';
 
 import 'package:intl/intl.dart';
 import 'package:expandly/services/backend_api_service.dart';
@@ -69,6 +70,165 @@ extension ServiceRequestStatusExtension on ServiceRequestStatus {
   }
 }
 
+class BookingPricingModel {
+  const BookingPricingModel({
+    required this.currency,
+    required this.partySize,
+    required this.pricingModel,
+    required this.baseUnitPrice,
+    required this.originalSubtotal,
+    required this.discountAmount,
+    required this.finalTotal,
+    required this.priceSource,
+  });
+
+  final String currency;
+  final int partySize;
+  final String pricingModel;
+  final double baseUnitPrice;
+  final double originalSubtotal;
+  final double discountAmount;
+  final double finalTotal;
+  final String priceSource;
+
+  factory BookingPricingModel.fromMap(Map<String, dynamic> map) {
+    return BookingPricingModel(
+      currency: map['currency'] as String? ?? 'CNY',
+      partySize: (map['partySize'] as num?)?.toInt() ?? 1,
+      pricingModel: map['pricingModel'] as String? ?? 'per_booking',
+      baseUnitPrice: (map['unitPrice'] as num?)?.toDouble() ??
+          (map['baseUnitPrice'] as num?)?.toDouble() ??
+          0,
+      originalSubtotal: (map['originalSubtotal'] as num?)?.toDouble() ??
+          (map['subtotal'] as num?)?.toDouble() ??
+          (map['estimatedPrice'] as num?)?.toDouble() ??
+          0,
+      discountAmount: (map['discountAmount'] as num?)?.toDouble() ?? 0,
+      finalTotal: (map['finalTotal'] as num?)?.toDouble() ??
+          (map['finalPrice'] as num?)?.toDouble() ??
+          0,
+      priceSource: map['priceSource'] as String? ?? 'default',
+    );
+  }
+
+  Map<String, dynamic> toMap() {
+    return {
+      'currency': currency,
+      'partySize': partySize,
+      'pricingModel': pricingModel,
+      'baseUnitPrice': baseUnitPrice,
+      'originalSubtotal': originalSubtotal,
+      'discountAmount': discountAmount,
+      'finalTotal': finalTotal,
+      'priceSource': priceSource,
+    };
+  }
+}
+
+class BookingQuoteModel {
+  const BookingQuoteModel({
+    required this.pricing,
+    this.coupon,
+  });
+
+  final BookingPricingModel pricing;
+  final Map<String, dynamic>? coupon;
+
+  factory BookingQuoteModel.fromMap(Map<String, dynamic> map) {
+    final pricingMap = map['pricing'] is Map
+        ? Map<String, dynamic>.from(map['pricing'] as Map)
+        : <String, dynamic>{};
+    return BookingQuoteModel(
+      pricing: BookingPricingModel.fromMap(pricingMap),
+      coupon: map['coupon'] is Map<String, dynamic>
+          ? Map<String, dynamic>.from(map['coupon'] as Map<String, dynamic>)
+          : (map['coupon'] is Map
+              ? Map<String, dynamic>.from(map['coupon'] as Map)
+              : null),
+    );
+  }
+}
+
+class BookingCheckInModel {
+  const BookingCheckInModel({
+    required this.status,
+    this.token,
+    this.issuedAt,
+    this.checkedInAt,
+    this.checkedInBy,
+    this.invalidatedAt,
+    this.invalidatedReason,
+  });
+
+  final String status;
+  final String? token;
+  final DateTime? issuedAt;
+  final DateTime? checkedInAt;
+  final String? checkedInBy;
+  final DateTime? invalidatedAt;
+  final String? invalidatedReason;
+
+  bool get isPending => status == 'pending';
+  bool get isCheckedIn => status == 'checked_in';
+  bool get isInvalidated => status == 'invalidated';
+
+  factory BookingCheckInModel.fromMap(Map<String, dynamic>? map) {
+    final source = map ?? const <String, dynamic>{};
+    return BookingCheckInModel(
+      status: source['status'] as String? ?? 'pending',
+      token: source['token'] as String?,
+      issuedAt: DateTime.tryParse(source['issuedAt']?.toString() ?? ''),
+      checkedInAt: DateTime.tryParse(source['checkedInAt']?.toString() ?? ''),
+      checkedInBy: source['checkedInBy'] as String?,
+      invalidatedAt:
+          DateTime.tryParse(source['invalidatedAt']?.toString() ?? ''),
+      invalidatedReason: source['invalidatedReason'] as String?,
+    );
+  }
+
+  Map<String, dynamic> toMap() {
+    return {
+      'status': status,
+      'token': token,
+      'issuedAt': issuedAt?.toIso8601String(),
+      'checkedInAt': checkedInAt?.toIso8601String(),
+      'checkedInBy': checkedInBy,
+      'invalidatedAt': invalidatedAt?.toIso8601String(),
+      'invalidatedReason': invalidatedReason,
+    }..removeWhere((key, value) => value == null);
+  }
+}
+
+class BookingCheckInResolutionModel {
+  const BookingCheckInResolutionModel({
+    required this.booking,
+    required this.eligible,
+    required this.code,
+    required this.message,
+  });
+
+  final ServiceRequestModel booking;
+  final bool eligible;
+  final String code;
+  final String message;
+
+  factory BookingCheckInResolutionModel.fromMap(Map<String, dynamic> map) {
+    final bookingMap = Map<String, dynamic>.from(map['booking'] as Map);
+    final eligibility = map['eligibility'] is Map
+        ? Map<String, dynamic>.from(map['eligibility'] as Map)
+        : const <String, dynamic>{};
+    return BookingCheckInResolutionModel(
+      booking: ServiceRequestModel.fromMap(
+        bookingMap,
+        bookingMap['id']?.toString() ?? '',
+      ),
+      eligible: eligibility['eligible'] as bool? ?? false,
+      code: eligibility['code'] as String? ?? 'booking-check-in-unavailable',
+      message: eligibility['message'] as String? ?? 'Booking is not eligible.',
+    );
+  }
+}
+
 class ServiceRequestModel {
   final String id;
   final String businessId;
@@ -98,8 +258,14 @@ class ServiceRequestModel {
   final DateTime? acceptedAt;
   final DateTime? completedAt;
   final int partySize;
+  final BookingPricingModel pricing;
+  final double originalSubtotal;
+  final double discountAmount;
+  final double totalPrice;
   final String? couponId;
   final String? couponCode;
+  final String? couponTitle;
+  final BookingCheckInModel checkIn;
 
   ServiceRequestModel({
     required this.id,
@@ -130,8 +296,14 @@ class ServiceRequestModel {
     this.acceptedAt,
     this.completedAt,
     this.partySize = 1,
+    required this.pricing,
+    required this.originalSubtotal,
+    required this.discountAmount,
+    required this.totalPrice,
     this.couponId,
     this.couponCode,
+    this.couponTitle,
+    required this.checkIn,
   });
 
   static DateTime? _parseDate(dynamic value) {
@@ -145,6 +317,38 @@ class ServiceRequestModel {
         ? Map<String, dynamic>.from(
             map['discountSnapshot'] as Map<String, dynamic>)
         : null;
+    final appliedCoupon = map['appliedCoupon'] is Map<String, dynamic>
+        ? Map<String, dynamic>.from(
+            map['appliedCoupon'] as Map<String, dynamic>)
+        : discountSnapshot;
+    final pricingMap = map['pricing'] is Map<String, dynamic>
+        ? Map<String, dynamic>.from(map['pricing'] as Map<String, dynamic>)
+        : (map['pricing'] is Map
+            ? Map<String, dynamic>.from(map['pricing'] as Map)
+            : <String, dynamic>{
+                'currency': discountSnapshot?['currency'] as String? ??
+                    map['currency'] as String? ??
+                    'CNY',
+                'partySize': (map['partySize'] as num?)?.toInt() ?? 1,
+                'pricingModel': map['pricingModel'] as String? ?? 'per_booking',
+                'originalSubtotal':
+                    (map['originalSubtotal'] as num?)?.toDouble() ??
+                        (map['estimatedPrice'] as num?)?.toDouble() ??
+                        0,
+                'discountAmount':
+                    (map['discountAmount'] as num?)?.toDouble() ?? 0,
+                'finalTotal': (map['finalTotal'] as num?)?.toDouble() ??
+                    (map['finalPrice'] as num?)?.toDouble() ??
+                    0,
+              });
+    final pricing = BookingPricingModel.fromMap(pricingMap);
+    final checkIn = BookingCheckInModel.fromMap(
+      map['checkIn'] is Map<String, dynamic>
+          ? Map<String, dynamic>.from(map['checkIn'] as Map<String, dynamic>)
+          : (map['checkIn'] is Map
+              ? Map<String, dynamic>.from(map['checkIn'] as Map)
+              : null),
+    );
 
     return ServiceRequestModel(
       id: id,
@@ -187,10 +391,55 @@ class ServiceRequestModel {
           _parseDate(map['confirmedAt']) ?? _parseDate(map['acceptedAt']),
       completedAt: _parseDate(map['completedAt']),
       partySize: (map['partySize'] as num?)?.toInt() ?? 1,
+      pricing: pricing,
+      originalSubtotal: pricing.originalSubtotal,
+      discountAmount: pricing.discountAmount,
+      totalPrice: pricing.finalTotal,
       couponId: map['couponId'] as String?,
       couponCode:
           map['couponCode'] as String? ?? discountSnapshot?['code'] as String?,
+      couponTitle: appliedCoupon?['title'] as String?,
+      checkIn: checkIn,
     );
+  }
+}
+
+class BookingCheckInPayload {
+  const BookingCheckInPayload({
+    required this.type,
+    required this.bookingId,
+    required this.token,
+  });
+
+  final String type;
+  final String bookingId;
+  final String token;
+
+  factory BookingCheckInPayload.fromJsonString(String raw) {
+    final decoded = jsonDecode(raw);
+    if (decoded is! Map) {
+      throw const FormatException('Unsupported QR payload');
+    }
+    final map = Map<String, dynamic>.from(decoded);
+    final type = map['type']?.toString() ?? '';
+    final bookingId = map['bookingId']?.toString() ?? '';
+    final token = map['token']?.toString() ?? '';
+    if (type != 'booking_checkin' || bookingId.isEmpty || token.isEmpty) {
+      throw const FormatException('Unsupported QR payload');
+    }
+    return BookingCheckInPayload(
+      type: type,
+      bookingId: bookingId,
+      token: token,
+    );
+  }
+
+  String toJsonString() {
+    return jsonEncode({
+      'type': type,
+      'bookingId': bookingId,
+      'token': token,
+    });
   }
 }
 
@@ -198,7 +447,7 @@ class ServiceRequestService {
   static Future<ServiceRequestModel?> create({
     required String businessId,
     String? serviceId,
-    required String serviceName,
+    String? serviceName,
     String? description,
     String? preferredDate,
     String? preferredTime,
@@ -212,7 +461,7 @@ class ServiceRequestService {
       body: {
         'businessId': businessId,
         'serviceId': serviceId,
-        'serviceName': serviceName,
+        if (serviceName != null) 'serviceName': serviceName,
         'bookingDate': preferredDate,
         'bookingTime': preferredTime,
         'notes': description,
@@ -229,6 +478,28 @@ class ServiceRequestService {
     return ServiceRequestModel.fromMap(
       Map<String, dynamic>.from(data),
       data['id']?.toString() ?? '',
+    );
+  }
+
+  static Future<BookingQuoteModel> quote({
+    required String businessId,
+    String? serviceId,
+    int partySize = 1,
+    String? couponId,
+    String? couponCode,
+  }) async {
+    final response = await BackendApiService.postClient(
+      '/client/bookings/quote',
+      body: {
+        'businessId': businessId,
+        'serviceId': serviceId,
+        'partySize': partySize,
+        'couponId': couponId,
+        'couponCode': couponCode,
+      }..removeWhere((key, value) => value == null),
+    );
+    return BookingQuoteModel.fromMap(
+      Map<String, dynamic>.from(response['data'] as Map),
     );
   }
 
@@ -305,6 +576,20 @@ class ServiceRequestService {
         acceptedAt: null,
         completedAt: null,
         partySize: 2,
+        pricing: const BookingPricingModel(
+          currency: 'CNY',
+          partySize: 2,
+          pricingModel: 'per_person',
+          baseUnitPrice: 100,
+          originalSubtotal: 200,
+          discountAmount: 0,
+          finalTotal: 200,
+          priceSource: 'sample',
+        ),
+        originalSubtotal: 200,
+        discountAmount: 0,
+        totalPrice: 200,
+        checkIn: const BookingCheckInModel(status: 'pending', token: 'sample'),
       ),
       ServiceRequestModel(
         id: 'sample_req_2',
@@ -337,6 +622,23 @@ class ServiceRequestService {
         acceptedAt: now.subtract(const Duration(days: 1)),
         completedAt: null,
         partySize: 4,
+        pricing: const BookingPricingModel(
+          currency: 'CNY',
+          partySize: 4,
+          pricingModel: 'per_person',
+          baseUnitPrice: 120,
+          originalSubtotal: 480,
+          discountAmount: 80,
+          finalTotal: 400,
+          priceSource: 'sample',
+        ),
+        originalSubtotal: 480,
+        discountAmount: 80,
+        totalPrice: 400,
+        couponCode: 'WELCOME',
+        couponTitle: 'Welcome Discount',
+        checkIn:
+            const BookingCheckInModel(status: 'checked_in', token: 'sample'),
       ),
     ];
 
@@ -387,6 +689,36 @@ class ServiceRequestService {
       },
     );
     return true;
+  }
+
+  static Future<BookingCheckInResolutionModel> resolveCheckIn({
+    required String bookingId,
+    required String token,
+  }) async {
+    final response = await BackendApiService.postBusiness(
+      '/business/bookings/check-in/resolve',
+      body: {
+        'bookingId': bookingId,
+        'token': token,
+      },
+    );
+    return BookingCheckInResolutionModel.fromMap(
+      Map<String, dynamic>.from(response['data'] as Map),
+    );
+  }
+
+  static Future<ServiceRequestModel> confirmCheckIn({
+    required String bookingId,
+    required String token,
+  }) async {
+    final response = await BackendApiService.postBusiness(
+      '/business/bookings/$bookingId/check-in',
+      body: {'token': token},
+    );
+    return ServiceRequestModel.fromMap(
+      Map<String, dynamic>.from(response['data'] as Map),
+      (response['data'] as Map)['id']?.toString() ?? bookingId,
+    );
   }
 
   static Future<bool> startProgress(String requestId, {String? note}) {

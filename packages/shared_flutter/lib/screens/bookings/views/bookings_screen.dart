@@ -7,6 +7,7 @@ import 'package:intl/intl.dart';
 import 'package:expandly/utils/account_type_manager.dart';
 import 'package:expandly/core/text_styles.dart';
 import 'booking_details_screen.dart';
+import 'booking_check_in_scanner_screen.dart';
 import 'package:expandly/components/metric_calendar.dart';
 import 'package:expandly/components/custom_ui.dart';
 
@@ -169,6 +170,11 @@ class _BookingsScreenState extends State<BookingsScreen> {
       case ServiceRequestStatus.cancelled:
         return Colors.grey;
     }
+  }
+
+  String _formatMoney(double value, String currency) {
+    final hasDecimals = value.truncateToDouble() != value;
+    return '${value.toStringAsFixed(hasDecimals ? 2 : 0)} $currency';
   }
 
   String _getLocaleString(BuildContext context) {
@@ -336,6 +342,31 @@ class _BookingsScreenState extends State<BookingsScreen> {
                   title: l10n.bookings,
                 ),
                 const SizedBox(height: defaultPadding / 2),
+                if (AccountTypeManager.isBusiness())
+                  Padding(
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: defaultPadding,
+                    ),
+                    child: Align(
+                      alignment: Alignment.centerRight,
+                      child: AppTextButton(
+                        onPressed: () async {
+                          final updated = await Navigator.push(
+                            context,
+                            createCustomPageRoute(
+                              child: const BookingCheckInScannerScreen(),
+                            ),
+                          );
+                          if (updated == true) {
+                            _loadRequests();
+                          }
+                        },
+                        child: const Text('Scan QR'),
+                      ),
+                    ),
+                  ),
+                if (AccountTypeManager.isBusiness())
+                  const SizedBox(height: defaultPadding / 2),
                 Padding(
                   padding:
                       const EdgeInsets.symmetric(horizontal: defaultPadding),
@@ -758,6 +789,73 @@ class _BookingsScreenState extends State<BookingsScreen> {
                               Text(
                                 request.serviceName,
                                 style: Theme.of(context).textTheme.bodyLarge,
+                              ),
+                              const SizedBox(height: 4),
+                              Row(
+                                children: [
+                                  Text(
+                                    _formatMoney(
+                                      request.totalPrice,
+                                      request.currency,
+                                    ),
+                                    style: Theme.of(context)
+                                        .textTheme
+                                        .bodyMedium
+                                        ?.copyWith(
+                                          fontWeight: FontWeight.w700,
+                                        ),
+                                  ),
+                                  if (request.discountAmount > 0) ...[
+                                    const SizedBox(width: 8),
+                                    Container(
+                                      padding: const EdgeInsets.symmetric(
+                                        horizontal: 8,
+                                        vertical: 4,
+                                      ),
+                                      decoration: BoxDecoration(
+                                        color: Colors.black
+                                            .withValues(alpha: 0.06),
+                                        borderRadius:
+                                            BorderRadius.circular(999),
+                                      ),
+                                      child: Text(
+                                        request.couponCode?.isNotEmpty == true
+                                            ? request.couponCode!
+                                            : 'Discount applied',
+                                        style: Theme.of(context)
+                                            .textTheme
+                                            .bodySmall
+                                            ?.copyWith(
+                                              fontWeight: FontWeight.w600,
+                                            ),
+                                      ),
+                                    ),
+                                  ],
+                                  if (request.checkIn.isCheckedIn) ...[
+                                    const SizedBox(width: 8),
+                                    Container(
+                                      padding: const EdgeInsets.symmetric(
+                                        horizontal: 8,
+                                        vertical: 4,
+                                      ),
+                                      decoration: BoxDecoration(
+                                        color: Colors.black
+                                            .withValues(alpha: 0.06),
+                                        borderRadius:
+                                            BorderRadius.circular(999),
+                                      ),
+                                      child: Text(
+                                        'Checked in',
+                                        style: Theme.of(context)
+                                            .textTheme
+                                            .bodySmall
+                                            ?.copyWith(
+                                              fontWeight: FontWeight.w600,
+                                            ),
+                                      ),
+                                    ),
+                                  ],
+                                ],
                               ),
                               if (request.description != null &&
                                   request.description!.isNotEmpty) ...[

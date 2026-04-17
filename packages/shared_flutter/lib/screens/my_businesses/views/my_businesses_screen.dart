@@ -8,6 +8,7 @@ import 'package:expandly/models/product_model.dart';
 import 'package:expandly/route/route_constants.dart';
 import 'package:expandly/services/availability_service.dart';
 import 'package:expandly/services/business_service.dart';
+import 'package:expandly/services/business_service_catalog_service.dart';
 
 class MyBusinessesScreen extends StatefulWidget {
   const MyBusinessesScreen({super.key});
@@ -50,9 +51,14 @@ class _MyBusinessesScreenState extends State<MyBusinessesScreen> {
     }
 
     List<AvailabilityScheduleModel> schedules;
+    List<BusinessServiceCatalogModel> services;
     try {
-      schedules =
-          await AvailabilityService.getOwnedBusinessSchedule(businessId);
+      final results = await Future.wait([
+        AvailabilityService.getOwnedBusinessSchedule(businessId),
+        BusinessServiceCatalogService.getOwnedBusinessServices(businessId),
+      ]);
+      schedules = results[0] as List<AvailabilityScheduleModel>;
+      services = results[1] as List<BusinessServiceCatalogModel>;
     } catch (error) {
       if (!mounted) return;
       AppToast.show(context, message: error.toString());
@@ -113,6 +119,177 @@ class _MyBusinessesScreenState extends State<MyBusinessesScreen> {
           ),
         ),
     ];
+
+    Future<void> openServiceEditor(
+      StateSetter setModalState, {
+      BusinessServiceCatalogModel? service,
+    }) async {
+      final nameController = TextEditingController(text: service?.name ?? '');
+      final descriptionController =
+          TextEditingController(text: service?.description ?? '');
+      final priceController = TextEditingController(
+        text: service == null ? '' : service.price.toStringAsFixed(0),
+      );
+      String pricingModel = service?.pricingModel ?? 'per_booking';
+      bool isActive = service?.isActive ?? true;
+
+      final saved = await showAppBottomSheet<bool>(
+        context,
+        child: StatefulBuilder(
+          builder: (context, setServiceState) {
+            return SingleChildScrollView(
+              padding: EdgeInsets.only(
+                left: defaultPadding,
+                right: defaultPadding,
+                top: defaultPadding,
+                bottom:
+                    MediaQuery.of(context).viewInsets.bottom + defaultPadding,
+              ),
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    service == null ? 'Add service' : 'Edit service',
+                    style: Theme.of(context).textTheme.titleLarge,
+                  ),
+                  const SizedBox(height: defaultPadding),
+                  AppTextFormField(
+                    controller: nameController,
+                    hintText: 'Service name',
+                  ),
+                  const SizedBox(height: 12),
+                  AppTextFormField(
+                    controller: descriptionController,
+                    hintText: 'Description',
+                    maxLines: 3,
+                  ),
+                  const SizedBox(height: 12),
+                  AppTextFormField(
+                    controller: priceController,
+                    hintText: 'Price',
+                    keyboardType: const TextInputType.numberWithOptions(
+                      decimal: true,
+                    ),
+                  ),
+                  const SizedBox(height: 12),
+                  Text(
+                    'Pricing model',
+                    style: Theme.of(context).textTheme.bodySmall,
+                  ),
+                  const SizedBox(height: 6),
+                  AppPopupMenu<String>(
+                    items: const [
+                      AppPopupMenuItem(
+                        value: 'per_booking',
+                        child: Text('Per booking'),
+                      ),
+                      AppPopupMenuItem(
+                        value: 'per_person',
+                        child: Text('Per guest'),
+                      ),
+                    ],
+                    onSelected: (value) =>
+                        setServiceState(() => pricingModel = value),
+                    icon: AppCard(
+                      padding: const EdgeInsets.all(defaultPadding),
+                      child: Row(
+                        children: [
+                          Expanded(
+                            child: Text(
+                              pricingModel == 'per_person'
+                                  ? 'Per guest'
+                                  : 'Per booking',
+                            ),
+                          ),
+                          const Text('v'),
+                        ],
+                      ),
+                    ),
+                  ),
+                  const SizedBox(height: 12),
+                  Row(
+                    children: [
+                      const Expanded(child: Text('Active')),
+                      AppSwitch(
+                        value: isActive,
+                        onChanged: (value) =>
+                            setServiceState(() => isActive = value),
+                      ),
+                    ],
+                  ),
+                  const SizedBox(height: defaultPadding),
+                  SizedBox(
+                    width: double.infinity,
+                    child: ShadcnPrimaryButton(
+                      onPressed: () async {
+                        try {
+                          final price =
+                              double.tryParse(priceController.text.trim());
+                          if (price == null) {
+                            throw Exception('Enter a valid service price.');
+                          }
+                          if (service == null) {
+                            final created = await BusinessServiceCatalogService
+                                .createOwnedBusinessService(
+                              businessId: businessId,
+                              name: nameController.text.trim(),
+                              description:
+                                  _nullIfEmpty(descriptionController.text),
+                              price: price,
+                              pricingModel: pricingModel,
+                              isActive: isActive,
+                            );
+                            setModalState(() => services = [
+                                  ...services,
+                                  created,
+                                ]);
+                          } else {
+                            final updated = await BusinessServiceCatalogService
+                                .updateOwnedBusinessService(
+                              service.id,
+                              {
+                                'name': nameController.text.trim(),
+                                'description':
+                                    _nullIfEmpty(descriptionController.text),
+                                'price': price,
+                                'pricingModel': pricingModel,
+                                'isActive': isActive,
+                              }..removeWhere((key, value) => value == null),
+                            );
+                            setModalState(() {
+                              services = services
+                                  .map((item) =>
+                                      item.id == updated.id ? updated : item)
+                                  .toList();
+                            });
+                          }
+                          if (context.mounted) {
+                            Navigator.pop(context, true);
+                          }
+                        } catch (error) {
+                          AppToast.show(context, message: error.toString());
+                        }
+                      },
+                      child: Text(
+                          service == null ? 'Create service' : 'Save service'),
+                    ),
+                  ),
+                ],
+              ),
+            );
+          },
+        ),
+      );
+
+      nameController.dispose();
+      descriptionController.dispose();
+      priceController.dispose();
+
+      if (saved == true && mounted) {
+        setModalState(() {});
+      }
+    }
 
     final saved = await showModalBottomSheet<bool>(
       context: context,
@@ -400,6 +577,140 @@ class _MyBusinessesScreenState extends State<MyBusinessesScreen> {
                                         },
                                       ),
                                     ],
+                                  ),
+                                ],
+                              ),
+                            ),
+                            const SizedBox(height: defaultPadding),
+                            _EditorSection(
+                              title: 'Bookable services',
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  Text(
+                                    'These services are the authoritative booking and coupon pricing source.',
+                                    style:
+                                        Theme.of(context).textTheme.bodySmall,
+                                  ),
+                                  const SizedBox(height: 12),
+                                  if (services.isEmpty)
+                                    AppCard(
+                                      padding: const EdgeInsets.all(
+                                        defaultPadding,
+                                      ),
+                                      child: const Text(
+                                        'No bookable services yet. Add at least one so clients can book with real pricing.',
+                                      ),
+                                    )
+                                  else
+                                    Column(
+                                      children: services.map((service) {
+                                        final priceLabel = service
+                                                    .pricingModel ==
+                                                'per_person'
+                                            ? '${service.price.toStringAsFixed(service.price.truncateToDouble() == service.price ? 0 : 2)} ${service.currency} / guest'
+                                            : '${service.price.toStringAsFixed(service.price.truncateToDouble() == service.price ? 0 : 2)} ${service.currency}';
+                                        return Padding(
+                                          padding: const EdgeInsets.only(
+                                            bottom: 12,
+                                          ),
+                                          child: AppCard(
+                                            padding: const EdgeInsets.all(
+                                              defaultPadding,
+                                            ),
+                                            child: Row(
+                                              children: [
+                                                Expanded(
+                                                  child: Column(
+                                                    crossAxisAlignment:
+                                                        CrossAxisAlignment
+                                                            .start,
+                                                    children: [
+                                                      Text(
+                                                        service.name,
+                                                        style: Theme.of(context)
+                                                            .textTheme
+                                                            .titleSmall,
+                                                      ),
+                                                      if ((service.description ??
+                                                              '')
+                                                          .isNotEmpty) ...[
+                                                        const SizedBox(
+                                                            height: 4),
+                                                        Text(
+                                                          service.description!,
+                                                          style:
+                                                              Theme.of(context)
+                                                                  .textTheme
+                                                                  .bodySmall,
+                                                        ),
+                                                      ],
+                                                      const SizedBox(height: 6),
+                                                      Text(
+                                                        priceLabel,
+                                                        style: Theme.of(context)
+                                                            .textTheme
+                                                            .bodyMedium,
+                                                      ),
+                                                    ],
+                                                  ),
+                                                ),
+                                                const SizedBox(width: 12),
+                                                Column(
+                                                  children: [
+                                                    ShadcnGhostButton(
+                                                      onPressed: () =>
+                                                          openServiceEditor(
+                                                        setModalState,
+                                                        service: service,
+                                                      ),
+                                                      child: const Text('Edit'),
+                                                    ),
+                                                    const SizedBox(height: 8),
+                                                    AppSwitch(
+                                                      value: service.isActive,
+                                                      onChanged: (value) async {
+                                                        try {
+                                                          final updated =
+                                                              await BusinessServiceCatalogService
+                                                                  .setOwnedBusinessServiceActive(
+                                                            service.id,
+                                                            value,
+                                                          );
+                                                          setModalState(() {
+                                                            services = services
+                                                                .map((item) => item
+                                                                            .id ==
+                                                                        updated
+                                                                            .id
+                                                                    ? updated
+                                                                    : item)
+                                                                .toList();
+                                                          });
+                                                        } catch (error) {
+                                                          AppToast.show(
+                                                            context,
+                                                            message: error
+                                                                .toString(),
+                                                          );
+                                                        }
+                                                      },
+                                                    ),
+                                                  ],
+                                                ),
+                                              ],
+                                            ),
+                                          ),
+                                        );
+                                      }).toList(),
+                                    ),
+                                  Align(
+                                    alignment: Alignment.centerLeft,
+                                    child: ShadcnGhostButton(
+                                      onPressed: () =>
+                                          openServiceEditor(setModalState),
+                                      child: const Text('Add Service'),
+                                    ),
                                   ),
                                 ],
                               ),

@@ -13,6 +13,7 @@ import 'package:expandly/route/custom_page_route.dart';
 import 'components/partnership_suggestions_cards.dart';
 import 'components/metric_detail_screen.dart';
 import 'package:expandly/entry_point.dart';
+import 'package:expandly/screens/bookings/views/booking_check_in_scanner_screen.dart';
 
 class BusinessHomeScreen extends StatelessWidget {
   const BusinessHomeScreen({
@@ -125,20 +126,39 @@ class BusinessHomeScreen extends StatelessWidget {
                 children: [
                   SectionTitle(
                     title: l10n.bookings,
-                    action: AppTextButton(
-                      onPressed: () {
-                        final entryPointState = EntryPoint.of(context);
-                        if (entryPointState != null) {
-                          entryPointState.setCurrentIndex(1);
-                        } else {
-                          Navigator.push(
-                            context,
-                            createCustomPageRoute(
-                                child: const BookingsScreen()),
-                          );
-                        }
-                      },
-                      child: Text(l10n.viewAll),
+                    action: Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        AppTextButton(
+                          onPressed: () async {
+                            final updated = await Navigator.push(
+                              context,
+                              createCustomPageRoute(
+                                child: const BookingCheckInScannerScreen(),
+                              ),
+                            );
+                            if (updated == true) {
+                              await onRefresh();
+                            }
+                          },
+                          child: const Text('Scan QR'),
+                        ),
+                        AppTextButton(
+                          onPressed: () {
+                            final entryPointState = EntryPoint.of(context);
+                            if (entryPointState != null) {
+                              entryPointState.setCurrentIndex(1);
+                            } else {
+                              Navigator.push(
+                                context,
+                                createCustomPageRoute(
+                                    child: const BookingsScreen()),
+                              );
+                            }
+                          },
+                          child: Text(l10n.viewAll),
+                        ),
+                      ],
                     ),
                   ),
                   const SizedBox(height: defaultPadding / 2),
@@ -255,6 +275,12 @@ class BusinessHomeScreen extends StatelessWidget {
                                                 : Colors.grey,
                                           ),
                                     ),
+                                    const SizedBox(height: 4),
+                                    Text(
+                                      'Used ${coupon.usageCount} times',
+                                      style:
+                                          Theme.of(context).textTheme.bodySmall,
+                                    ),
                                   ],
                                 ),
                               ),
@@ -359,29 +385,23 @@ class BusinessHomeScreen extends StatelessWidget {
   }
 
   Widget _buildStatsGrid(BuildContext context, Map<String, dynamic> stats) {
-    final l10n = AppLocalizations.of(context)!;
-    String fmtConversion(dynamic v) {
-      if (v == null) return '0%';
-      if (v is num) return '$v%';
-      final s = v.toString();
-      if (s.contains('%')) return s;
-      return '$s%';
+    String fmtMoney(dynamic value) {
+      final amount = (value as num?)?.toDouble() ?? 0;
+      final hasDecimals = amount.truncateToDouble() != amount;
+      return '${amount.toStringAsFixed(hasDecimals ? 2 : 0)} CNY';
     }
 
-    String fmtTime(dynamic v) {
-      if (v == null) return '0m';
-      if (v is num) return '${v}m';
-      return v.toString();
+    String fmtInt(dynamic value) {
+      return ((value as num?)?.toInt() ?? 0).toString();
     }
 
-    final conversion = stats['conversionRate'] ??
-        stats['conversion'] ??
-        stats['conversion_rate'];
-    final visitors =
-        stats['visitors'] ?? stats['visits'] ?? stats['uniqueVisitors'] ?? 0;
-    final avgTime =
-        stats['avgSessionTime'] ?? stats['averageTime'] ?? stats['avg_time'];
-    final rating = stats['averageRating'] ?? stats['rating'] ?? '0.0';
+    final totalBookings = stats['totalBookings'] ?? stats['requestCount'] ?? 0;
+    final pendingBookings = stats['pendingBookings'] ?? 0;
+    final completedBookings =
+        stats['completedBookings'] ?? stats['completedRequests'] ?? 0;
+    final totalRevenue = stats['totalRevenue'] ?? 0;
+    final discountedBookings = stats['discountedBookingsCount'] ?? 0;
+    final couponRedemptions = stats['couponRedemptions'] ?? 0;
 
     return GridView.count(
       primary: false,
@@ -399,16 +419,16 @@ class BusinessHomeScreen extends StatelessWidget {
               context,
               createCustomPageRoute(
                   child: MetricDetailScreen(
-                      title: l10n.conversion,
-                      value: fmtConversion(conversion),
+                      title: 'Total bookings',
+                      value: fmtInt(totalBookings),
                       color: statCardPrimaryColor)),
             );
           },
           child: buildStatCard(
             context,
-            l10n.conversion,
-            fmtConversion(conversion),
-            Icons.show_chart,
+            'Bookings',
+            fmtInt(totalBookings),
+            Icons.calendar_month_outlined,
             statCardPrimaryColor,
           ),
         ),
@@ -418,8 +438,8 @@ class BusinessHomeScreen extends StatelessWidget {
               context,
               createCustomPageRoute(
                 child: MetricDetailScreen(
-                  title: l10n.visitors,
-                  value: visitors.toString(),
+                  title: 'Pending bookings',
+                  value: fmtInt(pendingBookings),
                   color: statCardBlueColor,
                 ),
               ),
@@ -427,9 +447,9 @@ class BusinessHomeScreen extends StatelessWidget {
           },
           child: buildStatCard(
             context,
-            l10n.visitors,
-            visitors.toString(),
-            Icons.group,
+            'Pending',
+            fmtInt(pendingBookings),
+            Icons.pending_actions_outlined,
             statCardBlueColor,
           ),
         ),
@@ -439,16 +459,16 @@ class BusinessHomeScreen extends StatelessWidget {
               context,
               createCustomPageRoute(
                   child: MetricDetailScreen(
-                      title: l10n.time,
-                      value: fmtTime(avgTime),
+                      title: 'Revenue',
+                      value: fmtMoney(totalRevenue),
                       color: statCardOrangeColor)),
             );
           },
           child: buildStatCard(
             context,
-            l10n.time,
-            fmtTime(avgTime),
-            Icons.access_time,
+            'Revenue',
+            fmtMoney(totalRevenue),
+            Icons.payments_outlined,
             statCardOrangeColor,
           ),
         ),
@@ -458,8 +478,8 @@ class BusinessHomeScreen extends StatelessWidget {
               context,
               createCustomPageRoute(
                 child: MetricDetailScreen(
-                  title: l10n.rating,
-                  value: rating.toString(),
+                  title: 'Coupon redemptions',
+                  value: fmtInt(couponRedemptions),
                   color: statCardAmberColor,
                 ),
               ),
@@ -467,10 +487,52 @@ class BusinessHomeScreen extends StatelessWidget {
           },
           child: buildStatCard(
             context,
-            l10n.rating,
-            rating.toString(),
-            Icons.star,
+            'Coupons',
+            fmtInt(couponRedemptions),
+            Icons.local_offer_outlined,
             statCardAmberColor,
+          ),
+        ),
+        GestureDetector(
+          onTap: () {
+            Navigator.push(
+              context,
+              createCustomPageRoute(
+                child: MetricDetailScreen(
+                  title: 'Completed bookings',
+                  value: fmtInt(completedBookings),
+                  color: statCardBlueColor,
+                ),
+              ),
+            );
+          },
+          child: buildStatCard(
+            context,
+            'Completed',
+            fmtInt(completedBookings),
+            Icons.task_alt_outlined,
+            statCardBlueColor,
+          ),
+        ),
+        GestureDetector(
+          onTap: () {
+            Navigator.push(
+              context,
+              createCustomPageRoute(
+                child: MetricDetailScreen(
+                  title: 'Discounted bookings',
+                  value: fmtInt(discountedBookings),
+                  color: statCardPrimaryColor,
+                ),
+              ),
+            );
+          },
+          child: buildStatCard(
+            context,
+            'Discounted',
+            fmtInt(discountedBookings),
+            Icons.discount_outlined,
+            statCardPrimaryColor,
           ),
         ),
       ],

@@ -270,21 +270,27 @@ class AuthApiService {
           '/business/dashboard',
         );
         final data = Map<String, dynamic>.from(response['data'] as Map);
-        final requestCount = (data['requestCount'] as num?)?.toInt() ?? 0;
+        final requestCount = (data['totalBookings'] as num?)?.toInt() ??
+            (data['requestCount'] as num?)?.toInt() ??
+            0;
         final completedRequests =
-            (data['completedRequests'] as num?)?.toInt() ?? 0;
+            (data['completedBookings'] as num?)?.toInt() ??
+                (data['completedRequests'] as num?)?.toInt() ??
+                0;
+        final totalRevenue = (data['totalRevenue'] as num?)?.toDouble() ?? 0;
         return {
           'success': true,
           'data': {
             'conversionRate': requestCount == 0
                 ? 0
                 : ((completedRequests / requestCount) * 100).round(),
-            'visitors': data['offerCount'] ?? 0,
-            'avgSessionTime': 12,
+            'visitors': data['couponRedemptions'] ?? data['offerCount'] ?? 0,
+            'avgSessionTime': data['averageBookingValue'] ?? 0,
             'averageRating': data['totalReviews'] ?? 0,
             'requestsCount': requestCount,
             'completedRequests': completedRequests,
             'reviewsCount': data['totalReviews'] ?? 0,
+            'totalRevenue': totalRevenue,
             ...data,
           },
         };

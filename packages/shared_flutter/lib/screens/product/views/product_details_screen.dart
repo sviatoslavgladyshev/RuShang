@@ -12,6 +12,7 @@ import 'package:expandly/screens/b2b/views/create_b2b_offer_screen.dart';
 import 'package:expandly/screens/booking/views/booking_screen.dart';
 import 'package:expandly/utils/account_type_manager.dart';
 import 'package:expandly/services/business_service.dart';
+import 'package:expandly/services/business_service_catalog_service.dart';
 import 'package:expandly/services/chat_service.dart';
 import 'package:expandly/services/coupon_service.dart';
 import 'package:expandly/services/favorite_service.dart';
@@ -45,6 +46,7 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
   String? _userBusinessId;
   String? _userBusinessName;
   List<CouponModel> _publicCoupons = [];
+  List<BusinessServiceCatalogModel> _services = [];
   static BusinessModel? _cachedBusiness;
   static String? _cachedBusinessId;
 
@@ -83,11 +85,15 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
           await BusinessService.getBusinessById(widget.businessId!);
       final coupons =
           await CouponService.getBusinessCoupons(widget.businessId!);
+      final services = await BusinessServiceCatalogService.getBusinessServices(
+        widget.businessId!,
+      );
       final isFavorite = await FavoriteService.isFavorite(widget.businessId!);
       if (mounted) {
         setState(() {
           _business = business;
           _publicCoupons = coupons;
+          _services = services;
           _isFavorite = isFavorite;
           _isLoadingBusiness = false;
         });
@@ -509,6 +515,78 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
                         ),
                       ),
                     ),
+                    if (_services.isNotEmpty)
+                      AppCard(
+                        margin: const EdgeInsets.only(top: defaultPadding),
+                        child: Padding(
+                          padding: const EdgeInsets.all(defaultPadding),
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text(
+                                'Bookable services',
+                                style: Theme.of(context).textTheme.titleMedium,
+                              ),
+                              const SizedBox(height: defaultPadding / 2),
+                              Column(
+                                children: _services
+                                    .map(
+                                      (service) => Padding(
+                                        padding: const EdgeInsets.only(
+                                          bottom: defaultPadding / 2,
+                                        ),
+                                        child: Row(
+                                          children: [
+                                            Expanded(
+                                              child: Column(
+                                                crossAxisAlignment:
+                                                    CrossAxisAlignment.start,
+                                                children: [
+                                                  Text(
+                                                    service.name,
+                                                    style: Theme.of(context)
+                                                        .textTheme
+                                                        .bodyMedium
+                                                        ?.copyWith(
+                                                          fontWeight:
+                                                              FontWeight.w700,
+                                                        ),
+                                                  ),
+                                                  if ((service.description ??
+                                                          '')
+                                                      .isNotEmpty)
+                                                    Text(
+                                                      service.description!,
+                                                      style: Theme.of(context)
+                                                          .textTheme
+                                                          .bodySmall,
+                                                    ),
+                                                ],
+                                              ),
+                                            ),
+                                            const SizedBox(
+                                                width: defaultPadding / 2),
+                                            Text(
+                                              service.isPerPerson
+                                                  ? '${service.price.toStringAsFixed(service.price.truncateToDouble() == service.price ? 0 : 2)} ${service.currency} / guest'
+                                                  : '${service.price.toStringAsFixed(service.price.truncateToDouble() == service.price ? 0 : 2)} ${service.currency}',
+                                              style: Theme.of(context)
+                                                  .textTheme
+                                                  .bodyMedium
+                                                  ?.copyWith(
+                                                    fontWeight: FontWeight.w700,
+                                                  ),
+                                            ),
+                                          ],
+                                        ),
+                                      ),
+                                    )
+                                    .toList(),
+                              ),
+                            ],
+                          ),
+                        ),
+                      ),
                     if (_publicCoupons.isNotEmpty)
                       AppCard(
                         margin: const EdgeInsets.only(top: defaultPadding),

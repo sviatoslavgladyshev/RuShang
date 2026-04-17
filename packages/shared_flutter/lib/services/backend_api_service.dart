@@ -98,6 +98,14 @@ class BackendApiService {
     );
   }
 
+  static Future<Map<String, dynamic>> deleteBusiness(String path) {
+    return _request(
+      functionName: _businessFunction,
+      method: 'DELETE',
+      path: path,
+    );
+  }
+
   static Future<Map<String, dynamic>> deleteClient(String path) {
     return _request(
       functionName: _clientFunction,
@@ -198,11 +206,10 @@ class BackendApiService {
 
     // Defensively normalize accidental spaces around slashes from callers.
     final cleanedPath = trimmedPath
-      .replaceAll(RegExp(r'\s*/\s*'), '/')
-      .replaceAll(RegExp(r'/{2,}'), '/');
-    final normalizedPath = cleanedPath.startsWith('/')
-      ? cleanedPath
-      : '/$cleanedPath';
+        .replaceAll(RegExp(r'\s*/\s*'), '/')
+        .replaceAll(RegExp(r'/{2,}'), '/');
+    final normalizedPath =
+        cleanedPath.startsWith('/') ? cleanedPath : '/$cleanedPath';
     final filteredQuery = <String, String>{};
     queryParameters?.forEach((key, value) {
       if (value != null && value.toString().trim().isNotEmpty) {

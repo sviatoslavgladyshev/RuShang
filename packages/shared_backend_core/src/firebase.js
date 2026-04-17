@@ -11,6 +11,7 @@ const storage = admin.storage();
 const collections = {
   users: () => db.collection('users'),
   businesses: () => db.collection('businesses'),
+  businessServices: () => db.collection('businessServices'),
   bookings: () => db.collection('bookings'),
   coupons: () => db.collection('coupons'),
   businessConnections: () => db.collection('businessConnections'),

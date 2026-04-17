@@ -6,6 +6,7 @@ const {
   requireAccountType,
   isAdmin,
   businessesDomain,
+  businessServicesDomain,
   bookingsDomain,
   couponsDomain,
   availabilityDomain,
@@ -23,14 +24,28 @@ const {
   updateBusiness,
 } = businessesDomain;
 const {
+  serializeBusinessService,
+  buildBusinessServicePayload,
+  getBusinessServiceOrThrow,
+  listBusinessServices,
+  assertBusinessServiceIds,
+  createBusinessService,
+  updateBusinessService,
+} = businessServicesDomain;
+const {
   serializeBooking,
   buildStatusUpdate,
+  getCheckInEligibility,
+  assertCheckInToken,
+  buildCheckInConfirmationUpdate,
   getBookingOrThrow,
 } = bookingsDomain;
 const {
   serializeCoupon,
   buildCouponPayload,
   getCouponOrThrow,
+  isCouponDeleted,
+  decrementCouponUsage,
 } = couponsDomain;
 const {
   getSchedulesForBusiness,
@@ -80,6 +95,13 @@ async function ensureCouponBusinessAccess(req, couponId) {
   return {snapshot, coupon, business};
 }
 
+async function ensureServiceBusinessAccess(req, serviceId) {
+  const snapshot = await getBusinessServiceOrThrow(serviceId);
+  const service = serializeBusinessService(snapshot);
+  const {business} = await getOwnedBusinessOrThrow(req, service.businessId);
+  return {snapshot, service, business};
+}
+
 async function findExistingConnection(sourceBusinessId, targetBusinessId) {
   const [forwardSnapshot, reverseSnapshot] = await Promise.all([
     collections.businessConnections()
@@ -121,9 +143,6 @@ function registerBusinessRoutes(app) {
         .get();
 
     const bookings = bookingsSnapshot.docs.map(serializeBooking);
-    const completedBookings = bookings
-        .filter((item) => item.status === 'completed')
-        .length;
     const totalReviews = businesses
         .reduce((sum, item) => sum + (item.ratingCount || 0), 0);
     const connections = [
@@ -132,6 +151,67 @@ function registerBusinessRoutes(app) {
     ]
         .map(serializeConnection)
         .filter((item, index, array) => array.findIndex((candidate) => candidate.id === item.id) === index);
+    const businessIds = businesses.map((item) => item.id).filter(Boolean);
+    const couponSnapshots = businessIds.length === 0
+      ? []
+      : await Promise.all(
+          businessIds.map((businessId) => collections.coupons().where('businessId', '==', businessId).get()),
+      );
+    const coupons = couponSnapshots
+        .flatMap((snapshot) => snapshot.docs.map(serializeCoupon))
+        .filter((coupon) => !isCouponDeleted(coupon));
+    const statusCounts = {
+      pending: 0,
+      confirmed: 0,
+      completed: 0,
+      cancelled: 0,
+      rejected: 0,
+    };
+    bookings.forEach((booking) => {
+      if (statusCounts[booking.status] !== undefined) {
+        statusCounts[booking.status] += 1;
+      }
+    });
+
+    const activeCouponBookings = bookings.filter((booking) =>
+      booking.couponId && !['cancelled', 'rejected'].includes(booking.status),
+    );
+    const discountedBookingsCount = bookings.filter((booking) =>
+      !['cancelled', 'rejected'].includes(booking.status) && (booking.discountAmount || 0) > 0,
+    ).length;
+    const completedRevenueBookings = bookings.filter((booking) =>
+      booking.status === 'completed' && (booking.finalTotal || booking.originalSubtotal || 0) >= 0,
+    );
+    const totalGrossRevenue = completedRevenueBookings
+        .reduce((sum, booking) => sum + (booking.originalSubtotal || 0), 0);
+    const totalDiscountAmount = completedRevenueBookings
+        .reduce((sum, booking) => sum + (booking.discountAmount || 0), 0);
+    const totalRevenue = completedRevenueBookings
+        .reduce((sum, booking) => sum + (booking.finalTotal || 0), 0);
+    const uniqueCustomers = new Map();
+    bookings
+        .filter((booking) => booking.status === 'completed')
+        .forEach((booking) => {
+          const current = uniqueCustomers.get(booking.clientUserId) || 0;
+          uniqueCustomers.set(booking.clientUserId, current + 1);
+        });
+    const repeatCustomers = Array.from(uniqueCustomers.values()).filter((count) => count > 1).length;
+    const revenueSeries = Array.from(
+        completedRevenueBookings.reduce((map, booking) => {
+          const key = booking.bookingDate || 'unknown';
+          const current = map.get(key) || {date: key, revenue: 0, bookings: 0};
+          current.revenue += booking.finalTotal || 0;
+          current.bookings += 1;
+          map.set(key, current);
+          return map;
+        }, new Map()).values(),
+    )
+        .sort((a, b) => a.date.localeCompare(b.date))
+        .slice(-7)
+        .map((item) => ({
+          ...item,
+          revenue: Number(item.revenue.toFixed(2)),
+        }));
 
     res.json({
       success: true,
@@ -139,10 +219,25 @@ function registerBusinessRoutes(app) {
         businessCount: businesses.length,
         offerCount: offersSnapshot.size,
         requestCount: bookings.length,
-        completedRequests: completedBookings,
+        completedRequests: statusCounts.completed,
         totalReviews,
         activeConnections: connections.filter((item) => item.status === 'accepted').length,
         pendingConnections: connections.filter((item) => item.status === 'pending').length,
+        totalBookings: bookings.length,
+        pendingBookings: statusCounts.pending,
+        confirmedBookings: statusCounts.confirmed,
+        completedBookings: statusCounts.completed,
+        cancelledBookings: statusCounts.cancelled,
+        rejectedBookings: statusCounts.rejected,
+        grossRevenue: Number(totalGrossRevenue.toFixed(2)),
+        totalDiscountAmount: Number(totalDiscountAmount.toFixed(2)),
+        totalRevenue: Number(totalRevenue.toFixed(2)),
+        discountedBookingsCount,
+        couponRedemptions: activeCouponBookings.length,
+        averageBookingValue: completedRevenueBookings.length === 0 ? 0 : Number((totalRevenue / completedRevenueBookings.length).toFixed(2)),
+        repeatCustomers,
+        revenueSeries,
+        activeCouponCount: coupons.filter((coupon) => coupon.status === 'active').length,
       },
     });
   }));
@@ -210,10 +305,45 @@ function registerBusinessRoutes(app) {
     res.json({success: true, data: schedules});
   }));
 
+  app.get('/business/businesses/:businessId/services', asyncHandler(async (req, res) => {
+    await getOwnedBusinessOrThrow(req, req.params.businessId);
+    const items = await listBusinessServices(req.params.businessId);
+    res.json({success: true, data: items});
+  }));
+
+  app.post('/business/businesses/:businessId/services', asyncHandler(async (req, res) => {
+    const {business} = await getOwnedBusinessOrThrow(req, req.params.businessId);
+    const service = await createBusinessService(req.body || {}, {
+      businessId: business.id,
+      ownerId: req.user.uid,
+    });
+    res.status(201).json({success: true, data: service});
+  }));
+
   app.put('/business/businesses/:businessId/availability', asyncHandler(async (req, res) => {
     await getOwnedBusinessOrThrow(req, req.params.businessId);
     const schedules = await setSchedulesForBusiness(req.params.businessId, req.body.schedules);
     res.json({success: true, data: schedules});
+  }));
+
+  app.patch('/business/services/:serviceId', asyncHandler(async (req, res) => {
+    const {service} = await ensureServiceBusinessAccess(req, req.params.serviceId);
+    const patch = buildBusinessServicePayload(req.body || {}, {allowPartial: true});
+    if (Object.keys(patch).length === 0) {
+      throw createError(400, 'empty-service-patch', 'At least one service field must be provided');
+    }
+    const updated = await updateBusinessService(service.id, patch);
+    res.json({success: true, data: updated});
+  }));
+
+  app.post('/business/services/:serviceId/toggle', asyncHandler(async (req, res) => {
+    const {service} = await ensureServiceBusinessAccess(req, req.params.serviceId);
+    const isActive = normalizeBoolean(req.body.isActive, null);
+    if (isActive === null) {
+      throw createError(400, 'missing-field', 'isActive must be provided');
+    }
+    const updated = await updateBusinessService(service.id, {isActive});
+    res.json({success: true, data: updated});
   }));
 
   app.get('/business/bookings', asyncHandler(async (req, res) => {
@@ -270,7 +400,33 @@ function registerBusinessRoutes(app) {
       update.cancelledBy = 'business';
     }
 
-    await collections.bookings().doc(booking.id).set(update, {merge: true});
+    await admin.firestore().runTransaction(async (transaction) => {
+      const bookingRef = collections.bookings().doc(booking.id);
+      const freshBookingDoc = await transaction.get(bookingRef);
+      const freshBooking = serializeBooking(freshBookingDoc);
+      const freshUpdate = buildStatusUpdate({
+        booking: freshBooking,
+        nextStatus,
+        actorId: req.user.uid,
+        notes,
+        cancellationReason,
+      });
+
+      if (nextStatus === 'cancelled') {
+        freshUpdate.cancelledBy = 'business';
+      }
+      if (['cancelled', 'rejected'].includes(nextStatus) &&
+          freshBooking.couponId &&
+          !freshBookingDoc.data().couponUsageReleasedAt) {
+        decrementCouponUsage(freshBooking.couponId, transaction);
+        freshUpdate.couponUsageReleasedAt = admin.firestore.FieldValue.serverTimestamp();
+        freshUpdate.couponUsageReleaseReason = nextStatus === 'cancelled'
+          ? 'business_cancelled'
+          : 'business_rejected';
+      }
+
+      transaction.set(bookingRef, freshUpdate, {merge: true});
+    });
 
     const notificationTitles = {
       confirmed: 'Booking confirmed',
@@ -296,6 +452,78 @@ function registerBusinessRoutes(app) {
     res.json({success: true, data: {id: booking.id, status: nextStatus}});
   }));
 
+  app.post('/business/bookings/check-in/resolve', asyncHandler(async (req, res) => {
+    const bookingId = normalizeString(req.body.bookingId, {max: 120});
+    const token = normalizeString(req.body.token, {max: 120});
+    if (!bookingId || !token) {
+      throw createError(400, 'missing-field', 'bookingId and token are required');
+    }
+
+    const bookingDoc = await getBookingOrThrow(bookingId);
+    const booking = serializeBooking(bookingDoc);
+    if (!isAdmin(req.userProfile) && booking.businessOwnerId !== req.user.uid) {
+      throw createError(403, 'forbidden-booking-access', 'You cannot access this booking');
+    }
+    assertCheckInToken(booking, token);
+
+    res.json({
+      success: true,
+      data: {
+        booking,
+        eligibility: getCheckInEligibility(booking),
+      },
+    });
+  }));
+
+  app.post('/business/bookings/:bookingId/check-in', asyncHandler(async (req, res) => {
+    const token = normalizeString(req.body.token, {max: 120});
+    if (!token) {
+      throw createError(400, 'missing-field', 'token is required');
+    }
+
+    const bookingRef = collections.bookings().doc(req.params.bookingId);
+    const bookingDoc = await bookingRef.get();
+    if (!bookingDoc.exists) {
+      throw createError(404, 'booking-not-found', 'Booking not found');
+    }
+    const booking = serializeBooking(bookingDoc);
+    if (!isAdmin(req.userProfile) && booking.businessOwnerId !== req.user.uid) {
+      throw createError(403, 'forbidden-booking-access', 'You cannot access this booking');
+    }
+    assertCheckInToken(booking, token);
+
+    await admin.firestore().runTransaction(async (transaction) => {
+      const freshDoc = await transaction.get(bookingRef);
+      if (!freshDoc.exists) {
+        throw createError(404, 'booking-not-found', 'Booking not found');
+      }
+      const freshBooking = serializeBooking(freshDoc);
+      if (!isAdmin(req.userProfile) && freshBooking.businessOwnerId !== req.user.uid) {
+        throw createError(403, 'forbidden-booking-access', 'You cannot access this booking');
+      }
+      assertCheckInToken(freshBooking, token);
+      const update = buildCheckInConfirmationUpdate({
+        booking: freshBooking,
+        actorId: req.user.uid,
+      });
+      transaction.set(bookingRef, update, {merge: true});
+    });
+
+    await createNotification({
+      recipientId: booking.clientUserId,
+      title: 'Booking checked in',
+      body: `${booking.businessName || 'Business'} checked you in for your booking`,
+      type: 'booking_checked_in',
+      data: {bookingId: booking.id, businessId: booking.businessId},
+    });
+
+    const updatedDoc = await bookingRef.get();
+    res.json({
+      success: true,
+      data: serializeBooking(updatedDoc),
+    });
+  }));
+
   app.get('/business/coupons', asyncHandler(async (req, res) => {
     const businessId = normalizeString(req.query.businessId, {max: 120});
     if (businessId) {
@@ -314,7 +542,7 @@ function registerBusinessRoutes(app) {
     const items = sortByUpdatedDesc(
         allSnapshots
             .flatMap((snapshot) => snapshot.docs.map(serializeCoupon)),
-    );
+    ).filter((item) => !isCouponDeleted(item));
     res.json({success: true, data: items});
   }));
 
@@ -328,6 +556,9 @@ function registerBusinessRoutes(app) {
       businessId,
       createdBy: req.user.uid,
     });
+    if (payload.applicableServiceIds) {
+      await assertBusinessServiceIds(businessId, payload.applicableServiceIds);
+    }
 
     const ref = collections.coupons().doc();
     await ref.set({
@@ -359,6 +590,9 @@ function registerBusinessRoutes(app) {
     if (Object.keys(patch).length === 0) {
       throw createError(400, 'empty-coupon-patch', 'At least one coupon field must be provided');
     }
+    if (patch.applicableServiceIds) {
+      await assertBusinessServiceIds(coupon.businessId, patch.applicableServiceIds);
+    }
 
     await collections.coupons().doc(coupon.id).set({
       ...patch,
@@ -389,8 +623,20 @@ function registerBusinessRoutes(app) {
         .get();
     res.json({
       success: true,
-      data: sortByUpdatedDesc(snapshot.docs.map(serializeCoupon)),
+      data: sortByUpdatedDesc(snapshot.docs.map(serializeCoupon))
+          .filter((item) => !isCouponDeleted(item)),
     });
+  }));
+
+  app.delete('/business/coupons/:couponId', asyncHandler(async (req, res) => {
+    const {coupon} = await ensureCouponBusinessAccess(req, req.params.couponId);
+    await collections.coupons().doc(coupon.id).set({
+      isActive: false,
+      deletedAt: admin.firestore.FieldValue.serverTimestamp(),
+      deletedBy: req.user.uid,
+      updatedAt: admin.firestore.FieldValue.serverTimestamp(),
+    }, {merge: true});
+    res.json({success: true, data: {id: coupon.id, deleted: true}});
   }));
 
   app.get('/business/connections', asyncHandler(async (req, res) => {

@@ -8,6 +8,7 @@ import 'package:expandly/l10n/app_localizations.dart';
 import 'package:expandly/models/product_model.dart';
 import 'package:expandly/services/b2b_offer_service.dart';
 import 'package:expandly/services/business_service.dart';
+import 'package:expandly/services/business_service_catalog_service.dart';
 import 'package:expandly/services/coupon_service.dart';
 import 'package:expandly/entry_point.dart';
 
@@ -23,6 +24,7 @@ class _MyOffersScreenState extends State<MyOffersScreen> {
   List<BusinessModel> _candidateBusinesses = [];
   List<CouponModel> _coupons = [];
   List<B2BOfferModel> _connections = [];
+  List<BusinessServiceCatalogModel> _selectedBusinessServices = [];
   String? _selectedBusinessId;
   bool _isLoading = true;
 
@@ -44,6 +46,11 @@ class _MyOffersScreenState extends State<MyOffersScreen> {
       final coupons = selectedBusinessId == null
           ? <CouponModel>[]
           : await CouponService.getMyCoupons(businessId: selectedBusinessId);
+      final services = selectedBusinessId == null
+          ? <BusinessServiceCatalogModel>[]
+          : await BusinessServiceCatalogService.getOwnedBusinessServices(
+              selectedBusinessId,
+            );
       final connections = await B2BOfferService.getMyOffers();
       if (!mounted) return;
       setState(() {
@@ -52,6 +59,7 @@ class _MyOffersScreenState extends State<MyOffersScreen> {
             .where((item) => !ownBusinessIds.contains(item.id))
             .toList();
         _selectedBusinessId = selectedBusinessId;
+        _selectedBusinessServices = services;
         _coupons = coupons;
         _connections = connections;
         _isLoading = false;
@@ -258,6 +266,16 @@ class _MyOffersScreenState extends State<MyOffersScreen> {
     }
   }
 
+  Future<void> _deleteCoupon(CouponModel coupon) async {
+    try {
+      await CouponService.deleteCoupon(coupon.id);
+      await _loadData();
+    } catch (error) {
+      if (!mounted) return;
+      AppToast.show(context, message: error.toString());
+    }
+  }
+
   Future<void> _respondToConnection(B2BOfferModel offer, String status) async {
     try {
       if (status == 'accepted') {
@@ -287,13 +305,31 @@ class _MyOffersScreenState extends State<MyOffersScreen> {
     if (businessId == null) return;
 
     final titleController = TextEditingController(text: coupon?.title ?? '');
+    final descriptionController =
+        TextEditingController(text: coupon?.description ?? '');
     final codeController = TextEditingController(text: coupon?.code ?? '');
     final valueController = TextEditingController(
       text: coupon?.value.toStringAsFixed(0) ?? '',
     );
+    final minimumSpendController = TextEditingController(
+      text: coupon?.minimumSpend?.toStringAsFixed(0) ?? '',
+    );
+    final usageLimitController = TextEditingController(
+      text: coupon?.totalRedemptionLimit?.toString() ?? '',
+    );
+    final perUserLimitController = TextEditingController(
+      text: coupon?.perUserRedemptionLimit?.toString() ?? '',
+    );
+    final validUntilController = TextEditingController(
+      text: coupon?.validUntil?.toIso8601String().split('T').first ?? '',
+    );
     String type = coupon?.type ?? 'percentage';
     bool isPublic = coupon?.isPublic ?? true;
     bool isActive = coupon?.isActive ?? true;
+    bool firstTimeCustomerOnly = coupon?.firstTimeCustomerOnly ?? false;
+    final applicableServiceIds = <String>{
+      ...coupon?.applicableServiceIds ?? const <String>[]
+    };
 
     final saved = await showAppBottomSheet<bool>(
       context,
@@ -321,6 +357,12 @@ class _MyOffersScreenState extends State<MyOffersScreen> {
                 ),
                 const SizedBox(height: defaultPadding),
                 AppTextFormField(
+                  controller: descriptionController,
+                  hintText: 'Description',
+                  maxLines: 3,
+                ),
+                const SizedBox(height: defaultPadding),
+                AppTextFormField(
                   controller: codeController,
                   hintText: 'Code',
                   textCapitalization: TextCapitalization.characters,
@@ -340,9 +382,6 @@ class _MyOffersScreenState extends State<MyOffersScreen> {
                     AppPopupMenuItem(
                         value: 'percentage', child: Text('Percentage')),
                     AppPopupMenuItem(value: 'fixed', child: Text('Fixed')),
-                    AppPopupMenuItem(
-                        value: 'special_offer', child: Text('Special Offer')),
-                    AppPopupMenuItem(value: 'bundle', child: Text('Bundle')),
                   ],
                   onSelected: (value) => setModalState(() => type = value),
                   icon: AppCard(
@@ -356,6 +395,63 @@ class _MyOffersScreenState extends State<MyOffersScreen> {
                   ),
                 ),
                 const SizedBox(height: defaultPadding),
+                AppTextFormField(
+                  controller: minimumSpendController,
+                  hintText: 'Minimum spend',
+                  keyboardType:
+                      const TextInputType.numberWithOptions(decimal: true),
+                ),
+                const SizedBox(height: defaultPadding),
+                AppTextFormField(
+                  controller: usageLimitController,
+                  hintText: 'Usage limit',
+                  keyboardType: TextInputType.number,
+                ),
+                const SizedBox(height: defaultPadding),
+                AppTextFormField(
+                  controller: perUserLimitController,
+                  hintText: 'Per-user limit',
+                  keyboardType: TextInputType.number,
+                ),
+                const SizedBox(height: defaultPadding),
+                AppTextFormField(
+                  controller: validUntilController,
+                  hintText: 'Expiration date (YYYY-MM-DD)',
+                ),
+                const SizedBox(height: defaultPadding),
+                if (_selectedBusinessServices.isNotEmpty) ...[
+                  Text(
+                    'Applies to services',
+                    style: Theme.of(context).textTheme.bodySmall,
+                  ),
+                  const SizedBox(height: 6),
+                  Wrap(
+                    spacing: 8,
+                    runSpacing: 8,
+                    children: _selectedBusinessServices.map((service) {
+                      final isSelected =
+                          applicableServiceIds.contains(service.id);
+                      return FilterChip(
+                        label: Text(service.name),
+                        selected: isSelected,
+                        onSelected: (selected) {
+                          setModalState(() {
+                            if (selected) {
+                              applicableServiceIds.add(service.id);
+                            } else {
+                              applicableServiceIds.remove(service.id);
+                            }
+                          });
+                        },
+                      );
+                    }).toList(),
+                  ),
+                ] else
+                  Text(
+                    'Add bookable services first to target coupons to specific services.',
+                    style: Theme.of(context).textTheme.bodySmall,
+                  ),
+                const SizedBox(height: defaultPadding),
                 Row(
                   children: [
                     const Expanded(child: Text('Public')),
@@ -363,6 +459,18 @@ class _MyOffersScreenState extends State<MyOffersScreen> {
                       value: isPublic,
                       onChanged: (value) =>
                           setModalState(() => isPublic = value),
+                    ),
+                  ],
+                ),
+                const SizedBox(height: defaultPadding / 2),
+                Row(
+                  children: [
+                    const Expanded(child: Text('First-time customers only')),
+                    AppSwitch(
+                      value: firstTimeCustomerOnly,
+                      onChanged: (value) => setModalState(
+                        () => firstTimeCustomerOnly = value,
+                      ),
                     ),
                   ],
                 ),
@@ -386,25 +494,53 @@ class _MyOffersScreenState extends State<MyOffersScreen> {
                         final payload = {
                           'businessId': businessId,
                           'title': titleController.text.trim(),
+                          'description': descriptionController.text.trim(),
                           'code': codeController.text.trim().toUpperCase(),
                           'type': type,
                           'value':
                               double.tryParse(valueController.text.trim()) ??
                                   0.0,
+                          'minimumSpend': double.tryParse(
+                            minimumSpendController.text.trim(),
+                          ),
+                          'totalRedemptionLimit':
+                              int.tryParse(usageLimitController.text.trim()),
+                          'perUserRedemptionLimit':
+                              int.tryParse(perUserLimitController.text.trim()),
+                          'validUntil': validUntilController.text.trim().isEmpty
+                              ? null
+                              : validUntilController.text.trim(),
+                          'applicableServiceIds': applicableServiceIds.toList(),
                           'isPublic': isPublic,
                           'isActive': isActive,
-                        };
+                          'firstTimeCustomerOnly': firstTimeCustomerOnly,
+                        }..removeWhere((key, value) => value == null);
                         if (coupon == null) {
                           await CouponService.createCoupon(
                             CouponModel(
                               id: '',
                               businessId: businessId,
                               title: payload['title'] as String,
+                              description: payload['description'] as String?,
                               code: payload['code'] as String,
                               type: payload['type'] as String,
                               value: payload['value'] as double,
+                              minimumSpend: payload['minimumSpend'] as double?,
+                              totalRedemptionLimit:
+                                  payload['totalRedemptionLimit'] as int?,
+                              perUserRedemptionLimit:
+                                  payload['perUserRedemptionLimit'] as int?,
+                              validUntil: payload['validUntil'] == null
+                                  ? null
+                                  : DateTime.tryParse(
+                                      payload['validUntil'] as String,
+                                    ),
                               isPublic: payload['isPublic'] as bool,
                               isActive: payload['isActive'] as bool,
+                              firstTimeCustomerOnly:
+                                  payload['firstTimeCustomerOnly'] as bool,
+                              applicableServiceIds: List<String>.from(
+                                  payload['applicableServiceIds'] as List),
                             ),
                           );
                         } else {
@@ -429,8 +565,13 @@ class _MyOffersScreenState extends State<MyOffersScreen> {
     );
 
     titleController.dispose();
+    descriptionController.dispose();
     codeController.dispose();
     valueController.dispose();
+    minimumSpendController.dispose();
+    usageLimitController.dispose();
+    perUserLimitController.dispose();
+    validUntilController.dispose();
 
     if (saved == true) {
       await _loadData();
@@ -571,8 +712,14 @@ class _MyOffersScreenState extends State<MyOffersScreen> {
                                     (coupon) => AppListTile(
                                       contentPadding: EdgeInsets.zero,
                                       title: Text(coupon.title),
-                                      subtitle: Text(
-                                          '${coupon.code} · ${coupon.type}'),
+                                      subtitle: Text([
+                                        coupon.code,
+                                        coupon.type == 'percentage'
+                                            ? '${coupon.value.toStringAsFixed(0)}% off'
+                                            : '${coupon.value.toStringAsFixed(0)} off',
+                                        'Used ${coupon.usageCount}',
+                                        coupon.status,
+                                      ].join(' · ')),
                                       trailing: Row(
                                         mainAxisSize: MainAxisSize.min,
                                         children: [
@@ -587,6 +734,12 @@ class _MyOffersScreenState extends State<MyOffersScreen> {
                                                 const Icon(Icons.edit_outlined),
                                             onPressed: () => _openCouponEditor(
                                                 coupon: coupon),
+                                          ),
+                                          AppIconButton(
+                                            icon: const Icon(
+                                                Icons.delete_outline),
+                                            onPressed: () =>
+                                                _deleteCoupon(coupon),
                                           ),
                                         ],
                                       ),

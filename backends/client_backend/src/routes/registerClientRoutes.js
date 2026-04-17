@@ -5,6 +5,7 @@ const {
   loadUserProfile,
   requireAccountType,
   businessesDomain,
+  businessServicesDomain,
   bookingsDomain,
   couponsDomain,
   availabilityDomain,
@@ -15,8 +16,27 @@ const {
 } = require('@rushang/shared-backend-core');
 
 const {serializeBusiness, getBusinessOrThrow} = businessesDomain;
-const {serializeBooking, buildBookingPayload} = bookingsDomain;
-const {serializeCoupon, validateCouponForBooking, incrementCouponUsage} = couponsDomain;
+const {
+  serializeBusinessService,
+  assertServiceBelongsToBusiness,
+  listBusinessServices,
+} = businessServicesDomain;
+const {
+  serializeBooking,
+  buildBookingPayload,
+  buildBookingPricing,
+  buildServiceSnapshot,
+  buildAppliedCouponSnapshot,
+  extractCheckIn,
+} = bookingsDomain;
+const {
+  serializeCoupon,
+  validateCouponForBooking,
+  incrementCouponUsage,
+  getCouponStatus,
+  isCouponDeleted,
+  decrementCouponUsage,
+} = couponsDomain;
 const {validateBookingAgainstAvailability, getSchedulesForBusiness} = availabilityDomain;
 const {buildFavoriteId, serializeFavorite} = favoritesDomain;
 const {createNotification} = notificationsDomain;
@@ -32,6 +52,10 @@ function sortByUpdatedDesc(items) {
 
 function isBusinessVisible(item) {
   return item.isVisible !== false && item.status !== 'suspended';
+}
+
+function isCouponPubliclyAvailable(item) {
+  return item.isPublic && getCouponStatus(item) === 'active' && !isCouponDeleted(item);
 }
 
 async function findCouponForBusiness({businessId, couponId, couponCode}) {
@@ -54,6 +78,47 @@ async function findCouponForBusiness({businessId, couponId, couponCode}) {
     throw createError(404, 'coupon-not-found', 'Coupon not found', {couponCode: normalizedCode});
   }
   return snapshot.docs[0];
+}
+
+async function buildBookingQuote({
+  business,
+  service,
+  input,
+  clientUserId,
+  couponDoc = null,
+}) {
+  const partySize = normalizeNumber(input.partySize, {min: 1, max: 50, integer: true}) || 1;
+  const serviceId = normalizeString(input.serviceId, {max: 120});
+  if (!serviceId) {
+    throw createError(400, 'missing-field', 'serviceId is required');
+  }
+  if (!service || service.id !== serviceId) {
+    throw createError(400, 'service-not-found', 'The selected service could not be found');
+  }
+  let coupon = null;
+  let pricing = buildBookingPricing({service, partySize});
+
+  if (couponDoc) {
+    coupon = await validateCouponForBooking({
+      coupon: couponDoc,
+      clientUserId,
+      businessId: business.id,
+      partySize,
+      subtotal: pricing.originalSubtotal,
+      serviceId,
+    });
+    pricing = buildBookingPricing({service, partySize, coupon});
+  }
+
+  return {
+    serviceId,
+    serviceName: service.name,
+    serviceSnapshot: buildServiceSnapshot(service),
+    partySize,
+    coupon,
+    pricing,
+    appliedCoupon: buildAppliedCouponSnapshot(coupon, pricing),
+  };
 }
 
 async function enrichFavorite(doc) {
@@ -144,13 +209,16 @@ function registerClientRoutes(app) {
   app.get('/client/businesses/:businessId', asyncHandler(async (req, res) => {
     const businessDoc = await getBusinessOrThrow(req.params.businessId);
     const business = serializeBusiness(businessDoc);
-    const schedules = await getSchedulesForBusiness(req.params.businessId);
-    const couponsSnapshot = await collections.coupons()
-        .where('businessId', '==', req.params.businessId)
-        .get();
+    const [schedules, couponsSnapshot, services] = await Promise.all([
+      getSchedulesForBusiness(req.params.businessId),
+      collections.coupons()
+          .where('businessId', '==', req.params.businessId)
+          .get(),
+      listBusinessServices(req.params.businessId, {activeOnly: true}),
+    ]);
     const publicCoupons = couponsSnapshot.docs
         .map(serializeCoupon)
-        .filter((item) => item.isPublic && item.isActive);
+        .filter(isCouponPubliclyAvailable);
 
     res.json({
       success: true,
@@ -158,8 +226,15 @@ function registerClientRoutes(app) {
         ...business,
         openingHours: schedules,
         coupons: publicCoupons,
+        services,
+        servicePreview: services.map((service) => service.name),
       },
     });
+  }));
+
+  app.get('/client/businesses/:businessId/services', asyncHandler(async (req, res) => {
+    const items = await listBusinessServices(req.params.businessId, {activeOnly: true});
+    res.json({success: true, data: items});
   }));
 
   app.get('/client/businesses/:businessId/coupons', asyncHandler(async (req, res) => {
@@ -168,7 +243,7 @@ function registerClientRoutes(app) {
         .get();
     const items = snapshot.docs
         .map(serializeCoupon)
-        .filter((item) => item.isPublic && item.isActive);
+        .filter(isCouponPubliclyAvailable);
     res.json({success: true, data: items});
   }));
 
@@ -178,10 +253,15 @@ function registerClientRoutes(app) {
   }));
 
   app.get('/client/bookings', requireAccountType('individual'), asyncHandler(async (req, res) => {
+    const status = normalizeString(req.query.status, {max: 40});
     const snapshot = await collections.bookings()
         .where('clientUserId', '==', req.user.uid)
         .get();
-    const items = sortByUpdatedDesc(snapshot.docs.map(serializeBooking));
+    let items = snapshot.docs.map(serializeBooking);
+    if (status) {
+      items = items.filter((item) => item.status === status);
+    }
+    items = sortByUpdatedDesc(items);
     res.json({success: true, data: items});
   }));
 
@@ -200,6 +280,7 @@ function registerClientRoutes(app) {
   app.post('/client/bookings', requireAccountType('individual'), asyncHandler(async (req, res) => {
     const businessDoc = await getBusinessOrThrow(req.body.businessId);
     const business = serializeBusiness(businessDoc);
+    const {service} = await assertServiceBelongsToBusiness(req.body.serviceId, business.id);
     const availability = await validateBookingAgainstAvailability({
       businessId: business.id,
       bookingDate: req.body.bookingDate,
@@ -207,94 +288,117 @@ function registerClientRoutes(app) {
     });
 
     let couponDoc = null;
-    let coupon = null;
     if (req.body.couponId || req.body.couponCode) {
       couponDoc = await findCouponForBusiness({
         businessId: business.id,
         couponId: req.body.couponId,
         couponCode: req.body.couponCode,
       });
-      coupon = await validateCouponForBooking({
-        coupon: couponDoc,
-        clientUserId: req.user.uid,
-        businessId: business.id,
-        partySize: req.body.partySize,
-      });
     }
 
     const bookingRef = collections.bookings().doc();
-    const payload = buildBookingPayload(req.body, {
-      clientUserId: req.user.uid,
-      clientName: req.userProfile?.firstName || req.user.displayName || 'Client',
-      clientEmail: req.userProfile?.email || req.user.email || null,
-      clientPhone: req.userProfile?.phone || null,
-      clientImage: req.userProfile?.profileImageUrl || null,
-      businessId: business.id,
-      businessOwnerId: business.ownerId,
-      businessName: business.title,
-      businessImage: business.image,
-      couponId: coupon?.id || null,
-      couponCode: coupon?.code || null,
-      discountSnapshot: coupon ? {
-        id: coupon.id,
-        code: coupon.code,
-        type: coupon.type,
-        value: coupon.value,
-        currency: 'CNY',
-      } : null,
-      source: 'client_app',
-    });
+    let responsePayload = null;
 
     await admin.firestore().runTransaction(async (transaction) => {
+      const freshBusinessDoc = await transaction.get(collections.businesses().doc(business.id));
+      const freshBusiness = serializeBusiness(freshBusinessDoc);
+      const freshServiceDoc = await transaction.get(collections.businessServices().doc(service.id));
+      if (!freshServiceDoc.exists) {
+        throw createError(404, 'service-not-found', 'The selected service no longer exists', {
+          serviceId: service.id,
+        });
+      }
+      const freshService = serializeBusinessService(freshServiceDoc);
+      if (freshService.businessId !== freshBusiness.id || freshService.isActive === false) {
+        throw createError(400, 'service-inactive', 'The selected service is not available for booking', {
+          serviceId: freshService.id,
+        });
+      }
+
+      let quote = await buildBookingQuote({
+        business: freshBusiness,
+        service: freshService,
+        input: req.body,
+        clientUserId: req.user.uid,
+      });
+
       if (couponDoc) {
         const freshCouponDoc = await transaction.get(collections.coupons().doc(couponDoc.id));
-        const freshCoupon = await validateCouponForBooking({
-          coupon: freshCouponDoc,
+        quote = await buildBookingQuote({
+          business: freshBusiness,
+          service: freshService,
+          input: req.body,
           clientUserId: req.user.uid,
-          businessId: business.id,
-          partySize: req.body.partySize,
+          couponDoc: freshCouponDoc,
         });
-        payload.couponId = freshCoupon.id;
-        payload.couponCode = freshCoupon.code;
-        payload.discountSnapshot = {
-          id: freshCoupon.id,
-          code: freshCoupon.code,
-          type: freshCoupon.type,
-          value: freshCoupon.value,
-          currency: 'CNY',
-        };
-        incrementCouponUsage(freshCoupon.id, transaction);
+        incrementCouponUsage(quote.coupon.id, transaction);
       }
+
+      const payload = buildBookingPayload(req.body, {
+        clientUserId: req.user.uid,
+        clientName: req.userProfile?.firstName || req.user.displayName || 'Client',
+        clientEmail: req.userProfile?.email || req.user.email || null,
+        clientPhone: req.userProfile?.phone || null,
+        clientImage: req.userProfile?.profileImageUrl || null,
+        businessId: freshBusiness.id,
+        businessOwnerId: freshBusiness.ownerId,
+        businessName: freshBusiness.title,
+        businessImage: freshBusiness.image,
+        serviceId: quote.serviceId,
+        serviceName: quote.serviceName,
+        serviceSnapshot: quote.serviceSnapshot,
+        couponId: quote.coupon?.id || null,
+        couponCode: quote.coupon?.code || null,
+        appliedCoupon: quote.appliedCoupon,
+        discountSnapshot: quote.appliedCoupon,
+        pricing: quote.pricing,
+        source: 'client_app',
+      });
 
       transaction.set(bookingRef, {
         ...payload,
+        checkIn: {
+          ...extractCheckIn(payload),
+          issuedAt: admin.firestore.FieldValue.serverTimestamp(),
+        },
         createdAt: admin.firestore.FieldValue.serverTimestamp(),
         updatedAt: admin.firestore.FieldValue.serverTimestamp(),
       });
+      responsePayload = payload;
     });
 
     await createNotification({
       recipientId: business.ownerId,
       title: 'New booking request',
-      body: `${payload.clientName} requested a booking at ${payload.bookingDate} ${payload.bookingTime}`,
+      body: `${responsePayload.clientName} requested a booking at ${responsePayload.bookingDate} ${responsePayload.bookingTime}`,
       type: 'booking_created',
       data: {bookingId: bookingRef.id, businessId: business.id},
     });
 
     res.status(201).json({
       success: true,
-      data: serializeBooking({id: bookingRef.id, ...payload, ...availability, createdAt: new Date().toISOString(), updatedAt: new Date().toISOString()}),
+      data: serializeBooking({
+        id: bookingRef.id,
+        ...responsePayload,
+        ...availability,
+        createdAt: new Date().toISOString(),
+        updatedAt: new Date().toISOString(),
+      }),
     });
   }));
 
   app.post('/client/bookings/:bookingId/cancel', requireAccountType('individual'), asyncHandler(async (req, res) => {
-    const bookingDoc = await collections.bookings().doc(req.params.bookingId).get();
+    const bookingRef = collections.bookings().doc(req.params.bookingId);
+    const bookingDoc = await bookingRef.get();
     if (!bookingDoc.exists) {
       throw createError(404, 'booking-not-found', 'Booking not found');
     }
     const booking = serializeBooking(bookingDoc);
     if (booking.clientUserId !== req.user.uid) {
       throw createError(403, 'forbidden-booking-access', 'You cannot modify this booking');
+    }
+    if (booking.checkIn?.status === 'checked_in') {
+      throw createError(400, 'booking-already-checked-in', 'Checked-in bookings cannot be cancelled');
     }
     if (!['pending', 'confirmed'].includes(booking.status)) {
       throw createError(400, 'invalid-booking-transition', 'Only pending or confirmed bookings can be cancelled');
@@ -305,14 +409,41 @@ function registerClientRoutes(app) {
       {status: 'cancelled', changedAt: new Date().toISOString(), changedBy: req.user.uid},
     ];
 
-    await collections.bookings().doc(req.params.bookingId).set({
-      status: 'cancelled',
-      cancelledAt: admin.firestore.FieldValue.serverTimestamp(),
-      cancelledBy: 'client',
-      cancellationReason: normalizeString(req.body.cancellationReason, {max: 500}) || 'Cancelled by client',
-      statusHistory: nextHistory,
-      updatedAt: admin.firestore.FieldValue.serverTimestamp(),
-    }, {merge: true});
+    await admin.firestore().runTransaction(async (transaction) => {
+      const freshBookingDoc = await transaction.get(bookingRef);
+      const freshBooking = serializeBooking(freshBookingDoc);
+      if (freshBooking.checkIn?.status === 'checked_in') {
+        throw createError(400, 'booking-already-checked-in', 'Checked-in bookings cannot be cancelled');
+      }
+      if (!['pending', 'confirmed'].includes(freshBooking.status)) {
+        throw createError(400, 'invalid-booking-transition', 'Only pending or confirmed bookings can be cancelled');
+      }
+
+      const update = {
+        status: 'cancelled',
+        cancelledAt: admin.firestore.FieldValue.serverTimestamp(),
+        cancelledBy: 'client',
+        cancellationReason: normalizeString(req.body.cancellationReason, {max: 500}) || 'Cancelled by client',
+        statusHistory: nextHistory,
+        updatedAt: admin.firestore.FieldValue.serverTimestamp(),
+      };
+      if (freshBooking.checkIn?.status === 'pending') {
+        update.checkIn = {
+          ...freshBooking.checkIn,
+          status: 'invalidated',
+          invalidatedAt: admin.firestore.FieldValue.serverTimestamp(),
+          invalidatedReason: 'booking_cancelled',
+        };
+      }
+
+      if (freshBooking.couponId && !freshBookingDoc.data().couponUsageReleasedAt) {
+        decrementCouponUsage(freshBooking.couponId, transaction);
+        update.couponUsageReleasedAt = admin.firestore.FieldValue.serverTimestamp();
+        update.couponUsageReleaseReason = 'client_cancelled';
+      }
+
+      transaction.set(bookingRef, update, {merge: true});
+    });
 
     await createNotification({
       recipientId: booking.businessOwnerId,
@@ -325,23 +456,63 @@ function registerClientRoutes(app) {
     res.json({success: true, data: {id: booking.id, status: 'cancelled'}});
   }));
 
+  app.post('/client/bookings/quote', requireAccountType('individual'), asyncHandler(async (req, res) => {
+    const businessDoc = await getBusinessOrThrow(req.body.businessId);
+    const business = serializeBusiness(businessDoc);
+    const {service} = await assertServiceBelongsToBusiness(req.body.serviceId, business.id);
+
+    let couponDoc = null;
+    if (req.body.couponId || req.body.couponCode) {
+      couponDoc = await findCouponForBusiness({
+        businessId: business.id,
+        couponId: req.body.couponId,
+        couponCode: req.body.couponCode,
+      });
+    }
+
+    const quote = await buildBookingQuote({
+      business,
+      service,
+      input: req.body,
+      clientUserId: req.user.uid,
+      couponDoc,
+    });
+
+    res.json({
+      success: true,
+      data: {
+        pricing: quote.pricing,
+        coupon: quote.coupon,
+      },
+    });
+  }));
+
   app.post('/client/coupons/validate', requireAccountType('individual'), asyncHandler(async (req, res) => {
     const businessId = normalizeString(req.body.businessId, {max: 120});
     if (!businessId) {
       throw createError(400, 'missing-field', 'businessId is required');
     }
+    const business = serializeBusiness(await getBusinessOrThrow(businessId));
+    const {service} = await assertServiceBelongsToBusiness(req.body.serviceId, business.id);
     const couponDoc = await findCouponForBusiness({
       businessId,
       couponId: req.body.couponId,
       couponCode: req.body.couponCode,
     });
-    const coupon = await validateCouponForBooking({
-      coupon: couponDoc,
+    const quote = await buildBookingQuote({
+      business,
+      service,
+      input: req.body,
       clientUserId: req.user.uid,
-      businessId,
-      partySize: normalizeNumber(req.body.partySize, {min: 1, max: 50, integer: true}) || 1,
+      couponDoc,
     });
-    res.json({success: true, data: coupon});
+    res.json({
+      success: true,
+      data: {
+        coupon: quote.coupon,
+        pricing: quote.pricing,
+      },
+    });
   }));
 
   app.get('/client/favorites', requireAccountType('individual'), asyncHandler(async (req, res) => {

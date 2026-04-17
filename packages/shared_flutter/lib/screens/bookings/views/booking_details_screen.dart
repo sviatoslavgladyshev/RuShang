@@ -7,6 +7,7 @@ import 'package:expandly/l10n/app_localizations.dart';
 import 'package:expandly/services/service_request_service.dart';
 import 'package:intl/intl.dart';
 import 'package:expandly/utils/account_type_manager.dart';
+import 'package:qr_flutter/qr_flutter.dart';
 
 class BookingDetailsScreen extends StatelessWidget {
   final ServiceRequestModel request;
@@ -59,6 +60,42 @@ class BookingDetailsScreen extends StatelessWidget {
     return locale.languageCode;
   }
 
+  String _formatMoney(double value, String currency) {
+    final hasDecimals = value.truncateToDouble() != value;
+    return '${value.toStringAsFixed(hasDecimals ? 2 : 0)} $currency';
+  }
+
+  bool _canDisplayClientQr() {
+    return request.status == ServiceRequestStatus.accepted &&
+        request.checkIn.isPending &&
+        (request.checkIn.token?.isNotEmpty ?? false);
+  }
+
+  String _checkInStatusText() {
+    if (request.checkIn.isCheckedIn) {
+      return 'Checked in';
+    }
+    if (request.checkIn.isInvalidated) {
+      return 'Check-in unavailable';
+    }
+    if (request.status == ServiceRequestStatus.accepted) {
+      return 'Ready for check-in';
+    }
+    if (request.status == ServiceRequestStatus.pending) {
+      return 'Available after business confirmation';
+    }
+    if (request.status == ServiceRequestStatus.cancelled) {
+      return 'Cancelled bookings cannot be checked in';
+    }
+    if (request.status == ServiceRequestStatus.rejected) {
+      return 'Rejected bookings cannot be checked in';
+    }
+    if (request.status == ServiceRequestStatus.completed) {
+      return 'Completed bookings cannot be checked in';
+    }
+    return 'Check-in unavailable';
+  }
+
   Future<void> _handleStatusAction(
     BuildContext context, {
     required Future<bool> Function() action,
@@ -86,6 +123,15 @@ class BookingDetailsScreen extends StatelessWidget {
     final localeStr = _getLocaleString(context);
     final dateTimeFormat = DateFormat.yMMMMd(localeStr);
     final isBusiness = AccountTypeManager.isBusiness();
+    final qrPayload = (_canDisplayClientQr() &&
+            request.checkIn.token != null &&
+            request.checkIn.token!.isNotEmpty)
+        ? BookingCheckInPayload(
+            type: 'booking_checkin',
+            bookingId: request.id,
+            token: request.checkIn.token!,
+          ).toJsonString()
+        : null;
 
     return AppScaffold(
       appBar: AppTopBar(
@@ -252,6 +298,13 @@ class BookingDetailsScreen extends StatelessWidget {
                 icon: Icons.work_outline,
                 label: l10n.service,
                 value: request.serviceName),
+            const SizedBox(height: defaultPadding / 1.2),
+            _DetailRow(
+              icon: Icons.group_outlined,
+              label: 'Party size',
+              value:
+                  '${request.partySize} ${request.partySize == 1 ? 'guest' : 'guests'}',
+            ),
             if (request.preferredDate != null &&
                 request.preferredTime != null) ...[
               const SizedBox(height: defaultPadding / 1.2),
@@ -277,6 +330,18 @@ class BookingDetailsScreen extends StatelessWidget {
                   icon: Icons.schedule,
                   label: l10n.scheduledTime,
                   value: request.scheduledTime!),
+            ],
+            if (request.couponCode != null &&
+                request.couponCode!.isNotEmpty) ...[
+              const SizedBox(height: defaultPadding / 1.2),
+              _DetailRow(
+                icon: Icons.local_offer_outlined,
+                label: 'Coupon',
+                value: request.couponTitle != null &&
+                        request.couponTitle!.trim().isNotEmpty
+                    ? '${request.couponCode} · ${request.couponTitle}'
+                    : request.couponCode!,
+              ),
             ],
             if (request.description != null &&
                 request.description!.isNotEmpty) ...[
@@ -317,8 +382,7 @@ class BookingDetailsScreen extends StatelessWidget {
                     value: request.userPhone!),
               ],
             ],
-            if (request.estimatedPrice != null ||
-                request.finalPrice != null) ...[
+            if (request.originalSubtotal > 0 || request.totalPrice > 0) ...[
               const SizedBox(height: defaultPadding),
               const AppDivider(),
               const SizedBox(height: defaultPadding),
@@ -328,20 +392,85 @@ class BookingDetailsScreen extends StatelessWidget {
                       .titleMedium
                       ?.copyWith(fontWeight: FontWeight.w700)),
               const SizedBox(height: defaultPadding / 1.5),
-              if (request.estimatedPrice != null)
-                _DetailRow(
-                  icon: Icons.attach_money,
-                  label: l10n.estimatedPrice,
-                  value: '${request.estimatedPrice} ${request.currency}',
+              _DetailRow(
+                icon: Icons.receipt_long_outlined,
+                label: 'Original subtotal',
+                value: _formatMoney(request.originalSubtotal, request.currency),
+              ),
+              const SizedBox(height: defaultPadding / 1.5),
+              _DetailRow(
+                icon: Icons.discount_outlined,
+                label: 'Discount',
+                value: _formatMoney(request.discountAmount, request.currency),
+              ),
+              const SizedBox(height: defaultPadding / 1.5),
+              _DetailRow(
+                icon: Icons.payments,
+                label: l10n.finalPrice,
+                value: _formatMoney(request.totalPrice, request.currency),
+              ),
+            ],
+            const SizedBox(height: defaultPadding),
+            const AppDivider(),
+            const SizedBox(height: defaultPadding),
+            Text('Check-in',
+                style: Theme.of(context)
+                    .textTheme
+                    .titleMedium
+                    ?.copyWith(fontWeight: FontWeight.w700)),
+            const SizedBox(height: defaultPadding / 1.5),
+            _DetailRow(
+              icon: Icons.qr_code_2_outlined,
+              label: 'Status',
+              value: _checkInStatusText(),
+            ),
+            const SizedBox(height: defaultPadding / 1.5),
+            _DetailRow(
+              icon: Icons.tag_outlined,
+              label: 'Booking ID',
+              value: request.id,
+            ),
+            if (request.checkIn.isCheckedIn &&
+                request.checkIn.checkedInAt != null) ...[
+              const SizedBox(height: defaultPadding / 1.5),
+              _DetailRow(
+                icon: Icons.verified_outlined,
+                label: 'Checked in at',
+                value: DateFormat.yMMMMd(localeStr)
+                    .add_Hm()
+                    .format(request.checkIn.checkedInAt!),
+              ),
+            ],
+            if (!isBusiness && qrPayload != null) ...[
+              const SizedBox(height: defaultPadding),
+              AppCard(
+                child: Padding(
+                  padding: const EdgeInsets.all(defaultPadding),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.center,
+                    children: [
+                      QrImageView(
+                        data: qrPayload,
+                        version: QrVersions.auto,
+                        size: 220,
+                        backgroundColor: Colors.white,
+                      ),
+                      const SizedBox(height: defaultPadding / 2),
+                      Text(
+                        'Present this QR code when you arrive so the business can check you in.',
+                        textAlign: TextAlign.center,
+                        style: Theme.of(context).textTheme.bodyMedium,
+                      ),
+                    ],
+                  ),
                 ),
-              if (request.finalPrice != null) ...[
-                const SizedBox(height: defaultPadding / 1.5),
-                _DetailRow(
-                  icon: Icons.payments,
-                  label: l10n.finalPrice,
-                  value: '${request.finalPrice} ${request.currency}',
-                ),
-              ],
+              ),
+            ] else if (!isBusiness) ...[
+              const SizedBox(height: defaultPadding / 2),
+              Text(
+                _checkInStatusText(),
+                style: Theme.of(context).textTheme.bodyMedium,
+              ),
             ],
             if (isBusiness &&
                 request.businessNotes != null &&
@@ -406,11 +535,14 @@ class BookingDetailsScreen extends StatelessWidget {
                   const SizedBox(width: defaultPadding),
                   Expanded(
                     child: ShadcnGhostButton(
-                      onPressed: () => _handleStatusAction(
-                        context,
-                        action: () => ServiceRequestService.cancel(request.id),
-                        successMessage: l10n.cancelled,
-                      ),
+                      onPressed: request.checkIn.isCheckedIn
+                          ? null
+                          : () => _handleStatusAction(
+                                context,
+                                action: () =>
+                                    ServiceRequestService.cancel(request.id),
+                                successMessage: l10n.cancelled,
+                              ),
                       child: Text(l10n.cancelled),
                     ),
                   ),
@@ -419,7 +551,8 @@ class BookingDetailsScreen extends StatelessWidget {
             ],
             if (!isBusiness &&
                 (request.status == ServiceRequestStatus.pending ||
-                    request.status == ServiceRequestStatus.accepted)) ...[
+                    request.status == ServiceRequestStatus.accepted) &&
+                !request.checkIn.isCheckedIn) ...[
               const SizedBox(height: defaultPadding),
               SizedBox(
                 width: double.infinity,

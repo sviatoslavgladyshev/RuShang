@@ -6,6 +6,7 @@ module.exports = {
   ...require('./src/utils/asyncHandler'),
   ...require('./src/utils/httpError'),
   businessesDomain: require('./src/domain/businesses'),
+  businessServicesDomain: require('./src/domain/businessServices'),
   bookingsDomain: require('./src/domain/bookings'),
   couponsDomain: require('./src/domain/coupons'),
   availabilityDomain: require('./src/domain/availability'),

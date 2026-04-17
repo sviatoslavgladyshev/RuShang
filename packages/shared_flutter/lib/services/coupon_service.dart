@@ -1,4 +1,5 @@
 import 'package:expandly/services/backend_api_service.dart';
+import 'package:expandly/services/service_request_service.dart';
 
 class CouponModel {
   const CouponModel({
@@ -18,10 +19,15 @@ class CouponModel {
     this.usageCount = 0,
     this.isActive = true,
     this.isPublic = true,
+    this.status = 'active',
+    this.firstTimeCustomerOnly = false,
+    this.applicableServiceIds = const <String>[],
     this.conditions = const <String, dynamic>{},
     this.createdBy,
     this.createdAt,
     this.updatedAt,
+    this.deletedAt,
+    this.deletedBy,
   });
 
   final String id;
@@ -40,10 +46,15 @@ class CouponModel {
   final int usageCount;
   final bool isActive;
   final bool isPublic;
+  final String status;
+  final bool firstTimeCustomerOnly;
+  final List<String> applicableServiceIds;
   final Map<String, dynamic> conditions;
   final String? createdBy;
   final DateTime? createdAt;
   final DateTime? updatedAt;
+  final DateTime? deletedAt;
+  final String? deletedBy;
 
   factory CouponModel.fromMap(Map<String, dynamic> map) {
     return CouponModel(
@@ -64,12 +75,22 @@ class CouponModel {
       usageCount: (map['usageCount'] as num?)?.toInt() ?? 0,
       isActive: map['isActive'] as bool? ?? true,
       isPublic: map['isPublic'] as bool? ?? true,
+      status: map['status'] as String? ?? 'active',
+      firstTimeCustomerOnly: map['firstTimeCustomerOnly'] as bool? ?? false,
+      applicableServiceIds: (map['applicableServiceIds'] as List<dynamic>? ??
+              map['applicableServices'] as List<dynamic>? ??
+              const [])
+          .map((item) => item.toString())
+          .where((item) => item.trim().isNotEmpty)
+          .toList(),
       conditions: map['conditions'] is Map<String, dynamic>
           ? Map<String, dynamic>.from(map['conditions'] as Map<String, dynamic>)
           : const <String, dynamic>{},
       createdBy: map['createdBy'] as String?,
       createdAt: DateTime.tryParse(map['createdAt']?.toString() ?? ''),
       updatedAt: DateTime.tryParse(map['updatedAt']?.toString() ?? ''),
+      deletedAt: DateTime.tryParse(map['deletedAt']?.toString() ?? ''),
+      deletedBy: map['deletedBy'] as String?,
     );
   }
 
@@ -89,6 +110,8 @@ class CouponModel {
       'perUserRedemptionLimit': perUserRedemptionLimit,
       'isActive': isActive,
       'isPublic': isPublic,
+      'firstTimeCustomerOnly': firstTimeCustomerOnly,
+      'applicableServiceIds': applicableServiceIds,
       'conditions': conditions,
     }..removeWhere((key, value) => value == null);
   }
@@ -150,11 +173,17 @@ class CouponService {
     );
   }
 
+  static Future<void> deleteCoupon(String couponId) async {
+    await BackendApiService.deleteBusiness('/business/coupons/$couponId');
+  }
+
   static Future<CouponModel> validateCoupon({
     required String businessId,
     String? couponId,
     String? couponCode,
     int partySize = 1,
+    double? subtotal,
+    String? serviceId,
   }) async {
     final response = await BackendApiService.postClient(
       '/client/coupons/validate',
@@ -163,8 +192,30 @@ class CouponService {
         'couponId': couponId,
         'couponCode': couponCode,
         'partySize': partySize,
+        'subtotal': subtotal,
+        'serviceId': serviceId,
       }..removeWhere((key, value) => value == null),
     );
-    return CouponModel.fromMap(Map<String, dynamic>.from(response['data']));
+    final data = Map<String, dynamic>.from(response['data'] as Map);
+    final couponData = data['coupon'] is Map
+        ? Map<String, dynamic>.from(data['coupon'] as Map)
+        : data;
+    return CouponModel.fromMap(couponData);
+  }
+
+  static Future<BookingQuoteModel> quoteCoupon({
+    required String businessId,
+    String? couponId,
+    String? couponCode,
+    int partySize = 1,
+    String? serviceId,
+  }) {
+    return ServiceRequestService.quote(
+      businessId: businessId,
+      couponId: couponId,
+      couponCode: couponCode,
+      partySize: partySize,
+      serviceId: serviceId,
+    );
   }
 }

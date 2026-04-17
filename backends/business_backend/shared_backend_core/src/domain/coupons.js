@@ -5,15 +5,35 @@ const {
   normalizeNumber,
   normalizeObject,
   normalizeString,
+  normalizeStringArray,
   requireString,
   pickDefinedEntries,
 } = require('../utils/helpers');
 
-const COUPON_TYPES = new Set(['percentage', 'fixed', 'special_offer', 'bundle']);
+const COUPON_TYPES = new Set(['percentage', 'fixed']);
+const COUPON_STATUS_ACTIVE = 'active';
+
+function isCouponDeleted(coupon) {
+  return coupon.deletedAt !== null && coupon.deletedAt !== undefined;
+}
+
+function getCouponStatus(coupon, now = new Date()) {
+  if (isCouponDeleted(coupon)) return 'deleted';
+  if (coupon.isActive === false) return 'inactive';
+  if (coupon.validFrom && new Date(coupon.validFrom) > now) return 'scheduled';
+  if (coupon.validUntil && new Date(coupon.validUntil) < now) return 'expired';
+  if (coupon.totalRedemptionLimit !== null && coupon.usageCount >= coupon.totalRedemptionLimit) {
+    return 'limit_reached';
+  }
+  return COUPON_STATUS_ACTIVE;
+}
 
 function serializeCoupon(doc) {
   const data = doc.data ? doc.data() : doc;
-  return {
+  const applicableServiceIds = Array.isArray(data.applicableServiceIds)
+    ? data.applicableServiceIds
+    : (Array.isArray(data.applicableServices) ? data.applicableServices : []);
+  const coupon = {
     id: doc.id || data.id,
     businessId: data.businessId,
     title: data.title,
@@ -30,10 +50,19 @@ function serializeCoupon(doc) {
     usageCount: data.usageCount ?? 0,
     isActive: data.isActive !== false,
     isPublic: data.isPublic !== false,
+    firstTimeCustomerOnly: data.firstTimeCustomerOnly === true,
+    applicableServiceIds,
+    applicableServices: applicableServiceIds,
     conditions: data.conditions || {},
     createdBy: data.createdBy || null,
     createdAt: data.createdAt || null,
     updatedAt: data.updatedAt || null,
+    deletedAt: data.deletedAt || null,
+    deletedBy: data.deletedBy || null,
+  };
+  return {
+    ...coupon,
+    status: getCouponStatus(coupon),
   };
 }
 
@@ -49,8 +78,22 @@ function buildCouponPayload(input, {businessId, createdBy, allowPartial = false}
   }
 
   if (type && !COUPON_TYPES.has(type)) {
-    throw createError(400, 'invalid-coupon-type', 'Unsupported coupon type', {type});
+    throw createError(400, 'invalid-coupon-type', 'Only fixed and percentage coupons are supported', {type});
   }
+
+  const value = input.value !== undefined ? normalizeNumber(input.value, {min: 0}) : undefined;
+  if (!allowPartial && value === undefined) {
+    throw createError(400, 'missing-field', 'value is required', {field: 'value'});
+  }
+  if (type === 'percentage' && value !== undefined && value > 100) {
+    throw createError(400, 'invalid-coupon-value', 'Percentage coupons cannot exceed 100%', {value});
+  }
+
+  const applicableServiceIds = input.applicableServiceIds !== undefined
+    ? normalizeStringArray(input.applicableServiceIds, {maxItems: 30, itemMax: 120})
+    : (input.applicableServices !== undefined
+      ? normalizeStringArray(input.applicableServices, {maxItems: 30, itemMax: 120})
+      : undefined);
 
   return pickDefinedEntries({
     businessId,
@@ -58,7 +101,7 @@ function buildCouponPayload(input, {businessId, createdBy, allowPartial = false}
     description: input.description !== undefined ? normalizeString(input.description, {max: 3000, allowEmpty: true}) || '' : undefined,
     code: code ? code.toUpperCase() : undefined,
     type,
-    value: input.value !== undefined ? normalizeNumber(input.value, {min: 0}) : undefined,
+    value,
     minimumSpend: input.minimumSpend !== undefined ? normalizeNumber(input.minimumSpend, {min: 0}) : undefined,
     minimumBookingRequirement: input.minimumBookingRequirement !== undefined ? normalizeNumber(input.minimumBookingRequirement, {min: 1, integer: true}) : undefined,
     validFrom: input.validFrom !== undefined ? requireString(input.validFrom, 'validFrom') : undefined,
@@ -68,16 +111,17 @@ function buildCouponPayload(input, {businessId, createdBy, allowPartial = false}
     usageCount: input.usageCount !== undefined ? normalizeNumber(input.usageCount, {min: 0, integer: true}) : undefined,
     isActive: input.isActive !== undefined ? normalizeBoolean(input.isActive, true) : undefined,
     isPublic: input.isPublic !== undefined ? normalizeBoolean(input.isPublic, true) : undefined,
+    firstTimeCustomerOnly: input.firstTimeCustomerOnly !== undefined ? normalizeBoolean(input.firstTimeCustomerOnly, false) : undefined,
+    applicableServiceIds,
     conditions: input.conditions !== undefined ? normalizeObject(input.conditions, {}) : undefined,
     createdBy,
+    deletedAt: input.deletedAt !== undefined ? input.deletedAt : undefined,
+    deletedBy: input.deletedBy !== undefined ? normalizeString(input.deletedBy, {max: 120}) : undefined,
   });
 }
 
 function isCouponActiveNow(coupon, now = new Date()) {
-  if (coupon.isActive === false) return false;
-  if (coupon.validFrom && new Date(coupon.validFrom) > now) return false;
-  if (coupon.validUntil && new Date(coupon.validUntil) < now) return false;
-  return true;
+  return getCouponStatus(coupon, now) === COUPON_STATUS_ACTIVE;
 }
 
 async function getCouponOrThrow(couponId) {
@@ -93,22 +137,72 @@ async function countUserCouponUsage({couponId, clientUserId}) {
       .where('couponId', '==', couponId)
       .where('clientUserId', '==', clientUserId)
       .get();
-  return snapshot.size;
+  return snapshot.docs
+      .map((doc) => doc.data())
+      .filter((booking) => !booking.couponUsageReleasedAt)
+      .length;
 }
 
-async function validateCouponForBooking({coupon, clientUserId, businessId, partySize}) {
+async function countUserBusinessBookings({businessId, clientUserId}) {
+  const snapshot = await collections.bookings()
+      .where('businessId', '==', businessId)
+      .where('clientUserId', '==', clientUserId)
+      .get();
+  return snapshot.docs
+      .map((doc) => doc.data())
+      .filter((booking) => !['cancelled', 'rejected'].includes(booking.status))
+      .length;
+}
+
+async function validateCouponForBooking({
+  coupon,
+  clientUserId,
+  businessId,
+  partySize,
+  subtotal,
+  serviceId,
+}) {
   const normalized = serializeCoupon(coupon);
   if (normalized.businessId !== businessId) {
     throw createError(400, 'coupon-business-mismatch', 'Coupon does not belong to the selected business');
   }
-  if (!isCouponActiveNow(normalized)) {
+  if (isCouponDeleted(normalized)) {
+    throw createError(404, 'coupon-not-found', 'Coupon not found');
+  }
+
+  const status = getCouponStatus(normalized);
+  if (status === 'inactive') {
     throw createError(400, 'coupon-inactive', 'Coupon is not currently active');
+  }
+  if (status === 'scheduled') {
+    throw createError(400, 'coupon-not-active-yet', 'Coupon is not active yet');
+  }
+  if (status === 'expired') {
+    throw createError(400, 'coupon-expired', 'Coupon has expired');
   }
   if (normalized.totalRedemptionLimit !== null && normalized.usageCount >= normalized.totalRedemptionLimit) {
     throw createError(400, 'coupon-limit-reached', 'Coupon redemption limit has been reached');
   }
   if (normalized.minimumBookingRequirement !== null && (partySize || 1) < normalized.minimumBookingRequirement) {
     throw createError(400, 'coupon-minimum-booking', 'Booking does not satisfy the coupon minimum booking requirement');
+  }
+  if (normalized.minimumSpend !== null && Number(subtotal || 0) < normalized.minimumSpend) {
+    throw createError(400, 'coupon-minimum-spend', 'Booking does not satisfy the coupon minimum spend', {
+      minimumSpend: normalized.minimumSpend,
+    });
+  }
+  if (normalized.applicableServiceIds.length > 0) {
+    if (!serviceId || !normalized.applicableServiceIds.includes(serviceId)) {
+      throw createError(400, 'coupon-not-applicable', 'Coupon does not apply to the selected service', {
+        serviceId,
+      });
+    }
+  }
+  if (normalized.firstTimeCustomerOnly) {
+    const priorBookings = await countUserBusinessBookings({businessId, clientUserId});
+    if (priorBookings > 0) {
+      throw createError(400, 'coupon-first-time-only', 'Coupon is only available to first-time customers');
+    }
   }
   if (normalized.perUserRedemptionLimit !== null) {
     const userUsage = await countUserCouponUsage({couponId: normalized.id, clientUserId});
@@ -134,12 +228,31 @@ async function incrementCouponUsage(couponId, transaction = null) {
   }, {merge: true});
 }
 
+async function decrementCouponUsage(couponId, transaction = null) {
+  const ref = collections.coupons().doc(couponId);
+  if (transaction) {
+    transaction.set(ref, {
+      usageCount: admin.firestore.FieldValue.increment(-1),
+      updatedAt: admin.firestore.FieldValue.serverTimestamp(),
+    }, {merge: true});
+    return;
+  }
+  await ref.set({
+    usageCount: admin.firestore.FieldValue.increment(-1),
+    updatedAt: admin.firestore.FieldValue.serverTimestamp(),
+  }, {merge: true});
+}
+
 module.exports = {
   COUPON_TYPES,
+  COUPON_STATUS_ACTIVE,
   serializeCoupon,
   buildCouponPayload,
+  getCouponStatus,
+  isCouponDeleted,
   isCouponActiveNow,
   getCouponOrThrow,
   validateCouponForBooking,
   incrementCouponUsage,
+  decrementCouponUsage,
 };

@@ -21,6 +21,8 @@ class _DiscoverScreenState extends State<DiscoverScreen> {
   List<BusinessModel> _businesses = [];
   bool _isLoading = true;
   String? _selectedCategory;
+  String _searchQuery = '';
+  String? _errorMessage;
 
   @override
   void initState() {
@@ -36,10 +38,14 @@ class _DiscoverScreenState extends State<DiscoverScreen> {
       setState(() {
         _businesses = businesses;
         _isLoading = false;
+        _errorMessage = null;
       });
-    } catch (_) {
+    } catch (error) {
       if (!mounted) return;
-      setState(() => _isLoading = false);
+      setState(() {
+        _isLoading = false;
+        _errorMessage = error.toString();
+      });
     }
   }
 
@@ -69,12 +75,22 @@ class _DiscoverScreenState extends State<DiscoverScreen> {
   }
 
   List<BusinessModel> get _visibleBusinesses {
-    if (_selectedCategory == null || _selectedCategory!.isEmpty) {
-      return _businesses;
-    }
-    return _businesses
-        .where((business) => business.category == _selectedCategory)
-        .toList();
+    return _businesses.where((business) {
+      final matchesCategory = _selectedCategory == null ||
+          _selectedCategory!.isEmpty ||
+          business.category == _selectedCategory;
+      final query = _searchQuery.trim().toLowerCase();
+      final matchesQuery = query.isEmpty ||
+          [
+            business.title,
+            business.category,
+            business.description,
+            business.address,
+          ].where((value) => value.trim().isNotEmpty).any(
+                (value) => value.toLowerCase().contains(query),
+              );
+      return matchesCategory && matchesQuery;
+    }).toList();
   }
 
   @override
@@ -86,9 +102,13 @@ class _DiscoverScreenState extends State<DiscoverScreen> {
       body: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          const Padding(
-            padding: EdgeInsets.all(defaultPadding),
-            child: SearchForm(),
+          Padding(
+            padding: const EdgeInsets.all(defaultPadding),
+            child: SearchForm(
+              onChanged: (value) {
+                setState(() => _searchQuery = value?.trim() ?? '');
+              },
+            ),
           ),
           if (_categories.isNotEmpty) ...[
             Padding(
@@ -142,15 +162,20 @@ class _DiscoverScreenState extends State<DiscoverScreen> {
                 Expanded(
                   child: Text(
                     _selectedCategory == null
-                        ? 'All businesses'
+                        ? (_searchQuery.isEmpty
+                            ? 'All businesses'
+                            : 'Results for "$_searchQuery"')
                         : _selectedCategory!,
                     style: Theme.of(context).textTheme.titleSmall,
                   ),
                 ),
-                if (_selectedCategory != null)
+                if (_selectedCategory != null || _searchQuery.isNotEmpty)
                   AppTextButton(
                     onPressed: () {
-                      setState(() => _selectedCategory = null);
+                      setState(() {
+                        _selectedCategory = null;
+                        _searchQuery = '';
+                      });
                     },
                     child: const Text('Clear filter'),
                   ),
@@ -160,45 +185,75 @@ class _DiscoverScreenState extends State<DiscoverScreen> {
           Expanded(
             child: _isLoading
                 ? const Center(child: AppSpinner())
-                : _visibleBusinesses.isEmpty
+                : _errorMessage != null
                     ? Center(
                         child: Padding(
                           padding: const EdgeInsets.all(defaultPadding * 2),
-                          child: Text(
-                            'No businesses match this category yet.',
-                            style: Theme.of(context).textTheme.bodyMedium,
-                            textAlign: TextAlign.center,
+                          child: Column(
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              Text(
+                                'Unable to load businesses right now.',
+                                style: Theme.of(context).textTheme.titleMedium,
+                                textAlign: TextAlign.center,
+                              ),
+                              const SizedBox(height: defaultPadding / 2),
+                              Text(
+                                _errorMessage!,
+                                style: Theme.of(context).textTheme.bodySmall,
+                                textAlign: TextAlign.center,
+                              ),
+                              const SizedBox(height: defaultPadding),
+                              AppTextButton(
+                                onPressed: _loadBusinesses,
+                                child: const Text('Try again'),
+                              ),
+                            ],
                           ),
                         ),
                       )
-                    : GridView.builder(
-                        padding: const EdgeInsets.all(defaultPadding),
-                        gridDelegate:
-                            const SliverGridDelegateWithFixedCrossAxisCount(
-                          crossAxisCount: 3,
-                          childAspectRatio: 0.7,
-                          crossAxisSpacing: defaultPadding / 2,
-                          mainAxisSpacing: defaultPadding / 2,
-                        ),
-                        itemCount: _visibleBusinesses.length,
-                        itemBuilder: (context, index) {
-                          final business = _visibleBusinesses[index];
-                          return BusinessCard(
-                            image: business.image,
-                            category: business.category,
-                            title: business.title,
-                            rating: business.rating,
-                            reviewCount: business.reviewCount,
-                            press: () {
-                              Navigator.pushNamed(
-                                context,
-                                productDetailsScreenRoute,
-                                arguments: business.id,
-                              );
-                            },
-                          );
-                        },
-                      ),
+                    : _visibleBusinesses.isEmpty
+                        ? Center(
+                            child: Padding(
+                              padding: const EdgeInsets.all(defaultPadding * 2),
+                              child: Text(
+                                'No businesses match your filters yet.',
+                                style: Theme.of(context).textTheme.bodyMedium,
+                                textAlign: TextAlign.center,
+                              ),
+                            ),
+                          )
+                        : RefreshIndicator(
+                            onRefresh: _loadBusinesses,
+                            child: GridView.builder(
+                              padding: const EdgeInsets.all(defaultPadding),
+                              gridDelegate:
+                                  const SliverGridDelegateWithFixedCrossAxisCount(
+                                crossAxisCount: 3,
+                                childAspectRatio: 0.7,
+                                crossAxisSpacing: defaultPadding / 2,
+                                mainAxisSpacing: defaultPadding / 2,
+                              ),
+                              itemCount: _visibleBusinesses.length,
+                              itemBuilder: (context, index) {
+                                final business = _visibleBusinesses[index];
+                                return BusinessCard(
+                                  image: business.image,
+                                  category: business.category,
+                                  title: business.title,
+                                  rating: business.rating,
+                                  reviewCount: business.reviewCount,
+                                  press: () {
+                                    Navigator.pushNamed(
+                                      context,
+                                      productDetailsScreenRoute,
+                                      arguments: business.id,
+                                    );
+                                  },
+                                );
+                              },
+                            ),
+                          ),
           ),
         ],
       ),

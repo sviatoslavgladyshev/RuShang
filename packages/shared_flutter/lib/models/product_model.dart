@@ -16,6 +16,7 @@ class BusinessModel {
   final List<String> photos;
   final List<String> amenities;
   final List<String> tags;
+  final List<String> servicePreview;
   final String? targetAudience,
       telegram,
       wechat,
@@ -52,6 +53,7 @@ class BusinessModel {
     this.photos = const <String>[],
     this.amenities = const <String>[],
     this.tags = const <String>[],
+    this.servicePreview = const <String>[],
     this.targetAudience,
     this.telegram,
     this.wechat,
@@ -155,6 +157,7 @@ class BusinessModel {
           : (fallbackImage.isNotEmpty ? <String>[fallbackImage] : const []),
       amenities: _parseStringList(map['amenities']),
       tags: _parseStringList(map['tags']),
+      servicePreview: _parseStringList(map['servicePreview']),
       targetAudience: map['targetAudience'] as String?,
       telegram:
           socialLinks['telegram'] as String? ?? map['telegram'] as String?,
@@ -201,6 +204,7 @@ class BusinessModel {
       'photos': photos,
       'amenities': amenities,
       'tags': tags,
+      'servicePreview': servicePreview,
       'targetAudience': targetAudience,
       'telegram': telegram,
       'wechat': wechat,
