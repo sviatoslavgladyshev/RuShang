@@ -1,5 +1,5 @@
-import 'package:shop/services/backend_api_service.dart';
-import 'package:shop/services/firebase_backend_service.dart';
+import 'package:expandly/services/backend_api_service.dart';
+import 'package:expandly/services/firebase_backend_service.dart';
 
 class B2BOfferModel {
   final String id;

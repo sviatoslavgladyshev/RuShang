@@ -1,6 +1,6 @@
-import 'package:shop/models/product_model.dart';
-import 'package:shop/services/availability_service.dart';
-import 'package:shop/services/backend_api_service.dart';
+import 'package:expandly/models/product_model.dart';
+import 'package:expandly/services/availability_service.dart';
+import 'package:expandly/services/backend_api_service.dart';
 
 class BusinessService {
   static Future<List<BusinessModel>> getBusinesses({

@@ -1,13 +1,15 @@
 import 'package:flutter/material.dart';
-import 'package:shop/components/shadcn_widgets.dart';
-import 'package:shop/components/app_toast.dart';
+import 'package:expandly/components/shadcn_widgets.dart';
+import 'package:expandly/components/app_toast.dart';
 import 'package:intl/intl.dart';
-import 'package:shop/l10n/app_localizations.dart';
-import 'package:shop/services/coupon_service.dart';
-import 'package:shop/services/service_request_service.dart';
-import 'package:shop/services/auth_service.dart';
-import 'package:shop/services/user_service.dart';
-import 'package:shop/components/custom_ui.dart';
+import 'package:expandly/l10n/app_localizations.dart';
+import 'package:expandly/services/coupon_service.dart';
+import 'package:expandly/services/service_request_service.dart';
+import 'package:expandly/services/auth_service.dart';
+import 'package:expandly/services/user_service.dart';
+import 'package:expandly/components/custom_date_picker.dart';
+import 'package:expandly/components/custom_time_picker.dart';
+import 'package:expandly/components/custom_ui.dart';
 
 import '../../../constants.dart';
 
@@ -42,40 +44,6 @@ class _BookingScreenState extends State<BookingScreen> {
     _descriptionController.dispose();
     _couponCodeController.dispose();
     super.dispose();
-  }
-
-  String _getLocaleString(BuildContext context) {
-    final locale = Localizations.localeOf(context);
-    if (locale.countryCode != null) {
-      return '${locale.languageCode}_${locale.countryCode}';
-    }
-    return locale.languageCode;
-  }
-
-  Future<void> _selectDate() async {
-    final DateTime? picked = await showDatePicker(
-      context: context,
-      initialDate: DateTime.now(),
-      firstDate: DateTime.now(),
-      lastDate: DateTime.now().add(const Duration(days: 365)),
-    );
-    if (picked != null && picked != _selectedDate) {
-      setState(() {
-        _selectedDate = picked;
-      });
-    }
-  }
-
-  Future<void> _selectTime() async {
-    final TimeOfDay? picked = await showTimePicker(
-      context: context,
-      initialTime: TimeOfDay.now(),
-    );
-    if (picked != null && picked != _selectedTime) {
-      setState(() {
-        _selectedTime = picked;
-      });
-    }
   }
 
   Future<void> _submitBooking() async {
@@ -238,68 +206,19 @@ class _BookingScreenState extends State<BookingScreen> {
             ),
             const SizedBox(height: defaultPadding * 1.5),
 
-            // Date Selection
-            Text(
-              l10n.selectDate,
-              style: Theme.of(context).textTheme.titleSmall,
-            ),
-            const SizedBox(height: defaultPadding / 2),
-            ShadcnGhostButton(
-              onPressed: _selectDate,
-              child: Row(
-                children: [
-                  const Icon(Icons.calendar_today),
-                  const SizedBox(width: defaultPadding),
-                  Expanded(
-                    child: Text(
-                      _selectedDate == null
-                          ? l10n.selectDate
-                          : DateFormat.yMMMMEEEEd(_getLocaleString(context))
-                              .format(_selectedDate!),
-                      style: Theme.of(context).textTheme.bodyLarge,
-                    ),
-                  ),
-                  if (_selectedDate != null)
-                    AppIconButton(
-                      icon: const Icon(Icons.clear, size: 20),
-                      onPressed: () {
-                        setState(() => _selectedDate = null);
-                      },
-                    ),
-                ],
-              ),
+            CustomDatePicker(
+              label: l10n.selectDate,
+              value: _selectedDate,
+              firstDate: DateTime.now(),
+              lastDate: DateTime.now().add(const Duration(days: 365)),
+              onChanged: (value) => setState(() => _selectedDate = value),
             ),
             const SizedBox(height: defaultPadding * 1.5),
 
-            // Time Selection
-            Text(
-              l10n.selectTime,
-              style: Theme.of(context).textTheme.titleSmall,
-            ),
-            const SizedBox(height: defaultPadding / 2),
-            ShadcnGhostButton(
-              onPressed: _selectTime,
-              child: Row(
-                children: [
-                  const Icon(Icons.access_time),
-                  const SizedBox(width: defaultPadding),
-                  Expanded(
-                    child: Text(
-                      _selectedTime == null
-                          ? l10n.selectTime
-                          : _selectedTime!.format(context),
-                      style: Theme.of(context).textTheme.bodyLarge,
-                    ),
-                  ),
-                  if (_selectedTime != null)
-                    AppIconButton(
-                      icon: const Icon(Icons.clear, size: 20),
-                      onPressed: () {
-                        setState(() => _selectedTime = null);
-                      },
-                    ),
-                ],
-              ),
+            CustomTimePicker(
+              label: l10n.selectTime,
+              value: _selectedTime,
+              onChanged: (value) => setState(() => _selectedTime = value),
             ),
             const SizedBox(height: defaultPadding * 1.5),
 
@@ -310,7 +229,7 @@ class _BookingScreenState extends State<BookingScreen> {
             const SizedBox(height: defaultPadding / 2),
             Row(
               children: [
-                IconButton(
+                AppIconButton(
                   onPressed: _partySize > 1
                       ? () => setState(() => _partySize -= 1)
                       : null,
@@ -324,7 +243,7 @@ class _BookingScreenState extends State<BookingScreen> {
                     ),
                   ),
                 ),
-                IconButton(
+                AppIconButton(
                   onPressed: _partySize < 20
                       ? () => setState(() => _partySize += 1)
                       : null,
@@ -362,7 +281,7 @@ class _BookingScreenState extends State<BookingScreen> {
                 style: Theme.of(context)
                     .textTheme
                     .bodyMedium
-                    ?.copyWith(color: Colors.green[700]),
+                    ?.copyWith(color: Theme.of(context).colorScheme.onSurface),
               ),
             ],
             const SizedBox(height: defaultPadding * 1.5),

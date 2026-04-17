@@ -1,5 +1,5 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
-import 'package:shop/models/offer_model.dart';
+import 'package:expandly/models/offer_model.dart';
 
 class OfferService {
   static final FirebaseFirestore _firestore = FirebaseFirestore.instance;

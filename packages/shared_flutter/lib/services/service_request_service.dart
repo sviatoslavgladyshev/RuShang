@@ -1,8 +1,8 @@
 import 'dart:async';
 
 import 'package:intl/intl.dart';
-import 'package:shop/services/backend_api_service.dart';
-import 'package:shop/utils/account_type_manager.dart';
+import 'package:expandly/services/backend_api_service.dart';
+import 'package:expandly/utils/account_type_manager.dart';
 
 /// Compatibility layer over the canonical backend booking API.
 enum ServiceRequestStatus {

@@ -10,6 +10,7 @@ class HomeSkeleton extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
+          const SizedBox(height: primaryTabHeaderContentGap),
           // Carousel skeleton
           const _SkeletonCarousel(),
           const SizedBox(height: defaultPadding),

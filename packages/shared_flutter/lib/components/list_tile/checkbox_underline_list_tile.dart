@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:shop/components/custom_ui.dart';
+import 'package:expandly/components/custom_ui.dart';
 
 import '../../constants.dart';
 

@@ -45,8 +45,7 @@ class AppColors {
   static const Color greyLight = Color(0xFFF8F8F9);
   static const Color greyDark = Color(0xFF1C1C25);
 
-  // Slightly lighter success green for better visibility
-  static const Color success = Color(0xFF006E5A);
+  static const Color success = Color(0xFF16161E);
   static const Color warning = Color(0xFFFFBE21);
   static const Color error = Color(0xFFEA5B5B);
 
@@ -58,7 +57,7 @@ class AppColors {
   static const Color russianRed = Color(0xFFD52B1E);
 
   static const Color productRed = Color(0xFFEA6262);
-  static const Color productGreen = Color(0xFFB1CC63);
+  static const Color productGreen = Color(0xFF16161E);
   static const Color productOrange = Color(0xFFFFBF5F);
   static const Color productTeal = Color(0xFF9FE1DD);
   static const Color productPurple = Color(0xFFC482DB);

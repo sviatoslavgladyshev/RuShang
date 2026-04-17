@@ -1,12 +1,12 @@
-import 'package:flutter/material.dart';
-import 'package:shop/components/custom_ui.dart';
-import 'package:shop/constants.dart';
-import 'package:shop/l10n/app_localizations.dart';
-import 'package:shop/models/product_model.dart';
-import 'package:shop/services/service_request_service.dart';
-import 'package:shop/components/Banner/S/banner_s_style_1.dart';
-import 'package:shop/components/Banner/S/banner_s_style_5.dart';
-import 'package:shop/route/screen_export.dart';
+import 'package:flutter/widgets.dart';
+import 'package:expandly/components/custom_ui.dart';
+import 'package:expandly/constants.dart';
+import 'package:expandly/l10n/app_localizations.dart';
+import 'package:expandly/models/product_model.dart';
+import 'package:expandly/services/service_request_service.dart';
+import 'package:expandly/components/Banner/S/banner_s_style_1.dart';
+import 'package:expandly/components/Banner/S/banner_s_style_5.dart';
+import 'package:expandly/route/screen_export.dart';
 import 'components/offer_carousel_and_categories.dart';
 import 'components/loaded_business_section.dart';
 import 'components/loaded_flash_sale.dart';
@@ -40,10 +40,13 @@ class _IndividualHomeScreenState extends State<IndividualHomeScreen> {
   Widget build(BuildContext context) {
     return AppScaffold(
       useSafeArea: false,
-      body: RefreshIndicator(
+      body: AppPullToRefresh(
         onRefresh: widget.onRefresh,
         child: CustomScrollView(
           slivers: [
+            const SliverToBoxAdapter(
+              child: SizedBox(height: primaryTabHeaderContentGap),
+            ),
             const SliverToBoxAdapter(child: OffersCarouselAndCategories()),
 
             // Show recent requests for individual users

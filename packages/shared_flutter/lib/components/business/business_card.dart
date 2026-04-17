@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_rating_bar/flutter_rating_bar.dart';
-import 'package:shop/components/custom_ui.dart';
-import 'package:shop/components/shadcn_widgets.dart';
-import 'package:shop/l10n/app_localizations.dart';
-import 'package:shop/utils/category_translator.dart';
+import 'package:expandly/components/custom_ui.dart';
+import 'package:expandly/components/shadcn_widgets.dart';
+import 'package:expandly/l10n/app_localizations.dart';
+import 'package:expandly/utils/category_translator.dart';
 
 import '../../constants.dart';
 import '../network_image_with_loader.dart';
@@ -239,7 +239,7 @@ class BusinessCard extends StatelessWidget {
       return const Color(0xFF8338EC); // Bright Purple
     } else if (categoryLower.contains('sport') ||
         categoryLower.contains('спорт')) {
-      return const Color(0xFF06FF00); // Bright Green
+      return const Color(0xFF16161E); // Black theme accent
     } else if (categoryLower.contains('shop') ||
         categoryLower.contains('магазин')) {
       return const Color(0xFFFF8500); // Bright Orange

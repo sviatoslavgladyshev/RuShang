@@ -1,7 +1,7 @@
 import 'dart:async';
 
 import 'package:cloud_firestore/cloud_firestore.dart';
-import 'package:shop/services/firebase_backend_service.dart';
+import 'package:expandly/services/firebase_backend_service.dart';
 
 class PresenceService {
   static Timer? _heartbeatTimer;

@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
-import 'package:shop/components/custom_ui.dart';
+import 'package:expandly/components/custom_ui.dart';
 import 'package:flutter_svg/flutter_svg.dart';
-import 'package:shop/constants.dart';
-import 'package:shop/l10n/app_localizations.dart';
-import 'package:shop/main.dart';
-import 'package:shop/core/colors.dart';
+import 'package:expandly/constants.dart';
+import 'package:expandly/l10n/app_localizations.dart';
+import 'package:expandly/main.dart';
+import 'package:expandly/core/colors.dart';
 
 class SelectLanguageScreen extends StatefulWidget {
   const SelectLanguageScreen({super.key});

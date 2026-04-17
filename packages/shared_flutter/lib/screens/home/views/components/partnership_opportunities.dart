@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
-import 'package:shop/components/business/business_card.dart';
-import 'package:shop/components/custom_ui.dart';
-import 'package:shop/constants.dart';
-import 'package:shop/models/product_model.dart';
-import 'package:shop/route/route_constants.dart';
-import 'package:shop/services/business_service.dart';
+import 'package:expandly/components/business/business_card.dart';
+import 'package:expandly/components/custom_ui.dart';
+import 'package:expandly/constants.dart';
+import 'package:expandly/models/product_model.dart';
+import 'package:expandly/route/route_constants.dart';
+import 'package:expandly/services/business_service.dart';
 
 class PartnershipOpportunities extends StatefulWidget {
   const PartnershipOpportunities({super.key});

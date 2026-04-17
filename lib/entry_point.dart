@@ -1,27 +1,27 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:shop/components/custom_ui.dart';
+import 'package:expandly/components/custom_ui.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:hugeicons/hugeicons.dart';
-import 'package:shop/l10n/app_localizations.dart';
+import 'package:expandly/l10n/app_localizations.dart';
 
-import 'package:shop/constants.dart';
-import 'package:shop/route/screen_export.dart';
-import 'package:shop/screens/messages/views/conversations_screen.dart';
-import 'package:shop/screens/offers/views/my_offers_screen.dart';
-import 'package:shop/screens/bookings/views/bookings_screen.dart';
-import 'package:shop/utils/account_type_manager.dart';
-import 'package:shop/route/route_constants.dart';
-import 'package:shop/services/location_service.dart';
-import 'package:shop/components/location_picker.dart';
-import 'package:shop/utils/translation_service.dart';
-import 'package:shop/services/user_service.dart';
+import 'package:expandly/constants.dart';
+import 'package:expandly/route/screen_export.dart';
+import 'package:expandly/screens/messages/views/conversations_screen.dart';
+import 'package:expandly/screens/offers/views/my_offers_screen.dart';
+import 'package:expandly/screens/bookings/views/bookings_screen.dart';
+import 'package:expandly/utils/account_type_manager.dart';
+import 'package:expandly/route/route_constants.dart';
+import 'package:expandly/services/location_service.dart';
+import 'package:expandly/components/location_picker.dart';
+import 'package:expandly/utils/translation_service.dart';
+import 'package:expandly/services/user_service.dart';
 import 'dart:async';
-import 'package:shop/components/logo.dart';
-import 'package:shop/route/custom_page_route.dart';
-import 'package:shop/services/auth_service.dart';
-import 'package:shop/services/chat_service.dart';
-import 'package:shop/services/user_service.dart';
+import 'package:expandly/components/logo.dart';
+import 'package:expandly/route/custom_page_route.dart';
+import 'package:expandly/services/auth_service.dart';
+import 'package:expandly/services/chat_service.dart';
+import 'package:expandly/services/user_service.dart';
 
 class EntryPoint extends StatefulWidget {
   const EntryPoint({super.key});

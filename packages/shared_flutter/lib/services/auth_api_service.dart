@@ -1,10 +1,10 @@
-import 'package:shop/services/auth_service.dart';
-import 'package:shop/services/backend_api_service.dart';
-import 'package:shop/services/business_offer_service.dart';
-import 'package:shop/services/business_service.dart';
-import 'package:shop/services/firebase_backend_service.dart';
-import 'package:shop/services/service_request_service.dart';
-import 'package:shop/services/user_service.dart';
+import 'package:expandly/services/auth_service.dart';
+import 'package:expandly/services/backend_api_service.dart';
+import 'package:expandly/services/business_offer_service.dart';
+import 'package:expandly/services/business_service.dart';
+import 'package:expandly/services/firebase_backend_service.dart';
+import 'package:expandly/services/service_request_service.dart';
+import 'package:expandly/services/user_service.dart';
 
 class AuthApiService {
   static Future<Map<String, dynamic>> sendEmailCode(

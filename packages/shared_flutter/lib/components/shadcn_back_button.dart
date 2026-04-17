@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:shop/constants.dart';
+import 'package:expandly/constants.dart';
 
 class ShadcnBackButton extends StatelessWidget {
   final VoidCallback? onPressed;

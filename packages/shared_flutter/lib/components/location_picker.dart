@@ -1,11 +1,11 @@
 import 'dart:async';
 import 'package:flutter/material.dart';
-import 'package:shop/components/custom_ui.dart';
-import 'package:shop/components/shadcn_widgets.dart';
-import 'package:shop/constants.dart';
-import 'package:shop/l10n/app_localizations.dart';
-import 'package:shop/services/location_service.dart';
-import 'package:shop/utils/translation_service.dart';
+import 'package:expandly/components/custom_ui.dart';
+import 'package:expandly/components/shadcn_widgets.dart';
+import 'package:expandly/constants.dart';
+import 'package:expandly/l10n/app_localizations.dart';
+import 'package:expandly/services/location_service.dart';
+import 'package:expandly/utils/translation_service.dart';
 
 class LocationPicker extends StatefulWidget {
   final LocationData? initialLocation;
@@ -35,11 +35,42 @@ class _LocationPickerState extends State<LocationPicker> {
   bool _isTranslatingList = false;
   Timer? _searchDebounce;
 
+  List<LocationData> get _chinaLocations {
+    final cities = LocationService.majorLocations
+        .where((loc) => _isChinaLocation(loc))
+        .toList();
+    cities.sort((a, b) {
+      if (a.city == 'Shanghai') return -1;
+      if (b.city == 'Shanghai') return 1;
+      return a.city.compareTo(b.city);
+    });
+    return cities;
+  }
+
+  bool _isChinaLocation(LocationData location) {
+    return (location.countryCode ?? '').toUpperCase() == 'CN' ||
+        location.country.toLowerCase() == 'china';
+  }
+
+  LocationData _resolveInitialLocation(LocationData? location) {
+    if (location != null && _isChinaLocation(location)) {
+      return location;
+    }
+    return _chinaLocations.firstWhere(
+      (loc) => loc.city == 'Shanghai',
+      orElse: () => _chinaLocations.first,
+    );
+  }
+
   @override
   void initState() {
     super.initState();
-    _selectedLocation = widget.initialLocation;
-    _filteredLocations = LocationService.majorLocations;
+    _selectedLocation = _resolveInitialLocation(widget.initialLocation);
+    if (widget.initialLocation == null ||
+        !_isChinaLocation(widget.initialLocation!)) {
+      unawaited(LocationService.saveLocation(_selectedLocation!));
+    }
+    _filteredLocations = _chinaLocations;
     _searchController.addListener(_onSearchChanged);
 
     WidgetsBinding.instance.addPostFrameCallback((_) {
@@ -83,6 +114,16 @@ class _LocationPickerState extends State<LocationPicker> {
   Future<void> _performSearch() async {
     final query = _searchController.text.trim();
 
+    if (query.isEmpty) {
+      setState(() {
+        _filteredLocations = _chinaLocations;
+        _isSearching = false;
+        _translatedNames.clear();
+      });
+      await _translateLocationList();
+      return;
+    }
+
     setState(() {
       _isSearching = true;
       _translatedNames.clear();
@@ -90,8 +131,25 @@ class _LocationPickerState extends State<LocationPicker> {
 
     try {
       final results = await LocationService.searchLocations(query);
+      final chinaResults = results.where(_isChinaLocation).toList();
+      final fallbackLocal = _chinaLocations.where((location) {
+        final lowerQuery = query.toLowerCase();
+        return location.city.toLowerCase().contains(lowerQuery) ||
+            location.country.toLowerCase().contains(lowerQuery);
+      }).toList();
+
+      final merged = <LocationData>[];
+      final seen = <String>{};
+      for (final location in [...chinaResults, ...fallbackLocal]) {
+        final key = '${location.city}_${location.country}';
+        if (!seen.contains(key)) {
+          merged.add(location);
+          seen.add(key);
+        }
+      }
+
       setState(() {
-        _filteredLocations = results;
+        _filteredLocations = merged;
         _isSearching = false;
       });
       await _translateLocationList();
@@ -203,11 +261,12 @@ class _LocationPickerState extends State<LocationPicker> {
 
     try {
       final location = await LocationService.autoDetectLocation();
+      final normalized = _resolveInitialLocation(location);
       if (location != null) {
-        setState(() => _selectedLocation = location);
-        await LocationService.saveLocation(location);
+        setState(() => _selectedLocation = normalized);
+        await LocationService.saveLocation(normalized);
         _translateLocationNames();
-        widget.onLocationSelected(location);
+        widget.onLocationSelected(normalized);
       }
     } catch (_) {
     } finally {

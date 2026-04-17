@@ -1,12 +1,12 @@
 import 'package:flutter/material.dart';
-import 'package:shop/components/custom_ui.dart';
-import 'package:shop/constants.dart';
-import 'package:shop/l10n/app_localizations.dart';
-import 'package:shop/services/service_request_service.dart';
-import 'package:shop/route/route_constants.dart';
-import 'package:shop/route/custom_page_route.dart';
-import 'package:shop/screens/bookings/views/bookings_screen.dart';
-import 'package:shop/core/text_styles.dart';
+import 'package:expandly/components/custom_ui.dart';
+import 'package:expandly/constants.dart';
+import 'package:expandly/l10n/app_localizations.dart';
+import 'package:expandly/services/service_request_service.dart';
+import 'package:expandly/route/route_constants.dart';
+import 'package:expandly/route/custom_page_route.dart';
+import 'package:expandly/screens/bookings/views/bookings_screen.dart';
+import 'package:expandly/core/text_styles.dart';
 import 'package:intl/intl.dart';
 
 class RecentRequestsSection extends StatelessWidget {
@@ -97,7 +97,7 @@ class _RequestCard extends StatelessWidget {
       case ServiceRequestStatus.inProgress:
         return Colors.purple;
       case ServiceRequestStatus.completed:
-        return Colors.green;
+        return Colors.black;
       case ServiceRequestStatus.rejected:
         return Colors.red;
       case ServiceRequestStatus.cancelled:

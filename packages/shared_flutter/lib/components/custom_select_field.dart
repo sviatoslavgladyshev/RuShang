@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:shop/constants.dart';
+import 'package:expandly/constants.dart';
 import 'text_styles.dart';
 
 class CustomSelectField extends StatefulWidget {

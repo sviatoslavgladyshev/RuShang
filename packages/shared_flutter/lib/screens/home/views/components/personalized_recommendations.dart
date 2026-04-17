@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
-import 'package:shop/components/business/business_card.dart';
-import 'package:shop/components/custom_ui.dart';
-import 'package:shop/constants.dart';
-import 'package:shop/l10n/app_localizations.dart';
-import 'package:shop/route/route_constants.dart';
-import 'package:shop/services/recommendation_service.dart';
-import 'package:shop/core/text_styles.dart';
+import 'package:expandly/components/business/business_card.dart';
+import 'package:expandly/components/custom_ui.dart';
+import 'package:expandly/constants.dart';
+import 'package:expandly/l10n/app_localizations.dart';
+import 'package:expandly/route/route_constants.dart';
+import 'package:expandly/services/recommendation_service.dart';
+import 'package:expandly/core/text_styles.dart';
 
 /// Personalized recommendations section for individual users
 class PersonalizedRecommendations extends StatefulWidget {
@@ -104,7 +104,7 @@ class _PersonalizedRecommendationsState
             child: Text(l10n.viewAll),
           ),
         ),
-        const SizedBox(height: defaultPadding / 4),
+        const SizedBox(height: defaultPadding / 2),
         SizedBox(
           height: 220,
           child: ListView.builder(
@@ -285,7 +285,7 @@ class _TrendingSectionState extends State<TrendingSection> {
           icon: Icons.trending_up,
           textStyle: Theme.of(context).textTheme.titleSmall,
         ),
-        const SizedBox(height: defaultPadding / 4),
+        const SizedBox(height: defaultPadding / 2),
         SizedBox(
           height: 180,
           child: ListView.builder(
@@ -409,6 +409,7 @@ class _B2BPartnerRecommendationsState extends State<B2BPartnerRecommendations> {
           icon: Icons.handshake_outlined,
           textStyle: Theme.of(context).textTheme.titleSmall,
         ),
+        const SizedBox(height: defaultPadding / 2),
         SizedBox(
           height: 220,
           child: ListView.builder(

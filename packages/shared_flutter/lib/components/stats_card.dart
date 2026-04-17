@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:shop/components/custom_ui.dart';
-import 'package:shop/constants.dart';
-import 'package:shop/core/text_styles.dart';
+import 'package:expandly/components/custom_ui.dart';
+import 'package:expandly/constants.dart';
+import 'package:expandly/core/text_styles.dart';
 
 Widget buildStatCard(BuildContext context, String title, String value,
     IconData icon, Color color) {

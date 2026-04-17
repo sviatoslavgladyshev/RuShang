@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 
 import 'package:flutter_svg/svg.dart';
-import 'package:shop/l10n/app_localizations.dart';
-import 'package:shop/components/shadcn_widgets.dart';
+import 'package:expandly/l10n/app_localizations.dart';
+import 'package:expandly/components/shadcn_widgets.dart';
 
 import 'banner_m.dart';
 

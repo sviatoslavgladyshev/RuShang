@@ -1,13 +1,14 @@
 import 'package:flutter/material.dart';
-import 'package:shop/entry_point.dart';
-import 'package:shop/route/custom_page_route.dart';
-import 'package:shop/route/screen_export.dart';
-import 'package:shop/screens/booking/views/booking_screen.dart';
-import 'package:shop/screens/messages/views/conversations_screen.dart';
-import 'package:shop/screens/offers/views/create_offer_screen.dart';
-import 'package:shop/screens/offers/views/my_offers_screen.dart';
-import 'package:shop/screens/offers/views/partner_details_screen.dart';
-import 'package:shop/services/recommendation_service.dart';
+import 'package:expandly/entry_point.dart';
+import 'package:expandly/route/custom_page_route.dart';
+import 'package:expandly/route/screen_export.dart';
+import 'package:expandly/screens/booking/views/booking_screen.dart';
+import 'package:expandly/screens/messages/views/conversations_screen.dart';
+import 'package:expandly/screens/offers/views/create_offer_screen.dart';
+import 'package:expandly/screens/offers/views/my_offers_screen.dart';
+import 'package:expandly/screens/offers/views/partner_details_screen.dart';
+import 'package:expandly/screens/dev_preview/views/dev_preview_hub_screen.dart';
+import 'package:expandly/services/recommendation_service.dart';
 
 Route<dynamic> generateClientRoute(RouteSettings settings) {
   return _generateRoute(settings, isBusinessApp: false);
@@ -111,6 +112,11 @@ Route<dynamic> _generateRoute(
       final partner = settings.arguments as RecommendedBusiness;
       return _route(
         PartnerDetailsScreen(partner: partner),
+        settings,
+      );
+    case devPreviewHubScreenRoute:
+      return _route(
+        DevPreviewHubScreen(isBusinessApp: isBusinessApp),
         settings,
       );
     case discoverScreenRoute:

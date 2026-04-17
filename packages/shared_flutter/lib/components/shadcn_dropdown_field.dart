@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:shop/constants.dart';
-import 'package:shop/components/custom_ui.dart';
+import 'package:expandly/constants.dart';
+import 'package:expandly/components/custom_ui.dart';
 import 'text_styles.dart';
 
 class ShadcnDropdownField extends StatelessWidget {

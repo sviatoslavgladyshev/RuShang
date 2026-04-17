@@ -31,25 +31,26 @@
 /// See route_constants.dart for all available routes.
 library;
 
-import 'package:shop/route/route_constants.dart';
+import 'package:expandly/route/route_constants.dart';
 
-/// Set this to preview a specific screen, or null for normal app flow
-///
-/// Quick examples:
-/// ```dart
-/// const String? devPreviewRoute = null; // Normal app
-/// const String? devPreviewRoute = accountScreenRoute; // Account screen
-/// const String? devPreviewRoute = conversationsScreenRoute; // Messages
-/// const String? devPreviewRoute = bookingsScreenRoute; // Bookings
-/// ```
-const String? devPreviewRoute = null;
+/// Enable with:
+/// flutter run --dart-define=RUSHANG_DEV_PREVIEW=true
+const bool devPreviewEnabled =
+    bool.fromEnvironment('RUSHANG_DEV_PREVIEW', defaultValue: false);
+
+/// Optional direct route when preview mode is enabled:
+/// flutter run --dart-define=RUSHANG_DEV_PREVIEW=true --dart-define=RUSHANG_DEV_PREVIEW_ROUTE=home
+const String devPreviewRoute =
+    String.fromEnvironment('RUSHANG_DEV_PREVIEW_ROUTE', defaultValue: '');
 
 /// Get the initial route based on dev preview settings
 String getInitialRoute() {
-  return devPreviewRoute ?? authCheckScreenRoute;
+  if (!devPreviewEnabled) return authCheckScreenRoute;
+  if (devPreviewRoute.isNotEmpty) return devPreviewRoute;
+  return devPreviewHubScreenRoute;
 }
 
 /// Check if dev preview mode is active
 bool isDevPreviewMode() {
-  return devPreviewRoute != null;
+  return devPreviewEnabled;
 }

@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
-import 'package:shop/l10n/app_localizations.dart';
-import 'package:shop/route/route_constants.dart';
-import 'package:shop/models/product_model.dart';
-import 'package:shop/core/text_styles.dart';
+import 'package:expandly/l10n/app_localizations.dart';
+import 'package:expandly/route/route_constants.dart';
+import 'package:expandly/models/product_model.dart';
+import 'package:expandly/core/text_styles.dart';
 
 import '/components/Banner/M/banner_m_with_counter.dart';
 import '../../../../components/business/business_card.dart';
@@ -34,9 +34,9 @@ class LoadedFlashSale extends StatelessWidget {
         SectionTitle(
           title: AppLocalizations.of(context)!.recommendedPlaces,
           textStyle: Theme.of(context).textTheme.titleSmall,
-          padding: const EdgeInsets.all(defaultPadding),
+          padding: const EdgeInsets.symmetric(horizontal: defaultPadding),
         ),
-        const SizedBox(height: defaultPadding / 4),
+        const SizedBox(height: defaultPadding / 2),
         SizedBox(
           height: 220,
           child: ListView.builder(
@@ -68,4 +68,3 @@ class LoadedFlashSale extends StatelessWidget {
     );
   }
 }
-

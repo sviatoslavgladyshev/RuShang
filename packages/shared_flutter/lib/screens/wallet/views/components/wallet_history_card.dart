@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:shop/components/custom_ui.dart';
+import 'package:expandly/components/custom_ui.dart';
 import 'package:flutter_svg/flutter_svg.dart';
-import 'package:shop/components/business/secondary_business_card.dart';
+import 'package:expandly/components/business/secondary_business_card.dart';
 
 import '../../../../constants.dart';
 

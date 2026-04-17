@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:shop/components/custom_ui.dart';
-import 'package:shop/components/custom_country_picker.dart';
-import 'package:shop/constants.dart';
-import 'package:shop/l10n/app_localizations.dart';
-import 'package:shop/utils/phone_formatter.dart';
+import 'package:expandly/components/custom_ui.dart';
+import 'package:expandly/components/custom_country_picker.dart';
+import 'package:expandly/constants.dart';
+import 'package:expandly/l10n/app_localizations.dart';
+import 'package:expandly/utils/phone_formatter.dart';
 
 class CustomPhoneInput extends StatefulWidget {
   final String? initialCountryCode;

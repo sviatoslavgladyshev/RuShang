@@ -1,12 +1,12 @@
 import 'dart:ui';
 import 'package:flutter/material.dart';
-import 'package:shop/components/custom_ui.dart';
-import 'package:shop/components/app_toast.dart';
+import 'package:expandly/components/custom_ui.dart';
+import 'package:expandly/components/app_toast.dart';
 import 'package:intl/intl.dart';
-import 'package:shop/constants.dart';
-import 'package:shop/l10n/app_localizations.dart';
-import 'package:shop/services/business_offer_service.dart';
-import 'package:shop/components/network_image_with_loader.dart';
+import 'package:expandly/constants.dart';
+import 'package:expandly/l10n/app_localizations.dart';
+import 'package:expandly/services/business_offer_service.dart';
+import 'package:expandly/components/network_image_with_loader.dart';
 
 // -----------------------------------------------------------------------------
 // MODELS

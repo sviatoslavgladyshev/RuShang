@@ -1,12 +1,12 @@
 import 'package:flutter/material.dart';
-import 'package:shop/route/custom_page_route.dart';
-import 'package:shop/components/shadcn_widgets.dart';
-import 'package:shop/components/app_toast.dart';
-import 'package:shop/constants.dart';
-import 'package:shop/l10n/app_localizations.dart';
-import 'package:shop/screens/messages/views/chat_screen.dart';
-import 'package:shop/services/chat_service.dart';
-import 'package:shop/components/custom_ui.dart';
+import 'package:expandly/route/custom_page_route.dart';
+import 'package:expandly/components/shadcn_widgets.dart';
+import 'package:expandly/components/app_toast.dart';
+import 'package:expandly/constants.dart';
+import 'package:expandly/l10n/app_localizations.dart';
+import 'package:expandly/screens/messages/views/chat_screen.dart';
+import 'package:expandly/services/chat_service.dart';
+import 'package:expandly/components/custom_ui.dart';
 
 /// Screen to start a new chat with a business
 /// Supports both user-to-business and B2B chats

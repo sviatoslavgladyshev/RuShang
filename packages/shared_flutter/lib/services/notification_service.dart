@@ -2,7 +2,7 @@ import 'dart:async';
 
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
-import 'package:shop/services/firebase_backend_service.dart';
+import 'package:expandly/services/firebase_backend_service.dart';
 
 class NotificationModel {
   final String id;

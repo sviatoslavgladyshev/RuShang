@@ -1,4 +1,4 @@
-import 'package:shop/models/product_model.dart';
+import 'package:expandly/models/product_model.dart';
 
 // Simple storage for published businesses
 // In a real app, this would be stored in a database

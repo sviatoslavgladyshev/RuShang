@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
-import 'package:shop/components/custom_ui.dart';
-import 'package:shop/components/shadcn_widgets.dart';
+import 'package:expandly/components/custom_ui.dart';
+import 'package:expandly/components/shadcn_widgets.dart';
 
 import '../../../../constants.dart';
 

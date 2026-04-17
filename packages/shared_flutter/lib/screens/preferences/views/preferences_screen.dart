@@ -1,14 +1,14 @@
 import 'package:flutter/material.dart';
-import 'package:shop/route/custom_page_route.dart';
+import 'package:expandly/route/custom_page_route.dart';
 import 'package:flutter_svg/flutter_svg.dart';
-import 'package:shop/constants.dart';
-import 'package:shop/l10n/app_localizations.dart';
-import 'package:shop/route/route_constants.dart';
-import 'package:shop/services/location_service.dart';
-import 'package:shop/components/location_picker.dart';
-import 'package:shop/utils/translation_service.dart';
+import 'package:expandly/constants.dart';
+import 'package:expandly/l10n/app_localizations.dart';
+import 'package:expandly/route/route_constants.dart';
+import 'package:expandly/services/location_service.dart';
+import 'package:expandly/components/location_picker.dart';
+import 'package:expandly/utils/translation_service.dart';
 import 'components/preference_list_tile.dart';
-import 'package:shop/components/custom_ui.dart';
+import 'package:expandly/components/custom_ui.dart';
 
 class PreferencesScreen extends StatefulWidget {
   const PreferencesScreen({super.key});

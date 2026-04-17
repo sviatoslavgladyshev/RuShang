@@ -1,25 +1,25 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:firebase_auth/firebase_auth.dart';
-import 'package:shop/app/product_context.dart';
-import 'package:shop/components/custom_ui.dart';
+import 'package:expandly/app/product_context.dart';
+import 'package:expandly/components/custom_ui.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:hugeicons/hugeicons.dart';
-import 'package:shop/l10n/app_localizations.dart';
+import 'package:expandly/l10n/app_localizations.dart';
 
-import 'package:shop/constants.dart';
-import 'package:shop/route/screen_export.dart';
-import 'package:shop/screens/offers/views/my_offers_screen.dart';
-import 'package:shop/utils/account_type_manager.dart';
-import 'package:shop/services/location_service.dart';
-import 'package:shop/components/location_picker.dart';
-import 'package:shop/utils/translation_service.dart';
-import 'package:shop/services/user_service.dart';
-import 'package:shop/services/presence_service.dart';
+import 'package:expandly/constants.dart';
+import 'package:expandly/route/screen_export.dart';
+import 'package:expandly/screens/offers/views/my_offers_screen.dart';
+import 'package:expandly/utils/account_type_manager.dart';
+import 'package:expandly/services/location_service.dart';
+import 'package:expandly/components/location_picker.dart';
+import 'package:expandly/utils/translation_service.dart';
+import 'package:expandly/services/user_service.dart';
+import 'package:expandly/services/presence_service.dart';
 import 'dart:async';
-import 'package:shop/components/logo.dart';
-import 'package:shop/route/custom_page_route.dart';
-import 'package:shop/services/auth_service.dart';
+import 'package:expandly/components/logo.dart';
+import 'package:expandly/route/custom_page_route.dart';
+import 'package:expandly/services/auth_service.dart';
 
 class EntryPoint extends StatefulWidget {
   const EntryPoint({super.key});
@@ -391,7 +391,7 @@ class _EntryPointState extends State<EntryPoint> {
           clipBehavior: Clip.none,
           children: [
             Container(
-              padding: const EdgeInsets.only(top: defaultPadding / 2),
+              padding: const EdgeInsets.only(top: defaultPadding * 0.375),
               decoration: BoxDecoration(
                 color: Theme.of(context).brightness == Brightness.light
                     ? whiteColor
@@ -767,40 +767,42 @@ class _EntryPointState extends State<EntryPoint> {
     required String label,
   }) {
     final bool active = _currentIndex == index;
-    final isDarkLocal = Theme.of(context).brightness == Brightness.dark;
-    final grayInactive =
-        isDarkLocal ? Colors.grey.shade400 : Colors.grey.shade600;
-    final textColor = active ? Colors.black : grayInactive;
 
     return Expanded(
       child: GestureDetector(
+        behavior: HitTestBehavior.opaque,
         onTap: () {
           if (index != _currentIndex) setState(() => _currentIndex = index);
         },
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            const SizedBox(height: 2),
-            active
-                ? Container(
-                    height: 36,
-                    width: 36,
-                    decoration: const BoxDecoration(
-                      color: Colors.black,
-                      shape: BoxShape.circle,
-                    ),
-                    alignment: Alignment.center,
-                    child: Padding(
-                      padding: const EdgeInsets.only(bottom: 0),
-                      child: IconTheme(
-                        data: const IconThemeData(color: Colors.white),
-                        child: activeIcon,
-                      ),
-                    ),
-                  )
-                : icon,
-            const SizedBox(height: 2),
-          ],
+        child: SizedBox(
+          height: 54,
+          child: Center(
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                const SizedBox(height: 2),
+                active
+                    ? Container(
+                        height: 36,
+                        width: 36,
+                        decoration: const BoxDecoration(
+                          color: Colors.black,
+                          shape: BoxShape.circle,
+                        ),
+                        alignment: Alignment.center,
+                        child: Padding(
+                          padding: const EdgeInsets.only(bottom: 0),
+                          child: IconTheme(
+                            data: const IconThemeData(color: Colors.white),
+                            child: activeIcon,
+                          ),
+                        ),
+                      )
+                    : icon,
+                const SizedBox(height: 2),
+              ],
+            ),
+          ),
         ),
       ),
     );

@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
-import 'package:shop/components/business/business_card.dart';
-import 'package:shop/components/business/secondary_business_card.dart';
-import 'package:shop/models/product_model.dart';
-import 'package:shop/route/route_constants.dart';
-import 'package:shop/core/text_styles.dart';
+import 'package:expandly/components/business/business_card.dart';
+import 'package:expandly/components/business/secondary_business_card.dart';
+import 'package:expandly/models/product_model.dart';
+import 'package:expandly/route/route_constants.dart';
+import 'package:expandly/core/text_styles.dart';
 
 import '../../../../constants.dart';
 
@@ -29,6 +29,7 @@ class LoadedBusinessSection extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         SectionTitle(title: title),
+        const SizedBox(height: defaultPadding / 2),
         SizedBox(
           height: isSecondary ? 114 : 220,
           child: ListView.builder(
@@ -75,4 +76,3 @@ class LoadedBusinessSection extends StatelessWidget {
     );
   }
 }
-

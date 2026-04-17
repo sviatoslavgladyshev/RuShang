@@ -1,13 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:shop/app/product_context.dart';
-import 'package:shop/components/custom_loader.dart';
-import 'package:shop/components/custom_ui.dart';
-import 'package:shop/route/route_constants.dart';
-import 'package:shop/services/auth_service.dart';
-import 'package:shop/services/notification_service.dart';
-import 'package:shop/services/presence_service.dart';
-import 'package:shop/utils/account_type_manager.dart';
+import 'package:expandly/app/product_context.dart';
+import 'package:expandly/components/custom_loader.dart';
+import 'package:expandly/components/custom_ui.dart';
+import 'package:expandly/route/route_constants.dart';
+import 'package:expandly/services/auth_service.dart';
+import 'package:expandly/services/notification_service.dart';
+import 'package:expandly/services/presence_service.dart';
+import 'package:expandly/utils/account_type_manager.dart';
 
 class AuthCheckScreen extends StatefulWidget {
   const AuthCheckScreen({super.key});

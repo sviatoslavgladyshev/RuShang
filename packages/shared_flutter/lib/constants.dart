@@ -57,6 +57,8 @@ const Color statCardBlueColor = colors.AppColors.statCardBlue;
 const Color statCardAmberColor = colors.AppColors.statCardAmber;
 
 const double defaultPadding = spacing.AppSpacing.defaultPadding;
+const double tabHeaderContentGap = defaultPadding / 2;
+const double primaryTabHeaderContentGap = defaultPadding * 0.75;
 const double defaultBorderRadious = spacing.AppSpacing.defaultBorderRadius;
 const Duration defaultDuration = spacing.AppDurations.defaultAnimation;
 

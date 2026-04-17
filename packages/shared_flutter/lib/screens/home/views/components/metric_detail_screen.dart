@@ -2,12 +2,12 @@ import 'dart:math' as math;
 import 'dart:ui'; // Required for PathMetrics
 import 'package:intl/intl.dart' as intl;
 import 'package:flutter/material.dart';
-import 'package:shop/components/custom_ui.dart';
-import 'package:shop/constants.dart';
-import 'package:shop/l10n/app_localizations.dart';
-import 'package:shop/components/shadcn_widgets.dart';
-import 'package:shop/components/metric_calendar.dart';
-import 'package:shop/components/time_frame_button.dart';
+import 'package:expandly/components/custom_ui.dart';
+import 'package:expandly/constants.dart';
+import 'package:expandly/l10n/app_localizations.dart';
+import 'package:expandly/components/shadcn_widgets.dart';
+import 'package:expandly/components/metric_calendar.dart';
+import 'package:expandly/components/time_frame_button.dart';
 
 // --- HELPERS ---
 

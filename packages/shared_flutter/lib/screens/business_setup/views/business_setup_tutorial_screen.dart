@@ -1,18 +1,18 @@
 import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:shop/constants.dart';
-import 'package:shop/l10n/app_localizations.dart';
-import 'package:shop/screens/auth/views/components/custom_phone_input.dart';
-import 'package:shop/models/category_model.dart';
-import 'package:shop/entry_point.dart';
-import 'package:shop/components/custom_text_field.dart';
-import 'package:shop/components/shadcn_dropdown_field.dart';
-import 'package:shop/components/image_uploader_field.dart';
-import 'package:shop/components/text_styles.dart';
-import 'package:shop/components/shadcn_widgets.dart';
-import 'package:shop/components/shadcn_popover.dart';
-import 'package:shop/components/custom_ui.dart';
+import 'package:expandly/constants.dart';
+import 'package:expandly/l10n/app_localizations.dart';
+import 'package:expandly/screens/auth/views/components/custom_phone_input.dart';
+import 'package:expandly/models/category_model.dart';
+import 'package:expandly/entry_point.dart';
+import 'package:expandly/components/custom_text_field.dart';
+import 'package:expandly/components/shadcn_dropdown_field.dart';
+import 'package:expandly/components/image_uploader_field.dart';
+import 'package:expandly/components/text_styles.dart';
+import 'package:expandly/components/shadcn_widgets.dart';
+import 'package:expandly/components/shadcn_popover.dart';
+import 'package:expandly/components/custom_ui.dart';
 
 class BusinessSetupTutorialScreen extends StatefulWidget {
   const BusinessSetupTutorialScreen({super.key});

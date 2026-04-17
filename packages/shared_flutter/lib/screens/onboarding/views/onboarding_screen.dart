@@ -1,14 +1,14 @@
 import 'package:flutter/material.dart';
-import 'package:shop/components/custom_ui.dart';
+import 'package:expandly/components/custom_ui.dart';
 import 'package:flutter_svg/svg.dart';
-import 'package:shop/components/dot_indicators.dart';
-import 'package:shop/constants.dart';
-import 'package:shop/route/route_constants.dart';
-import 'package:shop/main.dart';
-import 'package:shop/l10n/app_localizations.dart';
-import 'package:shop/core/colors.dart';
-import 'package:shop/models/onbord_model.dart';
-import 'package:shop/components/shadcn_widgets.dart';
+import 'package:expandly/components/dot_indicators.dart';
+import 'package:expandly/constants.dart';
+import 'package:expandly/route/route_constants.dart';
+import 'package:expandly/main.dart';
+import 'package:expandly/l10n/app_localizations.dart';
+import 'package:expandly/core/colors.dart';
+import 'package:expandly/models/onbord_model.dart';
+import 'package:expandly/components/shadcn_widgets.dart';
 import 'components/onboarding_content.dart';
 
 class OnboardingScreen extends StatefulWidget {

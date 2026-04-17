@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:shop/components/custom_ui.dart';
+import 'package:expandly/components/custom_ui.dart';
 
 // Small set of shadcn-style helper widgets used to gradually migrate UI.
 // These intentionally avoid depending on any external shadcn package APIs —

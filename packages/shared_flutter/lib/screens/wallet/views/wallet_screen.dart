@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
-import 'package:shop/components/custom_ui.dart';
-import 'package:shop/constants.dart';
-import 'package:shop/l10n/app_localizations.dart';
-import 'package:shop/models/product_model.dart';
-import 'package:shop/utils/category_translator.dart';
+import 'package:expandly/components/custom_ui.dart';
+import 'package:expandly/constants.dart';
+import 'package:expandly/l10n/app_localizations.dart';
+import 'package:expandly/models/product_model.dart';
+import 'package:expandly/utils/category_translator.dart';
 
 import 'components/wallet_balance_card.dart';
 import 'components/wallet_history_card.dart';

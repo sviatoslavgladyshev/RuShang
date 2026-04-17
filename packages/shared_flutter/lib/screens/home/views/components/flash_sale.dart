@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
-import 'package:shop/components/custom_ui.dart';
-import 'package:shop/l10n/app_localizations.dart';
-import 'package:shop/route/route_constants.dart';
-import 'package:shop/models/product_model.dart';
-import 'package:shop/services/business_service.dart';
+import 'package:expandly/components/custom_ui.dart';
+import 'package:expandly/l10n/app_localizations.dart';
+import 'package:expandly/route/route_constants.dart';
+import 'package:expandly/models/product_model.dart';
+import 'package:expandly/services/business_service.dart';
 
 import '/components/Banner/M/banner_m_with_counter.dart';
 import '../../../../components/business/business_card.dart';

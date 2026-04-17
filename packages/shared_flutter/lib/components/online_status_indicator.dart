@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:shop/services/presence_service.dart';
+import 'package:expandly/services/presence_service.dart';
 
 /// A widget that displays online status with a colored indicator
 class OnlineStatusIndicator extends StatelessWidget {
@@ -52,7 +52,7 @@ class OnlineStatusIndicator extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final color = isOnline ? Colors.green : Colors.grey;
+    final color = isOnline ? Colors.black : Colors.grey;
 
     if (showText) {
       return Row(
@@ -71,7 +71,7 @@ class OnlineStatusIndicator extends StatelessWidget {
               boxShadow: isOnline
                   ? [
                       BoxShadow(
-                        color: Colors.green.withValues(alpha: 0.4),
+                        color: Colors.black.withValues(alpha: 0.4),
                         blurRadius: 4,
                         spreadRadius: 1,
                       )
@@ -84,7 +84,7 @@ class OnlineStatusIndicator extends StatelessWidget {
             _lastSeenText,
             style: TextStyle(
               fontSize: 12,
-              color: isOnline ? Colors.green : Colors.grey,
+              color: isOnline ? Colors.black : Colors.grey,
               fontWeight: isOnline ? FontWeight.w500 : FontWeight.normal,
             ),
           ),
@@ -105,7 +105,7 @@ class OnlineStatusIndicator extends StatelessWidget {
         boxShadow: isOnline
             ? [
                 BoxShadow(
-                  color: Colors.green.withValues(alpha: 0.4),
+                  color: Colors.black.withValues(alpha: 0.4),
                   blurRadius: 4,
                   spreadRadius: 1,
                 )
@@ -173,4 +173,3 @@ class StreamingBusinessOnlineStatus extends StatelessWidget {
     );
   }
 }
-

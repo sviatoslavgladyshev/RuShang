@@ -1,25 +1,26 @@
 import 'dart:async';
 import 'dart:io';
 
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:hugeicons/hugeicons.dart';
 import 'package:image_picker/image_picker.dart';
-import 'package:shop/app/product_context.dart';
-import 'package:shop/components/app_toast.dart';
-import 'package:shop/components/custom_country_picker.dart';
-import 'package:shop/components/custom_ui.dart';
-import 'package:shop/components/shadcn_widgets.dart';
-import 'package:shop/constants.dart';
-import 'package:shop/l10n/app_localizations.dart';
-import 'package:shop/models/category_model.dart';
-import 'package:shop/route/route_constants.dart';
-import 'package:shop/services/auth_api_service.dart';
-import 'package:shop/services/auth_service.dart';
-import 'package:shop/services/google_places_service.dart';
-import 'package:shop/services/image_upload_service.dart';
-import 'package:shop/services/user_service.dart';
-import 'package:shop/utils/phone_formatter.dart';
+import 'package:expandly/app/product_context.dart';
+import 'package:expandly/components/app_toast.dart';
+import 'package:expandly/components/custom_country_picker.dart';
+import 'package:expandly/components/custom_ui.dart';
+import 'package:expandly/components/shadcn_widgets.dart';
+import 'package:expandly/constants.dart';
+import 'package:expandly/l10n/app_localizations.dart';
+import 'package:expandly/models/category_model.dart';
+import 'package:expandly/route/route_constants.dart';
+import 'package:expandly/services/auth_api_service.dart';
+import 'package:expandly/services/auth_service.dart';
+import 'package:expandly/services/google_places_service.dart';
+import 'package:expandly/services/image_upload_service.dart';
+import 'package:expandly/services/user_service.dart';
+import 'package:expandly/utils/phone_formatter.dart';
 
 import 'components/auth_image_carousel.dart';
 import 'components/google_mark.dart';
@@ -34,17 +35,12 @@ class SignUpScreen extends StatefulWidget {
 class _SignUpScreenState extends State<SignUpScreen> {
   int _currentStep = 1;
   bool _isSigningIn = false;
-  bool _isCreatingEmailAccount = false;
+  bool _isAppleSigningIn = false;
+  bool _isGuestSigningIn = false;
   bool _isSubmittingBusiness = false;
   bool _isBlockingScreen = false;
-  bool _obscurePassword = true;
-  bool _obscureConfirmPassword = true;
 
   final TextEditingController _fullNameController = TextEditingController();
-  final TextEditingController _emailController = TextEditingController();
-  final TextEditingController _passwordController = TextEditingController();
-  final TextEditingController _confirmPasswordController =
-      TextEditingController();
 
   final TextEditingController _businessNameController = TextEditingController();
   final TextEditingController _businessDescriptionController =
@@ -83,9 +79,6 @@ class _SignUpScreenState extends State<SignUpScreen> {
   @override
   void dispose() {
     _fullNameController.dispose();
-    _emailController.dispose();
-    _passwordController.dispose();
-    _confirmPasswordController.dispose();
     _businessNameController.dispose();
     _businessDescriptionController.dispose();
     _businessAddressController.dispose();
@@ -141,6 +134,25 @@ class _SignUpScreenState extends State<SignUpScreen> {
       return;
     }
 
+    if (ProductContext.isClientApp && session.isAuthenticated) {
+      setState(() => _isBlockingScreen = true);
+      final registered = await _registerIndividualFromAuthProfile();
+      if (!mounted) return;
+
+      if (registered) {
+        setState(() => _isBlockingScreen = false);
+        Navigator.pushNamedAndRemoveUntil(
+          context,
+          authCheckScreenRoute,
+          (route) => false,
+        );
+        return;
+      }
+
+      setState(() => _isBlockingScreen = false);
+      return;
+    }
+
     if (mounted) {
       setState(() => _isBlockingScreen = false);
     }
@@ -153,10 +165,6 @@ class _SignUpScreenState extends State<SignUpScreen> {
         [firstName, lastName].where((part) => part.isNotEmpty).join(' ').trim();
     if (fullName.isNotEmpty && _fullNameController.text.trim().isEmpty) {
       _fullNameController.text = fullName;
-    }
-    final email = (profile['email'] as String? ?? '').trim();
-    if (email.isNotEmpty && _emailController.text.trim().isEmpty) {
-      _emailController.text = email;
     }
     final businessName = (profile['businessName'] as String? ?? '').trim();
     if (businessName.isNotEmpty &&
@@ -214,6 +222,40 @@ class _SignUpScreenState extends State<SignUpScreen> {
     );
   }
 
+  Future<bool> _registerIndividualFromAuthProfile() async {
+    final profile = UserService.getCurrentAuthUserProfile();
+    if (profile == null) {
+      return false;
+    }
+
+    final names = _splitFullName(
+      [
+        profile['firstName'] as String? ?? '',
+        profile['lastName'] as String? ?? '',
+      ].where((part) => part.trim().isNotEmpty).join(' '),
+    );
+
+    final response = await AuthApiService.registerIndividual(
+      email: profile['email'] as String? ?? '',
+      firstName: names.firstName,
+      lastName: names.lastName,
+      phone: profile['phone'] as String?,
+      profileImageUrl: profile['profileImageUrl'] as String?,
+    );
+    if (response['success'] == true) {
+      return true;
+    }
+
+    if (mounted) {
+      AppToast.show(
+        context,
+        message: 'We could not create your account right now. Please try again.',
+        backgroundColor: Theme.of(context).colorScheme.error,
+      );
+    }
+    return false;
+  }
+
   void _clearBusinessErrors({
     bool clearFormError = true,
     bool clearName = false,
@@ -266,25 +308,6 @@ class _SignUpScreenState extends State<SignUpScreen> {
     return fallback;
   }
 
-  String _friendlyAuthErrorMessage(Object error) {
-    final raw = AuthService.describeAuthError(error).toLowerCase();
-
-    if (raw.contains('email-already-in-use')) {
-      return 'This email is already registered. Try logging in instead.';
-    }
-    if (raw.contains('invalid-email')) {
-      return 'Please enter a valid email address.';
-    }
-    if (raw.contains('weak-password')) {
-      return 'Use a stronger password with at least 6 characters.';
-    }
-    if (raw.contains('network') || raw.contains('timeout')) {
-      return 'Your connection looks unstable. Please try again.';
-    }
-
-    return 'We could not create your account right now. Please try again.';
-  }
-
   bool _validateBusinessForm(AppLocalizations? l10n) {
     String? nameError;
     String? categoryError;
@@ -292,17 +315,16 @@ class _SignUpScreenState extends State<SignUpScreen> {
     String? websiteError;
 
     if (_businessNameController.text.trim().isEmpty) {
-      nameError =
-          l10n?.pleaseEnterBusinessNameSignup ?? 'Please enter your business name.';
+      nameError = l10n?.pleaseEnterBusinessNameSignup ??
+          'Please enter your business name.';
     }
 
     if (_businessCategory == null || _businessCategory!.trim().isEmpty) {
-      categoryError =
-          l10n?.pleaseSelectCategory ?? 'Please choose a category.';
+      categoryError = l10n?.pleaseSelectCategory ?? 'Please choose a category.';
     }
 
-    final phoneDigits =
-        PhoneFormatter.unformatPhoneNumber(_businessPhoneController.text.trim());
+    final phoneDigits = PhoneFormatter.unformatPhoneNumber(
+        _businessPhoneController.text.trim());
     if (_businessPhoneController.text.trim().isNotEmpty &&
         phoneDigits.length < 6) {
       phoneError = 'Please enter a valid phone number.';
@@ -362,126 +384,6 @@ class _SignUpScreenState extends State<SignUpScreen> {
       return Icons.spa_outlined;
     }
     return Icons.category_outlined;
-  }
-
-  Future<void> _handleEmailContinue() async {
-    if (_isCreatingEmailAccount) return;
-
-    final fullName = _fullNameController.text.trim();
-    final email = _emailController.text.trim();
-    final password = _passwordController.text;
-    final confirmPassword = _confirmPasswordController.text;
-
-    if (fullName.isEmpty) {
-      AppToast.show(
-        context,
-        message: 'Please enter your full name.',
-        backgroundColor: Theme.of(context).colorScheme.error,
-      );
-      return;
-    }
-    if (email.isEmpty || !email.contains('@')) {
-      AppToast.show(
-        context,
-        message: 'Please enter a valid email address.',
-        backgroundColor: Theme.of(context).colorScheme.error,
-      );
-      return;
-    }
-
-    final authProfile = UserService.getCurrentAuthUserProfile();
-    final hasExistingAuthSession = authProfile != null;
-    if (!hasExistingAuthSession) {
-      if (password.length < 6) {
-        AppToast.show(
-          context,
-          message: 'Use a password with at least 6 characters.',
-          backgroundColor: Theme.of(context).colorScheme.error,
-        );
-        return;
-      }
-      if (password != confirmPassword) {
-        AppToast.show(
-          context,
-          message: 'Passwords do not match.',
-          backgroundColor: Theme.of(context).colorScheme.error,
-        );
-        return;
-      }
-    }
-
-    setState(() => _isCreatingEmailAccount = true);
-    if (ProductContext.isBusinessApp) {
-      setState(() => _isBlockingScreen = true);
-    }
-    final names = _splitFullName(fullName);
-
-    try {
-      if (!hasExistingAuthSession) {
-        await AuthService.registerWithEmail(
-          email: email,
-          password: password,
-          firstName: names.firstName,
-          lastName: names.lastName,
-        );
-      }
-
-      final activeProfile = UserService.getCurrentAuthUserProfile();
-      final resolvedEmail = (activeProfile?['email'] as String?) ?? email;
-      await AuthService.sendEmailVerificationIfNeeded();
-
-      if (ProductContext.isBusinessApp) {
-        await _prepareBusinessBootstrap(
-          firstName: names.firstName,
-          lastName: names.lastName,
-          email: resolvedEmail,
-        );
-        if (!mounted) return;
-        setState(() {
-          _currentStep = 2;
-          _isBlockingScreen = false;
-        });
-        return;
-      }
-
-      final response = await AuthApiService.registerIndividual(
-        email: resolvedEmail,
-        firstName: names.firstName,
-        lastName: names.lastName,
-        phone: activeProfile?['phone'] as String?,
-        profileImageUrl: activeProfile?['profileImageUrl'] as String?,
-      );
-      if (!mounted) return;
-
-      if (response['success'] == true) {
-        Navigator.pushNamedAndRemoveUntil(
-          context,
-          authCheckScreenRoute,
-          (route) => false,
-        );
-        return;
-      }
-
-      AppToast.show(
-        context,
-        message: response['error'] as String? ?? 'Failed to create account.',
-        backgroundColor: Theme.of(context).colorScheme.error,
-      );
-    } catch (error) {
-      if (!mounted) return;
-      if (ProductContext.isBusinessApp) {
-        setState(() => _isBlockingScreen = false);
-      }
-      AppToast.show(
-        context,
-        message: _friendlyAuthErrorMessage(error),
-        backgroundColor: Theme.of(context).colorScheme.error,
-      );
-    } finally {
-      if (mounted) {
-        setState(() => _isCreatingEmailAccount = false);
-      }
-    }
   }
 
   Future<void> _handleGoogleContinue() async {
@@ -553,32 +455,9 @@ class _SignUpScreenState extends State<SignUpScreen> {
         return;
       }
 
-      final profile = UserService.getCurrentAuthUserProfile();
-      final names = _splitFullName(
-        [
-          profile?['firstName'] as String? ?? '',
-          profile?['lastName'] as String? ?? '',
-        ].where((part) => part.trim().isNotEmpty).join(' '),
-      );
-      final response = await AuthApiService.registerIndividual(
-        email: profile?['email'] as String? ?? '',
-        firstName: names.firstName,
-        lastName: names.lastName,
-        phone: profile?['phone'] as String?,
-        profileImageUrl: profile?['profileImageUrl'] as String?,
-      );
-      if (!mounted) return;
-
-      if (response['success'] != true) {
-        if (ProductContext.isBusinessApp) {
-          setState(() => _isBlockingScreen = false);
-        }
-      AppToast.show(
-        context,
-        message: 'We could not create your account right now. Please try again.',
-        backgroundColor: Theme.of(context).colorScheme.error,
-      );
-      return;
+      final registered = await _registerIndividualFromAuthProfile();
+      if (!mounted || !registered) {
+        return;
       }
 
       Navigator.pushNamedAndRemoveUntil(
@@ -623,6 +502,146 @@ class _SignUpScreenState extends State<SignUpScreen> {
     }
   }
 
+  Future<void> _handleAppleContinue() async {
+    if (_isAppleSigningIn) return;
+
+    setState(() => _isAppleSigningIn = true);
+    if (ProductContext.isBusinessApp) {
+      setState(() => _isBlockingScreen = true);
+    }
+
+    try {
+      final user = await AuthService.signInWithApple();
+      if (!mounted || user == null) return;
+
+      final session = await AuthService.resolveSession(
+        expectedAccountType: ProductContext.expectedAccountType,
+      );
+      if (!mounted) return;
+
+      if (session.state == AuthResolutionState.ready) {
+        if (ProductContext.isBusinessApp) {
+          setState(() => _isBlockingScreen = false);
+        }
+        Navigator.pushNamedAndRemoveUntil(
+          context,
+          authCheckScreenRoute,
+          (route) => false,
+        );
+        return;
+      }
+
+      if (session.state == AuthResolutionState.wrongProductAccountType) {
+        await AuthService.signOut();
+        if (!mounted) return;
+        if (ProductContext.isBusinessApp) {
+          setState(() => _isBlockingScreen = false);
+        }
+        AppToast.show(
+          context,
+          message: ProductContext.isBusinessApp
+              ? 'This account belongs in the client app.'
+              : 'This account belongs in the business app.',
+          backgroundColor: Theme.of(context).colorScheme.error,
+        );
+        return;
+      }
+
+      if (ProductContext.isBusinessApp) {
+        final profile = UserService.getCurrentAuthUserProfile();
+        if (profile != null) {
+          final names = _splitFullName(
+            [
+              profile['firstName'] as String? ?? '',
+              profile['lastName'] as String? ?? '',
+            ].where((part) => part.trim().isNotEmpty).join(' '),
+          );
+          await _prepareBusinessBootstrap(
+            firstName: names.firstName,
+            lastName: names.lastName,
+            email: profile['email'] as String?,
+          );
+          _prefillFromAuthProfile(profile);
+        }
+        if (!mounted) return;
+        setState(() {
+          _currentStep = 2;
+          _isBlockingScreen = false;
+        });
+        return;
+      }
+
+      final registered = await _registerIndividualFromAuthProfile();
+      if (!mounted || !registered) {
+        return;
+      }
+
+      Navigator.pushNamedAndRemoveUntil(
+        context,
+        authCheckScreenRoute,
+        (route) => false,
+      );
+    } on AppleAuthFlowException catch (error) {
+      if (!mounted) return;
+      if (ProductContext.isBusinessApp) {
+        setState(() => _isBlockingScreen = false);
+      }
+
+      AppToast.show(
+        context,
+        message: error.error == AppleAuthFlowError.notAvailable
+            ? 'Apple sign-in is not available on this device.'
+            : 'Apple sign-in failed. Please try again.',
+        backgroundColor: Theme.of(context).colorScheme.error,
+      );
+    } catch (_) {
+      if (!mounted) return;
+      if (ProductContext.isBusinessApp) {
+        setState(() => _isBlockingScreen = false);
+      }
+
+      AppToast.show(
+        context,
+        message: 'Apple sign-in failed. Please try again.',
+        backgroundColor: Theme.of(context).colorScheme.error,
+      );
+    } finally {
+      if (mounted) {
+        setState(() => _isAppleSigningIn = false);
+      }
+    }
+  }
+
+  Future<void> _handleGuestContinue() async {
+    if (_isGuestSigningIn) return;
+
+    setState(() => _isGuestSigningIn = true);
+
+    try {
+      final user = await AuthService.signInAsGuest(
+        accountType: ProductContext.expectedAccountType,
+      );
+      if (!mounted || user == null) return;
+
+      Navigator.pushNamedAndRemoveUntil(
+        context,
+        authCheckScreenRoute,
+        (route) => false,
+      );
+    } catch (error) {
+      if (!mounted) return;
+      AppToast.show(
+        context,
+        message: AuthService.describeAuthError(error),
+        backgroundColor: Theme.of(context).colorScheme.error,
+      );
+    } finally {
+      if (mounted) {
+        setState(() => _isGuestSigningIn = false);
+      }
+    }
+  }
+
   Future<void> _handleBusinessRegistration() async {
     final l10n = AppLocalizations.of(context);
     final authProfile = UserService.getCurrentAuthUserProfile();
@@ -630,7 +649,8 @@ class _SignUpScreenState extends State<SignUpScreen> {
     if (authProfile == null) {
       setState(() {
         _currentStep = 1;
-        _businessFormError = 'Please sign in again before finishing business setup.';
+        _businessFormError =
+            'Please sign in again before finishing business setup.';
       });
       return;
     }
@@ -902,7 +922,8 @@ class _SignUpScreenState extends State<SignUpScreen> {
                           index < _addressPredictions.length;
                           index++) ...[
                         GestureDetector(
-                          onTap: () => _selectAddress(_addressPredictions[index]),
+                          onTap: () =>
+                              _selectAddress(_addressPredictions[index]),
                           child: _BusinessSuggestionTile(
                             title: _addressPredictions[index].mainText,
                             subtitle: _addressPredictions[index].secondaryText,
@@ -928,8 +949,7 @@ class _SignUpScreenState extends State<SignUpScreen> {
               _BusinessPhoneField(
                 controller: _businessPhoneController,
                 initialCountryCode: 'CN',
-                hintText:
-                    l10n?.enterPhoneNumber ?? 'Enter phone number',
+                hintText: l10n?.enterPhoneNumber ?? 'Enter phone number',
                 errorText: _businessPhoneError,
                 onChanged: (_) => _clearBusinessErrors(
                   clearPhone: true,
@@ -1229,283 +1249,259 @@ class _SignUpScreenState extends State<SignUpScreen> {
               ),
             )
           : AppScaffold(
-              body: Column(
-          children: [
-            SizedBox(
-              height: screenHeight * 0.25,
-              child: AuthImageCarousel(
-                height: 0.25,
-                onPageChanged: (pageIndex) {
-                  setState(() => _carouselPage = pageIndex);
-                  _updateStatusBarForCarousel(pageIndex);
-                },
-              ),
-            ),
-            Expanded(
-              child: SafeArea(
+              body: SafeArea(
                 top: false,
                 child: SingleChildScrollView(
-                  child: Padding(
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: defaultPadding,
-                      vertical: defaultPadding * 1.5,
-                    ),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        if (_currentStep == 1) ...[
-                          Text(
-                            l10n?.letsGetStarted ?? "Let's get started!",
-                            style: Theme.of(context).textTheme.headlineSmall,
-                          ),
-                          const SizedBox(height: defaultPadding),
-                          Text(
-                            ProductContext.isBusinessApp
-                                ? 'Create your business account, then finish your business profile so customers can discover and book with you.'
-                                : 'Create your account to discover businesses, book tables, and save your favorites.',
-                          ),
-                          const SizedBox(height: defaultPadding),
-                          Container(
-                            width: double.infinity,
-                            padding: const EdgeInsets.all(defaultPadding),
-                            decoration: BoxDecoration(
-                              color: whiteColor,
-                              borderRadius: BorderRadius.circular(22),
-                              border: Border.all(color: blackColor10),
-                            ),
-                            child: Row(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                const GoogleMark(),
-                                const SizedBox(width: 12),
-                                Expanded(
-                                  child: Column(
-                                    crossAxisAlignment:
-                                        CrossAxisAlignment.start,
+                  child: Column(
+                    children: [
+                      SizedBox(
+                        height: screenHeight * 0.25,
+                        child: AuthImageCarousel(
+                          height: 0.25,
+                          onPageChanged: (pageIndex) {
+                            setState(() => _carouselPage = pageIndex);
+                            _updateStatusBarForCarousel(pageIndex);
+                          },
+                        ),
+                      ),
+                      Padding(
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: defaultPadding,
+                          vertical: defaultPadding * 1.5,
+                        ),
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            if (_currentStep == 1) ...[
+                              Text(
+                                l10n?.letsGetStarted ?? "Let's get started!",
+                                style:
+                                    Theme.of(context).textTheme.headlineSmall,
+                              ),
+                              const SizedBox(height: defaultPadding),
+                              Text(
+                                ProductContext.isBusinessApp
+                                    ? 'Create your business account, then finish your business profile so customers can discover and book with you.'
+                                    : 'Create your account to discover businesses, book tables, and save your favorites.',
+                              ),
+                              const SizedBox(height: defaultPadding),
+                              Container(
+                                width: double.infinity,
+                                padding: const EdgeInsets.all(defaultPadding),
+                                decoration: BoxDecoration(
+                                  color: whiteColor,
+                                  borderRadius: BorderRadius.circular(22),
+                                  border: Border.all(color: blackColor10),
+                                ),
+                                child: Row(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
+                                    const GoogleMark(),
+                                    const SizedBox(width: 12),
+                                    Expanded(
+                                      child: Column(
+                                        crossAxisAlignment:
+                                            CrossAxisAlignment.start,
+                                        children: [
+                                          Text(
+                                            'Google',
+                                            style: Theme.of(context)
+                                                .textTheme
+                                                .titleSmall
+                                                ?.copyWith(
+                                                  color: blackColor,
+                                                  fontWeight: FontWeight.w700,
+                                                ),
+                                          ),
+                                          const SizedBox(height: 4),
+                                          Text(
+                                            l10n?.googleAuthDescription ??
+                                                'Use your Google account to continue into Boostly.',
+                                            style: Theme.of(context)
+                                                .textTheme
+                                                .bodySmall
+                                                ?.copyWith(
+                                                  color: blackColor60,
+                                                  height: 1.45,
+                                                ),
+                                          ),
+                                        ],
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                              ),
+                              const SizedBox(height: defaultPadding),
+                              Container(
+                                padding: const EdgeInsets.symmetric(
+                                  horizontal: defaultPadding,
+                                  vertical: defaultPadding * 0.75,
+                                ),
+                                decoration: BoxDecoration(
+                                  border: Border.all(color: blackColor20),
+                                  borderRadius: BorderRadius.circular(
+                                    defaultBorderRadious * 1.5,
+                                  ),
+                                  color: Colors.transparent,
+                                ),
+                                child: Row(
+                                  mainAxisAlignment: MainAxisAlignment.center,
+                                  children: [
+                                    Icon(
+                                      ProductContext.isBusinessApp
+                                          ? Icons.business_outlined
+                                          : Icons.person_outline,
+                                      color: blackColor80,
+                                      size: 20,
+                                    ),
+                                    const SizedBox(width: 8),
+                                    Text(
+                                      ProductContext.isBusinessApp
+                                          ? (l10n?.business ?? 'Business')
+                                          : (l10n?.individual ?? 'Individual'),
+                                      style: Theme.of(context)
+                                          .textTheme
+                                          .bodyMedium
+                                          ?.copyWith(
+                                            fontSize: 14,
+                                            fontWeight: FontWeight.w600,
+                                            color: blackColor80,
+                                          ),
+                                    ),
+                                  ],
+                                ),
+                              ),
+                              const SizedBox(height: defaultPadding * 1.5),
+                              if (ProductContext.isBusinessApp) ...[
+                                AppTextFormField(
+                                  controller: _fullNameController,
+                                  hintText: 'Full name',
+                                  textInputAction: TextInputAction.next,
+                                ),
+                                const SizedBox(height: defaultPadding * 1.5),
+                              ] else ...[
+                                Container(
+                                  width: double.infinity,
+                                  padding:
+                                      const EdgeInsets.all(defaultPadding),
+                                  decoration: BoxDecoration(
+                                    color: whiteColor,
+                                    borderRadius: BorderRadius.circular(22),
+                                    border: Border.all(color: blackColor10),
+                                  ),
+                                  child: Text(
+                                    'Continue with your provider and we will use your name automatically.',
+                                    style: Theme.of(context)
+                                        .textTheme
+                                        .bodyMedium
+                                        ?.copyWith(
+                                          color: blackColor60,
+                                          height: 1.45,
+                                        ),
+                                  ),
+                                ),
+                                const SizedBox(height: defaultPadding * 1.5),
+                              ],
+                              SizedBox(
+                                width: double.infinity,
+                                child: ShadcnPrimaryButton(
+                                  color: blackColor,
+                                  onPressed: _isSigningIn
+                                      ? null
+                                      : _handleGoogleContinue,
+                                  loading: _isSigningIn,
+                                  child: const Row(
+                                    mainAxisSize: MainAxisSize.min,
                                     children: [
-                                      Text(
-                                        'Google',
-                                        style: Theme.of(context)
-                                            .textTheme
-                                            .titleSmall
-                                            ?.copyWith(
-                                              color: blackColor,
-                                              fontWeight: FontWeight.w700,
-                                            ),
-                                      ),
-                                      const SizedBox(height: 4),
-                                      Text(
-                                        l10n?.googleAuthDescription ??
-                                            'Use your Google account to continue into Boostly.',
-                                        style: Theme.of(context)
-                                            .textTheme
-                                            .bodySmall
-                                            ?.copyWith(
-                                              color: blackColor60,
-                                              height: 1.45,
-                                            ),
-                                      ),
+                                      GoogleMark(onDark: true),
+                                      SizedBox(width: 12),
+                                      Text('Continue with Google'),
                                     ],
                                   ),
                                 ),
-                              ],
-                            ),
-                          ),
-                          const SizedBox(height: defaultPadding),
-                          Container(
-                            padding: const EdgeInsets.symmetric(
-                              horizontal: defaultPadding,
-                              vertical: defaultPadding * 0.75,
-                            ),
-                            decoration: BoxDecoration(
-                              border: Border.all(color: blackColor20),
-                              borderRadius: BorderRadius.circular(
-                                defaultBorderRadious * 1.5,
                               ),
-                              color: Colors.transparent,
-                            ),
-                            child: Row(
-                              mainAxisAlignment: MainAxisAlignment.center,
-                              children: [
-                                Icon(
-                                  ProductContext.isBusinessApp
-                                      ? Icons.business_outlined
-                                      : Icons.person_outline,
-                                  color: blackColor80,
-                                  size: 20,
+                              if (!kIsWeb &&
+                                  (defaultTargetPlatform ==
+                                          TargetPlatform.iOS ||
+                                      defaultTargetPlatform ==
+                                          TargetPlatform.macOS)) ...[
+                                const SizedBox(height: defaultPadding),
+                                SizedBox(
+                                  width: double.infinity,
+                                  child: ShadcnPrimaryButton(
+                                    color: blackColor,
+                                    onPressed: _isAppleSigningIn
+                                        ? null
+                                        : _handleAppleContinue,
+                                    loading: _isAppleSigningIn,
+                                    child: const Row(
+                                      mainAxisSize: MainAxisSize.min,
+                                      children: [
+                                        Icon(Icons.apple, color: whiteColor),
+                                        SizedBox(width: 12),
+                                        Text('Continue with Apple'),
+                                      ],
+                                    ),
+                                  ),
                                 ),
-                                const SizedBox(width: 8),
-                                Text(
-                                  ProductContext.isBusinessApp
-                                      ? (l10n?.business ?? 'Business')
-                                      : (l10n?.individual ?? 'Individual'),
-                                  style: Theme.of(context)
-                                      .textTheme
-                                      .bodyMedium
-                                      ?.copyWith(
-                                        fontSize: 14,
-                                        fontWeight: FontWeight.w600,
-                                        color: blackColor80,
+                              ],
+                              const SizedBox(height: defaultPadding),
+                              SizedBox(
+                                width: double.infinity,
+                                child: ShadcnPrimaryButton(
+                                  color: blackColor,
+                                  onPressed: _isGuestSigningIn
+                                      ? null
+                                      : _handleGuestContinue,
+                                  loading: _isGuestSigningIn,
+                                  child: const Row(
+                                    mainAxisSize: MainAxisSize.min,
+                                    children: [
+                                      Icon(
+                                        Icons.person_outline,
+                                        color: whiteColor,
                                       ),
-                                ),
-                              ],
-                            ),
-                          ),
-                          const SizedBox(height: defaultPadding * 1.5),
-                          AppTextFormField(
-                            controller: _fullNameController,
-                            hintText: 'Full name',
-                            textInputAction: TextInputAction.next,
-                          ),
-                          const SizedBox(height: defaultPadding),
-                          AppTextFormField(
-                            controller: _emailController,
-                            hintText: l10n?.emailAddress ?? 'Email address',
-                            keyboardType: TextInputType.emailAddress,
-                            enabled:
-                                UserService.getCurrentAuthUserProfile() == null,
-                          ),
-                          const SizedBox(height: defaultPadding),
-                          AppTextFormField(
-                            controller: _passwordController,
-                            hintText: l10n?.password ?? 'Password',
-                            obscureText: _obscurePassword,
-                            enabled:
-                                UserService.getCurrentAuthUserProfile() == null,
-                            suffixIcon: IconButton(
-                              onPressed: () {
-                                setState(() {
-                                  _obscurePassword = !_obscurePassword;
-                                });
-                              },
-                              icon: Icon(
-                                _obscurePassword
-                                    ? Icons.visibility_off_outlined
-                                    : Icons.visibility_outlined,
-                              ),
-                            ),
-                          ),
-                          const SizedBox(height: defaultPadding),
-                          AppTextFormField(
-                            controller: _confirmPasswordController,
-                            hintText: 'Confirm password',
-                            obscureText: _obscureConfirmPassword,
-                            enabled:
-                                UserService.getCurrentAuthUserProfile() == null,
-                            suffixIcon: IconButton(
-                              onPressed: () {
-                                setState(() {
-                                  _obscureConfirmPassword =
-                                      !_obscureConfirmPassword;
-                                });
-                              },
-                              icon: Icon(
-                                _obscureConfirmPassword
-                                    ? Icons.visibility_off_outlined
-                                    : Icons.visibility_outlined,
-                              ),
-                            ),
-                          ),
-                          if (UserService.getCurrentAuthUserProfile() != null)
-                            Padding(
-                              padding: const EdgeInsets.only(
-                                  top: defaultPadding / 2),
-                              child: Text(
-                                'You are already signed in. Finish setting up this account below.',
-                                style: Theme.of(context)
-                                    .textTheme
-                                    .bodySmall
-                                    ?.copyWith(color: blackColor60),
-                              ),
-                            ),
-                          const SizedBox(height: defaultPadding * 1.5),
-                          SizedBox(
-                            width: double.infinity,
-                            child: ShadcnPrimaryButton(
-                              color: blackColor,
-                              onPressed: _isCreatingEmailAccount
-                                  ? null
-                                  : _handleEmailContinue,
-                              loading: _isCreatingEmailAccount,
-                              child: Text(
-                                ProductContext.isBusinessApp
-                                    ? 'Continue to business setup'
-                                    : 'Create account',
-                              ),
-                            ),
-                          ),
-                          const SizedBox(height: defaultPadding * 1.5),
-                          Row(
-                            children: [
-                              const Expanded(child: Divider()),
-                              Padding(
-                                padding: const EdgeInsets.symmetric(
-                                  horizontal: defaultPadding,
-                                ),
-                                child: Text(
-                                  'or',
-                                  style: Theme.of(context).textTheme.bodySmall,
+                                      SizedBox(width: 12),
+                                      Text('Continue as Guest'),
+                                    ],
+                                  ),
                                 ),
                               ),
-                              const Expanded(child: Divider()),
-                            ],
-                          ),
-                          const SizedBox(height: defaultPadding * 1.5),
-                          SizedBox(
-                            width: double.infinity,
-                            child: ShadcnPrimaryButton(
-                              color: blackColor,
-                              onPressed:
-                                  _isSigningIn ? null : _handleGoogleContinue,
-                              loading: _isSigningIn,
-                              child: Row(
-                                mainAxisSize: MainAxisSize.min,
+                              const SizedBox(height: defaultPadding),
+                              Row(
+                                mainAxisAlignment: MainAxisAlignment.center,
                                 children: [
-                                  const GoogleMark(onDark: true),
-                                  const SizedBox(width: 12),
                                   Text(
-                                    ProductContext.isBusinessApp
-                                        ? 'Continue with Google'
-                                        : 'Sign up with Google',
+                                    l10n?.haveAccount ??
+                                        'Do you have an account?',
+                                    style:
+                                        Theme.of(context).textTheme.bodySmall,
+                                  ),
+                                  AppTextButton(
+                                    onPressed: () {
+                                      Navigator.pushNamed(
+                                          context, logInScreenRoute);
+                                    },
+                                    child: Text(
+                                      l10n?.login ?? 'Log in',
+                                      style: const TextStyle(
+                                        color: blackColor,
+                                        fontWeight: FontWeight.w600,
+                                      ),
+                                    ),
                                   ),
                                 ],
                               ),
-                            ),
-                          ),
-                          const SizedBox(height: defaultPadding),
-                          Row(
-                            mainAxisAlignment: MainAxisAlignment.center,
-                            children: [
-                              Text(
-                                l10n?.haveAccount ?? 'Do you have an account?',
-                                style: Theme.of(context).textTheme.bodySmall,
-                              ),
-                              AppTextButton(
-                                onPressed: () {
-                                  Navigator.pushNamed(
-                                      context, logInScreenRoute);
-                                },
-                                child: Text(
-                                  l10n?.login ?? 'Log in',
-                                  style: const TextStyle(
-                                    color: blackColor,
-                                    fontWeight: FontWeight.w600,
-                                  ),
-                                ),
-                              ),
                             ],
-                          ),
-                        ],
-                        if (_currentStep == 2) _buildBusinessInfoStep(l10n),
-                      ],
-                    ),
+                            if (_currentStep == 2) _buildBusinessInfoStep(l10n),
+                          ],
+                        ),
+                      ),
+                    ],
                   ),
                 ),
               ),
             ),
-          ],
-        ),
-      ),
     );
   }
 }

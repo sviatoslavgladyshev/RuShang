@@ -1,6 +1,6 @@
-import 'package:shop/services/backend/storage_provider.dart';
-import 'package:shop/services/backend/backend_api_storage_provider.dart';
-import 'package:shop/services/region_service.dart';
+import 'package:expandly/services/backend/storage_provider.dart';
+import 'package:expandly/services/backend/backend_api_storage_provider.dart';
+import 'package:expandly/services/region_service.dart';
 
 /// Factory class to get the appropriate backend provider
 class BackendProviderFactory {

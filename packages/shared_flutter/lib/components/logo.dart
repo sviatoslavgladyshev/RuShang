@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:shop/constants.dart';
-import 'package:shop/l10n/app_localizations.dart';
+import 'package:expandly/constants.dart';
+import 'package:expandly/l10n/app_localizations.dart';
 
 Widget buildLogo(BuildContext context) {
   final l10n = AppLocalizations.of(context)!;

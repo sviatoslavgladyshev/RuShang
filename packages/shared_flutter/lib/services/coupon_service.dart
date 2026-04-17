@@ -1,4 +1,4 @@
-import 'package:shop/services/backend_api_service.dart';
+import 'package:expandly/services/backend_api_service.dart';
 
 class CouponModel {
   const CouponModel({

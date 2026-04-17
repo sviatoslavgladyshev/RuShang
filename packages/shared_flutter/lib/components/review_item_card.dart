@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_rating_bar/flutter_rating_bar.dart';
-import 'package:shop/components/app_toast.dart';
-import 'package:shop/components/custom_ui.dart';
-import 'package:shop/l10n/app_localizations.dart';
-import 'package:shop/utils/translation_service.dart';
+import 'package:expandly/components/app_toast.dart';
+import 'package:expandly/components/custom_ui.dart';
+import 'package:expandly/l10n/app_localizations.dart';
+import 'package:expandly/utils/translation_service.dart';
 
 import '../constants.dart';
 

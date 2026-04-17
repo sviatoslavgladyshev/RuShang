@@ -1,19 +1,19 @@
 import 'package:flutter/material.dart';
-import 'package:shop/components/app_toast.dart';
-import 'package:shop/components/custom_ui.dart';
-import 'package:shop/constants.dart';
-import 'package:shop/l10n/app_localizations.dart';
-import 'package:shop/models/product_model.dart';
-import 'package:shop/services/business_offer_service.dart';
-import 'package:shop/services/service_request_service.dart';
-import 'package:shop/services/business_service.dart';
-import 'package:shop/components/custom_text_field.dart';
-import 'package:shop/components/select_business_field.dart';
-import 'package:shop/components/image_uploader_field.dart';
-import 'package:shop/components/custom_date_picker.dart';
-import 'package:shop/components/custom_time_picker.dart';
-import 'package:shop/components/custom_date_range_picker.dart';
-import 'package:shop/models/publish_mode.dart';
+import 'package:expandly/components/app_toast.dart';
+import 'package:expandly/components/custom_ui.dart';
+import 'package:expandly/constants.dart';
+import 'package:expandly/l10n/app_localizations.dart';
+import 'package:expandly/models/product_model.dart';
+import 'package:expandly/services/business_offer_service.dart';
+import 'package:expandly/services/service_request_service.dart';
+import 'package:expandly/services/business_service.dart';
+import 'package:expandly/components/custom_text_field.dart';
+import 'package:expandly/components/select_business_field.dart';
+import 'package:expandly/components/image_uploader_field.dart';
+import 'package:expandly/components/custom_date_picker.dart';
+import 'package:expandly/components/custom_time_picker.dart';
+import 'package:expandly/components/custom_date_range_picker.dart';
+import 'package:expandly/models/publish_mode.dart';
 
 class BusinessPublishScreen extends StatefulWidget {
   const BusinessPublishScreen({super.key});

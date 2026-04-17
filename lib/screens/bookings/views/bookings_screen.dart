@@ -1,14 +1,14 @@
 import 'package:flutter/material.dart';
-import 'package:shop/route/custom_page_route.dart';
-import 'package:shop/constants.dart';
-import 'package:shop/l10n/app_localizations.dart';
-import 'package:shop/services/service_request_service.dart';
+import 'package:expandly/route/custom_page_route.dart';
+import 'package:expandly/constants.dart';
+import 'package:expandly/l10n/app_localizations.dart';
+import 'package:expandly/services/service_request_service.dart';
 import 'package:intl/intl.dart';
-import 'package:shop/utils/account_type_manager.dart';
-import 'package:shop/core/text_styles.dart';
+import 'package:expandly/utils/account_type_manager.dart';
+import 'package:expandly/core/text_styles.dart';
 import 'booking_details_screen.dart';
-import 'package:shop/components/metric_calendar.dart';
-import 'package:shop/components/custom_ui.dart';
+import 'package:expandly/components/metric_calendar.dart';
+import 'package:expandly/components/custom_ui.dart';
 
 class BookingsScreen extends StatefulWidget {
   const BookingsScreen({super.key});

@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
-import 'package:shop/components/custom_ui.dart';
-import 'package:shop/l10n/app_localizations.dart';
-import 'package:shop/models/category_model.dart';
-import 'package:shop/services/category_service.dart';
+import 'package:expandly/components/custom_ui.dart';
+import 'package:expandly/l10n/app_localizations.dart';
+import 'package:expandly/models/category_model.dart';
+import 'package:expandly/services/category_service.dart';
 import '../../../../constants.dart';
 
 class CategoriesModal extends StatefulWidget {

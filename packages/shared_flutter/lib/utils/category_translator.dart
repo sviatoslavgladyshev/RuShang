@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:shop/l10n/app_localizations.dart';
+import 'package:expandly/l10n/app_localizations.dart';
 
 /// Translates category names from demo data to localized strings
 String translateCategory(BuildContext context, String category) {

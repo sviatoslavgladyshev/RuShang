@@ -1,12 +1,12 @@
 import 'package:flutter/material.dart';
-import 'package:shop/components/custom_ui.dart';
-import 'package:shop/components/shadcn_widgets.dart';
-import 'package:shop/components/app_toast.dart';
+import 'package:expandly/components/custom_ui.dart';
+import 'package:expandly/components/shadcn_widgets.dart';
+import 'package:expandly/components/app_toast.dart';
 import 'package:intl/intl.dart';
-import 'package:shop/components/network_image_with_loader.dart';
-import 'package:shop/constants.dart';
-import 'package:shop/l10n/app_localizations.dart';
-import 'package:shop/services/b2b_offer_service.dart';
+import 'package:expandly/components/network_image_with_loader.dart';
+import 'package:expandly/constants.dart';
+import 'package:expandly/l10n/app_localizations.dart';
+import 'package:expandly/services/b2b_offer_service.dart';
 
 class B2BOffersScreen extends StatefulWidget {
   const B2BOffersScreen({super.key});
@@ -83,7 +83,8 @@ class _B2BOffersScreenState extends State<B2BOffersScreen> {
     );
   }
 
-  Widget _buildOffersList(List<B2BOfferModel> offers, {required bool isIncoming}) {
+  Widget _buildOffersList(List<B2BOfferModel> offers,
+      {required bool isIncoming}) {
     final l10n = AppLocalizations.of(context)!;
 
     if (offers.isEmpty) {
@@ -178,7 +179,7 @@ class B2BOfferCard extends StatelessWidget {
       case 'pending':
         return Colors.orange;
       case 'accepted':
-        return Colors.green;
+        return Colors.black;
       case 'rejected':
         return Colors.red;
       case 'cancelled':
@@ -270,12 +271,10 @@ class B2BOfferCard extends StatelessWidget {
             ],
           ),
           const SizedBox(height: defaultPadding),
-
           Text(
             offer.title,
             style: Theme.of(context).textTheme.titleSmall,
           ),
-
           if (offer.description != null) ...[
             const SizedBox(height: defaultPadding / 2),
             Text(
@@ -285,7 +284,6 @@ class B2BOfferCard extends StatelessWidget {
               overflow: TextOverflow.ellipsis,
             ),
           ],
-
           if (offer.proposedValue != null) ...[
             const SizedBox(height: defaultPadding / 2),
             Row(
@@ -304,13 +302,11 @@ class B2BOfferCard extends StatelessWidget {
               ],
             ),
           ],
-
           const SizedBox(height: defaultPadding / 2),
           Text(
             DateFormat.yMMMd().format(offer.createdAt),
             style: Theme.of(context).textTheme.bodySmall,
           ),
-
           if (offer.status == 'pending') ...[
             const SizedBox(height: defaultPadding),
             Row(
@@ -332,7 +328,8 @@ class B2BOfferCard extends StatelessWidget {
                   ShadcnPrimaryButton(
                     onPressed: onAccept,
                     color: primaryColor,
-                    child: Text(l10n.accept, style: const TextStyle(color: Colors.white)),
+                    child: Text(l10n.accept,
+                        style: const TextStyle(color: Colors.white)),
                   ),
                 ],
               ],

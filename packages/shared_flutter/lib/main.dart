@@ -3,17 +3,17 @@ import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
-import 'package:shop/app/product_context.dart';
-import 'package:shop/l10n/app_localizations.dart';
-import 'package:shop/route/router.dart' as router;
-import 'package:shop/theme/app_theme.dart';
-import 'package:shop/constants.dart';
+import 'package:expandly/app/product_context.dart';
+import 'package:expandly/l10n/app_localizations.dart';
+import 'package:expandly/route/router.dart' as router;
+import 'package:expandly/theme/app_theme.dart';
+import 'package:expandly/constants.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:shop/services/user_service.dart';
-import 'package:shop/utils/translation_service.dart';
-import 'package:shop/dev_preview.dart';
-import 'package:shop/firebase_options.dart';
-import 'package:shop/services/auth_service.dart';
+import 'package:expandly/services/user_service.dart';
+import 'package:expandly/utils/translation_service.dart';
+import 'package:expandly/dev_preview.dart';
+import 'package:expandly/firebase_options.dart';
+import 'package:expandly/services/auth_service.dart';
 
 Future<void> bootstrapRuShangApp(RuShangProduct product) async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -176,12 +176,18 @@ class _MyAppState extends State<MyApp> {
         systemNavigationBarIconBrightness:
             isDark ? Brightness.light : Brightness.dark,
       ),
-      child: MaterialApp(
-        debugShowCheckedModeBanner: false,
-        title: ProductContext.appTitle,
-        theme: AppTheme.lightTheme(context, locale: _locale),
-        darkTheme: AppTheme.darkTheme(context, locale: _locale),
-        themeMode: _themeMode,
+      child: WidgetsApp(
+        color: isDark ? backgroundDarkColor : Colors.white,
+        onGenerateTitle: (_) => ProductContext.appTitle,
+        pageRouteBuilder: <T>(RouteSettings settings, WidgetBuilder builder) {
+          return PageRouteBuilder<T>(
+            settings: settings,
+            pageBuilder: (context, animation, secondaryAnimation) =>
+                builder(context),
+            transitionsBuilder:
+                (context, animation, secondaryAnimation, child) => child,
+          );
+        },
         onGenerateRoute: ProductContext.isBusinessApp
             ? router.generateBusinessRoute
             : router.generateClientRoute,
@@ -189,6 +195,15 @@ class _MyAppState extends State<MyApp> {
         localizationsDelegates: AppLocalizations.localizationsDelegates,
         supportedLocales: AppLocalizations.supportedLocales,
         locale: _locale,
+        builder: (context, child) {
+          final themeData = isDark
+              ? AppTheme.darkTheme(context, locale: _locale)
+              : AppTheme.lightTheme(context, locale: _locale);
+          return Theme(
+            data: themeData,
+            child: child ?? const SizedBox.shrink(),
+          );
+        },
       ),
     );
   }

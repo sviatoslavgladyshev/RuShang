@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:shop/components/custom_ui.dart';
+import 'package:expandly/components/custom_ui.dart';
 import '../../../../constants.dart';
 
 class BusinessHomeSkeleton extends StatelessWidget {
@@ -11,7 +11,7 @@ class BusinessHomeSkeleton extends StatelessWidget {
       slivers: [
         // Add space between header and stats cards
         const SliverToBoxAdapter(
-          child: SizedBox(height: defaultPadding),
+          child: SizedBox(height: primaryTabHeaderContentGap),
         ),
 
         // Statistics section title
@@ -138,6 +138,8 @@ class _SkeletonStatsGrid extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return GridView.count(
+      primary: false,
+      padding: EdgeInsets.zero,
       crossAxisCount: 2,
       shrinkWrap: true,
       physics: const NeverScrollableScrollPhysics(),

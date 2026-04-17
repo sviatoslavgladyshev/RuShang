@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
-import 'package:shop/components/custom_ui.dart';
-import 'package:shop/components/shadcn_widgets.dart';
-import 'package:shop/constants.dart';
-import 'package:shop/l10n/app_localizations.dart';
-import 'package:shop/services/recommendation_service.dart';
-import 'package:shop/components/network_image_with_loader.dart';
+import 'package:expandly/components/custom_ui.dart';
+import 'package:expandly/components/shadcn_widgets.dart';
+import 'package:expandly/constants.dart';
+import 'package:expandly/l10n/app_localizations.dart';
+import 'package:expandly/services/recommendation_service.dart';
+import 'package:expandly/components/network_image_with_loader.dart';
 
 class PartnerDetailsScreen extends StatelessWidget {
   final RecommendedBusiness partner;

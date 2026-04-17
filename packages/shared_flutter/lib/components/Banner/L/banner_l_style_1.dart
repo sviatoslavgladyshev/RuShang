@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:shop/l10n/app_localizations.dart';
+import 'package:expandly/l10n/app_localizations.dart';
 
-import 'package:shop/components/Banner/L/banner_l.dart';
+import 'package:expandly/components/Banner/L/banner_l.dart';
 
 import '../../../constants.dart';
 

@@ -1,21 +1,21 @@
 import 'package:flutter/material.dart';
-import 'package:shop/components/app_toast.dart';
+import 'package:expandly/components/app_toast.dart';
 import 'package:flutter/services.dart';
-import 'package:shop/components/custom_ui.dart';
+import 'package:expandly/components/custom_ui.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:cached_network_image/cached_network_image.dart';
-import 'package:shop/constants.dart';
-import 'package:shop/l10n/app_localizations.dart';
-import 'package:shop/route/route_constants.dart';
-import 'package:shop/services/business_service.dart';
-import 'package:shop/services/chat_service.dart';
-import 'package:shop/services/image_upload_service.dart';
-import 'package:shop/services/presence_service.dart';
-import 'package:shop/services/user_service.dart';
-import 'package:shop/services/auth_service.dart';
-import 'package:shop/utils/account_type_manager.dart';
-import 'package:shop/utils/translation_service.dart';
-import 'package:shop/screens/profile/views/account_screen.dart';
+import 'package:expandly/constants.dart';
+import 'package:expandly/l10n/app_localizations.dart';
+import 'package:expandly/route/route_constants.dart';
+import 'package:expandly/services/business_service.dart';
+import 'package:expandly/services/chat_service.dart';
+import 'package:expandly/services/image_upload_service.dart';
+import 'package:expandly/services/presence_service.dart';
+import 'package:expandly/services/user_service.dart';
+import 'package:expandly/services/auth_service.dart';
+import 'package:expandly/utils/account_type_manager.dart';
+import 'package:expandly/utils/translation_service.dart';
+import 'package:expandly/screens/profile/views/account_screen.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
 
 class ChatScreen extends StatefulWidget {
@@ -974,7 +974,7 @@ class _ChatScreenState extends State<ChatScreen> {
                                 width: 8,
                                 height: 8,
                                 decoration: const BoxDecoration(
-                                  color: Colors.green,
+                                  color: Colors.black,
                                   shape: BoxShape.circle,
                                 ),
                               ),
@@ -985,7 +985,7 @@ class _ChatScreenState extends State<ChatScreen> {
                                     .textTheme
                                     .bodySmall
                                     ?.copyWith(
-                                      color: Colors.green,
+                                      color: Colors.black,
                                     ),
                               ),
                             ],
@@ -1007,7 +1007,7 @@ class _ChatScreenState extends State<ChatScreen> {
                                     height: 8,
                                     decoration: BoxDecoration(
                                       color: status?.isOnline == true
-                                          ? Colors.green
+                                          ? Colors.black
                                           : Colors.grey,
                                       shape: BoxShape.circle,
                                     ),

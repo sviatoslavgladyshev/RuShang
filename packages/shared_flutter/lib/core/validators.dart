@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:form_field_validator/form_field_validator.dart';
-import 'package:shop/l10n/app_localizations.dart';
+import 'package:expandly/l10n/app_localizations.dart';
 
 class AppValidators {
   AppValidators._();

@@ -1,5 +1,5 @@
-import 'package:shop/models/product_model.dart';
-import 'package:shop/services/business_service.dart';
+import 'package:expandly/models/product_model.dart';
+import 'package:expandly/services/business_service.dart';
 
 class RecommendedBusiness {
   final String id;

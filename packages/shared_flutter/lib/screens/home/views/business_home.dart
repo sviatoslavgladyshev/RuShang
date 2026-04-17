@@ -1,23 +1,25 @@
 import 'package:flutter/material.dart';
-import 'package:shop/components/custom_ui.dart';
-import 'package:shop/constants.dart';
-import 'package:shop/l10n/app_localizations.dart';
-import 'package:shop/services/service_request_service.dart';
-import 'package:shop/services/business_offer_service.dart';
-import 'package:shop/models/product_model.dart';
-import 'package:shop/core/text_styles.dart';
-import 'package:shop/components/stats_card.dart';
-import 'package:shop/route/screen_export.dart';
-import 'package:shop/route/custom_page_route.dart';
+import 'package:expandly/components/custom_ui.dart';
+import 'package:expandly/constants.dart';
+import 'package:expandly/l10n/app_localizations.dart';
+import 'package:expandly/services/service_request_service.dart';
+import 'package:expandly/services/business_offer_service.dart';
+import 'package:expandly/models/product_model.dart';
+import 'package:expandly/services/coupon_service.dart';
+import 'package:expandly/core/text_styles.dart';
+import 'package:expandly/components/stats_card.dart';
+import 'package:expandly/route/screen_export.dart';
+import 'package:expandly/route/custom_page_route.dart';
 import 'components/partnership_suggestions_cards.dart';
 import 'components/metric_detail_screen.dart';
-import 'package:shop/entry_point.dart';
+import 'package:expandly/entry_point.dart';
 
 class BusinessHomeScreen extends StatelessWidget {
   const BusinessHomeScreen({
     super.key,
     required this.stats,
     required this.businessRequests,
+    required this.businessCoupons,
     required this.myOffers,
     required this.partnershipSuggestions,
     required this.onRefresh,
@@ -25,6 +27,7 @@ class BusinessHomeScreen extends StatelessWidget {
 
   final Map<String, dynamic>? stats;
   final List<ServiceRequestModel> businessRequests;
+  final List<CouponModel> businessCoupons;
   final List<BusinessOfferModel> myOffers;
   final List<BusinessModel> partnershipSuggestions;
   final Future<void> Function() onRefresh;
@@ -67,10 +70,13 @@ class BusinessHomeScreen extends StatelessWidget {
 
     return AppScaffold(
       useSafeArea: false,
-      body: RefreshIndicator(
+      body: AppPullToRefresh(
         onRefresh: onRefresh,
         child: CustomScrollView(
           slivers: [
+            const SliverToBoxAdapter(
+              child: SizedBox(height: primaryTabHeaderContentGap),
+            ),
             // Stats section title
             SliverToBoxAdapter(
               child: SectionTitle(title: l10n.statistics),
@@ -100,6 +106,8 @@ class BusinessHomeScreen extends StatelessWidget {
                 ),
               ),
             ),
+            const SliverToBoxAdapter(
+                child: SizedBox(height: defaultPadding / 2)),
 
             // Recommendation cards
             SliverToBoxAdapter(
@@ -174,6 +182,93 @@ class BusinessHomeScreen extends StatelessWidget {
 
             const SliverToBoxAdapter(child: SizedBox(height: defaultPadding)),
 
+            // Coupons section
+            if (businessCoupons.isNotEmpty)
+              SliverToBoxAdapter(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    SectionTitle(
+                      title: 'Coupons',
+                      action: AppTextButton(
+                        onPressed: () {
+                          Navigator.pushNamed(context, myOffersScreenRoute);
+                        },
+                        child: Text(l10n.viewAll),
+                      ),
+                    ),
+                    const SizedBox(height: defaultPadding / 2),
+                    Padding(
+                      padding: const EdgeInsets.symmetric(
+                          horizontal: defaultPadding),
+                      child: SizedBox(
+                        height: 170,
+                        child: ListView.builder(
+                          scrollDirection: Axis.horizontal,
+                          itemCount: businessCoupons.length,
+                          itemBuilder: (context, index) {
+                            final coupon = businessCoupons[index];
+                            return Container(
+                              width: 240,
+                              margin: const EdgeInsets.only(
+                                  right: defaultPadding / 2),
+                              child: AppCard(
+                                child: Column(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
+                                    Text(
+                                      coupon.title,
+                                      style: AppTextStyles.cardTitle(context),
+                                      maxLines: 1,
+                                      overflow: TextOverflow.ellipsis,
+                                    ),
+                                    const SizedBox(height: 6),
+                                    Text(
+                                      coupon.code,
+                                      style: Theme.of(context)
+                                          .textTheme
+                                          .bodySmall
+                                          ?.copyWith(
+                                            fontWeight: FontWeight.w700,
+                                          ),
+                                    ),
+                                    const SizedBox(height: 10),
+                                    Text(
+                                      coupon.type == 'percentage'
+                                          ? '${coupon.value.toStringAsFixed(0)}% off'
+                                          : '${coupon.value.toStringAsFixed(0)} off',
+                                      style: AppTextStyles.cardSubtitle(context)
+                                          .copyWith(
+                                        color: primaryColor,
+                                        fontWeight: FontWeight.bold,
+                                      ),
+                                    ),
+                                    const Spacer(),
+                                    Text(
+                                      coupon.isActive ? 'Active' : 'Inactive',
+                                      style: Theme.of(context)
+                                          .textTheme
+                                          .bodySmall
+                                          ?.copyWith(
+                                            color: coupon.isActive
+                                                ? Colors.black
+                                                : Colors.grey,
+                                          ),
+                                    ),
+                                  ],
+                                ),
+                              ),
+                            );
+                          },
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+
+            const SliverToBoxAdapter(child: SizedBox(height: defaultPadding)),
+
             // My offers section
             if (myOffers.isNotEmpty)
               SliverToBoxAdapter(
@@ -189,6 +284,7 @@ class BusinessHomeScreen extends StatelessWidget {
                         child: Text(l10n.viewAll),
                       ),
                     ),
+                    const SizedBox(height: defaultPadding / 2),
                     Padding(
                       padding: const EdgeInsets.symmetric(
                           horizontal: defaultPadding),
@@ -288,6 +384,8 @@ class BusinessHomeScreen extends StatelessWidget {
     final rating = stats['averageRating'] ?? stats['rating'] ?? '0.0';
 
     return GridView.count(
+      primary: false,
+      padding: EdgeInsets.zero,
       crossAxisCount: 2,
       shrinkWrap: true,
       physics: const NeverScrollableScrollPhysics(),
@@ -394,7 +492,7 @@ class _BookingRow extends StatelessWidget {
       case ServiceRequestStatus.inProgress:
         return Colors.purple;
       case ServiceRequestStatus.completed:
-        return Colors.green;
+        return Colors.black;
       case ServiceRequestStatus.rejected:
         return Colors.red;
       case ServiceRequestStatus.cancelled:

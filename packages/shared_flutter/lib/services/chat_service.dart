@@ -1,9 +1,9 @@
 import 'dart:async';
 
 import 'package:cloud_firestore/cloud_firestore.dart';
-import 'package:shop/services/business_service.dart';
-import 'package:shop/services/firebase_backend_service.dart';
-import 'package:shop/services/user_service.dart';
+import 'package:expandly/services/business_service.dart';
+import 'package:expandly/services/firebase_backend_service.dart';
+import 'package:expandly/services/user_service.dart';
 
 DateTime? _parseTimestamp(dynamic value) {
   return FirebaseBackendService.parseTimestamp(value);

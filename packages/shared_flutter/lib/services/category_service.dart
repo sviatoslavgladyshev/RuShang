@@ -1,5 +1,5 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
-import 'package:shop/models/category_model.dart';
+import 'package:expandly/models/category_model.dart';
 
 class CategoryService {
   static final FirebaseFirestore _firestore = FirebaseFirestore.instance;

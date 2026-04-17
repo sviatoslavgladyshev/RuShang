@@ -2,8 +2,8 @@ import 'dart:convert';
 
 import 'package:firebase_core/firebase_core.dart';
 import 'package:http/http.dart' as http;
-import 'package:shop/core/http_json.dart';
-import 'package:shop/services/firebase_backend_service.dart';
+import 'package:expandly/core/http_json.dart';
+import 'package:expandly/services/firebase_backend_service.dart';
 
 class BackendApiException implements Exception {
   BackendApiException(this.message, {this.statusCode, this.code, this.details});

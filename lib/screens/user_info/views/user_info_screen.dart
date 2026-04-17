@@ -1,16 +1,16 @@
 import 'dart:io';
 import 'package:flutter/material.dart';
-import 'package:shop/components/shadcn_widgets.dart';
-import 'package:shop/components/app_toast.dart';
+import 'package:expandly/components/shadcn_widgets.dart';
+import 'package:expandly/components/app_toast.dart';
 import 'package:image_picker/image_picker.dart';
-import 'package:shop/constants.dart';
-import 'package:shop/l10n/app_localizations.dart';
-import 'package:shop/services/user_service.dart';
-import 'package:shop/services/business_service.dart';
-import 'package:shop/services/image_upload_service.dart';
-import 'package:shop/components/network_image_with_loader.dart';
-import 'package:shop/utils/account_type_manager.dart';
-import 'package:shop/components/custom_ui.dart';
+import 'package:expandly/constants.dart';
+import 'package:expandly/l10n/app_localizations.dart';
+import 'package:expandly/services/user_service.dart';
+import 'package:expandly/services/business_service.dart';
+import 'package:expandly/services/image_upload_service.dart';
+import 'package:expandly/components/network_image_with_loader.dart';
+import 'package:expandly/utils/account_type_manager.dart';
+import 'package:expandly/components/custom_ui.dart';
 
 class UserInfoScreen extends StatefulWidget {
   const UserInfoScreen({super.key});

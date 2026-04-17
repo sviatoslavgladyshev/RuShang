@@ -1,5 +1,5 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
-import 'package:shop/models/review_model.dart';
+import 'package:expandly/models/review_model.dart';
 
 class ReviewService {
   static final FirebaseFirestore _firestore = FirebaseFirestore.instance;

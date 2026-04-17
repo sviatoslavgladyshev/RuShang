@@ -1,4 +1,4 @@
-import 'package:shop/app/product_context.dart';
+import 'package:expandly/app/product_context.dart';
 
 class AccountTypeManager {
   static String? _accountType;

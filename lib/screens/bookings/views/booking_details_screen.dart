@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
-import 'package:shop/components/custom_ui.dart';
-import 'package:shop/constants.dart';
-import 'package:shop/l10n/app_localizations.dart';
-import 'package:shop/services/service_request_service.dart';
+import 'package:expandly/components/custom_ui.dart';
+import 'package:expandly/constants.dart';
+import 'package:expandly/l10n/app_localizations.dart';
+import 'package:expandly/services/service_request_service.dart';
 import 'package:intl/intl.dart';
-import 'package:shop/utils/account_type_manager.dart';
+import 'package:expandly/utils/account_type_manager.dart';
 
 class BookingDetailsScreen extends StatelessWidget {
   final ServiceRequestModel request;

@@ -1,7 +1,8 @@
+import 'dart:async';
 import 'dart:math';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:shop/constants.dart';
+import 'package:expandly/constants.dart';
 
 // ============================================================================
 // SHADCN-STYLED CUSTOM UI LIBRARY
@@ -640,12 +641,14 @@ class AppPopupMenu<T> extends StatelessWidget {
   final List<AppPopupMenuItem<T>> items;
   final ValueChanged<T>? onSelected;
   final Widget? icon;
+  final EdgeInsetsGeometry? padding;
 
   const AppPopupMenu({
     super.key,
     required this.items,
     this.onSelected,
     this.icon,
+    this.padding,
   });
 
   @override
@@ -653,7 +656,7 @@ class AppPopupMenu<T> extends StatelessWidget {
     return GestureDetector(
       onTap: () => _showMenu(context),
       child: Padding(
-        padding: const EdgeInsets.all(8),
+        padding: padding ?? const EdgeInsets.all(8),
         child: icon ??
             Icon(
               Icons.more_vert,
@@ -1091,6 +1094,20 @@ class _AppTextFormFieldState extends State<AppTextFormField> {
     super.dispose();
   }
 
+  @override
+  void didUpdateWidget(covariant AppTextFormField oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.focusNode != widget.focusNode) {
+      oldWidget.focusNode?.removeListener(_onFocusChange);
+      if (oldWidget.focusNode == null) {
+        _focusNode.dispose();
+      }
+      _focusNode = widget.focusNode ?? FocusNode();
+      _focusNode.addListener(_onFocusChange);
+      _hasFocus = _focusNode.hasFocus;
+    }
+  }
+
   void _onFocusChange() {
     setState(() => _hasFocus = _focusNode.hasFocus);
   }
@@ -1099,6 +1116,17 @@ class _AppTextFormFieldState extends State<AppTextFormField> {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final borderColor = _AppInputTokens.borderColor(theme, _hasFocus);
+    TextEditingController? effectiveController = widget.controller;
+    if (effectiveController != null) {
+      try {
+        // If a disposed controller is passed during rebuild, fallback safely.
+        effectiveController.value;
+      } catch (_) {
+        effectiveController = null;
+      }
+    }
+    final effectiveInitialValue =
+        effectiveController == null ? widget.initialValue : null;
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -1124,9 +1152,9 @@ class _AppTextFormFieldState extends State<AppTextFormField> {
             boxShadow: _AppInputTokens.boxShadow(theme, _hasFocus),
           ),
           child: TextFormField(
-            controller: widget.controller,
+            controller: effectiveController,
             focusNode: _focusNode,
-            initialValue: widget.initialValue,
+            initialValue: effectiveInitialValue,
             keyboardType: widget.keyboardType,
             obscureText: widget.obscureText,
             maxLines: widget.maxLines,
@@ -1239,6 +1267,109 @@ class AppLoadingOverlay extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return const Center(child: AppSpinner(size: 10));
+  }
+}
+
+class AppPullToRefresh extends StatefulWidget {
+  const AppPullToRefresh({
+    super.key,
+    required this.child,
+    required this.onRefresh,
+    this.triggerDistance = 72,
+  });
+
+  final Widget child;
+  final Future<void> Function() onRefresh;
+  final double triggerDistance;
+
+  @override
+  State<AppPullToRefresh> createState() => _AppPullToRefreshState();
+}
+
+class _AppPullToRefreshState extends State<AppPullToRefresh> {
+  double _dragOffset = 0;
+  bool _isRefreshing = false;
+
+  bool get _isArmed => _dragOffset >= widget.triggerDistance;
+
+  Future<void> _triggerRefresh() async {
+    if (_isRefreshing) return;
+    setState(() {
+      _isRefreshing = true;
+      _dragOffset = widget.triggerDistance;
+    });
+
+    try {
+      await widget.onRefresh();
+    } finally {
+      if (!mounted) return;
+      setState(() {
+        _isRefreshing = false;
+        _dragOffset = 0;
+      });
+    }
+  }
+
+  bool _onScroll(ScrollNotification notification) {
+    if (_isRefreshing) return false;
+
+    if (notification.metrics.axis != Axis.vertical) return false;
+    if (notification.metrics.pixels > notification.metrics.minScrollExtent) {
+      if (_dragOffset != 0) {
+        setState(() => _dragOffset = 0);
+      }
+      return false;
+    }
+
+    if (notification is OverscrollNotification && notification.overscroll < 0) {
+      setState(() {
+        _dragOffset = (_dragOffset + (-notification.overscroll)).clamp(
+          0,
+          widget.triggerDistance * 1.6,
+        );
+      });
+    }
+
+    if (notification is ScrollEndNotification) {
+      if (_isArmed) {
+        unawaited(_triggerRefresh());
+      } else if (_dragOffset != 0) {
+        setState(() => _dragOffset = 0);
+      }
+    }
+
+    return false;
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final progress = (_dragOffset / widget.triggerDistance).clamp(0.0, 1.0);
+
+    return Stack(
+      children: [
+        NotificationListener<ScrollNotification>(
+          onNotification: _onScroll,
+          child: widget.child,
+        ),
+        Positioned(
+          top: 0,
+          left: 0,
+          right: 0,
+          child: IgnorePointer(
+            child: AnimatedContainer(
+              duration: const Duration(milliseconds: 120),
+              curve: Curves.easeOut,
+              height: _isRefreshing ? 48 : (_dragOffset > 0 ? 40 : 0),
+              alignment: Alignment.center,
+              child: Opacity(
+                opacity: _isRefreshing ? 1 : progress,
+                child: const AppSpinner(size: 6),
+              ),
+            ),
+          ),
+        ),
+      ],
+    );
   }
 }
 

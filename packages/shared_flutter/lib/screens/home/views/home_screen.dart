@@ -1,11 +1,13 @@
-import 'package:flutter/material.dart';
-import 'package:shop/app/product_context.dart';
-import 'package:shop/components/custom_ui.dart';
-import 'package:shop/services/business_service.dart';
-import 'package:shop/services/auth_api_service.dart';
-import 'package:shop/services/service_request_service.dart';
-import 'package:shop/services/business_offer_service.dart';
-import 'package:shop/models/product_model.dart';
+import 'package:flutter/foundation.dart';
+import 'package:flutter/widgets.dart';
+import 'package:expandly/app/product_context.dart';
+import 'package:expandly/components/custom_ui.dart';
+import 'package:expandly/services/business_service.dart';
+import 'package:expandly/services/auth_api_service.dart';
+import 'package:expandly/services/service_request_service.dart';
+import 'package:expandly/services/business_offer_service.dart';
+import 'package:expandly/services/coupon_service.dart';
+import 'package:expandly/models/product_model.dart';
 
 import 'components/home_skeleton.dart';
 import 'components/business_home_skeleton.dart';
@@ -30,6 +32,7 @@ class _HomeScreenState extends State<HomeScreen> {
   // Business-specific data
   Map<String, dynamic>? _businessStats;
   List<ServiceRequestModel> _businessRequests = [];
+  List<CouponModel> _businessCoupons = [];
   List<BusinessOfferModel> _myOffers = [];
   List<BusinessModel> _partnershipSuggestions = [];
 
@@ -47,13 +50,14 @@ class _HomeScreenState extends State<HomeScreen> {
         final results = await Future.wait([
           AuthApiService.getStats(type: 'business'),
           ServiceRequestService.getBusinessRequests(),
+          CouponService.getMyCoupons(),
           BusinessOfferService.getMyOffers(),
           BusinessService.getBusinesses(limit: 20),
           BusinessService.getMyBusinesses(),
         ]);
 
-        final allBusinesses = results[3] as List<BusinessModel>;
-        final myBusinesses = results[4] as List<BusinessModel>;
+        final allBusinesses = results[4] as List<BusinessModel>;
+        final myBusinesses = results[5] as List<BusinessModel>;
         final myBusinessIds = myBusinesses
             .map((business) => business.id)
             .whereType<String>()
@@ -67,7 +71,8 @@ class _HomeScreenState extends State<HomeScreen> {
           setState(() {
             _businessStats = results[0] as Map<String, dynamic>?;
             _businessRequests = results[1] as List<ServiceRequestModel>;
-            _myOffers = results[2] as List<BusinessOfferModel>;
+            _businessCoupons = results[2] as List<CouponModel>;
+            _myOffers = results[3] as List<BusinessOfferModel>;
             _partnershipSuggestions = partnershipSuggestions;
             _isLoading = false;
           });
@@ -118,6 +123,7 @@ class _HomeScreenState extends State<HomeScreen> {
       return BusinessHomeScreen(
         stats: _businessStats,
         businessRequests: _businessRequests,
+        businessCoupons: _businessCoupons,
         myOffers: _myOffers,
         partnershipSuggestions: _partnershipSuggestions,
         onRefresh: _loadAllData,

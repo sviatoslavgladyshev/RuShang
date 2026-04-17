@@ -1,4 +1,4 @@
-name: shop
+name: expandly
 description: Shared Flutter package for the RuShang client and business apps.
 publish_to: "none"
 
@@ -26,6 +26,8 @@ dependencies:
   image_picker: ^1.0.7
   file_picker: ^10.3.10
   http: ^1.1.0
+  geolocator: ^13.0.2
+  geocoding: ^3.0.0
   flutter_dotenv: ^5.1.0
   firebase_core: ^3.8.0
   firebase_auth: ^5.4.0
@@ -38,6 +40,7 @@ dependencies:
   flutter_customizable_calendar:
     path: ../flutter_customizable_calendar
   google_sign_in: ^7.2.0
+  sign_in_with_apple: ^6.1.4
 
 dev_dependencies:
   flutter_test:

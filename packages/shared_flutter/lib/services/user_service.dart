@@ -1,7 +1,7 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:shop/services/firebase_backend_service.dart';
-import 'package:shop/utils/account_type_manager.dart';
+import 'package:expandly/services/firebase_backend_service.dart';
+import 'package:expandly/utils/account_type_manager.dart';
 
 class UserService {
   static ({String firstName, String? lastName}) _splitDisplayName(

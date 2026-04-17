@@ -1,20 +1,20 @@
 import 'package:flutter/material.dart';
-import 'package:shop/components/custom_ui.dart';
-import 'package:shop/constants.dart';
-import 'package:shop/l10n/app_localizations.dart';
-import 'package:shop/services/service_request_service.dart';
-import 'package:shop/services/business_offer_service.dart';
-import 'package:shop/models/offer_model.dart';
-import 'package:shop/models/product_model.dart';
-import 'package:shop/core/text_styles.dart';
-import 'package:shop/components/stats_card.dart';
-import 'package:shop/core/colors.dart';
-import 'package:shop/route/screen_export.dart';
-import 'package:shop/route/custom_page_route.dart';
+import 'package:expandly/components/custom_ui.dart';
+import 'package:expandly/constants.dart';
+import 'package:expandly/l10n/app_localizations.dart';
+import 'package:expandly/services/service_request_service.dart';
+import 'package:expandly/services/business_offer_service.dart';
+import 'package:expandly/models/offer_model.dart';
+import 'package:expandly/models/product_model.dart';
+import 'package:expandly/core/text_styles.dart';
+import 'package:expandly/components/stats_card.dart';
+import 'package:expandly/core/colors.dart';
+import 'package:expandly/route/screen_export.dart';
+import 'package:expandly/route/custom_page_route.dart';
 import 'components/partnership_suggestions_cards.dart';
 import 'components/metric_detail_screen.dart';
-import 'package:shop/entry_point.dart';
-import 'package:shop/screens/bookings/views/bookings_screen.dart';
+import 'package:expandly/entry_point.dart';
+import 'package:expandly/screens/bookings/views/bookings_screen.dart';
 import 'components/recent_requests_section.dart';
 
 class BusinessHomeScreen extends StatelessWidget {

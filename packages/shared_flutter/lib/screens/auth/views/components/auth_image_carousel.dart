@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 
 class AuthImageCarousel extends StatefulWidget {
@@ -16,6 +18,8 @@ class AuthImageCarousel extends StatefulWidget {
 
 class _AuthImageCarouselState extends State<AuthImageCarousel> {
   int _currentPage = 0;
+  late final PageController _pageController;
+  Timer? _autoScrollTimer;
 
   final List<String> _images = [
     "assets/images/sign_in/shanghai_skyline_1.jpg",
@@ -28,6 +32,7 @@ class _AuthImageCarouselState extends State<AuthImageCarousel> {
   @override
   void initState() {
     super.initState();
+    _pageController = PageController(initialPage: _currentPage);
     // Notify initial page
     WidgetsBinding.instance.addPostFrameCallback((_) {
       widget.onPageChanged?.call(_currentPage);
@@ -37,17 +42,25 @@ class _AuthImageCarouselState extends State<AuthImageCarousel> {
   }
 
   void _startAutoScroll() {
-    Future.delayed(const Duration(seconds: 3), () {
-      if (mounted) {
-        setState(() {
-          _currentPage = (_currentPage + 1) % _images.length;
-        });
-        widget.onPageChanged?.call(_currentPage);
-        _startAutoScroll();
-      }
+    _autoScrollTimer?.cancel();
+    _autoScrollTimer = Timer.periodic(const Duration(seconds: 3), (_) {
+      if (!mounted || !_pageController.hasClients) return;
+
+      final nextPage = (_currentPage + 1) % _images.length;
+      _pageController.animateToPage(
+        nextPage,
+        duration: const Duration(milliseconds: 420),
+        curve: Curves.easeOutCubic,
+      );
     });
   }
 
+  @override
+  void dispose() {
+    _autoScrollTimer?.cancel();
+    _pageController.dispose();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -58,21 +71,22 @@ class _AuthImageCarouselState extends State<AuthImageCarousel> {
       width: double.infinity,
       child: Stack(
         children: [
-          AnimatedSwitcher(
-            duration: const Duration(milliseconds: 800),
-            transitionBuilder: (Widget child, Animation<double> animation) {
-              return FadeTransition(
-                opacity: animation,
-                child: child,
+          PageView.builder(
+            controller: _pageController,
+            itemCount: _images.length,
+            onPageChanged: (index) {
+              if (_currentPage == index) return;
+              setState(() => _currentPage = index);
+              widget.onPageChanged?.call(index);
+            },
+            itemBuilder: (context, index) {
+              return Image.asset(
+                _images[index],
+                fit: BoxFit.cover,
+                width: double.infinity,
+                height: height,
               );
             },
-            child: Image.asset(
-              _images[_currentPage],
-              key: ValueKey<int>(_currentPage),
-              fit: BoxFit.cover,
-              width: double.infinity,
-              height: height,
-            ),
           ),
           // Page indicators
           Positioned(
@@ -113,4 +127,3 @@ class _AuthImageCarouselState extends State<AuthImageCarousel> {
     );
   }
 }
-

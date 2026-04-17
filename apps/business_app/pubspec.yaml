@@ -10,7 +10,7 @@ environment:
 dependencies:
   flutter:
     sdk: flutter
-  shop:
+  expandly:
     path: ../../packages/shared_flutter
 
 dev_dependencies:

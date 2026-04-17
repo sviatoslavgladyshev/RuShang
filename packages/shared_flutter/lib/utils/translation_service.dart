@@ -1,6 +1,6 @@
 import 'dart:convert';
 import 'package:http/http.dart' as http;
-import 'package:shop/core/http_json.dart';
+import 'package:expandly/core/http_json.dart';
 
 class TranslationService {
   static String? _googleApiKey;

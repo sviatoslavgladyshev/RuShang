@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
-import 'package:shop/components/custom_ui.dart';
-import 'package:shop/components/online_status_indicator.dart';
-import 'package:shop/screens/profile/views/components/profile_card.dart';
-import 'package:shop/constants.dart';
-import 'package:shop/l10n/app_localizations.dart';
-import 'package:shop/services/user_service.dart';
-import 'package:shop/services/presence_service.dart';
+import 'package:expandly/components/custom_ui.dart';
+import 'package:expandly/components/online_status_indicator.dart';
+import 'package:expandly/screens/profile/views/components/profile_card.dart';
+import 'package:expandly/constants.dart';
+import 'package:expandly/l10n/app_localizations.dart';
+import 'package:expandly/services/user_service.dart';
+import 'package:expandly/services/presence_service.dart';
 
 class UserProfileScreen extends StatefulWidget {
   final String userId;

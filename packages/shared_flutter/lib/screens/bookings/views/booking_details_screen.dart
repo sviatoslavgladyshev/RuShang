@@ -1,12 +1,12 @@
 import 'package:flutter/material.dart';
-import 'package:shop/components/app_toast.dart';
-import 'package:shop/components/custom_ui.dart';
-import 'package:shop/components/shadcn_widgets.dart';
-import 'package:shop/constants.dart';
-import 'package:shop/l10n/app_localizations.dart';
-import 'package:shop/services/service_request_service.dart';
+import 'package:expandly/components/app_toast.dart';
+import 'package:expandly/components/custom_ui.dart';
+import 'package:expandly/components/shadcn_widgets.dart';
+import 'package:expandly/constants.dart';
+import 'package:expandly/l10n/app_localizations.dart';
+import 'package:expandly/services/service_request_service.dart';
 import 'package:intl/intl.dart';
-import 'package:shop/utils/account_type_manager.dart';
+import 'package:expandly/utils/account_type_manager.dart';
 
 class BookingDetailsScreen extends StatelessWidget {
   final ServiceRequestModel request;
@@ -43,7 +43,7 @@ class BookingDetailsScreen extends StatelessWidget {
       case ServiceRequestStatus.inProgress:
         return Colors.purple;
       case ServiceRequestStatus.completed:
-        return Colors.green;
+        return Colors.black;
       case ServiceRequestStatus.rejected:
         return Colors.red;
       case ServiceRequestStatus.cancelled:

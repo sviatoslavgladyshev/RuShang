@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:shop/l10n/app_localizations.dart';
+import 'package:expandly/l10n/app_localizations.dart';
 
 import '../../../../constants.dart';
 import 'color_dot.dart';

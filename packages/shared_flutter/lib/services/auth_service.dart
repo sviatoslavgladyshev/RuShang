@@ -5,10 +5,11 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:flutter/services.dart';
 import 'package:google_sign_in/google_sign_in.dart';
-import 'package:shop/services/auth_storage.dart';
-import 'package:shop/services/firebase_backend_service.dart';
-import 'package:shop/services/user_service.dart';
-import 'package:shop/utils/account_type_manager.dart';
+import 'package:sign_in_with_apple/sign_in_with_apple.dart';
+import 'package:expandly/services/auth_storage.dart';
+import 'package:expandly/services/firebase_backend_service.dart';
+import 'package:expandly/services/user_service.dart';
+import 'package:expandly/utils/account_type_manager.dart';
 
 enum GoogleAuthFlowError { notConfigured, failed }
 
@@ -16,6 +17,18 @@ class GoogleAuthFlowException implements Exception {
   const GoogleAuthFlowException(this.error, [this.message]);
 
   final GoogleAuthFlowError error;
+  final String? message;
+
+  @override
+  String toString() => message ?? error.name;
+}
+
+enum AppleAuthFlowError { notAvailable, failed }
+
+class AppleAuthFlowException implements Exception {
+  const AppleAuthFlowException(this.error, [this.message]);
+
+  final AppleAuthFlowError error;
   final String? message;
 
   @override
@@ -230,6 +243,106 @@ class AuthService {
     }
   }
 
+  static Future<User?> signInWithApple() async {
+    await AuthStorage.clearToken();
+
+    if (defaultTargetPlatform != TargetPlatform.iOS &&
+        defaultTargetPlatform != TargetPlatform.macOS) {
+      throw const AppleAuthFlowException(
+        AppleAuthFlowError.notAvailable,
+        'Apple Sign-In is only available on Apple platforms.',
+      );
+    }
+
+    try {
+      final appleCredential = await SignInWithApple.getAppleIDCredential(
+        scopes: const [
+          AppleIDAuthorizationScopes.email,
+          AppleIDAuthorizationScopes.fullName,
+        ],
+      );
+
+      final idToken = appleCredential.identityToken;
+      if (idToken == null || idToken.isEmpty) {
+        throw const AppleAuthFlowException(
+          AppleAuthFlowError.failed,
+          'Apple Sign-In did not return an identity token.',
+        );
+      }
+
+      final oauthCredential = OAuthProvider('apple.com').credential(
+        idToken: idToken,
+        accessToken: appleCredential.authorizationCode,
+      );
+
+      final result = await _auth.signInWithCredential(oauthCredential);
+      final user = result.user;
+      if (user == null) {
+        throw const AppleAuthFlowException(AppleAuthFlowError.failed);
+      }
+
+      final givenName = appleCredential.givenName?.trim();
+      final familyName = appleCredential.familyName?.trim();
+      final displayName = [
+        if (givenName != null && givenName.isNotEmpty) givenName,
+        if (familyName != null && familyName.isNotEmpty) familyName,
+      ].join(' ');
+      if (displayName.isNotEmpty && (user.displayName ?? '').trim().isEmpty) {
+        await user.updateDisplayName(displayName);
+      }
+
+      await _syncStoredToken(user);
+      return user;
+    } on SignInWithAppleAuthorizationException catch (error) {
+      if (error.code == AuthorizationErrorCode.canceled) {
+        return null;
+      }
+      throw AppleAuthFlowException(
+        AppleAuthFlowError.failed,
+        error.message,
+      );
+    } on FirebaseAuthException catch (error) {
+      throw AppleAuthFlowException(
+        AppleAuthFlowError.failed,
+        error.message,
+      );
+    } catch (error) {
+      if (error is AppleAuthFlowException) rethrow;
+      throw AppleAuthFlowException(
+        AppleAuthFlowError.failed,
+        error.toString(),
+      );
+    }
+  }
+
+  static Future<User?> signInAsGuest({String? accountType}) async {
+    await AuthStorage.clearToken();
+
+    final credential = await _auth.signInAnonymously();
+    final user = credential.user;
+    if (user == null) {
+      throw FirebaseAuthException(
+        code: 'anonymous-auth-failed',
+        message: 'Could not continue as guest.',
+      );
+    }
+
+    final resolvedAccountType =
+        accountType ?? AccountTypeManager.getAccountType() ?? 'individual';
+    await UserService.saveUserData(
+      firstName: 'Guest',
+      language: await UserService.getCurrentLanguage(),
+      additionalData: {
+        'accountType': resolvedAccountType,
+        'isGuest': true,
+      },
+    );
+    AccountTypeManager.setAccountType(resolvedAccountType);
+
+    await _syncStoredToken(user);
+    return user;
+  }
+
   static Future<bool> sendOtp(String phone) async {
     throw UnsupportedError('Phone OTP auth is not enabled in this build.');
   }
@@ -429,6 +542,23 @@ class AuthService {
 
     await user.reload();
     final refreshedUser = _auth.currentUser ?? user;
+    if (refreshedUser.isAnonymous) {
+      final guestAccountType = expectedAccountType ??
+          AccountTypeManager.getAccountType() ??
+          'individual';
+      AccountTypeManager.setAccountType(guestAccountType);
+      return AuthResolvedSession(
+        state: AuthResolutionState.ready,
+        user: refreshedUser,
+        profile: {
+          'id': refreshedUser.uid,
+          'accountType': guestAccountType,
+          'isGuest': true,
+        },
+        accountType: guestAccountType,
+      );
+    }
+
     var profile = await UserService.getUserData();
     if (profile == null) {
       return AuthResolvedSession(
@@ -511,6 +641,9 @@ class AuthService {
     }
     if (error is GoogleAuthFlowException) {
       return error.message ?? 'Google sign-in failed.';
+    }
+    if (error is AppleAuthFlowException) {
+      return error.message ?? 'Apple sign-in failed.';
     }
     return error.toString();
   }

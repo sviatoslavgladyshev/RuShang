@@ -1,5 +1,5 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
-import 'package:shop/services/firebase_backend_service.dart';
+import 'package:expandly/services/firebase_backend_service.dart';
 
 class BusinessOfferModel {
   final String id;

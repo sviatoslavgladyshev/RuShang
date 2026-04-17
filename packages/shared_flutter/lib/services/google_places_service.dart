@@ -1,6 +1,6 @@
 import 'package:http/http.dart' as http;
 import 'package:flutter_dotenv/flutter_dotenv.dart';
-import 'package:shop/core/http_json.dart';
+import 'package:expandly/core/http_json.dart';
 
 class GooglePlacesService {
   static String get _apiKey {

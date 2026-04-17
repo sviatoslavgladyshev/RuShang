@@ -1,13 +1,13 @@
 import 'package:flutter/material.dart';
-import 'package:shop/components/app_toast.dart';
-import 'package:shop/components/custom_ui.dart';
-import 'package:shop/components/shadcn_widgets.dart';
-import 'package:shop/constants.dart';
-import 'package:shop/l10n/app_localizations.dart';
-import 'package:shop/models/product_model.dart';
-import 'package:shop/route/route_constants.dart';
-import 'package:shop/services/availability_service.dart';
-import 'package:shop/services/business_service.dart';
+import 'package:expandly/components/app_toast.dart';
+import 'package:expandly/components/custom_ui.dart';
+import 'package:expandly/components/shadcn_widgets.dart';
+import 'package:expandly/constants.dart';
+import 'package:expandly/l10n/app_localizations.dart';
+import 'package:expandly/models/product_model.dart';
+import 'package:expandly/route/route_constants.dart';
+import 'package:expandly/services/availability_service.dart';
+import 'package:expandly/services/business_service.dart';
 
 class MyBusinessesScreen extends StatefulWidget {
   const MyBusinessesScreen({super.key});
@@ -210,7 +210,7 @@ class _MyBusinessesScreenState extends State<MyBusinessesScreen> {
                                 vertical: 6,
                               ),
                               decoration: BoxDecoration(
-                                color: Colors.green.withValues(alpha: 0.12),
+                                color: Colors.black.withValues(alpha: 0.12),
                                 borderRadius: BorderRadius.circular(999),
                               ),
                               child: const Text('Verified'),

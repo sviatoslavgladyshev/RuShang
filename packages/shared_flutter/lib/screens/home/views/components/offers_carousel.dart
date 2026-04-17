@@ -1,16 +1,16 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
-import 'package:shop/components/Banner/M/banner_m_style_1.dart';
-import 'package:shop/components/custom_ui.dart';
-import 'package:shop/components/Banner/M/banner_m_style_2.dart';
-import 'package:shop/components/Banner/M/banner_m_style_3.dart';
-import 'package:shop/components/Banner/M/banner_m_style_4.dart';
-import 'package:shop/components/dot_indicators.dart';
-import 'package:shop/l10n/app_localizations.dart';
-import 'package:shop/models/offer_model.dart';
-import 'package:shop/route/route_constants.dart';
-import 'package:shop/services/offer_service.dart';
+import 'package:expandly/components/Banner/M/banner_m_style_1.dart';
+import 'package:expandly/components/custom_ui.dart';
+import 'package:expandly/components/Banner/M/banner_m_style_2.dart';
+import 'package:expandly/components/Banner/M/banner_m_style_3.dart';
+import 'package:expandly/components/Banner/M/banner_m_style_4.dart';
+import 'package:expandly/components/dot_indicators.dart';
+import 'package:expandly/l10n/app_localizations.dart';
+import 'package:expandly/models/offer_model.dart';
+import 'package:expandly/route/route_constants.dart';
+import 'package:expandly/services/offer_service.dart';
 
 import '../../../../constants.dart';
 

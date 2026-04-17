@@ -79,3 +79,4 @@ const String allPartnershipSuggestionsScreenRoute =
 const String businessSetupTutorialScreenRoute = "business_setup_tutorial";
 const String userProfileScreenRoute = "user_profile";
 const String partnerDetailsScreenRoute = "partner_details";
+const String devPreviewHubScreenRoute = "dev_preview_hub";

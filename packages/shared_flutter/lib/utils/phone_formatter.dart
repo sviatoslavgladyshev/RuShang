@@ -1,5 +1,5 @@
 import 'package:flutter/services.dart';
-import 'package:shop/components/custom_country_picker.dart';
+import 'package:expandly/components/custom_country_picker.dart';
 
 class PhoneInputFormatter extends TextInputFormatter {
   final String? countryCode;
