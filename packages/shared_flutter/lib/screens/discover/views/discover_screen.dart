@@ -80,14 +80,16 @@ class _DiscoverScreenState extends State<DiscoverScreen> {
           _selectedCategory!.isEmpty ||
           business.category == _selectedCategory;
       final query = _searchQuery.trim().toLowerCase();
+      final searchableValues = <String>[
+        business.title,
+        business.category,
+        business.description,
+        if (business.address != null) business.address!,
+      ];
       final matchesQuery = query.isEmpty ||
-          [
-            business.title,
-            business.category,
-            business.description,
-            business.address,
-          ].where((value) => value.trim().isNotEmpty).any(
-                (value) => value.toLowerCase().contains(query),
+          searchableValues.any(
+                (value) => value.trim().isNotEmpty &&
+                    value.toLowerCase().contains(query),
               );
       return matchesCategory && matchesQuery;
     }).toList();

@@ -18,6 +18,10 @@ dev_dependencies:
     sdk: flutter
   flutter_lints: ^4.0.0
 
+dependency_overrides:
+  objective_c:
+    path: ../../packages/objective_c
+
 flutter:
   uses-material-design: true
   assets:

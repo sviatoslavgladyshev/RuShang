@@ -22,6 +22,14 @@
           }
         },
         {
+          "client_id": "91931949948-etpt6gj75eruvims2hmhkkl1n28m7ssf.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.example.shop",
+            "certificate_hash": "fad5b2a8d6f54cdc7341dc45891ff1c1db2c87ae"
+          }
+        },
+        {
           "client_id": "91931949948-88pnfahhnm1ugjtfg7rqr1l71to1ko10.apps.googleusercontent.com",
           "client_type": 3
         }

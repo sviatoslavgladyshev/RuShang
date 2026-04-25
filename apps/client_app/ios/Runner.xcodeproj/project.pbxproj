@@ -201,6 +201,7 @@
 				97C146EC1CF9000F007C117D /* Resources */,
 				9705A1C41CF9048500538489 /* Embed Frameworks */,
 				3B06AD1E1E4923F5004D2608 /* Thin Binary */,
+				B1C2D3E4F5061234567890A1 /* Generate objective_c dSYM */,
 				E8C0BB086C01A75824769AE8 /* [CP] Copy Pods Resources */,
 			);
 			buildRules = (
@@ -289,6 +290,23 @@
 			runOnlyForDeploymentPostprocessing = 0;
 			shellPath = /bin/sh;
 			shellScript = "/bin/sh \"$FLUTTER_ROOT/packages/flutter_tools/bin/xcode_backend.sh\" embed_and_thin";
+		};
+		B1C2D3E4F5061234567890A1 /* Generate objective_c dSYM */ = {
+			isa = PBXShellScriptBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputPaths = (
+				"${TARGET_BUILD_DIR}/${WRAPPER_NAME}/Frameworks/objective_c.framework/objective_c",
+			);
+			name = "Generate objective_c dSYM";
+			outputPaths = (
+				"${DWARF_DSYM_FOLDER_PATH}/objective_c.framework.dSYM",
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "FRAMEWORK_BINARY=\"${TARGET_BUILD_DIR}/${WRAPPER_NAME}/Frameworks/objective_c.framework/objective_c\"\nif [ ! -f \"$FRAMEWORK_BINARY\" ]; then\n  exit 0\nfi\nDSYM_PATH=\"${DWARF_DSYM_FOLDER_PATH}/objective_c.framework.dSYM\"\nrm -rf \"$DSYM_PATH\"\nxcrun dsymutil \"$FRAMEWORK_BINARY\" -o \"$DSYM_PATH\"\n";
+			showEnvVarsInLog = 0;
 		};
 		8F9BC77B44DE08DC6F65333F /* [CP] Check Pods Manifest.lock */ = {
 			isa = PBXShellScriptBuildPhase;
