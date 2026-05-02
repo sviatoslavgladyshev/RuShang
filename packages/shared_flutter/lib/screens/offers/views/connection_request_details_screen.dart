@@ -54,19 +54,19 @@ class ConnectionRequestDetailsScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
     final dateFormat = DateFormat('MMM dd, yyyy • HH:mm');
-    final bgPrimary = bgPrimary(context);
-    final borderColor = borderColor(context);
-    final textMain = textMain(context);
+    final primaryBackground = bgPrimary(context);
+    final outlineColor = borderColor(context);
+    final primaryText = textMain(context);
 
     // Logic to show footer actions
     final showActions =
         request.status == 'pending' && request.direction == 'incoming';
 
     return Container(
-      color: bgPrimary,
+      color: primaryBackground,
       child: SafeArea(
         child: AppScaffold(
-          backgroundColor: bgPrimary,
+          backgroundColor: primaryBackground,
           body: Column(
             children: [
               // 1. Custom Header
@@ -74,7 +74,7 @@ class ConnectionRequestDetailsScreen extends StatelessWidget {
                 padding:
                     const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
                 decoration: BoxDecoration(
-                  border: Border(bottom: BorderSide(color: borderColor)),
+                  border: Border(bottom: BorderSide(color: outlineColor)),
                 ),
                 child: Row(
                   children: [
@@ -91,7 +91,7 @@ class ConnectionRequestDetailsScreen extends StatelessWidget {
                           Text(
                             l10n.connectionRequestDetails,
                             style: TextStyle(
-                              color: textMain,
+                              color: primaryText,
                               fontSize: 16,
                               fontWeight: FontWeight.w600,
                               letterSpacing: -0.4,
@@ -130,7 +130,7 @@ class ConnectionRequestDetailsScreen extends StatelessWidget {
                         style: TextStyle(
                           fontSize: 18,
                           fontWeight: FontWeight.bold,
-                          color: textMain,
+                          color: primaryText,
                           letterSpacing: -0.5,
                         ),
                       ),
@@ -160,7 +160,7 @@ class ConnectionRequestDetailsScreen extends StatelessWidget {
                       _SectionHeader(title: l10n.timeline),
                       Container(
                         decoration: BoxDecoration(
-                          border: Border.all(color: borderColor),
+                          border: Border.all(color: outlineColor),
                           borderRadius: BorderRadius.circular(12),
                         ),
                         child: Column(
@@ -282,8 +282,8 @@ class ConnectionRequestDetailsScreen extends StatelessWidget {
                 Container(
                   padding: const EdgeInsets.all(16),
                   decoration: BoxDecoration(
-                    color: bgPrimary,
-                    border: Border(top: BorderSide(color: borderColor)),
+                    color: primaryBackground,
+                    border: Border(top: BorderSide(color: outlineColor)),
                   ),
                   child: Row(
                     children: [

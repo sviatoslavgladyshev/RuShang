@@ -103,7 +103,7 @@ abstract class AppLocalizations {
   /// The app title
   ///
   /// In en, this message translates to:
-  /// **'Boostly'**
+  /// **'Expandly'**
   String get appTitle;
 
   /// No description provided for @home.
@@ -241,7 +241,7 @@ abstract class AppLocalizations {
   /// No description provided for @googleAuthDescription.
   ///
   /// In en, this message translates to:
-  /// **'Use your Google account to continue into Boostly.'**
+  /// **'Use your Google account to continue into Expandly.'**
   String get googleAuthDescription;
 
   /// No description provided for @chooseAccountTypeDescription.
@@ -2317,7 +2317,7 @@ abstract class AppLocalizations {
   /// The app name displayed next to the logo
   ///
   /// In en, this message translates to:
-  /// **'Boostly'**
+  /// **'Expandly'**
   String get appName;
 
   /// No description provided for @myOffers.

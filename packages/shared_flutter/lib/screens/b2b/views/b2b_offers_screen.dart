@@ -194,7 +194,14 @@ class B2BOfferCard extends StatelessWidget {
   String _getOfferTypeText(AppLocalizations l10n, String type) {
     switch (type) {
       case 'partnership':
+      case 'partner':
         return l10n.partnership;
+      case 'supplier':
+        return 'Supplier';
+      case 'venue':
+        return 'Venue';
+      case 'service_provider':
+        return 'Service provider';
       case 'collaboration':
         return l10n.collaboration;
       case 'wholesale':

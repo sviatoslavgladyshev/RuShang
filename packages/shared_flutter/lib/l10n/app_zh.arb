@@ -1,6 +1,6 @@
 {
   "@@locale": "zh",
-  "appTitle": "Boostly",
+  "appTitle": "Expandly",
   "@appTitle": {
     "description": "The app title"
   },
@@ -27,7 +27,7 @@
   "statistics": "指标",
   "welcomeBack": "欢迎回来！",
   "loginDescription": "使用您注册时输入的数据登录。",
-  "googleAuthDescription": "使用您的 Google 账号继续进入 Boostly。",
+  "googleAuthDescription": "使用您的 Google 账号继续进入 Expandly。",
   "chooseAccountTypeDescription": "请选择账户类型，然后使用 Google 继续。",
   "forgotPassword": "忘记密码？",
   "signInWithGoogle": "使用 Google 登录",
@@ -565,7 +565,7 @@
   "currentLocation": "当前位置",
   "searchLocations": "搜索位置...",
   "selectLocation": "选择位置",
-  "appName": "Boostly",
+  "appName": "Expandly",
   "@appName": {
     "description": "显示在徽标旁边的应用程序名称"
   },

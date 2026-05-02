@@ -1,17 +1,10 @@
-import 'package:flutter/widgets.dart';
 import 'package:expandly/components/custom_ui.dart';
 import 'package:expandly/constants.dart';
-import 'package:expandly/l10n/app_localizations.dart';
 import 'package:expandly/models/product_model.dart';
 import 'package:expandly/services/service_request_service.dart';
-import 'package:expandly/components/Banner/S/banner_s_style_1.dart';
-import 'package:expandly/components/Banner/S/banner_s_style_5.dart';
-import 'package:expandly/route/screen_export.dart';
 import 'components/offer_carousel_and_categories.dart';
-import 'components/loaded_business_section.dart';
-import 'components/loaded_flash_sale.dart';
-import 'components/recent_requests_section.dart';
 import 'components/personalized_recommendations.dart';
+import 'package:flutter/material.dart';
 
 class IndividualHomeScreen extends StatefulWidget {
   const IndividualHomeScreen({
@@ -36,6 +29,49 @@ class IndividualHomeScreen extends StatefulWidget {
 }
 
 class _IndividualHomeScreenState extends State<IndividualHomeScreen> {
+  Widget _wrapSection(BuildContext context, Widget child,
+      {EdgeInsetsGeometry? padding}) {
+    final isLight = Theme.of(context).brightness == Brightness.light;
+    final fg = isLight ? Colors.black : Colors.white;
+    final baseTheme = Theme.of(context);
+    final baseTextTheme = baseTheme.textTheme;
+
+    final forcedTextTheme = baseTextTheme.copyWith(
+      displayLarge: baseTextTheme.displayLarge?.copyWith(color: fg),
+      displayMedium: baseTextTheme.displayMedium?.copyWith(color: fg),
+      displaySmall: baseTextTheme.displaySmall?.copyWith(color: fg),
+      headlineLarge: baseTextTheme.headlineLarge?.copyWith(color: fg),
+      headlineMedium: baseTextTheme.headlineMedium?.copyWith(color: fg),
+      headlineSmall: baseTextTheme.headlineSmall?.copyWith(color: fg),
+      titleLarge: baseTextTheme.titleLarge?.copyWith(color: fg),
+      titleMedium: baseTextTheme.titleMedium?.copyWith(color: fg),
+      titleSmall: baseTextTheme.titleSmall?.copyWith(color: fg),
+      bodyLarge: baseTextTheme.bodyLarge?.copyWith(color: fg),
+      bodyMedium: baseTextTheme.bodyMedium?.copyWith(color: fg),
+      bodySmall: baseTextTheme.bodySmall?.copyWith(color: fg),
+      labelLarge: baseTextTheme.labelLarge?.copyWith(color: fg),
+      labelMedium: baseTextTheme.labelMedium?.copyWith(color: fg),
+      labelSmall: baseTextTheme.labelSmall?.copyWith(color: fg),
+    );
+
+    final themedChild = Theme(
+      data: baseTheme.copyWith(
+        textTheme: forcedTextTheme,
+        primaryTextTheme: forcedTextTheme,
+        iconTheme: IconThemeData(color: fg),
+      ),
+      child: child,
+    );
+
+    return Container(
+      width: double.infinity,
+      color: Colors.transparent,
+      child: padding != null
+          ? Padding(padding: padding, child: themedChild)
+          : themedChild,
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     return AppScaffold(
@@ -44,112 +80,35 @@ class _IndividualHomeScreenState extends State<IndividualHomeScreen> {
         onRefresh: widget.onRefresh,
         child: CustomScrollView(
           slivers: [
-            const SliverToBoxAdapter(
-              child: SizedBox(height: primaryTabHeaderContentGap),
-            ),
-            const SliverToBoxAdapter(child: OffersCarouselAndCategories()),
-
-            // Show recent requests for individual users
-            if (widget.recentRequests.isNotEmpty)
-              SliverToBoxAdapter(
-                child: RecentRequestsSection(requests: widget.recentRequests),
-              ),
-
-            // Personalized recommendations for individual users (only when targetAudience == 'b2b')
-            const SliverToBoxAdapter(
-              child: Padding(
-                padding: EdgeInsets.only(top: defaultPadding / 2),
-                child: PersonalizedRecommendations(),
-              ),
-            ),
-
-            // Trending section for all users
-            const SliverToBoxAdapter(
-              child: Padding(
-                padding: EdgeInsets.symmetric(vertical: defaultPadding),
-                child: TrendingSection(),
-              ),
-            ),
-
-            // Popular Places
+            // Banner + Categories
             SliverToBoxAdapter(
-              child: LoadedBusinessSection(
-                title: AppLocalizations.of(context)!.popularPlaces,
-                businesses: widget.popularBusinesses,
-              ),
-            ),
-
-            // Featured / Recommended
-            SliverPadding(
-              padding:
-                  const EdgeInsets.symmetric(vertical: defaultPadding * 1.5),
-              sliver: SliverToBoxAdapter(
-                child: LoadedFlashSale(
-                  businesses: widget.featuredBusinesses,
+              child: Builder(
+                builder: (context) => _wrapSection(
+                  context,
+                  const OffersCarouselAndCategories(),
                 ),
               ),
             ),
 
+            // Recommended for you
             SliverToBoxAdapter(
-              child: Column(
-                children: [
-                  BannerSStyle1(
-                    title: AppLocalizations.of(context)!.newPlaces,
-                    subtitle: AppLocalizations.of(context)!.recommended,
-                    discountParcent: 50,
-                    press: () {
-                      Navigator.pushNamed(
-                        context,
-                        allRecommendationsScreenRoute,
-                      );
-                    },
-                  ),
-                  const SizedBox(height: defaultPadding / 4),
-                ],
+              child: Builder(
+                builder: (context) => _wrapSection(
+                  context,
+                  const PersonalizedRecommendations(),
+                  padding: const EdgeInsets.only(top: defaultPadding / 2),
+                ),
               ),
             ),
 
-            // Best Places
+            // Trending now
             SliverToBoxAdapter(
-              child: LoadedBusinessSection(
-                title: AppLocalizations.of(context)!.bestPlaces,
-                businesses: widget.recommendedBusinesses,
-              ),
-            ),
-
-            // Most Popular
-            SliverToBoxAdapter(
-              child: LoadedBusinessSection(
-                title: AppLocalizations.of(context)!.mostPopular,
-                businesses: widget.mostPopularBusinesses,
-                isSecondary: true,
-              ),
-            ),
-
-            SliverToBoxAdapter(
-              child: Column(
-                children: [
-                  const SizedBox(height: defaultPadding * 1.5),
-                  const SizedBox(height: defaultPadding / 4),
-                  BannerSStyle5(
-                    title: AppLocalizations.of(context)!.russianCommunity,
-                    subtitle: AppLocalizations.of(context)!.shanghai,
-                    bottomText:
-                        AppLocalizations.of(context)!.community.toUpperCase(),
-                    press: () {
-                      Navigator.pushNamed(context, discoverScreenRoute);
-                    },
-                  ),
-                  const SizedBox(height: defaultPadding / 4),
-                ],
-              ),
-            ),
-
-            // Additional Best Sellers
-            SliverToBoxAdapter(
-              child: LoadedBusinessSection(
-                title: AppLocalizations.of(context)!.bestPlaces,
-                businesses: widget.recommendedBusinesses,
+              child: Builder(
+                builder: (context) => _wrapSection(
+                  context,
+                  const TrendingSection(),
+                  padding: const EdgeInsets.symmetric(vertical: defaultPadding),
+                ),
               ),
             ),
           ],

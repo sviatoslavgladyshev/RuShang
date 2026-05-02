@@ -50,7 +50,7 @@ class _EntryPointState extends State<EntryPoint> {
 
   List<Widget> get _individualPages => [
         const HomeScreen(),
-        const DiscoverScreen(),
+        const DiscoverScreen(embeddedInShell: true),
         const BookingsScreen(),
         const ProfileScreen(),
       ];

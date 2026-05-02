@@ -3,6 +3,7 @@ import 'package:expandly/components/business/business_card.dart';
 import 'package:expandly/components/category/category_card.dart';
 import 'package:expandly/components/custom_ui.dart';
 import 'package:expandly/constants.dart';
+import 'package:expandly/core/text_styles.dart';
 import 'package:expandly/l10n/app_localizations.dart';
 import 'package:expandly/models/category_model.dart';
 import 'package:expandly/models/product_model.dart';
@@ -11,7 +12,12 @@ import 'package:expandly/screens/search/views/components/search_form.dart';
 import 'package:expandly/services/business_service.dart';
 
 class DiscoverScreen extends StatefulWidget {
-  const DiscoverScreen({super.key});
+  const DiscoverScreen({
+    super.key,
+    this.embeddedInShell = false,
+  });
+
+  final bool embeddedInShell;
 
   @override
   State<DiscoverScreen> createState() => _DiscoverScreenState();
@@ -23,11 +29,28 @@ class _DiscoverScreenState extends State<DiscoverScreen> {
   String? _selectedCategory;
   String _searchQuery = '';
   String? _errorMessage;
+  final TextEditingController _searchController = TextEditingController();
+  static const double _titleContentGap = defaultPadding / 2;
+  static const double _sectionSpacing = defaultPadding;
 
   @override
   void initState() {
     super.initState();
+    _searchController.addListener(_handleSearchChanged);
     _loadBusinesses();
+  }
+
+  @override
+  void dispose() {
+    _searchController.removeListener(_handleSearchChanged);
+    _searchController.dispose();
+    super.dispose();
+  }
+
+  void _handleSearchChanged() {
+    final nextValue = _searchController.text.trim();
+    if (nextValue == _searchQuery) return;
+    setState(() => _searchQuery = nextValue);
   }
 
   Future<void> _loadBusinesses() async {
@@ -88,9 +111,9 @@ class _DiscoverScreenState extends State<DiscoverScreen> {
       ];
       final matchesQuery = query.isEmpty ||
           searchableValues.any(
-                (value) => value.trim().isNotEmpty &&
-                    value.toLowerCase().contains(query),
-              );
+            (value) =>
+                value.trim().isNotEmpty && value.toLowerCase().contains(query),
+          );
       return matchesCategory && matchesQuery;
     }).toList();
   }
@@ -100,29 +123,42 @@ class _DiscoverScreenState extends State<DiscoverScreen> {
     final l10n = AppLocalizations.of(context)!;
 
     return AppScaffold(
-      useSafeArea: true,
+      useSafeArea: !widget.embeddedInShell,
       body: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Padding(
-            padding: const EdgeInsets.all(defaultPadding),
-            child: SearchForm(
-              onChanged: (value) {
-                setState(() => _searchQuery = value?.trim() ?? '');
-              },
+          SectionTitle(
+            title: l10n.search,
+            padding: EdgeInsets.fromLTRB(
+              defaultPadding,
+              widget.embeddedInShell ? defaultPadding / 2 : defaultPadding,
+              defaultPadding,
+              0,
             ),
           ),
-          if (_categories.isNotEmpty) ...[
-            Padding(
-              padding: const EdgeInsets.symmetric(
-                horizontal: defaultPadding,
-                vertical: defaultPadding / 2,
-              ),
-              child: Text(
-                l10n.categories,
-                style: Theme.of(context).textTheme.titleSmall,
-              ),
+          const SizedBox(height: _titleContentGap),
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: defaultPadding),
+            child: SearchForm(
+              controller: _searchController,
+              hintText: l10n.search,
+              trailing: _searchQuery.isNotEmpty
+                  ? AppIconButton(
+                      onPressed: () {
+                        _searchController.clear();
+                      },
+                      icon: const Icon(Icons.clear, size: 20),
+                    )
+                  : null,
             ),
+          ),
+          const SizedBox(height: _sectionSpacing),
+          if (_categories.isNotEmpty) ...[
+            SectionTitle(
+              title: l10n.categories,
+              padding: const EdgeInsets.symmetric(horizontal: defaultPadding),
+            ),
+            const SizedBox(height: _titleContentGap),
             SizedBox(
               height: 120,
               child: ListView.separated(
@@ -152,38 +188,27 @@ class _DiscoverScreenState extends State<DiscoverScreen> {
               ),
             ),
           ],
-          Padding(
-            padding: const EdgeInsets.fromLTRB(
-              defaultPadding,
-              defaultPadding,
-              defaultPadding,
-              defaultPadding / 2,
-            ),
-            child: Row(
-              children: [
-                Expanded(
-                  child: Text(
-                    _selectedCategory == null
-                        ? (_searchQuery.isEmpty
-                            ? 'All businesses'
-                            : 'Results for "$_searchQuery"')
-                        : _selectedCategory!,
-                    style: Theme.of(context).textTheme.titleSmall,
-                  ),
-                ),
-                if (_selectedCategory != null || _searchQuery.isNotEmpty)
-                  AppTextButton(
+          const SizedBox(height: _sectionSpacing),
+          SectionTitle(
+            title: _selectedCategory == null
+                ? (_searchQuery.isEmpty
+                    ? 'All businesses'
+                    : 'Results for "$_searchQuery"')
+                : _selectedCategory!,
+            action: _selectedCategory != null || _searchQuery.isNotEmpty
+                ? AppTextButton(
                     onPressed: () {
                       setState(() {
                         _selectedCategory = null;
-                        _searchQuery = '';
                       });
+                      _searchController.clear();
                     },
                     child: const Text('Clear filter'),
-                  ),
-              ],
-            ),
+                  )
+                : null,
+            padding: const EdgeInsets.symmetric(horizontal: defaultPadding),
           ),
+          const SizedBox(height: _titleContentGap),
           Expanded(
             child: _isLoading
                 ? const Center(child: AppSpinner())
@@ -228,7 +253,12 @@ class _DiscoverScreenState extends State<DiscoverScreen> {
                         : RefreshIndicator(
                             onRefresh: _loadBusinesses,
                             child: GridView.builder(
-                              padding: const EdgeInsets.all(defaultPadding),
+                              padding: const EdgeInsets.fromLTRB(
+                                defaultPadding,
+                                0,
+                                defaultPadding,
+                                defaultPadding,
+                              ),
                               gridDelegate:
                                   const SliverGridDelegateWithFixedCrossAxisCount(
                                 crossAxisCount: 3,

@@ -105,6 +105,21 @@ class BusinessService {
     return getBusinesses(query: query, limit: 50);
   }
 
+  static Future<List<BusinessModel>> getPartnershipBusinesses() async {
+    final response =
+        await BackendApiService.getBusiness('/business/partnerships');
+    final items = (response['data'] as List<dynamic>? ?? const [])
+        .whereType<Map>()
+        .map((doc) => BusinessModel.fromMap(
+              Map<String, dynamic>.from(doc),
+              (doc)['id']?.toString() ?? '',
+            ))
+        .toList();
+    items
+        .sort((a, b) => a.title.toLowerCase().compareTo(b.title.toLowerCase()));
+    return items;
+  }
+
   static Future<List<BusinessModel>> getMyBusinesses() async {
     final response =
         await BackendApiService.getBusiness('/business/businesses');
@@ -126,6 +141,7 @@ class BusinessService {
     String? description,
     String? address,
     String? phone,
+    String? email,
     String? website,
     String? image,
     String? targetAudience,
@@ -143,6 +159,7 @@ class BusinessService {
         if (description != null) 'description': description,
         if (address != null) 'address': address,
         if (phone != null) 'phone': phone,
+        if (email != null) 'email': email,
         if (website != null) 'website': website,
         if (image != null) 'image': image,
         if (image != null && image.isNotEmpty) 'photos': [image],

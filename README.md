@@ -1,10 +1,36 @@
-# Russian Community Shanghai - Business Directory & E-Commerce App
+# Expandly - Business Discovery, Booking & Management
 
-A comprehensive Flutter mobile application designed for the Russian community in Shanghai. Discover restaurants, entertainment venues, services, and businesses while enabling business owners to publish and manage their listings.
+Expandly is a dual Flutter marketplace for local business discovery, service bookings, coupons, and B2B business connections.
+
+## Booking & Business Management Notes
+
+The booking system is backed by Firebase Auth, Firestore, and HTTPS Cloud Functions. Firestore remains the source of truth, while server-side functions enforce the rules that must not be trusted to the client.
+
+- `users/{userId}` stores profile identity and role/account type.
+- `businesses/{businessId}` stores public marketplace profiles, with mirrored subcollections for `businessHours`, `services`, and `coupons`.
+- `businessServices`, `availabilitySchedules`, and `coupons` remain top-level canonical collections for existing app compatibility, and are mirrored into the requested business subcollections on writes.
+- `bookings/{bookingId}` stores client, business, service, `startTime`, `endTime`, status, pricing, coupon, and audit metadata.
+- `couponRedemptions/{redemptionId}` is written only by backend transactions when a coupon-backed booking is created.
+- `businessConnections/{connectionId}` stores B2B requests separately from client bookings, with requester/receiver aliases and connection status.
+
+Core flows:
+
+- Client app discovery reads active businesses, active services, active coupons, and generated booking slots.
+- Available slots are generated from business hours, breaks, service duration, pending/confirmed bookings, and `maxBookingsPerSlot`.
+- `POST /client/bookings` creates bookings transactionally, recalculates pricing/coupons, validates availability again, and writes coupon redemptions atomically.
+- Business app screens manage profile, weekly hours, services, coupons, bookings, and B2B connections through backend APIs.
+- Firestore rules block direct client writes to bookings/coupon redemptions and prevent users from editing businesses they do not own.
+
+To test locally after deploying/emulating Firebase Functions:
+
+1. Create/sign in as a business account and add a business profile.
+2. Add weekly hours, at least one service with duration/capacity, and an optional active coupon.
+3. Sign in as a client, open the business detail/booking flow, choose a generated slot, apply the coupon, and submit.
+4. Return to the business app bookings tab to confirm/reject/complete, and use the offers/connections tab for B2B requests.
 
 ## About the App
 
-**Russian Community Shanghai** is a dual-purpose mobile application that serves both as a business directory and e-commerce platform. The app helps the Russian community in Shanghai discover local businesses, restaurants, entertainment venues, and services, while also providing business owners with tools to publish and manage their listings.
+**Expandly** is a dual-purpose mobile application that serves both as a business directory and e-commerce platform. The app helps communities discover local businesses, restaurants, entertainment venues, and services, while also providing business owners with tools to publish and manage their listings.
 
 ### Key Features
 
@@ -227,7 +253,7 @@ The app includes 100+ carefully crafted screens covering all aspects of business
 4. Run `flutter run` from the app you want to launch
 
 ### Backend Integration
-RuShang is now standardized on Firebase only:
+Expandly is standardized on Firebase only:
 - Firebase Auth
 - Cloud Firestore
 - Firebase Storage
@@ -269,5 +295,3 @@ This app is designed specifically for the Russian community in Shanghai. Contrib
 ## License
 
 [Add your license information here]
-
-

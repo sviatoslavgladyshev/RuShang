@@ -1,6 +1,9 @@
 import 'package:flutter/material.dart';
+import 'package:expandly/components/custom_ui.dart';
 import 'package:expandly/l10n/app_localizations.dart';
+import 'package:expandly/models/category_model.dart';
 import 'package:expandly/route/screen_export.dart';
+import 'package:expandly/services/category_service.dart';
 
 import '../../../../constants.dart';
 
@@ -65,31 +68,127 @@ List<HomeCategoryModel> getHomeCategories() {
 }
 
 class Categories extends StatelessWidget {
-  const Categories({
-    super.key,
-  });
+  const Categories({super.key});
 
   @override
   Widget build(BuildContext context) {
-    final homeCategories = getHomeCategories();
+    return const _DynamicCategories();
+  }
+}
+
+class _DynamicCategories extends StatefulWidget {
+  const _DynamicCategories();
+
+  @override
+  State<_DynamicCategories> createState() => _DynamicCategoriesState();
+}
+
+class _DynamicCategoriesState extends State<_DynamicCategories> {
+  List<CategoryModel> _remoteCategories = [];
+  bool _isLoading = true;
+
+  @override
+  void initState() {
+    super.initState();
+    _loadCategories();
+  }
+
+  Future<void> _loadCategories() async {
+    final categories = await CategoryService.getCategories();
+    if (!mounted) return;
+    setState(() {
+      _remoteCategories = categories;
+      _isLoading = false;
+    });
+  }
+
+  IconData _iconForCategory(String title) {
+    final value = title.toLowerCase();
+    if (value.contains('all')) return Icons.apps;
+    if (value.contains('entertain')) return Icons.music_note;
+    if (value.contains('restaurant') || value.contains('food')) {
+      return Icons.restaurant;
+    }
+    if (value.contains('service')) return Icons.build;
+    if (value.contains('shop') || value.contains('store')) {
+      return Icons.shopping_bag;
+    }
+    if (value.contains('business')) return Icons.business;
+    if (value.contains('education') || value.contains('school')) {
+      return Icons.school;
+    }
+    if (value.contains('health') || value.contains('medical')) {
+      return Icons.local_hospital;
+    }
+    if (value.contains('sport')) return Icons.sports_soccer;
+    if (value.contains('beauty')) return Icons.face;
+    return Icons.category;
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final screenWidth = MediaQuery.of(context).size.width;
+    final chipHeight = (screenWidth * 0.10).clamp(34.0, 42.0);
+    final chipHorizontalPadding = (screenWidth * 0.04).clamp(12.0, 18.0);
+    final iconSize = (chipHeight * 0.52).clamp(16.0, 22.0);
+    final fontSize = (screenWidth * 0.032).clamp(11.0, 14.0);
+
+    final fallbackCategories = getHomeCategories()
+        .map(
+          (item) => (
+            label: item.nameGetter(context),
+            icon: item.icon,
+            route: item.route,
+          ),
+        )
+        .toList();
+
+    final hasRemote = _remoteCategories.isNotEmpty;
+    final remoteCategories = <({String label, IconData icon, String? route})>[
+      (
+        label: AppLocalizations.of(context)!.allCategories,
+        icon: Icons.apps,
+        route: null,
+      ),
+      ..._remoteCategories.map(
+        (item) => (
+          label: item.title,
+          icon: _iconForCategory(item.title),
+          route: discoverScreenRoute,
+        ),
+      ),
+    ];
+
+    final categories = hasRemote ? remoteCategories : fallbackCategories;
+
+    if (_isLoading && !hasRemote) {
+      return SizedBox(
+        height: chipHeight,
+        child: Center(child: AppSpinner(size: 6)),
+      );
+    }
+
     return SingleChildScrollView(
       scrollDirection: Axis.horizontal,
       child: Row(
         children: [
           ...List.generate(
-            homeCategories.length,
+            categories.length,
             (index) => Padding(
               padding: EdgeInsets.only(
                   left: index == 0 ? defaultPadding : defaultPadding / 2,
-                  right:
-                      index == homeCategories.length - 1 ? defaultPadding : 0),
+                  right: index == categories.length - 1 ? defaultPadding : 0),
               child: CategoryBtn(
-                category: homeCategories[index].nameGetter(context),
-                icon: homeCategories[index].icon,
+                category: categories[index].label,
+                icon: categories[index].icon,
                 isActive: index == 0,
+                height: chipHeight,
+                iconSize: iconSize,
+                fontSize: fontSize,
+                horizontalPadding: chipHorizontalPadding,
                 press: () {
-                  if (homeCategories[index].route != null) {
-                    Navigator.pushNamed(context, homeCategories[index].route!);
+                  if (categories[index].route != null) {
+                    Navigator.pushNamed(context, categories[index].route!);
                   }
                 },
               ),
@@ -108,22 +207,34 @@ class CategoryBtn extends StatelessWidget {
     required this.icon,
     required this.isActive,
     required this.press,
+    required this.height,
+    required this.iconSize,
+    required this.fontSize,
+    required this.horizontalPadding,
   });
 
   final String category;
   final IconData icon;
   final bool isActive;
   final VoidCallback press;
+  final double height;
+  final double iconSize;
+  final double fontSize;
+  final double horizontalPadding;
 
   @override
   Widget build(BuildContext context) {
     return GestureDetector(
       onTap: press,
       child: Container(
-        height: 36,
-        padding: const EdgeInsets.symmetric(horizontal: defaultPadding),
+        height: height,
+        padding: EdgeInsets.symmetric(horizontal: horizontalPadding),
         decoration: BoxDecoration(
-          color: isActive ? primaryColor : Colors.transparent,
+          color: isActive
+              ? (Theme.of(context).brightness == Brightness.light
+                  ? Colors.black
+                  : primaryColor)
+              : Colors.transparent,
           border: Border.all(
               color: isActive
                   ? Colors.transparent
@@ -134,7 +245,7 @@ class CategoryBtn extends StatelessWidget {
           children: [
             Icon(
               icon,
-              size: 20,
+              size: iconSize,
               color:
                   isActive ? Colors.white : Theme.of(context).iconTheme.color,
             ),
@@ -142,7 +253,7 @@ class CategoryBtn extends StatelessWidget {
             Text(
               category,
               style: TextStyle(
-                fontSize: 12,
+                fontSize: fontSize,
                 fontWeight: FontWeight.w500,
                 color: isActive
                     ? Colors.white

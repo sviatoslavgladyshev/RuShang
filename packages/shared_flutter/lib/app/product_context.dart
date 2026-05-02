@@ -18,7 +18,7 @@ class ProductContext {
   static bool get isBusinessApp => _current == RuShangProduct.business;
 
   static String get appTitle =>
-      isBusinessApp ? 'Boostly Business' : 'Boostly Client';
+      isBusinessApp ? 'Expandly Business' : 'Expandly Client';
 
   static String get expectedAccountType =>
       isBusinessApp ? 'business' : 'individual';

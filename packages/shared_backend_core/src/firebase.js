@@ -14,6 +14,7 @@ const collections = {
   businessServices: () => db.collection('businessServices'),
   bookings: () => db.collection('bookings'),
   coupons: () => db.collection('coupons'),
+  couponRedemptions: () => db.collection('couponRedemptions'),
   businessConnections: () => db.collection('businessConnections'),
   favorites: () => db.collection('favorites'),
   availabilitySchedules: () => db.collection('availabilitySchedules'),

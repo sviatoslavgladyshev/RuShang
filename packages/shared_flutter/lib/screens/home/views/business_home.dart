@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:expandly/components/custom_ui.dart';
+import 'package:expandly/components/shadcn_widgets.dart';
 import 'package:expandly/constants.dart';
 import 'package:expandly/l10n/app_localizations.dart';
 import 'package:expandly/services/service_request_service.dart';
@@ -22,6 +23,7 @@ class BusinessHomeScreen extends StatelessWidget {
     required this.businessRequests,
     required this.businessCoupons,
     required this.myOffers,
+    required this.hasBusinesses,
     required this.partnershipSuggestions,
     required this.onRefresh,
   });
@@ -30,6 +32,7 @@ class BusinessHomeScreen extends StatelessWidget {
   final List<ServiceRequestModel> businessRequests;
   final List<CouponModel> businessCoupons;
   final List<BusinessOfferModel> myOffers;
+  final bool hasBusinesses;
   final List<BusinessModel> partnershipSuggestions;
   final Future<void> Function() onRefresh;
 
@@ -75,9 +78,92 @@ class BusinessHomeScreen extends StatelessWidget {
         onRefresh: onRefresh,
         child: CustomScrollView(
           slivers: [
-            const SliverToBoxAdapter(
-              child: SizedBox(height: primaryTabHeaderContentGap),
-            ),
+            if (!hasBusinesses) ...[
+              SliverToBoxAdapter(
+                child: Padding(
+                  padding: const EdgeInsets.fromLTRB(
+                    defaultPadding,
+                    defaultPadding,
+                    defaultPadding,
+                    defaultPadding / 2,
+                  ),
+                  child: AppCard(
+                    color: whiteColor,
+                    borderRadius: defaultBorderRadious,
+                    border: Border.all(
+                      color: Theme.of(context)
+                          .colorScheme
+                          .primary
+                          .withValues(alpha: 0.18),
+                    ),
+                    boxShadow: const [],
+                    padding: const EdgeInsets.all(defaultPadding),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Row(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Container(
+                              width: 44,
+                              height: 44,
+                              decoration: BoxDecoration(
+                                color: Theme.of(context)
+                                    .colorScheme
+                                    .primary
+                                    .withValues(alpha: 0.1),
+                                borderRadius: BorderRadius.circular(8),
+                              ),
+                              child: Icon(
+                                Icons.add_business_outlined,
+                                color: Theme.of(context).colorScheme.primary,
+                              ),
+                            ),
+                            const SizedBox(width: 12),
+                            Expanded(
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  Text(
+                                    'Create your first business',
+                                    style: Theme.of(context)
+                                        .textTheme
+                                        .titleMedium
+                                        ?.copyWith(
+                                          fontWeight: FontWeight.w700,
+                                        ),
+                                  ),
+                                  const SizedBox(height: 6),
+                                  Text(
+                                    'Add a listing to publish offers, receive bookings, and show up in discovery.',
+                                    style:
+                                        Theme.of(context).textTheme.bodyMedium,
+                                  ),
+                                ],
+                              ),
+                            ),
+                          ],
+                        ),
+                        const SizedBox(height: defaultPadding),
+                        SizedBox(
+                          width: double.infinity,
+                          child: ShadcnPrimaryButton(
+                            onPressed: () async {
+                              await Navigator.pushNamed(
+                                context,
+                                myBusinessesScreenRoute,
+                              );
+                              await onRefresh();
+                            },
+                            child: const Text('Create business'),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+              ),
+            ],
             // Stats section title
             SliverToBoxAdapter(
               child: SectionTitle(title: l10n.statistics),

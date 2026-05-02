@@ -25,18 +25,18 @@ class BusinessPublishScreen extends StatefulWidget {
 class _BusinessPublishScreenState extends State<BusinessPublishScreen> {
   final _formKey = GlobalKey<FormState>();
   final PageController _pageController = PageController();
-  
+
   // Current step: 0 = type selection, 1 = details form
   int _currentStep = 0;
-  
+
   // Mode selection (null until user picks a type)
   PublishMode? _selectedMode;
-  
+
   // Validation errors
   String? _offerTitleError;
   String? _serviceNameError;
   String? _businessSelectionError;
-  
+
   // Business Service (Offer) fields
   final _offerTitleController = TextEditingController();
   final _offerDescriptionController = TextEditingController();
@@ -48,13 +48,13 @@ class _BusinessPublishScreenState extends State<BusinessPublishScreen> {
   final _termsController = TextEditingController();
   final _priceController = TextEditingController(); // For events
   DateTime? _expiresAt;
-  
+
   // Event-specific fields
   DateTime? _eventStartDate;
   DateTime? _eventEndDate;
   TimeOfDay? _eventStartTime;
   TimeOfDay? _eventEndTime;
-  
+
   // Request fields
   final _requestServiceNameController = TextEditingController();
   final _requestDescriptionController = TextEditingController();
@@ -146,10 +146,14 @@ class _BusinessPublishScreenState extends State<BusinessPublishScreen> {
       _isLoadingBusinesses = true;
     });
     try {
-      final businesses = await BusinessService.getBusinesses(limit: 100);
+      final businesses = await BusinessService.getMyBusinesses();
       if (mounted) {
         setState(() {
           _availableBusinesses = businesses;
+          if (_selectedBusinessId == null && businesses.isNotEmpty) {
+            _selectedBusinessId = businesses.first.id;
+            _selectedBusinessName = businesses.first.title;
+          }
           _isLoadingBusinesses = false;
         });
       }
@@ -171,169 +175,215 @@ class _BusinessPublishScreenState extends State<BusinessPublishScreen> {
       height: MediaQuery.of(context).size.height * 0.7,
       child: Column(
         children: [
-            Padding(
-              padding: const EdgeInsets.symmetric(
-                horizontal: defaultPadding,
-                vertical: defaultPadding * 0.75,
-              ),
-              child: Row(
-                children: [
-                  Text(
-                    l10n.selectBusiness,
-                    style: Theme.of(context).textTheme.titleLarge?.copyWith(
-                      fontWeight: FontWeight.w700,
-                      letterSpacing: 0.3,
+          Padding(
+            padding: const EdgeInsets.symmetric(
+              horizontal: defaultPadding,
+              vertical: defaultPadding * 0.75,
+            ),
+            child: Row(
+              children: [
+                Text(
+                  l10n.selectBusiness,
+                  style: Theme.of(context).textTheme.titleLarge?.copyWith(
+                        fontWeight: FontWeight.w700,
+                        letterSpacing: 0.3,
+                      ),
+                ),
+                const Spacer(),
+                GestureDetector(
+                  onTap: () => Navigator.pop(context),
+                  child: Container(
+                    width: 40,
+                    height: 40,
+                    decoration: BoxDecoration(
+                      color: Theme.of(context).colorScheme.surface,
+                      shape: BoxShape.circle,
+                    ),
+                    child: AppIconButton(
+                      padding: EdgeInsets.zero,
+                      onPressed: () => Navigator.pop(context),
+                      icon: const Icon(Icons.arrow_back),
                     ),
                   ),
-                  const Spacer(),
-                  GestureDetector(
-                    onTap: () => Navigator.pop(context),
-                    child: Container(
-                        width: 40,
-                        height: 40,
-                        decoration: BoxDecoration(
-                          color: Theme.of(context).colorScheme.surface,
-                          shape: BoxShape.circle,
-                        ),
-                        child: AppIconButton(
-                          padding: EdgeInsets.zero,
-                          onPressed: () => Navigator.pop(context),
-                          icon: const Icon(Icons.arrow_back),
-                        ),
-                      ),
-                  ),
-                ],
-              ),
+                ),
+              ],
             ),
-            Expanded(
-              child: _isLoadingBusinesses
-                  ? const Center(child: AppSpinner())
-                  : _availableBusinesses.isEmpty
-                      ? Center(
-                          child: Column(
-                            mainAxisAlignment: MainAxisAlignment.center,
-                            children: [
-                              Icon(
-                                Icons.business_center,
-                                size: 64,
-                                color: Theme.of(context).colorScheme.onSurface.withValues(alpha: 0.2),
-                              ),
-                              const SizedBox(height: defaultPadding),
-                              Text(
-                                l10n.noResultsFound,
-                                style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                                  color: Theme.of(context).colorScheme.onSurface.withValues(alpha: 0.5),
-                                ),
-                              ),
-                            ],
-                          ),
-                        )
-                      : ListView.builder(
-                          padding: const EdgeInsets.symmetric(
-                            horizontal: defaultPadding,
-                            vertical: defaultPadding * 0.5,
-                          ),
-                          itemCount: _availableBusinesses.length,
-                          itemBuilder: (context, index) {
-                            final business = _availableBusinesses[index];
-                            final isSelected = _selectedBusinessId == business.id;
-
-                            return GestureDetector(
-                              onTap: () {
-                                setState(() {
-                                  _selectedBusinessId = business.id;
-                                  _selectedBusinessName = business.title;
-                                  _businessSelectionError = null;
-                                });
-                                Navigator.pop(context);
-                              },
-                              child: Container(
-                                padding: const EdgeInsets.symmetric(
-                                  horizontal: defaultPadding,
-                                  vertical: defaultPadding,
-                                ),
-                                margin: const EdgeInsets.only(bottom: defaultPadding * 0.75),
-                                decoration: BoxDecoration(
-                                  gradient: isSelected
-                                      ? LinearGradient(
-                                          colors: [
-                                            Theme.of(context).colorScheme.primary.withValues(alpha: 0.1),
-                                            Theme.of(context).colorScheme.primary.withValues(alpha: 0.05),
-                                          ],
-                                        )
-                                      : null,
-                                  color: isSelected ? null : Theme.of(context).colorScheme.surface,
-                                  border: Border.all(
-                                    color: isSelected
-                                        ? Theme.of(context).colorScheme.primary.withValues(alpha: 0.6)
-                                        : greyColor.withValues(alpha: 0.3),
-                                    width: isSelected ? 2 : 1.5,
+          ),
+          Expanded(
+            child: _isLoadingBusinesses
+                ? const Center(child: AppSpinner())
+                : _availableBusinesses.isEmpty
+                    ? Center(
+                        child: Column(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: [
+                            Icon(
+                              Icons.business_center,
+                              size: 64,
+                              color: Theme.of(context)
+                                  .colorScheme
+                                  .onSurface
+                                  .withValues(alpha: 0.2),
+                            ),
+                            const SizedBox(height: defaultPadding),
+                            Text(
+                              l10n.noResultsFound,
+                              style: Theme.of(context)
+                                  .textTheme
+                                  .bodyMedium
+                                  ?.copyWith(
+                                    color: Theme.of(context)
+                                        .colorScheme
+                                        .onSurface
+                                        .withValues(alpha: 0.5),
                                   ),
-                                  borderRadius: BorderRadius.circular(12),
-                                  boxShadow: isSelected
-                                      ? [
-                                          BoxShadow(
-                                            color: Theme.of(context).colorScheme.primary.withValues(alpha: 0.15),
-                                            blurRadius: 8,
-                                            offset: const Offset(0, 2),
-                                          ),
-                                        ]
-                                      : [],
+                            ),
+                          ],
+                        ),
+                      )
+                    : ListView.builder(
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: defaultPadding,
+                          vertical: defaultPadding * 0.5,
+                        ),
+                        itemCount: _availableBusinesses.length,
+                        itemBuilder: (context, index) {
+                          final business = _availableBusinesses[index];
+                          final isSelected = _selectedBusinessId == business.id;
+
+                          return GestureDetector(
+                            onTap: () {
+                              setState(() {
+                                _selectedBusinessId = business.id;
+                                _selectedBusinessName = business.title;
+                                _businessSelectionError = null;
+                              });
+                              Navigator.pop(context);
+                            },
+                            child: Container(
+                              padding: const EdgeInsets.symmetric(
+                                horizontal: defaultPadding,
+                                vertical: defaultPadding,
+                              ),
+                              margin: const EdgeInsets.only(
+                                  bottom: defaultPadding * 0.75),
+                              decoration: BoxDecoration(
+                                gradient: isSelected
+                                    ? LinearGradient(
+                                        colors: [
+                                          Theme.of(context)
+                                              .colorScheme
+                                              .primary
+                                              .withValues(alpha: 0.1),
+                                          Theme.of(context)
+                                              .colorScheme
+                                              .primary
+                                              .withValues(alpha: 0.05),
+                                        ],
+                                      )
+                                    : null,
+                                color: isSelected
+                                    ? null
+                                    : Theme.of(context).colorScheme.surface,
+                                border: Border.all(
+                                  color: isSelected
+                                      ? Theme.of(context)
+                                          .colorScheme
+                                          .primary
+                                          .withValues(alpha: 0.6)
+                                      : greyColor.withValues(alpha: 0.3),
+                                  width: isSelected ? 2 : 1.5,
                                 ),
-                                child: Row(
-                                  children: [
+                                borderRadius: BorderRadius.circular(12),
+                                boxShadow: isSelected
+                                    ? [
+                                        BoxShadow(
+                                          color: Theme.of(context)
+                                              .colorScheme
+                                              .primary
+                                              .withValues(alpha: 0.15),
+                                          blurRadius: 8,
+                                          offset: const Offset(0, 2),
+                                        ),
+                                      ]
+                                    : [],
+                              ),
+                              child: Row(
+                                children: [
+                                  Container(
+                                    width: 44,
+                                    height: 44,
+                                    decoration: BoxDecoration(
+                                      shape: BoxShape.circle,
+                                      color: Theme.of(context)
+                                          .colorScheme
+                                          .primary
+                                          .withValues(alpha: 0.15),
+                                    ),
+                                    child: Icon(
+                                      Icons.business,
+                                      color: isSelected
+                                          ? Theme.of(context)
+                                              .colorScheme
+                                              .primary
+                                          : Theme.of(context)
+                                              .colorScheme
+                                              .onSurface
+                                              .withValues(alpha: 0.6),
+                                      size: 22,
+                                    ),
+                                  ),
+                                  const SizedBox(width: defaultPadding),
+                                  Expanded(
+                                    child: Text(
+                                      business.title,
+                                      style: Theme.of(context)
+                                          .textTheme
+                                          .bodyLarge
+                                          ?.copyWith(
+                                            fontWeight: isSelected
+                                                ? FontWeight.w700
+                                                : FontWeight.w600,
+                                            color: isSelected
+                                                ? Theme.of(context)
+                                                    .colorScheme
+                                                    .primary
+                                                : Theme.of(context)
+                                                    .colorScheme
+                                                    .onSurface,
+                                            letterSpacing: 0.2,
+                                          ),
+                                    ),
+                                  ),
+                                  if (isSelected)
                                     Container(
-                                      width: 44,
-                                      height: 44,
+                                      width: 32,
+                                      height: 32,
                                       decoration: BoxDecoration(
                                         shape: BoxShape.circle,
-                                        color: Theme.of(context).colorScheme.primary.withValues(alpha: 0.15),
+                                        color: Theme.of(context)
+                                            .colorScheme
+                                            .primary
+                                            .withValues(alpha: 0.15),
                                       ),
                                       child: Icon(
-                                        Icons.business,
-                                        color: isSelected
-                                            ? Theme.of(context).colorScheme.primary
-                                            : Theme.of(context).colorScheme.onSurface.withValues(alpha: 0.6),
-                                        size: 22,
+                                        Icons.check,
+                                        color: Theme.of(context)
+                                            .colorScheme
+                                            .primary,
+                                        size: 18,
                                       ),
                                     ),
-                                    const SizedBox(width: defaultPadding),
-                                    Expanded(
-                                      child: Text(
-                                        business.title,
-                                        style: Theme.of(context).textTheme.bodyLarge?.copyWith(
-                                          fontWeight: isSelected ? FontWeight.w700 : FontWeight.w600,
-                                          color: isSelected
-                                              ? Theme.of(context).colorScheme.primary
-                                              : Theme.of(context).colorScheme.onSurface,
-                                          letterSpacing: 0.2,
-                                        ),
-                                      ),
-                                    ),
-                                    if (isSelected)
-                                      Container(
-                                        width: 32,
-                                        height: 32,
-                                        decoration: BoxDecoration(
-                                          shape: BoxShape.circle,
-                                          color: Theme.of(context).colorScheme.primary.withValues(alpha: 0.15),
-                                        ),
-                                        child: Icon(
-                                          Icons.check,
-                                          color: Theme.of(context).colorScheme.primary,
-                                          size: 18,
-                                        ),
-                                      ),
-                                  ],
-                                ),
+                                ],
                               ),
-                            );
-                          },
-                        ),
-            ),
-            SizedBox(height: MediaQuery.of(context).padding.bottom),
-          ],
-        ),
+                            ),
+                          );
+                        },
+                      ),
+          ),
+          SizedBox(height: MediaQuery.of(context).padding.bottom),
+        ],
+      ),
     );
   }
 
@@ -341,7 +391,7 @@ class _BusinessPublishScreenState extends State<BusinessPublishScreen> {
 
   Future<void> _publish() async {
     final l10n = AppLocalizations.of(context)!;
-    
+
     // Manual validation
     bool isValid = true;
     setState(() {
@@ -350,7 +400,15 @@ class _BusinessPublishScreenState extends State<BusinessPublishScreen> {
       _businessSelectionError = null;
     });
 
-    if (_selectedMode == PublishMode.service || _selectedMode == PublishMode.event || _selectedMode == PublishMode.product) {
+    if (_selectedMode == PublishMode.service ||
+        _selectedMode == PublishMode.event ||
+        _selectedMode == PublishMode.product) {
+      if (_selectedBusinessId == null) {
+        setState(() {
+          _businessSelectionError = l10n.pleaseSelectBusiness;
+        });
+        isValid = false;
+      }
       if (_offerTitleController.text.isEmpty) {
         setState(() {
           _offerTitleError = l10n.pleaseEnterOfferTitle;
@@ -381,14 +439,19 @@ class _BusinessPublishScreenState extends State<BusinessPublishScreen> {
     });
 
     try {
-      if (_selectedMode == PublishMode.service || _selectedMode == PublishMode.event || _selectedMode == PublishMode.product) {
+      if (_selectedMode == PublishMode.service ||
+          _selectedMode == PublishMode.event ||
+          _selectedMode == PublishMode.product) {
         // Publish Business Offer (Proposal)
         final offer = await BusinessOfferService.create(
+          businessId: _selectedBusinessId,
           title: _offerTitleController.text,
           description: _offerDescriptionController.text.isNotEmpty
               ? _offerDescriptionController.text
               : null,
-          image: _offerImageController.text.isNotEmpty ? _offerImageController.text : null,
+          image: _offerImageController.text.isNotEmpty
+              ? _offerImageController.text
+              : null,
           discountPercent: _discountController.text.isNotEmpty
               ? double.tryParse(_discountController.text)
               : null,
@@ -401,9 +464,8 @@ class _BusinessPublishScreenState extends State<BusinessPublishScreen> {
           promoCode: _promoCodeController.text.isNotEmpty
               ? _promoCodeController.text
               : null,
-          termsAndConditions: _termsController.text.isNotEmpty
-              ? _termsController.text
-              : null,
+          termsAndConditions:
+              _termsController.text.isNotEmpty ? _termsController.text : null,
           expiresAt: _expiresAt,
         );
 
@@ -423,7 +485,9 @@ class _BusinessPublishScreenState extends State<BusinessPublishScreen> {
           description: _requestDescriptionController.text.isNotEmpty
               ? _requestDescriptionController.text
               : null,
-          preferredDate: _preferredDateStart != null ? _preferredDateStart!.toIso8601String().split('T')[0] : null,
+          preferredDate: _preferredDateStart != null
+              ? _preferredDateStart!.toIso8601String().split('T')[0]
+              : null,
           preferredTime: _preferredTime,
         );
 
@@ -512,7 +576,10 @@ class _BusinessPublishScreenState extends State<BusinessPublishScreen> {
                     Center(
                       child: Text(
                         _currentStep == 0 ? l10n.createPost : _getStepTitle(),
-                        style: Theme.of(context).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w700),
+                        style: Theme.of(context)
+                            .textTheme
+                            .titleMedium
+                            ?.copyWith(fontWeight: FontWeight.w700),
                         textAlign: TextAlign.center,
                       ),
                     ),
@@ -528,17 +595,24 @@ class _BusinessPublishScreenState extends State<BusinessPublishScreen> {
                                   onTap: _isPublishing ? null : _publish,
                                   child: Container(
                                     height: 36,
-                                    padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 4),
+                                    padding: const EdgeInsets.symmetric(
+                                        horizontal: 14, vertical: 4),
                                     decoration: BoxDecoration(
-                                      color: Theme.of(context).colorScheme.primary,
+                                      color:
+                                          Theme.of(context).colorScheme.primary,
                                       border: Border.all(
-                                        color: Theme.of(context).colorScheme.primary,
+                                        color: Theme.of(context)
+                                            .colorScheme
+                                            .primary,
                                         width: 1.5,
                                       ),
                                       borderRadius: BorderRadius.circular(25),
                                       boxShadow: [
                                         BoxShadow(
-                                          color: Theme.of(context).colorScheme.primary.withValues(alpha: 0.15),
+                                          color: Theme.of(context)
+                                              .colorScheme
+                                              .primary
+                                              .withValues(alpha: 0.15),
                                           blurRadius: 8,
                                           offset: const Offset(0, 2),
                                         ),
@@ -549,31 +623,46 @@ class _BusinessPublishScreenState extends State<BusinessPublishScreen> {
                                           ? const AppSpinner(size: 5)
                                           : Text(
                                               l10n.publish,
-                                              style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                                                fontWeight: FontWeight.w700,
-                                                color: Colors.white,
-                                                fontSize: 12,
-                                              ),
+                                              style: Theme.of(context)
+                                                  .textTheme
+                                                  .bodySmall
+                                                  ?.copyWith(
+                                                    fontWeight: FontWeight.w700,
+                                                    color: Colors.white,
+                                                    fontSize: 12,
+                                                  ),
                                             ),
                                     ),
                                   ),
                                 )
                               : GestureDetector(
-                                  onTap: _selectedMode == null ? null : () => _goToStep(1),
+                                  onTap: _selectedMode == null
+                                      ? null
+                                      : () => _goToStep(1),
                                   child: Container(
                                     height: 36,
-                                    padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 4),
+                                    padding: const EdgeInsets.symmetric(
+                                        horizontal: 14, vertical: 4),
                                     decoration: BoxDecoration(
-                                      color: _selectedMode == null ? Theme.of(context).disabledColor : Theme.of(context).colorScheme.primary,
+                                      color: _selectedMode == null
+                                          ? Theme.of(context).disabledColor
+                                          : Theme.of(context)
+                                              .colorScheme
+                                              .primary,
                                       border: _selectedMode == null
-                                          ? Border.all(color: Theme.of(context).dividerColor)
+                                          ? Border.all(
+                                              color: Theme.of(context)
+                                                  .dividerColor)
                                           : null,
                                       borderRadius: BorderRadius.circular(25),
                                       boxShadow: _selectedMode == null
                                           ? []
                                           : [
                                               BoxShadow(
-                                                color: Theme.of(context).colorScheme.primary.withValues(alpha: 0.12),
+                                                color: Theme.of(context)
+                                                    .colorScheme
+                                                    .primary
+                                                    .withValues(alpha: 0.12),
                                                 blurRadius: 8,
                                                 offset: const Offset(0, 2),
                                               ),
@@ -582,11 +671,16 @@ class _BusinessPublishScreenState extends State<BusinessPublishScreen> {
                                     child: Center(
                                       child: Text(
                                         l10n.next,
-                                        style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                                          fontWeight: FontWeight.w700,
-                                          color: _selectedMode == null ? Theme.of(context).hintColor : Colors.white,
-                                          fontSize: 12,
-                                        ),
+                                        style: Theme.of(context)
+                                            .textTheme
+                                            .bodySmall
+                                            ?.copyWith(
+                                              fontWeight: FontWeight.w700,
+                                              color: _selectedMode == null
+                                                  ? Theme.of(context).hintColor
+                                                  : Colors.white,
+                                              fontSize: 12,
+                                            ),
                                       ),
                                     ),
                                   ),
@@ -625,12 +719,18 @@ class _BusinessPublishScreenState extends State<BusinessPublishScreen> {
         children: [
           Text(
             l10n.whatWouldYouLikeToPost,
-            style: Theme.of(context).textTheme.headlineSmall?.copyWith(fontWeight: FontWeight.w800),
+            style: Theme.of(context)
+                .textTheme
+                .headlineSmall
+                ?.copyWith(fontWeight: FontWeight.w800),
           ),
           const SizedBox(height: 8),
           Text(
             l10n.chooseContentType,
-            style: Theme.of(context).textTheme.bodyMedium?.copyWith(color: Theme.of(context).hintColor),
+            style: Theme.of(context)
+                .textTheme
+                .bodyMedium
+                ?.copyWith(color: Theme.of(context).hintColor),
           ),
           const SizedBox(height: defaultPadding * 1.5),
 
@@ -686,13 +786,16 @@ class _BusinessPublishScreenState extends State<BusinessPublishScreen> {
     required List<Color> gradient,
   }) {
     final isSelected = _selectedMode == mode;
-  // Unselected: white card with subtle shadow. Selected: use the icon gradient for the card.
-  const unselectedColor = Colors.white;
-  // Make the selected gradient much darker for stronger contrast.
-  final selectedGradient = gradient.map((c) => _darkenColor(c, 0.32)).toList();
-  final primary = gradient[0];
-  final darkPrimary = _darkenColor(primary, 0.36);
-  final boxShadowColor = isSelected ? _darkenColor(primary, 0.42).withValues(alpha: 0.32) : darkPrimary.withValues(alpha: 0.18);
+    // Unselected: white card with subtle shadow. Selected: use the icon gradient for the card.
+    const unselectedColor = Colors.white;
+    // Make the selected gradient much darker for stronger contrast.
+    final selectedGradient =
+        gradient.map((c) => _darkenColor(c, 0.32)).toList();
+    final primary = gradient[0];
+    final darkPrimary = _darkenColor(primary, 0.36);
+    final boxShadowColor = isSelected
+        ? _darkenColor(primary, 0.42).withValues(alpha: 0.32)
+        : darkPrimary.withValues(alpha: 0.18);
 
     return AnimatedContainer(
       duration: const Duration(milliseconds: 250),
@@ -722,61 +825,64 @@ class _BusinessPublishScreenState extends State<BusinessPublishScreen> {
               ),
       ),
       child: GestureDetector(
-          onTap: () => _selectType(mode),
-          child: Column(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              // colorful icon area always shows the provided gradient
-              Container(
-                width: 64,
-                height: 64,
-                decoration: BoxDecoration(
-                  gradient: LinearGradient(
-                    colors: gradient,
-                    begin: Alignment.topLeft,
-                    end: Alignment.bottomRight,
+        onTap: () => _selectType(mode),
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            // colorful icon area always shows the provided gradient
+            Container(
+              width: 64,
+              height: 64,
+              decoration: BoxDecoration(
+                gradient: LinearGradient(
+                  colors: gradient,
+                  begin: Alignment.topLeft,
+                  end: Alignment.bottomRight,
+                ),
+                shape: BoxShape.circle,
+                boxShadow: [
+                  BoxShadow(
+                    color:
+                        _darkenColor(gradient[0], 0.28).withValues(alpha: 0.36),
+                    blurRadius: 8,
+                    offset: const Offset(0, 4),
                   ),
-                  shape: BoxShape.circle,
-                  boxShadow: [
-                    BoxShadow(
-                      color: _darkenColor(gradient[0], 0.28).withValues(alpha: 0.36),
-                      blurRadius: 8,
-                      offset: const Offset(0, 4),
-                    ),
-                  ],
-                ),
-                child: Icon(icon, size: 36, color: Colors.white),
+                ],
               ),
-              const SizedBox(height: defaultPadding * 0.75),
-              Text(
-                title,
-                style: TextStyle(
-                  color: isSelected ? Colors.white : Colors.black,
-                  fontSize: 18,
-                  fontWeight: FontWeight.w800,
-                  letterSpacing: 0.5,
-                ),
+              child: Icon(icon, size: 36, color: Colors.white),
+            ),
+            const SizedBox(height: defaultPadding * 0.75),
+            Text(
+              title,
+              style: TextStyle(
+                color: isSelected ? Colors.white : Colors.black,
+                fontSize: 18,
+                fontWeight: FontWeight.w800,
+                letterSpacing: 0.5,
               ),
-              const SizedBox(height: 4),
-              Text(
-                subtitle,
-                textAlign: TextAlign.center,
-                style: TextStyle(
-                  color: isSelected ? Colors.white.withValues(alpha: 0.95) : Colors.black87,
-                  fontSize: 12,
-                  fontWeight: FontWeight.w500,
-                ),
+            ),
+            const SizedBox(height: 4),
+            Text(
+              subtitle,
+              textAlign: TextAlign.center,
+              style: TextStyle(
+                color: isSelected
+                    ? Colors.white.withValues(alpha: 0.95)
+                    : Colors.black87,
+                fontSize: 12,
+                fontWeight: FontWeight.w500,
               ),
-            ],
-          ),
+            ),
+          ],
         ),
+      ),
     );
   }
 
   // ============ STEP 1: DETAILS FORM ============
   Widget _buildDetailsStep() {
     final l10n = AppLocalizations.of(context)!;
-    
+
     if (_selectedMode == null) {
       return Center(child: Text(l10n.pleaseSelectTypeFirst));
     }
@@ -786,142 +892,167 @@ class _BusinessPublishScreenState extends State<BusinessPublishScreen> {
     final Color accentColor = modeGradient[0];
 
     return SingleChildScrollView(
-        padding: const EdgeInsets.symmetric(horizontal: defaultPadding, vertical: defaultPadding * 0.5),
-        child: Form(
-          key: _formKey,
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              // Mode indicator intentionally hidden (don't show selected type in the form)
-              const SizedBox.shrink(),
-              
-              // Conditional form fields based on mode
-              if (_selectedMode == PublishMode.service || _selectedMode == PublishMode.event || _selectedMode == PublishMode.product) ...[
-                // ===== HERO IMAGE UPLOAD (no card wrapper - it's already beautiful) =====
-                ImageUploaderField(
-                  label: l10n.imageUrlLabel,
-                  value: _offerImageController.text.isNotEmpty ? _offerImageController.text : null,
-                  onChanged: (url) => setState(() => _offerImageController.text = url ?? ''),
-                  icon: Icons.image,
-                  storagePathPrefix: _selectedMode?.name ?? 'posts',
+      padding: const EdgeInsets.symmetric(
+          horizontal: defaultPadding, vertical: defaultPadding * 0.5),
+      child: Form(
+        key: _formKey,
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            // Mode indicator intentionally hidden (don't show selected type in the form)
+            const SizedBox.shrink(),
+
+            // Conditional form fields based on mode
+            if (_selectedMode == PublishMode.service ||
+                _selectedMode == PublishMode.event ||
+                _selectedMode == PublishMode.product) ...[
+              _buildFormSection(
+                title: 'Publishing business',
+                subtitle:
+                    'Choose which of your businesses will publish this post',
+                accentColor: accentColor,
+                child: SelectBusinessField(
+                  label: l10n.selectBusiness,
+                  selectedName: _selectedBusinessName,
+                  hint: l10n.selectBusiness,
+                  isLoading: _isLoadingBusinesses,
+                  errorText: _businessSelectionError,
+                  onTap: _showBusinessSelector,
                 ),
-                const SizedBox(height: defaultPadding * 1.5),
-                
-                // ===== BASIC INFO SECTION =====
-                _buildFormSection(
-                  title: '✨ Basic Information',
-                  subtitle: 'Tell people what you\'re offering',
-                  accentColor: accentColor,
-                  child: Column(
-                    children: [
-                      CustomTextField(
-                        controller: _offerTitleController,
-                        label: _getTitleLabel(),
-                        hint: _getTitleHint(),
-                        icon: _getTitleIcon(),
-                        errorText: _offerTitleError,
-                        onChanged: (value) {
-                          if (_offerTitleError != null) {
-                            setState(() => _offerTitleError = null);
-                          }
-                        },
-                      ),
-                      const SizedBox(height: defaultPadding),
-                      CustomTextField(
-                        controller: _offerDescriptionController,
-                        label: l10n.descriptionLabel,
-                        hint: 'Describe your ${_selectedMode?.name ?? "post"}...',
-                        maxLines: 4,
-                      ),
-                    ],
-                  ),
+              ),
+              const SizedBox(height: defaultPadding * 1.25),
+
+              // ===== HERO IMAGE UPLOAD (no card wrapper - it's already beautiful) =====
+              ImageUploaderField(
+                label: l10n.imageUrlLabel,
+                value: _offerImageController.text.isNotEmpty
+                    ? _offerImageController.text
+                    : null,
+                onChanged: (url) =>
+                    setState(() => _offerImageController.text = url ?? ''),
+                icon: Icons.image,
+                storagePathPrefix: _selectedMode?.name ?? 'posts',
+              ),
+              const SizedBox(height: defaultPadding * 1.5),
+
+              // ===== BASIC INFO SECTION =====
+              _buildFormSection(
+                title: '✨ Basic Information',
+                subtitle: 'Tell people what you\'re offering',
+                accentColor: accentColor,
+                child: Column(
+                  children: [
+                    CustomTextField(
+                      controller: _offerTitleController,
+                      label: _getTitleLabel(),
+                      hint: _getTitleHint(),
+                      icon: _getTitleIcon(),
+                      errorText: _offerTitleError,
+                      onChanged: (value) {
+                        if (_offerTitleError != null) {
+                          setState(() => _offerTitleError = null);
+                        }
+                      },
+                    ),
+                    const SizedBox(height: defaultPadding),
+                    CustomTextField(
+                      controller: _offerDescriptionController,
+                      label: l10n.descriptionLabel,
+                      hint: 'Describe your ${_selectedMode?.name ?? "post"}...',
+                      maxLines: 4,
+                    ),
+                  ],
                 ),
-                const SizedBox(height: defaultPadding * 1.25),
-                
-                // ===== DETAILS SECTION (Mode-specific) =====
-                ..._buildModeSpecificSections(accentColor, l10n),
-              ] else ...[
-                // ===== REQUEST FORM =====
-                _buildFormSection(
-                  title: '🏪 Select Business',
-                  subtitle: 'Choose which business you want to request from',
-                  accentColor: accentColor,
-                  child: SelectBusinessField(
-                    label: l10n.requestFromBusiness,
-                    selectedName: _selectedBusinessName,
-                    hint: l10n.selectBusiness,
-                    isLoading: _isLoadingBusinesses,
-                    errorText: _businessSelectionError,
-                    onTap: _showBusinessSelector,
-                  ),
+              ),
+              const SizedBox(height: defaultPadding * 1.25),
+
+              // ===== DETAILS SECTION (Mode-specific) =====
+              ..._buildModeSpecificSections(accentColor, l10n),
+            ] else ...[
+              // ===== REQUEST FORM =====
+              _buildFormSection(
+                title: '🏪 Select Business',
+                subtitle: 'Choose which business you want to request from',
+                accentColor: accentColor,
+                child: SelectBusinessField(
+                  label: l10n.requestFromBusiness,
+                  selectedName: _selectedBusinessName,
+                  hint: l10n.selectBusiness,
+                  isLoading: _isLoadingBusinesses,
+                  errorText: _businessSelectionError,
+                  onTap: _showBusinessSelector,
                 ),
-                const SizedBox(height: defaultPadding * 1.25),
-                
-                _buildFormSection(
-                  title: '💭 Your Request',
-                  subtitle: 'Describe what you need from this business',
-                  accentColor: accentColor,
-                  child: Column(
-                    children: [
-                      CustomTextField(
-                        controller: _requestServiceNameController,
-                        label: l10n.whatDoYouNeed,
-                        hint: l10n.whatDoYouNeedHint,
-                        icon: Icons.help_outline,
-                        errorText: _serviceNameError,
-                        onChanged: (value) {
-                          if (_serviceNameError != null) {
-                            setState(() => _serviceNameError = null);
-                          }
-                        },
-                      ),
-                      const SizedBox(height: defaultPadding),
-                      CustomTextField(
-                        controller: _requestDescriptionController,
-                        label: l10n.descriptionLabel,
-                        hint: 'Describe what you need in detail...',
-                        maxLines: 4,
-                      ),
-                    ],
-                  ),
+              ),
+              const SizedBox(height: defaultPadding * 1.25),
+
+              _buildFormSection(
+                title: '💭 Your Request',
+                subtitle: 'Describe what you need from this business',
+                accentColor: accentColor,
+                child: Column(
+                  children: [
+                    CustomTextField(
+                      controller: _requestServiceNameController,
+                      label: l10n.whatDoYouNeed,
+                      hint: l10n.whatDoYouNeedHint,
+                      icon: Icons.help_outline,
+                      errorText: _serviceNameError,
+                      onChanged: (value) {
+                        if (_serviceNameError != null) {
+                          setState(() => _serviceNameError = null);
+                        }
+                      },
+                    ),
+                    const SizedBox(height: defaultPadding),
+                    CustomTextField(
+                      controller: _requestDescriptionController,
+                      label: l10n.descriptionLabel,
+                      hint: 'Describe what you need in detail...',
+                      maxLines: 4,
+                    ),
+                  ],
                 ),
-                const SizedBox(height: defaultPadding * 1.25),
-                
-                _buildFormSection(
-                  title: '📅 Scheduling',
-                  subtitle: 'When would you like this service?',
-                  accentColor: accentColor,
-                  child: Column(
-                    children: [
-                      CustomDateRangePicker(
-                        label: l10n.preferredDateRange,
-                        startValue: _preferredDateStart,
-                        endValue: _preferredDateEnd,
-                        firstDate: DateTime.now(),
-                        lastDate: DateTime.now().add(const Duration(days: 365)),
-                        onChanged: (range) {
-                          setState(() {
-                            _preferredDateStart = range.startDate;
-                            _preferredDateEnd = range.endDate;
-                          });
-                        },
-                      ),
-                      const SizedBox(height: defaultPadding),
-                      CustomTimePicker(
-                        label: l10n.preferredTime,
-                        value: _preferredTime != null
-                            ? TimeOfDay(hour: int.parse(_preferredTime!.split(':')[0]), minute: int.parse(_preferredTime!.split(':')[1]))
-                            : null,
-                        onChanged: (time) => setState(() => _preferredTime = '${time.hour.toString().padLeft(2, '0')}:${time.minute.toString().padLeft(2, '0')}'),
-                      ),
-                    ],
-                  ),
+              ),
+              const SizedBox(height: defaultPadding * 1.25),
+
+              _buildFormSection(
+                title: '📅 Scheduling',
+                subtitle: 'When would you like this service?',
+                accentColor: accentColor,
+                child: Column(
+                  children: [
+                    CustomDateRangePicker(
+                      label: l10n.preferredDateRange,
+                      startValue: _preferredDateStart,
+                      endValue: _preferredDateEnd,
+                      firstDate: DateTime.now(),
+                      lastDate: DateTime.now().add(const Duration(days: 365)),
+                      onChanged: (range) {
+                        setState(() {
+                          _preferredDateStart = range.startDate;
+                          _preferredDateEnd = range.endDate;
+                        });
+                      },
+                    ),
+                    const SizedBox(height: defaultPadding),
+                    CustomTimePicker(
+                      label: l10n.preferredTime,
+                      value: _preferredTime != null
+                          ? TimeOfDay(
+                              hour: int.parse(_preferredTime!.split(':')[0]),
+                              minute: int.parse(_preferredTime!.split(':')[1]))
+                          : null,
+                      onChanged: (time) => setState(() => _preferredTime =
+                          '${time.hour.toString().padLeft(2, '0')}:${time.minute.toString().padLeft(2, '0')}'),
+                    ),
+                  ],
                 ),
-              ],
-              const SizedBox(height: defaultPadding * 2.5),
+              ),
             ],
-          ),
+            const SizedBox(height: defaultPadding * 2.5),
+          ],
         ),
+      ),
     );
   }
 
@@ -937,11 +1068,12 @@ class _BusinessPublishScreenState extends State<BusinessPublishScreen> {
       case PublishMode.request:
         return [const Color(0xFFA18CD1), const Color(0xFFFBC2EB)];
       default:
-        return [Theme.of(context).colorScheme.primary, Theme.of(context).colorScheme.secondary];
+        return [
+          Theme.of(context).colorScheme.primary,
+          Theme.of(context).colorScheme.secondary
+        ];
     }
   }
-
-  
 
   // Reusable form section card
   Widget _buildFormSection({
@@ -1047,7 +1179,8 @@ class _BusinessPublishScreenState extends State<BusinessPublishScreen> {
   }
 
   // Build mode-specific sections with better grouping
-  List<Widget> _buildModeSpecificSections(Color accentColor, AppLocalizations l10n) {
+  List<Widget> _buildModeSpecificSections(
+      Color accentColor, AppLocalizations l10n) {
     switch (_selectedMode) {
       case PublishMode.event:
         return [
@@ -1070,7 +1203,8 @@ class _BusinessPublishScreenState extends State<BusinessPublishScreen> {
                         onChanged: (date) => setState(() {
                           _eventStartDate = date;
                           // If end date is before start date, update it
-                          if (_eventEndDate != null && _eventEndDate!.isBefore(date)) {
+                          if (_eventEndDate != null &&
+                              _eventEndDate!.isBefore(date)) {
                             _eventEndDate = date;
                           }
                         }),
@@ -1082,7 +1216,8 @@ class _BusinessPublishScreenState extends State<BusinessPublishScreen> {
                       child: CustomTimePicker(
                         label: l10n.startTime,
                         value: _eventStartTime,
-                        onChanged: (time) => setState(() => _eventStartTime = time),
+                        onChanged: (time) =>
+                            setState(() => _eventStartTime = time),
                       ),
                     ),
                   ],
@@ -1098,7 +1233,8 @@ class _BusinessPublishScreenState extends State<BusinessPublishScreen> {
                         value: _eventEndDate,
                         firstDate: _eventStartDate ?? DateTime.now(),
                         lastDate: DateTime.now().add(const Duration(days: 365)),
-                        onChanged: (date) => setState(() => _eventEndDate = date),
+                        onChanged: (date) =>
+                            setState(() => _eventEndDate = date),
                       ),
                     ),
                     const SizedBox(width: defaultPadding),
@@ -1107,7 +1243,8 @@ class _BusinessPublishScreenState extends State<BusinessPublishScreen> {
                       child: CustomTimePicker(
                         label: l10n.endTime,
                         value: _eventEndTime,
-                        onChanged: (time) => setState(() => _eventEndTime = time),
+                        onChanged: (time) =>
+                            setState(() => _eventEndTime = time),
                       ),
                     ),
                   ],

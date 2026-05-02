@@ -64,7 +64,8 @@ class BusinessOfferModel {
       clicks: map['clicks'] as int? ?? 0,
       isActive: map['isActive'] as bool? ?? true,
       expiresAt: FirebaseBackendService.parseTimestamp(map['expiresAt']),
-      createdAt: FirebaseBackendService.parseTimestamp(map['createdAt']) ?? DateTime.now(),
+      createdAt: FirebaseBackendService.parseTimestamp(map['createdAt']) ??
+          DateTime.now(),
     );
   }
 
@@ -82,6 +83,7 @@ class BusinessOfferModel {
 
 class BusinessOfferService {
   static Future<BusinessOfferModel?> create({
+    String? businessId,
     required String title,
     String? description,
     String? image,
@@ -95,16 +97,23 @@ class BusinessOfferService {
     final ownerId = FirebaseBackendService.currentUserId;
     if (ownerId == null) return null;
 
-    final business = await FirebaseBackendService.getPrimaryBusinessForOwner(ownerId);
+    final business = businessId == null || businessId.isEmpty
+        ? await FirebaseBackendService.getPrimaryBusinessForOwner(ownerId)
+        : await FirebaseBackendService.getBusinessById(businessId);
     if (business?.id == null) return null;
+    final selectedBusiness = business!;
+    if (selectedBusiness.ownerId != null &&
+        selectedBusiness.ownerId != ownerId) {
+      return null;
+    }
 
     final doc = FirebaseBackendService.businessOffers.doc();
     final payload = <String, dynamic>{
       'ownerId': ownerId,
-      'businessId': business!.id,
-      'businessName': business.title,
-      'businessImage': business.image,
-      'businessCategory': business.category,
+      'businessId': selectedBusiness.id,
+      'businessName': selectedBusiness.title,
+      'businessImage': selectedBusiness.image,
+      'businessCategory': selectedBusiness.category,
       'title': title,
       'description': description,
       'image': image,
@@ -135,17 +144,20 @@ class BusinessOfferService {
     String? category,
     int limit = 20,
   }) async {
-    final snapshot = await FirebaseBackendService.businessOffers.limit(limit * 3).get();
+    final snapshot =
+        await FirebaseBackendService.businessOffers.limit(limit * 3).get();
     final items = snapshot.docs
         .map((doc) => BusinessOfferModel.fromMap(doc.data(), doc.id))
         .where((offer) => offer.isActive && !offer.isExpired)
-        .where((offer) => category == null || offer.businessCategory == category)
+        .where(
+            (offer) => category == null || offer.businessCategory == category)
         .toList();
     items.sort((a, b) => b.createdAt.compareTo(a.createdAt));
     return items.take(limit).toList();
   }
 
-  static Future<List<BusinessOfferModel>> getMyOffers({bool activeOnly = false}) async {
+  static Future<List<BusinessOfferModel>> getMyOffers(
+      {bool activeOnly = false}) async {
     final ownerId = FirebaseBackendService.currentUserId;
     if (ownerId == null) return [];
 
@@ -202,7 +214,8 @@ class BusinessOfferService {
         if (originalPrice != null) 'originalPrice': originalPrice,
         if (offerPrice != null) 'offerPrice': offerPrice,
         if (promoCode != null) 'promoCode': promoCode,
-        if (termsAndConditions != null) 'termsAndConditions': termsAndConditions,
+        if (termsAndConditions != null)
+          'termsAndConditions': termsAndConditions,
         if (expiresAt != null) 'expiresAt': expiresAt.toIso8601String(),
         'updatedAt': FieldValue.serverTimestamp(),
       },

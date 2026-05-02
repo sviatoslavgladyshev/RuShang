@@ -11,6 +11,7 @@ const {
   availabilityDomain,
   favoritesDomain,
   notificationsDomain,
+  recommendationsDomain,
   helpers,
   createError,
 } = require('@rushang/shared-backend-core');
@@ -37,9 +38,14 @@ const {
   isCouponDeleted,
   decrementCouponUsage,
 } = couponsDomain;
-const {validateBookingAgainstAvailability, getSchedulesForBusiness} = availabilityDomain;
+const {
+  validateBookingAgainstAvailability,
+  getSchedulesForBusiness,
+  generateAvailableSlots,
+} = availabilityDomain;
 const {buildFavoriteId, serializeFavorite} = favoritesDomain;
 const {createNotification} = notificationsDomain;
+const {rankBusinessesForUser} = recommendationsDomain;
 const {normalizeBoolean, normalizeNumber, normalizeString} = helpers;
 
 function sortByUpdatedDesc(items) {
@@ -51,7 +57,7 @@ function sortByUpdatedDesc(items) {
 }
 
 function isBusinessVisible(item) {
-  return item.isVisible !== false && item.status !== 'suspended';
+  return item.isVisible !== false && item.isActive !== false && !['inactive', 'suspended'].includes(item.status);
 }
 
 function isCouponPubliclyAvailable(item) {
@@ -158,13 +164,34 @@ function registerClientRoutes(app) {
 
   app.get('/client/recommendations', asyncHandler(async (req, res) => {
     const limit = Number.parseInt(req.query.limit, 10) || 12;
-    const snapshot = await collections.businesses().limit(limit * 3).get();
-    const items = snapshot.docs
+    const [businessSnapshot, favoritesSnapshot, bookingsSnapshot] = await Promise.all([
+      collections.businesses().get(),
+      collections.favorites()
+          .where('userId', '==', req.user.uid)
+          .get(),
+      collections.bookings()
+          .where('clientUserId', '==', req.user.uid)
+          .get(),
+    ]);
+
+    const items = businessSnapshot.docs
         .map(serializeBusiness)
         .filter(isBusinessVisible)
-        .filter((item) => item.isRecommended || item.isFeatured || item.isPopular)
-        .slice(0, limit);
-    res.json({success: true, data: items});
+        .filter((item) => item.id);
+    const favoriteBusinessIds = favoritesSnapshot.docs
+        .map(serializeFavorite)
+        .map((favorite) => favorite.businessId)
+        .filter(Boolean);
+    const bookings = bookingsSnapshot.docs.map(serializeBooking);
+    const ranked = await rankBusinessesForUser({
+      userProfile: req.userProfile || {},
+      businesses: items,
+      favorites: favoriteBusinessIds,
+      bookings,
+      limit,
+    });
+
+    res.json({success: true, data: ranked});
   }));
 
   app.get('/client/businesses', asyncHandler(async (req, res) => {
@@ -252,6 +279,22 @@ function registerClientRoutes(app) {
     res.json({success: true, data: schedules});
   }));
 
+  app.get('/client/businesses/:businessId/slots', asyncHandler(async (req, res) => {
+    const businessDoc = await getBusinessOrThrow(req.params.businessId);
+    const business = serializeBusiness(businessDoc);
+    if (!isBusinessVisible(business)) {
+      throw createError(404, 'business-not-found', 'Business not found');
+    }
+    const {service} = await assertServiceBelongsToBusiness(req.query.serviceId, business.id);
+    const slots = await generateAvailableSlots({
+      businessId: business.id,
+      service,
+      bookingDate: req.query.date || req.query.bookingDate,
+      intervalMinutes: normalizeNumber(req.query.intervalMinutes, {min: 5, max: 120, integer: true}) || 15,
+    });
+    res.json({success: true, data: slots});
+  }));
+
   app.get('/client/bookings', requireAccountType('individual'), asyncHandler(async (req, res) => {
     const status = normalizeString(req.query.status, {max: 40});
     const snapshot = await collections.bookings()
@@ -280,12 +323,10 @@ function registerClientRoutes(app) {
   app.post('/client/bookings', requireAccountType('individual'), asyncHandler(async (req, res) => {
     const businessDoc = await getBusinessOrThrow(req.body.businessId);
     const business = serializeBusiness(businessDoc);
+    if (!isBusinessVisible(business)) {
+      throw createError(400, 'business-inactive', 'This business is not accepting bookings');
+    }
     const {service} = await assertServiceBelongsToBusiness(req.body.serviceId, business.id);
-    const availability = await validateBookingAgainstAvailability({
-      businessId: business.id,
-      bookingDate: req.body.bookingDate,
-      bookingTime: req.body.bookingTime,
-    });
 
     let couponDoc = null;
     if (req.body.couponId || req.body.couponCode) {
@@ -297,11 +338,16 @@ function registerClientRoutes(app) {
     }
 
     const bookingRef = collections.bookings().doc();
+    const redemptionRef = collections.couponRedemptions().doc();
     let responsePayload = null;
+    let availability = null;
 
     await admin.firestore().runTransaction(async (transaction) => {
       const freshBusinessDoc = await transaction.get(collections.businesses().doc(business.id));
       const freshBusiness = serializeBusiness(freshBusinessDoc);
+      if (!isBusinessVisible(freshBusiness)) {
+        throw createError(400, 'business-inactive', 'This business is not accepting bookings');
+      }
       const freshServiceDoc = await transaction.get(collections.businessServices().doc(service.id));
       if (!freshServiceDoc.exists) {
         throw createError(404, 'service-not-found', 'The selected service no longer exists', {
@@ -314,6 +360,14 @@ function registerClientRoutes(app) {
           serviceId: freshService.id,
         });
       }
+
+      availability = await validateBookingAgainstAvailability({
+        businessId: freshBusiness.id,
+        bookingDate: req.body.bookingDate,
+        bookingTime: req.body.bookingTime,
+        service: freshService,
+        transaction,
+      });
 
       let quote = await buildBookingQuote({
         business: freshBusiness,
@@ -352,6 +406,10 @@ function registerClientRoutes(app) {
         appliedCoupon: quote.appliedCoupon,
         discountSnapshot: quote.appliedCoupon,
         pricing: quote.pricing,
+        startTime: availability.startTime,
+        endTime: availability.endTime,
+        timezone: availability.timezone,
+        durationMinutes: availability.durationMinutes,
         source: 'client_app',
       });
 
@@ -364,6 +422,18 @@ function registerClientRoutes(app) {
         createdAt: admin.firestore.FieldValue.serverTimestamp(),
         updatedAt: admin.firestore.FieldValue.serverTimestamp(),
       });
+      if (quote.coupon) {
+        transaction.set(redemptionRef, {
+          couponId: quote.coupon.id,
+          businessId: freshBusiness.id,
+          clientId: req.user.uid,
+          clientUserId: req.user.uid,
+          bookingId: bookingRef.id,
+          redeemedAt: admin.firestore.FieldValue.serverTimestamp(),
+          discountAmount: quote.pricing.discountAmount,
+          couponCode: quote.coupon.code,
+        });
+      }
       responsePayload = payload;
     });
 

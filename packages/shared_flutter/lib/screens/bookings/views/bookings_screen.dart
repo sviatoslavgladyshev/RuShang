@@ -10,6 +10,7 @@ import 'booking_details_screen.dart';
 import 'booking_check_in_scanner_screen.dart';
 import 'package:expandly/components/metric_calendar.dart';
 import 'package:expandly/components/custom_ui.dart';
+import 'package:expandly/screens/search/views/components/search_form.dart';
 
 class BookingsScreen extends StatefulWidget {
   const BookingsScreen({super.key});
@@ -130,7 +131,7 @@ class _BookingsScreenState extends State<BookingsScreen> {
         _filterRequests();
       }
     } catch (e) {
-      print('Error loading requests: $e');
+      debugPrint('Error loading requests: $e');
       if (mounted) {
         setState(() => _isLoading = false);
       }
@@ -332,75 +333,49 @@ class _BookingsScreenState extends State<BookingsScreen> {
     return AppScaffold(
       body: CustomScrollView(
         slivers: [
+          const SliverToBoxAdapter(
+            child: SizedBox(height: defaultPadding / 2),
+          ),
           // Header using SectionTitle with localized "Bookings" and calendar picker
           SliverToBoxAdapter(
             child: Column(
               mainAxisSize: MainAxisSize.min,
               children: [
-                const SizedBox(height: primaryTabHeaderContentGap),
                 SectionTitle(
                   title: l10n.bookings,
+                  action: AccountTypeManager.isBusiness()
+                      ? AppTextButton(
+                          onPressed: () async {
+                            final updated = await Navigator.push(
+                              context,
+                              createCustomPageRoute(
+                                child: const BookingCheckInScannerScreen(),
+                              ),
+                            );
+                            if (updated == true) {
+                              _loadRequests();
+                            }
+                          },
+                          child: const Text('Scan QR'),
+                        )
+                      : null,
                 ),
                 const SizedBox(height: defaultPadding / 2),
-                if (AccountTypeManager.isBusiness())
-                  Padding(
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: defaultPadding,
-                    ),
-                    child: Align(
-                      alignment: Alignment.centerRight,
-                      child: AppTextButton(
-                        onPressed: () async {
-                          final updated = await Navigator.push(
-                            context,
-                            createCustomPageRoute(
-                              child: const BookingCheckInScannerScreen(),
-                            ),
-                          );
-                          if (updated == true) {
-                            _loadRequests();
-                          }
-                        },
-                        child: const Text('Scan QR'),
-                      ),
-                    ),
-                  ),
-                if (AccountTypeManager.isBusiness())
-                  const SizedBox(height: defaultPadding / 2),
                 Padding(
                   padding:
                       const EdgeInsets.symmetric(horizontal: defaultPadding),
-                  child: Container(
-                    height: 40,
-                    decoration: BoxDecoration(
-                      color: Theme.of(context).scaffoldBackgroundColor,
-                      borderRadius: BorderRadius.circular(defaultBorderRadious),
-                      border: Border.all(
-                        color: Colors.grey[300]!,
-                        width: 1,
-                      ),
-                      boxShadow: [
-                        BoxShadow(
-                          color: Colors.black.withValues(alpha: 0.05),
-                          blurRadius: 4,
-                          offset: const Offset(0, 2),
-                        ),
-                      ],
-                    ),
-                    child: AppTextField(
-                      controller: _searchController,
-                      hintText: l10n.search,
-                      prefixIcon: const Icon(Icons.search, size: 20),
-                      suffixIcon: _searchController.text.isNotEmpty
-                          ? AppIconButton(
-                              icon: const Icon(Icons.clear, size: 20),
-                              onPressed: () {
-                                _searchController.clear();
-                                _filterRequests();
-                              },
-                            )
-                          : null,
-                    ),
+                  child: SearchForm(
+                    controller: _searchController,
+                    hintText: l10n.search,
+                    trailing: _searchController.text.isNotEmpty
+                        ? AppIconButton(
+                            icon: const Icon(Icons.clear, size: 20),
+                            onPressed: () {
+                              _searchController.clear();
+                              _filterRequests();
+                            },
+                          )
+                        : null,
                   ),
                 ),
                 const SizedBox(height: defaultPadding),
@@ -686,7 +661,7 @@ class _BookingsScreenState extends State<BookingsScreen> {
                     itemCount: _statusOrder.length,
                   ),
                 ),
-                const SizedBox(height: defaultPadding / 2),
+                const SizedBox(height: defaultPadding),
               ],
             ),
           ),
@@ -727,7 +702,12 @@ class _BookingsScreenState extends State<BookingsScreen> {
             )
           else
             SliverPadding(
-              padding: const EdgeInsets.all(defaultPadding),
+              padding: const EdgeInsets.fromLTRB(
+                defaultPadding,
+                0,
+                defaultPadding,
+                defaultPadding,
+              ),
               sliver: SliverList(
                 delegate: SliverChildBuilderDelegate(
                   (context, index) {

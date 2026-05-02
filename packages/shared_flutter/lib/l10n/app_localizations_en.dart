@@ -9,7 +9,7 @@ class AppLocalizationsEn extends AppLocalizations {
   AppLocalizationsEn([String locale = 'en']) : super(locale);
 
   @override
-  String get appTitle => 'Boostly';
+  String get appTitle => 'Expandly';
 
   @override
   String get home => 'Home';
@@ -80,7 +80,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get googleAuthDescription =>
-      'Use your Google account to continue into Boostly.';
+      'Use your Google account to continue into Expandly.';
 
   @override
   String get chooseAccountTypeDescription =>
@@ -1181,7 +1181,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get selectLocation => 'Select Location';
 
   @override
-  String get appName => 'Boostly';
+  String get appName => 'Expandly';
 
   @override
   String get myOffers => 'My Offers';

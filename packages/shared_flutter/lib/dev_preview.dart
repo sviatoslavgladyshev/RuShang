@@ -3,6 +3,12 @@
 /// Set [devPreviewRoute] to a route name to preview that specific screen on app start.
 /// Set to `null` to use the normal app flow (entryPointScreenRoute).
 ///
+/// When [devPreviewRoute] is empty and preview mode is enabled, the app opens
+/// DevPreviewHubScreen: a UI workshop with client, business, shared, and model
+/// previews. The hub can open business screens from the client app and client
+/// screens from the business app by temporarily switching ProductContext for
+/// that preview route.
+///
 /// Example usage:
 /// ```dart
 /// // Preview a specific screen

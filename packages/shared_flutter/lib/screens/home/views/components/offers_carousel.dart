@@ -7,7 +7,6 @@ import 'package:expandly/components/Banner/M/banner_m_style_2.dart';
 import 'package:expandly/components/Banner/M/banner_m_style_3.dart';
 import 'package:expandly/components/Banner/M/banner_m_style_4.dart';
 import 'package:expandly/components/dot_indicators.dart';
-import 'package:expandly/l10n/app_localizations.dart';
 import 'package:expandly/models/offer_model.dart';
 import 'package:expandly/route/route_constants.dart';
 import 'package:expandly/services/offer_service.dart';
@@ -28,7 +27,6 @@ class _OffersCarouselState extends State<OffersCarousel> {
   late PageController _pageController;
   Timer? _timer;
   List<Widget> _offers = [];
-  List<OfferModel> _offerModels = [];
   bool _isLoading = true;
 
   // Build offers widgets from Firebase data
@@ -72,7 +70,6 @@ class _OffersCarouselState extends State<OffersCarousel> {
       final offers = await OfferService.getOffers();
       if (mounted) {
         setState(() {
-          _offerModels = offers;
           _offers = _buildOffersFromData(offers);
           _isLoading = false;
           if (_offers.isNotEmpty) {
@@ -129,9 +126,18 @@ class _OffersCarouselState extends State<OffersCarousel> {
 
   @override
   Widget build(BuildContext context) {
+    final screenWidth = MediaQuery.of(context).size.width;
+    final aspectRatio = screenWidth < 360
+        ? 1.55
+        : screenWidth < 420
+            ? 1.72
+            : 1.87;
+    final indicatorScale = (screenWidth / 390).clamp(0.9, 1.2);
+    final indicatorPadding = (screenWidth * 0.035).clamp(10.0, 16.0);
+
     if (_isLoading) {
-      return const AspectRatio(
-        aspectRatio: 1.87,
+      return AspectRatio(
+        aspectRatio: aspectRatio,
         child: Center(child: AppSpinner()),
       );
     }
@@ -141,7 +147,7 @@ class _OffersCarouselState extends State<OffersCarousel> {
     }
 
     return AspectRatio(
-      aspectRatio: 1.87,
+      aspectRatio: aspectRatio,
       child: Stack(
         alignment: Alignment.bottomRight,
         children: [
@@ -157,7 +163,7 @@ class _OffersCarouselState extends State<OffersCarousel> {
           ),
           FittedBox(
             child: Padding(
-              padding: const EdgeInsets.all(defaultPadding),
+              padding: EdgeInsets.all(indicatorPadding),
               child: SizedBox(
                 height: 16,
                 child: Row(
@@ -167,10 +173,13 @@ class _OffersCarouselState extends State<OffersCarousel> {
                       return Padding(
                         padding:
                             const EdgeInsets.only(left: defaultPadding / 4),
-                        child: DotIndicator(
-                          isActive: index == _selectedIndex,
-                          activeColor: Colors.white70,
-                          inActiveColor: Colors.white54,
+                        child: Transform.scale(
+                          scale: indicatorScale,
+                          child: DotIndicator(
+                            isActive: index == _selectedIndex,
+                            activeColor: Colors.white70,
+                            inActiveColor: Colors.white54,
+                          ),
                         ),
                       );
                     },

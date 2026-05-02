@@ -23,10 +23,13 @@ function serializeBusinessService(doc) {
     ownerId: data.ownerId || null,
     name: data.name || '',
     description: data.description || null,
+    durationMinutes: Number(data.durationMinutes ?? 60),
     price: roundCurrency(data.price ?? 0),
     currency: data.currency || DEFAULT_SERVICE_CURRENCY,
     pricingModel: data.pricingModel || 'per_booking',
     isActive: data.isActive !== false,
+    requiresApproval: data.requiresApproval !== false,
+    maxBookingsPerSlot: Number(data.maxBookingsPerSlot ?? 1),
     createdAt: data.createdAt || null,
     updatedAt: data.updatedAt || null,
   };
@@ -70,12 +73,21 @@ function buildBusinessServicePayload(input, {businessId, ownerId, allowPartial =
       max: 2000,
       allowEmpty: true,
     }) || '' : undefined,
+    durationMinutes: input.durationMinutes !== undefined
+      ? normalizeNumber(input.durationMinutes, {min: 5, max: 1440, integer: true})
+      : (allowPartial ? undefined : 60),
     price: price === undefined ? undefined : roundCurrency(price),
     currency: input.currency !== undefined
       ? requireString(input.currency, 'currency', {max: 8})
       : (allowPartial ? undefined : DEFAULT_SERVICE_CURRENCY),
     pricingModel,
     isActive: input.isActive !== undefined ? normalizeBoolean(input.isActive, true) : undefined,
+    requiresApproval: input.requiresApproval !== undefined
+      ? normalizeBoolean(input.requiresApproval, true)
+      : (allowPartial ? undefined : true),
+    maxBookingsPerSlot: input.maxBookingsPerSlot !== undefined
+      ? normalizeNumber(input.maxBookingsPerSlot, {min: 1, max: 100, integer: true})
+      : (allowPartial ? undefined : 1),
   });
 }
 
@@ -136,12 +148,16 @@ async function assertBusinessServiceIds(businessId, serviceIds) {
 async function createBusinessService(input, context) {
   const payload = buildBusinessServicePayload(input, context);
   const ref = collections.businessServices().doc();
-  await ref.set({
+  const docPayload = {
     ...payload,
     isActive: payload.isActive !== false,
     createdAt: admin.firestore.FieldValue.serverTimestamp(),
     updatedAt: admin.firestore.FieldValue.serverTimestamp(),
-  });
+  };
+  const batch = admin.firestore().batch();
+  batch.set(ref, docPayload);
+  batch.set(collections.businesses().doc(payload.businessId).collection('services').doc(ref.id), docPayload);
+  await batch.commit();
   const created = await ref.get();
   return serializeBusinessService(created);
 }
@@ -153,6 +169,11 @@ async function updateBusinessService(serviceId, patch) {
     updatedAt: admin.firestore.FieldValue.serverTimestamp(),
   }, {merge: true});
   const updated = await ref.get();
+  const service = serializeBusinessService(updated);
+  await collections.businesses().doc(service.businessId).collection('services').doc(serviceId).set({
+    ...updated.data(),
+    updatedAt: admin.firestore.FieldValue.serverTimestamp(),
+  }, {merge: true});
   return serializeBusinessService(updated);
 }
 

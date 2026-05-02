@@ -2,9 +2,12 @@ import 'package:flutter/material.dart';
 import 'package:expandly/components/custom_ui.dart';
 import 'package:expandly/components/shadcn_widgets.dart';
 import 'package:expandly/components/app_toast.dart';
+import 'package:expandly/components/select_business_field.dart';
 import 'package:expandly/constants.dart';
 import 'package:expandly/l10n/app_localizations.dart';
+import 'package:expandly/models/product_model.dart';
 import 'package:expandly/services/business_offer_service.dart';
+import 'package:expandly/services/business_service.dart';
 
 class CreateOfferScreen extends StatefulWidget {
   final BusinessOfferModel? existingOffer;
@@ -28,6 +31,11 @@ class _CreateOfferScreenState extends State<CreateOfferScreen> {
 
   DateTime? _expiresAt;
   bool _isLoading = false;
+  bool _isLoadingBusinesses = false;
+  List<BusinessModel> _businesses = [];
+  String? _selectedBusinessId;
+  String? _selectedBusinessName;
+  String? _businessSelectionError;
 
   bool get isEditing => widget.existingOffer != null;
 
@@ -47,9 +55,12 @@ class _CreateOfferScreenState extends State<CreateOfferScreen> {
       _promoCodeController.text = widget.existingOffer!.promoCode ?? '';
       _termsController.text = widget.existingOffer!.termsAndConditions ?? '';
       _expiresAt = widget.existingOffer!.expiresAt;
+      _selectedBusinessId = widget.existingOffer!.businessId;
+      _selectedBusinessName = widget.existingOffer!.businessName;
     } else {
       _expiresAt = DateTime.now().add(const Duration(days: 30));
     }
+    _loadBusinesses();
   }
 
   @override
@@ -79,8 +90,100 @@ class _CreateOfferScreenState extends State<CreateOfferScreen> {
     }
   }
 
+  Future<void> _loadBusinesses() async {
+    setState(() => _isLoadingBusinesses = true);
+    try {
+      final businesses = await BusinessService.getMyBusinesses();
+      if (!mounted) return;
+      setState(() {
+        _businesses = businesses;
+        if (!isEditing &&
+            _selectedBusinessId == null &&
+            businesses.isNotEmpty) {
+          _selectedBusinessId = businesses.first.id;
+          _selectedBusinessName = businesses.first.title;
+        }
+        _isLoadingBusinesses = false;
+      });
+    } catch (error) {
+      if (!mounted) return;
+      setState(() => _isLoadingBusinesses = false);
+      AppToast.show(context, message: error.toString());
+    }
+  }
+
+  void _showBusinessSelector() {
+    final l10n = AppLocalizations.of(context)!;
+    showAppBottomSheet(
+      context,
+      height: MediaQuery.of(context).size.height * 0.7,
+      child: Column(
+        children: [
+          Padding(
+            padding: const EdgeInsets.all(defaultPadding),
+            child: Row(
+              children: [
+                Text(
+                  l10n.selectBusiness,
+                  style: Theme.of(context).textTheme.titleLarge,
+                ),
+                const Spacer(),
+                AppIconButton(
+                  onPressed: () => Navigator.pop(context),
+                  icon: const Icon(Icons.close),
+                ),
+              ],
+            ),
+          ),
+          Expanded(
+            child: _isLoadingBusinesses
+                ? const Center(child: AppSpinner())
+                : ListView.builder(
+                    padding:
+                        const EdgeInsets.symmetric(horizontal: defaultPadding),
+                    itemCount: _businesses.length,
+                    itemBuilder: (context, index) {
+                      final business = _businesses[index];
+                      final isSelected = _selectedBusinessId == business.id;
+                      return AppCard(
+                        margin: const EdgeInsets.only(bottom: 12),
+                        onTap: () {
+                          setState(() {
+                            _selectedBusinessId = business.id;
+                            _selectedBusinessName = business.title;
+                            _businessSelectionError = null;
+                          });
+                          Navigator.pop(context);
+                        },
+                        child: ListTile(
+                          leading: const Icon(Icons.storefront_outlined),
+                          title: Text(business.title),
+                          subtitle: Text(business.category),
+                          trailing: isSelected
+                              ? Icon(
+                                  Icons.check_circle,
+                                  color: Theme.of(context).colorScheme.primary,
+                                )
+                              : null,
+                        ),
+                      );
+                    },
+                  ),
+          ),
+        ],
+      ),
+    );
+  }
+
   Future<void> _submit() async {
     if (!_formKey.currentState!.validate()) return;
+    if (!isEditing && _selectedBusinessId == null) {
+      setState(() {
+        _businessSelectionError =
+            AppLocalizations.of(context)!.pleaseSelectBusiness;
+      });
+      return;
+    }
 
     setState(() => _isLoading = true);
 
@@ -92,7 +195,8 @@ class _CreateOfferScreenState extends State<CreateOfferScreen> {
           description: _descriptionController.text.isNotEmpty
               ? _descriptionController.text
               : null,
-          image: _imageController.text.isNotEmpty ? _imageController.text : null,
+          image:
+              _imageController.text.isNotEmpty ? _imageController.text : null,
           discountPercent: _discountController.text.isNotEmpty
               ? double.tryParse(_discountController.text)
               : null,
@@ -118,11 +222,13 @@ class _CreateOfferScreenState extends State<CreateOfferScreen> {
         }
       } else {
         final offer = await BusinessOfferService.create(
+          businessId: _selectedBusinessId,
           title: _titleController.text,
           description: _descriptionController.text.isNotEmpty
               ? _descriptionController.text
               : null,
-          image: _imageController.text.isNotEmpty ? _imageController.text : null,
+          image:
+              _imageController.text.isNotEmpty ? _imageController.text : null,
           discountPercent: _discountController.text.isNotEmpty
               ? double.tryParse(_discountController.text)
               : null,
@@ -182,6 +288,17 @@ class _CreateOfferScreenState extends State<CreateOfferScreen> {
                     ),
               ),
               const SizedBox(height: defaultPadding),
+              if (!isEditing) ...[
+                SelectBusinessField(
+                  label: l10n.selectBusiness,
+                  selectedName: _selectedBusinessName,
+                  hint: l10n.selectBusiness,
+                  isLoading: _isLoadingBusinesses,
+                  errorText: _businessSelectionError,
+                  onTap: _showBusinessSelector,
+                ),
+                const SizedBox(height: defaultPadding),
+              ],
               AppTextFormField(
                 controller: _titleController,
                 hintText: l10n.enterOfferTitle,
@@ -202,7 +319,6 @@ class _CreateOfferScreenState extends State<CreateOfferScreen> {
                 labelText: l10n.description,
               ),
               const SizedBox(height: defaultPadding),
-
               AppTextFormField(
                 controller: _imageController,
                 hintText: 'https://example.com/image.jpg',
@@ -228,7 +344,6 @@ class _CreateOfferScreenState extends State<CreateOfferScreen> {
                   ),
                 ),
               const SizedBox(height: defaultPadding * 1.5),
-
               Text(
                 l10n.pricing,
                 style: Theme.of(context).textTheme.titleMedium?.copyWith(
@@ -283,7 +398,6 @@ class _CreateOfferScreenState extends State<CreateOfferScreen> {
                 ],
               ),
               const SizedBox(height: defaultPadding * 1.5),
-
               Text(
                 l10n.validity,
                 style: Theme.of(context).textTheme.titleMedium?.copyWith(
@@ -326,7 +440,6 @@ class _CreateOfferScreenState extends State<CreateOfferScreen> {
                 ),
               ),
               const SizedBox(height: defaultPadding * 1.5),
-
               Text(
                 l10n.termsAndConditions,
                 style: Theme.of(context).textTheme.titleMedium?.copyWith(
@@ -341,7 +454,6 @@ class _CreateOfferScreenState extends State<CreateOfferScreen> {
                 labelText: l10n.termsAndConditions,
               ),
               const SizedBox(height: defaultPadding * 2),
-
               SizedBox(
                 width: double.infinity,
                 height: 50,

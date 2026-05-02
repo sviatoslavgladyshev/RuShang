@@ -127,10 +127,7 @@ class _SignUpScreenState extends State<SignUpScreen> {
       final profile =
           session.profile ?? authProfile ?? const <String, dynamic>{};
       _prefillFromProfile(profile);
-      setState(() {
-        _currentStep = 2;
-        _isBlockingScreen = false;
-      });
+      await _finishBusinessAccountBootstrap(profile);
       return;
     }
 
@@ -222,6 +219,33 @@ class _SignUpScreenState extends State<SignUpScreen> {
     );
   }
 
+  Future<void> _finishBusinessAccountBootstrap(
+    Map<String, dynamic>? profile,
+  ) async {
+    final resolvedProfile =
+        profile ?? UserService.getCurrentAuthUserProfile() ?? const {};
+    final names = _splitFullName(
+      [
+        resolvedProfile['firstName'] as String? ?? '',
+        resolvedProfile['lastName'] as String? ?? '',
+      ].where((part) => part.trim().isNotEmpty).join(' '),
+    );
+
+    await _prepareBusinessBootstrap(
+      firstName: names.firstName,
+      lastName: names.lastName,
+      email: resolvedProfile['email'] as String?,
+    );
+
+    if (!mounted) return;
+    setState(() => _isBlockingScreen = false);
+    Navigator.pushNamedAndRemoveUntil(
+      context,
+      authCheckScreenRoute,
+      (route) => false,
+    );
+  }
+
   Future<bool> _registerIndividualFromAuthProfile() async {
     final profile = UserService.getCurrentAuthUserProfile();
     if (profile == null) {
@@ -249,7 +273,8 @@ class _SignUpScreenState extends State<SignUpScreen> {
     if (mounted) {
       AppToast.show(
         context,
-        message: 'We could not create your account right now. Please try again.',
+        message:
+            'We could not create your account right now. Please try again.',
         backgroundColor: Theme.of(context).colorScheme.error,
       );
     }
@@ -434,24 +459,9 @@ class _SignUpScreenState extends State<SignUpScreen> {
       if (ProductContext.isBusinessApp) {
         final profile = UserService.getCurrentAuthUserProfile();
         if (profile != null) {
-          final names = _splitFullName(
-            [
-              profile['firstName'] as String? ?? '',
-              profile['lastName'] as String? ?? '',
-            ].where((part) => part.trim().isNotEmpty).join(' '),
-          );
-          await _prepareBusinessBootstrap(
-            firstName: names.firstName,
-            lastName: names.lastName,
-            email: profile['email'] as String?,
-          );
           _prefillFromAuthProfile(profile);
         }
-        if (!mounted) return;
-        setState(() {
-          _currentStep = 2;
-          _isBlockingScreen = false;
-        });
+        await _finishBusinessAccountBootstrap(profile);
         return;
       }
 
@@ -550,24 +560,9 @@ class _SignUpScreenState extends State<SignUpScreen> {
       if (ProductContext.isBusinessApp) {
         final profile = UserService.getCurrentAuthUserProfile();
         if (profile != null) {
-          final names = _splitFullName(
-            [
-              profile['firstName'] as String? ?? '',
-              profile['lastName'] as String? ?? '',
-            ].where((part) => part.trim().isNotEmpty).join(' '),
-          );
-          await _prepareBusinessBootstrap(
-            firstName: names.firstName,
-            lastName: names.lastName,
-            email: profile['email'] as String?,
-          );
           _prefillFromAuthProfile(profile);
         }
-        if (!mounted) return;
-        setState(() {
-          _currentStep = 2;
-          _isBlockingScreen = false;
-        });
+        await _finishBusinessAccountBootstrap(profile);
         return;
       }
 
@@ -1281,7 +1276,7 @@ class _SignUpScreenState extends State<SignUpScreen> {
                               const SizedBox(height: defaultPadding),
                               Text(
                                 ProductContext.isBusinessApp
-                                    ? 'Create your business account, then finish your business profile so customers can discover and book with you.'
+                                    ? 'Create your business account. You can add and manage one or more businesses inside the app.'
                                     : 'Create your account to discover businesses, book tables, and save your favorites.',
                               ),
                               const SizedBox(height: defaultPadding),
@@ -1316,7 +1311,7 @@ class _SignUpScreenState extends State<SignUpScreen> {
                                           const SizedBox(height: 4),
                                           Text(
                                             l10n?.googleAuthDescription ??
-                                                'Use your Google account to continue into Boostly.',
+                                                'Use your Google account to continue into Expandly.',
                                             style: Theme.of(context)
                                                 .textTheme
                                                 .bodySmall
@@ -1382,8 +1377,7 @@ class _SignUpScreenState extends State<SignUpScreen> {
                               ] else ...[
                                 Container(
                                   width: double.infinity,
-                                  padding:
-                                      const EdgeInsets.all(defaultPadding),
+                                  padding: const EdgeInsets.all(defaultPadding),
                                   decoration: BoxDecoration(
                                     color: whiteColor,
                                     borderRadius: BorderRadius.circular(22),

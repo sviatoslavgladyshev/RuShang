@@ -561,14 +561,18 @@ function registerBusinessRoutes(app) {
     }
 
     const ref = collections.coupons().doc();
-    await ref.set({
+    const docPayload = {
       ...payload,
       usageCount: 0,
       isActive: payload.isActive !== false,
       isPublic: payload.isPublic !== false,
       createdAt: admin.firestore.FieldValue.serverTimestamp(),
       updatedAt: admin.firestore.FieldValue.serverTimestamp(),
-    }, {merge: true});
+    };
+    const batch = admin.firestore().batch();
+    batch.set(ref, docPayload, {merge: true});
+    batch.set(collections.businesses().doc(businessId).collection('coupons').doc(ref.id), docPayload, {merge: true});
+    await batch.commit();
 
     res.status(201).json({
       success: true,
@@ -594,10 +598,14 @@ function registerBusinessRoutes(app) {
       await assertBusinessServiceIds(coupon.businessId, patch.applicableServiceIds);
     }
 
-    await collections.coupons().doc(coupon.id).set({
+    const updatePayload = {
       ...patch,
       updatedAt: admin.firestore.FieldValue.serverTimestamp(),
-    }, {merge: true});
+    };
+    const batch = admin.firestore().batch();
+    batch.set(collections.coupons().doc(coupon.id), updatePayload, {merge: true});
+    batch.set(collections.businesses().doc(coupon.businessId).collection('coupons').doc(coupon.id), updatePayload, {merge: true});
+    await batch.commit();
 
     const updated = await collections.coupons().doc(coupon.id).get();
     res.json({success: true, data: serializeCoupon(updated)});
@@ -609,10 +617,14 @@ function registerBusinessRoutes(app) {
     if (isActive === null) {
       throw createError(400, 'missing-field', 'isActive must be provided');
     }
-    await collections.coupons().doc(coupon.id).set({
+    const updatePayload = {
       isActive,
       updatedAt: admin.firestore.FieldValue.serverTimestamp(),
-    }, {merge: true});
+    };
+    const batch = admin.firestore().batch();
+    batch.set(collections.coupons().doc(coupon.id), updatePayload, {merge: true});
+    batch.set(collections.businesses().doc(coupon.businessId).collection('coupons').doc(coupon.id), updatePayload, {merge: true});
+    await batch.commit();
     res.json({success: true, data: {id: coupon.id, isActive}});
   }));
 
@@ -630,12 +642,16 @@ function registerBusinessRoutes(app) {
 
   app.delete('/business/coupons/:couponId', asyncHandler(async (req, res) => {
     const {coupon} = await ensureCouponBusinessAccess(req, req.params.couponId);
-    await collections.coupons().doc(coupon.id).set({
+    const updatePayload = {
       isActive: false,
       deletedAt: admin.firestore.FieldValue.serverTimestamp(),
       deletedBy: req.user.uid,
       updatedAt: admin.firestore.FieldValue.serverTimestamp(),
-    }, {merge: true});
+    };
+    const batch = admin.firestore().batch();
+    batch.set(collections.coupons().doc(coupon.id), updatePayload, {merge: true});
+    batch.set(collections.businesses().doc(coupon.businessId).collection('coupons').doc(coupon.id), updatePayload, {merge: true});
+    await batch.commit();
     res.json({success: true, data: {id: coupon.id, deleted: true}});
   }));
 
@@ -756,8 +772,8 @@ function registerBusinessRoutes(app) {
     }
 
     const status = normalizeString(req.body.status, {max: 40});
-    if (!['accepted', 'rejected'].includes(status)) {
-      throw createError(400, 'invalid-connection-status', 'status must be accepted or rejected');
+    if (!['accepted', 'rejected', 'blocked'].includes(status)) {
+      throw createError(400, 'invalid-connection-status', 'status must be accepted, rejected, or blocked');
     }
 
     const notes = normalizeString(req.body.notes, {max: 2000, allowEmpty: true}) || connection.notes || null;
@@ -775,7 +791,11 @@ function registerBusinessRoutes(app) {
 
     await createNotification({
       recipientId: connection.sourceBusinessOwnerId,
-      title: status === 'accepted' ? 'Connection request accepted' : 'Connection request rejected',
+      title: status === 'accepted'
+        ? 'Connection request accepted'
+        : status === 'blocked'
+          ? 'Connection request blocked'
+          : 'Connection request rejected',
       body: `${connection.targetBusinessTitle || 'A business'} ${status} your connection request`,
       type: `connection_request_${status}`,
       data: {connectionId: connection.id, businessId: connection.sourceBusinessId, status},

@@ -269,25 +269,24 @@ class _MetricCalendarState extends State<MetricCalendar> {
 
           // --- FOOTER (Left/Right Buttons) ---
           Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween, // Split buttons
             children: [
-              // Cancel
-              SizedBox(
-                height: 32,
+              Expanded(
                 child: ShadcnGhostButton(
                   onPressed: () => Navigator.of(context).pop(),
                   borderColor: borderColor,
                   textColor: textColor,
-                  padding: const EdgeInsets.symmetric(horizontal: 16),
-                  child: Text(l10n.cancel,
-                      style: const TextStyle(
-                          fontWeight: FontWeight.w500, fontSize: 13)),
+                  padding: const EdgeInsets.symmetric(vertical: 12),
+                  child: Text(
+                    l10n.cancel,
+                    style: const TextStyle(
+                      fontWeight: FontWeight.w500,
+                      fontSize: 13,
+                    ),
+                  ),
                 ),
               ),
-
-              // OK
-              SizedBox(
-                height: 32,
+              const SizedBox(width: 12),
+              Expanded(
                 child: ShadcnPrimaryButton(
                   color: isDark ? Colors.white : Colors.black,
                   onPressed: () {
@@ -297,11 +296,14 @@ class _MetricCalendarState extends State<MetricCalendar> {
                       Navigator.of(context).pop();
                     }
                   },
-                  child: Text(l10n.ok,
-                      style: TextStyle(
-                          fontWeight: FontWeight.w600,
-                          fontSize: 13,
-                          color: isDark ? Colors.black : Colors.white)),
+                  child: Text(
+                    l10n.ok,
+                    style: TextStyle(
+                      fontWeight: FontWeight.w600,
+                      fontSize: 13,
+                      color: isDark ? Colors.black : Colors.white,
+                    ),
+                  ),
                 ),
               ),
             ],

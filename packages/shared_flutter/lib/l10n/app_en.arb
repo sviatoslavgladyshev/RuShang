@@ -1,6 +1,6 @@
 {
   "@@locale": "en",
-  "appTitle": "Boostly",
+  "appTitle": "Expandly",
   "@appTitle": {
     "description": "The app title"
   },
@@ -26,7 +26,7 @@
   "beauty": "Beauty",
   "welcomeBack": "Welcome back!",
   "loginDescription": "Log in with your data that you entered during your registration.",
-  "googleAuthDescription": "Use your Google account to continue into Boostly.",
+  "googleAuthDescription": "Use your Google account to continue into Expandly.",
   "chooseAccountTypeDescription": "Choose your account type, then continue with Google.",
   "forgotPassword": "Forgot password?",
   "signInWithGoogle": "Sign in with Google",
@@ -558,7 +558,7 @@
   "currentLocation": "Current Location",
   "searchLocations": "Search locations...",
   "selectLocation": "Select Location",
-  "appName": "Boostly",
+  "appName": "Expandly",
   "@appName": {
     "description": "The app name displayed next to the logo"
   },

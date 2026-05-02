@@ -1,6 +1,6 @@
 name: rushang
 
 packages:
-  - apps/**
-  - backends/**
-  - packages/**
+  - apps/*
+  - packages/shared_flutter
+  - packages/flutter_customizable_calendar

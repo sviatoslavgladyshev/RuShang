@@ -1059,6 +1059,7 @@ class _ShadcnBadge extends StatelessWidget {
     required this.label,
     this.isDestructive = false,
     this.isSuccess = false,
+    this.isOutline = false,
   });
 
   @override

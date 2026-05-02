@@ -592,19 +592,6 @@ class AuthService {
       );
     }
 
-    if (accountType == 'business') {
-      final hasBusinessProfile =
-          await UserService.currentBusinessProfileExists();
-      if (!hasBusinessProfile) {
-        return AuthResolvedSession(
-          state: AuthResolutionState.needsBusinessProfile,
-          user: refreshedUser,
-          profile: profile,
-          accountType: accountType,
-        );
-      }
-    }
-
     return AuthResolvedSession(
       state: AuthResolutionState.ready,
       user: refreshedUser,

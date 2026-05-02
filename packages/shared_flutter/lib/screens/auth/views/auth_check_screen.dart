@@ -44,8 +44,7 @@ class _AuthCheckScreenState extends State<AuthCheckScreen> {
         return;
       }
 
-      if (session.state == AuthResolutionState.missingProfile ||
-          session.state == AuthResolutionState.needsBusinessProfile) {
+      if (session.state == AuthResolutionState.missingProfile) {
         _navigate(signUpScreenRoute);
         return;
       }

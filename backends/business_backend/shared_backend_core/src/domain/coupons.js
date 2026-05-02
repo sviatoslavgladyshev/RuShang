@@ -39,14 +39,19 @@ function serializeCoupon(doc) {
     title: data.title,
     description: data.description || null,
     code: data.code,
-    type: data.type,
-    value: data.value,
-    minimumSpend: data.minimumSpend ?? null,
+    type: data.type || data.discountType,
+    discountType: data.discountType || data.type,
+    value: data.value ?? data.discountValue,
+    discountValue: data.discountValue ?? data.value,
+    minimumSpend: data.minimumSpend ?? data.minSpend ?? null,
+    minSpend: data.minSpend ?? data.minimumSpend ?? null,
     minimumBookingRequirement: data.minimumBookingRequirement ?? null,
     validFrom: data.validFrom || null,
     validUntil: data.validUntil || null,
-    totalRedemptionLimit: data.totalRedemptionLimit ?? null,
-    perUserRedemptionLimit: data.perUserRedemptionLimit ?? null,
+    totalRedemptionLimit: data.totalRedemptionLimit ?? data.maxRedemptions ?? null,
+    maxRedemptions: data.maxRedemptions ?? data.totalRedemptionLimit ?? null,
+    perUserRedemptionLimit: data.perUserRedemptionLimit ?? data.maxRedemptionsPerUser ?? null,
+    maxRedemptionsPerUser: data.maxRedemptionsPerUser ?? data.perUserRedemptionLimit ?? null,
     usageCount: data.usageCount ?? 0,
     isActive: data.isActive !== false,
     isPublic: data.isPublic !== false,
@@ -69,7 +74,9 @@ function serializeCoupon(doc) {
 function buildCouponPayload(input, {businessId, createdBy, allowPartial = false} = {}) {
   const title = input.title !== undefined ? normalizeString(input.title, {max: 160}) : null;
   const code = input.code !== undefined ? normalizeString(input.code, {max: 60}) : null;
-  const type = input.type !== undefined ? normalizeString(input.type, {max: 40}) : null;
+  const type = input.type !== undefined || input.discountType !== undefined
+    ? normalizeString(input.type ?? input.discountType, {max: 40})
+    : null;
 
   if (!allowPartial) {
     if (!title) throw createError(400, 'missing-field', 'title is required', {field: 'title'});
@@ -81,7 +88,9 @@ function buildCouponPayload(input, {businessId, createdBy, allowPartial = false}
     throw createError(400, 'invalid-coupon-type', 'Only fixed and percentage coupons are supported', {type});
   }
 
-  const value = input.value !== undefined ? normalizeNumber(input.value, {min: 0}) : undefined;
+  const value = input.value !== undefined || input.discountValue !== undefined
+    ? normalizeNumber(input.value ?? input.discountValue, {min: 0})
+    : undefined;
   if (!allowPartial && value === undefined) {
     throw createError(400, 'missing-field', 'value is required', {field: 'value'});
   }
@@ -101,13 +110,30 @@ function buildCouponPayload(input, {businessId, createdBy, allowPartial = false}
     description: input.description !== undefined ? normalizeString(input.description, {max: 3000, allowEmpty: true}) || '' : undefined,
     code: code ? code.toUpperCase() : undefined,
     type,
+    discountType: type,
     value,
-    minimumSpend: input.minimumSpend !== undefined ? normalizeNumber(input.minimumSpend, {min: 0}) : undefined,
+    discountValue: value,
+    minimumSpend: input.minimumSpend !== undefined || input.minSpend !== undefined
+      ? normalizeNumber(input.minimumSpend ?? input.minSpend, {min: 0})
+      : undefined,
+    minSpend: input.minimumSpend !== undefined || input.minSpend !== undefined
+      ? normalizeNumber(input.minimumSpend ?? input.minSpend, {min: 0})
+      : undefined,
     minimumBookingRequirement: input.minimumBookingRequirement !== undefined ? normalizeNumber(input.minimumBookingRequirement, {min: 1, integer: true}) : undefined,
     validFrom: input.validFrom !== undefined ? requireString(input.validFrom, 'validFrom') : undefined,
     validUntil: input.validUntil !== undefined ? requireString(input.validUntil, 'validUntil') : undefined,
-    totalRedemptionLimit: input.totalRedemptionLimit !== undefined ? normalizeNumber(input.totalRedemptionLimit, {min: 1, integer: true}) : undefined,
-    perUserRedemptionLimit: input.perUserRedemptionLimit !== undefined ? normalizeNumber(input.perUserRedemptionLimit, {min: 1, integer: true}) : undefined,
+    totalRedemptionLimit: input.totalRedemptionLimit !== undefined || input.maxRedemptions !== undefined
+      ? normalizeNumber(input.totalRedemptionLimit ?? input.maxRedemptions, {min: 1, integer: true})
+      : undefined,
+    maxRedemptions: input.totalRedemptionLimit !== undefined || input.maxRedemptions !== undefined
+      ? normalizeNumber(input.totalRedemptionLimit ?? input.maxRedemptions, {min: 1, integer: true})
+      : undefined,
+    perUserRedemptionLimit: input.perUserRedemptionLimit !== undefined || input.maxRedemptionsPerUser !== undefined
+      ? normalizeNumber(input.perUserRedemptionLimit ?? input.maxRedemptionsPerUser, {min: 1, integer: true})
+      : undefined,
+    maxRedemptionsPerUser: input.perUserRedemptionLimit !== undefined || input.maxRedemptionsPerUser !== undefined
+      ? normalizeNumber(input.perUserRedemptionLimit ?? input.maxRedemptionsPerUser, {min: 1, integer: true})
+      : undefined,
     usageCount: input.usageCount !== undefined ? normalizeNumber(input.usageCount, {min: 0, integer: true}) : undefined,
     isActive: input.isActive !== undefined ? normalizeBoolean(input.isActive, true) : undefined,
     isPublic: input.isPublic !== undefined ? normalizeBoolean(input.isPublic, true) : undefined,

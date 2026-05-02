@@ -5,12 +5,12 @@ import 'package:intl/intl.dart';
 import 'package:expandly/l10n/app_localizations.dart';
 import 'package:expandly/services/coupon_service.dart';
 import 'package:expandly/services/backend_api_service.dart';
+import 'package:expandly/services/availability_service.dart';
 import 'package:expandly/services/business_service_catalog_service.dart';
 import 'package:expandly/services/service_request_service.dart';
 import 'package:expandly/services/auth_service.dart';
 import 'package:expandly/services/user_service.dart';
 import 'package:expandly/components/custom_date_picker.dart';
-import 'package:expandly/components/custom_time_picker.dart';
 import 'package:expandly/components/custom_ui.dart';
 
 import '../../../constants.dart';
@@ -42,6 +42,8 @@ class _BookingScreenState extends State<BookingScreen> {
   int _partySize = 2;
   List<BusinessServiceCatalogModel> _services = [];
   BusinessServiceCatalogModel? _selectedService;
+  List<AvailableBookingSlotModel> _availableSlots = [];
+  AvailableBookingSlotModel? _selectedSlot;
   List<CouponModel> _availableCoupons = [];
   BookingQuoteModel? _pricingQuote;
   CouponModel? _validatedCoupon;
@@ -49,6 +51,7 @@ class _BookingScreenState extends State<BookingScreen> {
   String? _quoteError;
   String? _couponError;
   bool _isLoadingServices = false;
+  bool _isLoadingSlots = false;
   bool _isLoadingQuote = false;
   bool _isSubmitting = false;
 
@@ -93,8 +96,10 @@ class _BookingScreenState extends State<BookingScreen> {
       setState(() {
         _services = services;
         _selectedService = selected.id.isEmpty ? null : selected;
+        _selectedDate ??= DateTime.now();
         _isLoadingServices = false;
       });
+      await _loadAvailableSlots();
       await _loadAvailableCoupons();
       await _refreshQuote();
     } catch (error) {
@@ -103,6 +108,42 @@ class _BookingScreenState extends State<BookingScreen> {
         _isLoadingServices = false;
         _servicesError = 'Unable to load bookable services right now.';
       });
+    }
+  }
+
+  Future<void> _loadAvailableSlots() async {
+    final service = _selectedService;
+    final date = _selectedDate;
+    if (service == null || date == null) {
+      setState(() {
+        _availableSlots = [];
+        _selectedSlot = null;
+        _selectedTime = null;
+      });
+      return;
+    }
+
+    setState(() {
+      _isLoadingSlots = true;
+      _availableSlots = [];
+      _selectedSlot = null;
+      _selectedTime = null;
+    });
+    try {
+      final slots = await AvailabilityService.getAvailableBookingSlots(
+        businessId: widget.businessId,
+        serviceId: service.id,
+        date: date,
+      );
+      if (!mounted) return;
+      setState(() {
+        _availableSlots = slots;
+        _isLoadingSlots = false;
+      });
+    } catch (error) {
+      if (!mounted) return;
+      setState(() => _isLoadingSlots = false);
+      AppToast.show(context, message: 'Unable to load available times.');
     }
   }
 
@@ -278,7 +319,7 @@ class _BookingScreenState extends State<BookingScreen> {
 
       // Format date and time
       final dateStr = DateFormat('yyyy-MM-dd').format(_selectedDate!);
-      final timeStr =
+      final timeStr = _selectedSlot?.bookingTime ??
           '${_selectedTime!.hour.toString().padLeft(2, '0')}:${_selectedTime!.minute.toString().padLeft(2, '0')}';
 
       // Get user info for contact
@@ -444,9 +485,12 @@ class _BookingScreenState extends State<BookingScreen> {
                       onTap: () async {
                         setState(() {
                           _selectedService = service;
+                          _selectedSlot = null;
+                          _selectedTime = null;
                           _validatedCoupon = null;
                           _couponError = null;
                         });
+                        await _loadAvailableSlots();
                         await _refreshQuote(
                           couponCode: _couponCodeController.text.trim().isEmpty
                               ? null
@@ -486,6 +530,12 @@ class _BookingScreenState extends State<BookingScreen> {
                                             .bodySmall,
                                       ),
                                     ],
+                                    const SizedBox(height: 6),
+                                    Text(
+                                      '${service.durationMinutes} min · ${service.requiresApproval ? 'approval required' : 'instant confirmation'}',
+                                      style:
+                                          Theme.of(context).textTheme.bodySmall,
+                                    ),
                                   ],
                                 ),
                               ),
@@ -512,15 +562,59 @@ class _BookingScreenState extends State<BookingScreen> {
               value: _selectedDate,
               firstDate: DateTime.now(),
               lastDate: DateTime.now().add(const Duration(days: 365)),
-              onChanged: (value) => setState(() => _selectedDate = value),
+              onChanged: (value) async {
+                setState(() => _selectedDate = value);
+                await _loadAvailableSlots();
+              },
             ),
             const SizedBox(height: defaultPadding * 1.5),
 
-            CustomTimePicker(
-              label: l10n.selectTime,
-              value: _selectedTime,
-              onChanged: (value) => setState(() => _selectedTime = value),
+            Text(
+              l10n.selectTime,
+              style: Theme.of(context).textTheme.titleSmall,
             ),
+            const SizedBox(height: defaultPadding / 2),
+            _isLoadingSlots
+                ? const AppCard(
+                    child: Padding(
+                      padding: EdgeInsets.all(defaultPadding),
+                      child: Center(child: AppSpinner()),
+                    ),
+                  )
+                : _availableSlots.isEmpty
+                    ? AppCard(
+                        child: Padding(
+                          padding: const EdgeInsets.all(defaultPadding),
+                          child: Text(
+                            selectedService == null
+                                ? 'Choose a service to see available slots.'
+                                : 'No available slots for this date.',
+                            style: Theme.of(context).textTheme.bodyMedium,
+                          ),
+                        ),
+                      )
+                    : Wrap(
+                        spacing: 8,
+                        runSpacing: 8,
+                        children: _availableSlots.map((slot) {
+                          final selected =
+                              _selectedSlot?.bookingTime == slot.bookingTime;
+                          return ChoiceChip(
+                            label: Text(slot.bookingTime),
+                            selected: selected,
+                            onSelected: (_) {
+                              final pieces = slot.bookingTime.split(':');
+                              setState(() {
+                                _selectedSlot = slot;
+                                _selectedTime = TimeOfDay(
+                                  hour: int.parse(pieces.first),
+                                  minute: int.parse(pieces.last),
+                                );
+                              });
+                            },
+                          );
+                        }).toList(),
+                      ),
             const SizedBox(height: defaultPadding * 1.5),
 
             Text(

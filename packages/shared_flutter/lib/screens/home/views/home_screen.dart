@@ -1,4 +1,3 @@
-import 'package:flutter/foundation.dart';
 import 'package:flutter/widgets.dart';
 import 'package:expandly/app/product_context.dart';
 import 'package:expandly/components/custom_ui.dart';
@@ -34,6 +33,7 @@ class _HomeScreenState extends State<HomeScreen> {
   List<ServiceRequestModel> _businessRequests = [];
   List<CouponModel> _businessCoupons = [];
   List<BusinessOfferModel> _myOffers = [];
+  List<BusinessModel> _myBusinesses = [];
   List<BusinessModel> _partnershipSuggestions = [];
 
   @override
@@ -73,6 +73,7 @@ class _HomeScreenState extends State<HomeScreen> {
             _businessRequests = results[1] as List<ServiceRequestModel>;
             _businessCoupons = results[2] as List<CouponModel>;
             _myOffers = results[3] as List<BusinessOfferModel>;
+            _myBusinesses = myBusinesses;
             _partnershipSuggestions = partnershipSuggestions;
             _isLoading = false;
           });
@@ -125,6 +126,7 @@ class _HomeScreenState extends State<HomeScreen> {
         businessRequests: _businessRequests,
         businessCoupons: _businessCoupons,
         myOffers: _myOffers,
+        hasBusinesses: _myBusinesses.isNotEmpty,
         partnershipSuggestions: _partnershipSuggestions,
         onRefresh: _loadAllData,
       );

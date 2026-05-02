@@ -168,8 +168,9 @@ class B2BOfferService {
           if (validUntil != null)
             'Valid until: ${validUntil.toIso8601String()}',
         ].join('\n\n'),
-        'crossPromoEnabled':
-            offerType == 'partnership' || offerType == 'collaboration',
+        'crossPromoEnabled': offerType == 'partner' ||
+            offerType == 'partnership' ||
+            offerType == 'collaboration',
       },
     );
 
@@ -248,6 +249,18 @@ class B2BOfferService {
       '/business/connections/$offerId/respond',
       body: {
         'status': 'rejected',
+        if (responseMessage != null && responseMessage.isNotEmpty)
+          'notes': responseMessage,
+      },
+    );
+    return true;
+  }
+
+  static Future<bool> block(String offerId, {String? responseMessage}) async {
+    await BackendApiService.postBusiness(
+      '/business/connections/$offerId/respond',
+      body: {
+        'status': 'blocked',
         if (responseMessage != null && responseMessage.isNotEmpty)
           'notes': responseMessage,
       },

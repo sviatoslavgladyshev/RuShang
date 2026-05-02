@@ -63,7 +63,7 @@ class _SearchScreenState extends State<SearchScreen> {
           });
         }
       } catch (e) {
-        print('Error searching: $e');
+        debugPrint('Error searching: $e');
         if (mounted) {
           setState(() {
             _isSearching = false;
@@ -82,7 +82,12 @@ class _SearchScreenState extends State<SearchScreen> {
       ),
       useSafeArea: true,
       body: Padding(
-        padding: const EdgeInsets.all(defaultPadding),
+        padding: const EdgeInsets.fromLTRB(
+          defaultPadding,
+          defaultPadding / 2,
+          defaultPadding,
+          defaultPadding,
+        ),
         child: Column(
           children: [
             SearchForm(

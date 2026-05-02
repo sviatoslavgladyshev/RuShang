@@ -12,6 +12,11 @@ analyzer:
   # linting to each real package/app under apps/ and packages/.
   exclude:
     - lib/**
+    # Local override used by the Flutter apps for iOS native assets. This is a
+    # vendored copy of dart-lang/native's package with upstream tests/tools and
+    # monorepo-only path dependencies, so root analysis must not analyze it as
+    # Expandly app source.
+    - packages/objective_c/**
     - "**/.dart_tool/**"
     - "**/build/**"
     - "**/ios/**"

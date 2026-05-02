@@ -83,10 +83,16 @@ class _EntryPointState extends State<EntryPoint> {
     });
   }
 
-  Future<void> _fetchInitialUnreadCount(String userId, String field, String unreadField) async {
+  Future<void> _fetchInitialUnreadCount(
+    String userId,
+    String field,
+    String unreadField,
+  ) async {
     try {
       final isBusiness = AccountTypeManager.isBusiness();
-      final count = await ChatService.getUnreadCount(type: isBusiness ? 'business' : 'user');
+      final count = await ChatService.getUnreadCount(
+        type: isBusiness ? 'business' : 'user',
+      );
       int totalUnread = count;
 
       if (totalUnread == 0) {
@@ -105,13 +111,16 @@ class _EntryPointState extends State<EntryPoint> {
 
   int _getSampleChatsUnreadCount(bool isBusiness) {
     final sampleChats = [
-      {'unreadByBusiness': isBusiness ? 2 : 0, 'unreadByUser': isBusiness ? 0 : 1},
+      {
+        'unreadByBusiness': isBusiness ? 2 : 0,
+        'unreadByUser': isBusiness ? 0 : 1,
+      },
       {'unreadByBusiness': 0, 'unreadByUser': 0},
       {'unreadByBusiness': isBusiness ? 1 : 0, 'unreadByUser': 0},
       {'unreadByBusiness': 0, 'unreadByUser': 0},
       {'unreadByBusiness': 0, 'unreadByUser': 0},
     ];
-    
+
     final unreadField = isBusiness ? 'unreadByBusiness' : 'unreadByUser';
     int total = 0;
     for (var chat in sampleChats) {
@@ -132,17 +141,17 @@ class _EntryPointState extends State<EntryPoint> {
     _authStateSubscription = Stream.periodic(const Duration(seconds: 5))
         .asyncMap((_) => AuthService.isLoggedIn())
         .listen((loggedIn) async {
-      if (!mounted) return;
-      if (!loggedIn) {
-        print('⚠️ User authentication state changed - not logged in');
-        await _handleUserDeleted();
-      } else {
-        final userId = await AuthService.currentUserId();
-        if (userId != null) {
-          await _verifyUserExists(userId);
-        }
-      }
-    });
+          if (!mounted) return;
+          if (!loggedIn) {
+            print('⚠️ User authentication state changed - not logged in');
+            await _handleUserDeleted();
+          } else {
+            final userId = await AuthService.currentUserId();
+            if (userId != null) {
+              await _verifyUserExists(userId);
+            }
+          }
+        });
   }
 
   Future<void> _verifyUserExists(String userId) async {
@@ -165,12 +174,19 @@ class _EntryPointState extends State<EntryPoint> {
 
     final isBusiness = AccountTypeManager.isBusiness();
     _unreadMessagesSubscription = Stream.periodic(const Duration(seconds: 5))
-        .asyncMap((_) => ChatService.getUnreadCount(type: isBusiness ? 'business' : 'user'))
-        .listen((totalUnread) {
-      if (mounted) setState(() => _unreadMessagesCount = totalUnread);
-    }, onError: (error) {
-      print('❌ Error in unread messages listener: $error');
-    });
+        .asyncMap(
+          (_) => ChatService.getUnreadCount(
+            type: isBusiness ? 'business' : 'user',
+          ),
+        )
+        .listen(
+          (totalUnread) {
+            if (mounted) setState(() => _unreadMessagesCount = totalUnread);
+          },
+          onError: (error) {
+            print('❌ Error in unread messages listener: $error');
+          },
+        );
   }
 
   Future<void> _handleUserDeleted() async {
@@ -256,7 +272,9 @@ class _EntryPointState extends State<EntryPoint> {
     } catch (e) {
       print('Error loading account type: $e');
       final userId = await AuthService.currentUserId();
-      if (userId == null || e.toString().contains('permission-denied') || e.toString().contains('not-found')) {
+      if (userId == null ||
+          e.toString().contains('permission-denied') ||
+          e.toString().contains('not-found')) {
         AccountTypeManager.setAccountType(null);
         if (mounted) {
           Navigator.pushNamedAndRemoveUntil(
@@ -343,7 +361,9 @@ class _EntryPointState extends State<EntryPoint> {
     final l10n = AppLocalizations.of(context)!;
     final isBusiness = AccountTypeManager.isBusiness();
     final isDark = Theme.of(context).brightness == Brightness.dark;
-    final Color inactiveIconColor = isDark ? Colors.grey.shade400 : Colors.grey.shade600;
+    final Color inactiveIconColor = isDark
+        ? Colors.grey.shade400
+        : Colors.grey.shade600;
 
     SvgPicture svgIcon(String src, {Color? color}) {
       return SvgPicture.asset(
@@ -359,12 +379,22 @@ class _EntryPointState extends State<EntryPoint> {
     final headerOpacity = (_scrollOffset / 100).clamp(0.0, 0.9);
     final backgroundColor = Theme.of(context).scaffoldBackgroundColor;
     final isBusinessHome = isBusiness && _currentIndex == 0;
-    final isMessagesTab = (isBusiness && _currentIndex == 1) || (!isBusiness && _currentIndex == 2);
+    final isMessagesTab =
+        (isBusiness && _currentIndex == 1) ||
+        (!isBusiness && _currentIndex == 2);
     final isOffersTab = isBusiness && _currentIndex == 2;
     final isProfileTab = _currentIndex == 4;
-    final appBarBackgroundColor = (isBusinessHome || isMessagesTab || isOffersTab || isProfileTab)
+    final appBarBackgroundColor =
+        (isBusinessHome || isMessagesTab || isOffersTab || isProfileTab)
         ? (isDark ? backgroundDarkColor : whiteColor)
         : backgroundColor.withOpacity(1.0 - headerOpacity);
+    final screenWidth = MediaQuery.of(context).size.width;
+    final topBarHeight = (screenWidth * 0.13).clamp(46.0, 56.0);
+    final locationIconSize = (screenWidth * 0.055).clamp(18.0, 22.0);
+    final addIconSize = (screenWidth * 0.072).clamp(24.0, 30.0);
+    final locationTextSize = (screenWidth * 0.032).clamp(11.0, 13.0);
+    final dropdownIconSize = (screenWidth * 0.042).clamp(14.0, 18.0);
+    final actionVerticalPadding = (screenWidth * 0.01).clamp(3.0, 6.0);
 
     return AnnotatedRegion<SystemUiOverlayStyle>(
       value: SystemUiOverlayStyle(
@@ -372,118 +402,123 @@ class _EntryPointState extends State<EntryPoint> {
         statusBarIconBrightness: isDark ? Brightness.dark : Brightness.light,
         statusBarBrightness: isDark ? Brightness.dark : Brightness.light,
         systemNavigationBarColor: isDark ? backgroundDarkColor : Colors.white,
-        systemNavigationBarIconBrightness: isDark ? Brightness.light : Brightness.dark,
+        systemNavigationBarIconBrightness: isDark
+            ? Brightness.light
+            : Brightness.dark,
       ),
       child: AppScaffold(
-      appBar: AppTopBar(
-        height: 48,
-        backgroundColor: appBarBackgroundColor,
-        title: Row(
+        appBar: AppTopBar(
+          height: topBarHeight,
+          backgroundColor: appBarBackgroundColor,
+          title: Row(children: [Expanded(child: Logo())]),
+          actions: [
+            if (isOffersTab)
+              GestureDetector(
+                onTap: () =>
+                    Navigator.pushNamed(context, createOfferScreenRoute).then((
+                      _,
+                    ) {
+                      final offerState = context
+                          .findAncestorStateOfType<_EntryPointState>();
+                    }),
+                child: Padding(
+                  padding: EdgeInsets.symmetric(
+                    horizontal: defaultPadding / 2,
+                    vertical: actionVerticalPadding,
+                  ),
+                  child: Icon(
+                    Icons.add_circle,
+                    size: addIconSize,
+                    color: Colors.black,
+                  ),
+                ),
+              )
+            else
+              GestureDetector(
+                onTap: _openLocationPicker,
+                child: Padding(
+                  padding: EdgeInsets.symmetric(
+                    horizontal: defaultPadding / 2,
+                    vertical: actionVerticalPadding,
+                  ),
+                  child: Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Icon(
+                        Icons.location_on,
+                        size: locationIconSize,
+                        color: Colors.black,
+                      ),
+                      const SizedBox(width: defaultPadding / 4),
+                      if (_isLoadingLocation)
+                        const AppSpinner(size: 5)
+                      else
+                        Text(
+                          _translatedCity != null && _translatedCountry != null
+                              ? '$_translatedCity, $_translatedCountry'
+                              : _currentLocation?.displayName ?? 'Select',
+                          style: Theme.of(context).textTheme.bodySmall
+                              ?.copyWith(
+                                fontSize: locationTextSize,
+                                fontWeight: FontWeight.w500,
+                              ),
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                        ),
+                      const SizedBox(width: defaultPadding / 8),
+                      Icon(
+                        Icons.arrow_drop_down,
+                        size: dropdownIconSize,
+                        color: Theme.of(context).textTheme.bodyLarge?.color,
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+          ],
+        ),
+        body: IndexedStack(index: _currentIndex, children: _pages),
+        bottomNavigationBar: Stack(
+          clipBehavior: Clip.none,
           children: [
-            Expanded(
-            child: Logo(),
+            Container(
+              padding: const EdgeInsets.only(top: defaultPadding / 2),
+              decoration: BoxDecoration(
+                color: Theme.of(context).brightness == Brightness.light
+                    ? whiteColor
+                    : backgroundDarkColor,
+                border: Border(
+                  top: BorderSide(
+                    color: isDark ? Colors.grey[800]! : Colors.grey[300]!,
+                    width: 1.0,
+                  ),
+                ),
+                boxShadow: [
+                  BoxShadow(
+                    color: Colors.black.withOpacity(isDark ? 0.3 : 0.05),
+                    blurRadius: 4,
+                    offset: const Offset(0, -2),
+                  ),
+                ],
+              ),
+              child: SafeArea(
+                top: false,
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(
+                    vertical: 2.0,
+                    horizontal: 8.0,
+                  ),
+                  child: Row(
+                    crossAxisAlignment: CrossAxisAlignment.center,
+                    children: isBusiness
+                        ? _buildBusinessShadcnItems(l10n, svgIcon)
+                        : _buildIndividualShadcnItems(l10n, svgIcon),
+                  ),
+                ),
+              ),
             ),
           ],
         ),
-        actions: [
-          if (isOffersTab)
-            GestureDetector(
-              onTap: () => Navigator.pushNamed(context, createOfferScreenRoute).then((_) {
-                final offerState = context.findAncestorStateOfType<_EntryPointState>();
-              }),
-              child: Padding(
-                padding: const EdgeInsets.symmetric(
-                  horizontal: defaultPadding / 2,
-                  vertical: defaultPadding / 4,
-                ),
-                child: Icon(
-                  Icons.add_circle,
-                  size: 28,
-                  color: Colors.black,
-                ),
-              ),
-            )
-          else
-            GestureDetector(
-              onTap: _openLocationPicker,
-              child: Padding(
-                padding: const EdgeInsets.symmetric(
-                  horizontal: defaultPadding / 2,
-                  vertical: defaultPadding / 4,
-                ),
-                child: Row(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    Icon(Icons.location_on, size: 20, color: Colors.black),
-                    const SizedBox(width: defaultPadding / 4),
-                    if (_isLoadingLocation)
-                      const AppSpinner(size: 5)
-                    else
-                      Text(
-                        _translatedCity != null && _translatedCountry != null
-                            ? '$_translatedCity, $_translatedCountry'
-                            : _currentLocation?.displayName ?? 'Select',
-                        style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                              fontSize: 12,
-                              fontWeight: FontWeight.w500,
-                            ),
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                      ),
-                    const SizedBox(width: defaultPadding / 8),
-                    Icon(
-                      Icons.arrow_drop_down,
-                      size: 16,
-                      color: Theme.of(context).textTheme.bodyLarge?.color,
-                    ),
-                  ],
-                ),
-              ),
-            ),
-        ],
-      ),
-      body: IndexedStack(
-        index: _currentIndex,
-        children: _pages,
-      ),
-      bottomNavigationBar: Stack(
-        clipBehavior: Clip.none,
-        children: [
-          Container(
-            padding: const EdgeInsets.only(top: defaultPadding / 2),
-            decoration: BoxDecoration(
-              color: Theme.of(context).brightness == Brightness.light
-                  ? whiteColor
-                  : backgroundDarkColor,
-              border: Border(
-                top: BorderSide(
-                  color: isDark ? Colors.grey[800]! : Colors.grey[300]!,
-                  width: 1.0,
-                ),
-              ),
-              boxShadow: [
-                BoxShadow(
-                  color: Colors.black.withOpacity(isDark ? 0.3 : 0.05),
-                  blurRadius: 4,
-                  offset: const Offset(0, -2),
-                ),
-              ],
-            ),
-                child: SafeArea(
-              top: false,
-              child: Padding(
-                padding: const EdgeInsets.symmetric(vertical: 2.0, horizontal: 8.0),
-                child: Row(
-                  crossAxisAlignment: CrossAxisAlignment.center,
-                  children: isBusiness
-                      ? _buildBusinessShadcnItems(l10n, svgIcon)
-                      : _buildIndividualShadcnItems(l10n, svgIcon),
-                ),
-              ),
-            ),
-          ),
-        ],
-      ),
       ),
     );
   }
@@ -493,23 +528,27 @@ class _EntryPointState extends State<EntryPoint> {
     SvgPicture Function(String, {Color? color}) svgIcon,
   ) {
     return [
-          BottomNavigationBarItem(
-            icon: Padding(
-              padding: const EdgeInsets.only(bottom: 4),
-              child: HugeIcon(
-                icon: HugeIcons.strokeRoundedHome04,
-                size: 22,
-                color: Theme.of(context).brightness == Brightness.dark
-                    ? Colors.grey.shade400
-                    : Colors.grey.shade600,
-              ),
-            ),
-            activeIcon: Padding(
-              padding: const EdgeInsets.only(bottom: 4),
-              child: HugeIcon(icon: HugeIcons.strokeRoundedHome04, size: 22, color: Colors.white),
-            ),
-            label: l10n.home,
+      BottomNavigationBarItem(
+        icon: Padding(
+          padding: const EdgeInsets.only(bottom: 4),
+          child: HugeIcon(
+            icon: HugeIcons.strokeRoundedHome04,
+            size: 22,
+            color: Theme.of(context).brightness == Brightness.dark
+                ? Colors.grey.shade400
+                : Colors.grey.shade600,
           ),
+        ),
+        activeIcon: Padding(
+          padding: const EdgeInsets.only(bottom: 4),
+          child: HugeIcon(
+            icon: HugeIcons.strokeRoundedHome04,
+            size: 22,
+            color: Colors.white,
+          ),
+        ),
+        label: l10n.home,
+      ),
       BottomNavigationBarItem(
         icon: Padding(
           padding: const EdgeInsets.only(bottom: 4),
@@ -524,22 +563,42 @@ class _EntryPointState extends State<EntryPoint> {
       BottomNavigationBarItem(
         icon: Padding(
           padding: const EdgeInsets.only(bottom: 4),
-          child: HugeIcon(icon: HugeIcons.strokeRoundedNotebook, size: 20, color: Theme.of(context).brightness == Brightness.dark ? Colors.grey.shade400 : Colors.grey.shade600),
+          child: HugeIcon(
+            icon: HugeIcons.strokeRoundedNotebook,
+            size: 20,
+            color: Theme.of(context).brightness == Brightness.dark
+                ? Colors.grey.shade400
+                : Colors.grey.shade600,
+          ),
         ),
         activeIcon: Padding(
           padding: const EdgeInsets.only(bottom: 4),
-          child: HugeIcon(icon: HugeIcons.strokeRoundedNotebook, size: 20, color: Colors.white),
+          child: HugeIcon(
+            icon: HugeIcons.strokeRoundedNotebook,
+            size: 20,
+            color: Colors.white,
+          ),
         ),
         label: l10n.myBookings,
       ),
       BottomNavigationBarItem(
         icon: Padding(
           padding: const EdgeInsets.only(bottom: 4),
-          child: HugeIcon(icon: HugeIcons.strokeRoundedUserCircle, size: 20, color: Theme.of(context).brightness == Brightness.dark ? Colors.grey.shade400 : Colors.grey.shade600),
+          child: HugeIcon(
+            icon: HugeIcons.strokeRoundedUserCircle,
+            size: 20,
+            color: Theme.of(context).brightness == Brightness.dark
+                ? Colors.grey.shade400
+                : Colors.grey.shade600,
+          ),
         ),
         activeIcon: Padding(
           padding: const EdgeInsets.only(bottom: 4),
-          child: HugeIcon(icon: HugeIcons.strokeRoundedUserCircle, size: 20, color: Colors.white),
+          child: HugeIcon(
+            icon: HugeIcons.strokeRoundedUserCircle,
+            size: 20,
+            color: Colors.white,
+          ),
         ),
         label: l10n.profile,
       ),
@@ -554,44 +613,84 @@ class _EntryPointState extends State<EntryPoint> {
       BottomNavigationBarItem(
         icon: Padding(
           padding: const EdgeInsets.only(bottom: 4),
-          child: HugeIcon(icon: HugeIcons.strokeRoundedHome04, size: 22, color: Theme.of(context).brightness == Brightness.dark ? Colors.grey.shade400.withOpacity(0.3) : Colors.grey.shade600.withOpacity(1)),
+          child: HugeIcon(
+            icon: HugeIcons.strokeRoundedHome04,
+            size: 22,
+            color: Theme.of(context).brightness == Brightness.dark
+                ? Colors.grey.shade400.withOpacity(0.3)
+                : Colors.grey.shade600.withOpacity(1),
+          ),
         ),
         activeIcon: Padding(
           padding: const EdgeInsets.only(bottom: 4),
-          child: HugeIcon(icon: HugeIcons.strokeRoundedHome04, size: 22, color: Colors.white),
+          child: HugeIcon(
+            icon: HugeIcons.strokeRoundedHome04,
+            size: 22,
+            color: Colors.white,
+          ),
         ),
         label: l10n.home,
       ),
       BottomNavigationBarItem(
         icon: Padding(
           padding: const EdgeInsets.only(bottom: 4),
-          child: HugeIcon(icon: HugeIcons.strokeRoundedNotebook, size: 22, color: Theme.of(context).brightness == Brightness.dark ? Colors.grey.shade400.withOpacity(0.3) : Colors.grey.shade600.withOpacity(1)),
+          child: HugeIcon(
+            icon: HugeIcons.strokeRoundedNotebook,
+            size: 22,
+            color: Theme.of(context).brightness == Brightness.dark
+                ? Colors.grey.shade400.withOpacity(0.3)
+                : Colors.grey.shade600.withOpacity(1),
+          ),
         ),
         activeIcon: Padding(
           padding: const EdgeInsets.only(bottom: 4),
-          child: HugeIcon(icon: HugeIcons.strokeRoundedNotebook, size: 22, color: Colors.white),
+          child: HugeIcon(
+            icon: HugeIcons.strokeRoundedNotebook,
+            size: 22,
+            color: Colors.white,
+          ),
         ),
         label: l10n.myBookings,
       ),
       BottomNavigationBarItem(
         icon: Padding(
           padding: const EdgeInsets.only(bottom: 4),
-          child: HugeIcon(icon: HugeIcons.strokeRoundedBriefcase01, size: 22, color: Theme.of(context).brightness == Brightness.dark ? Colors.grey.shade400 : Colors.grey.shade600),
+          child: HugeIcon(
+            icon: HugeIcons.strokeRoundedBriefcase01,
+            size: 22,
+            color: Theme.of(context).brightness == Brightness.dark
+                ? Colors.grey.shade400
+                : Colors.grey.shade600,
+          ),
         ),
         activeIcon: Padding(
           padding: const EdgeInsets.only(bottom: 4),
-          child: HugeIcon(icon: HugeIcons.strokeRoundedBriefcase01, size: 22, color: Colors.white),
+          child: HugeIcon(
+            icon: HugeIcons.strokeRoundedBriefcase01,
+            size: 22,
+            color: Colors.white,
+          ),
         ),
         label: l10n.business,
       ),
       BottomNavigationBarItem(
         icon: Padding(
           padding: const EdgeInsets.only(bottom: 4),
-          child: HugeIcon(icon: HugeIcons.strokeRoundedUserCircle, size: 22, color: Theme.of(context).brightness == Brightness.dark ? Colors.grey.shade400.withOpacity(0.3) : Colors.grey.shade600.withOpacity(1)),
+          child: HugeIcon(
+            icon: HugeIcons.strokeRoundedUserCircle,
+            size: 22,
+            color: Theme.of(context).brightness == Brightness.dark
+                ? Colors.grey.shade400.withOpacity(0.3)
+                : Colors.grey.shade600.withOpacity(1),
+          ),
         ),
         activeIcon: Padding(
           padding: const EdgeInsets.only(bottom: 4),
-          child: HugeIcon(icon: HugeIcons.strokeRoundedUserCircle, size: 22, color: Colors.white),
+          child: HugeIcon(
+            icon: HugeIcons.strokeRoundedUserCircle,
+            size: 22,
+            color: Colors.white,
+          ),
         ),
         label: l10n.profile,
       ),
@@ -617,7 +716,11 @@ class _EntryPointState extends State<EntryPoint> {
         ),
         activeIcon: Padding(
           padding: const EdgeInsets.only(bottom: 2),
-          child: HugeIcon(icon: HugeIcons.strokeRoundedHome04, size: 22, color: Colors.white),
+          child: HugeIcon(
+            icon: HugeIcons.strokeRoundedHome04,
+            size: 22,
+            color: Colors.white,
+          ),
         ),
         label: l10n.home,
       ),
@@ -637,11 +740,21 @@ class _EntryPointState extends State<EntryPoint> {
         index: 2,
         icon: Padding(
           padding: const EdgeInsets.only(bottom: 2),
-          child: HugeIcon(icon: HugeIcons.strokeRoundedNotebook, size: 20, color: Theme.of(context).brightness == Brightness.dark ? Colors.grey.shade400 : Colors.grey.shade600),
+          child: HugeIcon(
+            icon: HugeIcons.strokeRoundedNotebook,
+            size: 20,
+            color: Theme.of(context).brightness == Brightness.dark
+                ? Colors.grey.shade400
+                : Colors.grey.shade600,
+          ),
         ),
         activeIcon: Padding(
           padding: const EdgeInsets.only(bottom: 2),
-          child: HugeIcon(icon: HugeIcons.strokeRoundedNotebook, size: 20, color: Colors.white),
+          child: HugeIcon(
+            icon: HugeIcons.strokeRoundedNotebook,
+            size: 20,
+            color: Colors.white,
+          ),
         ),
         label: l10n.myBookings,
       ),
@@ -649,11 +762,21 @@ class _EntryPointState extends State<EntryPoint> {
         index: 3,
         icon: Padding(
           padding: const EdgeInsets.only(bottom: 2),
-          child: HugeIcon(icon: HugeIcons.strokeRoundedUserCircle, size: 20, color: Theme.of(context).brightness == Brightness.dark ? Colors.grey.shade400 : Colors.grey.shade600),
+          child: HugeIcon(
+            icon: HugeIcons.strokeRoundedUserCircle,
+            size: 20,
+            color: Theme.of(context).brightness == Brightness.dark
+                ? Colors.grey.shade400
+                : Colors.grey.shade600,
+          ),
         ),
         activeIcon: Padding(
           padding: const EdgeInsets.only(bottom: 2),
-          child: HugeIcon(icon: HugeIcons.strokeRoundedUserCircle, size: 20, color: Colors.white),
+          child: HugeIcon(
+            icon: HugeIcons.strokeRoundedUserCircle,
+            size: 20,
+            color: Colors.white,
+          ),
         ),
         label: l10n.profile,
       ),
@@ -669,11 +792,21 @@ class _EntryPointState extends State<EntryPoint> {
         index: 0,
         icon: Padding(
           padding: const EdgeInsets.only(bottom: 2),
-          child: HugeIcon(icon: HugeIcons.strokeRoundedHome04, size: 20, color: Theme.of(context).brightness == Brightness.dark ? Colors.grey.shade400 : Colors.grey.shade600),
+          child: HugeIcon(
+            icon: HugeIcons.strokeRoundedHome04,
+            size: 20,
+            color: Theme.of(context).brightness == Brightness.dark
+                ? Colors.grey.shade400
+                : Colors.grey.shade600,
+          ),
         ),
         activeIcon: Padding(
           padding: const EdgeInsets.only(bottom: 2),
-          child: HugeIcon(icon: HugeIcons.strokeRoundedHome04, size: 20, color: Colors.white),
+          child: HugeIcon(
+            icon: HugeIcons.strokeRoundedHome04,
+            size: 20,
+            color: Colors.white,
+          ),
         ),
         label: l10n.home,
       ),
@@ -681,11 +814,21 @@ class _EntryPointState extends State<EntryPoint> {
         index: 1,
         icon: Padding(
           padding: const EdgeInsets.only(bottom: 2),
-          child: HugeIcon(icon: HugeIcons.strokeRoundedNotebook, size: 20, color: Theme.of(context).brightness == Brightness.dark ? Colors.grey.shade400 : Colors.grey.shade600),
+          child: HugeIcon(
+            icon: HugeIcons.strokeRoundedNotebook,
+            size: 20,
+            color: Theme.of(context).brightness == Brightness.dark
+                ? Colors.grey.shade400
+                : Colors.grey.shade600,
+          ),
         ),
         activeIcon: Padding(
           padding: const EdgeInsets.only(bottom: 2),
-          child: HugeIcon(icon: HugeIcons.strokeRoundedNotebook, size: 20, color: Colors.white),
+          child: HugeIcon(
+            icon: HugeIcons.strokeRoundedNotebook,
+            size: 20,
+            color: Colors.white,
+          ),
         ),
         label: l10n.myBookings,
       ),
@@ -693,11 +836,21 @@ class _EntryPointState extends State<EntryPoint> {
         index: 2,
         icon: Padding(
           padding: const EdgeInsets.only(bottom: 2),
-          child: HugeIcon(icon: HugeIcons.strokeRoundedBriefcase01, size: 20, color: Theme.of(context).brightness == Brightness.dark ? Colors.grey.shade400 : Colors.grey.shade600),
+          child: HugeIcon(
+            icon: HugeIcons.strokeRoundedBriefcase01,
+            size: 20,
+            color: Theme.of(context).brightness == Brightness.dark
+                ? Colors.grey.shade400
+                : Colors.grey.shade600,
+          ),
         ),
         activeIcon: Padding(
           padding: const EdgeInsets.only(bottom: 2),
-          child: HugeIcon(icon: HugeIcons.strokeRoundedBriefcase01, size: 20, color: Colors.white),
+          child: HugeIcon(
+            icon: HugeIcons.strokeRoundedBriefcase01,
+            size: 20,
+            color: Colors.white,
+          ),
         ),
         label: l10n.business,
       ),
@@ -705,11 +858,21 @@ class _EntryPointState extends State<EntryPoint> {
         index: 3,
         icon: Padding(
           padding: const EdgeInsets.only(bottom: 2),
-          child: HugeIcon(icon: HugeIcons.strokeRoundedUserCircle, size: 20, color: Theme.of(context).brightness == Brightness.dark ? Colors.grey.shade400 : Colors.grey.shade600),
+          child: HugeIcon(
+            icon: HugeIcons.strokeRoundedUserCircle,
+            size: 20,
+            color: Theme.of(context).brightness == Brightness.dark
+                ? Colors.grey.shade400
+                : Colors.grey.shade600,
+          ),
         ),
         activeIcon: Padding(
           padding: const EdgeInsets.only(bottom: 2),
-          child: HugeIcon(icon: HugeIcons.strokeRoundedUserCircle, size: 20, color: Colors.white),
+          child: HugeIcon(
+            icon: HugeIcons.strokeRoundedUserCircle,
+            size: 20,
+            color: Colors.white,
+          ),
         ),
         label: l10n.profile,
       ),
@@ -724,7 +887,9 @@ class _EntryPointState extends State<EntryPoint> {
   }) {
     final bool active = _currentIndex == index;
     final isDarkLocal = Theme.of(context).brightness == Brightness.dark;
-    final grayInactive = isDarkLocal ? Colors.grey.shade400 : Colors.grey.shade600;
+    final grayInactive = isDarkLocal
+        ? Colors.grey.shade400
+        : Colors.grey.shade600;
     final textColor = active ? Colors.black : grayInactive;
 
     return Expanded(

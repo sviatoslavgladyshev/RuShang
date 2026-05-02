@@ -123,6 +123,9 @@ function buildServiceSnapshot(service) {
     price: roundCurrency(service.price || 0),
     currency: service.currency || DEFAULT_BOOKING_CURRENCY,
     pricingModel: service.pricingModel || 'per_booking',
+    durationMinutes: Number(service.durationMinutes || 60),
+    requiresApproval: service.requiresApproval !== false,
+    maxBookingsPerSlot: Number(service.maxBookingsPerSlot || 1),
   };
 }
 
@@ -148,6 +151,7 @@ function serializeBooking(doc) {
   const checkIn = extractCheckIn(data);
   return {
     id: doc.id || data.id,
+    clientId: data.clientId || data.clientUserId,
     clientUserId: data.clientUserId,
     clientName: data.clientName || data.userName || null,
     clientEmail: data.clientEmail || data.userEmail || null,
@@ -159,6 +163,10 @@ function serializeBooking(doc) {
     businessImage: data.businessImage || null,
     bookingDate: data.bookingDate,
     bookingTime: data.bookingTime,
+    startTime: data.startTime || null,
+    endTime: data.endTime || null,
+    timezone: data.timezone || null,
+    durationMinutes: data.durationMinutes ?? serviceSnapshot?.durationMinutes ?? null,
     partySize: data.partySize || 1,
     notes: data.notes || null,
     status: data.status || 'pending',
@@ -192,6 +200,7 @@ function serializeBooking(doc) {
     checkIn,
     pricing,
     originalSubtotal: pricing.originalSubtotal,
+    priceBeforeDiscount: data.priceBeforeDiscount ?? pricing.originalSubtotal,
     discountAmount: pricing.discountAmount,
     finalTotal: pricing.finalTotal,
     estimatedPrice: pricing.originalSubtotal,
@@ -211,6 +220,7 @@ function buildBookingPayload(input, context) {
 
   return pickDefinedEntries({
     clientUserId: context.clientUserId,
+    clientId: context.clientUserId,
     clientName: context.clientName,
     clientEmail: context.clientEmail,
     clientPhone: context.clientPhone,
@@ -221,6 +231,10 @@ function buildBookingPayload(input, context) {
     businessImage: context.businessImage,
     bookingDate,
     bookingTime,
+    startTime: context.startTime,
+    endTime: context.endTime,
+    timezone: context.timezone,
+    durationMinutes: context.durationMinutes,
     partySize,
     notes: normalizeString(input.notes, {max: 2000, allowEmpty: true}) || null,
     status: 'pending',
@@ -235,6 +249,7 @@ function buildBookingPayload(input, context) {
     checkIn,
     pricing,
     originalSubtotal: pricing?.originalSubtotal ?? null,
+    priceBeforeDiscount: pricing?.originalSubtotal ?? null,
     discountAmount: pricing?.discountAmount ?? null,
     finalTotal: pricing?.finalTotal ?? null,
     estimatedPrice: pricing?.originalSubtotal ?? null,

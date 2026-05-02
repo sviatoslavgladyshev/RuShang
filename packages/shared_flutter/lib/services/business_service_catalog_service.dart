@@ -6,11 +6,14 @@ class BusinessServiceCatalogModel {
     required this.businessId,
     required this.name,
     required this.price,
+    this.durationMinutes = 60,
     required this.currency,
     required this.pricingModel,
     this.ownerId,
     this.description,
     this.isActive = true,
+    this.requiresApproval = true,
+    this.maxBookingsPerSlot = 1,
     this.createdAt,
     this.updatedAt,
   });
@@ -20,10 +23,13 @@ class BusinessServiceCatalogModel {
   final String name;
   final String? ownerId;
   final String? description;
+  final int durationMinutes;
   final double price;
   final String currency;
   final String pricingModel;
   final bool isActive;
+  final bool requiresApproval;
+  final int maxBookingsPerSlot;
   final DateTime? createdAt;
   final DateTime? updatedAt;
 
@@ -36,10 +42,13 @@ class BusinessServiceCatalogModel {
       ownerId: map['ownerId'] as String?,
       name: map['name'] as String? ?? '',
       description: map['description'] as String?,
+      durationMinutes: (map['durationMinutes'] as num?)?.toInt() ?? 60,
       price: (map['price'] as num?)?.toDouble() ?? 0,
       currency: map['currency'] as String? ?? 'CNY',
       pricingModel: map['pricingModel'] as String? ?? 'per_booking',
       isActive: map['isActive'] as bool? ?? true,
+      requiresApproval: map['requiresApproval'] as bool? ?? true,
+      maxBookingsPerSlot: (map['maxBookingsPerSlot'] as num?)?.toInt() ?? 1,
       createdAt: DateTime.tryParse(map['createdAt']?.toString() ?? ''),
       updatedAt: DateTime.tryParse(map['updatedAt']?.toString() ?? ''),
     );
@@ -49,10 +58,13 @@ class BusinessServiceCatalogModel {
     return {
       'name': name,
       'description': description,
+      'durationMinutes': durationMinutes,
       'price': price,
       'currency': currency,
       'pricingModel': pricingModel,
       'isActive': isActive,
+      'requiresApproval': requiresApproval,
+      'maxBookingsPerSlot': maxBookingsPerSlot,
     }..removeWhere((key, value) => value == null);
   }
 }
@@ -94,16 +106,22 @@ class BusinessServiceCatalogService {
     String currency = 'CNY',
     String pricingModel = 'per_booking',
     bool isActive = true,
+    int durationMinutes = 60,
+    bool requiresApproval = true,
+    int maxBookingsPerSlot = 1,
   }) async {
     final response = await BackendApiService.postBusiness(
       '/business/businesses/$businessId/services',
       body: {
         'name': name,
         'description': description,
+        'durationMinutes': durationMinutes,
         'price': price,
         'currency': currency,
         'pricingModel': pricingModel,
         'isActive': isActive,
+        'requiresApproval': requiresApproval,
+        'maxBookingsPerSlot': maxBookingsPerSlot,
       }..removeWhere((key, value) => value == null),
     );
     return BusinessServiceCatalogModel.fromMap(

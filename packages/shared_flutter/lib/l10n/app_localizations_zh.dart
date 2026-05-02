@@ -9,7 +9,7 @@ class AppLocalizationsZh extends AppLocalizations {
   AppLocalizationsZh([String locale = 'zh']) : super(locale);
 
   @override
-  String get appTitle => 'Boostly';
+  String get appTitle => 'Expandly';
 
   @override
   String get home => '首页';
@@ -78,7 +78,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get loginDescription => '使用您注册时输入的数据登录。';
 
   @override
-  String get googleAuthDescription => '使用您的 Google 账号继续进入 Boostly。';
+  String get googleAuthDescription => '使用您的 Google 账号继续进入 Expandly。';
 
   @override
   String get chooseAccountTypeDescription => '请选择账户类型，然后使用 Google 继续。';
@@ -1143,7 +1143,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get selectLocation => '选择位置';
 
   @override
-  String get appName => 'Boostly';
+  String get appName => 'Expandly';
 
   @override
   String get myOffers => '我的优惠';

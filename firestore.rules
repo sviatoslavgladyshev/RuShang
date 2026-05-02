@@ -13,7 +13,14 @@ service cloud.firestore {
 
     function isAdmin() {
       return isAuthenticated() &&
-        get(/databases/$(database)/documents/users/$(request.auth.uid)).data.accountType == 'admin';
+        (get(/databases/$(database)/documents/users/$(request.auth.uid)).data.accountType == 'admin' ||
+         get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'admin');
+    }
+
+    function isBusinessAccount() {
+      return isAuthenticated() &&
+        (get(/databases/$(database)/documents/users/$(request.auth.uid)).data.accountType == 'business' ||
+         get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'business');
     }
 
     function isBusinessOwner(businessId) {
@@ -23,7 +30,14 @@ service cloud.firestore {
 
     // ============= USERS =============
     match /users/{userId} {
-      allow read: if true;
+      allow read: if isOwner(userId) ||
+        isBusinessAccount() ||
+        isAdmin() ||
+        (
+          resource.data.isActive != false &&
+          resource.data.isVisible != false &&
+          !(resource.data.status in ['inactive', 'suspended'])
+        );
       allow create: if isOwner(userId);
       allow update: if isOwner(userId) || isAdmin();
       allow delete: if false;
@@ -43,16 +57,42 @@ service cloud.firestore {
 
     // ============= BUSINESSES =============
     match /businesses/{businessId} {
-      allow read: if true;
+      allow read: if resource.data.isActive != false &&
+        resource.data.isVisible != false &&
+        !(resource.data.status in ['inactive', 'suspended']) ||
+        isBusinessOwner(businessId) ||
+        isAdmin();
       allow create: if isAuthenticated() &&
         request.resource.data.ownerId == request.auth.uid;
       allow update: if isBusinessOwner(businessId) || isAdmin();
       allow delete: if isBusinessOwner(businessId) || isAdmin();
 
-      // Business services subcollection
-      match /services/{serviceId} {
-        allow read: if true;
+      // Weekly business hours; mirrored from the backend-managed availabilitySchedules collection.
+      match /businessHours/{dayOfWeek} {
+        allow read: if isBusinessOwner(businessId) ||
+          isAdmin() ||
+          (
+            get(/databases/$(database)/documents/businesses/$(businessId)).data.isActive != false &&
+            get(/databases/$(database)/documents/businesses/$(businessId)).data.isVisible != false &&
+            !(get(/databases/$(database)/documents/businesses/$(businessId)).data.status in ['inactive', 'suspended'])
+          );
         allow write: if isBusinessOwner(businessId) || isAdmin();
+      }
+
+      // Business services subcollection; canonical writes go through backend APIs.
+      match /services/{serviceId} {
+        allow read: if resource.data.isActive != false ||
+          isBusinessOwner(businessId) ||
+          isAdmin();
+        allow write: if false;
+      }
+
+      // Business coupons subcollection; canonical writes go through backend APIs.
+      match /coupons/{couponId} {
+        allow read: if resource.data.isActive != false && resource.data.isPublic != false ||
+          isBusinessOwner(businessId) ||
+          isAdmin();
+        allow write: if false;
       }
 
       // Business's requests subcollection
@@ -127,6 +167,7 @@ service cloud.firestore {
     match /bookings/{bookingId} {
       allow read: if isAuthenticated() &&
         (resource.data.clientUserId == request.auth.uid ||
+         resource.data.clientId == request.auth.uid ||
          resource.data.businessOwnerId == request.auth.uid ||
          isAdmin());
       allow create, update, delete: if false;
@@ -134,9 +175,26 @@ service cloud.firestore {
 
     // ============= COUPONS =============
     match /coupons/{couponId} {
-      allow read: if resource.data.isPublic == true ||
+      allow read: if resource.data.isPublic == true && resource.data.isActive != false ||
         isBusinessOwner(resource.data.businessId) ||
         isAdmin();
+      allow create, update, delete: if false;
+    }
+
+    // ============= BUSINESS SERVICES =============
+    match /businessServices/{serviceId} {
+      allow read: if resource.data.isActive != false ||
+        isBusinessOwner(resource.data.businessId) ||
+        isAdmin();
+      allow create, update, delete: if false;
+    }
+
+    // ============= COUPON REDEMPTIONS =============
+    match /couponRedemptions/{redemptionId} {
+      allow read: if isAuthenticated() &&
+        (resource.data.clientId == request.auth.uid ||
+         isBusinessOwner(resource.data.businessId) ||
+         isAdmin());
       allow create, update, delete: if false;
     }
 

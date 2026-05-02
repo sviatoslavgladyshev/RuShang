@@ -86,7 +86,7 @@ class _MyOffersScreenState extends State<MyOffersScreen> {
       orElse: () => _businesses.first,
     );
     String targetBusinessId = _candidateBusinesses.first.id ?? '';
-    String relationshipType = 'partnership';
+    String relationshipType = 'partner';
     bool isSubmitting = false;
     final titleController = TextEditingController(
         text: 'Partnership request from ${senderBusiness.title}');
@@ -172,15 +172,14 @@ class _MyOffersScreenState extends State<MyOffersScreen> {
                 const SizedBox(height: 6),
                 AppPopupMenu<String>(
                   items: const [
+                    AppPopupMenuItem(value: 'partner', child: Text('Partner')),
                     AppPopupMenuItem(
-                        value: 'partnership', child: Text('Partnership')),
+                        value: 'supplier', child: Text('Supplier')),
+                    AppPopupMenuItem(value: 'venue', child: Text('Venue')),
                     AppPopupMenuItem(
-                        value: 'collaboration', child: Text('Collaboration')),
-                    AppPopupMenuItem(
-                        value: 'referral', child: Text('Referral')),
-                    AppPopupMenuItem(value: 'service', child: Text('Service')),
-                    AppPopupMenuItem(
-                        value: 'wholesale', child: Text('Wholesale')),
+                        value: 'service_provider',
+                        child: Text('Service provider')),
+                    AppPopupMenuItem(value: 'other', child: Text('Other')),
                   ],
                   onSelected: (value) {
                     setModalState(() => relationshipType = value);
@@ -630,7 +629,6 @@ class _MyOffersScreenState extends State<MyOffersScreen> {
                   ),
                   children: [
                     if (isEmbeddedInEntryPoint) ...[
-                      const SizedBox(height: primaryTabHeaderContentGap),
                       SectionTitle(
                         title: l10n.myOffers,
                         padding: EdgeInsets.zero,

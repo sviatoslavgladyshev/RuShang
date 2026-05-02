@@ -9,11 +9,6 @@ class BusinessHomeSkeleton extends StatelessWidget {
   Widget build(BuildContext context) {
     return CustomScrollView(
       slivers: [
-        // Add space between header and stats cards
-        const SliverToBoxAdapter(
-          child: SizedBox(height: primaryTabHeaderContentGap),
-        ),
-
         // Statistics section title
         SliverToBoxAdapter(
           child: _buildSectionTitleSkeleton(context),
