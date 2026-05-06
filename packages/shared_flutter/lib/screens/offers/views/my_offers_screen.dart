@@ -67,7 +67,7 @@ class _MyOffersScreenState extends State<MyOffersScreen> {
     } catch (error) {
       if (!mounted) return;
       setState(() => _isLoading = false);
-      AppToast.show(context, message: error.toString());
+      AppToast.showError(context, error);
     }
   }
 
@@ -261,7 +261,7 @@ class _MyOffersScreenState extends State<MyOffersScreen> {
       await _loadData();
     } catch (error) {
       if (!mounted) return;
-      AppToast.show(context, message: error.toString());
+      AppToast.showError(context, error);
     }
   }
 
@@ -271,7 +271,7 @@ class _MyOffersScreenState extends State<MyOffersScreen> {
       await _loadData();
     } catch (error) {
       if (!mounted) return;
-      AppToast.show(context, message: error.toString());
+      AppToast.showError(context, error);
     }
   }
 
@@ -285,7 +285,7 @@ class _MyOffersScreenState extends State<MyOffersScreen> {
       await _loadData();
     } catch (error) {
       if (!mounted) return;
-      AppToast.show(context, message: error.toString());
+      AppToast.showError(context, error);
     }
   }
 
@@ -295,7 +295,7 @@ class _MyOffersScreenState extends State<MyOffersScreen> {
       await _loadData();
     } catch (error) {
       if (!mounted) return;
-      AppToast.show(context, message: error.toString());
+      AppToast.showError(context, error);
     }
   }
 
@@ -549,7 +549,7 @@ class _MyOffersScreenState extends State<MyOffersScreen> {
                           Navigator.pop(context, true);
                         }
                       } catch (error) {
-                        AppToast.show(context, message: error.toString());
+                        AppToast.showError(context, error);
                       }
                     },
                     child:

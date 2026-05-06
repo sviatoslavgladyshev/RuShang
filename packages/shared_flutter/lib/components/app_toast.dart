@@ -1,12 +1,16 @@
 import 'package:flutter/material.dart';
+import 'package:hugeicons/hugeicons.dart';
 import 'package:expandly/constants.dart';
+import 'package:expandly/services/backend_api_service.dart';
 
 class AppToast {
   static OverlayEntry? _activeEntry;
 
+  /// Show a toast with an optional leading [icon].
   static void show(
     BuildContext context, {
     required String message,
+    List<List<dynamic>>? icon,
     Duration duration = const Duration(seconds: 3),
     Color backgroundColor = blackColor,
     Color textColor = Colors.white,
@@ -25,6 +29,7 @@ class AppToast {
           child: IgnorePointer(
             child: _ToastBody(
               message: message,
+              icon: icon,
               backgroundColor: backgroundColor,
               textColor: textColor,
             ),
@@ -43,6 +48,23 @@ class AppToast {
       }
     });
   }
+
+  /// Convenience method: shows a toast for any error, automatically
+  /// extracting the [BackendApiException.icon] when available.
+  static void showError(
+    BuildContext context,
+    Object error, {
+    Duration duration = const Duration(seconds: 3),
+  }) {
+    final icon =
+        error is BackendApiException ? error.icon : null;
+    show(
+      context,
+      message: error.toString(),
+      icon: icon,
+      duration: duration,
+    );
+  }
 }
 
 class _ToastBody extends StatelessWidget {
@@ -50,11 +72,13 @@ class _ToastBody extends StatelessWidget {
     required this.message,
     required this.backgroundColor,
     required this.textColor,
+    this.icon,
   });
 
   final String message;
   final Color backgroundColor;
   final Color textColor;
+  final List<List<dynamic>>? icon;
 
   @override
   Widget build(BuildContext context) {
@@ -71,15 +95,39 @@ class _ToastBody extends StatelessWidget {
           ),
         ],
       ),
-      child: Text(
-        message,
-        textAlign: TextAlign.center,
-        style: TextStyle(
-          color: textColor,
-          fontSize: 14,
-          fontWeight: FontWeight.w600,
-        ),
-      ),
+      child: icon != null
+          ? Row(
+              mainAxisSize: MainAxisSize.min,
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                HugeIcon(
+                  icon: icon!,
+                  color: textColor,
+                  size: 18,
+                ),
+                const SizedBox(width: 8),
+                Flexible(
+                  child: Text(
+                    message,
+                    textAlign: TextAlign.center,
+                    style: TextStyle(
+                      color: textColor,
+                      fontSize: 14,
+                      fontWeight: FontWeight.w600,
+                    ),
+                  ),
+                ),
+              ],
+            )
+          : Text(
+              message,
+              textAlign: TextAlign.center,
+              style: TextStyle(
+                color: textColor,
+                fontSize: 14,
+                fontWeight: FontWeight.w600,
+              ),
+            ),
     );
   }
 }

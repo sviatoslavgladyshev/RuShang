@@ -74,6 +74,7 @@ const String bookingDetailsScreenRoute = "booking_details";
 const String b2bOffersScreenRoute = "b2b_offers";
 const String createB2BOfferScreenRoute = "create_b2b_offer";
 const String allRecommendationsScreenRoute = "all_recommendations";
+const String allTrendingScreenRoute = "all_trending";
 const String allPartnershipSuggestionsScreenRoute =
     "all_partnership_suggestions";
 const String businessSetupTutorialScreenRoute = "business_setup_tutorial";

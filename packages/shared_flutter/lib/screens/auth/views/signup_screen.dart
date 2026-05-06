@@ -12,6 +12,7 @@ import 'package:expandly/components/custom_country_picker.dart';
 import 'package:expandly/components/custom_ui.dart';
 import 'package:expandly/components/shadcn_widgets.dart';
 import 'package:expandly/constants.dart';
+import 'package:expandly/dev_preview.dart';
 import 'package:expandly/l10n/app_localizations.dart';
 import 'package:expandly/models/category_model.dart';
 import 'package:expandly/route/route_constants.dart';
@@ -65,6 +66,56 @@ class _SignUpScreenState extends State<SignUpScreen> {
   Timer? _addressDebounce;
   int _carouselPage = 0;
 
+  bool _isForcedDevPreviewStep2() {
+    if (!isDevPreviewMode() || !ProductContext.isBusinessApp) {
+      return false;
+    }
+
+    final normalizedName = configuredDevPreviewName
+      .toLowerCase()
+      .replaceAll(RegExp(r'[\s_\-#/().]+'), '');
+    final normalizedRoute = configuredDevPreviewRoute
+      .toLowerCase()
+      .replaceAll(RegExp(r'[\s_\-#/().]+'), '');
+
+    final isStep2Name =
+      normalizedName.contains('signup') &&
+      normalizedName.contains('business') &&
+      normalizedName.contains('step2');
+    final isStep2Route = normalizedRoute.contains('businessstep2') ||
+      normalizedRoute.contains('businesssignupstep2');
+    if (isStep2Name || isStep2Route) return true;
+
+    final step = devPreviewArgAsInt(context, 'step');
+    if (step == 2) return true;
+
+    return devPreviewArgAsBool(context, 'step2') ||
+        devPreviewArgAsBool(context, 'businessStep2');
+  }
+
+  void _seedDevPreviewBusinessStep2() {
+    if (_fullNameController.text.trim().isEmpty) {
+      _fullNameController.text = 'Preview Owner';
+    }
+    if (_businessNameController.text.trim().isEmpty) {
+      _businessNameController.text = 'Preview Business';
+    }
+    _businessCategory ??= 'Restaurants';
+    if (_businessDescriptionController.text.trim().isEmpty) {
+      _businessDescriptionController.text =
+          'Business profile preview for interface tuning.';
+    }
+    if (_businessAddressController.text.trim().isEmpty) {
+      _businessAddressController.text = '123 Preview Street, Shanghai';
+    }
+    if (_businessPhoneController.text.trim().isEmpty) {
+      _businessPhoneController.text = '13800138000';
+    }
+    if (_businessWebsiteController.text.trim().isEmpty) {
+      _businessWebsiteController.text = 'https://preview.example.com';
+    }
+  }
+
   @override
   void initState() {
     super.initState();
@@ -72,6 +123,17 @@ class _SignUpScreenState extends State<SignUpScreen> {
     _businessPhoneCountryCode = '+86';
     _updateStatusBarForCarousel(0);
     WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted) return;
+
+      if (_isForcedDevPreviewStep2()) {
+        setState(() {
+          _seedDevPreviewBusinessStep2();
+          _currentStep = 2;
+          _isBlockingScreen = false;
+        });
+        return;
+      }
+
       _bootstrapExistingSession();
     });
   }
@@ -126,8 +188,7 @@ class _SignUpScreenState extends State<SignUpScreen> {
     if (ProductContext.isBusinessApp && session.isAuthenticated) {
       final profile =
           session.profile ?? authProfile ?? const <String, dynamic>{};
-      _prefillFromProfile(profile);
-      await _finishBusinessAccountBootstrap(profile);
+      _openBusinessStep2(profile);
       return;
     }
 
@@ -203,47 +264,14 @@ class _SignUpScreenState extends State<SignUpScreen> {
     );
   }
 
-  Future<void> _prepareBusinessBootstrap({
-    required String firstName,
-    String? lastName,
-    String? email,
-  }) async {
-    await UserService.saveUserData(
-      firstName: firstName,
-      language: await UserService.getCurrentLanguage(),
-      additionalData: {
-        'email': email,
-        'lastName': lastName,
-        'accountType': 'business',
-      },
-    );
-  }
-
-  Future<void> _finishBusinessAccountBootstrap(
-    Map<String, dynamic>? profile,
-  ) async {
+  void _openBusinessStep2(Map<String, dynamic>? profile) {
     final resolvedProfile =
         profile ?? UserService.getCurrentAuthUserProfile() ?? const {};
-    final names = _splitFullName(
-      [
-        resolvedProfile['firstName'] as String? ?? '',
-        resolvedProfile['lastName'] as String? ?? '',
-      ].where((part) => part.trim().isNotEmpty).join(' '),
-    );
-
-    await _prepareBusinessBootstrap(
-      firstName: names.firstName,
-      lastName: names.lastName,
-      email: resolvedProfile['email'] as String?,
-    );
-
-    if (!mounted) return;
-    setState(() => _isBlockingScreen = false);
-    Navigator.pushNamedAndRemoveUntil(
-      context,
-      authCheckScreenRoute,
-      (route) => false,
-    );
+    _prefillFromProfile(resolvedProfile);
+    setState(() {
+      _currentStep = 2;
+      _isBlockingScreen = false;
+    });
   }
 
   Future<bool> _registerIndividualFromAuthProfile() async {
@@ -461,7 +489,7 @@ class _SignUpScreenState extends State<SignUpScreen> {
         if (profile != null) {
           _prefillFromAuthProfile(profile);
         }
-        await _finishBusinessAccountBootstrap(profile);
+        _openBusinessStep2(profile);
         return;
       }
 
@@ -562,7 +590,7 @@ class _SignUpScreenState extends State<SignUpScreen> {
         if (profile != null) {
           _prefillFromAuthProfile(profile);
         }
-        await _finishBusinessAccountBootstrap(profile);
+        _openBusinessStep2(profile);
         return;
       }
 
@@ -757,7 +785,7 @@ class _SignUpScreenState extends State<SignUpScreen> {
         const SizedBox(height: 10),
         Text(
           l10n?.businessSetupDescription ??
-              'Complete your business profile with a clean, polished presence customers can trust immediately.',
+            'Complete your business profile to start connecting with customers and growing your business.',
           style: Theme.of(context).textTheme.bodyMedium?.copyWith(
                 color: blackColor60,
                 height: 1.55,
@@ -801,10 +829,11 @@ class _SignUpScreenState extends State<SignUpScreen> {
         ],
         const SizedBox(height: defaultPadding * 1.5),
         _BusinessInfoSection(
-          eyebrow: 'Identity',
-          title: 'Make the first impression feel premium.',
-          description:
-              'Keep the essentials crisp: name, category, and a short description that explains what you do.',
+          eyebrow: l10n?.eyeBrowBusiness ?? 'Identity',
+          title: l10n?.createBusinessIdentityTitle ??
+            'Make the first impression clear.',
+          description: l10n?.createBusinessIdentityDescription ??
+            'Add the essentials people scan first: name, category, and a short description.',
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
@@ -822,7 +851,7 @@ class _SignUpScreenState extends State<SignUpScreen> {
               ),
               const SizedBox(height: defaultPadding),
               Text(
-                'Category',
+                l10n?.category ?? 'Category',
                 style: Theme.of(context).textTheme.labelLarge?.copyWith(
                       color: blackColor80,
                       fontWeight: FontWeight.w600,
@@ -875,16 +904,17 @@ class _SignUpScreenState extends State<SignUpScreen> {
         ),
         const SizedBox(height: defaultPadding),
         _BusinessInfoSection(
-          eyebrow: 'Presence',
-          title: 'Share where people can find you.',
-          description:
-              'A precise address, reliable phone number, and simple website make the profile feel intentional.',
+          eyebrow: l10n?.eyeBrowPresence ?? 'Presence',
+          title: l10n?.createBusinessPresenceTitle ??
+              'Share how people can reach you.',
+          description: l10n?.createBusinessPresenceDescription ??
+              'Address, phone, email, and website can all be refined later.',
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               _BusinessAppleField(
                 controller: _businessAddressController,
-                label: 'Address',
+                label: l10n?.addressLabel ?? 'Address',
                 hintText:
                     l10n?.enterAddressHint ?? 'Enter your business address',
                 icon: HugeIcons.strokeRoundedLocation01,
@@ -962,7 +992,7 @@ class _SignUpScreenState extends State<SignUpScreen> {
               _BusinessAppleField(
                 controller: _businessWebsiteController,
                 label: l10n?.websiteLabel ?? 'Website',
-                hintText: 'https://example.com',
+                hintText: l10n?.hintWebsite ?? 'https://example.com',
                 keyboardType: TextInputType.url,
                 icon: HugeIcons.strokeRoundedGlobe,
                 errorText: _businessWebsiteError,
@@ -976,10 +1006,11 @@ class _SignUpScreenState extends State<SignUpScreen> {
         ),
         const SizedBox(height: defaultPadding),
         _BusinessInfoSection(
-          eyebrow: 'Brand',
-          title: 'Add a logo that feels sharp and familiar.',
-          description:
-              'A clean mark helps the profile look finished even before you add more content later.',
+          eyebrow: l10n?.eyeBrowBrand ?? 'Brand',
+          title: l10n?.createBusinessBrandTitle ??
+            'Add a logo that feels recognizable.',
+          description: l10n?.createBusinessBrandDescription ??
+            'A square logo or wordmark makes the listing feel finished from day one.',
           child: GestureDetector(
             onTap: _showImageSourceDialog,
             child: Container(
@@ -991,13 +1022,14 @@ class _SignUpScreenState extends State<SignUpScreen> {
                 border: Border.all(color: blackColor10),
               ),
               child: Row(
+                crossAxisAlignment: CrossAxisAlignment.center,
                 children: [
                   Container(
-                    width: 76,
-                    height: 76,
+                    width: 104,
+                    height: 84,
                     decoration: BoxDecoration(
                       color: whiteColor,
-                      borderRadius: BorderRadius.circular(20),
+                      borderRadius: BorderRadius.circular(18),
                       border: Border.all(color: blackColor10),
                     ),
                     clipBehavior: Clip.antiAlias,
@@ -1021,36 +1053,43 @@ class _SignUpScreenState extends State<SignUpScreen> {
                                     color: blackColor,
                                   ),
                         ),
-                        const SizedBox(height: 6),
+                        const SizedBox(height: 4),
                         Text(
                           _selectedBusinessImage == null
-                              ? 'Upload a square logo or wordmark.'
-                              : 'Tap to replace the current logo.',
+                              ? (l10n?.tapToChooseImage ??
+                                  'Tap to choose an image.')
+                              : (l10n?.tapToReplaceImage ??
+                                  'Tap to replace it.'),
                           style:
-                              Theme.of(context).textTheme.bodyMedium?.copyWith(
+                              Theme.of(context).textTheme.bodySmall?.copyWith(
                                     color: blackColor60,
-                                    height: 1.45,
+                                    height: 1.4,
                                   ),
                         ),
-                      ],
-                    ),
-                  ),
-                  const SizedBox(width: 12),
-                  Container(
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: 14,
-                      vertical: 10,
-                    ),
-                    decoration: BoxDecoration(
-                      color: blackColor,
-                      borderRadius: BorderRadius.circular(16),
-                    ),
-                    child: Text(
-                      _selectedBusinessImage == null ? 'Upload' : 'Change',
-                      style: Theme.of(context).textTheme.labelLarge?.copyWith(
-                            color: whiteColor,
-                            fontWeight: FontWeight.w600,
+                        const SizedBox(height: 10),
+                        Container(
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: 14,
+                            vertical: 8,
                           ),
+                          decoration: BoxDecoration(
+                            color: blackColor,
+                            borderRadius: BorderRadius.circular(12),
+                          ),
+                          child: Text(
+                            _selectedBusinessImage == null
+                                ? (l10n?.uploadLogo ?? 'Upload logo')
+                                : (l10n?.edit ?? 'Edit'),
+                            style: Theme.of(context)
+                                .textTheme
+                                .labelMedium
+                                ?.copyWith(
+                                  color: whiteColor,
+                                  fontWeight: FontWeight.w600,
+                                ),
+                          ),
+                        ),
+                      ],
                     ),
                   ),
                 ],
@@ -1113,7 +1152,8 @@ class _SignUpScreenState extends State<SignUpScreen> {
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: defaultPadding),
               child: Text(
-                'Select Photo',
+                AppLocalizations.of(context)?.image_uploadImage ??
+                    'Upload image',
                 style: Theme.of(context).textTheme.titleLarge?.copyWith(
                       fontWeight: FontWeight.bold,
                     ),
@@ -1122,8 +1162,15 @@ class _SignUpScreenState extends State<SignUpScreen> {
             const SizedBox(height: defaultPadding * 1.5),
             AppListTile(
               leading: const Icon(Icons.photo_library),
-              title: const Text('Choose from Gallery'),
-              subtitle: const Text('Select a photo from your gallery'),
+              title: Text(
+                AppLocalizations.of(context)?.image_chooseFromGallery ??
+                    'Choose from gallery',
+              ),
+              subtitle: Text(
+                AppLocalizations.of(context)
+                        ?.image_chooseFromGalleryOrCamera ??
+                    'Choose from gallery or camera',
+              ),
               onTap: () {
                 Navigator.pop(context);
                 _pickBusinessImage(ImageSource.gallery);
@@ -1131,8 +1178,14 @@ class _SignUpScreenState extends State<SignUpScreen> {
             ),
             AppListTile(
               leading: const Icon(Icons.camera_alt),
-              title: const Text('Take a Picture'),
-              subtitle: const Text('Capture a new photo with camera'),
+              title: Text(
+                AppLocalizations.of(context)?.image_takePhoto ??
+                    'Take a photo',
+              ),
+              subtitle: Text(
+                AppLocalizations.of(context)?.image_takePhoto ??
+                    'Take a photo',
+              ),
               onTap: () {
                 Navigator.pop(context);
                 _pickBusinessImage(ImageSource.camera);
@@ -1197,6 +1250,7 @@ class _SignUpScreenState extends State<SignUpScreen> {
   }
 
   Widget _buildImagePlaceholder(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
     return Center(
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
@@ -1208,7 +1262,10 @@ class _SignUpScreenState extends State<SignUpScreen> {
           ),
           const SizedBox(height: 6),
           Text(
-            'Add logo',
+            l10n?.uploadLogo ?? 'Upload logo',
+            textAlign: TextAlign.center,
+            maxLines: 2,
+            overflow: TextOverflow.ellipsis,
             style: Theme.of(context).textTheme.bodySmall?.copyWith(
                   color: blackColor60,
                   fontWeight: FontWeight.w600,
@@ -1246,6 +1303,7 @@ class _SignUpScreenState extends State<SignUpScreen> {
           : AppScaffold(
               body: SafeArea(
                 top: false,
+                bottom: _currentStep != 2,
                 child: SingleChildScrollView(
                   child: Column(
                     children: [

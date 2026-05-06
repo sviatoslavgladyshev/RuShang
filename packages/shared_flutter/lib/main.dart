@@ -5,6 +5,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:expandly/app/product_context.dart';
 import 'package:expandly/l10n/app_localizations.dart';
+import 'package:expandly/l10n/app_localizations_current.dart';
 import 'package:expandly/route/router.dart' as router;
 import 'package:expandly/theme/app_theme.dart';
 import 'package:expandly/constants.dart';
@@ -85,6 +86,9 @@ class _MyAppState extends State<MyApp> {
     setState(() => _locale = locale);
     _saveLocale(locale);
     _updateLanguageInFirestore(locale.languageCode);
+    // Keep the service-layer holder in sync.
+    final l10n = AppLocalizations.of(context);
+    if (l10n != null) AppLocalizationsCurrent.update(l10n);
   }
 
   void setThemeMode(ThemeMode mode) {
@@ -125,6 +129,12 @@ class _MyAppState extends State<MyApp> {
   }
 
   Future<void> _loadLocale() async {
+    final previewLocale = configuredDevPreviewLocale;
+    if (isDevPreviewMode() && previewLocale != null) {
+      setState(() => _locale = previewLocale);
+      return;
+    }
+
     final prefs = await SharedPreferences.getInstance();
     final languageCode = prefs.getString('language_code');
 
@@ -159,7 +169,7 @@ class _MyAppState extends State<MyApp> {
   @override
   void initState() {
     super.initState();
-    _locale = _getDeviceLocale();
+    _locale = configuredDevPreviewLocale ?? _getDeviceLocale();
     _loadLocale();
     _loadThemeMode();
   }
@@ -196,6 +206,10 @@ class _MyAppState extends State<MyApp> {
         supportedLocales: AppLocalizations.supportedLocales,
         locale: _locale,
         builder: (context, child) {
+          // Keep the service-layer locale holder up to date on every rebuild.
+          final l10n = AppLocalizations.of(context);
+          if (l10n != null) AppLocalizationsCurrent.update(l10n);
+
           final themeData = isDark
               ? AppTheme.darkTheme(context, locale: _locale)
               : AppTheme.lightTheme(context, locale: _locale);

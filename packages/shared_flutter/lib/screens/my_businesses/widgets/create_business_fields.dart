@@ -246,6 +246,7 @@ class _CreateBusinessFieldState extends State<_CreateBusinessField> {
                   decoration: InputDecoration(
                     isCollapsed: true,
                     border: InputBorder.none,
+                    filled: false,
                     hintText: widget.hintText,
                     hintStyle: Theme.of(context).textTheme.bodyMedium?.copyWith(
                           color: blackColor40,

@@ -12,6 +12,9 @@ class AppLocalizationsRu extends AppLocalizations {
   String get appTitle => 'Expandly';
 
   @override
+  String get appName => 'Expandly';
+
+  @override
   String get home => 'Главная';
 
   @override
@@ -27,6 +30,21 @@ class AppLocalizationsRu extends AppLocalizations {
   String get profile => 'Профиль';
 
   @override
+  String get messages => 'Сообщения';
+
+  @override
+  String get bookings => 'Бронирования';
+
+  @override
+  String get myBusinesses => 'Мои бизнесы';
+
+  @override
+  String get myBusiness => 'Мой бизнес';
+
+  @override
+  String get myOffers => 'Мои предложения';
+
+  @override
   String get popularPlaces => 'Популярные места';
 
   @override
@@ -39,7 +57,43 @@ class AppLocalizationsRu extends AppLocalizations {
   String get mostPopular => 'Самые популярные';
 
   @override
+  String get recommended => 'РЕКОМЕНДУЕМ';
+
+  @override
+  String get newPlaces => 'Новые \nместа';
+
+  @override
+  String get russianCommunity => 'Русское \nсообщество';
+
+  @override
+  String get shanghai => 'Шанхай';
+
+  @override
+  String get community => 'СООБЩЕСТВО';
+
+  @override
+  String get noResultsFound => 'Ничего не найдено';
+
+  @override
+  String get noResults => 'Нет результатов';
+
+  @override
+  String get findPlace => 'Найти место...';
+
+  @override
+  String get recommendedForYou => 'Рекомендации';
+
+  @override
+  String get category => 'Категория';
+
+  @override
+  String get selectCategory => 'Выбрать категорию';
+
+  @override
   String get allCategories => 'Все категории';
+
+  @override
+  String get allLocations => 'Все местоположения';
 
   @override
   String get entertainment => 'Развлечения';
@@ -70,6 +124,30 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get beauty => 'Красота';
+
+  @override
+  String get food => 'Еда';
+
+  @override
+  String get sortBy => 'Сортировка';
+
+  @override
+  String get noSort => 'Без сортировки';
+
+  @override
+  String get sortByRating => 'По рейтингу';
+
+  @override
+  String get sortByReviews => 'По количеству отзывов';
+
+  @override
+  String get sortByName => 'По названию';
+
+  @override
+  String get applyFilters => 'Применить фильтры';
+
+  @override
+  String get filters => 'Фильтры';
 
   @override
   String get welcomeBack => 'Добро пожаловать!';
@@ -126,61 +204,53 @@ class AppLocalizationsRu extends AppLocalizations {
   String get password => 'Пароль';
 
   @override
-  String get findPlace => 'Найти место...';
+  String get haveAccount => 'У вас уже есть аккаунт?';
 
   @override
-  String get account => 'Аккаунт';
+  String get rememberMe => 'Запомнить меня';
 
   @override
-  String get myPlaces => 'Мои места';
+  String get loginWithEmail => 'Войти по Email';
 
   @override
-  String get addresses => 'Адреса';
+  String get loginWithPhone => 'Войти по телефону';
 
   @override
-  String get settings => 'Настройки';
+  String get signUpWithEmail => 'Регистрация по Email';
 
   @override
-  String get personalization => 'Персонализация';
+  String get signUpWithPhone => 'Регистрация по телефону';
 
   @override
-  String get notifications => 'Уведомления';
+  String get authenticationMethod => 'Способ аутентификации';
 
   @override
-  String get off => 'Выкл';
+  String get loginScreenDescriptionBusiness =>
+      'Войдите, чтобы управлять профилем бизнеса, бронированиями, купонами и связями.';
 
   @override
-  String get language => 'Язык';
+  String get loginScreenDescriptionClient =>
+      'Войдите, чтобы находить места, управлять бронированиями и сохранять избранное.';
 
   @override
-  String get location => 'Местоположение';
+  String get continueWithApple => 'Продолжить с Apple';
 
   @override
-  String get helpSupport => 'Помощь и поддержка';
+  String get continueAsGuest => 'Продолжить как гость';
 
   @override
-  String get getHelp => 'Получить помощь';
+  String get or => 'или';
 
   @override
-  String get faq => 'Часто задаваемые вопросы';
+  String get wrongAppClientAccount =>
+      'Этот аккаунт относится к клиентскому приложению.';
 
   @override
-  String get logOut => 'Выйти';
+  String get wrongAppBusinessAccount =>
+      'Этот аккаунт относится к приложению для бизнеса.';
 
   @override
-  String get skip => 'Позже';
-
-  @override
-  String get wallet => 'Кошелек';
-
-  @override
-  String get walletHistory => 'История кошелька';
-
-  @override
-  String get returnText => 'Возврат';
-
-  @override
-  String get visit => 'Посещение';
+  String get pleaseSignInToContinue => 'Пожалуйста, войдите, чтобы продолжить.';
 
   @override
   String get letsGetStarted => 'Давайте начнем!';
@@ -208,16 +278,10 @@ class AppLocalizationsRu extends AppLocalizations {
   String get continueButton => 'Продолжить';
 
   @override
-  String get haveAccount => 'У вас уже есть аккаунт?';
-
-  @override
   String get fullName => 'Полное имя';
 
   @override
   String get firstName => 'Имя';
-
-  @override
-  String get businessName => 'Название бизнеса *';
 
   @override
   String get confirmPassword => 'Подтвердите пароль';
@@ -227,9 +291,6 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get enterFirstName => 'Введите ваше имя';
-
-  @override
-  String get enterBusinessName => 'Введите название бизнеса';
 
   @override
   String get enterPassword => 'Введите пароль';
@@ -242,35 +303,16 @@ class AppLocalizationsRu extends AppLocalizations {
       'Пожалуйста, согласитесь с условиями использования и политикой конфиденциальности';
 
   @override
-  String get newItemsFreeShipping => 'Новые места \nБесплатно';
+  String get stepOf => 'из';
 
   @override
-  String get blackFriday => 'Черная \nпятница';
+  String get step1 => 'Основная информация';
 
   @override
-  String get collection => 'Коллекция';
+  String get step2 => 'Подтверждение';
 
   @override
-  String get grabYoursNow => 'Получите \nсейчас';
-
-  @override
-  String get summerSale => 'ЛЕТНЯЯ \nРАСПРОДАЖА';
-
-  @override
-  String get specialOffer => 'СПЕЦИАЛЬНОЕ ПРЕДЛОЖЕНИЕ';
-
-  @override
-  String get shopNow => 'Смотреть сейчас';
-
-  @override
-  String percentOff(int percent) {
-    return '$percent% скидка';
-  }
-
-  @override
-  String upToPercentOff(int percent) {
-    return 'ДО $percent% СКИДКА';
-  }
+  String get step3 => 'Пароль и условия';
 
   @override
   String get requiredField => 'Обязательное поле';
@@ -289,6 +331,12 @@ class AppLocalizationsRu extends AppLocalizations {
   String get invalidEmail => 'Неверный email';
 
   @override
+  String get passwordsMatch => 'Пароли совпадают';
+
+  @override
+  String get passwordsDoNotMatch => 'Пароли не совпадают';
+
+  @override
   String get accountType => 'Тип аккаунта';
 
   @override
@@ -299,6 +347,176 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get selectAccountType => 'Пожалуйста, выберите тип аккаунта';
+
+  @override
+  String get phoneNumber => 'Номер телефона';
+
+  @override
+  String get enterPhoneNumber => 'Введите номер телефона';
+
+  @override
+  String get invalidPhoneNumber => 'Неверный номер телефона';
+
+  @override
+  String get phoneNumberMissing =>
+      'Номер телефона отсутствует. Пожалуйста, вернитесь назад и введите номер телефона снова.';
+
+  @override
+  String get pleaseEnterValidPhone =>
+      'Пожалуйста, введите действительный номер телефона';
+
+  @override
+  String get pleaseEnterValidEmail =>
+      'Пожалуйста, введите действительный email адрес';
+
+  @override
+  String get verificationCode => 'Код подтверждения';
+
+  @override
+  String get enterVerificationCode => 'Введите код подтверждения';
+
+  @override
+  String get verificationCodeSent => 'Код подтверждения отправлен';
+
+  @override
+  String get verificationCodeSentTo => 'Мы отправили код подтверждения на';
+
+  @override
+  String get resendCode => 'Отправить код повторно';
+
+  @override
+  String resendCodeIn(int seconds) {
+    return 'Отправить код повторно через $secondsс';
+  }
+
+  @override
+  String get verify => 'Подтвердить';
+
+  @override
+  String get invalidVerificationCode => 'Неверный код подтверждения';
+
+  @override
+  String get codeExpired => 'Код подтверждения истек';
+
+  @override
+  String get pleaseEnterCode => 'Пожалуйста, введите код подтверждения';
+
+  @override
+  String get verificationCodeSentTitle => 'Код подтверждения отправлен!';
+
+  @override
+  String get verificationCodeEmailMessage =>
+      'Пожалуйста, проверьте свою почту и введите 6-значный код ниже:';
+
+  @override
+  String get verificationCodePhoneMessage => 'Введите 6-значный код ниже:';
+
+  @override
+  String checkEmailForCode(String email) {
+    return 'Пожалуйста, проверьте вашу электронную почту $email для получения 6-значного кода подтверждения.';
+  }
+
+  @override
+  String get checkSpamFolder =>
+      'Если вы не получили его, проверьте папку со спамом.';
+
+  @override
+  String get failedToSendVerificationCode =>
+      'Не удалось отправить код подтверждения';
+
+  @override
+  String get invalidPhoneNumberFormat =>
+      'Неверный формат номера телефона. Пожалуйста, проверьте ваш номер.';
+
+  @override
+  String get tooManyVerificationAttempts =>
+      'Слишком много попыток подтверждения';
+
+  @override
+  String get tooManyAttemptsMessage =>
+      'Слишком много попыток подтверждения. Пожалуйста, подождите 1-2 часа перед повторной попыткой или попробуйте с другого устройства или сети.';
+
+  @override
+  String get smsQuotaExceeded => 'Превышена квота SMS';
+
+  @override
+  String get smsQuotaExceededMessage =>
+      'Превышена квота отправки SMS. Пожалуйста, свяжитесь со службой поддержки или попробуйте позже.';
+
+  @override
+  String get phoneNumberRequired => 'Номер телефона обязателен';
+
+  @override
+  String get verificationCodeSentToPhone => 'Код подтверждения отправлен!';
+
+  @override
+  String get verificationCodeSentToEmail =>
+      'Код подтверждения отправлен на ваш email!';
+
+  @override
+  String codeSentToPhoneMessage(String phoneNumber) {
+    return 'Код отправлен на: $phoneNumber\n\nПожалуйста, проверьте ваши SMS сообщения. Код должен прийти в течение нескольких секунд.';
+  }
+
+  @override
+  String get verificationCodeExpired =>
+      'Код подтверждения истек. Пожалуйста, запросите новый.';
+
+  @override
+  String get verificationError =>
+      'Ошибка подтверждения. Пожалуйста, попробуйте снова.';
+
+  @override
+  String get emailNotVerifiedYet => 'Email еще не подтвержден';
+
+  @override
+  String emailVerificationInstructions(String email) {
+    return 'Пожалуйста, нажмите на ссылку подтверждения в письме, отправленном на $email, затем нажмите \"Проверить снова\".';
+  }
+
+  @override
+  String get userNotFound => 'Аккаунт с этим email не найден.';
+
+  @override
+  String get wrongPassword => 'Неверный пароль.';
+
+  @override
+  String get userDisabled => 'Этот аккаунт был отключен.';
+
+  @override
+  String get tooManyRequests =>
+      'Слишком много неудачных попыток. Пожалуйста, попробуйте позже.';
+
+  @override
+  String get signInFailed => 'Вход не выполнен. Пожалуйста, попробуйте снова.';
+
+  @override
+  String get phoneSignInNotSupported =>
+      'Вход по телефону требует проверки. Пожалуйста, используйте email.';
+
+  @override
+  String get errorOccurred => 'Произошла ошибка. Пожалуйста, попробуйте снова.';
+
+  @override
+  String get failedToSaveUserData =>
+      'Не удалось сохранить вашу информацию. Пожалуйста, попробуйте позже.';
+
+  @override
+  String get unexpectedError =>
+      'Произошла непредвиденная ошибка. Пожалуйста, попробуйте снова или свяжитесь со службой поддержки, если проблема сохраняется.';
+
+  @override
+  String get authenticationRequired => 'Необходима Авторизация';
+
+  @override
+  String get unauthorized => 'Неавторизированы';
+
+  @override
+  String get invalid_token => 'Неверный токен';
+
+  @override
+  String get authenticationTokenUnavailable =>
+      'Токен аутентификации недоступен';
 
   @override
   String get onboardingTitle0 => 'Найдите места для \nразвлечений и услуг';
@@ -336,115 +554,86 @@ class AppLocalizationsRu extends AppLocalizations {
       'Легко находите близлежащие места, просматривайте информацию о них и получайте контакты.';
 
   @override
-  String get phoneNumber => 'Номер телефона';
+  String get editProfile => 'Редактировать профиль';
 
   @override
-  String get enterPhoneNumber => 'Введите номер телефона';
+  String get name => 'Имя';
 
   @override
-  String get invalidPhoneNumber => 'Неверный номер телефона';
+  String get enterYourName => 'Введите ваше имя';
 
   @override
-  String get loginWithEmail => 'Войти по Email';
+  String get enterYourEmail => 'Введите ваш email';
 
   @override
-  String get loginWithPhone => 'Войти по телефону';
+  String get save => 'Сохранить';
 
   @override
-  String get signUpWithEmail => 'Регистрация по Email';
+  String get nameRequired => 'Имя обязательно';
 
   @override
-  String get signUpWithPhone => 'Регистрация по телефону';
+  String get failedToSave => 'Не удалось сохранить';
 
   @override
-  String get authenticationMethod => 'Способ аутентификации';
+  String get reset => 'Сбросить';
 
   @override
-  String get verificationCode => 'Код подтверждения';
+  String get account => 'Аккаунт';
 
   @override
-  String get enterVerificationCode => 'Введите код подтверждения';
+  String get myPlaces => 'Мои места';
 
   @override
-  String get verificationCodeSent => 'Код подтверждения отправлен';
+  String get addresses => 'Адреса';
 
   @override
-  String get verificationCodeSentTo => 'Мы отправили код подтверждения на';
+  String get accountInformation => 'Информация об аккаунте';
 
   @override
-  String get resendCode => 'Отправить код повторно';
+  String get noPublishedBusinesses => 'У вас пока нет опубликованных бизнесов';
 
   @override
-  String resendCodeIn(int seconds) {
-    return 'Отправить код повторно через $secondsс';
-  }
+  String get settings => 'Настройки';
 
   @override
-  String get verify => 'Подтвердить';
+  String get language => 'Язык';
 
   @override
-  String get step => 'Шаг';
+  String get location => 'Местоположение';
 
   @override
-  String get stepOf => 'из';
+  String get off => 'Выкл';
 
   @override
-  String get step1 => 'Основная информация';
+  String get notifications => 'Уведомления';
 
   @override
-  String get step2 => 'Подтверждение';
+  String get helpSupport => 'Помощь и поддержка';
 
   @override
-  String get step3 => 'Пароль и условия';
+  String get getHelp => 'Получить помощь';
 
   @override
-  String get next => 'Далее';
+  String get faq => 'Часто задаваемые вопросы';
 
   @override
-  String get back => 'Назад';
+  String get logOut => 'Выйти';
 
   @override
-  String get invalidVerificationCode => 'Неверный код подтверждения';
-
-  @override
-  String get codeExpired => 'Код подтверждения истек';
-
-  @override
-  String get pleaseEnterCode => 'Пожалуйста, введите код подтверждения';
-
-  @override
-  String get verificationCodeSentTitle => 'Код подтверждения отправлен!';
-
-  @override
-  String get verificationCodeEmailMessage =>
-      'Пожалуйста, проверьте свою почту и введите 6-значный код ниже:';
-
-  @override
-  String get verificationCodePhoneMessage => 'Введите 6-значный код ниже:';
-
-  @override
-  String checkEmailForCode(String email) {
-    return 'Пожалуйста, проверьте вашу электронную почту $email для получения 6-значного кода подтверждения.';
-  }
-
-  @override
-  String get checkSpamFolder =>
-      'Если вы не получили его, проверьте папку со спамом.';
-
-  @override
-  String get rememberMe => 'Запомнить меня';
-
-  @override
-  String get passwordsMatch => 'Пароли совпадают';
-
-  @override
-  String get passwordsDoNotMatch => 'Пароли не совпадают';
+  String get skip => 'Позже';
 
   @override
   String get preferences => 'Настройки';
 
   @override
   String get selectLanguage => 'Выберите язык';
+
+  @override
+  String get personalization => 'Персонализация';
+
+  @override
+  String get settingsDescription =>
+      'Файлы cookie персонализации собирают информацию о вашем использовании этого приложения, чтобы отображать контент и опыт, которые актуальны для вас.';
 
   @override
   String get cookiePreferences => 'Настройки cookie';
@@ -455,10 +644,6 @@ class AppLocalizationsRu extends AppLocalizations {
   @override
   String get analyticsDescription =>
       'Файлы cookie аналитики помогают нам улучшать приложение, собирая и сообщая информацию о том, как вы его используете. Они собирают информацию таким образом, который не позволяет напрямую идентифицировать кого-либо.';
-
-  @override
-  String get settingsDescription =>
-      'Файлы cookie персонализации собирают информацию о вашем использовании этого приложения, чтобы отображать контент и опыт, которые актуальны для вас.';
 
   @override
   String get marketing => 'Маркетинг';
@@ -475,73 +660,22 @@ class AppLocalizationsRu extends AppLocalizations {
       'Эти файлы cookie устанавливаются рядом сервисов социальных сетей, которые мы добавили на сайт, чтобы вы могли делиться нашим контентом с друзьями и сетями.';
 
   @override
-  String get myBusinesses => 'Мои бизнесы';
+  String get enableNotifications => 'Включить уведомления';
 
   @override
-  String get myBusiness => 'Мой бизнес';
+  String get notificationsEnabled => 'Уведомления включены';
+
+  @override
+  String get emailNotifications => 'Email уведомления';
+
+  @override
+  String get enable => 'Включить';
 
   @override
   String get businessAccount => 'Бизнес аккаунт';
 
   @override
-  String get visits => 'Посещения';
-
-  @override
-  String get conversion => 'Конверсия';
-
-  @override
-  String get visitors => 'Посетители';
-
-  @override
-  String get time => 'Время';
-
-  @override
-  String get noResultsFound => 'Ничего не найдено';
-
-  @override
-  String get newPlaces => 'Новые \nместа';
-
-  @override
-  String get recommended => 'РЕКОМЕНДУЕМ';
-
-  @override
-  String get russianCommunity => 'Русское \nсообщество';
-
-  @override
-  String get shanghai => 'Шанхай';
-
-  @override
-  String get community => 'СООБЩЕСТВО';
-
-  @override
-  String get category => 'Категория';
-
-  @override
-  String get selectCategory => 'Выбрать категорию';
-
-  @override
-  String get allLocations => 'Все местоположения';
-
-  @override
-  String get sortBy => 'Сортировка';
-
-  @override
-  String get noSort => 'Без сортировки';
-
-  @override
-  String get sortByRating => 'По рейтингу';
-
-  @override
-  String get sortByReviews => 'По количеству отзывов';
-
-  @override
-  String get sortByName => 'По названию';
-
-  @override
-  String get applyFilters => 'Применить фильтры';
-
-  @override
-  String get filters => 'Фильтры';
+  String get businessInformation => 'Информация о бизнесе';
 
   @override
   String get myPublishedBusinesses => 'Мои опубликованные бизнесы';
@@ -551,9 +685,6 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get publishBusiness => 'Опубликовать бизнес';
-
-  @override
-  String get businessInformation => 'Информация о бизнесе';
 
   @override
   String get businessNameLabel => 'Название бизнеса';
@@ -666,6 +797,12 @@ class AppLocalizationsRu extends AppLocalizations {
       'Введите название товара или услуги';
 
   @override
+  String get enterBusinessName => 'Введите название бизнеса';
+
+  @override
+  String get businessName => 'Название бизнеса *';
+
+  @override
   String get pleaseEnterBusinessNameSignup =>
       'Пожалуйста, введите название бизнеса';
 
@@ -717,386 +854,29 @@ class AppLocalizationsRu extends AppLocalizations {
   String get availability => 'Время работы';
 
   @override
-  String get previous => 'Назад';
-
-  @override
   String get publish => 'Опубликовать';
 
   @override
-  String get noRecommendations => 'Рекомендации недоступны';
+  String get chooseCategoryDescription =>
+      'Выберите категорию, которая лучше всего описывает ваш бизнес.';
 
   @override
-  String get favoritesEmpty => 'Избранное пусто';
+  String get provideBusinessDetails => 'Укажите детали вашего бизнеса.';
 
   @override
-  String get addToFavorites => 'Добавьте места в избранное';
+  String get uploadLogoDescription =>
+      'Загрузите логотип, чтобы выделить ваш бизнес.';
 
   @override
-  String get noPublishedBusinesses => 'У вас пока нет опубликованных бизнесов';
+  String get tellUsAboutCustomers => 'Расскажите нам о ваших клиентах.';
 
   @override
-  String get recommendedForYou => 'Рекомендовано для вас';
+  String get addContactInformation =>
+      'Добавьте контактную информацию, чтобы клиенты могли с вами связаться.';
 
   @override
-  String get noRatings => 'Нет оценок';
-
-  @override
-  String get editProfile => 'Редактировать профиль';
-
-  @override
-  String get name => 'Имя';
-
-  @override
-  String get enterYourName => 'Введите ваше имя';
-
-  @override
-  String get enterYourEmail => 'Введите ваш email';
-
-  @override
-  String get save => 'Сохранить';
-
-  @override
-  String get nameRequired => 'Имя обязательно';
-
-  @override
-  String get failedToSave => 'Не удалось сохранить';
-
-  @override
-  String get reset => 'Сбросить';
-
-  @override
-  String get noResults => 'Нет результатов';
-
-  @override
-  String get passwordRecovery => 'Восстановление пароля';
-
-  @override
-  String get enterEmailForRecovery =>
-      'Введите ваш email для восстановления пароля';
-
-  @override
-  String get passwordResetEmailSent =>
-      'Ссылка для сброса пароля была отправлена на ваш email.';
-
-  @override
-  String get send => 'Отправить';
-
-  @override
-  String get placeDetails => 'Детали места';
-
-  @override
-  String get locationInformation => 'Информация о местоположении';
-
-  @override
-  String get notificationsEnabled => 'Уведомления включены';
-
-  @override
-  String get emailNotifications => 'Email уведомления';
-
-  @override
-  String get enable => 'Включить';
-
-  @override
-  String get reviews => 'Отзывы';
-
-  @override
-  String get information => 'Информация';
-
-  @override
-  String get order => 'Заказ';
-
-  @override
-  String get getFullCode => 'Получить полный код';
-
-  @override
-  String get continueShopping => 'Продолжить покупки';
-
-  @override
-  String get checkout => 'Оформить заказ';
-
-  @override
-  String get chargeBalance => '+ Пополнить баланс';
-
-  @override
-  String get all => 'Все';
-
-  @override
-  String get searchCountries => 'Поиск стран...';
-
-  @override
-  String get cvv => 'CVV';
-
-  @override
-  String get pleaseEnterValidPhone =>
-      'Пожалуйста, введите действительный номер телефона';
-
-  @override
-  String get pleaseEnterValidEmail =>
-      'Пожалуйста, введите действительный email адрес';
-
-  @override
-  String get phoneNumberMissing =>
-      'Номер телефона отсутствует. Пожалуйста, вернитесь назад и введите номер телефона снова.';
-
-  @override
-  String get enableNotifications => 'Включить уведомления';
-
-  @override
-  String get noReviews => 'Пока нет отзывов';
-
-  @override
-  String get reviewsWillAppearHere =>
-      'Отзывы появятся здесь, когда клиенты оставят их.';
-
-  @override
-  String get placeInformation => 'Информация о месте';
-
-  @override
-  String get noSavedPlaces => 'Нет сохраненных мест';
-
-  @override
-  String get savedPlacesWillAppearHere =>
-      'Ваши сохраненные места появятся здесь';
-
-  @override
-  String get shippingInformation => 'Информация о доставке';
-
-  @override
-  String placedOn(String date) {
-    return 'Размещено $date';
-  }
-
-  @override
-  String get addedToCart => 'Добавлено в корзину';
-
-  @override
-  String get clickCheckoutToComplete =>
-      'Нажмите кнопку оформления заказа, чтобы завершить процесс покупки.';
-
-  @override
-  String get turnOnLocationServices =>
-      'Включите службы геолокации в настройках устройства, чтобы искать магазины по текущему местоположению. Вы все еще можете искать по стране/региону, городу или почтовому индексу.';
-
-  @override
-  String get locationServicesTurnedOff => 'Ваши службы геолокации отключены.';
-
-  @override
-  String get storePickupAvailability => 'Доступность самовывоза';
-
-  @override
-  String get yourCurrentBalance => 'Ваш текущий баланс';
-
-  @override
-  String get emptyWalletHistory => 'Пустая история кошелька';
-
-  @override
-  String get emptyWalletDescription =>
-      'История транзакций вашего кошелька появится здесь после первой транзакции.';
-
-  @override
-  String get ordered => 'Заказано';
-
-  @override
-  String get processing => 'Обработка';
-
-  @override
-  String get packed => 'Упаковано';
-
-  @override
-  String get shipped => 'Отправлено';
-
-  @override
-  String get delivered => 'Доставлено';
-
-  @override
-  String get canceled => 'Отменено';
-
-  @override
-  String basedOnReviews(int count) {
-    return 'На основе $count отзывов';
-  }
-
-  @override
-  String starRating(int count) {
-    return '$count звезд';
-  }
-
-  @override
-  String get failedToSendVerificationCode =>
-      'Не удалось отправить код подтверждения';
-
-  @override
-  String get invalidPhoneNumberFormat =>
-      'Неверный формат номера телефона. Пожалуйста, проверьте ваш номер.';
-
-  @override
-  String get tooManyVerificationAttempts =>
-      'Слишком много попыток подтверждения';
-
-  @override
-  String get tooManyAttemptsMessage =>
-      'Слишком много попыток подтверждения. Пожалуйста, подождите 1-2 часа перед повторной попыткой или попробуйте с другого устройства или сети.';
-
-  @override
-  String get smsQuotaExceeded => 'Превышена квота SMS';
-
-  @override
-  String get smsQuotaExceededMessage =>
-      'Превышена квота отправки SMS. Пожалуйста, свяжитесь со службой поддержки или попробуйте позже.';
-
-  @override
-  String get phoneNumberRequired => 'Номер телефона обязателен';
-
-  @override
-  String get verificationCodeSentToPhone => 'Код подтверждения отправлен!';
-
-  @override
-  String get verificationCodeSentToEmail =>
-      'Код подтверждения отправлен на ваш email!';
-
-  @override
-  String codeSentToPhoneMessage(String phoneNumber) {
-    return 'Код отправлен на: $phoneNumber\n\nПожалуйста, проверьте ваши SMS сообщения. Код должен прийти в течение нескольких секунд.';
-  }
-
-  @override
-  String get errorOccurred => 'Произошла ошибка. Пожалуйста, попробуйте снова.';
-
-  @override
-  String get failedToSaveUserData =>
-      'Не удалось сохранить вашу информацию. Пожалуйста, попробуйте позже.';
-
-  @override
-  String get unexpectedError =>
-      'Произошла непредвиденная ошибка. Пожалуйста, попробуйте снова или свяжитесь со службой поддержки, если проблема сохраняется.';
-
-  @override
-  String get translate => 'Перевести';
-
-  @override
-  String get translating => 'Перевод...';
-
-  @override
-  String get createPost => 'Создать публикацию';
-
-  @override
-  String get whatWouldYouLikeToPost => 'Что вы хотите опубликовать?';
-
-  @override
-  String get chooseContentType =>
-      'Выберите тип контента, который хотите опубликовать';
-
-  @override
-  String get postTypeEvent => 'Событие';
-
-  @override
-  String get postTypeEventSubtitle => 'Мастерская, встреча, распродажа';
-
-  @override
-  String get postTypeService => 'Услуга';
-
-  @override
-  String get postTypeServiceSubtitle => 'Консультация, ремонт и т.д.';
-
-  @override
-  String get postTypeProduct => 'Товар';
-
-  @override
-  String get postTypeProductSubtitle => 'Продажа товаров и предметов';
-
-  @override
-  String get postTypeRequest => 'Запрос';
-
-  @override
-  String get postTypeRequestSubtitle => 'Запросите материалы/помощь';
-
-  @override
-  String get pleaseSelectTypeFirst => 'Пожалуйста, сначала выберите тип';
-
-  @override
-  String get requestFromBusiness => 'Запрос от (бизнеса) *';
-
-  @override
-  String get whatDoYouNeed => 'Что вам нужно? *';
-
-  @override
-  String get whatDoYouNeedHint => 'Напр., Ищу канцелярские товары';
-
-  @override
-  String get preferredDateRange => 'Предпочитаемый диапазон дат';
-
-  @override
-  String get preferredTime => 'Предпочтительное время';
-
-  @override
-  String get image_chooseFromGallery => 'Выбрать из галереи';
-
-  @override
-  String get image_uploadFromFile => 'Загрузить файл';
-
-  @override
-  String get image_takePhoto => 'Сделать фото';
-
-  @override
-  String get image_removeImage => 'Удалить изображение';
-
-  @override
-  String get image_changeImage => 'Изменить изображение';
-
-  @override
-  String get image_uploadImage => 'Загрузить изображение';
-
-  @override
-  String get image_tapToReplaceOrPreview =>
-      'Нажмите, чтобы заменить или просмотреть';
-
-  @override
-  String get image_chooseFromGalleryOrCamera =>
-      'Выберите из галереи или камеры';
-
-  @override
-  String get image_tapToUpload => 'Нажмите для загрузки';
-
-  @override
-  String get image_uploading => 'Загрузка...';
-
-  @override
-  String get upload => 'Загрузить';
-
-  @override
-  String get remove => 'Удалить';
-
-  @override
-  String get translationFailed => 'Ошибка перевода';
-
-  @override
-  String get originalText => 'Оригинальный текст';
-
-  @override
-  String get translatedText => 'Переведенный текст';
-
-  @override
-  String get showOriginal => 'Показать оригинал';
-
-  @override
-  String get verificationCodeExpired =>
-      'Код подтверждения истек. Пожалуйста, запросите новый.';
-
-  @override
-  String get verificationError =>
-      'Ошибка подтверждения. Пожалуйста, попробуйте снова.';
-
-  @override
-  String get emailNotVerifiedYet => 'Email еще не подтвержден';
-
-  @override
-  String emailVerificationInstructions(String email) {
-    return 'Пожалуйста, нажмите на ссылку подтверждения в письме, отправленном на $email, затем нажмите \"Проверить снова\".';
-  }
-
-  @override
-  String get failedToPickImage =>
-      'Не удалось выбрать изображение. Пожалуйста, попробуйте снова.';
+  String get completeBusinessProfile =>
+      'Добавьте фотографии и укажите часы работы, чтобы завершить профиль бизнеса.';
 
   @override
   String get businessLogo => 'Логотип бизнеса';
@@ -1108,95 +888,216 @@ class AppLocalizationsRu extends AppLocalizations {
   String get imageFormatHint => 'JPG, PNG до 10 МБ';
 
   @override
-  String get buyNow => 'Купить сейчас';
+  String get failedToPickImage =>
+      'Не удалось выбрать изображение. Пожалуйста, попробуйте снова.';
 
   @override
-  String get unitPrice => 'Цена за единицу';
+  String get myBusinessesEmptyTitle => 'Пока нет никаких бизнесов';
 
   @override
-  String get totalPrice => 'Общая цена';
+  String get myBusinessesEmptyDescription =>
+      'Добавтье ваш первый бизнес, потом можете вернуться и добавить еще один под этим же аккаунтом';
 
   @override
-  String get addToCart => 'Добавить в корзину';
+  String get addBusiness => 'Добавить бизнес';
 
   @override
-  String get productDetails => 'Детали услуги';
+  String get addBusinessSubtitle =>
+      'Создайте карточку для бизнеса, которой клиенты смогут доверять.';
 
   @override
-  String get returns => 'Возвраты';
+  String get businessStatusVisibleVerified => 'Виден · Подтвержден';
 
   @override
-  String get youMayAlsoLike => 'Вам также может понравиться';
+  String get businessStatusVisible => 'Виден';
 
   @override
-  String get productInfo => 'Информация об услуге';
+  String get businessStatusHidden => 'Скрыт';
 
   @override
-  String reviewsCount(int count) {
-    return '($count отзывов)';
+  String get noAddressAddedYet => 'Не указан адрес';
+
+  @override
+  String get viewListing => 'Посмотреть бизнесы';
+
+  @override
+  String get editAndHours => 'Редактировать и часы';
+
+  @override
+  String get eyeBrowBusiness => 'Основное';
+
+  @override
+  String get createBusinessIdentityTitle => 'Создайте первое впечатление.';
+
+  @override
+  String get createBusinessIdentityDescription =>
+      'Добавьте основное, что люди замечают сразу: название, категорию и краткое описание.';
+
+  @override
+  String get eyeBrowPresence => 'Присутствие';
+
+  @override
+  String get createBusinessPresenceTitle => 'Покажите, как с вами связаться.';
+
+  @override
+  String get createBusinessPresenceDescription =>
+      'Адрес, телефон, email и сайт можно уточнить позже.';
+
+  @override
+  String get eyeBrowBrand => 'Бренд';
+
+  @override
+  String get createBusinessBrandTitle => 'Добавьте узнаваемый логотип.';
+
+  @override
+  String get createBusinessBrandDescription =>
+      'Квадратный логотип или словесный знак делает карточку завершённой с первого дня.';
+
+  @override
+  String get createBusinessDescriptionHint => 'Опишите ваш бизнес или услуги';
+
+  @override
+  String get createBusinessAddressHint => 'Введите адрес бизнеса';
+
+  @override
+  String get createBusinessPhoneHint => 'Введите номер телефона';
+
+  @override
+  String get emailLabel => 'Email';
+
+  @override
+  String get uploadLogo => 'Загрузить логотип';
+
+  @override
+  String get logoSelected => 'Логотип выбран';
+
+  @override
+  String get tapToChooseImage => 'Нажмите, чтобы выбрать изображение.';
+
+  @override
+  String get tapToReplaceImage => 'Нажмите, чтобы заменить.';
+
+  @override
+  String get errorBusinessName => 'Пожалуйста, введите название вашего бизнеса';
+
+  @override
+  String get errorBusinessCategory => 'Пожалуйста, выберите категорию.';
+
+  @override
+  String get errorWebsiteLink =>
+      'Пожалуйста, введите действительную ссылку на сайт';
+
+  @override
+  String get exceptionBusiness => 'Не удалось создать бизнес';
+
+  @override
+  String get createButton => 'Создать';
+
+  @override
+  String get visits => 'Посещения';
+
+  @override
+  String get conversion => 'Конверсия';
+
+  @override
+  String get visitors => 'Посетители';
+
+  @override
+  String get time => 'Время';
+
+  @override
+  String get views => 'просмотров';
+
+  @override
+  String get clicks => 'кликов';
+
+  @override
+  String get daysLeft => 'дней осталось';
+
+  @override
+  String get rating => 'Рейтинг';
+
+  @override
+  String get pendingRequests => 'В ожидании';
+
+  @override
+  String get totalRequests => 'Запросы';
+
+  @override
+  String get quickActions => 'Быстрые действия';
+
+  @override
+  String get serviceRequests => 'Запросы на услуги';
+
+  @override
+  String get statistics => 'Метрики';
+
+  @override
+  String get recommendation => 'Рекомендации';
+
+  @override
+  String get partnershipSuggestions => 'Возможные партнеры';
+
+  @override
+  String metricDetailDescription(String metric) {
+    return 'Подробный обзор и тенденции для $metric. Используйте выбор периода для просмотра исторических данных и ключевых метрик ниже.';
   }
 
   @override
-  String get size => 'Размер';
+  String get timeframe24h => '24ч';
 
   @override
-  String get bust => 'Обхват груди';
+  String get timeframe7d => '7д';
 
   @override
-  String get waist => 'Талия';
+  String get timeframe7 => '7д';
 
   @override
-  String get hips => 'Бедра';
+  String get timeframe30d => '30д';
 
   @override
-  String get sizeGuide => 'Таблица размеров';
+  String get timeframe30 => '30д';
 
   @override
-  String get selectSizeToCheck =>
-      'Выберите размер, чтобы проверить наличие в магазинах и варианты самовывоза.';
+  String get timeframe90d => '90д';
 
   @override
-  String get checkStores => 'Проверить магазины';
+  String get timeframe90 => '90д';
 
   @override
-  String get showTranslated => 'Показать перевод';
+  String get calendar => 'Календарь';
 
   @override
-  String get availableInStock => 'В наличии';
+  String get custom => 'Пользовательский';
 
   @override
-  String get currentlyUnavailable => 'Временно недоступно';
+  String lastPoints(int count) {
+    return 'Последние $count точек';
+  }
 
   @override
-  String get selectSize => 'Выберите размер';
+  String get updatedJustNow => 'Обновлено только что';
 
   @override
-  String get quantity => 'Количество';
+  String get minLabel => 'Мин';
 
   @override
-  String get selectColor => 'Выберите цвет';
+  String get avgLabel => 'Среднее';
 
   @override
-  String get returnPolicy =>
-      'Бесплатный предоплаченный возврат и обмен для заказов, отправленных в США. Получите возврат средств быстрее с помощью простого онлайн-возврата и распечатайте БЕСПЛАТНУЮ предоплаченную этикетку возврата SmartLabel@ онлайн! Верните или обменяйте любой неиспользованный или дефектный товар по почте или в одном из наших магазинов в США или Канаде. Товары, изготовленные на заказ, не могут быть отменены, обменены или возвращены.';
+  String get maxLabel => 'Макс';
 
   @override
-  String get autoLocate => 'Автоматическое определение';
+  String get periodLabel => 'Период';
 
   @override
-  String get currentLocation => 'Текущее местоположение';
+  String get changeLabel => 'Изменение';
 
   @override
-  String get searchLocations => 'Поиск местоположений...';
+  String get peakLabel => 'Пик';
 
   @override
-  String get selectLocation => 'Выбрать местоположение';
-
-  @override
-  String get appName => 'Expandly';
-
-  @override
-  String get myOffers => 'Мои предложения';
+  String get lowestLabel => 'Минимум';
 
   @override
   String get createOffer => 'Создать предложение';
@@ -1295,22 +1196,13 @@ class AppLocalizationsRu extends AppLocalizations {
       'Создайте первое предложение, чтобы привлечь клиентов!';
 
   @override
-  String get connectionRequestsTitle => 'Запросы на подключение';
-
-  @override
   String get activeOffersTitle => 'Активные предложения';
 
   @override
   String get expiredOffersTitle => 'Истекшие предложения';
 
   @override
-  String get views => 'просмотров';
-
-  @override
-  String get clicks => 'кликов';
-
-  @override
-  String get daysLeft => 'дней осталось';
+  String get connectionRequestsTitle => 'Запросы на подключение';
 
   @override
   String get pause => 'Приостановить';
@@ -1319,190 +1211,10 @@ class AppLocalizationsRu extends AppLocalizations {
   String get activate => 'Активировать';
 
   @override
-  String get messages => 'Сообщения';
+  String get activeOffers => 'Предложения';
 
   @override
-  String get noMessages => 'Пока нет сообщений';
-
-  @override
-  String get noMessagesBusinessDescription =>
-      'Когда клиенты свяжутся с вами, их сообщения появятся здесь.';
-
-  @override
-  String get noMessagesUserDescription =>
-      'Начните разговор с бизнесом, чтобы увидеть сообщения здесь.';
-
-  @override
-  String get pleaseLogin => 'Пожалуйста, войдите, чтобы просмотреть сообщения';
-
-  @override
-  String get newMessage => 'Новое сообщение';
-
-  @override
-  String get sendingMessageTo => 'Отправка сообщения';
-
-  @override
-  String get yourMessage => 'Ваше сообщение';
-
-  @override
-  String get writeYourMessage => 'Напишите ваше сообщение здесь...';
-
-  @override
-  String get sendMessage => 'Отправить сообщение';
-
-  @override
-  String get typeMessage => 'Введите сообщение...';
-
-  @override
-  String get startConversation => 'Начните разговор';
-
-  @override
-  String get imageUrl => 'URL изображения';
-
-  @override
-  String get offers => 'Акции';
-
-  @override
-  String get description => 'Описание';
-
-  @override
-  String get cancel => 'Отмена';
-
-  @override
-  String get delete => 'Удалить';
-
-  @override
-  String get edit => 'Редактировать';
-
-  @override
-  String get bookAppointment => 'Забронировать встречу';
-
-  @override
-  String get selectTime => 'Выбрать время';
-
-  @override
-  String get pleaseSelectDate => 'Пожалуйста, выберите дату';
-
-  @override
-  String get pleaseSelectTime => 'Пожалуйста, выберите время';
-
-  @override
-  String get pleaseSelectBusiness => 'Пожалуйста, выберите бизнес';
-
-  @override
-  String get publishType => 'Тип публикации';
-
-  @override
-  String get selectType => 'Выберите тип';
-
-  @override
-  String get businessServiceProposal => 'Услуга';
-
-  @override
-  String get request => 'Запрос';
-
-  @override
-  String get serviceRequestInformation => 'Информация о запросе на услугу';
-
-  @override
-  String get loadingBusinesses => 'Загрузка бизнесов...';
-
-  @override
-  String get selectBusiness => 'Выбрать бизнес';
-
-  @override
-  String get selectBusinessHint => 'Выберите бизнес';
-
-  @override
-  String get serviceName => 'Название услуги';
-
-  @override
-  String get enterServiceName => 'Введите название услуги';
-
-  @override
-  String get pleaseEnterServiceName => 'Пожалуйста, введите название услуги';
-
-  @override
-  String get preferredDate => 'Предпочтительная дата';
-
-  @override
-  String get enterBookingDescription =>
-      'Введите описание бронирования или особые пожелания...';
-
-  @override
-  String get submitBooking => 'Отправить запрос';
-
-  @override
-  String get bookingRequestSent => 'Запрос на бронирование успешно отправлен!';
-
-  @override
-  String get myRecentBookings => 'Мои недавние бронирования';
-
-  @override
-  String get viewAll => 'Посмотреть все';
-
-  @override
-  String get pending => 'В ожидании';
-
-  @override
-  String get accepted => 'Принято';
-
-  @override
-  String get inProgress => 'В процессе';
-
-  @override
-  String get completed => 'Завершено';
-
-  @override
-  String get rejected => 'Отклонено';
-
-  @override
-  String get cancelled => 'Отменено';
-
-  @override
-  String get myBookings => 'Бронь';
-
-  @override
-  String get noBookings => 'Пока нет бронирований';
-
-  @override
-  String get created => 'Создано';
-
-  @override
-  String get bookingDetails => 'Детали бронирования';
-
-  @override
-  String get status => 'Статус';
-
-  @override
-  String get serviceDetails => 'Детали услуги';
-
-  @override
-  String get service => 'Услуга';
-
-  @override
-  String get scheduledDate => 'Запланированная дата';
-
-  @override
-  String get scheduledTime => 'Запланированное время';
-
-  @override
-  String get estimatedPrice => 'Предварительная цена';
-
-  @override
-  String get finalPrice => 'Итоговая цена';
-
-  @override
-  String get businessNotes => 'Заметки бизнеса';
-
-  @override
-  String get customer => 'Клиент';
-
-  @override
-  String get general => 'Общие';
-
-  @override
-  String get accountInformation => 'Информация об аккаунте';
+  String get revenue => 'Доход';
 
   @override
   String get b2bOffers => 'B2B Предложения';
@@ -1580,6 +1292,12 @@ class AppLocalizationsRu extends AppLocalizations {
   String get terms => 'Условия';
 
   @override
+  String get offerTerms => 'Введите условия...';
+
+  @override
+  String get proposedValue => 'Предлагаемая сумма';
+
+  @override
   String get timeline => 'Временная шкала';
 
   @override
@@ -1602,12 +1320,6 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get businessId => 'ID бизнеса';
-
-  @override
-  String get offerTerms => 'Введите условия...';
-
-  @override
-  String get proposedValue => 'Предлагаемая сумма';
 
   @override
   String get trendingNow => 'В тренде';
@@ -1665,6 +1377,24 @@ class AppLocalizationsRu extends AppLocalizations {
   String get connect => 'Связаться';
 
   @override
+  String get scanQr => 'Сканировать QR';
+
+  @override
+  String couponUsageCount(int count) {
+    return 'Использовано $count раз';
+  }
+
+  @override
+  String discountPercentLabel(String value) {
+    return 'Скидка $value%';
+  }
+
+  @override
+  String discountAmountLabel(String value) {
+    return 'Скидка $value';
+  }
+
+  @override
   String get similarTargetMarket => 'Похожий целевой рынок';
 
   @override
@@ -1692,94 +1422,42 @@ class AppLocalizationsRu extends AppLocalizations {
   String get retry => 'Повторить';
 
   @override
-  String get pendingRequests => 'В ожидании';
+  String get noRecommendations => 'Рекомендации недоступны';
 
   @override
-  String get activeOffers => 'Предложения';
+  String get noMessages => 'Пока нет сообщений';
 
   @override
-  String get totalRequests => 'Запросы';
+  String get noMessagesBusinessDescription =>
+      'Когда клиенты свяжутся с вами, их сообщения появятся здесь.';
 
   @override
-  String get rating => 'Рейтинг';
+  String get noMessagesUserDescription =>
+      'Начните разговор с бизнесом, чтобы увидеть сообщения здесь.';
 
   @override
-  String get quickActions => 'Быстрые действия';
+  String get pleaseLogin => 'Пожалуйста, войдите, чтобы просмотреть сообщения';
 
   @override
-  String get statistics => 'Метрики';
+  String get newMessage => 'Новое сообщение';
 
   @override
-  String get partnershipSuggestions => 'Возможные партнеры';
+  String get sendingMessageTo => 'Отправка сообщения';
 
   @override
-  String get recommendation => 'Рекомендации';
+  String get yourMessage => 'Ваше сообщение';
 
   @override
-  String metricDetailDescription(String metric) {
-    return 'Подробный обзор и тенденции для $metric. Используйте выбор периода для просмотра исторических данных и ключевых метрик ниже.';
-  }
+  String get writeYourMessage => 'Напишите ваше сообщение здесь...';
 
   @override
-  String get timeframe7 => '7д';
+  String get sendMessage => 'Отправить сообщение';
 
   @override
-  String get timeframe30 => '30д';
+  String get typeMessage => 'Введите сообщение...';
 
   @override
-  String get timeframe90 => '90д';
-
-  @override
-  String lastPoints(int count) {
-    return 'Последние $count точек';
-  }
-
-  @override
-  String get updatedJustNow => 'Обновлено только что';
-
-  @override
-  String get minLabel => 'Мин';
-
-  @override
-  String get avgLabel => 'Среднее';
-
-  @override
-  String get maxLabel => 'Макс';
-
-  @override
-  String get periodLabel => 'Период';
-
-  @override
-  String get changeLabel => 'Изменение';
-
-  @override
-  String get peakLabel => 'Пик';
-
-  @override
-  String get lowestLabel => 'Минимум';
-
-  @override
-  String get serviceRequests => 'Запросы на услуги';
-
-  @override
-  String get userNotFound => 'Аккаунт с этим email не найден.';
-
-  @override
-  String get wrongPassword => 'Неверный пароль.';
-
-  @override
-  String get userDisabled => 'Этот аккаунт был отключен.';
-
-  @override
-  String get tooManyRequests =>
-      'Слишком много неудачных попыток. Пожалуйста, попробуйте позже.';
-
-  @override
-  String get signInFailed => 'Вход не выполнен. Пожалуйста, попробуйте снова.';
-
-  @override
-  String get phoneSignInNotSupported =>
-      'Вход по телефону требует проверки. Пожалуйста, используйте email.';
+  String get startConversation => 'Начните разговор';
 
   @override
   String get lastMessage => 'Последнее сообщение';
@@ -1887,7 +1565,455 @@ class AppLocalizationsRu extends AppLocalizations {
   String get messageCopied => 'Сообщение скопировано';
 
   @override
-  String get areYouSure => 'Вы уверены?';
+  String get bookAppointment => 'Забронировать встречу';
+
+  @override
+  String get pleaseSelectDate => 'Пожалуйста, выберите дату';
+
+  @override
+  String get pleaseSelectTime => 'Пожалуйста, выберите время';
+
+  @override
+  String get pleaseSelectBusiness => 'Пожалуйста, выберите бизнес';
+
+  @override
+  String get publishType => 'Тип публикации';
+
+  @override
+  String get selectType => 'Выберите тип';
+
+  @override
+  String get businessServiceProposal => 'Услуга';
+
+  @override
+  String get request => 'Запрос';
+
+  @override
+  String get serviceRequestInformation => 'Информация о запросе на услугу';
+
+  @override
+  String get loadingBusinesses => 'Загрузка бизнесов...';
+
+  @override
+  String get selectBusiness => 'Выбрать бизнес';
+
+  @override
+  String get selectBusinessHint => 'Выберите бизнес';
+
+  @override
+  String get serviceName => 'Название услуги';
+
+  @override
+  String get enterServiceName => 'Введите название услуги';
+
+  @override
+  String get pleaseEnterServiceName => 'Пожалуйста, введите название услуги';
+
+  @override
+  String get preferredDate => 'Предпочтительная дата';
+
+  @override
+  String get preferredTime => 'Предпочтительное время';
+
+  @override
+  String get preferredDateRange => 'Предпочитаемый диапазон дат';
+
+  @override
+  String get enterBookingDescription =>
+      'Введите описание бронирования или особые пожелания...';
+
+  @override
+  String get submitBooking => 'Отправить запрос';
+
+  @override
+  String get bookingRequestSent => 'Запрос на бронирование успешно отправлен!';
+
+  @override
+  String get myRecentBookings => 'Мои недавние бронирования';
+
+  @override
+  String get viewAll => 'Посмотреть все';
+
+  @override
+  String get myBookings => 'Бронирования';
+
+  @override
+  String get noBookings => 'Пока нет бронирований';
+
+  @override
+  String get pending => 'В ожидании';
+
+  @override
+  String get accepted => 'Принято';
+
+  @override
+  String get inProgress => 'В процессе';
+
+  @override
+  String get completed => 'Завершено';
+
+  @override
+  String get rejected => 'Отклонено';
+
+  @override
+  String get cancelled => 'Отменено';
+
+  @override
+  String get confirmed => 'Подтверждено';
+
+  @override
+  String get created => 'Создано';
+
+  @override
+  String get status => 'Статус';
+
+  @override
+  String get bookingDetails => 'Детали бронирования';
+
+  @override
+  String get serviceDetails => 'Детали услуги';
+
+  @override
+  String get service => 'Услуга';
+
+  @override
+  String get scheduledDate => 'Запланированная дата';
+
+  @override
+  String get scheduledTime => 'Запланированное время';
+
+  @override
+  String get estimatedPrice => 'Предварительная цена';
+
+  @override
+  String get finalPrice => 'Итоговая цена';
+
+  @override
+  String get businessNotes => 'Заметки бизнеса';
+
+  @override
+  String get customer => 'Клиент';
+
+  @override
+  String get general => 'Общие';
+
+  @override
+  String get productDetails => 'Детали услуги';
+
+  @override
+  String get productInfo => 'Информация об услуге';
+
+  @override
+  String get returns => 'Возвраты';
+
+  @override
+  String get youMayAlsoLike => 'Вам также может понравиться';
+
+  @override
+  String get buyNow => 'Купить сейчас';
+
+  @override
+  String get unitPrice => 'Цена за единицу';
+
+  @override
+  String get totalPrice => 'Общая цена';
+
+  @override
+  String get addToCart => 'Добавить в корзину';
+
+  @override
+  String reviewsCount(int count) {
+    return '($count отзывов)';
+  }
+
+  @override
+  String get size => 'Размер';
+
+  @override
+  String get bust => 'Обхват груди';
+
+  @override
+  String get waist => 'Талия';
+
+  @override
+  String get hips => 'Бедра';
+
+  @override
+  String get sizeGuide => 'Таблица размеров';
+
+  @override
+  String get storePickupAvailability => 'Доступность самовывоза';
+
+  @override
+  String get selectSizeToCheck =>
+      'Выберите размер, чтобы проверить наличие в магазинах и варианты самовывоза.';
+
+  @override
+  String get checkStores => 'Проверить магазины';
+
+  @override
+  String get availableInStock => 'В наличии';
+
+  @override
+  String get currentlyUnavailable => 'Временно недоступно';
+
+  @override
+  String get selectSize => 'Выберите размер';
+
+  @override
+  String get quantity => 'Количество';
+
+  @override
+  String get selectColor => 'Выберите цвет';
+
+  @override
+  String get returnPolicy =>
+      'Бесплатный предоплаченный возврат и обмен для заказов, отправленных в США. Получите возврат средств быстрее с помощью простого онлайн-возврата и распечатайте БЕСПЛАТНУЮ предоплаченную этикетку возврата SmartLabel@ онлайн! Верните или обменяйте любой неиспользованный или дефектный товар по почте или в одном из наших магазинов в США или Канаде. Товары, изготовленные на заказ, не могут быть отменены, обменены или возвращены.';
+
+  @override
+  String get reviews => 'Отзывы';
+
+  @override
+  String get noReviews => 'Пока нет отзывов';
+
+  @override
+  String get reviewsWillAppearHere =>
+      'Отзывы появятся здесь, когда клиенты оставят их.';
+
+  @override
+  String get noRatings => 'Нет оценок';
+
+  @override
+  String basedOnReviews(int count) {
+    return 'На основе $count отзывов';
+  }
+
+  @override
+  String starRating(int count) {
+    return '$count звезд';
+  }
+
+  @override
+  String get imageUrl => 'URL изображения';
+
+  @override
+  String get image_chooseFromGallery => 'Выбрать из галереи';
+
+  @override
+  String get image_uploadFromFile => 'Загрузить файл';
+
+  @override
+  String get image_takePhoto => 'Сделать фото';
+
+  @override
+  String get image_removeImage => 'Удалить изображение';
+
+  @override
+  String get image_changeImage => 'Изменить изображение';
+
+  @override
+  String get image_uploadImage => 'Загрузить изображение';
+
+  @override
+  String get image_tapToReplaceOrPreview =>
+      'Нажмите, чтобы заменить или просмотреть';
+
+  @override
+  String get image_chooseFromGalleryOrCamera =>
+      'Выберите из галереи или камеры';
+
+  @override
+  String get image_tapToUpload => 'Нажмите для загрузки';
+
+  @override
+  String get image_uploading => 'Загрузка...';
+
+  @override
+  String get upload => 'Загрузить';
+
+  @override
+  String get remove => 'Удалить';
+
+  @override
+  String get translate => 'Перевести';
+
+  @override
+  String get translating => 'Перевод...';
+
+  @override
+  String get translationFailed => 'Ошибка перевода';
+
+  @override
+  String get originalText => 'Оригинальный текст';
+
+  @override
+  String get translatedText => 'Переведенный текст';
+
+  @override
+  String get showOriginal => 'Показать оригинал';
+
+  @override
+  String get showTranslated => 'Показать перевод';
+
+  @override
+  String get createPost => 'Создать публикацию';
+
+  @override
+  String get whatWouldYouLikeToPost => 'Что вы хотите опубликовать?';
+
+  @override
+  String get chooseContentType =>
+      'Выберите тип контента, который хотите опубликовать';
+
+  @override
+  String get postTypeEvent => 'Событие';
+
+  @override
+  String get postTypeEventSubtitle => 'Мастерская, встреча, распродажа';
+
+  @override
+  String get postTypeService => 'Услуга';
+
+  @override
+  String get postTypeServiceSubtitle => 'Консультация, ремонт и т.д.';
+
+  @override
+  String get postTypeProduct => 'Товар';
+
+  @override
+  String get postTypeProductSubtitle => 'Продажа товаров и предметов';
+
+  @override
+  String get postTypeRequest => 'Запрос';
+
+  @override
+  String get postTypeRequestSubtitle => 'Запросите материалы/помощь';
+
+  @override
+  String get pleaseSelectTypeFirst => 'Пожалуйста, сначала выберите тип';
+
+  @override
+  String get requestFromBusiness => 'Запрос от (бизнеса) *';
+
+  @override
+  String get whatDoYouNeed => 'Что вам нужно? *';
+
+  @override
+  String get whatDoYouNeedHint => 'Напр., Ищу канцелярские товары';
+
+  @override
+  String get autoLocate => 'Автоматическое определение';
+
+  @override
+  String get currentLocation => 'Текущее местоположение';
+
+  @override
+  String get searchLocations => 'Поиск местоположений...';
+
+  @override
+  String get selectLocation => 'Выбрать местоположение';
+
+  @override
+  String get turnOnLocationServices =>
+      'Включите службы геолокации в настройках устройства, чтобы искать магазины по текущему местоположению. Вы все еще можете искать по стране/региону, городу или почтовому индексу.';
+
+  @override
+  String get locationServicesTurnedOff => 'Ваши службы геолокации отключены.';
+
+  @override
+  String get placeDetails => 'Детали места';
+
+  @override
+  String get locationInformation => 'Информация о местоположении';
+
+  @override
+  String get placeInformation => 'Информация о месте';
+
+  @override
+  String get noSavedPlaces => 'Нет сохраненных мест';
+
+  @override
+  String get savedPlacesWillAppearHere =>
+      'Ваши сохраненные места появятся здесь';
+
+  @override
+  String get wallet => 'Кошелек';
+
+  @override
+  String get walletHistory => 'История кошелька';
+
+  @override
+  String get returnText => 'Возврат';
+
+  @override
+  String get yourCurrentBalance => 'Ваш текущий баланс';
+
+  @override
+  String get emptyWalletHistory => 'Пустая история кошелька';
+
+  @override
+  String get emptyWalletDescription =>
+      'История транзакций вашего кошелька появится здесь после первой транзакции.';
+
+  @override
+  String get chargeBalance => '+ Пополнить баланс';
+
+  @override
+  String get continueShopping => 'Продолжить покупки';
+
+  @override
+  String get checkout => 'Оформить заказ';
+
+  @override
+  String get addedToCart => 'Добавлено в корзину';
+
+  @override
+  String get clickCheckoutToComplete =>
+      'Нажмите кнопку оформления заказа, чтобы завершить процесс покупки.';
+
+  @override
+  String get ordered => 'Заказано';
+
+  @override
+  String get processing => 'Обработка';
+
+  @override
+  String get packed => 'Упаковано';
+
+  @override
+  String get shipped => 'Отправлено';
+
+  @override
+  String get delivered => 'Доставлено';
+
+  @override
+  String get canceled => 'Отменено';
+
+  @override
+  String get order => 'Заказ';
+
+  @override
+  String get getFullCode => 'Получить полный код';
+
+  @override
+  String get shippingInformation => 'Информация о доставке';
+
+  @override
+  String placedOn(String date) {
+    return 'Размещено $date';
+  }
+
+  @override
+  String get cvv => 'CVV';
+
+  @override
+  String get searchCountries => 'Поиск стран...';
+
+  @override
+  String get all => 'Все';
+
+  @override
+  String get selectTime => 'Выбрать время';
 
   @override
   String get selectDateRange => 'Выберите диапазон дат';
@@ -1903,6 +2029,12 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get done => 'Готово';
+
+  @override
+  String get today => 'Сегодня';
+
+  @override
+  String get tomorrow => 'Завтра';
 
   @override
   String get sundayShort => 'Вс';
@@ -1971,12 +2103,6 @@ class AppLocalizationsRu extends AppLocalizations {
   String get selectYear => 'Выбрать год';
 
   @override
-  String get today => 'Сегодня';
-
-  @override
-  String get tomorrow => 'Завтра';
-
-  @override
   String get week => 'Неделя';
 
   @override
@@ -2037,75 +2163,110 @@ class AppLocalizationsRu extends AppLocalizations {
   String get minute => 'Минута';
 
   @override
-  String get confirm => 'Подтвердить';
-
-  @override
   String get ticketPrice => 'Цена билета';
-
-  @override
-  String get chooseCategoryDescription =>
-      'Выберите категорию, которая лучше всего описывает ваш бизнес.';
-
-  @override
-  String get provideBusinessDetails => 'Укажите детали вашего бизнеса.';
-
-  @override
-  String get uploadLogoDescription =>
-      'Загрузите логотип, чтобы выделить ваш бизнес.';
-
-  @override
-  String get tellUsAboutCustomers => 'Расскажите нам о ваших клиентах.';
-
-  @override
-  String get addContactInformation =>
-      'Добавьте контактную информацию, чтобы клиенты могли с вами связаться.';
-
-  @override
-  String get completeBusinessProfile =>
-      'Добавьте фотографии и укажите часы работы, чтобы завершить профиль бизнеса.';
-
-  @override
-  String get food => 'Еда';
-
-  @override
-  String get bookings => 'Бронирования';
-
-  @override
-  String get confirmed => 'Подтверждено';
-
-  @override
-  String get details => 'Детали';
 
   @override
   String get applyToAllSelectedDays => 'Применить ко всем выбранным дням';
 
   @override
+  String get next => 'Далее';
+
+  @override
+  String get previous => 'Назад';
+
+  @override
+  String get back => 'Назад';
+
+  @override
   String get prev => 'Назад';
 
   @override
-  String get select => 'Выбрать';
+  String get step => 'Шаг';
 
   @override
-  String get timeframe24h => '24ч';
-
-  @override
-  String get timeframe7d => '7д';
-
-  @override
-  String get timeframe30d => '30д';
-
-  @override
-  String get timeframe90d => '90д';
-
-  @override
-  String get calendar => 'Календарь';
-
-  @override
-  String get custom => 'Пользовательский';
+  String get confirm => 'Подтвердить';
 
   @override
   String get ok => 'ОК';
 
   @override
-  String get or => 'или';
+  String get send => 'Отправить';
+
+  @override
+  String get cancel => 'Отмена';
+
+  @override
+  String get delete => 'Удалить';
+
+  @override
+  String get edit => 'Редактировать';
+
+  @override
+  String get select => 'Выбрать';
+
+  @override
+  String get details => 'Детали';
+
+  @override
+  String get description => 'Описание';
+
+  @override
+  String get information => 'Информация';
+
+  @override
+  String get offers => 'Акции';
+
+  @override
+  String get visit => 'Посещение';
+
+  @override
+  String get newItemsFreeShipping => 'Новые места \nБесплатно';
+
+  @override
+  String get blackFriday => 'Черная \nпятница';
+
+  @override
+  String get collection => 'Коллекция';
+
+  @override
+  String get grabYoursNow => 'Получите \nсейчас';
+
+  @override
+  String get summerSale => 'ЛЕТНЯЯ \nРАСПРОДАЖА';
+
+  @override
+  String get specialOffer => 'СПЕЦИАЛЬНОЕ ПРЕДЛОЖЕНИЕ';
+
+  @override
+  String get shopNow => 'Смотреть сейчас';
+
+  @override
+  String percentOff(int percent) {
+    return '$percent% скидка';
+  }
+
+  @override
+  String upToPercentOff(int percent) {
+    return 'ДО $percent% СКИДКА';
+  }
+
+  @override
+  String get favoritesEmpty => 'Избранное пусто';
+
+  @override
+  String get addToFavorites => 'Добавьте места в избранное';
+
+  @override
+  String get passwordRecovery => 'Восстановление пароля';
+
+  @override
+  String get enterEmailForRecovery =>
+      'Введите ваш email для восстановления пароля';
+
+  @override
+  String get passwordResetEmailSent =>
+      'Ссылка для сброса пароля была отправлена на ваш email.';
+
+  @override
+  String get areYouSure => 'Вы уверены?';
 }

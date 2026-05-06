@@ -353,9 +353,9 @@ class _BookingScreenState extends State<BookingScreen> {
       if (mounted) {
         final errorMsg = e.toString();
         final isAuthError = errorMsg.contains('401') ||
-            errorMsg.contains('Unauthorized') ||
-            errorMsg.contains('Authentication required') ||
-            errorMsg.contains('invalid_token');
+            errorMsg.contains(AppLocalizations.of(context)!.unauthorized) ||
+            errorMsg.contains(AppLocalizations.of(context)!.authenticationRequired) ||
+            errorMsg.contains(AppLocalizations.of(context)!.invalid_token);
 
         AppToast.show(context,
             message: isAuthError

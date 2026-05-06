@@ -1,8 +1,67 @@
+import 'package:expandly/dev_preview.dart';
 import 'package:expandly/models/product_model.dart';
 import 'package:expandly/services/availability_service.dart';
 import 'package:expandly/services/backend_api_service.dart';
 
 class BusinessService {
+  static List<BusinessModel> _previewBusinesses() {
+    final previewItems = [
+      ...demoPopularBusinesses,
+      ...demoFeaturedBusinesses,
+      ...demoRecommendedBusinesses,
+    ];
+
+    return previewItems.asMap().entries.map((entry) {
+      final index = entry.key;
+      final business = entry.value;
+      final map = business.toMap();
+      return BusinessModel.fromMap(
+        {
+          ...map,
+          'ownerId': index < 3 ? 'preview-owner' : 'preview-partner',
+          'isVerified': true,
+          'isVisible': true,
+          'isPopular': index < demoPopularBusinesses.length,
+          'isFeatured': index >= demoPopularBusinesses.length &&
+              index < demoPopularBusinesses.length + demoFeaturedBusinesses.length,
+          'isRecommended': index >=
+              demoPopularBusinesses.length + demoFeaturedBusinesses.length,
+        },
+        'preview-business-${index + 1}',
+      );
+    }).toList();
+  }
+
+  static List<BusinessModel> _filterPreviewBusinesses(
+    List<BusinessModel> items, {
+    String? category,
+    int? limit,
+    String? query,
+    bool? featured,
+    bool? recommended,
+  }) {
+    var filtered = items.where((item) {
+      final matchesCategory =
+          category == null || category.isEmpty || item.category == category;
+      final matchesQuery = query == null ||
+          query.isEmpty ||
+          item.title.toLowerCase().contains(query.toLowerCase()) ||
+          item.description.toLowerCase().contains(query.toLowerCase());
+      final matchesFeatured = featured == null || item.isFeatured == featured;
+      final matchesRecommended =
+          recommended == null || item.isRecommended == recommended;
+      return matchesCategory &&
+          matchesQuery &&
+          matchesFeatured &&
+          matchesRecommended;
+    }).toList();
+
+    if (limit != null && filtered.length > limit) {
+      filtered = filtered.take(limit).toList();
+    }
+    return filtered;
+  }
+
   static Future<List<BusinessModel>> getBusinesses({
     String? category,
     int? limit,
@@ -12,6 +71,17 @@ class BusinessService {
     bool? featured,
     bool? recommended,
   }) async {
+    if (isDevPreviewMode()) {
+      return _filterPreviewBusinesses(
+        _previewBusinesses(),
+        category: category,
+        limit: limit,
+        query: query,
+        featured: featured,
+        recommended: recommended,
+      );
+    }
+
     final response = await BackendApiService.getClient(
       '/client/businesses',
       queryParameters: {
@@ -74,6 +144,14 @@ class BusinessService {
   }
 
   static Future<BusinessModel?> getBusinessById(String businessId) async {
+    if (isDevPreviewMode()) {
+      final previewBusinesses = _previewBusinesses();
+      return previewBusinesses.firstWhere(
+        (item) => item.id == businessId,
+        orElse: () => previewBusinesses.first,
+      );
+    }
+
     final response = await BackendApiService.getClient(
       '/client/businesses/$businessId',
     );
@@ -106,6 +184,12 @@ class BusinessService {
   }
 
   static Future<List<BusinessModel>> getPartnershipBusinesses() async {
+    if (isDevPreviewMode()) {
+      return _previewBusinesses()
+          .where((item) => item.ownerId != 'preview-owner')
+          .toList();
+    }
+
     final response =
         await BackendApiService.getBusiness('/business/partnerships');
     final items = (response['data'] as List<dynamic>? ?? const [])
@@ -121,6 +205,12 @@ class BusinessService {
   }
 
   static Future<List<BusinessModel>> getMyBusinesses() async {
+    if (isDevPreviewMode()) {
+      return _previewBusinesses()
+          .where((item) => item.ownerId == 'preview-owner')
+          .toList();
+    }
+
     final response =
         await BackendApiService.getBusiness('/business/businesses');
     final items = (response['data'] as List<dynamic>? ?? const [])

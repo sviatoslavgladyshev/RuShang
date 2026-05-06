@@ -19,7 +19,7 @@ extension _MyBusinessesScreenEditorSheet on _MyBusinessesScreenState {
       services = results[1] as List<BusinessServiceCatalogModel>;
     } catch (error) {
       if (!mounted) return;
-      AppToast.show(context, message: error.toString());
+      AppToast.showError(context, error);
       return;
     }
 
@@ -281,7 +281,7 @@ extension _MyBusinessesScreenEditorSheet on _MyBusinessesScreenState {
                           }
                         } catch (error) {
                           if (context.mounted) {
-                            AppToast.show(context, message: error.toString());
+                            AppToast.showError(context, error);
                           }
                         }
                       },
@@ -380,7 +380,7 @@ extension _MyBusinessesScreenEditorSheet on _MyBusinessesScreenState {
               } catch (error) {
                 setModalState(() => isSaving = false);
                 if (context.mounted) {
-                  AppToast.show(context, message: error.toString());
+                  AppToast.showError(context, error);
                 }
               }
             }

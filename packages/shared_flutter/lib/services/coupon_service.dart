@@ -1,3 +1,4 @@
+import 'package:expandly/dev_preview.dart';
 import 'package:expandly/services/backend_api_service.dart';
 import 'package:expandly/services/service_request_service.dart';
 
@@ -118,10 +119,46 @@ class CouponModel {
 }
 
 class CouponService {
+  static List<CouponModel> _previewCoupons({String? businessId}) {
+    final now = DateTime.now();
+    return [
+      CouponModel(
+        id: 'preview-coupon-1',
+        businessId: businessId ?? 'preview-business-1',
+        title: 'Lunch 20% Off',
+        description: 'Valid for weekday lunch reservations.',
+        code: 'LUNCH20',
+        type: 'percentage',
+        value: 20,
+        validFrom: now.subtract(const Duration(days: 5)),
+        validUntil: now.add(const Duration(days: 20)),
+        usageCount: 12,
+      ),
+      CouponModel(
+        id: 'preview-coupon-2',
+        businessId: businessId ?? 'preview-business-2',
+        title: '¥80 Welcome Discount',
+        description: 'For first-time customers only.',
+        code: 'WELCOME80',
+        type: 'fixed',
+        value: 80,
+        minimumSpend: 300,
+        validFrom: now.subtract(const Duration(days: 2)),
+        validUntil: now.add(const Duration(days: 14)),
+        usageCount: 5,
+        firstTimeCustomerOnly: true,
+      ),
+    ];
+  }
+
   static Future<List<CouponModel>> getBusinessCoupons(
     String businessId, {
     bool publicOnly = true,
   }) async {
+    if (isDevPreviewMode()) {
+      return _previewCoupons(businessId: businessId);
+    }
+
     final response = publicOnly
         ? await BackendApiService.getClient(
             '/client/businesses/$businessId/coupons')
@@ -135,6 +172,10 @@ class CouponService {
   }
 
   static Future<List<CouponModel>> getMyCoupons({String? businessId}) async {
+    if (isDevPreviewMode()) {
+      return _previewCoupons(businessId: businessId);
+    }
+
     final response = await BackendApiService.getBusiness(
       '/business/coupons',
       queryParameters: {

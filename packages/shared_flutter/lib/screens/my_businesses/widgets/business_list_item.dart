@@ -1,16 +1,16 @@
 part of '../views/my_businesses_screen.dart';
+// import 'package:expandly/l10n/app_localizations.dart';
 
 class _MyBusinessesEmptyState extends StatelessWidget {
   const _MyBusinessesEmptyState({
     required this.onAddBusiness,
-    required this.onRefresh,
   });
 
   final VoidCallback onAddBusiness;
-  final VoidCallback onRefresh;
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
     return Center(
       child: Padding(
         padding: const EdgeInsets.all(defaultPadding * 2),
@@ -24,13 +24,13 @@ class _MyBusinessesEmptyState extends StatelessWidget {
             ),
             const SizedBox(height: defaultPadding),
             Text(
-              'No businesses are connected to this account yet.',
+              l10n.myBusinessesEmptyTitle,
               style: Theme.of(context).textTheme.titleMedium,
               textAlign: TextAlign.center,
             ),
             const SizedBox(height: 8),
             Text(
-              'Add your first listing here, then come back anytime to add another business under the same account.',
+              l10n.myBusinessesEmptyDescription,
               style: Theme.of(context).textTheme.bodyMedium,
               textAlign: TextAlign.center,
             ),
@@ -39,13 +39,17 @@ class _MyBusinessesEmptyState extends StatelessWidget {
               width: double.infinity,
               child: ShadcnPrimaryButton(
                 onPressed: onAddBusiness,
-                child: const Text('Add business'),
+                child: Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Icon(Icons.add,
+                        size: 18,
+                        color: Theme.of(context).colorScheme.onSecondary),
+                    const SizedBox(width: 8),
+                    Text(l10n.addBusiness),
+                  ],
+                ),
               ),
-            ),
-            const SizedBox(height: 12),
-            ShadcnGhostButton(
-              onPressed: onRefresh,
-              child: const Text('Refresh'),
             ),
           ],
         ),
@@ -67,9 +71,12 @@ class _BusinessListItem extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
     final statusText = business.isVisible
-        ? (business.isVerified ? 'Visible · Verified' : 'Visible')
-        : 'Hidden';
+        ? (business.isVerified
+            ? l10n.businessStatusVisibleVerified
+            : l10n.businessStatusVisible)
+        : l10n.businessStatusHidden;
 
     return AppCard(
       margin: const EdgeInsets.only(bottom: defaultPadding),
@@ -150,7 +157,7 @@ class _BusinessListItem extends StatelessWidget {
             const SizedBox(height: defaultPadding),
             _DetailLine(
               icon: Icons.location_on_outlined,
-              text: business.address ?? 'No address added yet',
+              text: business.address ?? l10n.noAddressAddedYet,
             ),
             const SizedBox(height: 8),
             _DetailLine(
@@ -179,14 +186,14 @@ class _BusinessListItem extends StatelessWidget {
                 Expanded(
                   child: ShadcnGhostButton(
                     onPressed: onViewListing,
-                    child: const Text('View Listing'),
+                    child: Text(l10n.viewListing),
                   ),
                 ),
                 const SizedBox(width: defaultPadding),
                 Expanded(
                   child: ShadcnPrimaryButton(
                     onPressed: onEdit,
-                    child: const Text('Edit & Hours'),
+                    child: Text(l10n.editAndHours),
                   ),
                 ),
               ],

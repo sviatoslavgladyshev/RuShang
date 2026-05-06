@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'dart:convert';
 
+import 'package:expandly/dev_preview.dart';
 import 'package:intl/intl.dart';
 import 'package:expandly/services/backend_api_service.dart';
 import 'package:expandly/utils/account_type_manager.dart';
@@ -505,6 +506,10 @@ class ServiceRequestService {
 
   static Future<List<ServiceRequestModel>> getUserRequests(
       {String? status}) async {
+    if (isDevPreviewMode()) {
+      return getSampleRequests(status: status);
+    }
+
     final response = await BackendApiService.getClient(
       '/client/bookings',
       queryParameters: {
@@ -525,6 +530,10 @@ class ServiceRequestService {
 
   static Future<List<ServiceRequestModel>> getBusinessRequests(
       {String? status}) async {
+    if (isDevPreviewMode()) {
+      return getSampleRequests(status: status);
+    }
+
     final response = await BackendApiService.getBusiness(
       '/business/bookings',
       queryParameters: {

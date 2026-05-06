@@ -2,6 +2,7 @@ import 'dart:async';
 import 'dart:math';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:hugeicons/hugeicons.dart';
 import 'package:expandly/constants.dart';
 
 // ============================================================================
@@ -94,7 +95,7 @@ class AppTopBar extends StatelessWidget implements PreferredSizeWidget {
     this.backgroundColor,
     this.height = 52,
     this.centerTitle = false,
-    this.titleSpacing = 8,
+    this.titleSpacing = 13,
   });
 
   @override
@@ -104,6 +105,11 @@ class AppTopBar extends StatelessWidget implements PreferredSizeWidget {
   Widget build(BuildContext context) {
     final canPop = Navigator.of(context).canPop();
     final showBack = showBackButton && canPop;
+    final titleStyle = Theme.of(context).textTheme.titleMedium?.copyWith(
+          fontWeight: FontWeight.w700,
+          color: Theme.of(context).colorScheme.onSurface,
+          fontSize: 18,
+        );
 
     return Container(
       height: height,
@@ -127,12 +133,20 @@ class AppTopBar extends StatelessWidget implements PreferredSizeWidget {
           if (centerTitle)
             Expanded(
               child: Center(
-                child: title ?? const SizedBox.shrink(),
+                child: DefaultTextStyle(
+                  style: titleStyle ?? const TextStyle(),
+                  child: title ?? const SizedBox.shrink(),
+                ),
               ),
             )
           else ...[
             if (leading != null || showBack) SizedBox(width: titleSpacing),
-            Expanded(child: title ?? const SizedBox.shrink()),
+            Expanded(
+              child: DefaultTextStyle(
+                style: titleStyle ?? const TextStyle(),
+                child: title ?? const SizedBox.shrink(),
+              ),
+            ),
           ],
           if (actions != null) ...actions!,
         ],
@@ -159,10 +173,12 @@ class _AppBackButton extends StatelessWidget {
                 Theme.of(context).colorScheme.onSurface.withValues(alpha: 0.15),
           ),
         ),
-        child: Icon(
-          Icons.arrow_back_ios_new,
-          size: 16,
-          color: Theme.of(context).colorScheme.onSurface,
+        child: Center(
+          child: HugeIcon(
+            icon: HugeIcons.strokeRoundedArrowLeft01,
+            size: 23,
+            color: Theme.of(context).colorScheme.onSurface,
+          ),
         ),
       ),
     );
@@ -588,8 +604,8 @@ class _AppExpansionTileState extends State<AppExpansionTile>
                 Expanded(child: widget.title),
                 RotationTransition(
                   turns: _rotation,
-                  child: Icon(
-                    Icons.expand_more,
+                  child: HugeIcon(
+                    icon: HugeIcons.strokeRoundedArrowDown01,
                     size: 20,
                     color: _expanded
                         ? (widget.iconColor ??
@@ -658,8 +674,8 @@ class AppPopupMenu<T> extends StatelessWidget {
       child: Padding(
         padding: padding ?? const EdgeInsets.all(8),
         child: icon ??
-            Icon(
-              Icons.more_vert,
+            HugeIcon(
+              icon: HugeIcons.strokeRoundedMoreVertical,
               color: Theme.of(context).colorScheme.onSurface,
             ),
       ),
@@ -1412,7 +1428,8 @@ class AppCheckbox extends StatelessWidget {
           ),
         ),
         child: value
-            ? Icon(Icons.check,
+            ? HugeIcon(
+                icon: HugeIcons.strokeRoundedTick02,
                 size: size * 0.7,
                 color: value ? Colors.white : Colors.transparent)
             : null,

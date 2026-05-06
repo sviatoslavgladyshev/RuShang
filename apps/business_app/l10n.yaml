@@ -1,0 +1,5 @@
+arb-dir: ../../packages/shared_flutter/lib/l10n
+template-arb-file: app_en.arb
+output-dir: ../../packages/shared_flutter/lib/l10n
+output-localization-file: app_localizations.dart
+untranslated-messages-file: ../../packages/shared_flutter/lib/l10n/untranslated_messages.json

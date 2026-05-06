@@ -113,7 +113,7 @@ class BookingDetailsScreen extends StatelessWidget {
       }
     } catch (error) {
       if (!context.mounted) return;
-      AppToast.show(context, message: error.toString());
+      AppToast.showError(context, error);
     }
   }
 

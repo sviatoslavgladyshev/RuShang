@@ -4,6 +4,7 @@ import 'package:expandly/components/custom_ui.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:expandly/components/dot_indicators.dart';
 import 'package:expandly/constants.dart';
+import 'package:expandly/dev_preview.dart';
 import 'package:expandly/route/route_constants.dart';
 import 'package:expandly/main.dart';
 import 'package:expandly/l10n/app_localizations.dart';
@@ -189,6 +190,10 @@ class _AppOnboardingScreenState extends State<AppOnboardingScreen> {
                 ),
                 GestureDetector(
                   onTap: () async {
+                    if (shouldBypassDevPreviewActions()) {
+                      return;
+                    }
+
                     final prefs = await SharedPreferences.getInstance();
                     await prefs.setBool(
                       ProductContext.onboardingCompletedKey,
@@ -256,6 +261,10 @@ class _AppOnboardingScreenState extends State<AppOnboardingScreen> {
                         _pageIndex++;
                       });
                     } else {
+                      if (shouldBypassDevPreviewActions()) {
+                        return;
+                      }
+
                       final prefs = await SharedPreferences.getInstance();
                       await prefs.setBool(
                         ProductContext.onboardingCompletedKey,

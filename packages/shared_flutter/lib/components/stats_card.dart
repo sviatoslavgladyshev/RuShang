@@ -6,6 +6,7 @@ import 'package:expandly/core/text_styles.dart';
 Widget buildStatCard(BuildContext context, String title, String value,
     IconData icon, Color color) {
   final isDark = Theme.of(context).brightness == Brightness.dark;
+  final compactIconSize = MediaQuery.sizeOf(context).width < 380 ? 34.0 : 38.0;
   return AppCard(
     color: isDark ? Theme.of(context).cardColor : Colors.white,
     borderRadius: defaultBorderRadious,
@@ -15,7 +16,7 @@ Widget buildStatCard(BuildContext context, String title, String value,
     ),
     padding: const EdgeInsets.symmetric(
       horizontal: defaultPadding,
-      vertical: defaultPadding / 3,
+      vertical: defaultPadding / 4,
     ),
     child: Column(
       mainAxisSize: MainAxisSize.max,
@@ -27,29 +28,39 @@ Widget buildStatCard(BuildContext context, String title, String value,
           style: AppTextStyles.statLabel(context),
           maxLines: 1,
           overflow: TextOverflow.ellipsis,
+          softWrap: false,
         ),
-        const SizedBox(height: defaultPadding / 4),
+        const SizedBox(height: 3),
         Row(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           crossAxisAlignment: CrossAxisAlignment.center,
           children: [
             Expanded(
-              child: Text(
-                value,
-                style: AppTextStyles.statValue(context, color),
-                textAlign: TextAlign.start,
+              child: Align(
+                alignment: Alignment.centerLeft,
+                child: FittedBox(
+                  fit: BoxFit.scaleDown,
+                  alignment: Alignment.centerLeft,
+                  child: Text(
+                    value,
+                    style: AppTextStyles.statValue(context, color),
+                    textAlign: TextAlign.start,
+                    maxLines: 1,
+                    softWrap: false,
+                  ),
+                ),
               ),
             ),
-            const SizedBox(width: defaultPadding / 2),
+            const SizedBox(width: 6),
             Container(
-              width: 40,
-              height: 40,
+              width: compactIconSize,
+              height: compactIconSize,
               decoration: BoxDecoration(
                 color: color,
                 shape: BoxShape.circle,
               ),
               child: Center(
-                child: Icon(icon, color: Colors.white, size: 24),
+                child: Icon(icon, color: Colors.white, size: compactIconSize * 0.6),
               ),
             ),
           ],

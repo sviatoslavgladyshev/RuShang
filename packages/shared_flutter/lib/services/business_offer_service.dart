@@ -1,4 +1,5 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
+import 'package:expandly/dev_preview.dart';
 import 'package:expandly/services/firebase_backend_service.dart';
 
 class BusinessOfferModel {
@@ -82,6 +83,52 @@ class BusinessOfferModel {
 }
 
 class BusinessOfferService {
+  static List<BusinessOfferModel> _previewOffers() {
+    final now = DateTime.now();
+    return [
+      BusinessOfferModel(
+        id: 'preview-offer-1',
+        ownerId: 'preview-owner',
+        businessId: 'preview-business-1',
+        businessName: 'Preview Bistro',
+        businessImage: null,
+        businessCategory: 'Restaurants',
+        title: 'Brunch Set for Two',
+        description: 'Weekend brunch with complimentary dessert.',
+        discountPercent: 25,
+        originalPrice: 320,
+        offerPrice: 240,
+        promoCode: 'BRUNCH25',
+        termsAndConditions: 'Valid on weekends before 2 PM.',
+        views: 182,
+        clicks: 47,
+        isActive: true,
+        expiresAt: now.add(const Duration(days: 12)),
+        createdAt: now.subtract(const Duration(days: 3)),
+      ),
+      BusinessOfferModel(
+        id: 'preview-offer-2',
+        ownerId: 'preview-owner',
+        businessId: 'preview-business-2',
+        businessName: 'Preview Wellness',
+        businessImage: null,
+        businessCategory: 'Services',
+        title: 'New Client Package',
+        description: 'Introductory package for first-time appointments.',
+        discountPercent: 15,
+        originalPrice: 680,
+        offerPrice: 578,
+        promoCode: 'FIRST15',
+        termsAndConditions: 'One redemption per customer.',
+        views: 96,
+        clicks: 21,
+        isActive: true,
+        expiresAt: now.add(const Duration(days: 25)),
+        createdAt: now.subtract(const Duration(days: 7)),
+      ),
+    ];
+  }
+
   static Future<BusinessOfferModel?> create({
     String? businessId,
     required String title,
@@ -144,6 +191,15 @@ class BusinessOfferService {
     String? category,
     int limit = 20,
   }) async {
+    if (isDevPreviewMode()) {
+      final items = _previewOffers()
+          .where((offer) => category == null || offer.businessCategory == category)
+          .where((offer) => offer.isActive && !offer.isExpired)
+          .toList();
+      items.sort((a, b) => b.createdAt.compareTo(a.createdAt));
+      return items.take(limit).toList();
+    }
+
     final snapshot =
         await FirebaseBackendService.businessOffers.limit(limit * 3).get();
     final items = snapshot.docs
@@ -158,6 +214,12 @@ class BusinessOfferService {
 
   static Future<List<BusinessOfferModel>> getMyOffers(
       {bool activeOnly = false}) async {
+    if (isDevPreviewMode()) {
+      final items = _previewOffers();
+      if (!activeOnly) return items;
+      return items.where((offer) => offer.isActive && !offer.isExpired).toList();
+    }
+
     final ownerId = FirebaseBackendService.currentUserId;
     if (ownerId == null) return [];
 

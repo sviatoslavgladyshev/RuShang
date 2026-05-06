@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:expandly/app/product_context.dart';
+import 'package:expandly/components/app_toast.dart';
 import 'package:expandly/components/custom_ui.dart';
 import 'package:expandly/constants.dart';
+import 'package:expandly/dev_preview.dart';
 import 'package:expandly/entry_point.dart';
 import 'package:expandly/models/product_model.dart';
 import 'package:expandly/route/custom_page_route.dart';
@@ -39,6 +41,17 @@ class DevPreviewHubScreen extends StatefulWidget {
 class _DevPreviewHubScreenState extends State<DevPreviewHubScreen> {
   final TextEditingController _searchController = TextEditingController();
   String _filter = 'all';
+  bool _didOpenCodeTarget = false;
+
+  @override
+  void initState() {
+    super.initState();
+    if (_hasCodeTarget) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted) _openCodeTarget();
+      });
+    }
+  }
 
   @override
   void dispose() {
@@ -187,6 +200,32 @@ class _DevPreviewHubScreenState extends State<DevPreviewHubScreen> {
     setState(() => _filter = value);
   }
 
+  bool get _hasCodeTarget {
+    return configuredDevPreviewName.isNotEmpty || devPreviewComponentEnabled;
+  }
+
+  Future<void> _openCodeTarget() async {
+    if (_didOpenCodeTarget) return;
+    _didOpenCodeTarget = true;
+
+    final targetName = configuredDevPreviewName.isNotEmpty
+        ? configuredDevPreviewName
+        : devPreviewComponentTitle;
+    final item = _findPreviewItem(targetName, _buildPreviewItems());
+
+    if (item == null) {
+      _searchController.text = targetName;
+      setState(() {});
+      AppToast.show(
+        context,
+        message: 'No dev preview matches "$targetName".',
+      );
+      return;
+    }
+
+    await _openPreview(item);
+  }
+
   Future<void> _openPreview(_PreviewItem item) async {
     final previous = ProductContext.current;
     ProductContext.configure(item.product);
@@ -194,16 +233,54 @@ class _DevPreviewHubScreenState extends State<DevPreviewHubScreen> {
     await Navigator.of(context).push(
       createCustomPageRoute(
         child: _PreviewShell(item: item),
-        settings: RouteSettings(name: 'dev_preview:${item.route}'),
+        settings: RouteSettings(name: '/dev_preview/${item.route}'),
       ),
     );
 
     ProductContext.configure(previous);
   }
 
+  _PreviewItem? _findPreviewItem(String targetName, List<_PreviewItem> items) {
+    final normalizedTarget = _normalizePreviewLookup(targetName);
+    if (normalizedTarget.isEmpty) return null;
+
+    for (final item in items) {
+      if (_normalizePreviewLookup(item.title) == normalizedTarget ||
+          _normalizePreviewLookup(item.route) == normalizedTarget) {
+        return item;
+      }
+    }
+
+    for (final item in items) {
+      if (_normalizePreviewLookup(item.title).contains(normalizedTarget) ||
+          _normalizePreviewLookup(item.route).contains(normalizedTarget)) {
+        return item;
+      }
+    }
+
+    return null;
+  }
+
+  String _normalizePreviewLookup(String value) {
+    return value.toLowerCase().replaceAll(RegExp(r'[\s_\-#/]+'), '');
+  }
+
   List<_PreviewItem> _buildPreviewItems() {
     final sampleRequest = _sampleServiceRequest();
     return [
+      if (devPreviewComponentEnabled)
+        _PreviewItem.screen(
+          title: devPreviewComponentTitle,
+          route: 'code/component',
+          audience: devPreviewComponentProduct == RuShangProduct.business
+              ? _PreviewAudience.business
+              : _PreviewAudience.client,
+          product: devPreviewComponentProduct,
+          description: 'Component returned from buildDevPreviewComponent().',
+          builder: (_) => const _CodeComponentPreviewScreen(
+            title: devPreviewComponentTitle,
+          ),
+        ),
       _PreviewItem.screen(
         title: 'Entry Point App Shell (Client)',
         route: '$entryPointScreenRoute#client',
@@ -245,17 +322,19 @@ class _DevPreviewHubScreenState extends State<DevPreviewHubScreen> {
         builder: (_) => const LoginScreen(),
       ),
       _PreviewItem.screen(
-        title: 'Sign Up (Client)',
-        route: '$signUpScreenRoute#client',
-        audience: _PreviewAudience.client,
-        product: RuShangProduct.client,
-        builder: (_) => const SignUpScreen(),
-      ),
-      _PreviewItem.screen(
         title: 'Sign Up (Business)',
         route: '$signUpScreenRoute#business',
         audience: _PreviewAudience.business,
         product: RuShangProduct.business,
+        builder: (_) => const SignUpScreen(),
+      ),
+      _PreviewItem.screen(
+        title: 'Sign Up (Business · Step 2)',
+        route: '$signUpScreenRoute#business_step2',
+        audience: _PreviewAudience.business,
+        product: RuShangProduct.business,
+        description: 'Forces signup business details step for UI tuning.',
+        previewArgs: const {'step': '2', 'mock': 'true'},
         builder: (_) => const SignUpScreen(),
       ),
       _PreviewItem.screen(
@@ -347,7 +426,7 @@ class _DevPreviewHubScreenState extends State<DevPreviewHubScreen> {
         description: 'Uses a preview business target.',
         builder: (_) => const StartChatScreen(
           businessId: 'preview-business',
-          businessName: 'Preview Business',
+          businessName: '',
           businessOwnerId: 'preview-owner',
         ),
       ),
@@ -772,9 +851,59 @@ class _PreviewShell extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return item.kind == _PreviewKind.model
-        ? _ModelPreviewScreen(item: item)
-        : item.builder!(context);
+    if (item.kind == _PreviewKind.model) {
+      return _ModelPreviewScreen(item: item);
+    }
+
+    return DevPreviewArgsScope(
+      args: item.previewArgs,
+      child: Builder(
+        builder: (scopedContext) => item.builder!(scopedContext),
+      ),
+    );
+  }
+}
+
+class _CodeComponentPreviewScreen extends StatelessWidget {
+  const _CodeComponentPreviewScreen({required this.title});
+
+  final String title;
+
+  @override
+  Widget build(BuildContext context) {
+    final component = buildDevPreviewComponent(context);
+    if (component == null) {
+      return AppScaffold(
+        appBar: AppTopBar(
+          showBackButton: true,
+          title: Text(title),
+        ),
+        body: const Center(
+          child: Padding(
+            padding: EdgeInsets.all(defaultPadding),
+            child: Text(
+              'buildDevPreviewComponent() returned null.',
+              textAlign: TextAlign.center,
+            ),
+          ),
+        ),
+      );
+    }
+
+    if (!devPreviewWrapComponent) return component;
+
+    return AppScaffold(
+      appBar: AppTopBar(
+        showBackButton: true,
+        title: Text(title),
+      ),
+      body: SafeArea(
+        child: SingleChildScrollView(
+          padding: const EdgeInsets.all(defaultPadding),
+          child: Center(child: component),
+        ),
+      ),
+    );
   }
 }
 
@@ -856,6 +985,7 @@ class _PreviewItem {
     required this.kind,
     required this.product,
     required this.description,
+    required this.previewArgs,
     this.builder,
     this.data,
   });
@@ -867,6 +997,7 @@ class _PreviewItem {
     required WidgetBuilder builder,
     RuShangProduct? product,
     String? description,
+    Map<String, String> previewArgs = const <String, String>{},
   }) {
     return _PreviewItem._(
       title: title,
@@ -875,6 +1006,7 @@ class _PreviewItem {
       kind: _PreviewKind.screen,
       product: product ?? _productFor(audience),
       description: description ?? 'Open this screen directly for UI work.',
+      previewArgs: previewArgs,
       builder: builder,
     );
   }
@@ -893,6 +1025,7 @@ class _PreviewItem {
       kind: _PreviewKind.model,
       product: _productFor(audience),
       description: description ?? 'Inspect a representative sample payload.',
+      previewArgs: const <String, String>{},
       data: data,
     );
   }
@@ -903,6 +1036,7 @@ class _PreviewItem {
   final _PreviewKind kind;
   final RuShangProduct product;
   final String description;
+  final Map<String, String> previewArgs;
   final WidgetBuilder? builder;
   final Map<String, dynamic>? data;
 

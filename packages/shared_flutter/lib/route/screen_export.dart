@@ -38,4 +38,5 @@ export '/screens/bookings/views/bookings_screen.dart';
 export '/screens/b2b/views/b2b_offers_screen.dart';
 export '/screens/b2b/views/create_b2b_offer_screen.dart';
 export '/screens/recommendations/views/all_recommendations_screen.dart';
+export '/screens/trending/views/all_trending_screen.dart';
 export '/screens/partnership_suggestions/views/all_partnership_suggestions_screen.dart';

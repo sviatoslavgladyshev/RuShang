@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_rating_bar/flutter_rating_bar.dart';
 import 'package:expandly/components/custom_ui.dart';
 import 'package:expandly/components/network_image_with_loader.dart';
 import 'package:expandly/constants.dart';
@@ -15,7 +14,7 @@ Color getCategoryColor(String category) {
   if (c.contains('restaurant') || c.contains('food') || c.contains('еда')) {
     return const Color(0xFFE63946);
   } else if (c.contains('entertainment') || c.contains('развлеч')) {
-    return const Color(0xFF06FFA5);
+    return const Color(0xFF00B887);
   } else if (c.contains('beauty') || c.contains('красот')) {
     return const Color(0xFFFF006E);
   } else if (c.contains('health') || c.contains('здоров')) {
@@ -37,6 +36,93 @@ Color getCategoryColor(String category) {
   }
 }
 
+IconData getCategoryIcon(String category) {
+  final c = category.toLowerCase();
+  if (c.contains('restaurant') || c.contains('food') || c.contains('еда')) {
+    return Icons.restaurant;
+  } else if (c.contains('entertainment') || c.contains('развлеч')) {
+    return Icons.music_note;
+  } else if (c.contains('beauty') || c.contains('красот')) {
+    return Icons.face;
+  } else if (c.contains('health') || c.contains('здоров')) {
+    return Icons.local_hospital;
+  } else if (c.contains('education') || c.contains('образован')) {
+    return Icons.school;
+  } else if (c.contains('sport') || c.contains('спорт')) {
+    return Icons.sports_soccer;
+  } else if (c.contains('shop') || c.contains('магазин')) {
+    return Icons.shopping_bag;
+  } else if (c.contains('service') || c.contains('услуг')) {
+    return Icons.build;
+  } else if (c.contains('business') || c.contains('бизнес')) {
+    return Icons.business;
+  } else if (c.contains('legal') || c.contains('юридич')) {
+    return Icons.gavel;
+  }
+  return Icons.category;
+}
+
+String _normalizeCategoryToken(String? value) {
+  if (value == null) return '';
+  final normalized = value
+      .toLowerCase()
+      .trim()
+      .replaceAll('&', 'and')
+      .replaceAll(RegExp(r'[^a-z0-9а-яё]+'), ' ')
+      .replaceAll(RegExp(r'\s+'), ' ')
+      .trim();
+  if (normalized.isEmpty) return '';
+
+  if (normalized == 'all' ||
+      normalized == 'all categories' ||
+      normalized == 'all category') {
+    return 'all';
+  }
+  if (normalized.contains('entertain') || normalized.contains('развлеч')) {
+    return 'entertainment';
+  }
+  if (normalized.contains('restaurant') ||
+      normalized.contains('food') ||
+      normalized.contains('еда') ||
+      normalized.contains('restoran')) {
+    return 'restaurants';
+  }
+  if (normalized.contains('service') || normalized.contains('услуг')) {
+    return 'services';
+  }
+  if (normalized.contains('shop') ||
+      normalized.contains('store') ||
+      normalized.contains('магаз')) {
+    return 'shops';
+  }
+  if (normalized.contains('business') || normalized.contains('бизнес')) {
+    return 'businesses';
+  }
+  if (normalized.contains('education') || normalized.contains('образова')) {
+    return 'education';
+  }
+  if (normalized.contains('health') || normalized.contains('medical') || normalized.contains('здоров')) {
+    return 'health';
+  }
+  if (normalized.contains('sport') || normalized.contains('спорт')) {
+    return 'sports';
+  }
+  if (normalized.contains('beauty') || normalized.contains('красот')) {
+    return 'beauty';
+  }
+  if (normalized.contains('legal') || normalized.contains('юрид')) {
+    return 'legal services';
+  }
+
+  return normalized;
+}
+
+bool _matchesCategory(String sourceCategory, String? selectedCategory) {
+  final selected = _normalizeCategoryToken(selectedCategory);
+  if (selected.isEmpty || selected == 'all') return true;
+  return _normalizeCategoryToken(sourceCategory) == selected;
+}
+
 TextStyle? dynamicSectionTitleStyle(BuildContext context) {
   final isLight = Theme.of(context).brightness == Brightness.light;
   final screenWidth = MediaQuery.of(context).size.width;
@@ -54,13 +140,10 @@ double _recommendationCardContentHeight(double cardWidth) {
   final vPad = (cardWidth * 0.026).clamp(3.0, 6.0);
   final catSize = (cardWidth * 0.062).clamp(9.0, 12.0);
   final titleSize = (cardWidth * 0.078).clamp(12.0, 15.0);
-  final starSize = (cardWidth * 0.08).clamp(11.0, 15.0);
   final contentHeight = (vPad * 2) +
       (catSize * 1.2) +
       (vPad * 0.35) +
       (titleSize * 1.15 * 2) +
-      (vPad * 0.35) +
-      starSize +
       2;
   return contentHeight.clamp(76.0, 92.0);
 }
@@ -81,24 +164,11 @@ double _recommendationCardTotalHeight(double cardWidth,
       _recommendationBadgeHeight(cardWidth);
 }
 
-double _trendingCardContentHeight(double cardWidth) {
-  final vPad = (cardWidth * 0.026).clamp(3.0, 6.0);
-  final catSize = (cardWidth * 0.06).clamp(9.0, 11.5);
-  final titleSize = (cardWidth * 0.075).clamp(11.5, 14.0);
-  final starSize = (cardWidth * 0.078).clamp(10.5, 14.0);
-  final contentHeight = (vPad * 2) +
-      (catSize * 1.2) +
-      (vPad * 0.35) +
-      (titleSize * 1.2 * 2) +
-      (vPad * 0.35) +
-      starSize +
-      2;
-  return contentHeight.clamp(72.0, 86.0);
-}
-
 /// Personalized recommendations section for individual users
 class PersonalizedRecommendations extends StatefulWidget {
-  const PersonalizedRecommendations({super.key});
+  const PersonalizedRecommendations({super.key, this.category});
+
+  final String? category;
 
   @override
   State<PersonalizedRecommendations> createState() =>
@@ -120,12 +190,29 @@ class _PersonalizedRecommendationsState
     _loadRecommendations();
   }
 
+  @override
+  void didUpdateWidget(covariant PersonalizedRecommendations oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (_normalizeCategoryToken(oldWidget.category) !=
+        _normalizeCategoryToken(widget.category)) {
+      _loadRecommendations();
+    }
+  }
+
   Future<void> _loadRecommendations() async {
+    if (mounted) {
+      setState(() => _isLoading = true);
+    }
+
     try {
-      final recommendations = await RecommendationService.getForUser(limit: 6);
+      final recommendations = await RecommendationService.getForUser(limit: 12);
+      final filtered = recommendations
+          .where((item) => _matchesCategory(item.category, widget.category))
+          .take(6)
+          .toList();
       if (mounted) {
         setState(() {
-          _recommendations = recommendations;
+          _recommendations = filtered;
           _isLoading = false;
         });
       }
@@ -166,7 +253,8 @@ class _PersonalizedRecommendationsState
     final screenWidth = MediaQuery.of(context).size.width;
 
     final cardWidth = (screenWidth * 0.44).clamp(150.0, 190.0);
-    final containerHeight = _recommendationCardTotalHeight(cardWidth);
+    final containerHeight =
+      _recommendationCardTotalHeight(cardWidth, hasBadge: false);
 
     if (_isLoading) {
       return SizedBox(
@@ -201,7 +289,7 @@ class _PersonalizedRecommendationsState
             child: Text(l10n.viewAll),
           ),
         ),
-        const SizedBox(height: defaultPadding / 2),
+        const SizedBox(height: 4),
         SizedBox(
           height: containerHeight,
           child: ListView.builder(
@@ -219,9 +307,7 @@ class _PersonalizedRecommendationsState
                   width: cardWidth,
                   child: _RecommendationCard(
                     recommendation: rec,
-                    reasonText: rec.reasons.isNotEmpty
-                        ? _getReasonText(l10n, rec.reasons.first)
-                        : null,
+                    reasonText: null,
                   ),
                 ),
               );
@@ -268,8 +354,6 @@ class _RecommendationCard extends StatelessWidget {
           final contentGap = (contentHeight * 0.08).clamp(2.0, 4.0);
           final catSize = (w * 0.062).clamp(9.0, 12.0);
           final titleSize = (w * 0.078).clamp(12.0, 15.0);
-          final ratingSize = (w * 0.06).clamp(9.0, 12.0);
-          final starSize = (w * 0.075).clamp(10.0, 14.0);
           final badgeH = _recommendationBadgeHeight(w);
           final badgeGap = _recommendationCardGap(w);
           final bodyHeight = imgHeight + contentHeight;
@@ -278,102 +362,99 @@ class _RecommendationCard extends StatelessWidget {
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Container(
+              SizedBox(
                 height: bodyHeight,
-                decoration: BoxDecoration(
-                  color: isDark ? Theme.of(context).cardColor : Colors.white,
-                  borderRadius: BorderRadius.circular(defaultBorderRadious),
-                  border: Border.all(
-                    color: isDark ? Colors.grey[700]! : Colors.grey.shade300,
-                  ),
-                ),
-                clipBehavior: Clip.antiAlias,
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
+                child: Stack(
                   children: [
-                    SizedBox(
-                      height: imgHeight,
-                      width: double.infinity,
-                      child: NetworkImageWithLoader(
-                        recommendation.image ?? '',
-                        radius: 0,
-                        fit: BoxFit.cover,
-                      ),
-                    ),
-                    Expanded(
-                      child: Padding(
-                        padding: EdgeInsets.symmetric(
-                            horizontal: hPad, vertical: vPad),
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          mainAxisAlignment: MainAxisAlignment.start,
-                          children: [
-                            Text(
-                              translateCategory(
-                                      context, recommendation.category)
-                                  .toUpperCase(),
-                              maxLines: 1,
-                              overflow: TextOverflow.ellipsis,
-                              style: TextStyle(
-                                fontSize: catSize,
-                                fontWeight: FontWeight.w700,
-                                letterSpacing: 0.4,
-                                color:
-                                    getCategoryColor(recommendation.category),
-                              ),
-                            ),
-                            SizedBox(height: contentGap),
-                            Expanded(
-                              child: Text(
-                                recommendation.title,
-                                maxLines: 2,
-                                overflow: TextOverflow.ellipsis,
-                                style: Theme.of(context)
-                                    .textTheme
-                                    .titleSmall
-                                    ?.copyWith(
-                                      fontSize: titleSize,
-                                      height: 1.12,
-                                      fontWeight: FontWeight.w600,
-                                    ),
-                              ),
-                            ),
-                            if (recommendation.rating != null) ...[
-                              SizedBox(height: contentGap * 0.5),
-                              Row(
-                                children: [
-                                  RatingBarIndicator(
-                                    rating: recommendation.rating!,
-                                    itemBuilder: (_, __) => const Icon(
-                                      Icons.star_rounded,
-                                      color: Colors.amber,
-                                    ),
-                                    itemCount: 5,
-                                    itemSize: starSize,
-                                  ),
-                                  SizedBox(width: w * 0.02),
-                                  if (recommendation.reviewCount != null)
-                                    Flexible(
-                                      child: Text(
-                                        '(${recommendation.reviewCount})',
-                                        maxLines: 1,
-                                        overflow: TextOverflow.ellipsis,
-                                        style: TextStyle(
-                                          fontSize: ratingSize,
-                                          color: Theme.of(context)
-                                              .textTheme
-                                              .bodySmall
-                                              ?.color,
-                                        ),
-                                      ),
-                                    ),
-                                ],
-                              ),
-                            ],
-                          ],
+                    Container(
+                      height: bodyHeight,
+                      decoration: BoxDecoration(
+                        color: isDark ? Theme.of(context).cardColor : Colors.white,
+                        borderRadius: BorderRadius.circular(defaultBorderRadious),
+                        border: Border.all(
+                          color: isDark ? Colors.grey[700]! : Colors.grey.shade300,
                         ),
                       ),
+                      clipBehavior: Clip.antiAlias,
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          SizedBox(
+                            height: imgHeight,
+                            width: double.infinity,
+                            child: NetworkImageWithLoader(
+                              recommendation.image ?? '',
+                              radius: 0,
+                              fit: BoxFit.cover,
+                            ),
+                          ),
+                          Expanded(
+                            child: Padding(
+                              padding: EdgeInsets.symmetric(
+                                  horizontal: hPad, vertical: vPad),
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                mainAxisAlignment: MainAxisAlignment.start,
+                                children: [
+                                  Row(
+                                    children: [
+                                      Icon(
+                                        getCategoryIcon(recommendation.category),
+                                        size: catSize + 1,
+                                        color: getCategoryColor(
+                                            recommendation.category),
+                                      ),
+                                      const SizedBox(width: 4),
+                                      Expanded(
+                                        child: Text(
+                                          translateCategory(
+                                                  context,
+                                                  recommendation.category)
+                                              .toUpperCase(),
+                                          maxLines: 1,
+                                          overflow: TextOverflow.ellipsis,
+                                          style: TextStyle(
+                                            fontSize: catSize,
+                                            fontWeight: FontWeight.w700,
+                                            letterSpacing: 0.4,
+                                            color: getCategoryColor(
+                                                recommendation.category),
+                                          ),
+                                        ),
+                                      ),
+                                    ],
+                                  ),
+                                  SizedBox(height: contentGap),
+                                  Expanded(
+                                    child: Text(
+                                      recommendation.title,
+                                      maxLines: 2,
+                                      overflow: TextOverflow.ellipsis,
+                                      style: Theme.of(context)
+                                          .textTheme
+                                          .titleSmall
+                                          ?.copyWith(
+                                            fontSize: titleSize,
+                                            height: 1.12,
+                                            fontWeight: FontWeight.w600,
+                                          ),
+                                    ),
+                                  ),
+                                ],
+                              ),
+                            ),
+                          ),
+                        ],
+                      ),
                     ),
+                    if (recommendation.rating != null)
+                      Positioned(
+                        top: 8,
+                        right: 8,
+                        child: _TopRightRatingBadge(
+                          rating: recommendation.rating!,
+                        ),
+                      ),
                   ],
                 ),
               ),
@@ -428,15 +509,31 @@ class _TrendingSectionState extends State<TrendingSection> {
     _loadTrending();
   }
 
+  @override
+  void didUpdateWidget(covariant TrendingSection oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (_normalizeCategoryToken(oldWidget.category) !=
+        _normalizeCategoryToken(widget.category)) {
+      _loadTrending();
+    }
+  }
+
   Future<void> _loadTrending() async {
+    if (mounted) {
+      setState(() => _isLoading = true);
+    }
+
     try {
       final trending = await RecommendationService.getTrending(
-        category: widget.category,
-        limit: 6,
+        limit: 14,
       );
+      final filtered = trending
+          .where((item) => _matchesCategory(item.category, widget.category))
+          .take(6)
+          .toList();
       if (mounted) {
         setState(() {
-          _trending = trending;
+          _trending = filtered;
           _isLoading = false;
         });
       }
@@ -457,9 +554,9 @@ class _TrendingSectionState extends State<TrendingSection> {
     final l10n = AppLocalizations.of(context)!;
     final screenWidth = MediaQuery.of(context).size.width;
 
-    final cardWidth = (screenWidth * 0.40).clamp(140.0, 180.0);
-    final imageHeight = cardWidth * 10 / 16;
-    final containerHeight = imageHeight + _trendingCardContentHeight(cardWidth);
+    final cardWidth = (screenWidth * 0.44).clamp(150.0, 190.0);
+    final containerHeight =
+      _recommendationCardTotalHeight(cardWidth, hasBadge: false);
 
     if (_isLoading) {
       return SizedBox(
@@ -478,8 +575,14 @@ class _TrendingSectionState extends State<TrendingSection> {
         SectionTitle(
           title: l10n.trendingNow,
           textStyle: _sectionTitleStyle(context),
+          action: AppTextButton(
+            onPressed: () {
+              Navigator.pushNamed(context, allTrendingScreenRoute);
+            },
+            child: Text(l10n.viewAll),
+          ),
         ),
-        const SizedBox(height: defaultPadding / 2),
+        const SizedBox(height: 4),
         SizedBox(
           height: containerHeight,
           child: ListView.builder(
@@ -494,7 +597,18 @@ class _TrendingSectionState extends State<TrendingSection> {
                 ),
                 child: SizedBox(
                   width: cardWidth,
-                  child: _TrendingCard(business: business),
+                  child: _RecommendationCard(
+                    recommendation: RecommendedBusiness(
+                      id: business.id,
+                      title: business.title,
+                      image: business.image,
+                      category: business.category,
+                      rating: business.rating,
+                      reviewCount: business.reviewCount,
+                      score: 0,
+                      reasons: const [],
+                    ),
+                  ),
                 ),
               );
             },
@@ -505,131 +619,307 @@ class _TrendingSectionState extends State<TrendingSection> {
   }
 }
 
-class _TrendingCard extends StatelessWidget {
-  const _TrendingCard({required this.business});
+class RelatedBusinessesVerticalCarousel extends StatelessWidget {
+  const RelatedBusinessesVerticalCarousel({super.key, this.category});
 
-  final TrendingBusiness business;
+  final String? category;
 
   @override
   Widget build(BuildContext context) {
-    final isDark = Theme.of(context).brightness == Brightness.dark;
+    final l10n = AppLocalizations.of(context)!;
+    final allItems = _mockRelatedBusinesses;
+    final related = category == null || category!.trim().isEmpty
+        ? allItems.take(6).toList()
+        : allItems
+        .where((item) => _matchesCategory(item.category, category))
+            .take(6)
+            .toList();
+
+    final items = related.isEmpty ? allItems.take(6).toList() : related;
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        SectionTitle(
+          title: l10n.businesses,
+          textStyle: dynamicSectionTitleStyle(context),
+        ),
+        const SizedBox(height: 6),
+        ListView.separated(
+          itemCount: items.length,
+          shrinkWrap: true,
+          physics: const NeverScrollableScrollPhysics(),
+          padding: const EdgeInsets.symmetric(horizontal: defaultPadding),
+          separatorBuilder: (_, __) => const SizedBox(height: 16),
+          itemBuilder: (context, index) {
+            return _RelatedBusinessTile(item: items[index]);
+          },
+        ),
+      ],
+    );
+  }
+}
+
+class _RelatedBusinessTile extends StatelessWidget {
+  const _RelatedBusinessTile({required this.item});
+
+  final _RelatedBusinessItem item;
+
+  @override
+  Widget build(BuildContext context) {
     return GestureDetector(
       onTap: () {
         Navigator.pushNamed(
           context,
           productDetailsScreenRoute,
-          arguments: business.id,
+          arguments: item.id,
         );
       },
-      child: LayoutBuilder(
-        builder: (context, constraints) {
-          final w = constraints.maxWidth;
-          final imgHeight = w * 10 / 16;
-          final contentHeight = _trendingCardContentHeight(w);
-          final hPad = (w * 0.06).clamp(8.0, 12.0);
-          final vPad = (contentHeight * 0.10).clamp(3.0, 6.0);
-          final contentGap = (contentHeight * 0.08).clamp(2.0, 4.0);
-          final catSize = (w * 0.06).clamp(9.0, 11.5);
-          final titleSize = (w * 0.075).clamp(11.5, 14.0);
-          final ratingSize = (w * 0.058).clamp(9.0, 11.5);
-          final starSize = (w * 0.073).clamp(10.0, 13.0);
-
-          return Container(
-            decoration: BoxDecoration(
-              color: isDark ? Theme.of(context).cardColor : Colors.white,
-              borderRadius: BorderRadius.circular(defaultBorderRadious),
-              border: Border.all(
-                color: isDark ? Colors.grey[700]! : Colors.grey.shade300,
+      child: Container(
+        decoration: BoxDecoration(
+          color: Theme.of(context).brightness == Brightness.dark
+              ? Theme.of(context).cardColor
+              : whiteColor,
+          borderRadius: BorderRadius.circular(defaultBorderRadious),
+          border: Border.all(color: blackColor10),
+        ),
+        clipBehavior: Clip.antiAlias,
+        child: Row(
+          children: [
+            SizedBox(
+              width: 92,
+              height: 92,
+              child: NetworkImageWithLoader(
+                item.image,
+                radius: 0,
+                fit: BoxFit.cover,
               ),
             ),
-            clipBehavior: Clip.antiAlias,
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                SizedBox(
-                  height: imgHeight,
-                  width: double.infinity,
-                  child: NetworkImageWithLoader(
-                    business.image ?? '',
-                    radius: 0,
-                    fit: BoxFit.cover,
-                  ),
-                ),
-                Expanded(
-                  child: Padding(
-                    padding:
-                        EdgeInsets.symmetric(horizontal: hPad, vertical: vPad),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
+            Expanded(
+              child: Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Row(
                       children: [
-                        Text(
-                          translateCategory(context, business.category)
-                              .toUpperCase(),
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
-                          style: TextStyle(
-                            fontSize: catSize,
-                            fontWeight: FontWeight.w700,
-                            letterSpacing: 0.3,
-                            color: getCategoryColor(business.category),
-                          ),
+                        Icon(
+                          getCategoryIcon(item.category),
+                          size: 13,
+                          color: getCategoryColor(item.category),
                         ),
-                        SizedBox(height: contentGap),
+                        const SizedBox(width: 4),
                         Expanded(
                           child: Text(
-                            business.title,
-                            maxLines: 2,
+                            translateCategory(context, item.category)
+                                .toUpperCase(),
+                            maxLines: 1,
                             overflow: TextOverflow.ellipsis,
-                            style: Theme.of(context)
-                                .textTheme
-                                .titleSmall
-                                ?.copyWith(
-                                  fontSize: titleSize,
-                                  height: 1.12,
-                                  fontWeight: FontWeight.w600,
-                                ),
+                            style:
+                                Theme.of(context).textTheme.labelSmall?.copyWith(
+                                      fontSize: 12,
+                                      color: getCategoryColor(item.category),
+                                      fontWeight: FontWeight.w700,
+                                      letterSpacing: 0.5,
+                                    ),
                           ),
                         ),
-                        if (business.rating != null) ...[
-                          SizedBox(height: contentGap * 0.5),
-                          Row(
-                            children: [
-                              RatingBarIndicator(
-                                rating: business.rating!,
-                                itemBuilder: (_, __) => const Icon(
-                                  Icons.star_rounded,
-                                  color: Colors.amber,
-                                ),
-                                itemCount: 5,
-                                itemSize: starSize,
-                              ),
-                              SizedBox(width: w * 0.02),
-                              if (business.reviewCount != null)
-                                Flexible(
-                                  child: Text(
-                                    '(${business.reviewCount})',
-                                    maxLines: 1,
-                                    overflow: TextOverflow.ellipsis,
-                                    style: TextStyle(
-                                      fontSize: ratingSize,
-                                      color: Theme.of(context)
-                                          .textTheme
-                                          .bodySmall
-                                          ?.color,
-                                    ),
-                                  ),
-                                ),
-                            ],
-                          ),
-                        ],
                       ],
                     ),
-                  ),
+                    const SizedBox(height: 4),
+                    Text(
+                      item.title,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: Theme.of(context).textTheme.titleSmall?.copyWith(
+                            fontSize: 16,
+                            fontWeight: FontWeight.w700,
+                          ),
+                    ),
+                    const SizedBox(height: 4),
+                    Text(
+                      item.subtitle,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                            fontSize: 13.5,
+                            color: blackColor60,
+                          ),
+                    ),
+                  ],
                 ),
-              ],
+              ),
             ),
-          );
-        },
+            Padding(
+              padding: const EdgeInsets.only(right: 10),
+              child: _TopRightRatingBadge(rating: item.rating),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class _RelatedBusinessItem {
+  const _RelatedBusinessItem({
+    required this.id,
+    required this.title,
+    required this.subtitle,
+    required this.image,
+    required this.category,
+    required this.rating,
+  });
+
+  final String id;
+  final String title;
+  final String subtitle;
+  final String image;
+  final String category;
+  final double rating;
+}
+
+const List<_RelatedBusinessItem> _mockRelatedBusinesses = [
+  _RelatedBusinessItem(
+    id: 'company-1',
+    title: 'Aria Pasta House',
+    subtitle: 'Italian kitchen and brunch',
+    image:
+        'https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1200&q=80',
+    category: 'Restaurants',
+    rating: 4.8,
+  ),
+  _RelatedBusinessItem(
+    id: 'company-2',
+    title: 'Neon Arcade Club',
+    subtitle: 'Retro games and night events',
+    image:
+        'https://images.unsplash.com/photo-1511512578047-dfb367046420?w=1200&q=80',
+    category: 'Entertainment',
+    rating: 4.6,
+  ),
+  _RelatedBusinessItem(
+    id: 'company-3',
+    title: 'Lotus Care Clinic',
+    subtitle: 'General health and diagnostics',
+    image:
+        'https://images.unsplash.com/photo-1576091160550-2173dba999ef?w=1200&q=80',
+    category: 'Health',
+    rating: 4.7,
+  ),
+  _RelatedBusinessItem(
+    id: 'company-4',
+    title: 'Peak Motion Gym',
+    subtitle: 'Strength and functional classes',
+    image:
+        'https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=1200&q=80',
+    category: 'Sports',
+    rating: 4.5,
+  ),
+  _RelatedBusinessItem(
+    id: 'company-5',
+    title: 'Sora Beauty Lab',
+    subtitle: 'Skincare and hair styling',
+    image:
+        'https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?w=1200&q=80',
+    category: 'Beauty',
+    rating: 4.9,
+  ),
+  _RelatedBusinessItem(
+    id: 'company-6',
+    title: 'Northbridge School',
+    subtitle: 'Language and coding workshops',
+    image:
+        'https://images.unsplash.com/photo-1509062522246-3755977927d7?w=1200&q=80',
+    category: 'Education',
+    rating: 4.6,
+  ),
+  _RelatedBusinessItem(
+    id: 'company-7',
+    title: 'Pulse Entertainment Hall',
+    subtitle: 'Live events and immersive shows',
+    image:
+        'https://images.unsplash.com/photo-1470229722913-7c0e2dbbafd3?w=1200&q=80',
+    category: 'Entertainment',
+    rating: 4.7,
+  ),
+  _RelatedBusinessItem(
+    id: 'company-8',
+    title: 'Harbor Gadget Store',
+    subtitle: 'Electronics and accessories',
+    image:
+        'https://images.unsplash.com/photo-1518770660439-4636190af475?w=1200&q=80',
+    category: 'Shops',
+    rating: 4.5,
+  ),
+  _RelatedBusinessItem(
+    id: 'company-9',
+    title: 'Zenith Services Group',
+    subtitle: 'Maintenance and home support',
+    image:
+        'https://images.unsplash.com/photo-1581578731548-c64695cc6952?w=1200&q=80',
+    category: 'Services',
+    rating: 4.4,
+  ),
+  _RelatedBusinessItem(
+    id: 'company-10',
+    title: 'Downtown Co-working Hub',
+    subtitle: 'Private offices and meeting rooms',
+    image:
+        'https://images.unsplash.com/photo-1497366754035-f200968a6e72?w=1200&q=80',
+    category: 'Businesses',
+    rating: 4.6,
+  ),
+  _RelatedBusinessItem(
+    id: 'company-11',
+    title: 'Riverfront Bistro',
+    subtitle: 'Seasonal cuisine and wine',
+    image:
+        'https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=1200&q=80',
+    category: 'Restaurants',
+    rating: 4.8,
+  ),
+  _RelatedBusinessItem(
+    id: 'company-12',
+    title: 'Atlas Sports Lab',
+    subtitle: 'Training programs and coaching',
+    image:
+        'https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=1200&q=80',
+    category: 'Sports',
+    rating: 4.7,
+  ),
+];
+
+class _TopRightRatingBadge extends StatelessWidget {
+  const _TopRightRatingBadge({required this.rating});
+
+  final double rating;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 5),
+      decoration: BoxDecoration(
+        color: Colors.black.withValues(alpha: 0.6),
+        borderRadius: BorderRadius.circular(999),
+      ),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          const Icon(
+            Icons.star_rounded,
+            color: Colors.amber,
+            size: 14,
+          ),
+          const SizedBox(width: 2),
+          Text(
+            rating.toStringAsFixed(1),
+            style: Theme.of(context).textTheme.labelSmall?.copyWith(
+                  color: whiteColor,
+                  fontWeight: FontWeight.w700,
+                ),
+          ),
+        ],
       ),
     );
   }

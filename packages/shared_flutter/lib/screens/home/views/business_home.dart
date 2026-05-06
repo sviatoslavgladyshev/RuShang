@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:expandly/components/custom_ui.dart';
 import 'package:expandly/components/shadcn_widgets.dart';
 import 'package:expandly/constants.dart';
+import 'package:hugeicons/hugeicons.dart';
 import 'package:expandly/l10n/app_localizations.dart';
 import 'package:expandly/services/service_request_service.dart';
 import 'package:expandly/services/business_offer_service.dart';
@@ -125,7 +126,7 @@ class BusinessHomeScreen extends StatelessWidget {
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
                                   Text(
-                                    'Create your first business',
+                                    l10n.addBusiness,
                                     style: Theme.of(context)
                                         .textTheme
                                         .titleMedium
@@ -135,7 +136,7 @@ class BusinessHomeScreen extends StatelessWidget {
                                   ),
                                   const SizedBox(height: 6),
                                   Text(
-                                    'Add a listing to publish offers, receive bookings, and show up in discovery.',
+                                    l10n.addBusinessSubtitle,
                                     style:
                                         Theme.of(context).textTheme.bodyMedium,
                                   ),
@@ -155,7 +156,7 @@ class BusinessHomeScreen extends StatelessWidget {
                               );
                               await onRefresh();
                             },
-                            child: const Text('Create business'),
+                            child: Text(l10n.addBusiness),
                           ),
                         ),
                       ],
@@ -212,39 +213,61 @@ class BusinessHomeScreen extends StatelessWidget {
                 children: [
                   SectionTitle(
                     title: l10n.bookings,
-                    action: Row(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        AppTextButton(
-                          onPressed: () async {
-                            final updated = await Navigator.push(
-                              context,
-                              createCustomPageRoute(
-                                child: const BookingCheckInScannerScreen(),
-                              ),
-                            );
-                            if (updated == true) {
-                              await onRefresh();
-                            }
-                          },
-                          child: const Text('Scan QR'),
-                        ),
-                        AppTextButton(
-                          onPressed: () {
-                            final entryPointState = EntryPoint.of(context);
-                            if (entryPointState != null) {
-                              entryPointState.setCurrentIndex(1);
-                            } else {
-                              Navigator.push(
+                    action: FittedBox(
+                      fit: BoxFit.scaleDown,
+                      alignment: Alignment.centerRight,
+                      child: Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          AppTextButton(
+                            padding: const EdgeInsets.symmetric(
+                              horizontal: 6,
+                              vertical: 6,
+                            ),
+                            onPressed: () async {
+                              final updated = await Navigator.push(
                                 context,
                                 createCustomPageRoute(
-                                    child: const BookingsScreen()),
+                                  child: const BookingCheckInScannerScreen(),
+                                ),
                               );
-                            }
-                          },
-                          child: Text(l10n.viewAll),
-                        ),
-                      ],
+                              if (updated == true) {
+                                await onRefresh();
+                              }
+                            },
+                            child: Row(
+                              mainAxisSize: MainAxisSize.min,
+                              children: [
+                                HugeIcon(
+                                  icon: HugeIcons.strokeRoundedImageAdd01,
+                                  size: 15,
+                                ),
+                                const SizedBox(width: 3),
+                                Text(l10n.scanQr),
+                              ],
+                            ),
+                          ),
+                          AppTextButton(
+                            padding: const EdgeInsets.symmetric(
+                              horizontal: 6,
+                              vertical: 6,
+                            ),
+                            onPressed: () {
+                              final entryPointState = EntryPoint.of(context);
+                              if (entryPointState != null) {
+                                entryPointState.setCurrentIndex(1);
+                              } else {
+                                Navigator.push(
+                                  context,
+                                  createCustomPageRoute(
+                                      child: const BookingsScreen()),
+                                );
+                              }
+                            },
+                            child: Text(l10n.viewAll),
+                          ),
+                        ],
+                      ),
                     ),
                   ),
                   const SizedBox(height: defaultPadding / 2),
@@ -295,7 +318,7 @@ class BusinessHomeScreen extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     SectionTitle(
-                      title: 'Coupons',
+                      title: l10n.activeOffers,
                       action: AppTextButton(
                         onPressed: () {
                           Navigator.pushNamed(context, myOffersScreenRoute);
@@ -308,7 +331,7 @@ class BusinessHomeScreen extends StatelessWidget {
                       padding: const EdgeInsets.symmetric(
                           horizontal: defaultPadding),
                       child: SizedBox(
-                        height: 170,
+                        height: 190,
                         child: ListView.builder(
                           scrollDirection: Axis.horizontal,
                           itemCount: businessCoupons.length,
@@ -340,18 +363,20 @@ class BusinessHomeScreen extends StatelessWidget {
                                     ),
                                     const SizedBox(height: 10),
                                     Text(
-                                      coupon.type == 'percentage'
-                                          ? '${coupon.value.toStringAsFixed(0)}% off'
-                                          : '${coupon.value.toStringAsFixed(0)} off',
+                                      _formatDiscountLabel(
+                                        l10n,
+                                        coupon.type,
+                                        coupon.value,
+                                      ),
                                       style: AppTextStyles.cardSubtitle(context)
                                           .copyWith(
-                                        color: primaryColor,
+                                        color: blackColor,
                                         fontWeight: FontWeight.bold,
                                       ),
                                     ),
                                     const Spacer(),
                                     Text(
-                                      coupon.isActive ? 'Active' : 'Inactive',
+                                      coupon.isActive ? l10n.active : l10n.expired,
                                       style: Theme.of(context)
                                           .textTheme
                                           .bodySmall
@@ -363,7 +388,7 @@ class BusinessHomeScreen extends StatelessWidget {
                                     ),
                                     const SizedBox(height: 4),
                                     Text(
-                                      'Used ${coupon.usageCount} times',
+                                      l10n.couponUsageCount(coupon.usageCount),
                                       style:
                                           Theme.of(context).textTheme.bodySmall,
                                     ),
@@ -440,7 +465,11 @@ class BusinessHomeScreen extends StatelessWidget {
                                           ),
                                           if (offer.discountPercent != null)
                                             Text(
-                                              '${offer.discountPercent}% ${l10n.off}',
+                                              _formatDiscountLabel(
+                                                l10n,
+                                                'percentage',
+                                                offer.discountPercent!,
+                                              ),
                                               style: AppTextStyles.cardSubtitle(
                                                       context)
                                                   .copyWith(
@@ -471,10 +500,21 @@ class BusinessHomeScreen extends StatelessWidget {
   }
 
   Widget _buildStatsGrid(BuildContext context, Map<String, dynamic> stats) {
+    final l10n = AppLocalizations.of(context)!;
+
     String fmtMoney(dynamic value) {
       final amount = (value as num?)?.toDouble() ?? 0;
-      final hasDecimals = amount.truncateToDouble() != amount;
-      return '${amount.toStringAsFixed(hasDecimals ? 2 : 0)} CNY';
+      String compact;
+      if (amount >= 1000000000) {
+        compact = '${(amount / 1000000000).toStringAsFixed(1)}B';
+      } else if (amount >= 1000000) {
+        compact = '${(amount / 1000000).toStringAsFixed(1)}M';
+      } else if (amount >= 1000) {
+        compact = '${(amount / 1000).toStringAsFixed(1)}K';
+      } else {
+        compact = amount.toStringAsFixed(amount.truncateToDouble() == amount ? 0 : 1);
+      }
+      return '¥$compact';
     }
 
     String fmtInt(dynamic value) {
@@ -505,14 +545,14 @@ class BusinessHomeScreen extends StatelessWidget {
               context,
               createCustomPageRoute(
                   child: MetricDetailScreen(
-                      title: 'Total bookings',
+                    title: l10n.bookings,
                       value: fmtInt(totalBookings),
                       color: statCardPrimaryColor)),
             );
           },
           child: buildStatCard(
             context,
-            'Bookings',
+            l10n.bookings,
             fmtInt(totalBookings),
             Icons.calendar_month_outlined,
             statCardPrimaryColor,
@@ -524,7 +564,7 @@ class BusinessHomeScreen extends StatelessWidget {
               context,
               createCustomPageRoute(
                 child: MetricDetailScreen(
-                  title: 'Pending bookings',
+                  title: l10n.pending,
                   value: fmtInt(pendingBookings),
                   color: statCardBlueColor,
                 ),
@@ -533,7 +573,7 @@ class BusinessHomeScreen extends StatelessWidget {
           },
           child: buildStatCard(
             context,
-            'Pending',
+            l10n.pending,
             fmtInt(pendingBookings),
             Icons.pending_actions_outlined,
             statCardBlueColor,
@@ -545,14 +585,14 @@ class BusinessHomeScreen extends StatelessWidget {
               context,
               createCustomPageRoute(
                   child: MetricDetailScreen(
-                      title: 'Revenue',
+                    title: l10n.revenue,
                       value: fmtMoney(totalRevenue),
                       color: statCardOrangeColor)),
             );
           },
           child: buildStatCard(
             context,
-            'Revenue',
+            l10n.revenue,
             fmtMoney(totalRevenue),
             Icons.payments_outlined,
             statCardOrangeColor,
@@ -564,7 +604,7 @@ class BusinessHomeScreen extends StatelessWidget {
               context,
               createCustomPageRoute(
                 child: MetricDetailScreen(
-                  title: 'Coupon redemptions',
+                  title: l10n.activeOffers,
                   value: fmtInt(couponRedemptions),
                   color: statCardAmberColor,
                 ),
@@ -573,7 +613,7 @@ class BusinessHomeScreen extends StatelessWidget {
           },
           child: buildStatCard(
             context,
-            'Coupons',
+            l10n.activeOffers,
             fmtInt(couponRedemptions),
             Icons.local_offer_outlined,
             statCardAmberColor,
@@ -585,7 +625,7 @@ class BusinessHomeScreen extends StatelessWidget {
               context,
               createCustomPageRoute(
                 child: MetricDetailScreen(
-                  title: 'Completed bookings',
+                  title: l10n.completed,
                   value: fmtInt(completedBookings),
                   color: statCardBlueColor,
                 ),
@@ -594,7 +634,7 @@ class BusinessHomeScreen extends StatelessWidget {
           },
           child: buildStatCard(
             context,
-            'Completed',
+            l10n.completed,
             fmtInt(completedBookings),
             Icons.task_alt_outlined,
             statCardBlueColor,
@@ -606,7 +646,7 @@ class BusinessHomeScreen extends StatelessWidget {
               context,
               createCustomPageRoute(
                 child: MetricDetailScreen(
-                  title: 'Discounted bookings',
+                  title: l10n.discount,
                   value: fmtInt(discountedBookings),
                   color: statCardPrimaryColor,
                 ),
@@ -615,7 +655,7 @@ class BusinessHomeScreen extends StatelessWidget {
           },
           child: buildStatCard(
             context,
-            'Discounted',
+            l10n.discount,
             fmtInt(discountedBookings),
             Icons.discount_outlined,
             statCardPrimaryColor,
@@ -623,6 +663,18 @@ class BusinessHomeScreen extends StatelessWidget {
         ),
       ],
     );
+  }
+
+  String _formatDiscountLabel(
+    AppLocalizations l10n,
+    String type,
+    num value,
+  ) {
+    final normalized = value % 1 == 0 ? value.toStringAsFixed(0) : value.toStringAsFixed(1);
+    if (type == 'percentage') {
+      return l10n.discountPercentLabel(normalized);
+    }
+    return l10n.discountAmountLabel(normalized);
   }
 }
 
@@ -645,6 +697,23 @@ class _BookingRow extends StatelessWidget {
         return Colors.red;
       case ServiceRequestStatus.cancelled:
         return Colors.grey;
+    }
+  }
+
+  String _statusLabel(AppLocalizations l10n, ServiceRequestStatus status) {
+    switch (status) {
+      case ServiceRequestStatus.pending:
+        return l10n.pending;
+      case ServiceRequestStatus.accepted:
+        return l10n.accepted;
+      case ServiceRequestStatus.inProgress:
+        return l10n.inProgress;
+      case ServiceRequestStatus.completed:
+        return l10n.completed;
+      case ServiceRequestStatus.rejected:
+        return l10n.rejected;
+      case ServiceRequestStatus.cancelled:
+        return l10n.cancelled;
     }
   }
 
@@ -695,7 +764,7 @@ class _BookingRow extends StatelessWidget {
             borderRadius: BorderRadius.circular(12),
           ),
           child: Text(
-            l10n.pending,
+            _statusLabel(l10n, request.status),
             style: TextStyle(
               color: _statusColor(request.status),
               fontSize: 12,

@@ -92,7 +92,7 @@ class SectionTitle extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final style = textStyle ?? AppTextStyles.sectionTitle(context);
-    
+
     return Padding(
       padding: padding ?? const EdgeInsets.symmetric(horizontal: defaultPadding),
       child: Row(
@@ -100,15 +100,34 @@ class SectionTitle extends StatelessWidget {
             ? MainAxisAlignment.spaceBetween 
             : MainAxisAlignment.start,
         children: [
-          if (icon != null) ...[
-            Icon(icon, color: primaryColor, size: 20),
-            const SizedBox(width: defaultPadding / 2),
-          ],
-          Text(
-            title,
-            style: style,
+          Expanded(
+            child: Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                if (icon != null) ...[
+                  Icon(icon, color: primaryColor, size: 20),
+                  const SizedBox(width: defaultPadding / 2),
+                ],
+                Expanded(
+                  child: Text(
+                    title,
+                    style: style,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                  ),
+                ),
+              ],
+            ),
           ),
-          if (action != null) action!,
+          if (action != null) ...[
+            const SizedBox(width: defaultPadding / 2),
+            Flexible(
+              child: Align(
+                alignment: Alignment.centerRight,
+                child: action!,
+              ),
+            ),
+          ],
         ],
       ),
     );

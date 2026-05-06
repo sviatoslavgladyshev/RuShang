@@ -3,6 +3,7 @@ import 'package:expandly/components/custom_ui.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:expandly/components/dot_indicators.dart';
 import 'package:expandly/constants.dart';
+import 'package:expandly/dev_preview.dart';
 import 'package:expandly/route/route_constants.dart';
 import 'package:expandly/main.dart';
 import 'package:expandly/l10n/app_localizations.dart';
@@ -187,6 +188,10 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                 ),
                 GestureDetector(
                   onTap: () {
+                    if (shouldBypassDevPreviewActions()) {
+                      return;
+                    }
+
                     Future.microtask(() {
                       if (mounted) {
                         Navigator.pushNamed(context, signUpScreenRoute);
@@ -245,6 +250,10 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                         _pageIndex++;
                       });
                     } else {
+                      if (shouldBypassDevPreviewActions()) {
+                        return;
+                      }
+
                       Future.microtask(() {
                         if (mounted) {
                           Navigator.pushNamed(context, signUpScreenRoute);

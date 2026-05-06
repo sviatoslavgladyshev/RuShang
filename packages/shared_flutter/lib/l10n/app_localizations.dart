@@ -106,6 +106,12 @@ abstract class AppLocalizations {
   /// **'Expandly'**
   String get appTitle;
 
+  /// The app name displayed next to the logo
+  ///
+  /// In en, this message translates to:
+  /// **'Expandly'**
+  String get appName;
+
   /// No description provided for @home.
   ///
   /// In en, this message translates to:
@@ -136,6 +142,36 @@ abstract class AppLocalizations {
   /// **'Profile'**
   String get profile;
 
+  /// No description provided for @messages.
+  ///
+  /// In en, this message translates to:
+  /// **'Messages'**
+  String get messages;
+
+  /// Bookings label
+  ///
+  /// In en, this message translates to:
+  /// **'Bookings'**
+  String get bookings;
+
+  /// No description provided for @myBusinesses.
+  ///
+  /// In en, this message translates to:
+  /// **'My Businesses'**
+  String get myBusinesses;
+
+  /// No description provided for @myBusiness.
+  ///
+  /// In en, this message translates to:
+  /// **'My Business'**
+  String get myBusiness;
+
+  /// No description provided for @myOffers.
+  ///
+  /// In en, this message translates to:
+  /// **'My Offers'**
+  String get myOffers;
+
   /// No description provided for @popularPlaces.
   ///
   /// In en, this message translates to:
@@ -160,11 +196,83 @@ abstract class AppLocalizations {
   /// **'Most Popular'**
   String get mostPopular;
 
+  /// No description provided for @recommended.
+  ///
+  /// In en, this message translates to:
+  /// **'RECOMMENDED'**
+  String get recommended;
+
+  /// No description provided for @newPlaces.
+  ///
+  /// In en, this message translates to:
+  /// **'New \nplaces'**
+  String get newPlaces;
+
+  /// No description provided for @russianCommunity.
+  ///
+  /// In en, this message translates to:
+  /// **'Russian \ncommunity'**
+  String get russianCommunity;
+
+  /// No description provided for @shanghai.
+  ///
+  /// In en, this message translates to:
+  /// **'Shanghai'**
+  String get shanghai;
+
+  /// No description provided for @community.
+  ///
+  /// In en, this message translates to:
+  /// **'COMMUNITY'**
+  String get community;
+
+  /// No description provided for @noResultsFound.
+  ///
+  /// In en, this message translates to:
+  /// **'No results found'**
+  String get noResultsFound;
+
+  /// No description provided for @noResults.
+  ///
+  /// In en, this message translates to:
+  /// **'No results'**
+  String get noResults;
+
+  /// No description provided for @findPlace.
+  ///
+  /// In en, this message translates to:
+  /// **'Find something...'**
+  String get findPlace;
+
+  /// No description provided for @recommendedForYou.
+  ///
+  /// In en, this message translates to:
+  /// **'Recommended For You'**
+  String get recommendedForYou;
+
+  /// No description provided for @category.
+  ///
+  /// In en, this message translates to:
+  /// **'Category'**
+  String get category;
+
+  /// Title for category selection dialog
+  ///
+  /// In en, this message translates to:
+  /// **'Select Category'**
+  String get selectCategory;
+
   /// No description provided for @allCategories.
   ///
   /// In en, this message translates to:
   /// **'All categories'**
   String get allCategories;
+
+  /// No description provided for @allLocations.
+  ///
+  /// In en, this message translates to:
+  /// **'All locations'**
+  String get allLocations;
 
   /// No description provided for @entertainment.
   ///
@@ -225,6 +333,54 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Beauty'**
   String get beauty;
+
+  /// No description provided for @food.
+  ///
+  /// In en, this message translates to:
+  /// **'Food'**
+  String get food;
+
+  /// No description provided for @sortBy.
+  ///
+  /// In en, this message translates to:
+  /// **'Sort by'**
+  String get sortBy;
+
+  /// No description provided for @noSort.
+  ///
+  /// In en, this message translates to:
+  /// **'No sort'**
+  String get noSort;
+
+  /// No description provided for @sortByRating.
+  ///
+  /// In en, this message translates to:
+  /// **'By rating'**
+  String get sortByRating;
+
+  /// No description provided for @sortByReviews.
+  ///
+  /// In en, this message translates to:
+  /// **'By number of reviews'**
+  String get sortByReviews;
+
+  /// No description provided for @sortByName.
+  ///
+  /// In en, this message translates to:
+  /// **'By name'**
+  String get sortByName;
+
+  /// No description provided for @applyFilters.
+  ///
+  /// In en, this message translates to:
+  /// **'Apply filters'**
+  String get applyFilters;
+
+  /// No description provided for @filters.
+  ///
+  /// In en, this message translates to:
+  /// **'Filters'**
+  String get filters;
 
   /// No description provided for @welcomeBack.
   ///
@@ -322,119 +478,95 @@ abstract class AppLocalizations {
   /// **'Password'**
   String get password;
 
-  /// No description provided for @findPlace.
+  /// No description provided for @haveAccount.
   ///
   /// In en, this message translates to:
-  /// **'Find something...'**
-  String get findPlace;
+  /// **'Do you have an account?'**
+  String get haveAccount;
 
-  /// No description provided for @account.
+  /// No description provided for @rememberMe.
   ///
   /// In en, this message translates to:
-  /// **'Account'**
-  String get account;
+  /// **'Remember me'**
+  String get rememberMe;
 
-  /// No description provided for @myPlaces.
+  /// No description provided for @loginWithEmail.
   ///
   /// In en, this message translates to:
-  /// **'My Places'**
-  String get myPlaces;
+  /// **'Login with Email'**
+  String get loginWithEmail;
 
-  /// No description provided for @addresses.
+  /// No description provided for @loginWithPhone.
   ///
   /// In en, this message translates to:
-  /// **'Addresses'**
-  String get addresses;
+  /// **'Login with Phone'**
+  String get loginWithPhone;
 
-  /// No description provided for @settings.
+  /// No description provided for @signUpWithEmail.
   ///
   /// In en, this message translates to:
-  /// **'Settings'**
-  String get settings;
+  /// **'Sign up with Email'**
+  String get signUpWithEmail;
 
-  /// No description provided for @personalization.
+  /// No description provided for @signUpWithPhone.
   ///
   /// In en, this message translates to:
-  /// **'Personalization'**
-  String get personalization;
+  /// **'Sign up with Phone'**
+  String get signUpWithPhone;
 
-  /// No description provided for @notifications.
+  /// No description provided for @authenticationMethod.
   ///
   /// In en, this message translates to:
-  /// **'Notifications'**
-  String get notifications;
+  /// **'Authentication Method'**
+  String get authenticationMethod;
 
-  /// No description provided for @off.
+  /// Description shown on the login screen in the business app
   ///
   /// In en, this message translates to:
-  /// **'Off'**
-  String get off;
+  /// **'Sign in to manage your business profile, bookings, coupons, and connections.'**
+  String get loginScreenDescriptionBusiness;
 
-  /// No description provided for @language.
+  /// Description shown on the login screen in the client app
   ///
   /// In en, this message translates to:
-  /// **'Language'**
-  String get language;
+  /// **'Sign in to discover places, manage bookings, and save your favorites.'**
+  String get loginScreenDescriptionClient;
 
-  /// No description provided for @location.
+  /// Button text for Apple OAuth login
   ///
   /// In en, this message translates to:
-  /// **'Location'**
-  String get location;
+  /// **'Continue with Apple'**
+  String get continueWithApple;
 
-  /// No description provided for @helpSupport.
+  /// Button text for guest login
   ///
   /// In en, this message translates to:
-  /// **'Help & Support'**
-  String get helpSupport;
+  /// **'Continue as Guest'**
+  String get continueAsGuest;
 
-  /// No description provided for @getHelp.
+  /// Divider text between login methods
   ///
   /// In en, this message translates to:
-  /// **'Get Help'**
-  String get getHelp;
+  /// **'or'**
+  String get or;
 
-  /// No description provided for @faq.
+  /// Error shown when a business app user signs in with a client app account
   ///
   /// In en, this message translates to:
-  /// **'FAQ'**
-  String get faq;
+  /// **'This account belongs in the client app.'**
+  String get wrongAppClientAccount;
 
-  /// No description provided for @logOut.
+  /// Error shown when a client app user signs in with a business app account
   ///
   /// In en, this message translates to:
-  /// **'Log Out'**
-  String get logOut;
+  /// **'This account belongs in the business app.'**
+  String get wrongAppBusinessAccount;
 
-  /// No description provided for @skip.
+  /// Error shown when the user must sign in before continuing
   ///
   /// In en, this message translates to:
-  /// **'Skip'**
-  String get skip;
-
-  /// No description provided for @wallet.
-  ///
-  /// In en, this message translates to:
-  /// **'Wallet'**
-  String get wallet;
-
-  /// No description provided for @walletHistory.
-  ///
-  /// In en, this message translates to:
-  /// **'Wallet history'**
-  String get walletHistory;
-
-  /// Return text for wallet
-  ///
-  /// In en, this message translates to:
-  /// **'Return'**
-  String get returnText;
-
-  /// No description provided for @visit.
-  ///
-  /// In en, this message translates to:
-  /// **'Visit'**
-  String get visit;
+  /// **'Please sign in to continue.'**
+  String get pleaseSignInToContinue;
 
   /// No description provided for @letsGetStarted.
   ///
@@ -484,12 +616,6 @@ abstract class AppLocalizations {
   /// **'Continue'**
   String get continueButton;
 
-  /// No description provided for @haveAccount.
-  ///
-  /// In en, this message translates to:
-  /// **'Do you have an account?'**
-  String get haveAccount;
-
   /// No description provided for @fullName.
   ///
   /// In en, this message translates to:
@@ -501,12 +627,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'First Name'**
   String get firstName;
-
-  /// Label for business name field during signup
-  ///
-  /// In en, this message translates to:
-  /// **'Business Name *'**
-  String get businessName;
 
   /// No description provided for @confirmPassword.
   ///
@@ -526,12 +646,6 @@ abstract class AppLocalizations {
   /// **'Enter your first name'**
   String get enterFirstName;
 
-  /// No description provided for @enterBusinessName.
-  ///
-  /// In en, this message translates to:
-  /// **'Enter your business name'**
-  String get enterBusinessName;
-
   /// No description provided for @enterPassword.
   ///
   /// In en, this message translates to:
@@ -550,59 +664,29 @@ abstract class AppLocalizations {
   /// **'Please agree to the terms of service and privacy policy'**
   String get agreeToTermsError;
 
-  /// No description provided for @newItemsFreeShipping.
+  /// No description provided for @stepOf.
   ///
   /// In en, this message translates to:
-  /// **'New items with \nFree shipping'**
-  String get newItemsFreeShipping;
+  /// **'of'**
+  String get stepOf;
 
-  /// No description provided for @blackFriday.
+  /// No description provided for @step1.
   ///
   /// In en, this message translates to:
-  /// **'Black \nfriday'**
-  String get blackFriday;
+  /// **'Basic Information'**
+  String get step1;
 
-  /// No description provided for @collection.
+  /// No description provided for @step2.
   ///
   /// In en, this message translates to:
-  /// **'Collection'**
-  String get collection;
+  /// **'Verification'**
+  String get step2;
 
-  /// No description provided for @grabYoursNow.
+  /// No description provided for @step3.
   ///
   /// In en, this message translates to:
-  /// **'Grab \nyours now'**
-  String get grabYoursNow;
-
-  /// No description provided for @summerSale.
-  ///
-  /// In en, this message translates to:
-  /// **'SUMMER \nSALE'**
-  String get summerSale;
-
-  /// No description provided for @specialOffer.
-  ///
-  /// In en, this message translates to:
-  /// **'SPECIAL OFFER'**
-  String get specialOffer;
-
-  /// No description provided for @shopNow.
-  ///
-  /// In en, this message translates to:
-  /// **'Shop now'**
-  String get shopNow;
-
-  /// Discount percentage text
-  ///
-  /// In en, this message translates to:
-  /// **'{percent}% off'**
-  String percentOff(int percent);
-
-  /// Up to discount percentage
-  ///
-  /// In en, this message translates to:
-  /// **'UP TO {percent}% OFF'**
-  String upToPercentOff(int percent);
+  /// **'Password & Terms'**
+  String get step3;
 
   /// No description provided for @requiredField.
   ///
@@ -634,6 +718,18 @@ abstract class AppLocalizations {
   /// **'Invalid email'**
   String get invalidEmail;
 
+  /// No description provided for @passwordsMatch.
+  ///
+  /// In en, this message translates to:
+  /// **'Passwords match'**
+  String get passwordsMatch;
+
+  /// No description provided for @passwordsDoNotMatch.
+  ///
+  /// In en, this message translates to:
+  /// **'Passwords do not match'**
+  String get passwordsDoNotMatch;
+
   /// No description provided for @accountType.
   ///
   /// In en, this message translates to:
@@ -657,6 +753,294 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Please select an account type'**
   String get selectAccountType;
+
+  /// No description provided for @phoneNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'Phone number'**
+  String get phoneNumber;
+
+  /// No description provided for @enterPhoneNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter your phone number'**
+  String get enterPhoneNumber;
+
+  /// No description provided for @invalidPhoneNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'Invalid phone number'**
+  String get invalidPhoneNumber;
+
+  /// No description provided for @phoneNumberMissing.
+  ///
+  /// In en, this message translates to:
+  /// **'Phone number is missing. Please go back and enter your phone number again.'**
+  String get phoneNumberMissing;
+
+  /// No description provided for @pleaseEnterValidPhone.
+  ///
+  /// In en, this message translates to:
+  /// **'Please enter a valid phone number'**
+  String get pleaseEnterValidPhone;
+
+  /// No description provided for @pleaseEnterValidEmail.
+  ///
+  /// In en, this message translates to:
+  /// **'Please enter a valid email address'**
+  String get pleaseEnterValidEmail;
+
+  /// No description provided for @verificationCode.
+  ///
+  /// In en, this message translates to:
+  /// **'Verification Code'**
+  String get verificationCode;
+
+  /// No description provided for @enterVerificationCode.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter verification code'**
+  String get enterVerificationCode;
+
+  /// No description provided for @verificationCodeSent.
+  ///
+  /// In en, this message translates to:
+  /// **'Verification code sent'**
+  String get verificationCodeSent;
+
+  /// No description provided for @verificationCodeSentTo.
+  ///
+  /// In en, this message translates to:
+  /// **'We\'ve sent a verification code to'**
+  String get verificationCodeSentTo;
+
+  /// No description provided for @resendCode.
+  ///
+  /// In en, this message translates to:
+  /// **'Resend code'**
+  String get resendCode;
+
+  /// Resend code countdown
+  ///
+  /// In en, this message translates to:
+  /// **'Resend code in {seconds}s'**
+  String resendCodeIn(int seconds);
+
+  /// No description provided for @verify.
+  ///
+  /// In en, this message translates to:
+  /// **'Verify'**
+  String get verify;
+
+  /// No description provided for @invalidVerificationCode.
+  ///
+  /// In en, this message translates to:
+  /// **'Invalid verification code'**
+  String get invalidVerificationCode;
+
+  /// No description provided for @codeExpired.
+  ///
+  /// In en, this message translates to:
+  /// **'Verification code expired'**
+  String get codeExpired;
+
+  /// No description provided for @pleaseEnterCode.
+  ///
+  /// In en, this message translates to:
+  /// **'Please enter the verification code'**
+  String get pleaseEnterCode;
+
+  /// No description provided for @verificationCodeSentTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Verification code sent!'**
+  String get verificationCodeSentTitle;
+
+  /// No description provided for @verificationCodeEmailMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Please check your inbox and enter the 6-digit code below:'**
+  String get verificationCodeEmailMessage;
+
+  /// No description provided for @verificationCodePhoneMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the 6-digit code below:'**
+  String get verificationCodePhoneMessage;
+
+  /// Message to check email for verification code
+  ///
+  /// In en, this message translates to:
+  /// **'Please check your email at {email} for the 6-digit verification code.'**
+  String checkEmailForCode(String email);
+
+  /// No description provided for @checkSpamFolder.
+  ///
+  /// In en, this message translates to:
+  /// **'If you don\'t receive it, check your spam folder.'**
+  String get checkSpamFolder;
+
+  /// No description provided for @failedToSendVerificationCode.
+  ///
+  /// In en, this message translates to:
+  /// **'Failed to send verification code'**
+  String get failedToSendVerificationCode;
+
+  /// No description provided for @invalidPhoneNumberFormat.
+  ///
+  /// In en, this message translates to:
+  /// **'Invalid phone number format. Please check your number.'**
+  String get invalidPhoneNumberFormat;
+
+  /// No description provided for @tooManyVerificationAttempts.
+  ///
+  /// In en, this message translates to:
+  /// **'Too many verification attempts'**
+  String get tooManyVerificationAttempts;
+
+  /// No description provided for @tooManyAttemptsMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Too many verification attempts have been made. Please wait 1-2 hours before trying again, or try from a different device or network.'**
+  String get tooManyAttemptsMessage;
+
+  /// No description provided for @smsQuotaExceeded.
+  ///
+  /// In en, this message translates to:
+  /// **'SMS quota exceeded'**
+  String get smsQuotaExceeded;
+
+  /// No description provided for @smsQuotaExceededMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'The SMS sending quota has been exceeded. Please contact support or try again later.'**
+  String get smsQuotaExceededMessage;
+
+  /// No description provided for @phoneNumberRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Phone number is required'**
+  String get phoneNumberRequired;
+
+  /// No description provided for @verificationCodeSentToPhone.
+  ///
+  /// In en, this message translates to:
+  /// **'Verification code sent!'**
+  String get verificationCodeSentToPhone;
+
+  /// No description provided for @verificationCodeSentToEmail.
+  ///
+  /// In en, this message translates to:
+  /// **'Verification code sent to your email!'**
+  String get verificationCodeSentToEmail;
+
+  /// Message shown when verification code is sent to phone
+  ///
+  /// In en, this message translates to:
+  /// **'Code sent to: {phoneNumber}\n\nPlease check your SMS messages. The code should arrive within a few seconds.'**
+  String codeSentToPhoneMessage(String phoneNumber);
+
+  /// No description provided for @verificationCodeExpired.
+  ///
+  /// In en, this message translates to:
+  /// **'Verification code has expired. Please request a new one.'**
+  String get verificationCodeExpired;
+
+  /// No description provided for @verificationError.
+  ///
+  /// In en, this message translates to:
+  /// **'Verification error. Please try again.'**
+  String get verificationError;
+
+  /// No description provided for @emailNotVerifiedYet.
+  ///
+  /// In en, this message translates to:
+  /// **'Email not verified yet'**
+  String get emailNotVerifiedYet;
+
+  /// Instructions for email verification
+  ///
+  /// In en, this message translates to:
+  /// **'Please click the verification link in the email sent to {email}, then tap \"Check Again\".'**
+  String emailVerificationInstructions(String email);
+
+  /// Error message when user account is not found
+  ///
+  /// In en, this message translates to:
+  /// **'No account found with this email.'**
+  String get userNotFound;
+
+  /// Error message when password is incorrect
+  ///
+  /// In en, this message translates to:
+  /// **'Incorrect password.'**
+  String get wrongPassword;
+
+  /// Error message when user account is disabled
+  ///
+  /// In en, this message translates to:
+  /// **'This account has been disabled.'**
+  String get userDisabled;
+
+  /// Error message when too many login attempts
+  ///
+  /// In en, this message translates to:
+  /// **'Too many failed attempts. Please try again later.'**
+  String get tooManyRequests;
+
+  /// Generic sign in error message
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in failed. Please try again.'**
+  String get signInFailed;
+
+  /// Message when phone sign in is not supported in login screen
+  ///
+  /// In en, this message translates to:
+  /// **'Phone sign in requires verification. Please use email.'**
+  String get phoneSignInNotSupported;
+
+  /// No description provided for @errorOccurred.
+  ///
+  /// In en, this message translates to:
+  /// **'An error occurred. Please try again.'**
+  String get errorOccurred;
+
+  /// No description provided for @failedToSaveUserData.
+  ///
+  /// In en, this message translates to:
+  /// **'Unable to save your information. Please try again later.'**
+  String get failedToSaveUserData;
+
+  /// No description provided for @unexpectedError.
+  ///
+  /// In en, this message translates to:
+  /// **'An unexpected error occurred. Please try again or contact support if the problem persists.'**
+  String get unexpectedError;
+
+  /// No description provided for @authenticationRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Authentication required'**
+  String get authenticationRequired;
+
+  /// No description provided for @unauthorized.
+  ///
+  /// In en, this message translates to:
+  /// **'Unauthorized'**
+  String get unauthorized;
+
+  /// No description provided for @invalid_token.
+  ///
+  /// In en, this message translates to:
+  /// **'Invalid token'**
+  String get invalid_token;
+
+  /// No description provided for @authenticationTokenUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Authentication token unavailable'**
+  String get authenticationTokenUnavailable;
 
   /// No description provided for @onboardingTitle0.
   ///
@@ -718,203 +1102,143 @@ abstract class AppLocalizations {
   /// **'Easily find nearby places, view information about them and get contacts.'**
   String get onboardingDescription4;
 
-  /// No description provided for @phoneNumber.
+  /// No description provided for @editProfile.
   ///
   /// In en, this message translates to:
-  /// **'Phone number'**
-  String get phoneNumber;
+  /// **'Edit Profile'**
+  String get editProfile;
 
-  /// No description provided for @enterPhoneNumber.
+  /// No description provided for @name.
   ///
   /// In en, this message translates to:
-  /// **'Enter your phone number'**
-  String get enterPhoneNumber;
+  /// **'Name'**
+  String get name;
 
-  /// No description provided for @invalidPhoneNumber.
+  /// No description provided for @enterYourName.
   ///
   /// In en, this message translates to:
-  /// **'Invalid phone number'**
-  String get invalidPhoneNumber;
+  /// **'Enter your name'**
+  String get enterYourName;
 
-  /// No description provided for @loginWithEmail.
+  /// No description provided for @enterYourEmail.
   ///
   /// In en, this message translates to:
-  /// **'Login with Email'**
-  String get loginWithEmail;
+  /// **'Enter your email'**
+  String get enterYourEmail;
 
-  /// No description provided for @loginWithPhone.
+  /// No description provided for @save.
   ///
   /// In en, this message translates to:
-  /// **'Login with Phone'**
-  String get loginWithPhone;
+  /// **'Save'**
+  String get save;
 
-  /// No description provided for @signUpWithEmail.
+  /// No description provided for @nameRequired.
   ///
   /// In en, this message translates to:
-  /// **'Sign up with Email'**
-  String get signUpWithEmail;
+  /// **'Name is required'**
+  String get nameRequired;
 
-  /// No description provided for @signUpWithPhone.
+  /// No description provided for @failedToSave.
   ///
   /// In en, this message translates to:
-  /// **'Sign up with Phone'**
-  String get signUpWithPhone;
+  /// **'Failed to save'**
+  String get failedToSave;
 
-  /// No description provided for @authenticationMethod.
+  /// No description provided for @reset.
   ///
   /// In en, this message translates to:
-  /// **'Authentication Method'**
-  String get authenticationMethod;
+  /// **'Reset'**
+  String get reset;
 
-  /// No description provided for @verificationCode.
+  /// No description provided for @account.
   ///
   /// In en, this message translates to:
-  /// **'Verification Code'**
-  String get verificationCode;
+  /// **'Account'**
+  String get account;
 
-  /// No description provided for @enterVerificationCode.
+  /// No description provided for @myPlaces.
   ///
   /// In en, this message translates to:
-  /// **'Enter verification code'**
-  String get enterVerificationCode;
+  /// **'My Places'**
+  String get myPlaces;
 
-  /// No description provided for @verificationCodeSent.
+  /// No description provided for @addresses.
   ///
   /// In en, this message translates to:
-  /// **'Verification code sent'**
-  String get verificationCodeSent;
+  /// **'Addresses'**
+  String get addresses;
 
-  /// No description provided for @verificationCodeSentTo.
+  /// No description provided for @accountInformation.
   ///
   /// In en, this message translates to:
-  /// **'We\'ve sent a verification code to'**
-  String get verificationCodeSentTo;
+  /// **'Account Information'**
+  String get accountInformation;
 
-  /// No description provided for @resendCode.
+  /// No description provided for @noPublishedBusinesses.
   ///
   /// In en, this message translates to:
-  /// **'Resend code'**
-  String get resendCode;
+  /// **'You don\'t have any published businesses yet'**
+  String get noPublishedBusinesses;
 
-  /// Resend code countdown
+  /// No description provided for @settings.
   ///
   /// In en, this message translates to:
-  /// **'Resend code in {seconds}s'**
-  String resendCodeIn(int seconds);
+  /// **'Settings'**
+  String get settings;
 
-  /// No description provided for @verify.
+  /// No description provided for @language.
   ///
   /// In en, this message translates to:
-  /// **'Verify'**
-  String get verify;
+  /// **'Language'**
+  String get language;
 
-  /// Step indicator text
+  /// No description provided for @location.
   ///
   /// In en, this message translates to:
-  /// **'Step'**
-  String get step;
+  /// **'Location'**
+  String get location;
 
-  /// No description provided for @stepOf.
+  /// No description provided for @off.
   ///
   /// In en, this message translates to:
-  /// **'of'**
-  String get stepOf;
+  /// **'Off'**
+  String get off;
 
-  /// No description provided for @step1.
+  /// No description provided for @notifications.
   ///
   /// In en, this message translates to:
-  /// **'Basic Information'**
-  String get step1;
+  /// **'Notifications'**
+  String get notifications;
 
-  /// No description provided for @step2.
+  /// No description provided for @helpSupport.
   ///
   /// In en, this message translates to:
-  /// **'Verification'**
-  String get step2;
+  /// **'Help & Support'**
+  String get helpSupport;
 
-  /// No description provided for @step3.
+  /// No description provided for @getHelp.
   ///
   /// In en, this message translates to:
-  /// **'Password & Terms'**
-  String get step3;
+  /// **'Get Help'**
+  String get getHelp;
 
-  /// Next button text
+  /// No description provided for @faq.
   ///
   /// In en, this message translates to:
-  /// **'Next'**
-  String get next;
+  /// **'FAQ'**
+  String get faq;
 
-  /// No description provided for @back.
+  /// No description provided for @logOut.
   ///
   /// In en, this message translates to:
-  /// **'Back'**
-  String get back;
+  /// **'Log Out'**
+  String get logOut;
 
-  /// No description provided for @invalidVerificationCode.
+  /// No description provided for @skip.
   ///
   /// In en, this message translates to:
-  /// **'Invalid verification code'**
-  String get invalidVerificationCode;
-
-  /// No description provided for @codeExpired.
-  ///
-  /// In en, this message translates to:
-  /// **'Verification code expired'**
-  String get codeExpired;
-
-  /// No description provided for @pleaseEnterCode.
-  ///
-  /// In en, this message translates to:
-  /// **'Please enter the verification code'**
-  String get pleaseEnterCode;
-
-  /// No description provided for @verificationCodeSentTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Verification code sent!'**
-  String get verificationCodeSentTitle;
-
-  /// No description provided for @verificationCodeEmailMessage.
-  ///
-  /// In en, this message translates to:
-  /// **'Please check your inbox and enter the 6-digit code below:'**
-  String get verificationCodeEmailMessage;
-
-  /// No description provided for @verificationCodePhoneMessage.
-  ///
-  /// In en, this message translates to:
-  /// **'Enter the 6-digit code below:'**
-  String get verificationCodePhoneMessage;
-
-  /// Message to check email for verification code
-  ///
-  /// In en, this message translates to:
-  /// **'Please check your email at {email} for the 6-digit verification code.'**
-  String checkEmailForCode(String email);
-
-  /// No description provided for @checkSpamFolder.
-  ///
-  /// In en, this message translates to:
-  /// **'If you don\'t receive it, check your spam folder.'**
-  String get checkSpamFolder;
-
-  /// No description provided for @rememberMe.
-  ///
-  /// In en, this message translates to:
-  /// **'Remember me'**
-  String get rememberMe;
-
-  /// No description provided for @passwordsMatch.
-  ///
-  /// In en, this message translates to:
-  /// **'Passwords match'**
-  String get passwordsMatch;
-
-  /// No description provided for @passwordsDoNotMatch.
-  ///
-  /// In en, this message translates to:
-  /// **'Passwords do not match'**
-  String get passwordsDoNotMatch;
+  /// **'Skip'**
+  String get skip;
 
   /// No description provided for @preferences.
   ///
@@ -927,6 +1251,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Select Language'**
   String get selectLanguage;
+
+  /// No description provided for @personalization.
+  ///
+  /// In en, this message translates to:
+  /// **'Personalization'**
+  String get personalization;
+
+  /// No description provided for @settingsDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Personalization cookies collect information about your use of this app in order to display content and experience that are relevant to you.'**
+  String get settingsDescription;
 
   /// No description provided for @cookiePreferences.
   ///
@@ -945,12 +1281,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Analytics cookies help us improve our application by collecting and reporting info on how you use it. They collect information in a way that does not directly identify anyone.'**
   String get analyticsDescription;
-
-  /// No description provided for @settingsDescription.
-  ///
-  /// In en, this message translates to:
-  /// **'Personalization cookies collect information about your use of this app in order to display content and experience that are relevant to you.'**
-  String get settingsDescription;
 
   /// No description provided for @marketing.
   ///
@@ -976,17 +1306,29 @@ abstract class AppLocalizations {
   /// **'These cookies are set by a range of social media services that we have added to the site to enable you to share our content with your friends and networks.'**
   String get socialMediaCookiesDescription;
 
-  /// No description provided for @myBusinesses.
+  /// No description provided for @enableNotifications.
   ///
   /// In en, this message translates to:
-  /// **'My Businesses'**
-  String get myBusinesses;
+  /// **'Enable Notifications'**
+  String get enableNotifications;
 
-  /// No description provided for @myBusiness.
+  /// No description provided for @notificationsEnabled.
   ///
   /// In en, this message translates to:
-  /// **'My Business'**
-  String get myBusiness;
+  /// **'Notifications Enabled'**
+  String get notificationsEnabled;
+
+  /// No description provided for @emailNotifications.
+  ///
+  /// In en, this message translates to:
+  /// **'Email Notifications'**
+  String get emailNotifications;
+
+  /// No description provided for @enable.
+  ///
+  /// In en, this message translates to:
+  /// **'Enable'**
+  String get enable;
 
   /// No description provided for @businessAccount.
   ///
@@ -994,125 +1336,11 @@ abstract class AppLocalizations {
   /// **'Business Account'**
   String get businessAccount;
 
-  /// No description provided for @visits.
+  /// No description provided for @businessInformation.
   ///
   /// In en, this message translates to:
-  /// **'Visits'**
-  String get visits;
-
-  /// No description provided for @conversion.
-  ///
-  /// In en, this message translates to:
-  /// **'Conversion'**
-  String get conversion;
-
-  /// No description provided for @visitors.
-  ///
-  /// In en, this message translates to:
-  /// **'Visitors'**
-  String get visitors;
-
-  /// No description provided for @time.
-  ///
-  /// In en, this message translates to:
-  /// **'Time'**
-  String get time;
-
-  /// No description provided for @noResultsFound.
-  ///
-  /// In en, this message translates to:
-  /// **'No results found'**
-  String get noResultsFound;
-
-  /// No description provided for @newPlaces.
-  ///
-  /// In en, this message translates to:
-  /// **'New \nplaces'**
-  String get newPlaces;
-
-  /// No description provided for @recommended.
-  ///
-  /// In en, this message translates to:
-  /// **'RECOMMENDED'**
-  String get recommended;
-
-  /// No description provided for @russianCommunity.
-  ///
-  /// In en, this message translates to:
-  /// **'Russian \ncommunity'**
-  String get russianCommunity;
-
-  /// No description provided for @shanghai.
-  ///
-  /// In en, this message translates to:
-  /// **'Shanghai'**
-  String get shanghai;
-
-  /// No description provided for @community.
-  ///
-  /// In en, this message translates to:
-  /// **'COMMUNITY'**
-  String get community;
-
-  /// No description provided for @category.
-  ///
-  /// In en, this message translates to:
-  /// **'Category'**
-  String get category;
-
-  /// Title for category selection dialog
-  ///
-  /// In en, this message translates to:
-  /// **'Select Category'**
-  String get selectCategory;
-
-  /// No description provided for @allLocations.
-  ///
-  /// In en, this message translates to:
-  /// **'All locations'**
-  String get allLocations;
-
-  /// No description provided for @sortBy.
-  ///
-  /// In en, this message translates to:
-  /// **'Sort by'**
-  String get sortBy;
-
-  /// No description provided for @noSort.
-  ///
-  /// In en, this message translates to:
-  /// **'No sort'**
-  String get noSort;
-
-  /// No description provided for @sortByRating.
-  ///
-  /// In en, this message translates to:
-  /// **'By rating'**
-  String get sortByRating;
-
-  /// No description provided for @sortByReviews.
-  ///
-  /// In en, this message translates to:
-  /// **'By number of reviews'**
-  String get sortByReviews;
-
-  /// No description provided for @sortByName.
-  ///
-  /// In en, this message translates to:
-  /// **'By name'**
-  String get sortByName;
-
-  /// No description provided for @applyFilters.
-  ///
-  /// In en, this message translates to:
-  /// **'Apply filters'**
-  String get applyFilters;
-
-  /// No description provided for @filters.
-  ///
-  /// In en, this message translates to:
-  /// **'Filters'**
-  String get filters;
+  /// **'Business Information'**
+  String get businessInformation;
 
   /// No description provided for @myPublishedBusinesses.
   ///
@@ -1131,12 +1359,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Publish Business'**
   String get publishBusiness;
-
-  /// No description provided for @businessInformation.
-  ///
-  /// In en, this message translates to:
-  /// **'Business Information'**
-  String get businessInformation;
 
   /// No description provided for @businessNameLabel.
   ///
@@ -1342,6 +1564,18 @@ abstract class AppLocalizations {
   /// **'Enter product or service name'**
   String get enterProductServiceNameHint;
 
+  /// No description provided for @enterBusinessName.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter your business name'**
+  String get enterBusinessName;
+
+  /// Label for business name field during signup
+  ///
+  /// In en, this message translates to:
+  /// **'Business Name *'**
+  String get businessName;
+
   /// Validation message for business name during signup
   ///
   /// In en, this message translates to:
@@ -1438,701 +1672,47 @@ abstract class AppLocalizations {
   /// **'Availability Times'**
   String get availability;
 
-  /// Previous button text
-  ///
-  /// In en, this message translates to:
-  /// **'Previous'**
-  String get previous;
-
   /// Publish button text
   ///
   /// In en, this message translates to:
   /// **'Publish'**
   String get publish;
 
-  /// Message shown when there are no recommendations
+  /// No description provided for @chooseCategoryDescription.
   ///
   /// In en, this message translates to:
-  /// **'No recommendations available'**
-  String get noRecommendations;
+  /// **'Choose the category that best describes your business.'**
+  String get chooseCategoryDescription;
 
-  /// No description provided for @favoritesEmpty.
+  /// No description provided for @provideBusinessDetails.
   ///
   /// In en, this message translates to:
-  /// **'Favorites empty'**
-  String get favoritesEmpty;
+  /// **'Provide your business details.'**
+  String get provideBusinessDetails;
 
-  /// No description provided for @addToFavorites.
+  /// No description provided for @uploadLogoDescription.
   ///
   /// In en, this message translates to:
-  /// **'Add places to favorites'**
-  String get addToFavorites;
+  /// **'Upload a logo to make your business stand out.'**
+  String get uploadLogoDescription;
 
-  /// No description provided for @noPublishedBusinesses.
+  /// No description provided for @tellUsAboutCustomers.
   ///
   /// In en, this message translates to:
-  /// **'You don\'t have any published businesses yet'**
-  String get noPublishedBusinesses;
+  /// **'Tell us about your customers.'**
+  String get tellUsAboutCustomers;
 
-  /// No description provided for @recommendedForYou.
+  /// No description provided for @addContactInformation.
   ///
   /// In en, this message translates to:
-  /// **'Recommended For You'**
-  String get recommendedForYou;
+  /// **'Add your contact information for customers to reach you.'**
+  String get addContactInformation;
 
-  /// No description provided for @noRatings.
+  /// No description provided for @completeBusinessProfile.
   ///
   /// In en, this message translates to:
-  /// **'No ratings'**
-  String get noRatings;
-
-  /// No description provided for @editProfile.
-  ///
-  /// In en, this message translates to:
-  /// **'Edit Profile'**
-  String get editProfile;
-
-  /// No description provided for @name.
-  ///
-  /// In en, this message translates to:
-  /// **'Name'**
-  String get name;
-
-  /// No description provided for @enterYourName.
-  ///
-  /// In en, this message translates to:
-  /// **'Enter your name'**
-  String get enterYourName;
-
-  /// No description provided for @enterYourEmail.
-  ///
-  /// In en, this message translates to:
-  /// **'Enter your email'**
-  String get enterYourEmail;
-
-  /// No description provided for @save.
-  ///
-  /// In en, this message translates to:
-  /// **'Save'**
-  String get save;
-
-  /// No description provided for @nameRequired.
-  ///
-  /// In en, this message translates to:
-  /// **'Name is required'**
-  String get nameRequired;
-
-  /// No description provided for @failedToSave.
-  ///
-  /// In en, this message translates to:
-  /// **'Failed to save'**
-  String get failedToSave;
-
-  /// No description provided for @reset.
-  ///
-  /// In en, this message translates to:
-  /// **'Reset'**
-  String get reset;
-
-  /// No description provided for @noResults.
-  ///
-  /// In en, this message translates to:
-  /// **'No results'**
-  String get noResults;
-
-  /// No description provided for @passwordRecovery.
-  ///
-  /// In en, this message translates to:
-  /// **'Password Recovery'**
-  String get passwordRecovery;
-
-  /// No description provided for @enterEmailForRecovery.
-  ///
-  /// In en, this message translates to:
-  /// **'Enter your email to recover your password'**
-  String get enterEmailForRecovery;
-
-  /// No description provided for @passwordResetEmailSent.
-  ///
-  /// In en, this message translates to:
-  /// **'Password reset link has been sent to your email.'**
-  String get passwordResetEmailSent;
-
-  /// No description provided for @send.
-  ///
-  /// In en, this message translates to:
-  /// **'Send'**
-  String get send;
-
-  /// No description provided for @placeDetails.
-  ///
-  /// In en, this message translates to:
-  /// **'Place Details'**
-  String get placeDetails;
-
-  /// No description provided for @locationInformation.
-  ///
-  /// In en, this message translates to:
-  /// **'Location Information'**
-  String get locationInformation;
-
-  /// No description provided for @notificationsEnabled.
-  ///
-  /// In en, this message translates to:
-  /// **'Notifications Enabled'**
-  String get notificationsEnabled;
-
-  /// No description provided for @emailNotifications.
-  ///
-  /// In en, this message translates to:
-  /// **'Email Notifications'**
-  String get emailNotifications;
-
-  /// No description provided for @enable.
-  ///
-  /// In en, this message translates to:
-  /// **'Enable'**
-  String get enable;
-
-  /// No description provided for @reviews.
-  ///
-  /// In en, this message translates to:
-  /// **'Reviews'**
-  String get reviews;
-
-  /// No description provided for @information.
-  ///
-  /// In en, this message translates to:
-  /// **'Information'**
-  String get information;
-
-  /// No description provided for @order.
-  ///
-  /// In en, this message translates to:
-  /// **'Order'**
-  String get order;
-
-  /// No description provided for @getFullCode.
-  ///
-  /// In en, this message translates to:
-  /// **'Get full code'**
-  String get getFullCode;
-
-  /// No description provided for @continueShopping.
-  ///
-  /// In en, this message translates to:
-  /// **'Continue shopping'**
-  String get continueShopping;
-
-  /// No description provided for @checkout.
-  ///
-  /// In en, this message translates to:
-  /// **'Checkout'**
-  String get checkout;
-
-  /// No description provided for @chargeBalance.
-  ///
-  /// In en, this message translates to:
-  /// **'+ Charge Balance'**
-  String get chargeBalance;
-
-  /// No description provided for @all.
-  ///
-  /// In en, this message translates to:
-  /// **'All'**
-  String get all;
-
-  /// No description provided for @searchCountries.
-  ///
-  /// In en, this message translates to:
-  /// **'Search countries...'**
-  String get searchCountries;
-
-  /// No description provided for @cvv.
-  ///
-  /// In en, this message translates to:
-  /// **'CVV'**
-  String get cvv;
-
-  /// No description provided for @pleaseEnterValidPhone.
-  ///
-  /// In en, this message translates to:
-  /// **'Please enter a valid phone number'**
-  String get pleaseEnterValidPhone;
-
-  /// No description provided for @pleaseEnterValidEmail.
-  ///
-  /// In en, this message translates to:
-  /// **'Please enter a valid email address'**
-  String get pleaseEnterValidEmail;
-
-  /// No description provided for @phoneNumberMissing.
-  ///
-  /// In en, this message translates to:
-  /// **'Phone number is missing. Please go back and enter your phone number again.'**
-  String get phoneNumberMissing;
-
-  /// No description provided for @enableNotifications.
-  ///
-  /// In en, this message translates to:
-  /// **'Enable Notifications'**
-  String get enableNotifications;
-
-  /// No description provided for @noReviews.
-  ///
-  /// In en, this message translates to:
-  /// **'No Reviews Yet'**
-  String get noReviews;
-
-  /// No description provided for @reviewsWillAppearHere.
-  ///
-  /// In en, this message translates to:
-  /// **'Reviews will appear here when customers leave feedback.'**
-  String get reviewsWillAppearHere;
-
-  /// No description provided for @placeInformation.
-  ///
-  /// In en, this message translates to:
-  /// **'Place Information'**
-  String get placeInformation;
-
-  /// No description provided for @noSavedPlaces.
-  ///
-  /// In en, this message translates to:
-  /// **'No saved places'**
-  String get noSavedPlaces;
-
-  /// No description provided for @savedPlacesWillAppearHere.
-  ///
-  /// In en, this message translates to:
-  /// **'Your saved places will appear here'**
-  String get savedPlacesWillAppearHere;
-
-  /// No description provided for @shippingInformation.
-  ///
-  /// In en, this message translates to:
-  /// **'Shipping Information'**
-  String get shippingInformation;
-
-  /// Order placed date
-  ///
-  /// In en, this message translates to:
-  /// **'Placed on {date}'**
-  String placedOn(String date);
-
-  /// No description provided for @addedToCart.
-  ///
-  /// In en, this message translates to:
-  /// **'Added to cart'**
-  String get addedToCart;
-
-  /// No description provided for @clickCheckoutToComplete.
-  ///
-  /// In en, this message translates to:
-  /// **'Click the checkout button to complete the purchase process.'**
-  String get clickCheckoutToComplete;
-
-  /// No description provided for @turnOnLocationServices.
-  ///
-  /// In en, this message translates to:
-  /// **'Turn on Location Services in your device Settings to search for stores by current location. You can still search by Country/Region, City or Zip Code.'**
-  String get turnOnLocationServices;
-
-  /// No description provided for @locationServicesTurnedOff.
-  ///
-  /// In en, this message translates to:
-  /// **'Your Location Services are turned off.'**
-  String get locationServicesTurnedOff;
-
-  /// No description provided for @storePickupAvailability.
-  ///
-  /// In en, this message translates to:
-  /// **'Store pickup availability'**
-  String get storePickupAvailability;
-
-  /// No description provided for @yourCurrentBalance.
-  ///
-  /// In en, this message translates to:
-  /// **'Your current balance'**
-  String get yourCurrentBalance;
-
-  /// No description provided for @emptyWalletHistory.
-  ///
-  /// In en, this message translates to:
-  /// **'Empty wallet history'**
-  String get emptyWalletHistory;
-
-  /// No description provided for @emptyWalletDescription.
-  ///
-  /// In en, this message translates to:
-  /// **'Your wallet transaction history will appear here once you make your first transaction.'**
-  String get emptyWalletDescription;
-
-  /// No description provided for @ordered.
-  ///
-  /// In en, this message translates to:
-  /// **'Ordered'**
-  String get ordered;
-
-  /// No description provided for @processing.
-  ///
-  /// In en, this message translates to:
-  /// **'Processing'**
-  String get processing;
-
-  /// No description provided for @packed.
-  ///
-  /// In en, this message translates to:
-  /// **'Packed'**
-  String get packed;
-
-  /// No description provided for @shipped.
-  ///
-  /// In en, this message translates to:
-  /// **'Shipped'**
-  String get shipped;
-
-  /// No description provided for @delivered.
-  ///
-  /// In en, this message translates to:
-  /// **'Delivered'**
-  String get delivered;
-
-  /// No description provided for @canceled.
-  ///
-  /// In en, this message translates to:
-  /// **'Canceled'**
-  String get canceled;
-
-  /// Review count text
-  ///
-  /// In en, this message translates to:
-  /// **'Based on {count} Reviews'**
-  String basedOnReviews(int count);
-
-  /// Star rating text
-  ///
-  /// In en, this message translates to:
-  /// **'{count} Star'**
-  String starRating(int count);
-
-  /// No description provided for @failedToSendVerificationCode.
-  ///
-  /// In en, this message translates to:
-  /// **'Failed to send verification code'**
-  String get failedToSendVerificationCode;
-
-  /// No description provided for @invalidPhoneNumberFormat.
-  ///
-  /// In en, this message translates to:
-  /// **'Invalid phone number format. Please check your number.'**
-  String get invalidPhoneNumberFormat;
-
-  /// No description provided for @tooManyVerificationAttempts.
-  ///
-  /// In en, this message translates to:
-  /// **'Too many verification attempts'**
-  String get tooManyVerificationAttempts;
-
-  /// No description provided for @tooManyAttemptsMessage.
-  ///
-  /// In en, this message translates to:
-  /// **'Too many verification attempts have been made. Please wait 1-2 hours before trying again, or try from a different device or network.'**
-  String get tooManyAttemptsMessage;
-
-  /// No description provided for @smsQuotaExceeded.
-  ///
-  /// In en, this message translates to:
-  /// **'SMS quota exceeded'**
-  String get smsQuotaExceeded;
-
-  /// No description provided for @smsQuotaExceededMessage.
-  ///
-  /// In en, this message translates to:
-  /// **'The SMS sending quota has been exceeded. Please contact support or try again later.'**
-  String get smsQuotaExceededMessage;
-
-  /// No description provided for @phoneNumberRequired.
-  ///
-  /// In en, this message translates to:
-  /// **'Phone number is required'**
-  String get phoneNumberRequired;
-
-  /// No description provided for @verificationCodeSentToPhone.
-  ///
-  /// In en, this message translates to:
-  /// **'Verification code sent!'**
-  String get verificationCodeSentToPhone;
-
-  /// No description provided for @verificationCodeSentToEmail.
-  ///
-  /// In en, this message translates to:
-  /// **'Verification code sent to your email!'**
-  String get verificationCodeSentToEmail;
-
-  /// Message shown when verification code is sent to phone
-  ///
-  /// In en, this message translates to:
-  /// **'Code sent to: {phoneNumber}\n\nPlease check your SMS messages. The code should arrive within a few seconds.'**
-  String codeSentToPhoneMessage(String phoneNumber);
-
-  /// No description provided for @errorOccurred.
-  ///
-  /// In en, this message translates to:
-  /// **'An error occurred. Please try again.'**
-  String get errorOccurred;
-
-  /// No description provided for @failedToSaveUserData.
-  ///
-  /// In en, this message translates to:
-  /// **'Unable to save your information. Please try again later.'**
-  String get failedToSaveUserData;
-
-  /// No description provided for @unexpectedError.
-  ///
-  /// In en, this message translates to:
-  /// **'An unexpected error occurred. Please try again or contact support if the problem persists.'**
-  String get unexpectedError;
-
-  /// No description provided for @translate.
-  ///
-  /// In en, this message translates to:
-  /// **'Translate'**
-  String get translate;
-
-  /// No description provided for @translating.
-  ///
-  /// In en, this message translates to:
-  /// **'Translating...'**
-  String get translating;
-
-  /// No description provided for @createPost.
-  ///
-  /// In en, this message translates to:
-  /// **'Create Post'**
-  String get createPost;
-
-  /// No description provided for @whatWouldYouLikeToPost.
-  ///
-  /// In en, this message translates to:
-  /// **'What would you like to post?'**
-  String get whatWouldYouLikeToPost;
-
-  /// No description provided for @chooseContentType.
-  ///
-  /// In en, this message translates to:
-  /// **'Choose the type of content you want to share'**
-  String get chooseContentType;
-
-  /// No description provided for @postTypeEvent.
-  ///
-  /// In en, this message translates to:
-  /// **'Event'**
-  String get postTypeEvent;
-
-  /// No description provided for @postTypeEventSubtitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Workshop, meetup, sale'**
-  String get postTypeEventSubtitle;
-
-  /// No description provided for @postTypeService.
-  ///
-  /// In en, this message translates to:
-  /// **'Service'**
-  String get postTypeService;
-
-  /// No description provided for @postTypeServiceSubtitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Consulting, repair, etc.'**
-  String get postTypeServiceSubtitle;
-
-  /// No description provided for @postTypeProduct.
-  ///
-  /// In en, this message translates to:
-  /// **'Product'**
-  String get postTypeProduct;
-
-  /// No description provided for @postTypeProductSubtitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Sell goods & items'**
-  String get postTypeProductSubtitle;
-
-  /// No description provided for @postTypeRequest.
-  ///
-  /// In en, this message translates to:
-  /// **'Request'**
-  String get postTypeRequest;
-
-  /// No description provided for @postTypeRequestSubtitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Ask for supplies/help'**
-  String get postTypeRequestSubtitle;
-
-  /// No description provided for @pleaseSelectTypeFirst.
-  ///
-  /// In en, this message translates to:
-  /// **'Please select a type first'**
-  String get pleaseSelectTypeFirst;
-
-  /// No description provided for @requestFromBusiness.
-  ///
-  /// In en, this message translates to:
-  /// **'Request From (Business) *'**
-  String get requestFromBusiness;
-
-  /// No description provided for @whatDoYouNeed.
-  ///
-  /// In en, this message translates to:
-  /// **'What do you need? *'**
-  String get whatDoYouNeed;
-
-  /// No description provided for @whatDoYouNeedHint.
-  ///
-  /// In en, this message translates to:
-  /// **'e.g., Looking for office supplies'**
-  String get whatDoYouNeedHint;
-
-  /// No description provided for @preferredDateRange.
-  ///
-  /// In en, this message translates to:
-  /// **'Preferred Date Range'**
-  String get preferredDateRange;
-
-  /// No description provided for @preferredTime.
-  ///
-  /// In en, this message translates to:
-  /// **'Preferred Time'**
-  String get preferredTime;
-
-  /// No description provided for @image_chooseFromGallery.
-  ///
-  /// In en, this message translates to:
-  /// **'Choose from gallery'**
-  String get image_chooseFromGallery;
-
-  /// No description provided for @image_uploadFromFile.
-  ///
-  /// In en, this message translates to:
-  /// **'Upload from file'**
-  String get image_uploadFromFile;
-
-  /// No description provided for @image_takePhoto.
-  ///
-  /// In en, this message translates to:
-  /// **'Take a photo'**
-  String get image_takePhoto;
-
-  /// No description provided for @image_removeImage.
-  ///
-  /// In en, this message translates to:
-  /// **'Remove image'**
-  String get image_removeImage;
-
-  /// No description provided for @image_changeImage.
-  ///
-  /// In en, this message translates to:
-  /// **'Change image'**
-  String get image_changeImage;
-
-  /// No description provided for @image_uploadImage.
-  ///
-  /// In en, this message translates to:
-  /// **'Upload image'**
-  String get image_uploadImage;
-
-  /// No description provided for @image_tapToReplaceOrPreview.
-  ///
-  /// In en, this message translates to:
-  /// **'Tap to replace or preview'**
-  String get image_tapToReplaceOrPreview;
-
-  /// No description provided for @image_chooseFromGalleryOrCamera.
-  ///
-  /// In en, this message translates to:
-  /// **'Choose from gallery or camera'**
-  String get image_chooseFromGalleryOrCamera;
-
-  /// No description provided for @image_tapToUpload.
-  ///
-  /// In en, this message translates to:
-  /// **'Tap to upload'**
-  String get image_tapToUpload;
-
-  /// No description provided for @image_uploading.
-  ///
-  /// In en, this message translates to:
-  /// **'Uploading...'**
-  String get image_uploading;
-
-  /// No description provided for @upload.
-  ///
-  /// In en, this message translates to:
-  /// **'Upload'**
-  String get upload;
-
-  /// No description provided for @remove.
-  ///
-  /// In en, this message translates to:
-  /// **'Remove'**
-  String get remove;
-
-  /// No description provided for @translationFailed.
-  ///
-  /// In en, this message translates to:
-  /// **'Translation failed'**
-  String get translationFailed;
-
-  /// No description provided for @originalText.
-  ///
-  /// In en, this message translates to:
-  /// **'Original text'**
-  String get originalText;
-
-  /// No description provided for @translatedText.
-  ///
-  /// In en, this message translates to:
-  /// **'Translated text'**
-  String get translatedText;
-
-  /// No description provided for @showOriginal.
-  ///
-  /// In en, this message translates to:
-  /// **'Show original'**
-  String get showOriginal;
-
-  /// No description provided for @verificationCodeExpired.
-  ///
-  /// In en, this message translates to:
-  /// **'Verification code has expired. Please request a new one.'**
-  String get verificationCodeExpired;
-
-  /// No description provided for @verificationError.
-  ///
-  /// In en, this message translates to:
-  /// **'Verification error. Please try again.'**
-  String get verificationError;
-
-  /// No description provided for @emailNotVerifiedYet.
-  ///
-  /// In en, this message translates to:
-  /// **'Email not verified yet'**
-  String get emailNotVerifiedYet;
-
-  /// Instructions for email verification
-  ///
-  /// In en, this message translates to:
-  /// **'Please click the verification link in the email sent to {email}, then tap \"Check Again\".'**
-  String emailVerificationInstructions(String email);
-
-  /// No description provided for @failedToPickImage.
-  ///
-  /// In en, this message translates to:
-  /// **'Unable to select image. Please try again.'**
-  String get failedToPickImage;
+  /// **'Add photos and set your availability to complete your business profile.'**
+  String get completeBusinessProfile;
 
   /// No description provided for @businessLogo.
   ///
@@ -2152,179 +1732,407 @@ abstract class AppLocalizations {
   /// **'JPG, PNG up to 10MB'**
   String get imageFormatHint;
 
-  /// No description provided for @buyNow.
+  /// No description provided for @failedToPickImage.
   ///
   /// In en, this message translates to:
-  /// **'Buy Now'**
-  String get buyNow;
+  /// **'Unable to select image. Please try again.'**
+  String get failedToPickImage;
 
-  /// No description provided for @unitPrice.
+  /// No description provided for @myBusinessesEmptyTitle.
   ///
   /// In en, this message translates to:
-  /// **'Unit price'**
-  String get unitPrice;
+  /// **'No businesses yet'**
+  String get myBusinessesEmptyTitle;
 
-  /// No description provided for @totalPrice.
+  /// No description provided for @myBusinessesEmptyDescription.
   ///
   /// In en, this message translates to:
-  /// **'Total price'**
-  String get totalPrice;
+  /// **'Add your first listing here, then come back anytime to add another business under the same account.'**
+  String get myBusinessesEmptyDescription;
 
-  /// No description provided for @addToCart.
+  /// No description provided for @addBusiness.
   ///
   /// In en, this message translates to:
-  /// **'Add to cart'**
-  String get addToCart;
+  /// **'Add business'**
+  String get addBusiness;
 
-  /// No description provided for @productDetails.
+  /// No description provided for @addBusinessSubtitle.
   ///
   /// In en, this message translates to:
-  /// **'Service Details'**
-  String get productDetails;
+  /// **'Create a polished listing customers can trust.'**
+  String get addBusinessSubtitle;
 
-  /// No description provided for @returns.
+  /// No description provided for @businessStatusVisibleVerified.
   ///
   /// In en, this message translates to:
-  /// **'Returns'**
-  String get returns;
+  /// **'Visible · Verified'**
+  String get businessStatusVisibleVerified;
 
-  /// No description provided for @youMayAlsoLike.
+  /// No description provided for @businessStatusVisible.
   ///
   /// In en, this message translates to:
-  /// **'You may also like'**
-  String get youMayAlsoLike;
+  /// **'Visible'**
+  String get businessStatusVisible;
 
-  /// No description provided for @productInfo.
+  /// No description provided for @businessStatusHidden.
   ///
   /// In en, this message translates to:
-  /// **'Service info'**
-  String get productInfo;
+  /// **'Hidden'**
+  String get businessStatusHidden;
 
-  /// Review count in parentheses
+  /// No description provided for @noAddressAddedYet.
   ///
   /// In en, this message translates to:
-  /// **'({count} Reviews)'**
-  String reviewsCount(int count);
+  /// **'No address added yet'**
+  String get noAddressAddedYet;
 
-  /// No description provided for @size.
+  /// No description provided for @viewListing.
   ///
   /// In en, this message translates to:
-  /// **'Size'**
-  String get size;
+  /// **'View Listing'**
+  String get viewListing;
 
-  /// No description provided for @bust.
+  /// No description provided for @editAndHours.
   ///
   /// In en, this message translates to:
-  /// **'Bust'**
-  String get bust;
+  /// **'Edit & Hours'**
+  String get editAndHours;
 
-  /// No description provided for @waist.
+  /// No description provided for @eyeBrowBusiness.
   ///
   /// In en, this message translates to:
-  /// **'Waist'**
-  String get waist;
+  /// **'Identity'**
+  String get eyeBrowBusiness;
 
-  /// No description provided for @hips.
+  /// No description provided for @createBusinessIdentityTitle.
   ///
   /// In en, this message translates to:
-  /// **'Hips'**
-  String get hips;
+  /// **'Make the first impression clear.'**
+  String get createBusinessIdentityTitle;
 
-  /// No description provided for @sizeGuide.
+  /// No description provided for @createBusinessIdentityDescription.
   ///
   /// In en, this message translates to:
-  /// **'Size guide'**
-  String get sizeGuide;
+  /// **'Add the essentials people scan first: name, category, and a short description.'**
+  String get createBusinessIdentityDescription;
 
-  /// No description provided for @selectSizeToCheck.
+  /// No description provided for @eyeBrowPresence.
   ///
   /// In en, this message translates to:
-  /// **'Select a size to check store availability and In-Store pickup options.'**
-  String get selectSizeToCheck;
+  /// **'Presence'**
+  String get eyeBrowPresence;
 
-  /// No description provided for @checkStores.
+  /// No description provided for @createBusinessPresenceTitle.
   ///
   /// In en, this message translates to:
-  /// **'Check stores'**
-  String get checkStores;
+  /// **'Share how people can reach you.'**
+  String get createBusinessPresenceTitle;
 
-  /// No description provided for @showTranslated.
+  /// No description provided for @createBusinessPresenceDescription.
   ///
   /// In en, this message translates to:
-  /// **'Show translated'**
-  String get showTranslated;
+  /// **'Address, phone, email, and website can all be refined later.'**
+  String get createBusinessPresenceDescription;
 
-  /// No description provided for @availableInStock.
+  /// No description provided for @eyeBrowBrand.
   ///
   /// In en, this message translates to:
-  /// **'Available in stock'**
-  String get availableInStock;
+  /// **'Brand'**
+  String get eyeBrowBrand;
 
-  /// No description provided for @currentlyUnavailable.
+  /// No description provided for @createBusinessBrandTitle.
   ///
   /// In en, this message translates to:
-  /// **'Currently unavailable'**
-  String get currentlyUnavailable;
+  /// **'Add a logo that feels recognizable.'**
+  String get createBusinessBrandTitle;
 
-  /// No description provided for @selectSize.
+  /// No description provided for @createBusinessBrandDescription.
   ///
   /// In en, this message translates to:
-  /// **'Select Size'**
-  String get selectSize;
+  /// **'A square logo or wordmark makes the listing feel finished from day one.'**
+  String get createBusinessBrandDescription;
 
-  /// No description provided for @quantity.
+  /// No description provided for @createBusinessDescriptionHint.
   ///
   /// In en, this message translates to:
-  /// **'Quantity'**
-  String get quantity;
+  /// **'Describe your business or services'**
+  String get createBusinessDescriptionHint;
 
-  /// No description provided for @selectColor.
+  /// No description provided for @createBusinessAddressHint.
   ///
   /// In en, this message translates to:
-  /// **'Select Color'**
-  String get selectColor;
+  /// **'Enter your business address'**
+  String get createBusinessAddressHint;
 
-  /// No description provided for @returnPolicy.
+  /// No description provided for @createBusinessPhoneHint.
   ///
   /// In en, this message translates to:
-  /// **'Free pre-paid returns and exchanges for orders shipped to the US. Get refunded faster with easy online returns and print a FREE pre-paid return SmartLabel@ online! Return or exchange any unused or defective merchandise by mail or at one of our US or Canada store locations. Made to order items cannot be canceled, exchange or returned.'**
-  String get returnPolicy;
+  /// **'Enter phone number'**
+  String get createBusinessPhoneHint;
 
-  /// No description provided for @autoLocate.
+  /// No description provided for @emailLabel.
   ///
   /// In en, this message translates to:
-  /// **'Auto Locate'**
-  String get autoLocate;
+  /// **'Email'**
+  String get emailLabel;
 
-  /// No description provided for @currentLocation.
+  /// No description provided for @uploadLogo.
   ///
   /// In en, this message translates to:
-  /// **'Current Location'**
-  String get currentLocation;
+  /// **'Upload logo'**
+  String get uploadLogo;
 
-  /// No description provided for @searchLocations.
+  /// No description provided for @logoSelected.
   ///
   /// In en, this message translates to:
-  /// **'Search locations...'**
-  String get searchLocations;
+  /// **'Logo selected'**
+  String get logoSelected;
 
-  /// No description provided for @selectLocation.
+  /// No description provided for @tapToChooseImage.
   ///
   /// In en, this message translates to:
-  /// **'Select Location'**
-  String get selectLocation;
+  /// **'Tap to choose an image.'**
+  String get tapToChooseImage;
 
-  /// The app name displayed next to the logo
+  /// No description provided for @tapToReplaceImage.
   ///
   /// In en, this message translates to:
-  /// **'Expandly'**
-  String get appName;
+  /// **'Tap to replace it.'**
+  String get tapToReplaceImage;
 
-  /// No description provided for @myOffers.
+  /// No description provided for @errorBusinessName.
   ///
   /// In en, this message translates to:
-  /// **'My Offers'**
-  String get myOffers;
+  /// **'Please enter your business name'**
+  String get errorBusinessName;
+
+  /// No description provided for @errorBusinessCategory.
+  ///
+  /// In en, this message translates to:
+  /// **'Please choose a category.'**
+  String get errorBusinessCategory;
+
+  /// No description provided for @errorWebsiteLink.
+  ///
+  /// In en, this message translates to:
+  /// **'Please enter a valid website link'**
+  String get errorWebsiteLink;
+
+  /// No description provided for @exceptionBusiness.
+  ///
+  /// In en, this message translates to:
+  /// **'Business could not be created'**
+  String get exceptionBusiness;
+
+  /// No description provided for @createButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Create'**
+  String get createButton;
+
+  /// No description provided for @visits.
+  ///
+  /// In en, this message translates to:
+  /// **'Visits'**
+  String get visits;
+
+  /// No description provided for @conversion.
+  ///
+  /// In en, this message translates to:
+  /// **'Conversion'**
+  String get conversion;
+
+  /// No description provided for @visitors.
+  ///
+  /// In en, this message translates to:
+  /// **'Visitors'**
+  String get visitors;
+
+  /// No description provided for @time.
+  ///
+  /// In en, this message translates to:
+  /// **'Time'**
+  String get time;
+
+  /// No description provided for @views.
+  ///
+  /// In en, this message translates to:
+  /// **'views'**
+  String get views;
+
+  /// No description provided for @clicks.
+  ///
+  /// In en, this message translates to:
+  /// **'clicks'**
+  String get clicks;
+
+  /// No description provided for @daysLeft.
+  ///
+  /// In en, this message translates to:
+  /// **'days left'**
+  String get daysLeft;
+
+  /// No description provided for @rating.
+  ///
+  /// In en, this message translates to:
+  /// **'Rating'**
+  String get rating;
+
+  /// No description provided for @pendingRequests.
+  ///
+  /// In en, this message translates to:
+  /// **'Pending'**
+  String get pendingRequests;
+
+  /// No description provided for @totalRequests.
+  ///
+  /// In en, this message translates to:
+  /// **'Total Requests'**
+  String get totalRequests;
+
+  /// No description provided for @quickActions.
+  ///
+  /// In en, this message translates to:
+  /// **'Quick Actions'**
+  String get quickActions;
+
+  /// No description provided for @serviceRequests.
+  ///
+  /// In en, this message translates to:
+  /// **'Service Requests'**
+  String get serviceRequests;
+
+  /// No description provided for @statistics.
+  ///
+  /// In en, this message translates to:
+  /// **'Metrics'**
+  String get statistics;
+
+  /// No description provided for @recommendation.
+  ///
+  /// In en, this message translates to:
+  /// **'Recommendation'**
+  String get recommendation;
+
+  /// No description provided for @partnershipSuggestions.
+  ///
+  /// In en, this message translates to:
+  /// **'Possible Partners'**
+  String get partnershipSuggestions;
+
+  /// Description text for metric detail screen
+  ///
+  /// In en, this message translates to:
+  /// **'Detailed view and trends for {metric}. Use the timeframe selector to inspect historical data and key summary metrics below.'**
+  String metricDetailDescription(String metric);
+
+  /// 24 hour label
+  ///
+  /// In en, this message translates to:
+  /// **'24h'**
+  String get timeframe24h;
+
+  /// 7 day label
+  ///
+  /// In en, this message translates to:
+  /// **'7d'**
+  String get timeframe7d;
+
+  /// No description provided for @timeframe7.
+  ///
+  /// In en, this message translates to:
+  /// **'7d'**
+  String get timeframe7;
+
+  /// 30 day label (duplicate key for compatibility)
+  ///
+  /// In en, this message translates to:
+  /// **'30d'**
+  String get timeframe30d;
+
+  /// 30 day label
+  ///
+  /// In en, this message translates to:
+  /// **'30d'**
+  String get timeframe30;
+
+  /// 90 day label (duplicate key for compatibility)
+  ///
+  /// In en, this message translates to:
+  /// **'90d'**
+  String get timeframe90d;
+
+  /// 90 day label
+  ///
+  /// In en, this message translates to:
+  /// **'90d'**
+  String get timeframe90;
+
+  /// Calendar barrier label
+  ///
+  /// In en, this message translates to:
+  /// **'Calendar'**
+  String get calendar;
+
+  /// Custom label
+  ///
+  /// In en, this message translates to:
+  /// **'Custom'**
+  String get custom;
+
+  /// Label showing how many points are displayed
+  ///
+  /// In en, this message translates to:
+  /// **'Last {count} points'**
+  String lastPoints(int count);
+
+  /// No description provided for @updatedJustNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Updated just now'**
+  String get updatedJustNow;
+
+  /// No description provided for @minLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Min'**
+  String get minLabel;
+
+  /// No description provided for @avgLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Avg'**
+  String get avgLabel;
+
+  /// No description provided for @maxLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Max'**
+  String get maxLabel;
+
+  /// No description provided for @periodLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Period'**
+  String get periodLabel;
+
+  /// No description provided for @changeLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Change'**
+  String get changeLabel;
+
+  /// No description provided for @peakLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Peak'**
+  String get peakLabel;
+
+  /// No description provided for @lowestLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Lowest'**
+  String get lowestLabel;
 
   /// No description provided for @createOffer.
   ///
@@ -2512,12 +2320,6 @@ abstract class AppLocalizations {
   /// **'Create your first offer to attract customers!'**
   String get createFirstOffer;
 
-  /// No description provided for @connectionRequestsTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Connection Requests'**
-  String get connectionRequestsTitle;
-
   /// No description provided for @activeOffersTitle.
   ///
   /// In en, this message translates to:
@@ -2530,23 +2332,11 @@ abstract class AppLocalizations {
   /// **'Expired Offers'**
   String get expiredOffersTitle;
 
-  /// No description provided for @views.
+  /// No description provided for @connectionRequestsTitle.
   ///
   /// In en, this message translates to:
-  /// **'views'**
-  String get views;
-
-  /// No description provided for @clicks.
-  ///
-  /// In en, this message translates to:
-  /// **'clicks'**
-  String get clicks;
-
-  /// No description provided for @daysLeft.
-  ///
-  /// In en, this message translates to:
-  /// **'days left'**
-  String get daysLeft;
+  /// **'Connection Requests'**
+  String get connectionRequestsTitle;
 
   /// No description provided for @pause.
   ///
@@ -2560,371 +2350,17 @@ abstract class AppLocalizations {
   /// **'Activate'**
   String get activate;
 
-  /// No description provided for @messages.
-  ///
-  /// In en, this message translates to:
-  /// **'Messages'**
-  String get messages;
-
-  /// No description provided for @noMessages.
-  ///
-  /// In en, this message translates to:
-  /// **'No messages yet'**
-  String get noMessages;
-
-  /// No description provided for @noMessagesBusinessDescription.
-  ///
-  /// In en, this message translates to:
-  /// **'When customers contact you, their messages will appear here.'**
-  String get noMessagesBusinessDescription;
-
-  /// No description provided for @noMessagesUserDescription.
-  ///
-  /// In en, this message translates to:
-  /// **'Start a conversation with a business to see messages here.'**
-  String get noMessagesUserDescription;
-
-  /// No description provided for @pleaseLogin.
-  ///
-  /// In en, this message translates to:
-  /// **'Please log in to view messages'**
-  String get pleaseLogin;
-
-  /// No description provided for @newMessage.
-  ///
-  /// In en, this message translates to:
-  /// **'New Message'**
-  String get newMessage;
-
-  /// No description provided for @sendingMessageTo.
-  ///
-  /// In en, this message translates to:
-  /// **'Sending message to'**
-  String get sendingMessageTo;
-
-  /// No description provided for @yourMessage.
-  ///
-  /// In en, this message translates to:
-  /// **'Your Message'**
-  String get yourMessage;
-
-  /// No description provided for @writeYourMessage.
-  ///
-  /// In en, this message translates to:
-  /// **'Write your message here...'**
-  String get writeYourMessage;
-
-  /// No description provided for @sendMessage.
-  ///
-  /// In en, this message translates to:
-  /// **'Send Message'**
-  String get sendMessage;
-
-  /// No description provided for @typeMessage.
-  ///
-  /// In en, this message translates to:
-  /// **'Type a message...'**
-  String get typeMessage;
-
-  /// No description provided for @startConversation.
-  ///
-  /// In en, this message translates to:
-  /// **'Start a conversation'**
-  String get startConversation;
-
-  /// No description provided for @imageUrl.
-  ///
-  /// In en, this message translates to:
-  /// **'Image URL'**
-  String get imageUrl;
-
-  /// No description provided for @offers.
+  /// No description provided for @activeOffers.
   ///
   /// In en, this message translates to:
   /// **'Offers'**
-  String get offers;
+  String get activeOffers;
 
-  /// No description provided for @description.
+  /// No description provided for @revenue.
   ///
   /// In en, this message translates to:
-  /// **'Description'**
-  String get description;
-
-  /// No description provided for @cancel.
-  ///
-  /// In en, this message translates to:
-  /// **'Cancel'**
-  String get cancel;
-
-  /// No description provided for @delete.
-  ///
-  /// In en, this message translates to:
-  /// **'Delete'**
-  String get delete;
-
-  /// No description provided for @edit.
-  ///
-  /// In en, this message translates to:
-  /// **'Edit'**
-  String get edit;
-
-  /// No description provided for @bookAppointment.
-  ///
-  /// In en, this message translates to:
-  /// **'Book Appointment'**
-  String get bookAppointment;
-
-  /// No description provided for @selectTime.
-  ///
-  /// In en, this message translates to:
-  /// **'Select Time'**
-  String get selectTime;
-
-  /// No description provided for @pleaseSelectDate.
-  ///
-  /// In en, this message translates to:
-  /// **'Please select a date'**
-  String get pleaseSelectDate;
-
-  /// No description provided for @pleaseSelectTime.
-  ///
-  /// In en, this message translates to:
-  /// **'Please select a time'**
-  String get pleaseSelectTime;
-
-  /// No description provided for @pleaseSelectBusiness.
-  ///
-  /// In en, this message translates to:
-  /// **'Please select a business'**
-  String get pleaseSelectBusiness;
-
-  /// No description provided for @publishType.
-  ///
-  /// In en, this message translates to:
-  /// **'Publish Type'**
-  String get publishType;
-
-  /// Label for type selection dropdown
-  ///
-  /// In en, this message translates to:
-  /// **'Select Type'**
-  String get selectType;
-
-  /// No description provided for @businessServiceProposal.
-  ///
-  /// In en, this message translates to:
-  /// **'Service'**
-  String get businessServiceProposal;
-
-  /// No description provided for @request.
-  ///
-  /// In en, this message translates to:
-  /// **'Request'**
-  String get request;
-
-  /// No description provided for @serviceRequestInformation.
-  ///
-  /// In en, this message translates to:
-  /// **'Service Request Information'**
-  String get serviceRequestInformation;
-
-  /// No description provided for @loadingBusinesses.
-  ///
-  /// In en, this message translates to:
-  /// **'Loading businesses...'**
-  String get loadingBusinesses;
-
-  /// No description provided for @selectBusiness.
-  ///
-  /// In en, this message translates to:
-  /// **'Select Business'**
-  String get selectBusiness;
-
-  /// No description provided for @selectBusinessHint.
-  ///
-  /// In en, this message translates to:
-  /// **'Select a business'**
-  String get selectBusinessHint;
-
-  /// No description provided for @serviceName.
-  ///
-  /// In en, this message translates to:
-  /// **'Service Name'**
-  String get serviceName;
-
-  /// No description provided for @enterServiceName.
-  ///
-  /// In en, this message translates to:
-  /// **'Enter service name'**
-  String get enterServiceName;
-
-  /// No description provided for @pleaseEnterServiceName.
-  ///
-  /// In en, this message translates to:
-  /// **'Please enter service name'**
-  String get pleaseEnterServiceName;
-
-  /// No description provided for @preferredDate.
-  ///
-  /// In en, this message translates to:
-  /// **'Preferred Date'**
-  String get preferredDate;
-
-  /// No description provided for @enterBookingDescription.
-  ///
-  /// In en, this message translates to:
-  /// **'Enter booking description or special requests...'**
-  String get enterBookingDescription;
-
-  /// No description provided for @submitBooking.
-  ///
-  /// In en, this message translates to:
-  /// **'Submit Booking'**
-  String get submitBooking;
-
-  /// No description provided for @bookingRequestSent.
-  ///
-  /// In en, this message translates to:
-  /// **'Booking request sent successfully!'**
-  String get bookingRequestSent;
-
-  /// No description provided for @myRecentBookings.
-  ///
-  /// In en, this message translates to:
-  /// **'My Recent Bookings'**
-  String get myRecentBookings;
-
-  /// No description provided for @viewAll.
-  ///
-  /// In en, this message translates to:
-  /// **'View All'**
-  String get viewAll;
-
-  /// No description provided for @pending.
-  ///
-  /// In en, this message translates to:
-  /// **'Pending'**
-  String get pending;
-
-  /// No description provided for @accepted.
-  ///
-  /// In en, this message translates to:
-  /// **'Accepted'**
-  String get accepted;
-
-  /// No description provided for @inProgress.
-  ///
-  /// In en, this message translates to:
-  /// **'In Progress'**
-  String get inProgress;
-
-  /// No description provided for @completed.
-  ///
-  /// In en, this message translates to:
-  /// **'Completed'**
-  String get completed;
-
-  /// No description provided for @rejected.
-  ///
-  /// In en, this message translates to:
-  /// **'Rejected'**
-  String get rejected;
-
-  /// No description provided for @cancelled.
-  ///
-  /// In en, this message translates to:
-  /// **'Cancelled'**
-  String get cancelled;
-
-  /// No description provided for @myBookings.
-  ///
-  /// In en, this message translates to:
-  /// **'Bookings'**
-  String get myBookings;
-
-  /// No description provided for @noBookings.
-  ///
-  /// In en, this message translates to:
-  /// **'No bookings yet'**
-  String get noBookings;
-
-  /// No description provided for @created.
-  ///
-  /// In en, this message translates to:
-  /// **'Created'**
-  String get created;
-
-  /// No description provided for @bookingDetails.
-  ///
-  /// In en, this message translates to:
-  /// **'Booking Details'**
-  String get bookingDetails;
-
-  /// No description provided for @status.
-  ///
-  /// In en, this message translates to:
-  /// **'Status'**
-  String get status;
-
-  /// No description provided for @serviceDetails.
-  ///
-  /// In en, this message translates to:
-  /// **'Service Details'**
-  String get serviceDetails;
-
-  /// No description provided for @service.
-  ///
-  /// In en, this message translates to:
-  /// **'Service'**
-  String get service;
-
-  /// No description provided for @scheduledDate.
-  ///
-  /// In en, this message translates to:
-  /// **'Scheduled Date'**
-  String get scheduledDate;
-
-  /// No description provided for @scheduledTime.
-  ///
-  /// In en, this message translates to:
-  /// **'Scheduled Time'**
-  String get scheduledTime;
-
-  /// No description provided for @estimatedPrice.
-  ///
-  /// In en, this message translates to:
-  /// **'Estimated Price'**
-  String get estimatedPrice;
-
-  /// No description provided for @finalPrice.
-  ///
-  /// In en, this message translates to:
-  /// **'Final Price'**
-  String get finalPrice;
-
-  /// No description provided for @businessNotes.
-  ///
-  /// In en, this message translates to:
-  /// **'Business Notes'**
-  String get businessNotes;
-
-  /// No description provided for @customer.
-  ///
-  /// In en, this message translates to:
-  /// **'Customer'**
-  String get customer;
-
-  /// No description provided for @general.
-  ///
-  /// In en, this message translates to:
-  /// **'General'**
-  String get general;
-
-  /// No description provided for @accountInformation.
-  ///
-  /// In en, this message translates to:
-  /// **'Account Information'**
-  String get accountInformation;
+  /// **'Revenue'**
+  String get revenue;
 
   /// No description provided for @b2bOffers.
   ///
@@ -3076,6 +2512,18 @@ abstract class AppLocalizations {
   /// **'Terms'**
   String get terms;
 
+  /// No description provided for @offerTerms.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter terms and conditions...'**
+  String get offerTerms;
+
+  /// No description provided for @proposedValue.
+  ///
+  /// In en, this message translates to:
+  /// **'Proposed Value'**
+  String get proposedValue;
+
   /// No description provided for @timeline.
   ///
   /// In en, this message translates to:
@@ -3123,18 +2571,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Business ID'**
   String get businessId;
-
-  /// No description provided for @offerTerms.
-  ///
-  /// In en, this message translates to:
-  /// **'Enter terms and conditions...'**
-  String get offerTerms;
-
-  /// No description provided for @proposedValue.
-  ///
-  /// In en, this message translates to:
-  /// **'Proposed Value'**
-  String get proposedValue;
 
   /// No description provided for @trendingNow.
   ///
@@ -3244,6 +2680,30 @@ abstract class AppLocalizations {
   /// **'Connect'**
   String get connect;
 
+  /// No description provided for @scanQr.
+  ///
+  /// In en, this message translates to:
+  /// **'Scan QR'**
+  String get scanQr;
+
+  /// No description provided for @couponUsageCount.
+  ///
+  /// In en, this message translates to:
+  /// **'Used {count} times'**
+  String couponUsageCount(int count);
+
+  /// No description provided for @discountPercentLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'{value}% off'**
+  String discountPercentLabel(String value);
+
+  /// No description provided for @discountAmountLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'{value} off'**
+  String discountAmountLabel(String value);
+
   /// No description provided for @similarTargetMarket.
   ///
   /// In en, this message translates to:
@@ -3298,173 +2758,77 @@ abstract class AppLocalizations {
   /// **'Retry'**
   String get retry;
 
-  /// No description provided for @pendingRequests.
+  /// Message shown when there are no recommendations
   ///
   /// In en, this message translates to:
-  /// **'Pending'**
-  String get pendingRequests;
+  /// **'No recommendations available'**
+  String get noRecommendations;
 
-  /// No description provided for @activeOffers.
+  /// No description provided for @noMessages.
   ///
   /// In en, this message translates to:
-  /// **'Offers'**
-  String get activeOffers;
+  /// **'No messages yet'**
+  String get noMessages;
 
-  /// No description provided for @totalRequests.
+  /// No description provided for @noMessagesBusinessDescription.
   ///
   /// In en, this message translates to:
-  /// **'Total Requests'**
-  String get totalRequests;
+  /// **'When customers contact you, their messages will appear here.'**
+  String get noMessagesBusinessDescription;
 
-  /// No description provided for @rating.
+  /// No description provided for @noMessagesUserDescription.
   ///
   /// In en, this message translates to:
-  /// **'Rating'**
-  String get rating;
+  /// **'Start a conversation with a business to see messages here.'**
+  String get noMessagesUserDescription;
 
-  /// No description provided for @quickActions.
+  /// No description provided for @pleaseLogin.
   ///
   /// In en, this message translates to:
-  /// **'Quick Actions'**
-  String get quickActions;
+  /// **'Please log in to view messages'**
+  String get pleaseLogin;
 
-  /// No description provided for @statistics.
+  /// No description provided for @newMessage.
   ///
   /// In en, this message translates to:
-  /// **'Metrics'**
-  String get statistics;
+  /// **'New Message'**
+  String get newMessage;
 
-  /// No description provided for @partnershipSuggestions.
+  /// No description provided for @sendingMessageTo.
   ///
   /// In en, this message translates to:
-  /// **'Possible Partners'**
-  String get partnershipSuggestions;
+  /// **'Sending message to'**
+  String get sendingMessageTo;
 
-  /// No description provided for @recommendation.
+  /// No description provided for @yourMessage.
   ///
   /// In en, this message translates to:
-  /// **'Recommendation'**
-  String get recommendation;
+  /// **'Your Message'**
+  String get yourMessage;
 
-  /// Description text for metric detail screen
+  /// No description provided for @writeYourMessage.
   ///
   /// In en, this message translates to:
-  /// **'Detailed view and trends for {metric}. Use the timeframe selector to inspect historical data and key summary metrics below.'**
-  String metricDetailDescription(String metric);
+  /// **'Write your message here...'**
+  String get writeYourMessage;
 
-  /// No description provided for @timeframe7.
+  /// No description provided for @sendMessage.
   ///
   /// In en, this message translates to:
-  /// **'7d'**
-  String get timeframe7;
+  /// **'Send Message'**
+  String get sendMessage;
 
-  /// 30 day label
+  /// No description provided for @typeMessage.
   ///
   /// In en, this message translates to:
-  /// **'30d'**
-  String get timeframe30;
+  /// **'Type a message...'**
+  String get typeMessage;
 
-  /// 90 day label
+  /// No description provided for @startConversation.
   ///
   /// In en, this message translates to:
-  /// **'90d'**
-  String get timeframe90;
-
-  /// Label showing how many points are displayed
-  ///
-  /// In en, this message translates to:
-  /// **'Last {count} points'**
-  String lastPoints(int count);
-
-  /// No description provided for @updatedJustNow.
-  ///
-  /// In en, this message translates to:
-  /// **'Updated just now'**
-  String get updatedJustNow;
-
-  /// No description provided for @minLabel.
-  ///
-  /// In en, this message translates to:
-  /// **'Min'**
-  String get minLabel;
-
-  /// No description provided for @avgLabel.
-  ///
-  /// In en, this message translates to:
-  /// **'Avg'**
-  String get avgLabel;
-
-  /// No description provided for @maxLabel.
-  ///
-  /// In en, this message translates to:
-  /// **'Max'**
-  String get maxLabel;
-
-  /// No description provided for @periodLabel.
-  ///
-  /// In en, this message translates to:
-  /// **'Period'**
-  String get periodLabel;
-
-  /// No description provided for @changeLabel.
-  ///
-  /// In en, this message translates to:
-  /// **'Change'**
-  String get changeLabel;
-
-  /// No description provided for @peakLabel.
-  ///
-  /// In en, this message translates to:
-  /// **'Peak'**
-  String get peakLabel;
-
-  /// No description provided for @lowestLabel.
-  ///
-  /// In en, this message translates to:
-  /// **'Lowest'**
-  String get lowestLabel;
-
-  /// No description provided for @serviceRequests.
-  ///
-  /// In en, this message translates to:
-  /// **'Service Requests'**
-  String get serviceRequests;
-
-  /// Error message when user account is not found
-  ///
-  /// In en, this message translates to:
-  /// **'No account found with this email.'**
-  String get userNotFound;
-
-  /// Error message when password is incorrect
-  ///
-  /// In en, this message translates to:
-  /// **'Incorrect password.'**
-  String get wrongPassword;
-
-  /// Error message when user account is disabled
-  ///
-  /// In en, this message translates to:
-  /// **'This account has been disabled.'**
-  String get userDisabled;
-
-  /// Error message when too many login attempts
-  ///
-  /// In en, this message translates to:
-  /// **'Too many failed attempts. Please try again later.'**
-  String get tooManyRequests;
-
-  /// Generic sign in error message
-  ///
-  /// In en, this message translates to:
-  /// **'Sign in failed. Please try again.'**
-  String get signInFailed;
-
-  /// Message when phone sign in is not supported in login screen
-  ///
-  /// In en, this message translates to:
-  /// **'Phone sign in requires verification. Please use email.'**
-  String get phoneSignInNotSupported;
+  /// **'Start a conversation'**
+  String get startConversation;
 
   /// Label for the last message in a conversation
   ///
@@ -3670,11 +3034,869 @@ abstract class AppLocalizations {
   /// **'Message copied'**
   String get messageCopied;
 
-  /// Confirmation question
+  /// No description provided for @bookAppointment.
   ///
   /// In en, this message translates to:
-  /// **'Are you sure?'**
-  String get areYouSure;
+  /// **'Book Appointment'**
+  String get bookAppointment;
+
+  /// No description provided for @pleaseSelectDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Please select a date'**
+  String get pleaseSelectDate;
+
+  /// No description provided for @pleaseSelectTime.
+  ///
+  /// In en, this message translates to:
+  /// **'Please select a time'**
+  String get pleaseSelectTime;
+
+  /// No description provided for @pleaseSelectBusiness.
+  ///
+  /// In en, this message translates to:
+  /// **'Please select a business'**
+  String get pleaseSelectBusiness;
+
+  /// No description provided for @publishType.
+  ///
+  /// In en, this message translates to:
+  /// **'Publish Type'**
+  String get publishType;
+
+  /// Label for type selection dropdown
+  ///
+  /// In en, this message translates to:
+  /// **'Select Type'**
+  String get selectType;
+
+  /// No description provided for @businessServiceProposal.
+  ///
+  /// In en, this message translates to:
+  /// **'Service'**
+  String get businessServiceProposal;
+
+  /// No description provided for @request.
+  ///
+  /// In en, this message translates to:
+  /// **'Request'**
+  String get request;
+
+  /// No description provided for @serviceRequestInformation.
+  ///
+  /// In en, this message translates to:
+  /// **'Service Request Information'**
+  String get serviceRequestInformation;
+
+  /// No description provided for @loadingBusinesses.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading businesses...'**
+  String get loadingBusinesses;
+
+  /// No description provided for @selectBusiness.
+  ///
+  /// In en, this message translates to:
+  /// **'Select Business'**
+  String get selectBusiness;
+
+  /// No description provided for @selectBusinessHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Select a business'**
+  String get selectBusinessHint;
+
+  /// No description provided for @serviceName.
+  ///
+  /// In en, this message translates to:
+  /// **'Service Name'**
+  String get serviceName;
+
+  /// No description provided for @enterServiceName.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter service name'**
+  String get enterServiceName;
+
+  /// No description provided for @pleaseEnterServiceName.
+  ///
+  /// In en, this message translates to:
+  /// **'Please enter service name'**
+  String get pleaseEnterServiceName;
+
+  /// No description provided for @preferredDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Preferred Date'**
+  String get preferredDate;
+
+  /// No description provided for @preferredTime.
+  ///
+  /// In en, this message translates to:
+  /// **'Preferred Time'**
+  String get preferredTime;
+
+  /// No description provided for @preferredDateRange.
+  ///
+  /// In en, this message translates to:
+  /// **'Preferred Date Range'**
+  String get preferredDateRange;
+
+  /// No description provided for @enterBookingDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter booking description or special requests...'**
+  String get enterBookingDescription;
+
+  /// No description provided for @submitBooking.
+  ///
+  /// In en, this message translates to:
+  /// **'Submit Booking'**
+  String get submitBooking;
+
+  /// No description provided for @bookingRequestSent.
+  ///
+  /// In en, this message translates to:
+  /// **'Booking request sent successfully!'**
+  String get bookingRequestSent;
+
+  /// No description provided for @myRecentBookings.
+  ///
+  /// In en, this message translates to:
+  /// **'My Recent Bookings'**
+  String get myRecentBookings;
+
+  /// No description provided for @viewAll.
+  ///
+  /// In en, this message translates to:
+  /// **'View All'**
+  String get viewAll;
+
+  /// No description provided for @myBookings.
+  ///
+  /// In en, this message translates to:
+  /// **'Bookings'**
+  String get myBookings;
+
+  /// No description provided for @noBookings.
+  ///
+  /// In en, this message translates to:
+  /// **'No bookings yet'**
+  String get noBookings;
+
+  /// No description provided for @pending.
+  ///
+  /// In en, this message translates to:
+  /// **'Pending'**
+  String get pending;
+
+  /// No description provided for @accepted.
+  ///
+  /// In en, this message translates to:
+  /// **'Accepted'**
+  String get accepted;
+
+  /// No description provided for @inProgress.
+  ///
+  /// In en, this message translates to:
+  /// **'In Progress'**
+  String get inProgress;
+
+  /// No description provided for @completed.
+  ///
+  /// In en, this message translates to:
+  /// **'Completed'**
+  String get completed;
+
+  /// No description provided for @rejected.
+  ///
+  /// In en, this message translates to:
+  /// **'Rejected'**
+  String get rejected;
+
+  /// No description provided for @cancelled.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancelled'**
+  String get cancelled;
+
+  /// Confirmed status label
+  ///
+  /// In en, this message translates to:
+  /// **'Confirmed'**
+  String get confirmed;
+
+  /// No description provided for @created.
+  ///
+  /// In en, this message translates to:
+  /// **'Created'**
+  String get created;
+
+  /// No description provided for @status.
+  ///
+  /// In en, this message translates to:
+  /// **'Status'**
+  String get status;
+
+  /// No description provided for @bookingDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'Booking Details'**
+  String get bookingDetails;
+
+  /// No description provided for @serviceDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'Service Details'**
+  String get serviceDetails;
+
+  /// No description provided for @service.
+  ///
+  /// In en, this message translates to:
+  /// **'Service'**
+  String get service;
+
+  /// No description provided for @scheduledDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Scheduled Date'**
+  String get scheduledDate;
+
+  /// No description provided for @scheduledTime.
+  ///
+  /// In en, this message translates to:
+  /// **'Scheduled Time'**
+  String get scheduledTime;
+
+  /// No description provided for @estimatedPrice.
+  ///
+  /// In en, this message translates to:
+  /// **'Estimated Price'**
+  String get estimatedPrice;
+
+  /// No description provided for @finalPrice.
+  ///
+  /// In en, this message translates to:
+  /// **'Final Price'**
+  String get finalPrice;
+
+  /// No description provided for @businessNotes.
+  ///
+  /// In en, this message translates to:
+  /// **'Business Notes'**
+  String get businessNotes;
+
+  /// No description provided for @customer.
+  ///
+  /// In en, this message translates to:
+  /// **'Customer'**
+  String get customer;
+
+  /// No description provided for @general.
+  ///
+  /// In en, this message translates to:
+  /// **'General'**
+  String get general;
+
+  /// No description provided for @productDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'Service Details'**
+  String get productDetails;
+
+  /// No description provided for @productInfo.
+  ///
+  /// In en, this message translates to:
+  /// **'Service info'**
+  String get productInfo;
+
+  /// No description provided for @returns.
+  ///
+  /// In en, this message translates to:
+  /// **'Returns'**
+  String get returns;
+
+  /// No description provided for @youMayAlsoLike.
+  ///
+  /// In en, this message translates to:
+  /// **'You may also like'**
+  String get youMayAlsoLike;
+
+  /// No description provided for @buyNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Buy Now'**
+  String get buyNow;
+
+  /// No description provided for @unitPrice.
+  ///
+  /// In en, this message translates to:
+  /// **'Unit price'**
+  String get unitPrice;
+
+  /// No description provided for @totalPrice.
+  ///
+  /// In en, this message translates to:
+  /// **'Total price'**
+  String get totalPrice;
+
+  /// No description provided for @addToCart.
+  ///
+  /// In en, this message translates to:
+  /// **'Add to cart'**
+  String get addToCart;
+
+  /// Review count in parentheses
+  ///
+  /// In en, this message translates to:
+  /// **'({count} Reviews)'**
+  String reviewsCount(int count);
+
+  /// No description provided for @size.
+  ///
+  /// In en, this message translates to:
+  /// **'Size'**
+  String get size;
+
+  /// No description provided for @bust.
+  ///
+  /// In en, this message translates to:
+  /// **'Bust'**
+  String get bust;
+
+  /// No description provided for @waist.
+  ///
+  /// In en, this message translates to:
+  /// **'Waist'**
+  String get waist;
+
+  /// No description provided for @hips.
+  ///
+  /// In en, this message translates to:
+  /// **'Hips'**
+  String get hips;
+
+  /// No description provided for @sizeGuide.
+  ///
+  /// In en, this message translates to:
+  /// **'Size guide'**
+  String get sizeGuide;
+
+  /// No description provided for @storePickupAvailability.
+  ///
+  /// In en, this message translates to:
+  /// **'Store pickup availability'**
+  String get storePickupAvailability;
+
+  /// No description provided for @selectSizeToCheck.
+  ///
+  /// In en, this message translates to:
+  /// **'Select a size to check store availability and In-Store pickup options.'**
+  String get selectSizeToCheck;
+
+  /// No description provided for @checkStores.
+  ///
+  /// In en, this message translates to:
+  /// **'Check stores'**
+  String get checkStores;
+
+  /// No description provided for @availableInStock.
+  ///
+  /// In en, this message translates to:
+  /// **'Available in stock'**
+  String get availableInStock;
+
+  /// No description provided for @currentlyUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Currently unavailable'**
+  String get currentlyUnavailable;
+
+  /// No description provided for @selectSize.
+  ///
+  /// In en, this message translates to:
+  /// **'Select Size'**
+  String get selectSize;
+
+  /// No description provided for @quantity.
+  ///
+  /// In en, this message translates to:
+  /// **'Quantity'**
+  String get quantity;
+
+  /// No description provided for @selectColor.
+  ///
+  /// In en, this message translates to:
+  /// **'Select Color'**
+  String get selectColor;
+
+  /// No description provided for @returnPolicy.
+  ///
+  /// In en, this message translates to:
+  /// **'Free pre-paid returns and exchanges for orders shipped to the US. Get refunded faster with easy online returns and print a FREE pre-paid return SmartLabel@ online! Return or exchange any unused or defective merchandise by mail or at one of our US or Canada store locations. Made to order items cannot be canceled, exchange or returned.'**
+  String get returnPolicy;
+
+  /// No description provided for @reviews.
+  ///
+  /// In en, this message translates to:
+  /// **'Reviews'**
+  String get reviews;
+
+  /// No description provided for @noReviews.
+  ///
+  /// In en, this message translates to:
+  /// **'No Reviews Yet'**
+  String get noReviews;
+
+  /// No description provided for @reviewsWillAppearHere.
+  ///
+  /// In en, this message translates to:
+  /// **'Reviews will appear here when customers leave feedback.'**
+  String get reviewsWillAppearHere;
+
+  /// No description provided for @noRatings.
+  ///
+  /// In en, this message translates to:
+  /// **'No ratings'**
+  String get noRatings;
+
+  /// Review count text
+  ///
+  /// In en, this message translates to:
+  /// **'Based on {count} Reviews'**
+  String basedOnReviews(int count);
+
+  /// Star rating text
+  ///
+  /// In en, this message translates to:
+  /// **'{count} Star'**
+  String starRating(int count);
+
+  /// No description provided for @imageUrl.
+  ///
+  /// In en, this message translates to:
+  /// **'Image URL'**
+  String get imageUrl;
+
+  /// No description provided for @image_chooseFromGallery.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose from gallery'**
+  String get image_chooseFromGallery;
+
+  /// No description provided for @image_uploadFromFile.
+  ///
+  /// In en, this message translates to:
+  /// **'Upload from file'**
+  String get image_uploadFromFile;
+
+  /// No description provided for @image_takePhoto.
+  ///
+  /// In en, this message translates to:
+  /// **'Take a photo'**
+  String get image_takePhoto;
+
+  /// No description provided for @image_removeImage.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove image'**
+  String get image_removeImage;
+
+  /// No description provided for @image_changeImage.
+  ///
+  /// In en, this message translates to:
+  /// **'Change image'**
+  String get image_changeImage;
+
+  /// No description provided for @image_uploadImage.
+  ///
+  /// In en, this message translates to:
+  /// **'Upload image'**
+  String get image_uploadImage;
+
+  /// No description provided for @image_tapToReplaceOrPreview.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap to replace or preview'**
+  String get image_tapToReplaceOrPreview;
+
+  /// No description provided for @image_chooseFromGalleryOrCamera.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose from gallery or camera'**
+  String get image_chooseFromGalleryOrCamera;
+
+  /// No description provided for @image_tapToUpload.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap to upload'**
+  String get image_tapToUpload;
+
+  /// No description provided for @image_uploading.
+  ///
+  /// In en, this message translates to:
+  /// **'Uploading...'**
+  String get image_uploading;
+
+  /// No description provided for @upload.
+  ///
+  /// In en, this message translates to:
+  /// **'Upload'**
+  String get upload;
+
+  /// No description provided for @remove.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove'**
+  String get remove;
+
+  /// No description provided for @translate.
+  ///
+  /// In en, this message translates to:
+  /// **'Translate'**
+  String get translate;
+
+  /// No description provided for @translating.
+  ///
+  /// In en, this message translates to:
+  /// **'Translating...'**
+  String get translating;
+
+  /// No description provided for @translationFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Translation failed'**
+  String get translationFailed;
+
+  /// No description provided for @originalText.
+  ///
+  /// In en, this message translates to:
+  /// **'Original text'**
+  String get originalText;
+
+  /// No description provided for @translatedText.
+  ///
+  /// In en, this message translates to:
+  /// **'Translated text'**
+  String get translatedText;
+
+  /// No description provided for @showOriginal.
+  ///
+  /// In en, this message translates to:
+  /// **'Show original'**
+  String get showOriginal;
+
+  /// No description provided for @showTranslated.
+  ///
+  /// In en, this message translates to:
+  /// **'Show translated'**
+  String get showTranslated;
+
+  /// No description provided for @createPost.
+  ///
+  /// In en, this message translates to:
+  /// **'Create Post'**
+  String get createPost;
+
+  /// No description provided for @whatWouldYouLikeToPost.
+  ///
+  /// In en, this message translates to:
+  /// **'What would you like to post?'**
+  String get whatWouldYouLikeToPost;
+
+  /// No description provided for @chooseContentType.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose the type of content you want to share'**
+  String get chooseContentType;
+
+  /// No description provided for @postTypeEvent.
+  ///
+  /// In en, this message translates to:
+  /// **'Event'**
+  String get postTypeEvent;
+
+  /// No description provided for @postTypeEventSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Workshop, meetup, sale'**
+  String get postTypeEventSubtitle;
+
+  /// No description provided for @postTypeService.
+  ///
+  /// In en, this message translates to:
+  /// **'Service'**
+  String get postTypeService;
+
+  /// No description provided for @postTypeServiceSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Consulting, repair, etc.'**
+  String get postTypeServiceSubtitle;
+
+  /// No description provided for @postTypeProduct.
+  ///
+  /// In en, this message translates to:
+  /// **'Product'**
+  String get postTypeProduct;
+
+  /// No description provided for @postTypeProductSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Sell goods & items'**
+  String get postTypeProductSubtitle;
+
+  /// No description provided for @postTypeRequest.
+  ///
+  /// In en, this message translates to:
+  /// **'Request'**
+  String get postTypeRequest;
+
+  /// No description provided for @postTypeRequestSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask for supplies/help'**
+  String get postTypeRequestSubtitle;
+
+  /// No description provided for @pleaseSelectTypeFirst.
+  ///
+  /// In en, this message translates to:
+  /// **'Please select a type first'**
+  String get pleaseSelectTypeFirst;
+
+  /// No description provided for @requestFromBusiness.
+  ///
+  /// In en, this message translates to:
+  /// **'Request From (Business) *'**
+  String get requestFromBusiness;
+
+  /// No description provided for @whatDoYouNeed.
+  ///
+  /// In en, this message translates to:
+  /// **'What do you need? *'**
+  String get whatDoYouNeed;
+
+  /// No description provided for @whatDoYouNeedHint.
+  ///
+  /// In en, this message translates to:
+  /// **'e.g., Looking for office supplies'**
+  String get whatDoYouNeedHint;
+
+  /// No description provided for @autoLocate.
+  ///
+  /// In en, this message translates to:
+  /// **'Auto Locate'**
+  String get autoLocate;
+
+  /// No description provided for @currentLocation.
+  ///
+  /// In en, this message translates to:
+  /// **'Current Location'**
+  String get currentLocation;
+
+  /// No description provided for @searchLocations.
+  ///
+  /// In en, this message translates to:
+  /// **'Search locations...'**
+  String get searchLocations;
+
+  /// No description provided for @selectLocation.
+  ///
+  /// In en, this message translates to:
+  /// **'Select Location'**
+  String get selectLocation;
+
+  /// No description provided for @turnOnLocationServices.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn on Location Services in your device Settings to search for stores by current location. You can still search by Country/Region, City or Zip Code.'**
+  String get turnOnLocationServices;
+
+  /// No description provided for @locationServicesTurnedOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Your Location Services are turned off.'**
+  String get locationServicesTurnedOff;
+
+  /// No description provided for @placeDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'Place Details'**
+  String get placeDetails;
+
+  /// No description provided for @locationInformation.
+  ///
+  /// In en, this message translates to:
+  /// **'Location Information'**
+  String get locationInformation;
+
+  /// No description provided for @placeInformation.
+  ///
+  /// In en, this message translates to:
+  /// **'Place Information'**
+  String get placeInformation;
+
+  /// No description provided for @noSavedPlaces.
+  ///
+  /// In en, this message translates to:
+  /// **'No saved places'**
+  String get noSavedPlaces;
+
+  /// No description provided for @savedPlacesWillAppearHere.
+  ///
+  /// In en, this message translates to:
+  /// **'Your saved places will appear here'**
+  String get savedPlacesWillAppearHere;
+
+  /// No description provided for @wallet.
+  ///
+  /// In en, this message translates to:
+  /// **'Wallet'**
+  String get wallet;
+
+  /// No description provided for @walletHistory.
+  ///
+  /// In en, this message translates to:
+  /// **'Wallet history'**
+  String get walletHistory;
+
+  /// Return text for wallet
+  ///
+  /// In en, this message translates to:
+  /// **'Return'**
+  String get returnText;
+
+  /// No description provided for @yourCurrentBalance.
+  ///
+  /// In en, this message translates to:
+  /// **'Your current balance'**
+  String get yourCurrentBalance;
+
+  /// No description provided for @emptyWalletHistory.
+  ///
+  /// In en, this message translates to:
+  /// **'Empty wallet history'**
+  String get emptyWalletHistory;
+
+  /// No description provided for @emptyWalletDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Your wallet transaction history will appear here once you make your first transaction.'**
+  String get emptyWalletDescription;
+
+  /// No description provided for @chargeBalance.
+  ///
+  /// In en, this message translates to:
+  /// **'+ Charge Balance'**
+  String get chargeBalance;
+
+  /// No description provided for @continueShopping.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue shopping'**
+  String get continueShopping;
+
+  /// No description provided for @checkout.
+  ///
+  /// In en, this message translates to:
+  /// **'Checkout'**
+  String get checkout;
+
+  /// No description provided for @addedToCart.
+  ///
+  /// In en, this message translates to:
+  /// **'Added to cart'**
+  String get addedToCart;
+
+  /// No description provided for @clickCheckoutToComplete.
+  ///
+  /// In en, this message translates to:
+  /// **'Click the checkout button to complete the purchase process.'**
+  String get clickCheckoutToComplete;
+
+  /// No description provided for @ordered.
+  ///
+  /// In en, this message translates to:
+  /// **'Ordered'**
+  String get ordered;
+
+  /// No description provided for @processing.
+  ///
+  /// In en, this message translates to:
+  /// **'Processing'**
+  String get processing;
+
+  /// No description provided for @packed.
+  ///
+  /// In en, this message translates to:
+  /// **'Packed'**
+  String get packed;
+
+  /// No description provided for @shipped.
+  ///
+  /// In en, this message translates to:
+  /// **'Shipped'**
+  String get shipped;
+
+  /// No description provided for @delivered.
+  ///
+  /// In en, this message translates to:
+  /// **'Delivered'**
+  String get delivered;
+
+  /// No description provided for @canceled.
+  ///
+  /// In en, this message translates to:
+  /// **'Canceled'**
+  String get canceled;
+
+  /// No description provided for @order.
+  ///
+  /// In en, this message translates to:
+  /// **'Order'**
+  String get order;
+
+  /// No description provided for @getFullCode.
+  ///
+  /// In en, this message translates to:
+  /// **'Get full code'**
+  String get getFullCode;
+
+  /// No description provided for @shippingInformation.
+  ///
+  /// In en, this message translates to:
+  /// **'Shipping Information'**
+  String get shippingInformation;
+
+  /// Order placed date
+  ///
+  /// In en, this message translates to:
+  /// **'Placed on {date}'**
+  String placedOn(String date);
+
+  /// No description provided for @cvv.
+  ///
+  /// In en, this message translates to:
+  /// **'CVV'**
+  String get cvv;
+
+  /// No description provided for @searchCountries.
+  ///
+  /// In en, this message translates to:
+  /// **'Search countries...'**
+  String get searchCountries;
+
+  /// No description provided for @all.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get all;
+
+  /// No description provided for @selectTime.
+  ///
+  /// In en, this message translates to:
+  /// **'Select Time'**
+  String get selectTime;
 
   /// Title for date range picker modal
   ///
@@ -3705,6 +3927,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Done'**
   String get done;
+
+  /// No description provided for @today.
+  ///
+  /// In en, this message translates to:
+  /// **'Today'**
+  String get today;
+
+  /// No description provided for @tomorrow.
+  ///
+  /// In en, this message translates to:
+  /// **'Tomorrow'**
+  String get tomorrow;
 
   /// Short form of Sunday
   ///
@@ -3838,18 +4072,6 @@ abstract class AppLocalizations {
   /// **'Select Year'**
   String get selectYear;
 
-  /// No description provided for @today.
-  ///
-  /// In en, this message translates to:
-  /// **'Today'**
-  String get today;
-
-  /// No description provided for @tomorrow.
-  ///
-  /// In en, this message translates to:
-  /// **'Tomorrow'**
-  String get tomorrow;
-
   /// No description provided for @week.
   ///
   /// In en, this message translates to:
@@ -3970,77 +4192,11 @@ abstract class AppLocalizations {
   /// **'Minute'**
   String get minute;
 
-  /// No description provided for @confirm.
-  ///
-  /// In en, this message translates to:
-  /// **'Confirm'**
-  String get confirm;
-
   /// No description provided for @ticketPrice.
   ///
   /// In en, this message translates to:
   /// **'Ticket Price'**
   String get ticketPrice;
-
-  /// No description provided for @chooseCategoryDescription.
-  ///
-  /// In en, this message translates to:
-  /// **'Choose the category that best describes your business.'**
-  String get chooseCategoryDescription;
-
-  /// No description provided for @provideBusinessDetails.
-  ///
-  /// In en, this message translates to:
-  /// **'Provide your business details.'**
-  String get provideBusinessDetails;
-
-  /// No description provided for @uploadLogoDescription.
-  ///
-  /// In en, this message translates to:
-  /// **'Upload a logo to make your business stand out.'**
-  String get uploadLogoDescription;
-
-  /// No description provided for @tellUsAboutCustomers.
-  ///
-  /// In en, this message translates to:
-  /// **'Tell us about your customers.'**
-  String get tellUsAboutCustomers;
-
-  /// No description provided for @addContactInformation.
-  ///
-  /// In en, this message translates to:
-  /// **'Add your contact information for customers to reach you.'**
-  String get addContactInformation;
-
-  /// No description provided for @completeBusinessProfile.
-  ///
-  /// In en, this message translates to:
-  /// **'Add photos and set your availability to complete your business profile.'**
-  String get completeBusinessProfile;
-
-  /// No description provided for @food.
-  ///
-  /// In en, this message translates to:
-  /// **'Food'**
-  String get food;
-
-  /// Bookings label
-  ///
-  /// In en, this message translates to:
-  /// **'Bookings'**
-  String get bookings;
-
-  /// Confirmed status label
-  ///
-  /// In en, this message translates to:
-  /// **'Confirmed'**
-  String get confirmed;
-
-  /// Details tab label
-  ///
-  /// In en, this message translates to:
-  /// **'Details'**
-  String get details;
 
   /// Apply settings to all selected days
   ///
@@ -4048,53 +4204,41 @@ abstract class AppLocalizations {
   /// **'Apply to all selected days'**
   String get applyToAllSelectedDays;
 
+  /// Next button text
+  ///
+  /// In en, this message translates to:
+  /// **'Next'**
+  String get next;
+
+  /// Previous button text
+  ///
+  /// In en, this message translates to:
+  /// **'Previous'**
+  String get previous;
+
+  /// No description provided for @back.
+  ///
+  /// In en, this message translates to:
+  /// **'Back'**
+  String get back;
+
   /// Previous button label
   ///
   /// In en, this message translates to:
   /// **'Prev'**
   String get prev;
 
-  /// Select option label
+  /// Step indicator text
   ///
   /// In en, this message translates to:
-  /// **'Select'**
-  String get select;
+  /// **'Step'**
+  String get step;
 
-  /// 24 hour label
+  /// No description provided for @confirm.
   ///
   /// In en, this message translates to:
-  /// **'24h'**
-  String get timeframe24h;
-
-  /// 7 day label
-  ///
-  /// In en, this message translates to:
-  /// **'7d'**
-  String get timeframe7d;
-
-  /// 30 day label (duplicate key for compatibility)
-  ///
-  /// In en, this message translates to:
-  /// **'30d'**
-  String get timeframe30d;
-
-  /// 90 day label (duplicate key for compatibility)
-  ///
-  /// In en, this message translates to:
-  /// **'90d'**
-  String get timeframe90d;
-
-  /// Calendar barrier label
-  ///
-  /// In en, this message translates to:
-  /// **'Calendar'**
-  String get calendar;
-
-  /// Custom label
-  ///
-  /// In en, this message translates to:
-  /// **'Custom'**
-  String get custom;
+  /// **'Confirm'**
+  String get confirm;
 
   /// OK button text
   ///
@@ -4102,11 +4246,155 @@ abstract class AppLocalizations {
   /// **'OK'**
   String get ok;
 
-  /// Divider text between login methods
+  /// No description provided for @send.
   ///
   /// In en, this message translates to:
-  /// **'or'**
-  String get or;
+  /// **'Send'**
+  String get send;
+
+  /// No description provided for @cancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get cancel;
+
+  /// No description provided for @delete.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete'**
+  String get delete;
+
+  /// No description provided for @edit.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit'**
+  String get edit;
+
+  /// Select option label
+  ///
+  /// In en, this message translates to:
+  /// **'Select'**
+  String get select;
+
+  /// Details tab label
+  ///
+  /// In en, this message translates to:
+  /// **'Details'**
+  String get details;
+
+  /// No description provided for @description.
+  ///
+  /// In en, this message translates to:
+  /// **'Description'**
+  String get description;
+
+  /// No description provided for @information.
+  ///
+  /// In en, this message translates to:
+  /// **'Information'**
+  String get information;
+
+  /// No description provided for @offers.
+  ///
+  /// In en, this message translates to:
+  /// **'Offers'**
+  String get offers;
+
+  /// No description provided for @visit.
+  ///
+  /// In en, this message translates to:
+  /// **'Visit'**
+  String get visit;
+
+  /// No description provided for @newItemsFreeShipping.
+  ///
+  /// In en, this message translates to:
+  /// **'New items with \nFree shipping'**
+  String get newItemsFreeShipping;
+
+  /// No description provided for @blackFriday.
+  ///
+  /// In en, this message translates to:
+  /// **'Black \nfriday'**
+  String get blackFriday;
+
+  /// No description provided for @collection.
+  ///
+  /// In en, this message translates to:
+  /// **'Collection'**
+  String get collection;
+
+  /// No description provided for @grabYoursNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Grab \nyours now'**
+  String get grabYoursNow;
+
+  /// No description provided for @summerSale.
+  ///
+  /// In en, this message translates to:
+  /// **'SUMMER \nSALE'**
+  String get summerSale;
+
+  /// No description provided for @specialOffer.
+  ///
+  /// In en, this message translates to:
+  /// **'SPECIAL OFFER'**
+  String get specialOffer;
+
+  /// No description provided for @shopNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Shop now'**
+  String get shopNow;
+
+  /// Discount percentage text
+  ///
+  /// In en, this message translates to:
+  /// **'{percent}% off'**
+  String percentOff(int percent);
+
+  /// Up to discount percentage
+  ///
+  /// In en, this message translates to:
+  /// **'UP TO {percent}% OFF'**
+  String upToPercentOff(int percent);
+
+  /// No description provided for @favoritesEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Favorites empty'**
+  String get favoritesEmpty;
+
+  /// No description provided for @addToFavorites.
+  ///
+  /// In en, this message translates to:
+  /// **'Add places to favorites'**
+  String get addToFavorites;
+
+  /// No description provided for @passwordRecovery.
+  ///
+  /// In en, this message translates to:
+  /// **'Password Recovery'**
+  String get passwordRecovery;
+
+  /// No description provided for @enterEmailForRecovery.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter your email to recover your password'**
+  String get enterEmailForRecovery;
+
+  /// No description provided for @passwordResetEmailSent.
+  ///
+  /// In en, this message translates to:
+  /// **'Password reset link has been sent to your email.'**
+  String get passwordResetEmailSent;
+
+  /// Confirmation question
+  ///
+  /// In en, this message translates to:
+  /// **'Are you sure?'**
+  String get areYouSure;
 }
 
 class _AppLocalizationsDelegate

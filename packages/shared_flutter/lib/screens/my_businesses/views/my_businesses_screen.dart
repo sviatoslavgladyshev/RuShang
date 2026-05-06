@@ -51,7 +51,7 @@ class _MyBusinessesScreenState extends State<MyBusinessesScreen> {
     } catch (error) {
       if (!mounted) return;
       setState(() => _isLoading = false);
-      AppToast.show(context, message: error.toString());
+      AppToast.showError(context, error);
     }
   }
 
@@ -102,7 +102,6 @@ class _MyBusinessesScreenState extends State<MyBusinessesScreen> {
           : _businesses.isEmpty
               ? _MyBusinessesEmptyState(
                   onAddBusiness: _openBusinessCreator,
-                  onRefresh: _loadBusinesses,
                 )
               : RefreshIndicator(
                   onRefresh: _loadBusinesses,

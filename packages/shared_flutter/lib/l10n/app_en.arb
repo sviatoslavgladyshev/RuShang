@@ -1,19 +1,54 @@
 {
   "@@locale": "en",
+
+  "@@s_app": "App",
   "appTitle": "Expandly",
   "@appTitle": {
     "description": "The app title"
   },
+  "appName": "Expandly",
+  "@appName": {
+    "description": "The app name displayed next to the logo"
+  },
+
+  "@@s_navigation": "Navigation",
   "home": "Home",
   "categories": "Categories",
   "favorites": "Favorites",
   "search": "Search",
   "profile": "Profile",
+  "messages": "Messages",
+  "bookings": "Bookings",
+  "@bookings": {
+    "description": "Bookings label"
+  },
+  "myBusinesses": "My Businesses",
+  "myBusiness": "My Business",
+  "myOffers": "My Offers",
+
+  "@@s_home___discovery": "Home / Discovery",
   "popularPlaces": "Popular Places",
   "recommendedPlaces": "Recommended Places",
   "bestPlaces": "Best Places",
   "mostPopular": "Most Popular",
-  "allCategories": "All Categories",
+  "recommended": "RECOMMENDED",
+  "newPlaces": "New \nplaces",
+  "russianCommunity": "Russian \ncommunity",
+  "shanghai": "Shanghai",
+  "community": "COMMUNITY",
+  "noResultsFound": "No results found",
+  "noResults": "No results",
+  "findPlace": "Find something...",
+  "recommendedForYou": "Recommended For You",
+
+  "@@s_categories": "Categories",
+  "category": "Category",
+  "selectCategory": "Select Category",
+  "@selectCategory": {
+    "description": "Title for category selection dialog"
+  },
+  "allCategories": "All categories",
+  "allLocations": "All locations",
   "entertainment": "Entertainment",
   "restaurants": "Restaurants",
   "services": "Services",
@@ -24,13 +59,29 @@
   "health": "Health",
   "sports": "Sports",
   "beauty": "Beauty",
+  "food": "Food",
+  "sortBy": "Sort by",
+  "noSort": "No sort",
+  "sortByRating": "By rating",
+  "sortByReviews": "By number of reviews",
+  "sortByName": "By name",
+  "applyFilters": "Apply filters",
+  "filters": "Filters",
+
+  "@@s_auth___login___google": "Auth — Login & Google",
   "welcomeBack": "Welcome back!",
   "loginDescription": "Log in with your data that you entered during your registration.",
   "googleAuthDescription": "Use your Google account to continue into Expandly.",
   "chooseAccountTypeDescription": "Choose your account type, then continue with Google.",
   "forgotPassword": "Forgot password?",
   "signInWithGoogle": "Sign in with Google",
+  "@signInWithGoogle": {
+    "description": "Button text for Google OAuth login"
+  },
   "continueWithGoogle": "Continue with Google",
+  "@continueWithGoogle": {
+    "description": "Button text for Google OAuth signup"
+  },
   "googleSignInFailed": "Google sign-in failed. Please try again.",
   "googleAuthNotConfigured": "Google Sign-In is not configured yet. Finish the Firebase setup first.",
   "passwordSignInRemoved": "Password sign-in has been removed. Use Continue with Google instead.",
@@ -43,28 +94,47 @@
     "description": "Placeholder text for email or phone input field"
   },
   "password": "Password",
-  "findPlace": "Find something...",
-  "account": "Account",
-  "myPlaces": "My Places",
-  "addresses": "Addresses",
-  "settings": "Settings",
-  "personalization": "Personalization",
-  "notifications": "Notifications",
-  "off": "Off",
-  "language": "Language",
-  "location": "Location",
-  "helpSupport": "Help & Support",
-  "getHelp": "Get Help",
-  "faq": "FAQ",
-  "logOut": "Log Out",
-  "skip": "Skip",
-  "wallet": "Wallet",
-  "walletHistory": "Wallet history",
-  "returnText": "Return",
-  "@returnText": {
-    "description": "Return text for wallet"
+  "haveAccount": "Do you have an account?",
+  "rememberMe": "Remember me",
+  "loginWithEmail": "Login with Email",
+  "loginWithPhone": "Login with Phone",
+  "signUpWithEmail": "Sign up with Email",
+  "signUpWithPhone": "Sign up with Phone",
+  "authenticationMethod": "Authentication Method",
+  "loginScreenDescriptionBusiness": "Sign in to manage your business profile, bookings, coupons, and connections.",
+  "@loginScreenDescriptionBusiness": {
+    "description": "Description shown on the login screen in the business app"
   },
-  "visit": "Visit",
+  "loginScreenDescriptionClient": "Sign in to discover places, manage bookings, and save your favorites.",
+  "@loginScreenDescriptionClient": {
+    "description": "Description shown on the login screen in the client app"
+  },
+  "continueWithApple": "Continue with Apple",
+  "@continueWithApple": {
+    "description": "Button text for Apple OAuth login"
+  },
+  "continueAsGuest": "Continue as Guest",
+  "@continueAsGuest": {
+    "description": "Button text for guest login"
+  },
+  "or": "or",
+  "@or": {
+    "description": "Divider text between login methods"
+  },
+  "wrongAppClientAccount": "This account belongs in the client app.",
+  "@wrongAppClientAccount": {
+    "description": "Error shown when a business app user signs in with a client app account"
+  },
+  "wrongAppBusinessAccount": "This account belongs in the business app.",
+  "@wrongAppBusinessAccount": {
+    "description": "Error shown when a client app user signs in with a business app account"
+  },
+  "pleaseSignInToContinue": "Please sign in to continue.",
+  "@pleaseSignInToContinue": {
+    "description": "Error shown when the user must sign in before continuing"
+  },
+
+  "@@s_auth___sign_up___account_type": "Auth — Sign Up & Account Type",
   "letsGetStarted": "Let's get started!",
   "signUpDescription": "Please enter your valid data in order to create an account.",
   "agreeWith": "I agree with the",
@@ -76,69 +146,40 @@
   "@continueButton": {
     "description": "Continue button text"
   },
-  "haveAccount": "Do you have an account?",
   "fullName": "Full Name",
   "firstName": "First Name",
-  "businessName": "Business Name",
   "confirmPassword": "Confirm Password",
   "enterFullName": "Enter your full name",
   "enterFirstName": "Enter your first name",
-  "enterBusinessName": "Enter your business name",
   "enterPassword": "Enter password",
   "confirmPasswordHint": "Confirm password",
   "agreeToTermsError": "Please agree to the terms of service and privacy policy",
-  "newItemsFreeShipping": "New items with \nFree shipping",
-  "blackFriday": "Black \nfriday",
-  "collection": "Collection",
-  "grabYoursNow": "Grab \nyours now",
-  "summerSale": "SUMMER \nSALE",
-  "specialOffer": "SPECIAL OFFER",
-  "shopNow": "Shop now",
-  "percentOff": "{percent}% off",
-  "@percentOff": {
-    "description": "Discount percentage text",
-    "placeholders": {
-      "percent": {
-        "type": "int"
-      }
-    }
-  },
-  "upToPercentOff": "UP TO {percent}% OFF",
-  "@upToPercentOff": {
-    "description": "Up to discount percentage",
-    "placeholders": {
-      "percent": {
-        "type": "int"
-      }
-    }
-  },
+  "stepOf": "of",
+  "step1": "Basic Information",
+  "step2": "Verification",
+  "step3": "Password & Terms",
   "requiredField": "Required field",
   "minimumCharacters": "Minimum 8 characters",
   "passwordRequirements": "Must contain letters, numbers and special symbols",
   "passwordHelperText": "Letters, numbers and special symbols",
   "invalidEmail": "Invalid email",
+  "passwordsMatch": "Passwords match",
+  "passwordsDoNotMatch": "Passwords do not match",
   "accountType": "Account Type",
   "individual": "Individual",
   "business": "Business",
+  "@business": {
+    "description": "Business tab label"
+  },
   "selectAccountType": "Please select an account type",
-  "onboardingTitle0": "Find places for \nentertainment and services",
-  "onboardingDescription0": "Here you'll find a rich variety of places: restaurants, entertainment, services and businesses for the Russian community in Shanghai.",
-  "onboardingTitle1": "Save your favorite \nplaces",
-  "onboardingDescription1": "Add any places to favorites so you don't miss them in the future.",
-  "onboardingTitle2": "Reviews and ratings",
-  "onboardingDescription2": "Read reviews and ratings from other users to choose the best place.",
-  "onboardingTitle3": "Map and navigation",
-  "onboardingDescription3": "Easily find places on the map and get information on how to get there.",
-  "onboardingTitle4": "Nearby places",
-  "onboardingDescription4": "Easily find nearby places, view information about them and get contacts.",
+
+  "@@s_auth___phone___verification": "Auth — Phone & Verification",
   "phoneNumber": "Phone number",
   "enterPhoneNumber": "Enter your phone number",
   "invalidPhoneNumber": "Invalid phone number",
-  "loginWithEmail": "Login with Email",
-  "loginWithPhone": "Login with Phone",
-  "signUpWithEmail": "Sign up with Email",
-  "signUpWithPhone": "Sign up with Phone",
-  "authenticationMethod": "Authentication Method",
+  "phoneNumberMissing": "Phone number is missing. Please go back and enter your phone number again.",
+  "pleaseEnterValidPhone": "Please enter a valid phone number",
+  "pleaseEnterValidEmail": "Please enter a valid email address",
   "verificationCode": "Verification Code",
   "enterVerificationCode": "Enter verification code",
   "verificationCodeSent": "Verification code sent",
@@ -154,13 +195,6 @@
     }
   },
   "verify": "Verify",
-  "step": "Step",
-  "stepOf": "of",
-  "step1": "Basic Information",
-  "step2": "Verification",
-  "step3": "Password & Terms",
-  "next": "Next",
-  "back": "Back",
   "invalidVerificationCode": "Invalid verification code",
   "codeExpired": "Verification code expired",
   "pleaseEnterCode": "Please enter the verification code",
@@ -177,51 +211,130 @@
     }
   },
   "checkSpamFolder": "If you don't receive it, check your spam folder.",
-  "rememberMe": "Remember me",
-  "passwordsMatch": "Passwords match",
-  "passwordsDoNotMatch": "Passwords do not match",
+  "failedToSendVerificationCode": "Failed to send verification code",
+  "invalidPhoneNumberFormat": "Invalid phone number format. Please check your number.",
+  "tooManyVerificationAttempts": "Too many verification attempts",
+  "tooManyAttemptsMessage": "Too many verification attempts have been made. Please wait 1-2 hours before trying again, or try from a different device or network.",
+  "smsQuotaExceeded": "SMS quota exceeded",
+  "smsQuotaExceededMessage": "The SMS sending quota has been exceeded. Please contact support or try again later.",
+  "phoneNumberRequired": "Phone number is required",
+  "verificationCodeSentToPhone": "Verification code sent!",
+  "verificationCodeSentToEmail": "Verification code sent to your email!",
+  "codeSentToPhoneMessage": "Code sent to: {phoneNumber}\n\nPlease check your SMS messages. The code should arrive within a few seconds.",
+  "@codeSentToPhoneMessage": {
+    "description": "Message shown when verification code is sent to phone",
+    "placeholders": {
+      "phoneNumber": {
+        "type": "String"
+      }
+    }
+  },
+  "verificationCodeExpired": "Verification code has expired. Please request a new one.",
+  "verificationError": "Verification error. Please try again.",
+  "emailNotVerifiedYet": "Email not verified yet",
+  "emailVerificationInstructions": "Please click the verification link in the email sent to {email}, then tap \"Check Again\".",
+  "@emailVerificationInstructions": {
+    "description": "Instructions for email verification",
+    "placeholders": {
+      "email": {
+        "type": "String"
+      }
+    }
+  },
+
+  "@@s_auth___errors": "Auth — Errors",
+  "userNotFound": "No account found with this email.",
+  "@userNotFound": {
+    "description": "Error message when user account is not found"
+  },
+  "wrongPassword": "Incorrect password.",
+  "@wrongPassword": {
+    "description": "Error message when password is incorrect"
+  },
+  "userDisabled": "This account has been disabled.",
+  "@userDisabled": {
+    "description": "Error message when user account is disabled"
+  },
+  "tooManyRequests": "Too many failed attempts. Please try again later.",
+  "@tooManyRequests": {
+    "description": "Error message when too many login attempts"
+  },
+  "signInFailed": "Sign in failed. Please try again.",
+  "@signInFailed": {
+    "description": "Generic sign in error message"
+  },
+  "phoneSignInNotSupported": "Phone sign in requires verification. Please use email.",
+  "@phoneSignInNotSupported": {
+    "description": "Message when phone sign in is not supported in login screen"
+  },
+  "errorOccurred": "An error occurred. Please try again.",
+  "failedToSaveUserData": "Unable to save your information. Please try again later.",
+  "unexpectedError": "An unexpected error occurred. Please try again or contact support if the problem persists.",
+  "authenticationRequired": "Authentication required",
+  "unauthorized": "Unauthorized",
+  "invalid_token": "Invalid token",
+  "authenticationTokenUnavailable": "Authentication token unavailable",
+
+  "@@s_onboarding": "Onboarding",
+  "onboardingTitle0": "Find places for \nentertainment and services",
+  "onboardingDescription0": "Here you'll find a rich variety of places: restaurants, entertainment, services and businesses for the Russian community in Shanghai.",
+  "onboardingTitle1": "Save your favorite \nplaces",
+  "onboardingDescription1": "Add any places to favorites so you don't miss them in the future.",
+  "onboardingTitle2": "Reviews and ratings",
+  "onboardingDescription2": "Read reviews and ratings from other users to choose the best place.",
+  "onboardingTitle3": "Map and navigation",
+  "onboardingDescription3": "Easily find places on the map and get information on how to get there.",
+  "onboardingTitle4": "Nearby places",
+  "onboardingDescription4": "Easily find nearby places, view information about them and get contacts.",
+
+  "@@s_profile": "Profile",
+  "editProfile": "Edit Profile",
+  "name": "Name",
+  "enterYourName": "Enter your name",
+  "enterYourEmail": "Enter your email",
+  "save": "Save",
+  "nameRequired": "Name is required",
+  "failedToSave": "Failed to save",
+  "reset": "Reset",
+  "account": "Account",
+  "myPlaces": "My Places",
+  "addresses": "Addresses",
+  "accountInformation": "Account Information",
+  "noPublishedBusinesses": "You don't have any published businesses yet",
+
+  "@@s_settings___privacy": "Settings & Privacy",
+  "settings": "Settings",
+  "language": "Language",
+  "location": "Location",
+  "off": "Off",
+  "notifications": "Notifications",
+  "helpSupport": "Help & Support",
+  "getHelp": "Get Help",
+  "faq": "FAQ",
+  "logOut": "Log Out",
+  "skip": "Skip",
   "preferences": "Preferences",
   "selectLanguage": "Select Language",
+  "personalization": "Personalization",
+  "settingsDescription": "Personalization cookies collect information about your use of this app in order to display content and experience that are relevant to you.",
   "cookiePreferences": "Cookie Preferences",
   "analytics": "Analytics",
   "analyticsDescription": "Analytics cookies help us improve our application by collecting and reporting info on how you use it. They collect information in a way that does not directly identify anyone.",
-  "personalization": "Personalization",
-  "settingsDescription": "Personalization cookies collect information about your use of this app in order to display content and experience that are relevant to you.",
   "marketing": "Marketing",
   "marketingDescription": "Marketing cookies collect information about your use of this and other apps to enable display ads and other marketing that is more relevant to you.",
   "socialMediaCookies": "Social media cookies",
   "socialMediaCookiesDescription": "These cookies are set by a range of social media services that we have added to the site to enable you to share our content with your friends and networks.",
-  "myBusinesses": "My Businesses",
-  "myBusiness": "My Business",
+  "enableNotifications": "Enable Notifications",
+  "notificationsEnabled": "Notifications Enabled",
+  "emailNotifications": "Email Notifications",
+  "enable": "Enable",
+
+  "@@s_business_setup_wizard": "Business Setup Wizard",
   "businessAccount": "Business Account",
-  "visits": "Visits",
-  "conversion": "Conversion",
-  "visitors": "Visitors",
-  "time": "Time",
-  "noResultsFound": "No results found",
-  "newPlaces": "New \nplaces",
-  "recommended": "RECOMMENDED",
-  "russianCommunity": "Russian \ncommunity",
-  "shanghai": "Shanghai",
-  "community": "COMMUNITY",
-  "category": "Category",
-  "selectCategory": "Select Category",
-  "@selectCategory": {
-    "description": "Title for category selection dialog"
-  },
-  "allCategories": "All categories",
-  "allLocations": "All locations",
-  "sortBy": "Sort by",
-  "noSort": "No sort",
-  "sortByRating": "By rating",
-  "sortByReviews": "By number of reviews",
-  "sortByName": "By name",
-  "applyFilters": "Apply filters",
-  "filters": "Filters",
+  "businessInformation": "Business Information",
   "myPublishedBusinesses": "My published businesses",
   "businessPublishedSuccessfully": "Business published successfully!",
   "publishBusiness": "Publish Business",
-  "businessInformation": "Business Information",
   "businessNameLabel": "Business Name",
   "enterBusinessNameHint": "Enter your business name",
   "pleaseEnterBusinessName": "Please enter business name",
@@ -255,10 +368,6 @@
   "@publishProductService": {
     "description": "Title for publishing product or service screen"
   },
-  
-  "@publish": {
-    "description": "Publish button text"
-  },
   "productServiceInformation": "Product/Service Information",
   "@productServiceInformation": {
     "description": "Section title for product/service information"
@@ -275,7 +384,7 @@
   "@enterProductServiceNameHint": {
     "description": "Hint text for product/service name field"
   },
-  
+  "enterBusinessName": "Enter your business name",
   "businessName": "Business Name *",
   "@businessName": {
     "description": "Label for business name field during signup"
@@ -344,230 +453,139 @@
   "@availability": {
     "description": "Business availability times field label"
   },
-  "step": "Step",
-  "@step": {
-    "description": "Step indicator text"
-  },
-  "next": "Next",
-  "@next": {
-    "description": "Next button text"
-  },
-  "previous": "Previous",
-  "@previous": {
-    "description": "Previous button text"
-  },
   "publish": "Publish",
-  "noRecommendations": "No recommendations available",
-  "@noRecommendations": {
-    "description": "Message shown when there are no recommendations"
+  "@publish": {
+    "description": "Publish button text"
   },
-  "favoritesEmpty": "Favorites empty",
-  "addToFavorites": "Add places to favorites",
-  "noPublishedBusinesses": "You don't have any published businesses yet",
-  "recommendedForYou": "Recommended \nSpecially for you",
-  "noRatings": "No ratings",
-  "editProfile": "Edit Profile",
-  "name": "Name",
-  "enterYourName": "Enter your name",
-  "enterYourEmail": "Enter your email",
-  "save": "Save",
-  "nameRequired": "Name is required",
-  "failedToSave": "Failed to save",
-  "reset": "Reset",
-  "noResults": "No results",
-  "passwordRecovery": "Password Recovery",
-  "enterEmailForRecovery": "Enter your email to recover your password",
-  "passwordResetEmailSent": "Password reset link has been sent to your email.",
-  "send": "Send",
-  "placeDetails": "Place Details",
-  "locationInformation": "Location Information",
-  "wallet": "Wallet",
-  "notificationsEnabled": "Notifications Enabled",
-  "emailNotifications": "Email Notifications",
-  "enable": "Enable",
-  "reviews": "Reviews",
-  "information": "Information",
-  "order": "Order",
-  "getFullCode": "Get full code",
-  "settings": "Settings",
-  "continueShopping": "Continue shopping",
-  "checkout": "Checkout",
-  "chargeBalance": "+ Charge Balance",
-  "all": "All",
-  "searchCountries": "Search countries...",
-  "cvv": "CVV",
-  "pleaseEnterValidPhone": "Please enter a valid phone number",
-  "pleaseEnterValidEmail": "Please enter a valid email address",
-  "phoneNumberMissing": "Phone number is missing. Please go back and enter your phone number again.",
-  "enableNotifications": "Enable Notifications",
-  "noReviews": "No reviews",
-  "reviewsWillAppearHere": "Reviews will appear here",
-  "placeInformation": "Place Information",
-  "noSavedPlaces": "No saved places",
-  "savedPlacesWillAppearHere": "Your saved places will appear here",
-  "shippingInformation": "Shipping Information",
-  "placedOn": "Placed on {date}",
-  "@placedOn": {
-    "description": "Order placed date",
-    "placeholders": {
-      "date": {
-        "type": "String"
-      }
-    }
-  },
-  "addedToCart": "Added to cart",
-  "clickCheckoutToComplete": "Click the checkout button to complete the purchase process.",
-  "turnOnLocationServices": "Turn on Location Services in your device Settings to search for stores by current location. You can still search by Country/Region, City or Zip Code.",
-  "locationServicesTurnedOff": "Your Location Services are turned off.",
-  "storePickupAvailability": "Store Pickup Availability",
-  "yourCurrentBalance": "Your current balance",
-  "emptyWalletHistory": "Empty wallet history",
-  "emptyWalletDescription": "Your wallet transaction history will appear here once you make your first transaction.",
-  "ordered": "Ordered",
-  "processing": "Processing",
-  "packed": "Packed",
-  "shipped": "Shipped",
-  "delivered": "Delivered",
-  "canceled": "Canceled",
-  "basedOnReviews": "Based on {count} Reviews",
-  "@basedOnReviews": {
-    "description": "Review count text",
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
-  "starRating": "{count} Star",
-  "@starRating": {
-    "description": "Star rating text",
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
-  "failedToSendVerificationCode": "Failed to send verification code",
-  "invalidPhoneNumberFormat": "Invalid phone number format. Please check your number.",
-  "tooManyVerificationAttempts": "Too many verification attempts",
-  "tooManyAttemptsMessage": "Too many verification attempts have been made. Please wait 1-2 hours before trying again, or try from a different device or network.",
-  "smsQuotaExceeded": "SMS quota exceeded",
-  "smsQuotaExceededMessage": "The SMS sending quota has been exceeded. Please contact support or try again later.",
-  "phoneNumberRequired": "Phone number is required",
-  "invalidVerificationCode": "Invalid verification code",
-  "verificationCodeSentToPhone": "Verification code sent!",
-  "verificationCodeSentToEmail": "Verification code sent to your email!",
-  "codeSentToPhoneMessage": "Code sent to: {phoneNumber}\n\nPlease check your SMS messages. The code should arrive within a few seconds.",
-  "@codeSentToPhoneMessage": {
-    "description": "Message shown when verification code is sent to phone",
-    "placeholders": {
-      "phoneNumber": {
-        "type": "String"
-      }
-    }
-  },
-  "errorOccurred": "An error occurred. Please try again.",
-  "failedToSaveUserData": "Unable to save your information. Please try again later.",
-  "unexpectedError": "An unexpected error occurred. Please try again or contact support if the problem persists.",
-  "translate": "Translate",
-  "translating": "Translating...",
-  "createPost": "Create Post",
-  "whatWouldYouLikeToPost": "What would you like to post?",
-  "chooseContentType": "Choose the type of content you want to share",
-  "postTypeEvent": "Event",
-  "postTypeEventSubtitle": "Workshop, meetup, sale",
-  "postTypeService": "Service",
-  "postTypeServiceSubtitle": "Consulting, repair, etc.",
-  "postTypeProduct": "Product",
-  "postTypeProductSubtitle": "Sell goods & items",
-  "postTypeRequest": "Request",
-  "postTypeRequestSubtitle": "Ask for supplies/help",
-  "pleaseSelectTypeFirst": "Please select a type first",
-
-  "requestFromBusiness": "Request From (Business) *",
-  "whatDoYouNeed": "What do you need? *",
-  "whatDoYouNeedHint": "e.g., Looking for office supplies",
-  "preferredDateRange": "Preferred Date Range",
-  "preferredTime": "Preferred Time",
-
-  "image_chooseFromGallery": "Choose from gallery",
-  "image_uploadFromFile": "Upload from file",
-  "image_takePhoto": "Take a photo",
-  "image_removeImage": "Remove image",
-  "image_changeImage": "Change image",
-  "image_uploadImage": "Upload image",
-  "image_tapToReplaceOrPreview": "Tap to replace or preview",
-  "image_chooseFromGalleryOrCamera": "Choose from gallery or camera",
-  "image_tapToUpload": "Tap to upload",
-  "image_uploading": "Uploading...",
-  "upload": "Upload",
-  "remove": "Remove",
-  "translationFailed": "Translation failed",
-  "originalText": "Original text",
-  "translatedText": "Translated text",
-  "showOriginal": "Show original",
-  "verificationCodeExpired": "Verification code has expired. Please request a new one.",
-  "verificationError": "Verification error. Please try again.",
-  "emailNotVerifiedYet": "Email not verified yet",
-  "emailVerificationInstructions": "Please click the verification link in the email sent to {email}, then tap \"Check Again\".",
-  "@emailVerificationInstructions": {
-    "description": "Instructions for email verification",
-    "placeholders": {
-      "email": {
-        "type": "String"
-      }
-    }
-  },
-  "failedToPickImage": "Unable to select image. Please try again.",
+  "chooseCategoryDescription": "Choose the category that best describes your business.",
+  "provideBusinessDetails": "Provide your business details.",
+  "uploadLogoDescription": "Upload a logo to make your business stand out.",
+  "tellUsAboutCustomers": "Tell us about your customers.",
+  "addContactInformation": "Add your contact information for customers to reach you.",
+  "completeBusinessProfile": "Add photos and set your availability to complete your business profile.",
   "businessLogo": "Business Logo",
   "invalidImageFormat": "Please select a JPG or PNG file.",
   "imageFormatHint": "JPG, PNG up to 10MB",
-  "buyNow": "Buy Now",
-  "unitPrice": "Unit price",
-  "totalPrice": "Total price",
-  "addToCart": "Add to cart",
-  "productDetails": "Service Details",
-  "returns": "Returns",
-  "youMayAlsoLike": "You may also like",
-  "productInfo": "Service info",
-  "reviewsCount": "({count} Reviews)",
-  "@reviewsCount": {
-    "description": "Review count in parentheses",
+  "failedToPickImage": "Unable to select image. Please try again.",
+
+  "@@s_my_businesses___listing": "My Businesses — Listing",
+  "myBusinessesEmptyTitle": "No businesses yet",
+  "myBusinessesEmptyDescription": "Add your first listing here, then come back anytime to add another business under the same account.",
+  "addBusiness": "Add business",
+  "addBusinessSubtitle": "Create a polished listing customers can trust.",
+  "businessStatusVisibleVerified": "Visible · Verified",
+  "businessStatusVisible": "Visible",
+  "businessStatusHidden": "Hidden",
+  "noAddressAddedYet": "No address added yet",
+  "viewListing": "View Listing",
+  "editAndHours": "Edit & Hours",
+
+  "@@s_create_business_sheet": "Create Business Sheet",
+  "eyeBrowBusiness": "Identity",
+  "createBusinessIdentityTitle": "Make the first impression clear.",
+  "createBusinessIdentityDescription": "Add the essentials people scan first: name, category, and a short description.",
+  "eyeBrowPresence": "Presence",
+  "createBusinessPresenceTitle": "Share how people can reach you.",
+  "createBusinessPresenceDescription": "Address, phone, email, and website can all be refined later.",
+  "eyeBrowBrand": "Brand",
+  "createBusinessBrandTitle": "Add a logo that feels recognizable.",
+  "createBusinessBrandDescription": "A square logo or wordmark makes the listing feel finished from day one.",
+  "createBusinessDescriptionHint": "Describe your business or services",
+  "createBusinessAddressHint": "Enter your business address",
+  "createBusinessPhoneHint": "Enter phone number",
+  "emailLabel": "Email",
+  "uploadLogo": "Upload logo",
+  "logoSelected": "Logo selected",
+  "tapToChooseImage": "Tap to choose an image.",
+  "tapToReplaceImage": "Tap to replace it.",
+  "errorBusinessName": "Please enter your business name",
+  "errorBusinessCategory": "Please choose a category.",
+  "errorWebsiteLink": "Please enter a valid website link",
+  "exceptionBusiness": "Business could not be created",
+  "createButton": "Create",
+
+  "@@s_dashboard___analytics": "Dashboard & Analytics",
+  "visits": "Visits",
+  "conversion": "Conversion",
+  "visitors": "Visitors",
+  "time": "Time",
+  "views": "views",
+  "clicks": "clicks",
+  "daysLeft": "days left",
+  "rating": "Rating",
+  "pendingRequests": "Pending",
+  "totalRequests": "Total Requests",
+  "quickActions": "Quick Actions",
+  "serviceRequests": "Service Requests",
+  "statistics": "Metrics",
+  "recommendation": "Recommendation",
+  "partnershipSuggestions": "Possible Partners",
+  "metricDetailDescription": "Detailed view and trends for {metric}. Use the timeframe selector to inspect historical data and key summary metrics below.",
+  "@metricDetailDescription": {
+    "description": "Description text for metric detail screen",
+    "placeholders": {
+      "metric": {
+        "type": "String"
+      }
+    }
+  },
+  "timeframe24h": "24h",
+  "@timeframe24h": {
+    "description": "24 hour label"
+  },
+  "timeframe7d": "7d",
+  "@timeframe7d": {
+    "description": "7 day label"
+  },
+  "timeframe7": "7d",
+  "timeframe30d": "30d",
+  "@timeframe30d": {
+    "description": "30 day label (duplicate key for compatibility)"
+  },
+  "timeframe30": "30d",
+  "@timeframe30": {
+    "description": "30 day label"
+  },
+  "timeframe90d": "90d",
+  "@timeframe90d": {
+    "description": "90 day label (duplicate key for compatibility)"
+  },
+  "timeframe90": "90d",
+  "@timeframe90": {
+    "description": "90 day label"
+  },
+  "calendar": "Calendar",
+  "@calendar": {
+    "description": "Calendar barrier label"
+  },
+  "custom": "Custom",
+  "@custom": {
+    "description": "Custom label"
+  },
+  "lastPoints": "Last {count} points",
+  "@lastPoints": {
+    "description": "Label showing how many points are displayed",
     "placeholders": {
       "count": {
         "type": "int"
       }
     }
   },
-  "size": "Size",
-  "bust": "Bust",
-  "waist": "Waist",
-  "hips": "Hips",
-  "sizeGuide": "Size guide",
-  "storePickupAvailability": "Store pickup availability",
-  "selectSizeToCheck": "Select a size to check store availability and In-Store pickup options.",
-  "checkStores": "Check stores",
-  "showTranslated": "Show translated",
-  "availableInStock": "Available in stock",
-  "currentlyUnavailable": "Currently unavailable",
-  "selectSize": "Select Size",
-  "quantity": "Quantity",
-  "selectColor": "Select Color",
-  "returnPolicy": "Free pre-paid returns and exchanges for orders shipped to the US. Get refunded faster with easy online returns and print a FREE pre-paid return SmartLabel@ online! Return or exchange any unused or defective merchandise by mail or at one of our US or Canada store locations. Made to order items cannot be canceled, exchange or returned.",
-  "autoLocate": "Auto Locate",
-  "currentLocation": "Current Location",
-  "searchLocations": "Search locations...",
-  "selectLocation": "Select Location",
-  "appName": "Expandly",
-  "@appName": {
-    "description": "The app name displayed next to the logo"
-  },
-  "myOffers": "My Offers",
+  "updatedJustNow": "Updated just now",
+  "minLabel": "Min",
+  "avgLabel": "Avg",
+  "maxLabel": "Max",
+  "periodLabel": "Period",
+  "changeLabel": "Change",
+  "peakLabel": "Peak",
+  "lowestLabel": "Lowest",
+
+  "@@s_offers___coupons": "Offers & Coupons",
   "createOffer": "Create Offer",
   "editOffer": "Edit Offer",
   "newOffer": "New Offer",
   "offerDetails": "Offer Details",
-  "offerTitle": "Offer Title",
+  "offerTitle": "Title",
   "enterOfferTitle": "Enter offer title",
   "pleaseEnterOfferTitle": "Please enter offer title",
   "enterOfferDescription": "Describe your offer",
@@ -578,7 +596,7 @@
   "offerPrice": "Offer Price",
   "validity": "Validity",
   "expirationDate": "Expiration Date",
-  "selectDate": "Select date",
+  "selectDate": "Select Date",
   "dateLabel": "Date",
   "termsAndConditions": "Terms & Conditions",
   "enterTerms": "Enter terms and conditions",
@@ -594,83 +612,15 @@
   "noActiveOffers": "No active offers",
   "noExpiredOffers": "No expired offers",
   "createFirstOffer": "Create your first offer to attract customers!",
-  "connectionRequestsTitle": "Connection Requests",
   "activeOffersTitle": "Active Offers",
   "expiredOffersTitle": "Expired Offers",
-  "views": "views",
-  "clicks": "clicks",
-  "daysLeft": "days left",
+  "connectionRequestsTitle": "Connection Requests",
   "pause": "Pause",
   "activate": "Activate",
-  "messages": "Messages",
-  "noMessages": "No messages yet",
-  "noMessagesBusinessDescription": "When customers contact you, their messages will appear here.",
-  "noMessagesUserDescription": "Start a conversation with a business to see messages here.",
-  "pleaseLogin": "Please log in to view messages",
-  "newMessage": "New Message",
-  "sendingMessageTo": "Sending message to",
-  "yourMessage": "Your Message",
-  "writeYourMessage": "Write your message here...",
-  "sendMessage": "Send Message",
-  "typeMessage": "Type a message...",
-  "startConversation": "Start a conversation",
-  "imageUrl": "Image URL",
-  "noReviews": "No Reviews Yet",
-  "reviewsWillAppearHere": "Reviews will appear here when customers leave feedback.",
-  "offers": "Offers",
-  "description": "Description",
-  "cancel": "Cancel",
-  "delete": "Delete",
-  "edit": "Edit",
-  "bookAppointment": "Book Appointment",
-  "selectDate": "Select Date",
-  "selectTime": "Select Time",
-  "pleaseSelectDate": "Please select a date",
-  "pleaseSelectTime": "Please select a time",
-  "pleaseSelectBusiness": "Please select a business",
-  "publishType": "Publish Type",
-  "selectType": "Select Type",
-  "@selectType": {
-    "description": "Label for type selection dropdown"
-  },
-  "businessServiceProposal": "Service",
-  "request": "Request",
-  "serviceRequestInformation": "Service Request Information",
-  "loadingBusinesses": "Loading businesses...",
-  "selectBusiness": "Select Business",
-  "selectBusinessHint": "Select a business",
-  "serviceName": "Service Name",
-  "enterServiceName": "Enter service name",
-  "pleaseEnterServiceName": "Please enter service name",
-  "preferredDate": "Preferred Date",
-  "preferredTime": "Preferred Time",
-  "enterBookingDescription": "Enter booking description or special requests...",
-  "submitBooking": "Submit Booking",
-  "bookingRequestSent": "Booking request sent successfully!",
-  "myRecentBookings": "My Recent Bookings",
-  "viewAll": "View All",
-  "pending": "Pending",
-  "accepted": "Accepted",
-  "inProgress": "In Progress",
-  "completed": "Completed",
-  "rejected": "Rejected",
-  "cancelled": "Cancelled",
-  "myBookings": "Bookings",
-  "noBookings": "No bookings yet",
-  "created": "Created",
-  "bookingDetails": "Booking Details",
-  "status": "Status",
-  "serviceDetails": "Service Details",
-  "service": "Service",
-  "scheduledDate": "Scheduled Date",
-  "scheduledTime": "Scheduled Time",
-  "estimatedPrice": "Estimated Price",
-  "finalPrice": "Final Price",
-  "businessNotes": "Business Notes",
-  "customer": "Customer",
-  "general": "General",
-  "accountInformation": "Account Information",
-  
+  "activeOffers": "Offers",
+  "revenue": "Revenue",
+
+  "@@s_b2b___connections": "B2B & Connections",
   "b2bOffers": "B2B Offers",
   "incoming": "Incoming",
   "outgoing": "Outgoing",
@@ -693,10 +643,11 @@
   "sendingTo": "Sending to",
   "offerType": "Offer Type",
   "title": "Title",
-  "offerTitle": "Title",
   "pleaseEnterTitle": "Please enter a title",
   "offerDescription": "Describe your offer...",
   "terms": "Terms",
+  "offerTerms": "Enter terms and conditions...",
+  "proposedValue": "Proposed Value",
   "timeline": "Timeline",
   "discount": "Discount",
   "from": "From",
@@ -705,10 +656,8 @@
   "respondedAt": "Responded At",
   "responseMessage": "Response Message",
   "businessId": "Business ID",
-  "offerTerms": "Enter terms and conditions...",
-  "proposedValue": "Proposed Value",
-  
-  "recommendedForYou": "Recommended For You",
+
+  "@@s_recommendations": "Recommendations",
   "trendingNow": "Trending Now",
   "potentialPartners": "Potential Partners",
   "matchesYourPreferences": "Matches your preferences",
@@ -727,6 +676,31 @@
   "partnershipOpportunity": "Partnership Opportunity",
   "considerCollaboration": "This business could be a great collaboration partner",
   "connect": "Connect",
+  "scanQr": "Scan QR",
+  "couponUsageCount": "Used {count} times",
+  "@couponUsageCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "discountPercentLabel": "{value}% off",
+  "@discountPercentLabel": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "discountAmountLabel": "{value} off",
+  "@discountAmountLabel": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
   "similarTargetMarket": "Similar target market",
   "geographicProximity": "Geographic proximity",
   "successfulPastCollaborations": "Successful past collaborations",
@@ -737,63 +711,22 @@
   "similarBusinesses": "Similar Businesses",
   "retry": "Retry",
   "noRecommendations": "No recommendations available",
-  "pendingRequests": "Pending",
-  "activeOffers": "Offers",
-  "totalRequests": "Total Requests",
-  "rating": "Rating",
-  "quickActions": "Quick Actions",
-  "statistics": "Metrics",
-  "partnershipSuggestions": "Possible Partners",
-  "recommendation": "Recommendation",
-  "metricDetailDescription": "Detailed view and trends for {metric}. Use the timeframe selector to inspect historical data and key summary metrics below.",
-  "@metricDetailDescription": {
-    "description": "Description text for metric detail screen",
-    "placeholders": {
-      "metric": { "type": "String" }
-    }
+  "@noRecommendations": {
+    "description": "Message shown when there are no recommendations"
   },
-  "timeframe7": "7d",
-  "timeframe30": "30d",
-  "timeframe90": "90d",
-  "lastPoints": "Last {count} points",
-  "@lastPoints": {
-    "description": "Label showing how many points are displayed",
-    "placeholders": { "count": { "type": "int" } }
-  },
-  "updatedJustNow": "Updated just now",
-  "minLabel": "Min",
-  "avgLabel": "Avg",
-  "maxLabel": "Max",
-  "periodLabel": "Period",
-  "changeLabel": "Change",
-  "peakLabel": "Peak",
-  "lowestLabel": "Lowest",
-  "messages": "Messages",
-  "serviceRequests": "Service Requests",
-  "userNotFound": "No account found with this email.",
-  "@userNotFound": {
-    "description": "Error message when user account is not found"
-  },
-  "wrongPassword": "Incorrect password.",
-  "@wrongPassword": {
-    "description": "Error message when password is incorrect"
-  },
-  "userDisabled": "This account has been disabled.",
-  "@userDisabled": {
-    "description": "Error message when user account is disabled"
-  },
-  "tooManyRequests": "Too many failed attempts. Please try again later.",
-  "@tooManyRequests": {
-    "description": "Error message when too many login attempts"
-  },
-  "signInFailed": "Sign in failed. Please try again.",
-  "@signInFailed": {
-    "description": "Generic sign in error message"
-  },
-  "phoneSignInNotSupported": "Phone sign in requires verification. Please use email.",
-  "@phoneSignInNotSupported": {
-    "description": "Message when phone sign in is not supported in login screen"
-  },
+
+  "@@s_messages___chat": "Messages & Chat",
+  "noMessages": "No messages yet",
+  "noMessagesBusinessDescription": "When customers contact you, their messages will appear here.",
+  "noMessagesUserDescription": "Start a conversation with a business to see messages here.",
+  "pleaseLogin": "Please log in to view messages",
+  "newMessage": "New Message",
+  "sendingMessageTo": "Sending message to",
+  "yourMessage": "Your Message",
+  "writeYourMessage": "Write your message here...",
+  "sendMessage": "Send Message",
+  "typeMessage": "Type a message...",
+  "startConversation": "Start a conversation",
   "lastMessage": "Last Message",
   "@lastMessage": {
     "description": "Label for the last message in a conversation"
@@ -930,10 +863,209 @@
   "@messageCopied": {
     "description": "Notification that message was copied"
   },
-  "areYouSure": "Are you sure?",
-  "@areYouSure": {
-    "description": "Confirmation question"
+
+  "@@s_bookings": "Bookings",
+  "bookAppointment": "Book Appointment",
+  "pleaseSelectDate": "Please select a date",
+  "pleaseSelectTime": "Please select a time",
+  "pleaseSelectBusiness": "Please select a business",
+  "publishType": "Publish Type",
+  "selectType": "Select Type",
+  "@selectType": {
+    "description": "Label for type selection dropdown"
   },
+  "businessServiceProposal": "Service",
+  "request": "Request",
+  "serviceRequestInformation": "Service Request Information",
+  "loadingBusinesses": "Loading businesses...",
+  "selectBusiness": "Select Business",
+  "selectBusinessHint": "Select a business",
+  "serviceName": "Service Name",
+  "enterServiceName": "Enter service name",
+  "pleaseEnterServiceName": "Please enter service name",
+  "preferredDate": "Preferred Date",
+  "preferredTime": "Preferred Time",
+  "preferredDateRange": "Preferred Date Range",
+  "enterBookingDescription": "Enter booking description or special requests...",
+  "submitBooking": "Submit Booking",
+  "bookingRequestSent": "Booking request sent successfully!",
+  "myRecentBookings": "My Recent Bookings",
+  "viewAll": "View All",
+  "myBookings": "Bookings",
+  "noBookings": "No bookings yet",
+  "pending": "Pending",
+  "accepted": "Accepted",
+  "inProgress": "In Progress",
+  "completed": "Completed",
+  "rejected": "Rejected",
+  "cancelled": "Cancelled",
+  "confirmed": "Confirmed",
+  "@confirmed": {
+    "description": "Confirmed status label"
+  },
+  "created": "Created",
+  "status": "Status",
+  "bookingDetails": "Booking Details",
+  "serviceDetails": "Service Details",
+  "service": "Service",
+  "scheduledDate": "Scheduled Date",
+  "scheduledTime": "Scheduled Time",
+  "estimatedPrice": "Estimated Price",
+  "finalPrice": "Final Price",
+  "businessNotes": "Business Notes",
+  "customer": "Customer",
+  "general": "General",
+
+  "@@s_product___service_details": "Product & Service Details",
+  "productDetails": "Service Details",
+  "productInfo": "Service info",
+  "returns": "Returns",
+  "youMayAlsoLike": "You may also like",
+  "buyNow": "Buy Now",
+  "unitPrice": "Unit price",
+  "totalPrice": "Total price",
+  "addToCart": "Add to cart",
+  "reviewsCount": "({count} Reviews)",
+  "@reviewsCount": {
+    "description": "Review count in parentheses",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "size": "Size",
+  "bust": "Bust",
+  "waist": "Waist",
+  "hips": "Hips",
+  "sizeGuide": "Size guide",
+  "storePickupAvailability": "Store pickup availability",
+  "selectSizeToCheck": "Select a size to check store availability and In-Store pickup options.",
+  "checkStores": "Check stores",
+  "availableInStock": "Available in stock",
+  "currentlyUnavailable": "Currently unavailable",
+  "selectSize": "Select Size",
+  "quantity": "Quantity",
+  "selectColor": "Select Color",
+  "returnPolicy": "Free pre-paid returns and exchanges for orders shipped to the US. Get refunded faster with easy online returns and print a FREE pre-paid return SmartLabel@ online! Return or exchange any unused or defective merchandise by mail or at one of our US or Canada store locations. Made to order items cannot be canceled, exchange or returned.",
+
+  "@@s_reviews___ratings": "Reviews & Ratings",
+  "reviews": "Reviews",
+  "noReviews": "No Reviews Yet",
+  "reviewsWillAppearHere": "Reviews will appear here when customers leave feedback.",
+  "noRatings": "No ratings",
+  "basedOnReviews": "Based on {count} Reviews",
+  "@basedOnReviews": {
+    "description": "Review count text",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "starRating": "{count} Star",
+  "@starRating": {
+    "description": "Star rating text",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+
+  "@@s_images___media": "Images & Media",
+  "imageUrl": "Image URL",
+  "image_chooseFromGallery": "Choose from gallery",
+  "image_uploadFromFile": "Upload from file",
+  "image_takePhoto": "Take a photo",
+  "image_removeImage": "Remove image",
+  "image_changeImage": "Change image",
+  "image_uploadImage": "Upload image",
+  "image_tapToReplaceOrPreview": "Tap to replace or preview",
+  "image_chooseFromGalleryOrCamera": "Choose from gallery or camera",
+  "image_tapToUpload": "Tap to upload",
+  "image_uploading": "Uploading...",
+  "upload": "Upload",
+  "remove": "Remove",
+
+  "@@s_translation": "Translation",
+  "translate": "Translate",
+  "translating": "Translating...",
+  "translationFailed": "Translation failed",
+  "originalText": "Original text",
+  "translatedText": "Translated text",
+  "showOriginal": "Show original",
+  "showTranslated": "Show translated",
+
+  "@@s_post___content_creation": "Post / Content Creation",
+  "createPost": "Create Post",
+  "whatWouldYouLikeToPost": "What would you like to post?",
+  "chooseContentType": "Choose the type of content you want to share",
+  "postTypeEvent": "Event",
+  "postTypeEventSubtitle": "Workshop, meetup, sale",
+  "postTypeService": "Service",
+  "postTypeServiceSubtitle": "Consulting, repair, etc.",
+  "postTypeProduct": "Product",
+  "postTypeProductSubtitle": "Sell goods & items",
+  "postTypeRequest": "Request",
+  "postTypeRequestSubtitle": "Ask for supplies/help",
+  "pleaseSelectTypeFirst": "Please select a type first",
+  "requestFromBusiness": "Request From (Business) *",
+  "whatDoYouNeed": "What do you need? *",
+  "whatDoYouNeedHint": "e.g., Looking for office supplies",
+
+  "@@s_search___location": "Search & Location",
+  "autoLocate": "Auto Locate",
+  "currentLocation": "Current Location",
+  "searchLocations": "Search locations...",
+  "selectLocation": "Select Location",
+  "turnOnLocationServices": "Turn on Location Services in your device Settings to search for stores by current location. You can still search by Country/Region, City or Zip Code.",
+  "locationServicesTurnedOff": "Your Location Services are turned off.",
+  "placeDetails": "Place Details",
+  "locationInformation": "Location Information",
+  "placeInformation": "Place Information",
+  "noSavedPlaces": "No saved places",
+  "savedPlacesWillAppearHere": "Your saved places will appear here",
+
+  "@@s_wallet___orders": "Wallet & Orders",
+  "wallet": "Wallet",
+  "walletHistory": "Wallet history",
+  "returnText": "Return",
+  "@returnText": {
+    "description": "Return text for wallet"
+  },
+  "yourCurrentBalance": "Your current balance",
+  "emptyWalletHistory": "Empty wallet history",
+  "emptyWalletDescription": "Your wallet transaction history will appear here once you make your first transaction.",
+  "chargeBalance": "+ Charge Balance",
+  "continueShopping": "Continue shopping",
+  "checkout": "Checkout",
+  "addedToCart": "Added to cart",
+  "clickCheckoutToComplete": "Click the checkout button to complete the purchase process.",
+  "ordered": "Ordered",
+  "processing": "Processing",
+  "packed": "Packed",
+  "shipped": "Shipped",
+  "delivered": "Delivered",
+  "canceled": "Canceled",
+  "order": "Order",
+  "getFullCode": "Get full code",
+  "shippingInformation": "Shipping Information",
+  "placedOn": "Placed on {date}",
+  "@placedOn": {
+    "description": "Order placed date",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "cvv": "CVV",
+  "searchCountries": "Search countries...",
+  "all": "All",
+
+  "@@s_date___time___calendar": "Date / Time / Calendar",
+  "selectTime": "Select Time",
   "selectDateRange": "Select Date Range",
   "@selectDateRange": {
     "description": "Title for date range picker modal"
@@ -954,6 +1086,8 @@
   "@done": {
     "description": "Done button text"
   },
+  "today": "Today",
+  "tomorrow": "Tomorrow",
   "sundayShort": "Sun",
   "@sundayShort": {
     "description": "Short form of Sunday"
@@ -997,8 +1131,6 @@
   "selectMonthYear": "Select Month & Year",
   "selectMonth": "Select Month",
   "selectYear": "Select Year",
-  "today": "Today",
-  "tomorrow": "Tomorrow",
   "week": "Week",
   "weeks": "Weeks",
   "month": "Month",
@@ -1019,66 +1151,85 @@
   "endTime": "End Time",
   "hour": "Hour",
   "minute": "Minute",
-  "confirm": "Confirm",
   "ticketPrice": "Ticket Price",
-  "chooseCategoryDescription": "Choose the category that best describes your business.",
-  "provideBusinessDetails": "Provide your business details.",
-  "uploadLogoDescription": "Upload a logo to make your business stand out.",
-  "tellUsAboutCustomers": "Tell us about your customers.",
-  "addContactInformation": "Add your contact information for customers to reach you.",
-  "completeBusinessProfile": "Add photos and set your availability to complete your business profile.",
-  "food": "Food",
-  "business": "Business",
-  "@business": {
-    "description": "Business tab label"
+  "applyToAllSelectedDays": "Apply to all selected days",
+  "@applyToAllSelectedDays": {
+    "description": "Apply settings to all selected days"
   },
-  "bookings": "Bookings",
-  "@bookings": {
-    "description": "Bookings label"
+
+  "@@s_common_ui": "Common UI",
+  "next": "Next",
+  "@next": {
+    "description": "Next button text"
   },
-  "confirmed": "Confirmed",
-  "@confirmed": {
-    "description": "Confirmed status label"
+  "previous": "Previous",
+  "@previous": {
+    "description": "Previous button text"
+  },
+  "back": "Back",
+  "prev": "Prev",
+  "@prev": {
+    "description": "Previous button label"
+  },
+  "step": "Step",
+  "@step": {
+    "description": "Step indicator text"
+  },
+  "confirm": "Confirm",
+  "ok": "OK",
+  "@ok": {
+    "description": "OK button text"
+  },
+  "send": "Send",
+  "cancel": "Cancel",
+  "delete": "Delete",
+  "edit": "Edit",
+  "select": "Select",
+  "@select": {
+    "description": "Select option label"
   },
   "details": "Details",
   "@details": {
     "description": "Details tab label"
   },
-  "applyToAllSelectedDays": "Apply to all selected days",
-  "@applyToAllSelectedDays": {
-    "description": "Apply settings to all selected days"
+  "description": "Description",
+  "information": "Information",
+  "offers": "Offers",
+  "visit": "Visit",
+  "newItemsFreeShipping": "New items with \nFree shipping",
+  "blackFriday": "Black \nfriday",
+  "collection": "Collection",
+  "grabYoursNow": "Grab \nyours now",
+  "summerSale": "SUMMER \nSALE",
+  "specialOffer": "SPECIAL OFFER",
+  "shopNow": "Shop now",
+  "percentOff": "{percent}% off",
+  "@percentOff": {
+    "description": "Discount percentage text",
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
   },
-  "prev": "Prev",
-  "@prev": {
-    "description": "Previous button label"
+  "upToPercentOff": "UP TO {percent}% OFF",
+  "@upToPercentOff": {
+    "description": "Up to discount percentage",
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
   },
-  "select": "Select",
-  "@select": {
-    "description": "Select option label"
+
+  "@@s_other": "Other",
+  "favoritesEmpty": "Favorites empty",
+  "addToFavorites": "Add places to favorites",
+  "passwordRecovery": "Password Recovery",
+  "enterEmailForRecovery": "Enter your email to recover your password",
+  "passwordResetEmailSent": "Password reset link has been sent to your email.",
+  "areYouSure": "Are you sure?",
+  "@areYouSure": {
+    "description": "Confirmation question"
   }
-  ,
-  "timeframe24h": "24h",
-  "@timeframe24h": { "description": "24 hour label" },
-  "timeframe7d": "7d",
-  "@timeframe7d": { "description": "7 day label" },
-  "timeframe30": "30d",
-  "@timeframe30": { "description": "30 day label" },
-  "timeframe30d": "30d",
-  "@timeframe30d": { "description": "30 day label (duplicate key for compatibility)" },
-  "timeframe90": "90d",
-  "@timeframe90": { "description": "90 day label" },
-  "timeframe90d": "90d",
-  "@timeframe90d": { "description": "90 day label (duplicate key for compatibility)" },
-  "calendar": "Calendar",
-  "@calendar": { "description": "Calendar barrier label" },
-  "custom": "Custom",
-  "@custom": { "description": "Custom label" },
-  "ok": "OK",
-  "@ok": { "description": "OK button text" },
-  "signInWithGoogle": "Sign in with Google",
-  "@signInWithGoogle": { "description": "Button text for Google OAuth login" },
-  "continueWithGoogle": "Continue with Google",
-  "@continueWithGoogle": { "description": "Button text for Google OAuth signup" },
-  "or": "or",
-  "@or": { "description": "Divider text between login methods" }
 }

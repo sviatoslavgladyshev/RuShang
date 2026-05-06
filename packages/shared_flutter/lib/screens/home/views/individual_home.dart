@@ -29,6 +29,14 @@ class IndividualHomeScreen extends StatefulWidget {
 }
 
 class _IndividualHomeScreenState extends State<IndividualHomeScreen> {
+  String _selectedCategory = 'all';
+
+  String? get _categoryFilter {
+    final normalized = _selectedCategory.trim().toLowerCase();
+    if (normalized.isEmpty || normalized == 'all') return null;
+    return normalized;
+  }
+
   Widget _wrapSection(BuildContext context, Widget child,
       {EdgeInsetsGeometry? padding}) {
     final isLight = Theme.of(context).brightness == Brightness.light;
@@ -85,7 +93,14 @@ class _IndividualHomeScreenState extends State<IndividualHomeScreen> {
               child: Builder(
                 builder: (context) => _wrapSection(
                   context,
-                  const OffersCarouselAndCategories(),
+                  OffersCarouselAndCategories(
+                    selectedCategory: _selectedCategory,
+                    onCategorySelected: (category) {
+                      setState(() {
+                        _selectedCategory = category;
+                      });
+                    },
+                  ),
                 ),
               ),
             ),
@@ -95,8 +110,8 @@ class _IndividualHomeScreenState extends State<IndividualHomeScreen> {
               child: Builder(
                 builder: (context) => _wrapSection(
                   context,
-                  const PersonalizedRecommendations(),
-                  padding: const EdgeInsets.only(top: defaultPadding / 2),
+                  PersonalizedRecommendations(category: _categoryFilter),
+                  padding: const EdgeInsets.only(top: 15),
                 ),
               ),
             ),
@@ -106,8 +121,19 @@ class _IndividualHomeScreenState extends State<IndividualHomeScreen> {
               child: Builder(
                 builder: (context) => _wrapSection(
                   context,
-                  const TrendingSection(),
-                  padding: const EdgeInsets.symmetric(vertical: defaultPadding),
+                  TrendingSection(category: _categoryFilter),
+                  padding: const EdgeInsets.only(top: 15),
+                ),
+              ),
+            ),
+
+            // Related businesses vertical carousel
+            SliverToBoxAdapter(
+              child: Builder(
+                builder: (context) => _wrapSection(
+                  context,
+                  RelatedBusinessesVerticalCarousel(category: _categoryFilter),
+                  padding: const EdgeInsets.only(top: 15, bottom: 30),
                 ),
               ),
             ),

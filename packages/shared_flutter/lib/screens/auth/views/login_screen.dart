@@ -5,8 +5,10 @@ import 'package:expandly/components/app_toast.dart';
 import 'package:expandly/components/custom_ui.dart';
 import 'package:expandly/components/shadcn_widgets.dart';
 import 'package:expandly/constants.dart';
+import 'package:expandly/dev_preview.dart';
 import 'package:expandly/l10n/app_localizations.dart';
 import 'package:expandly/route/route_constants.dart';
+import 'package:expandly/services/auth_api_service.dart';
 import 'package:expandly/services/auth_service.dart';
 
 import 'components/auth_image_carousel.dart';
@@ -24,6 +26,35 @@ class _LoginScreenState extends State<LoginScreen> {
   bool _isAppleSigningIn = false;
   bool _isGuestSigningIn = false;
 
+  Future<void> _openPreviewContinuation() async {
+    final nextRoute = ProductContext.isBusinessApp
+        ? signUpScreenRoute
+        : entryPointScreenRoute;
+    await Navigator.pushNamed(context, nextRoute);
+  }
+
+  Future<void> _completeClientBootstrap() async {
+    final l10n = AppLocalizations.of(context);
+    final registered = await AuthApiService.registerCurrentIndividualFromAuthProfile();
+    if (!mounted) return;
+
+    if (!registered) {
+      AppToast.show(
+        context,
+        message: l10n?.failedToSaveUserData ??
+            'We could not create your account right now. Please try again.',
+        backgroundColor: Theme.of(context).colorScheme.error,
+      );
+      return;
+    }
+
+    Navigator.pushNamedAndRemoveUntil(
+      context,
+      authCheckScreenRoute,
+      (route) => false,
+    );
+  }
+
   Future<void> _completeLoginFlow() async {
     final session = await AuthService.resolveSession(
       expectedAccountType: ProductContext.expectedAccountType,
@@ -39,6 +70,16 @@ class _LoginScreenState extends State<LoginScreen> {
         );
         return;
       case AuthResolutionState.missingProfile:
+        if (ProductContext.isClientApp) {
+          await _completeClientBootstrap();
+          return;
+        }
+        Navigator.pushNamedAndRemoveUntil(
+          context,
+          signUpScreenRoute,
+          (route) => false,
+        );
+        return;
       case AuthResolutionState.needsBusinessProfile:
         Navigator.pushNamedAndRemoveUntil(
           context,
@@ -49,18 +90,23 @@ class _LoginScreenState extends State<LoginScreen> {
       case AuthResolutionState.wrongProductAccountType:
         await AuthService.signOut();
         if (!mounted) return;
+        final l10n = AppLocalizations.of(context);
         AppToast.show(
           context,
           message: ProductContext.isBusinessApp
-              ? 'This account belongs in the client app.'
-              : 'This account belongs in the business app.',
+              ? l10n?.wrongAppClientAccount ??
+                  'This account belongs in the client app.'
+              : l10n?.wrongAppBusinessAccount ??
+                  'This account belongs in the business app.',
           backgroundColor: Theme.of(context).colorScheme.error,
         );
         return;
       case AuthResolutionState.unauthenticated:
+        final l10n = AppLocalizations.of(context);
         AppToast.show(
           context,
-          message: 'Please sign in to continue.',
+          message: l10n?.pleaseSignInToContinue ??
+              'Please sign in to continue.',
           backgroundColor: Theme.of(context).colorScheme.error,
         );
         return;
@@ -69,6 +115,11 @@ class _LoginScreenState extends State<LoginScreen> {
 
   Future<void> _handleGoogleSignIn() async {
     if (_isGoogleSigningIn) return;
+    if (shouldBypassDevPreviewActions()) {
+      await _openPreviewContinuation();
+      return;
+    }
+
     setState(() => _isGoogleSigningIn = true);
 
     try {
@@ -91,6 +142,11 @@ class _LoginScreenState extends State<LoginScreen> {
 
   Future<void> _handleAppleSignIn() async {
     if (_isAppleSigningIn) return;
+    if (shouldBypassDevPreviewActions()) {
+      await _openPreviewContinuation();
+      return;
+    }
+
     setState(() => _isAppleSigningIn = true);
 
     try {
@@ -113,6 +169,11 @@ class _LoginScreenState extends State<LoginScreen> {
 
   Future<void> _handleGuestSignIn() async {
     if (_isGuestSigningIn) return;
+    if (shouldBypassDevPreviewActions()) {
+      await _openPreviewContinuation();
+      return;
+    }
+
     setState(() => _isGuestSigningIn = true);
 
     try {
@@ -158,8 +219,10 @@ class _LoginScreenState extends State<LoginScreen> {
                     const SizedBox(height: defaultPadding),
                     Text(
                       ProductContext.isBusinessApp
-                          ? 'Sign in to manage your business profile, bookings, coupons, and connections.'
-                          : 'Sign in to discover places, manage bookings, and save your favorites.',
+                          ? l10n?.loginScreenDescriptionBusiness ??
+                              'Sign in to manage your business profile, bookings, coupons, and connections.'
+                          : l10n?.loginScreenDescriptionClient ??
+                              'Sign in to discover places, manage bookings, and save your favorites.',
                       style: Theme.of(context).textTheme.bodyMedium,
                     ),
                     const SizedBox(height: defaultPadding * 1.5),
@@ -175,8 +238,10 @@ class _LoginScreenState extends State<LoginScreen> {
                           children: [
                             const GoogleMark(onDark: true),
                             const SizedBox(width: 12),
-                            Text(l10n?.signInWithGoogle ??
-                                'Continue with Google'),
+                            Text(
+                              l10n?.continueWithGoogle ??
+                                  'Continue with Google',
+                            ),
                           ],
                         ),
                       ),
@@ -192,12 +257,15 @@ class _LoginScreenState extends State<LoginScreen> {
                           onPressed:
                               _isAppleSigningIn ? null : _handleAppleSignIn,
                           loading: _isAppleSigningIn,
-                          child: const Row(
+                          child: Row(
                             mainAxisSize: MainAxisSize.min,
                             children: [
-                              Icon(Icons.apple, color: whiteColor),
-                              SizedBox(width: 12),
-                              Text('Continue with Apple'),
+                              const Icon(Icons.apple, color: whiteColor),
+                              const SizedBox(width: 12),
+                              Text(
+                                l10n?.continueWithApple ??
+                                    'Continue with Apple',
+                              ),
                             ],
                           ),
                         ),
@@ -211,12 +279,15 @@ class _LoginScreenState extends State<LoginScreen> {
                         onPressed:
                             _isGuestSigningIn ? null : _handleGuestSignIn,
                         loading: _isGuestSigningIn,
-                        child: const Row(
+                        child: Row(
                           mainAxisSize: MainAxisSize.min,
                           children: [
-                            Icon(Icons.person_outline, color: whiteColor),
-                            SizedBox(width: 12),
-                            Text('Continue as Guest'),
+                            const Icon(Icons.person_outline, color: whiteColor),
+                            const SizedBox(width: 12),
+                            Text(
+                              l10n?.continueAsGuest ??
+                                  'Continue as Guest',
+                            ),
                           ],
                         ),
                       ),

@@ -81,31 +81,89 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
 
     setState(() => _isLoadingBusiness = true);
     try {
-      final business =
-          await BusinessService.getBusinessById(widget.businessId!);
+      final business = await BusinessService.getBusinessById(widget.businessId!);
       final coupons =
           await CouponService.getBusinessCoupons(widget.businessId!);
       final services = await BusinessServiceCatalogService.getBusinessServices(
         widget.businessId!,
       );
       final isFavorite = await FavoriteService.isFavorite(widget.businessId!);
+      final resolvedBusiness = business ?? _buildMockBusiness(widget.businessId!);
+
       if (mounted) {
         setState(() {
-          _business = business;
+          _business = resolvedBusiness;
           _publicCoupons = coupons;
           _services = services;
           _isFavorite = isFavorite;
           _isLoadingBusiness = false;
         });
-        _cachedBusiness = business;
+        _cachedBusiness = resolvedBusiness;
         _cachedBusinessId = widget.businessId;
       }
     } catch (e) {
       print('Error loading business: $e');
       if (mounted) {
-        setState(() => _isLoadingBusiness = false);
+        setState(() {
+          _business = _buildMockBusiness(widget.businessId!);
+          _isLoadingBusiness = false;
+        });
       }
     }
+  }
+
+  BusinessModel _buildMockBusiness(String businessId) {
+    final seed = businessId.hashCode.abs();
+
+    const mockNames = [
+      'Aurora Coffee Lab',
+      'Lotus Wellness Studio',
+      'Nova Beauty Atelier',
+      'Skyline Paddle Club',
+      'Mandarin Legal Advisory',
+      'Northbridge School',
+    ];
+
+    const mockCategories = [
+      'Restaurants',
+      'Health',
+      'Beauty',
+      'Sports',
+      'Legal Services',
+      'Education',
+    ];
+
+    const mockImages = [
+      'https://images.unsplash.com/photo-1509042239860-f550ce710b93?w=1200&q=80',
+      'https://images.unsplash.com/photo-1545205597-3d9d02c29597?w=1200&q=80',
+      'https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?w=1200&q=80',
+      'https://images.unsplash.com/photo-1517649763962-0c623066013b?w=1200&q=80',
+      'https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?w=1200&q=80',
+      'https://images.unsplash.com/photo-1503676260728-1c00da094a0b?w=1200&q=80',
+    ];
+
+    final idx = seed % mockNames.length;
+    final rating = 4.4 + ((seed % 5) * 0.1);
+
+    return BusinessModel(
+      id: businessId,
+      image: mockImages[idx],
+      photos: [mockImages[idx]],
+      category: mockCategories[idx],
+      title: mockNames[idx],
+      description:
+          'Preview profile for this company. Data is mocked so you can continue exploring the UI without backend dependencies.',
+      address: '123 Preview Street, Shanghai',
+      phone: '+86 13800138000',
+      website: 'https://preview.example.com',
+      availability: 'Mon-Sun: 10:00-22:00',
+       priceRange: 'mid-range',
+      amenities: const ['Wi-Fi', 'Card payment', 'English support'],
+      rating: rating,
+      reviewCount: 80 + (seed % 170),
+      isFeatured: true,
+      isRecommended: true,
+    );
   }
 
   Future<void> _toggleFavorite() async {
@@ -126,7 +184,7 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
       );
     } catch (error) {
       if (!mounted) return;
-      AppToast.show(context, message: error.toString());
+      AppToast.showError(context, error);
     }
   }
 

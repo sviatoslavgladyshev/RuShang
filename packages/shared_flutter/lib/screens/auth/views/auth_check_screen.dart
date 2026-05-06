@@ -4,6 +4,7 @@ import 'package:expandly/app/product_context.dart';
 import 'package:expandly/components/custom_loader.dart';
 import 'package:expandly/components/custom_ui.dart';
 import 'package:expandly/route/route_constants.dart';
+import 'package:expandly/services/auth_api_service.dart';
 import 'package:expandly/services/auth_service.dart';
 import 'package:expandly/services/notification_service.dart';
 import 'package:expandly/services/presence_service.dart';
@@ -45,6 +46,30 @@ class _AuthCheckScreenState extends State<AuthCheckScreen> {
       }
 
       if (session.state == AuthResolutionState.missingProfile) {
+        if (ProductContext.isClientApp) {
+          final registered =
+              await AuthApiService.registerCurrentIndividualFromAuthProfile();
+          if (!registered) {
+            await _signOutToOnboarding();
+            return;
+          }
+
+          final resolvedSession = await AuthService.resolveSession(
+            expectedAccountType: ProductContext.expectedAccountType,
+          );
+          if (!resolvedSession.isAuthenticated ||
+              resolvedSession.state != AuthResolutionState.ready) {
+            await _signOutToOnboarding();
+            return;
+          }
+
+          AccountTypeManager.setAccountType(resolvedSession.accountType);
+          await PresenceService.initialize();
+          await NotificationService.initialize();
+          _navigate(entryPointScreenRoute);
+          return;
+        }
+
         _navigate(signUpScreenRoute);
         return;
       }

@@ -2,6 +2,66 @@
 
 Expandly is a dual Flutter marketplace for local business discovery, service bookings, coupons, and B2B business connections.
 
+## Dev Preview Mode
+
+The shared package has a built-in dev preview hub for opening specific screens directly without navigating through the full app flow.
+
+Code-side configuration lives in [packages/shared_flutter/lib/dev_preview.dart](/Volumes/DevelopmentSSD/RuShang/packages/shared_flutter/lib/dev_preview.dart).
+
+Enable dev preview from code:
+
+```dart
+const bool? devPreviewEnabledInCode = true;
+const String? devPreviewName = 'Onboarding';
+const String? devPreviewRouteFromCode = null;
+const String? devPreviewLanguageCode = 'ru';
+const String? devPreviewArgsFromCode = null;
+```
+
+Hardcode a screen state (for UI work):
+
+```dart
+const bool? devPreviewEnabledInCode = true;
+const String? devPreviewName = 'Sign Up (Business)';
+const String? devPreviewArgsFromCode = 'step=2&mock=true';
+```
+
+You can also pick the dedicated hub entry: `Sign Up (Business · Step 2)`.
+
+Auto-enable preview only when a target is set:
+
+```dart
+const bool? devPreviewEnabledInCode = null;
+const String? devPreviewName = 'App Onboarding';
+```
+
+Disable dev preview completely:
+
+```dart
+const bool? devPreviewEnabledInCode = false;
+const String? devPreviewName = null;
+const String? devPreviewRouteFromCode = null;
+const String? devPreviewLanguageCode = null;
+```
+
+You can also enable it from the command line:
+
+```bash
+flutter run --dart-define=RUSHANG_DEV_PREVIEW=true --dart-define=RUSHANG_DEV_PREVIEW_NAME="Onboarding"
+```
+
+Pass preview args from command line:
+
+```bash
+flutter run --dart-define=RUSHANG_DEV_PREVIEW=true --dart-define=RUSHANG_DEV_PREVIEW_NAME="Sign Up (Business)" --dart-define=RUSHANG_DEV_PREVIEW_ARGS="step=2&mock=true"
+```
+
+Notes:
+
+- `App Onboarding` and `Onboarding` are separate preview targets in the hub.
+- In dev preview, auth-gated screens use mock data and auth actions skip real sign-in.
+- The client app no longer has a separate sign-up step after login; missing client profiles are bootstrapped automatically.
+
 ## Booking & Business Management Notes
 
 The booking system is backed by Firebase Auth, Firestore, and HTTPS Cloud Functions. Firestore remains the source of truth, while server-side functions enforce the rules that must not be trusted to the client.

@@ -127,6 +127,10 @@ Route<dynamic> _generateRoute(
       return isBusinessApp
           ? _unsupportedRoute(settings)
           : _route(const AllRecommendationsScreen(), settings);
+    case allTrendingScreenRoute:
+      return isBusinessApp
+          ? _unsupportedRoute(settings)
+          : _route(const AllTrendingScreen(), settings);
     case searchScreenRoute:
       return isBusinessApp
           ? _unsupportedRoute(settings)

@@ -12,6 +12,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get appTitle => 'Expandly';
 
   @override
+  String get appName => 'Expandly';
+
+  @override
   String get home => 'Home';
 
   @override
@@ -27,6 +30,21 @@ class AppLocalizationsEn extends AppLocalizations {
   String get profile => 'Profile';
 
   @override
+  String get messages => 'Messages';
+
+  @override
+  String get bookings => 'Bookings';
+
+  @override
+  String get myBusinesses => 'My Businesses';
+
+  @override
+  String get myBusiness => 'My Business';
+
+  @override
+  String get myOffers => 'My Offers';
+
+  @override
   String get popularPlaces => 'Popular Places';
 
   @override
@@ -39,7 +57,43 @@ class AppLocalizationsEn extends AppLocalizations {
   String get mostPopular => 'Most Popular';
 
   @override
+  String get recommended => 'RECOMMENDED';
+
+  @override
+  String get newPlaces => 'New \nplaces';
+
+  @override
+  String get russianCommunity => 'Russian \ncommunity';
+
+  @override
+  String get shanghai => 'Shanghai';
+
+  @override
+  String get community => 'COMMUNITY';
+
+  @override
+  String get noResultsFound => 'No results found';
+
+  @override
+  String get noResults => 'No results';
+
+  @override
+  String get findPlace => 'Find something...';
+
+  @override
+  String get recommendedForYou => 'Recommended For You';
+
+  @override
+  String get category => 'Category';
+
+  @override
+  String get selectCategory => 'Select Category';
+
+  @override
   String get allCategories => 'All categories';
+
+  @override
+  String get allLocations => 'All locations';
 
   @override
   String get entertainment => 'Entertainment';
@@ -70,6 +124,30 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get beauty => 'Beauty';
+
+  @override
+  String get food => 'Food';
+
+  @override
+  String get sortBy => 'Sort by';
+
+  @override
+  String get noSort => 'No sort';
+
+  @override
+  String get sortByRating => 'By rating';
+
+  @override
+  String get sortByReviews => 'By number of reviews';
+
+  @override
+  String get sortByName => 'By name';
+
+  @override
+  String get applyFilters => 'Apply filters';
+
+  @override
+  String get filters => 'Filters';
 
   @override
   String get welcomeBack => 'Welcome back!';
@@ -125,61 +203,52 @@ class AppLocalizationsEn extends AppLocalizations {
   String get password => 'Password';
 
   @override
-  String get findPlace => 'Find something...';
+  String get haveAccount => 'Do you have an account?';
 
   @override
-  String get account => 'Account';
+  String get rememberMe => 'Remember me';
 
   @override
-  String get myPlaces => 'My Places';
+  String get loginWithEmail => 'Login with Email';
 
   @override
-  String get addresses => 'Addresses';
+  String get loginWithPhone => 'Login with Phone';
 
   @override
-  String get settings => 'Settings';
+  String get signUpWithEmail => 'Sign up with Email';
 
   @override
-  String get personalization => 'Personalization';
+  String get signUpWithPhone => 'Sign up with Phone';
 
   @override
-  String get notifications => 'Notifications';
+  String get authenticationMethod => 'Authentication Method';
 
   @override
-  String get off => 'Off';
+  String get loginScreenDescriptionBusiness =>
+      'Sign in to manage your business profile, bookings, coupons, and connections.';
 
   @override
-  String get language => 'Language';
+  String get loginScreenDescriptionClient =>
+      'Sign in to discover places, manage bookings, and save your favorites.';
 
   @override
-  String get location => 'Location';
+  String get continueWithApple => 'Continue with Apple';
 
   @override
-  String get helpSupport => 'Help & Support';
+  String get continueAsGuest => 'Continue as Guest';
 
   @override
-  String get getHelp => 'Get Help';
+  String get or => 'or';
 
   @override
-  String get faq => 'FAQ';
+  String get wrongAppClientAccount => 'This account belongs in the client app.';
 
   @override
-  String get logOut => 'Log Out';
+  String get wrongAppBusinessAccount =>
+      'This account belongs in the business app.';
 
   @override
-  String get skip => 'Skip';
-
-  @override
-  String get wallet => 'Wallet';
-
-  @override
-  String get walletHistory => 'Wallet history';
-
-  @override
-  String get returnText => 'Return';
-
-  @override
-  String get visit => 'Visit';
+  String get pleaseSignInToContinue => 'Please sign in to continue.';
 
   @override
   String get letsGetStarted => 'Let\'s get started!';
@@ -207,16 +276,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get continueButton => 'Continue';
 
   @override
-  String get haveAccount => 'Do you have an account?';
-
-  @override
   String get fullName => 'Full Name';
 
   @override
   String get firstName => 'First Name';
-
-  @override
-  String get businessName => 'Business Name *';
 
   @override
   String get confirmPassword => 'Confirm Password';
@@ -226,9 +289,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get enterFirstName => 'Enter your first name';
-
-  @override
-  String get enterBusinessName => 'Enter your business name';
 
   @override
   String get enterPassword => 'Enter password';
@@ -241,35 +301,16 @@ class AppLocalizationsEn extends AppLocalizations {
       'Please agree to the terms of service and privacy policy';
 
   @override
-  String get newItemsFreeShipping => 'New items with \nFree shipping';
+  String get stepOf => 'of';
 
   @override
-  String get blackFriday => 'Black \nfriday';
+  String get step1 => 'Basic Information';
 
   @override
-  String get collection => 'Collection';
+  String get step2 => 'Verification';
 
   @override
-  String get grabYoursNow => 'Grab \nyours now';
-
-  @override
-  String get summerSale => 'SUMMER \nSALE';
-
-  @override
-  String get specialOffer => 'SPECIAL OFFER';
-
-  @override
-  String get shopNow => 'Shop now';
-
-  @override
-  String percentOff(int percent) {
-    return '$percent% off';
-  }
-
-  @override
-  String upToPercentOff(int percent) {
-    return 'UP TO $percent% OFF';
-  }
+  String get step3 => 'Password & Terms';
 
   @override
   String get requiredField => 'Required field';
@@ -288,6 +329,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get invalidEmail => 'Invalid email';
 
   @override
+  String get passwordsMatch => 'Passwords match';
+
+  @override
+  String get passwordsDoNotMatch => 'Passwords do not match';
+
+  @override
   String get accountType => 'Account Type';
 
   @override
@@ -298,6 +345,171 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get selectAccountType => 'Please select an account type';
+
+  @override
+  String get phoneNumber => 'Phone number';
+
+  @override
+  String get enterPhoneNumber => 'Enter your phone number';
+
+  @override
+  String get invalidPhoneNumber => 'Invalid phone number';
+
+  @override
+  String get phoneNumberMissing =>
+      'Phone number is missing. Please go back and enter your phone number again.';
+
+  @override
+  String get pleaseEnterValidPhone => 'Please enter a valid phone number';
+
+  @override
+  String get pleaseEnterValidEmail => 'Please enter a valid email address';
+
+  @override
+  String get verificationCode => 'Verification Code';
+
+  @override
+  String get enterVerificationCode => 'Enter verification code';
+
+  @override
+  String get verificationCodeSent => 'Verification code sent';
+
+  @override
+  String get verificationCodeSentTo => 'We\'ve sent a verification code to';
+
+  @override
+  String get resendCode => 'Resend code';
+
+  @override
+  String resendCodeIn(int seconds) {
+    return 'Resend code in ${seconds}s';
+  }
+
+  @override
+  String get verify => 'Verify';
+
+  @override
+  String get invalidVerificationCode => 'Invalid verification code';
+
+  @override
+  String get codeExpired => 'Verification code expired';
+
+  @override
+  String get pleaseEnterCode => 'Please enter the verification code';
+
+  @override
+  String get verificationCodeSentTitle => 'Verification code sent!';
+
+  @override
+  String get verificationCodeEmailMessage =>
+      'Please check your inbox and enter the 6-digit code below:';
+
+  @override
+  String get verificationCodePhoneMessage => 'Enter the 6-digit code below:';
+
+  @override
+  String checkEmailForCode(String email) {
+    return 'Please check your email at $email for the 6-digit verification code.';
+  }
+
+  @override
+  String get checkSpamFolder =>
+      'If you don\'t receive it, check your spam folder.';
+
+  @override
+  String get failedToSendVerificationCode => 'Failed to send verification code';
+
+  @override
+  String get invalidPhoneNumberFormat =>
+      'Invalid phone number format. Please check your number.';
+
+  @override
+  String get tooManyVerificationAttempts => 'Too many verification attempts';
+
+  @override
+  String get tooManyAttemptsMessage =>
+      'Too many verification attempts have been made. Please wait 1-2 hours before trying again, or try from a different device or network.';
+
+  @override
+  String get smsQuotaExceeded => 'SMS quota exceeded';
+
+  @override
+  String get smsQuotaExceededMessage =>
+      'The SMS sending quota has been exceeded. Please contact support or try again later.';
+
+  @override
+  String get phoneNumberRequired => 'Phone number is required';
+
+  @override
+  String get verificationCodeSentToPhone => 'Verification code sent!';
+
+  @override
+  String get verificationCodeSentToEmail =>
+      'Verification code sent to your email!';
+
+  @override
+  String codeSentToPhoneMessage(String phoneNumber) {
+    return 'Code sent to: $phoneNumber\n\nPlease check your SMS messages. The code should arrive within a few seconds.';
+  }
+
+  @override
+  String get verificationCodeExpired =>
+      'Verification code has expired. Please request a new one.';
+
+  @override
+  String get verificationError => 'Verification error. Please try again.';
+
+  @override
+  String get emailNotVerifiedYet => 'Email not verified yet';
+
+  @override
+  String emailVerificationInstructions(String email) {
+    return 'Please click the verification link in the email sent to $email, then tap \"Check Again\".';
+  }
+
+  @override
+  String get userNotFound => 'No account found with this email.';
+
+  @override
+  String get wrongPassword => 'Incorrect password.';
+
+  @override
+  String get userDisabled => 'This account has been disabled.';
+
+  @override
+  String get tooManyRequests =>
+      'Too many failed attempts. Please try again later.';
+
+  @override
+  String get signInFailed => 'Sign in failed. Please try again.';
+
+  @override
+  String get phoneSignInNotSupported =>
+      'Phone sign in requires verification. Please use email.';
+
+  @override
+  String get errorOccurred => 'An error occurred. Please try again.';
+
+  @override
+  String get failedToSaveUserData =>
+      'Unable to save your information. Please try again later.';
+
+  @override
+  String get unexpectedError =>
+      'An unexpected error occurred. Please try again or contact support if the problem persists.';
+
+  @override
+  String get authenticationRequired => 'Authentication required';
+
+  @override
+  String get unauthorized => 'Unauthorized';
+
+  @override
+  String get invalid_token => 'Invalid token';
+
+  @override
+  String get authenticationTokenUnavailable =>
+      'Authentication token unavailable';
 
   @override
   String get onboardingTitle0 => 'Find places for \nentertainment and services';
@@ -335,115 +547,87 @@ class AppLocalizationsEn extends AppLocalizations {
       'Easily find nearby places, view information about them and get contacts.';
 
   @override
-  String get phoneNumber => 'Phone number';
+  String get editProfile => 'Edit Profile';
 
   @override
-  String get enterPhoneNumber => 'Enter your phone number';
+  String get name => 'Name';
 
   @override
-  String get invalidPhoneNumber => 'Invalid phone number';
+  String get enterYourName => 'Enter your name';
 
   @override
-  String get loginWithEmail => 'Login with Email';
+  String get enterYourEmail => 'Enter your email';
 
   @override
-  String get loginWithPhone => 'Login with Phone';
+  String get save => 'Save';
 
   @override
-  String get signUpWithEmail => 'Sign up with Email';
+  String get nameRequired => 'Name is required';
 
   @override
-  String get signUpWithPhone => 'Sign up with Phone';
+  String get failedToSave => 'Failed to save';
 
   @override
-  String get authenticationMethod => 'Authentication Method';
+  String get reset => 'Reset';
 
   @override
-  String get verificationCode => 'Verification Code';
+  String get account => 'Account';
 
   @override
-  String get enterVerificationCode => 'Enter verification code';
+  String get myPlaces => 'My Places';
 
   @override
-  String get verificationCodeSent => 'Verification code sent';
+  String get addresses => 'Addresses';
 
   @override
-  String get verificationCodeSentTo => 'We\'ve sent a verification code to';
+  String get accountInformation => 'Account Information';
 
   @override
-  String get resendCode => 'Resend code';
+  String get noPublishedBusinesses =>
+      'You don\'t have any published businesses yet';
 
   @override
-  String resendCodeIn(int seconds) {
-    return 'Resend code in ${seconds}s';
-  }
+  String get settings => 'Settings';
 
   @override
-  String get verify => 'Verify';
+  String get language => 'Language';
 
   @override
-  String get step => 'Step';
+  String get location => 'Location';
 
   @override
-  String get stepOf => 'of';
+  String get off => 'Off';
 
   @override
-  String get step1 => 'Basic Information';
+  String get notifications => 'Notifications';
 
   @override
-  String get step2 => 'Verification';
+  String get helpSupport => 'Help & Support';
 
   @override
-  String get step3 => 'Password & Terms';
+  String get getHelp => 'Get Help';
 
   @override
-  String get next => 'Next';
+  String get faq => 'FAQ';
 
   @override
-  String get back => 'Back';
+  String get logOut => 'Log Out';
 
   @override
-  String get invalidVerificationCode => 'Invalid verification code';
-
-  @override
-  String get codeExpired => 'Verification code expired';
-
-  @override
-  String get pleaseEnterCode => 'Please enter the verification code';
-
-  @override
-  String get verificationCodeSentTitle => 'Verification code sent!';
-
-  @override
-  String get verificationCodeEmailMessage =>
-      'Please check your inbox and enter the 6-digit code below:';
-
-  @override
-  String get verificationCodePhoneMessage => 'Enter the 6-digit code below:';
-
-  @override
-  String checkEmailForCode(String email) {
-    return 'Please check your email at $email for the 6-digit verification code.';
-  }
-
-  @override
-  String get checkSpamFolder =>
-      'If you don\'t receive it, check your spam folder.';
-
-  @override
-  String get rememberMe => 'Remember me';
-
-  @override
-  String get passwordsMatch => 'Passwords match';
-
-  @override
-  String get passwordsDoNotMatch => 'Passwords do not match';
+  String get skip => 'Skip';
 
   @override
   String get preferences => 'Preferences';
 
   @override
   String get selectLanguage => 'Select Language';
+
+  @override
+  String get personalization => 'Personalization';
+
+  @override
+  String get settingsDescription =>
+      'Personalization cookies collect information about your use of this app in order to display content and experience that are relevant to you.';
 
   @override
   String get cookiePreferences => 'Cookie Preferences';
@@ -454,10 +638,6 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get analyticsDescription =>
       'Analytics cookies help us improve our application by collecting and reporting info on how you use it. They collect information in a way that does not directly identify anyone.';
-
-  @override
-  String get settingsDescription =>
-      'Personalization cookies collect information about your use of this app in order to display content and experience that are relevant to you.';
 
   @override
   String get marketing => 'Marketing';
@@ -474,73 +654,22 @@ class AppLocalizationsEn extends AppLocalizations {
       'These cookies are set by a range of social media services that we have added to the site to enable you to share our content with your friends and networks.';
 
   @override
-  String get myBusinesses => 'My Businesses';
+  String get enableNotifications => 'Enable Notifications';
 
   @override
-  String get myBusiness => 'My Business';
+  String get notificationsEnabled => 'Notifications Enabled';
+
+  @override
+  String get emailNotifications => 'Email Notifications';
+
+  @override
+  String get enable => 'Enable';
 
   @override
   String get businessAccount => 'Business Account';
 
   @override
-  String get visits => 'Visits';
-
-  @override
-  String get conversion => 'Conversion';
-
-  @override
-  String get visitors => 'Visitors';
-
-  @override
-  String get time => 'Time';
-
-  @override
-  String get noResultsFound => 'No results found';
-
-  @override
-  String get newPlaces => 'New \nplaces';
-
-  @override
-  String get recommended => 'RECOMMENDED';
-
-  @override
-  String get russianCommunity => 'Russian \ncommunity';
-
-  @override
-  String get shanghai => 'Shanghai';
-
-  @override
-  String get community => 'COMMUNITY';
-
-  @override
-  String get category => 'Category';
-
-  @override
-  String get selectCategory => 'Select Category';
-
-  @override
-  String get allLocations => 'All locations';
-
-  @override
-  String get sortBy => 'Sort by';
-
-  @override
-  String get noSort => 'No sort';
-
-  @override
-  String get sortByRating => 'By rating';
-
-  @override
-  String get sortByReviews => 'By number of reviews';
-
-  @override
-  String get sortByName => 'By name';
-
-  @override
-  String get applyFilters => 'Apply filters';
-
-  @override
-  String get filters => 'Filters';
+  String get businessInformation => 'Business Information';
 
   @override
   String get myPublishedBusinesses => 'My published businesses';
@@ -551,9 +680,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get publishBusiness => 'Publish Business';
-
-  @override
-  String get businessInformation => 'Business Information';
 
   @override
   String get businessNameLabel => 'Business Name';
@@ -662,6 +788,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get enterProductServiceNameHint => 'Enter product or service name';
 
   @override
+  String get enterBusinessName => 'Enter your business name';
+
+  @override
+  String get businessName => 'Business Name *';
+
+  @override
   String get pleaseEnterBusinessNameSignup => 'Please enter business name';
 
   @override
@@ -712,379 +844,29 @@ class AppLocalizationsEn extends AppLocalizations {
   String get availability => 'Availability Times';
 
   @override
-  String get previous => 'Previous';
-
-  @override
   String get publish => 'Publish';
 
   @override
-  String get noRecommendations => 'No recommendations available';
+  String get chooseCategoryDescription =>
+      'Choose the category that best describes your business.';
 
   @override
-  String get favoritesEmpty => 'Favorites empty';
+  String get provideBusinessDetails => 'Provide your business details.';
 
   @override
-  String get addToFavorites => 'Add places to favorites';
+  String get uploadLogoDescription =>
+      'Upload a logo to make your business stand out.';
 
   @override
-  String get noPublishedBusinesses =>
-      'You don\'t have any published businesses yet';
+  String get tellUsAboutCustomers => 'Tell us about your customers.';
 
   @override
-  String get recommendedForYou => 'Recommended For You';
+  String get addContactInformation =>
+      'Add your contact information for customers to reach you.';
 
   @override
-  String get noRatings => 'No ratings';
-
-  @override
-  String get editProfile => 'Edit Profile';
-
-  @override
-  String get name => 'Name';
-
-  @override
-  String get enterYourName => 'Enter your name';
-
-  @override
-  String get enterYourEmail => 'Enter your email';
-
-  @override
-  String get save => 'Save';
-
-  @override
-  String get nameRequired => 'Name is required';
-
-  @override
-  String get failedToSave => 'Failed to save';
-
-  @override
-  String get reset => 'Reset';
-
-  @override
-  String get noResults => 'No results';
-
-  @override
-  String get passwordRecovery => 'Password Recovery';
-
-  @override
-  String get enterEmailForRecovery =>
-      'Enter your email to recover your password';
-
-  @override
-  String get passwordResetEmailSent =>
-      'Password reset link has been sent to your email.';
-
-  @override
-  String get send => 'Send';
-
-  @override
-  String get placeDetails => 'Place Details';
-
-  @override
-  String get locationInformation => 'Location Information';
-
-  @override
-  String get notificationsEnabled => 'Notifications Enabled';
-
-  @override
-  String get emailNotifications => 'Email Notifications';
-
-  @override
-  String get enable => 'Enable';
-
-  @override
-  String get reviews => 'Reviews';
-
-  @override
-  String get information => 'Information';
-
-  @override
-  String get order => 'Order';
-
-  @override
-  String get getFullCode => 'Get full code';
-
-  @override
-  String get continueShopping => 'Continue shopping';
-
-  @override
-  String get checkout => 'Checkout';
-
-  @override
-  String get chargeBalance => '+ Charge Balance';
-
-  @override
-  String get all => 'All';
-
-  @override
-  String get searchCountries => 'Search countries...';
-
-  @override
-  String get cvv => 'CVV';
-
-  @override
-  String get pleaseEnterValidPhone => 'Please enter a valid phone number';
-
-  @override
-  String get pleaseEnterValidEmail => 'Please enter a valid email address';
-
-  @override
-  String get phoneNumberMissing =>
-      'Phone number is missing. Please go back and enter your phone number again.';
-
-  @override
-  String get enableNotifications => 'Enable Notifications';
-
-  @override
-  String get noReviews => 'No Reviews Yet';
-
-  @override
-  String get reviewsWillAppearHere =>
-      'Reviews will appear here when customers leave feedback.';
-
-  @override
-  String get placeInformation => 'Place Information';
-
-  @override
-  String get noSavedPlaces => 'No saved places';
-
-  @override
-  String get savedPlacesWillAppearHere => 'Your saved places will appear here';
-
-  @override
-  String get shippingInformation => 'Shipping Information';
-
-  @override
-  String placedOn(String date) {
-    return 'Placed on $date';
-  }
-
-  @override
-  String get addedToCart => 'Added to cart';
-
-  @override
-  String get clickCheckoutToComplete =>
-      'Click the checkout button to complete the purchase process.';
-
-  @override
-  String get turnOnLocationServices =>
-      'Turn on Location Services in your device Settings to search for stores by current location. You can still search by Country/Region, City or Zip Code.';
-
-  @override
-  String get locationServicesTurnedOff =>
-      'Your Location Services are turned off.';
-
-  @override
-  String get storePickupAvailability => 'Store pickup availability';
-
-  @override
-  String get yourCurrentBalance => 'Your current balance';
-
-  @override
-  String get emptyWalletHistory => 'Empty wallet history';
-
-  @override
-  String get emptyWalletDescription =>
-      'Your wallet transaction history will appear here once you make your first transaction.';
-
-  @override
-  String get ordered => 'Ordered';
-
-  @override
-  String get processing => 'Processing';
-
-  @override
-  String get packed => 'Packed';
-
-  @override
-  String get shipped => 'Shipped';
-
-  @override
-  String get delivered => 'Delivered';
-
-  @override
-  String get canceled => 'Canceled';
-
-  @override
-  String basedOnReviews(int count) {
-    return 'Based on $count Reviews';
-  }
-
-  @override
-  String starRating(int count) {
-    return '$count Star';
-  }
-
-  @override
-  String get failedToSendVerificationCode => 'Failed to send verification code';
-
-  @override
-  String get invalidPhoneNumberFormat =>
-      'Invalid phone number format. Please check your number.';
-
-  @override
-  String get tooManyVerificationAttempts => 'Too many verification attempts';
-
-  @override
-  String get tooManyAttemptsMessage =>
-      'Too many verification attempts have been made. Please wait 1-2 hours before trying again, or try from a different device or network.';
-
-  @override
-  String get smsQuotaExceeded => 'SMS quota exceeded';
-
-  @override
-  String get smsQuotaExceededMessage =>
-      'The SMS sending quota has been exceeded. Please contact support or try again later.';
-
-  @override
-  String get phoneNumberRequired => 'Phone number is required';
-
-  @override
-  String get verificationCodeSentToPhone => 'Verification code sent!';
-
-  @override
-  String get verificationCodeSentToEmail =>
-      'Verification code sent to your email!';
-
-  @override
-  String codeSentToPhoneMessage(String phoneNumber) {
-    return 'Code sent to: $phoneNumber\n\nPlease check your SMS messages. The code should arrive within a few seconds.';
-  }
-
-  @override
-  String get errorOccurred => 'An error occurred. Please try again.';
-
-  @override
-  String get failedToSaveUserData =>
-      'Unable to save your information. Please try again later.';
-
-  @override
-  String get unexpectedError =>
-      'An unexpected error occurred. Please try again or contact support if the problem persists.';
-
-  @override
-  String get translate => 'Translate';
-
-  @override
-  String get translating => 'Translating...';
-
-  @override
-  String get createPost => 'Create Post';
-
-  @override
-  String get whatWouldYouLikeToPost => 'What would you like to post?';
-
-  @override
-  String get chooseContentType =>
-      'Choose the type of content you want to share';
-
-  @override
-  String get postTypeEvent => 'Event';
-
-  @override
-  String get postTypeEventSubtitle => 'Workshop, meetup, sale';
-
-  @override
-  String get postTypeService => 'Service';
-
-  @override
-  String get postTypeServiceSubtitle => 'Consulting, repair, etc.';
-
-  @override
-  String get postTypeProduct => 'Product';
-
-  @override
-  String get postTypeProductSubtitle => 'Sell goods & items';
-
-  @override
-  String get postTypeRequest => 'Request';
-
-  @override
-  String get postTypeRequestSubtitle => 'Ask for supplies/help';
-
-  @override
-  String get pleaseSelectTypeFirst => 'Please select a type first';
-
-  @override
-  String get requestFromBusiness => 'Request From (Business) *';
-
-  @override
-  String get whatDoYouNeed => 'What do you need? *';
-
-  @override
-  String get whatDoYouNeedHint => 'e.g., Looking for office supplies';
-
-  @override
-  String get preferredDateRange => 'Preferred Date Range';
-
-  @override
-  String get preferredTime => 'Preferred Time';
-
-  @override
-  String get image_chooseFromGallery => 'Choose from gallery';
-
-  @override
-  String get image_uploadFromFile => 'Upload from file';
-
-  @override
-  String get image_takePhoto => 'Take a photo';
-
-  @override
-  String get image_removeImage => 'Remove image';
-
-  @override
-  String get image_changeImage => 'Change image';
-
-  @override
-  String get image_uploadImage => 'Upload image';
-
-  @override
-  String get image_tapToReplaceOrPreview => 'Tap to replace or preview';
-
-  @override
-  String get image_chooseFromGalleryOrCamera => 'Choose from gallery or camera';
-
-  @override
-  String get image_tapToUpload => 'Tap to upload';
-
-  @override
-  String get image_uploading => 'Uploading...';
-
-  @override
-  String get upload => 'Upload';
-
-  @override
-  String get remove => 'Remove';
-
-  @override
-  String get translationFailed => 'Translation failed';
-
-  @override
-  String get originalText => 'Original text';
-
-  @override
-  String get translatedText => 'Translated text';
-
-  @override
-  String get showOriginal => 'Show original';
-
-  @override
-  String get verificationCodeExpired =>
-      'Verification code has expired. Please request a new one.';
-
-  @override
-  String get verificationError => 'Verification error. Please try again.';
-
-  @override
-  String get emailNotVerifiedYet => 'Email not verified yet';
-
-  @override
-  String emailVerificationInstructions(String email) {
-    return 'Please click the verification link in the email sent to $email, then tap \"Check Again\".';
-  }
-
-  @override
-  String get failedToPickImage => 'Unable to select image. Please try again.';
+  String get completeBusinessProfile =>
+      'Add photos and set your availability to complete your business profile.';
 
   @override
   String get businessLogo => 'Business Logo';
@@ -1096,95 +878,215 @@ class AppLocalizationsEn extends AppLocalizations {
   String get imageFormatHint => 'JPG, PNG up to 10MB';
 
   @override
-  String get buyNow => 'Buy Now';
+  String get failedToPickImage => 'Unable to select image. Please try again.';
 
   @override
-  String get unitPrice => 'Unit price';
+  String get myBusinessesEmptyTitle => 'No businesses yet';
 
   @override
-  String get totalPrice => 'Total price';
+  String get myBusinessesEmptyDescription =>
+      'Add your first listing here, then come back anytime to add another business under the same account.';
 
   @override
-  String get addToCart => 'Add to cart';
+  String get addBusiness => 'Add business';
 
   @override
-  String get productDetails => 'Service Details';
+  String get addBusinessSubtitle =>
+      'Create a polished listing customers can trust.';
 
   @override
-  String get returns => 'Returns';
+  String get businessStatusVisibleVerified => 'Visible · Verified';
 
   @override
-  String get youMayAlsoLike => 'You may also like';
+  String get businessStatusVisible => 'Visible';
 
   @override
-  String get productInfo => 'Service info';
+  String get businessStatusHidden => 'Hidden';
 
   @override
-  String reviewsCount(int count) {
-    return '($count Reviews)';
+  String get noAddressAddedYet => 'No address added yet';
+
+  @override
+  String get viewListing => 'View Listing';
+
+  @override
+  String get editAndHours => 'Edit & Hours';
+
+  @override
+  String get eyeBrowBusiness => 'Identity';
+
+  @override
+  String get createBusinessIdentityTitle => 'Make the first impression clear.';
+
+  @override
+  String get createBusinessIdentityDescription =>
+      'Add the essentials people scan first: name, category, and a short description.';
+
+  @override
+  String get eyeBrowPresence => 'Presence';
+
+  @override
+  String get createBusinessPresenceTitle => 'Share how people can reach you.';
+
+  @override
+  String get createBusinessPresenceDescription =>
+      'Address, phone, email, and website can all be refined later.';
+
+  @override
+  String get eyeBrowBrand => 'Brand';
+
+  @override
+  String get createBusinessBrandTitle => 'Add a logo that feels recognizable.';
+
+  @override
+  String get createBusinessBrandDescription =>
+      'A square logo or wordmark makes the listing feel finished from day one.';
+
+  @override
+  String get createBusinessDescriptionHint =>
+      'Describe your business or services';
+
+  @override
+  String get createBusinessAddressHint => 'Enter your business address';
+
+  @override
+  String get createBusinessPhoneHint => 'Enter phone number';
+
+  @override
+  String get emailLabel => 'Email';
+
+  @override
+  String get uploadLogo => 'Upload logo';
+
+  @override
+  String get logoSelected => 'Logo selected';
+
+  @override
+  String get tapToChooseImage => 'Tap to choose an image.';
+
+  @override
+  String get tapToReplaceImage => 'Tap to replace it.';
+
+  @override
+  String get errorBusinessName => 'Please enter your business name';
+
+  @override
+  String get errorBusinessCategory => 'Please choose a category.';
+
+  @override
+  String get errorWebsiteLink => 'Please enter a valid website link';
+
+  @override
+  String get exceptionBusiness => 'Business could not be created';
+
+  @override
+  String get createButton => 'Create';
+
+  @override
+  String get visits => 'Visits';
+
+  @override
+  String get conversion => 'Conversion';
+
+  @override
+  String get visitors => 'Visitors';
+
+  @override
+  String get time => 'Time';
+
+  @override
+  String get views => 'views';
+
+  @override
+  String get clicks => 'clicks';
+
+  @override
+  String get daysLeft => 'days left';
+
+  @override
+  String get rating => 'Rating';
+
+  @override
+  String get pendingRequests => 'Pending';
+
+  @override
+  String get totalRequests => 'Total Requests';
+
+  @override
+  String get quickActions => 'Quick Actions';
+
+  @override
+  String get serviceRequests => 'Service Requests';
+
+  @override
+  String get statistics => 'Metrics';
+
+  @override
+  String get recommendation => 'Recommendation';
+
+  @override
+  String get partnershipSuggestions => 'Possible Partners';
+
+  @override
+  String metricDetailDescription(String metric) {
+    return 'Detailed view and trends for $metric. Use the timeframe selector to inspect historical data and key summary metrics below.';
   }
 
   @override
-  String get size => 'Size';
+  String get timeframe24h => '24h';
 
   @override
-  String get bust => 'Bust';
+  String get timeframe7d => '7d';
 
   @override
-  String get waist => 'Waist';
+  String get timeframe7 => '7d';
 
   @override
-  String get hips => 'Hips';
+  String get timeframe30d => '30d';
 
   @override
-  String get sizeGuide => 'Size guide';
+  String get timeframe30 => '30d';
 
   @override
-  String get selectSizeToCheck =>
-      'Select a size to check store availability and In-Store pickup options.';
+  String get timeframe90d => '90d';
 
   @override
-  String get checkStores => 'Check stores';
+  String get timeframe90 => '90d';
 
   @override
-  String get showTranslated => 'Show translated';
+  String get calendar => 'Calendar';
 
   @override
-  String get availableInStock => 'Available in stock';
+  String get custom => 'Custom';
 
   @override
-  String get currentlyUnavailable => 'Currently unavailable';
+  String lastPoints(int count) {
+    return 'Last $count points';
+  }
 
   @override
-  String get selectSize => 'Select Size';
+  String get updatedJustNow => 'Updated just now';
 
   @override
-  String get quantity => 'Quantity';
+  String get minLabel => 'Min';
 
   @override
-  String get selectColor => 'Select Color';
+  String get avgLabel => 'Avg';
 
   @override
-  String get returnPolicy =>
-      'Free pre-paid returns and exchanges for orders shipped to the US. Get refunded faster with easy online returns and print a FREE pre-paid return SmartLabel@ online! Return or exchange any unused or defective merchandise by mail or at one of our US or Canada store locations. Made to order items cannot be canceled, exchange or returned.';
+  String get maxLabel => 'Max';
 
   @override
-  String get autoLocate => 'Auto Locate';
+  String get periodLabel => 'Period';
 
   @override
-  String get currentLocation => 'Current Location';
+  String get changeLabel => 'Change';
 
   @override
-  String get searchLocations => 'Search locations...';
+  String get peakLabel => 'Peak';
 
   @override
-  String get selectLocation => 'Select Location';
-
-  @override
-  String get appName => 'Expandly';
-
-  @override
-  String get myOffers => 'My Offers';
+  String get lowestLabel => 'Lowest';
 
   @override
   String get createOffer => 'Create Offer';
@@ -1282,22 +1184,13 @@ class AppLocalizationsEn extends AppLocalizations {
       'Create your first offer to attract customers!';
 
   @override
-  String get connectionRequestsTitle => 'Connection Requests';
-
-  @override
   String get activeOffersTitle => 'Active Offers';
 
   @override
   String get expiredOffersTitle => 'Expired Offers';
 
   @override
-  String get views => 'views';
-
-  @override
-  String get clicks => 'clicks';
-
-  @override
-  String get daysLeft => 'days left';
+  String get connectionRequestsTitle => 'Connection Requests';
 
   @override
   String get pause => 'Pause';
@@ -1306,190 +1199,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get activate => 'Activate';
 
   @override
-  String get messages => 'Messages';
+  String get activeOffers => 'Offers';
 
   @override
-  String get noMessages => 'No messages yet';
-
-  @override
-  String get noMessagesBusinessDescription =>
-      'When customers contact you, their messages will appear here.';
-
-  @override
-  String get noMessagesUserDescription =>
-      'Start a conversation with a business to see messages here.';
-
-  @override
-  String get pleaseLogin => 'Please log in to view messages';
-
-  @override
-  String get newMessage => 'New Message';
-
-  @override
-  String get sendingMessageTo => 'Sending message to';
-
-  @override
-  String get yourMessage => 'Your Message';
-
-  @override
-  String get writeYourMessage => 'Write your message here...';
-
-  @override
-  String get sendMessage => 'Send Message';
-
-  @override
-  String get typeMessage => 'Type a message...';
-
-  @override
-  String get startConversation => 'Start a conversation';
-
-  @override
-  String get imageUrl => 'Image URL';
-
-  @override
-  String get offers => 'Offers';
-
-  @override
-  String get description => 'Description';
-
-  @override
-  String get cancel => 'Cancel';
-
-  @override
-  String get delete => 'Delete';
-
-  @override
-  String get edit => 'Edit';
-
-  @override
-  String get bookAppointment => 'Book Appointment';
-
-  @override
-  String get selectTime => 'Select Time';
-
-  @override
-  String get pleaseSelectDate => 'Please select a date';
-
-  @override
-  String get pleaseSelectTime => 'Please select a time';
-
-  @override
-  String get pleaseSelectBusiness => 'Please select a business';
-
-  @override
-  String get publishType => 'Publish Type';
-
-  @override
-  String get selectType => 'Select Type';
-
-  @override
-  String get businessServiceProposal => 'Service';
-
-  @override
-  String get request => 'Request';
-
-  @override
-  String get serviceRequestInformation => 'Service Request Information';
-
-  @override
-  String get loadingBusinesses => 'Loading businesses...';
-
-  @override
-  String get selectBusiness => 'Select Business';
-
-  @override
-  String get selectBusinessHint => 'Select a business';
-
-  @override
-  String get serviceName => 'Service Name';
-
-  @override
-  String get enterServiceName => 'Enter service name';
-
-  @override
-  String get pleaseEnterServiceName => 'Please enter service name';
-
-  @override
-  String get preferredDate => 'Preferred Date';
-
-  @override
-  String get enterBookingDescription =>
-      'Enter booking description or special requests...';
-
-  @override
-  String get submitBooking => 'Submit Booking';
-
-  @override
-  String get bookingRequestSent => 'Booking request sent successfully!';
-
-  @override
-  String get myRecentBookings => 'My Recent Bookings';
-
-  @override
-  String get viewAll => 'View All';
-
-  @override
-  String get pending => 'Pending';
-
-  @override
-  String get accepted => 'Accepted';
-
-  @override
-  String get inProgress => 'In Progress';
-
-  @override
-  String get completed => 'Completed';
-
-  @override
-  String get rejected => 'Rejected';
-
-  @override
-  String get cancelled => 'Cancelled';
-
-  @override
-  String get myBookings => 'Bookings';
-
-  @override
-  String get noBookings => 'No bookings yet';
-
-  @override
-  String get created => 'Created';
-
-  @override
-  String get bookingDetails => 'Booking Details';
-
-  @override
-  String get status => 'Status';
-
-  @override
-  String get serviceDetails => 'Service Details';
-
-  @override
-  String get service => 'Service';
-
-  @override
-  String get scheduledDate => 'Scheduled Date';
-
-  @override
-  String get scheduledTime => 'Scheduled Time';
-
-  @override
-  String get estimatedPrice => 'Estimated Price';
-
-  @override
-  String get finalPrice => 'Final Price';
-
-  @override
-  String get businessNotes => 'Business Notes';
-
-  @override
-  String get customer => 'Customer';
-
-  @override
-  String get general => 'General';
-
-  @override
-  String get accountInformation => 'Account Information';
+  String get revenue => 'Revenue';
 
   @override
   String get b2bOffers => 'B2B Offers';
@@ -1567,6 +1280,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get terms => 'Terms';
 
   @override
+  String get offerTerms => 'Enter terms and conditions...';
+
+  @override
+  String get proposedValue => 'Proposed Value';
+
+  @override
   String get timeline => 'Timeline';
 
   @override
@@ -1589,12 +1308,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get businessId => 'Business ID';
-
-  @override
-  String get offerTerms => 'Enter terms and conditions...';
-
-  @override
-  String get proposedValue => 'Proposed Value';
 
   @override
   String get trendingNow => 'Trending Now';
@@ -1652,6 +1365,24 @@ class AppLocalizationsEn extends AppLocalizations {
   String get connect => 'Connect';
 
   @override
+  String get scanQr => 'Scan QR';
+
+  @override
+  String couponUsageCount(int count) {
+    return 'Used $count times';
+  }
+
+  @override
+  String discountPercentLabel(String value) {
+    return '$value% off';
+  }
+
+  @override
+  String discountAmountLabel(String value) {
+    return '$value off';
+  }
+
+  @override
   String get similarTargetMarket => 'Similar target market';
 
   @override
@@ -1679,94 +1410,42 @@ class AppLocalizationsEn extends AppLocalizations {
   String get retry => 'Retry';
 
   @override
-  String get pendingRequests => 'Pending';
+  String get noRecommendations => 'No recommendations available';
 
   @override
-  String get activeOffers => 'Offers';
+  String get noMessages => 'No messages yet';
 
   @override
-  String get totalRequests => 'Total Requests';
+  String get noMessagesBusinessDescription =>
+      'When customers contact you, their messages will appear here.';
 
   @override
-  String get rating => 'Rating';
+  String get noMessagesUserDescription =>
+      'Start a conversation with a business to see messages here.';
 
   @override
-  String get quickActions => 'Quick Actions';
+  String get pleaseLogin => 'Please log in to view messages';
 
   @override
-  String get statistics => 'Metrics';
+  String get newMessage => 'New Message';
 
   @override
-  String get partnershipSuggestions => 'Possible Partners';
+  String get sendingMessageTo => 'Sending message to';
 
   @override
-  String get recommendation => 'Recommendation';
+  String get yourMessage => 'Your Message';
 
   @override
-  String metricDetailDescription(String metric) {
-    return 'Detailed view and trends for $metric. Use the timeframe selector to inspect historical data and key summary metrics below.';
-  }
+  String get writeYourMessage => 'Write your message here...';
 
   @override
-  String get timeframe7 => '7d';
+  String get sendMessage => 'Send Message';
 
   @override
-  String get timeframe30 => '30d';
+  String get typeMessage => 'Type a message...';
 
   @override
-  String get timeframe90 => '90d';
-
-  @override
-  String lastPoints(int count) {
-    return 'Last $count points';
-  }
-
-  @override
-  String get updatedJustNow => 'Updated just now';
-
-  @override
-  String get minLabel => 'Min';
-
-  @override
-  String get avgLabel => 'Avg';
-
-  @override
-  String get maxLabel => 'Max';
-
-  @override
-  String get periodLabel => 'Period';
-
-  @override
-  String get changeLabel => 'Change';
-
-  @override
-  String get peakLabel => 'Peak';
-
-  @override
-  String get lowestLabel => 'Lowest';
-
-  @override
-  String get serviceRequests => 'Service Requests';
-
-  @override
-  String get userNotFound => 'No account found with this email.';
-
-  @override
-  String get wrongPassword => 'Incorrect password.';
-
-  @override
-  String get userDisabled => 'This account has been disabled.';
-
-  @override
-  String get tooManyRequests =>
-      'Too many failed attempts. Please try again later.';
-
-  @override
-  String get signInFailed => 'Sign in failed. Please try again.';
-
-  @override
-  String get phoneSignInNotSupported =>
-      'Phone sign in requires verification. Please use email.';
+  String get startConversation => 'Start a conversation';
 
   @override
   String get lastMessage => 'Last Message';
@@ -1872,7 +1551,453 @@ class AppLocalizationsEn extends AppLocalizations {
   String get messageCopied => 'Message copied';
 
   @override
-  String get areYouSure => 'Are you sure?';
+  String get bookAppointment => 'Book Appointment';
+
+  @override
+  String get pleaseSelectDate => 'Please select a date';
+
+  @override
+  String get pleaseSelectTime => 'Please select a time';
+
+  @override
+  String get pleaseSelectBusiness => 'Please select a business';
+
+  @override
+  String get publishType => 'Publish Type';
+
+  @override
+  String get selectType => 'Select Type';
+
+  @override
+  String get businessServiceProposal => 'Service';
+
+  @override
+  String get request => 'Request';
+
+  @override
+  String get serviceRequestInformation => 'Service Request Information';
+
+  @override
+  String get loadingBusinesses => 'Loading businesses...';
+
+  @override
+  String get selectBusiness => 'Select Business';
+
+  @override
+  String get selectBusinessHint => 'Select a business';
+
+  @override
+  String get serviceName => 'Service Name';
+
+  @override
+  String get enterServiceName => 'Enter service name';
+
+  @override
+  String get pleaseEnterServiceName => 'Please enter service name';
+
+  @override
+  String get preferredDate => 'Preferred Date';
+
+  @override
+  String get preferredTime => 'Preferred Time';
+
+  @override
+  String get preferredDateRange => 'Preferred Date Range';
+
+  @override
+  String get enterBookingDescription =>
+      'Enter booking description or special requests...';
+
+  @override
+  String get submitBooking => 'Submit Booking';
+
+  @override
+  String get bookingRequestSent => 'Booking request sent successfully!';
+
+  @override
+  String get myRecentBookings => 'My Recent Bookings';
+
+  @override
+  String get viewAll => 'View All';
+
+  @override
+  String get myBookings => 'Bookings';
+
+  @override
+  String get noBookings => 'No bookings yet';
+
+  @override
+  String get pending => 'Pending';
+
+  @override
+  String get accepted => 'Accepted';
+
+  @override
+  String get inProgress => 'In Progress';
+
+  @override
+  String get completed => 'Completed';
+
+  @override
+  String get rejected => 'Rejected';
+
+  @override
+  String get cancelled => 'Cancelled';
+
+  @override
+  String get confirmed => 'Confirmed';
+
+  @override
+  String get created => 'Created';
+
+  @override
+  String get status => 'Status';
+
+  @override
+  String get bookingDetails => 'Booking Details';
+
+  @override
+  String get serviceDetails => 'Service Details';
+
+  @override
+  String get service => 'Service';
+
+  @override
+  String get scheduledDate => 'Scheduled Date';
+
+  @override
+  String get scheduledTime => 'Scheduled Time';
+
+  @override
+  String get estimatedPrice => 'Estimated Price';
+
+  @override
+  String get finalPrice => 'Final Price';
+
+  @override
+  String get businessNotes => 'Business Notes';
+
+  @override
+  String get customer => 'Customer';
+
+  @override
+  String get general => 'General';
+
+  @override
+  String get productDetails => 'Service Details';
+
+  @override
+  String get productInfo => 'Service info';
+
+  @override
+  String get returns => 'Returns';
+
+  @override
+  String get youMayAlsoLike => 'You may also like';
+
+  @override
+  String get buyNow => 'Buy Now';
+
+  @override
+  String get unitPrice => 'Unit price';
+
+  @override
+  String get totalPrice => 'Total price';
+
+  @override
+  String get addToCart => 'Add to cart';
+
+  @override
+  String reviewsCount(int count) {
+    return '($count Reviews)';
+  }
+
+  @override
+  String get size => 'Size';
+
+  @override
+  String get bust => 'Bust';
+
+  @override
+  String get waist => 'Waist';
+
+  @override
+  String get hips => 'Hips';
+
+  @override
+  String get sizeGuide => 'Size guide';
+
+  @override
+  String get storePickupAvailability => 'Store pickup availability';
+
+  @override
+  String get selectSizeToCheck =>
+      'Select a size to check store availability and In-Store pickup options.';
+
+  @override
+  String get checkStores => 'Check stores';
+
+  @override
+  String get availableInStock => 'Available in stock';
+
+  @override
+  String get currentlyUnavailable => 'Currently unavailable';
+
+  @override
+  String get selectSize => 'Select Size';
+
+  @override
+  String get quantity => 'Quantity';
+
+  @override
+  String get selectColor => 'Select Color';
+
+  @override
+  String get returnPolicy =>
+      'Free pre-paid returns and exchanges for orders shipped to the US. Get refunded faster with easy online returns and print a FREE pre-paid return SmartLabel@ online! Return or exchange any unused or defective merchandise by mail or at one of our US or Canada store locations. Made to order items cannot be canceled, exchange or returned.';
+
+  @override
+  String get reviews => 'Reviews';
+
+  @override
+  String get noReviews => 'No Reviews Yet';
+
+  @override
+  String get reviewsWillAppearHere =>
+      'Reviews will appear here when customers leave feedback.';
+
+  @override
+  String get noRatings => 'No ratings';
+
+  @override
+  String basedOnReviews(int count) {
+    return 'Based on $count Reviews';
+  }
+
+  @override
+  String starRating(int count) {
+    return '$count Star';
+  }
+
+  @override
+  String get imageUrl => 'Image URL';
+
+  @override
+  String get image_chooseFromGallery => 'Choose from gallery';
+
+  @override
+  String get image_uploadFromFile => 'Upload from file';
+
+  @override
+  String get image_takePhoto => 'Take a photo';
+
+  @override
+  String get image_removeImage => 'Remove image';
+
+  @override
+  String get image_changeImage => 'Change image';
+
+  @override
+  String get image_uploadImage => 'Upload image';
+
+  @override
+  String get image_tapToReplaceOrPreview => 'Tap to replace or preview';
+
+  @override
+  String get image_chooseFromGalleryOrCamera => 'Choose from gallery or camera';
+
+  @override
+  String get image_tapToUpload => 'Tap to upload';
+
+  @override
+  String get image_uploading => 'Uploading...';
+
+  @override
+  String get upload => 'Upload';
+
+  @override
+  String get remove => 'Remove';
+
+  @override
+  String get translate => 'Translate';
+
+  @override
+  String get translating => 'Translating...';
+
+  @override
+  String get translationFailed => 'Translation failed';
+
+  @override
+  String get originalText => 'Original text';
+
+  @override
+  String get translatedText => 'Translated text';
+
+  @override
+  String get showOriginal => 'Show original';
+
+  @override
+  String get showTranslated => 'Show translated';
+
+  @override
+  String get createPost => 'Create Post';
+
+  @override
+  String get whatWouldYouLikeToPost => 'What would you like to post?';
+
+  @override
+  String get chooseContentType =>
+      'Choose the type of content you want to share';
+
+  @override
+  String get postTypeEvent => 'Event';
+
+  @override
+  String get postTypeEventSubtitle => 'Workshop, meetup, sale';
+
+  @override
+  String get postTypeService => 'Service';
+
+  @override
+  String get postTypeServiceSubtitle => 'Consulting, repair, etc.';
+
+  @override
+  String get postTypeProduct => 'Product';
+
+  @override
+  String get postTypeProductSubtitle => 'Sell goods & items';
+
+  @override
+  String get postTypeRequest => 'Request';
+
+  @override
+  String get postTypeRequestSubtitle => 'Ask for supplies/help';
+
+  @override
+  String get pleaseSelectTypeFirst => 'Please select a type first';
+
+  @override
+  String get requestFromBusiness => 'Request From (Business) *';
+
+  @override
+  String get whatDoYouNeed => 'What do you need? *';
+
+  @override
+  String get whatDoYouNeedHint => 'e.g., Looking for office supplies';
+
+  @override
+  String get autoLocate => 'Auto Locate';
+
+  @override
+  String get currentLocation => 'Current Location';
+
+  @override
+  String get searchLocations => 'Search locations...';
+
+  @override
+  String get selectLocation => 'Select Location';
+
+  @override
+  String get turnOnLocationServices =>
+      'Turn on Location Services in your device Settings to search for stores by current location. You can still search by Country/Region, City or Zip Code.';
+
+  @override
+  String get locationServicesTurnedOff =>
+      'Your Location Services are turned off.';
+
+  @override
+  String get placeDetails => 'Place Details';
+
+  @override
+  String get locationInformation => 'Location Information';
+
+  @override
+  String get placeInformation => 'Place Information';
+
+  @override
+  String get noSavedPlaces => 'No saved places';
+
+  @override
+  String get savedPlacesWillAppearHere => 'Your saved places will appear here';
+
+  @override
+  String get wallet => 'Wallet';
+
+  @override
+  String get walletHistory => 'Wallet history';
+
+  @override
+  String get returnText => 'Return';
+
+  @override
+  String get yourCurrentBalance => 'Your current balance';
+
+  @override
+  String get emptyWalletHistory => 'Empty wallet history';
+
+  @override
+  String get emptyWalletDescription =>
+      'Your wallet transaction history will appear here once you make your first transaction.';
+
+  @override
+  String get chargeBalance => '+ Charge Balance';
+
+  @override
+  String get continueShopping => 'Continue shopping';
+
+  @override
+  String get checkout => 'Checkout';
+
+  @override
+  String get addedToCart => 'Added to cart';
+
+  @override
+  String get clickCheckoutToComplete =>
+      'Click the checkout button to complete the purchase process.';
+
+  @override
+  String get ordered => 'Ordered';
+
+  @override
+  String get processing => 'Processing';
+
+  @override
+  String get packed => 'Packed';
+
+  @override
+  String get shipped => 'Shipped';
+
+  @override
+  String get delivered => 'Delivered';
+
+  @override
+  String get canceled => 'Canceled';
+
+  @override
+  String get order => 'Order';
+
+  @override
+  String get getFullCode => 'Get full code';
+
+  @override
+  String get shippingInformation => 'Shipping Information';
+
+  @override
+  String placedOn(String date) {
+    return 'Placed on $date';
+  }
+
+  @override
+  String get cvv => 'CVV';
+
+  @override
+  String get searchCountries => 'Search countries...';
+
+  @override
+  String get all => 'All';
+
+  @override
+  String get selectTime => 'Select Time';
 
   @override
   String get selectDateRange => 'Select Date Range';
@@ -1888,6 +2013,12 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get done => 'Done';
+
+  @override
+  String get today => 'Today';
+
+  @override
+  String get tomorrow => 'Tomorrow';
 
   @override
   String get sundayShort => 'Sun';
@@ -1956,12 +2087,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get selectYear => 'Select Year';
 
   @override
-  String get today => 'Today';
-
-  @override
-  String get tomorrow => 'Tomorrow';
-
-  @override
   String get week => 'Week';
 
   @override
@@ -2022,75 +2147,110 @@ class AppLocalizationsEn extends AppLocalizations {
   String get minute => 'Minute';
 
   @override
-  String get confirm => 'Confirm';
-
-  @override
   String get ticketPrice => 'Ticket Price';
-
-  @override
-  String get chooseCategoryDescription =>
-      'Choose the category that best describes your business.';
-
-  @override
-  String get provideBusinessDetails => 'Provide your business details.';
-
-  @override
-  String get uploadLogoDescription =>
-      'Upload a logo to make your business stand out.';
-
-  @override
-  String get tellUsAboutCustomers => 'Tell us about your customers.';
-
-  @override
-  String get addContactInformation =>
-      'Add your contact information for customers to reach you.';
-
-  @override
-  String get completeBusinessProfile =>
-      'Add photos and set your availability to complete your business profile.';
-
-  @override
-  String get food => 'Food';
-
-  @override
-  String get bookings => 'Bookings';
-
-  @override
-  String get confirmed => 'Confirmed';
-
-  @override
-  String get details => 'Details';
 
   @override
   String get applyToAllSelectedDays => 'Apply to all selected days';
 
   @override
+  String get next => 'Next';
+
+  @override
+  String get previous => 'Previous';
+
+  @override
+  String get back => 'Back';
+
+  @override
   String get prev => 'Prev';
 
   @override
-  String get select => 'Select';
+  String get step => 'Step';
 
   @override
-  String get timeframe24h => '24h';
-
-  @override
-  String get timeframe7d => '7d';
-
-  @override
-  String get timeframe30d => '30d';
-
-  @override
-  String get timeframe90d => '90d';
-
-  @override
-  String get calendar => 'Calendar';
-
-  @override
-  String get custom => 'Custom';
+  String get confirm => 'Confirm';
 
   @override
   String get ok => 'OK';
 
   @override
-  String get or => 'or';
+  String get send => 'Send';
+
+  @override
+  String get cancel => 'Cancel';
+
+  @override
+  String get delete => 'Delete';
+
+  @override
+  String get edit => 'Edit';
+
+  @override
+  String get select => 'Select';
+
+  @override
+  String get details => 'Details';
+
+  @override
+  String get description => 'Description';
+
+  @override
+  String get information => 'Information';
+
+  @override
+  String get offers => 'Offers';
+
+  @override
+  String get visit => 'Visit';
+
+  @override
+  String get newItemsFreeShipping => 'New items with \nFree shipping';
+
+  @override
+  String get blackFriday => 'Black \nfriday';
+
+  @override
+  String get collection => 'Collection';
+
+  @override
+  String get grabYoursNow => 'Grab \nyours now';
+
+  @override
+  String get summerSale => 'SUMMER \nSALE';
+
+  @override
+  String get specialOffer => 'SPECIAL OFFER';
+
+  @override
+  String get shopNow => 'Shop now';
+
+  @override
+  String percentOff(int percent) {
+    return '$percent% off';
+  }
+
+  @override
+  String upToPercentOff(int percent) {
+    return 'UP TO $percent% OFF';
+  }
+
+  @override
+  String get favoritesEmpty => 'Favorites empty';
+
+  @override
+  String get addToFavorites => 'Add places to favorites';
+
+  @override
+  String get passwordRecovery => 'Password Recovery';
+
+  @override
+  String get enterEmailForRecovery =>
+      'Enter your email to recover your password';
+
+  @override
+  String get passwordResetEmailSent =>
+      'Password reset link has been sent to your email.';
+
+  @override
+  String get areYouSure => 'Are you sure?';
 }

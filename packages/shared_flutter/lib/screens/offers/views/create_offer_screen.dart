@@ -108,7 +108,7 @@ class _CreateOfferScreenState extends State<CreateOfferScreen> {
     } catch (error) {
       if (!mounted) return;
       setState(() => _isLoadingBusinesses = false);
-      AppToast.show(context, message: error.toString());
+      AppToast.showError(context, error);
     }
   }
 

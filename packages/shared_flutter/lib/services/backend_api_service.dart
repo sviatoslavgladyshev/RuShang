@@ -2,16 +2,20 @@ import 'dart:convert';
 
 import 'package:firebase_core/firebase_core.dart';
 import 'package:http/http.dart' as http;
+import 'package:hugeicons/hugeicons.dart';
 import 'package:expandly/core/http_json.dart';
+import 'package:expandly/l10n/app_localizations_current.dart';
 import 'package:expandly/services/firebase_backend_service.dart';
 
 class BackendApiException implements Exception {
-  BackendApiException(this.message, {this.statusCode, this.code, this.details});
+  BackendApiException(this.message,
+      {this.statusCode, this.code, this.details, this.icon});
 
   final String message;
   final int? statusCode;
   final String? code;
   final dynamic details;
+  final List<List<dynamic>>? icon;
 
   @override
   String toString() => message;
@@ -123,7 +127,9 @@ class BackendApiService {
   }) async {
     final user = FirebaseBackendService.auth.currentUser;
     if (user == null) {
-      throw BackendApiException('Authentication required');
+      throw BackendApiException(
+          AppLocalizationsCurrent.instance.authenticationRequired,
+          icon: HugeIcons.strokeRoundedAlert02);
     }
 
     final uri = _buildUri(
@@ -159,12 +165,16 @@ class BackendApiService {
   }) async {
     final user = FirebaseBackendService.auth.currentUser;
     if (user == null) {
-      throw BackendApiException('Authentication required');
+      throw BackendApiException(
+          AppLocalizationsCurrent.instance.authenticationRequired,
+          icon: HugeIcons.strokeRoundedAlert02);
     }
 
     final token = await user.getIdToken(forceRefreshToken);
     if (token == null || token.isEmpty) {
-      throw BackendApiException('Authentication token unavailable');
+      throw BackendApiException(
+          AppLocalizationsCurrent.instance.authenticationTokenUnavailable,
+          icon: HugeIcons.strokeRoundedAlert02);
     }
 
     final headers = <String, String>{

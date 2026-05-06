@@ -8,7 +8,12 @@ import 'offers_carousel.dart';
 class OffersCarouselAndCategories extends StatelessWidget {
   const OffersCarouselAndCategories({
     super.key,
+    required this.selectedCategory,
+    required this.onCategorySelected,
   });
+
+  final String selectedCategory;
+  final ValueChanged<String> onCategorySelected;
 
   @override
   Widget build(BuildContext context) {
@@ -39,7 +44,10 @@ class OffersCarouselAndCategories extends StatelessWidget {
         SizedBox(height: sectionSpacing / 2),
         // While loading use 👇
         // const CategoriesSkelton(),
-        const Categories(),
+        Categories(
+          selectedCategory: selectedCategory,
+          onCategorySelected: onCategorySelected,
+        ),
         SizedBox(height: sectionSpacing / 2),
       ],
     );

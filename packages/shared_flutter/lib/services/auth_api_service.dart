@@ -2,11 +2,49 @@ import 'package:expandly/services/auth_service.dart';
 import 'package:expandly/services/backend_api_service.dart';
 import 'package:expandly/services/business_offer_service.dart';
 import 'package:expandly/services/business_service.dart';
+import 'package:expandly/dev_preview.dart';
 import 'package:expandly/services/firebase_backend_service.dart';
 import 'package:expandly/services/service_request_service.dart';
 import 'package:expandly/services/user_service.dart';
 
 class AuthApiService {
+  static ({String firstName, String? lastName}) _splitFullName(String value) {
+    final trimmed = value.trim();
+    if (trimmed.isEmpty) {
+      return (firstName: 'User', lastName: null);
+    }
+
+    final parts = trimmed.split(RegExp(r'\s+'));
+    return (
+      firstName: parts.first,
+      lastName: parts.length > 1 ? parts.skip(1).join(' ') : null,
+    );
+  }
+
+  static Future<bool> registerCurrentIndividualFromAuthProfile() async {
+    final profile = UserService.getCurrentAuthUserProfile();
+    if (profile == null) {
+      return false;
+    }
+
+    final names = _splitFullName(
+      [
+        profile['firstName'] as String? ?? '',
+        profile['lastName'] as String? ?? '',
+      ].where((part) => part.trim().isNotEmpty).join(' '),
+    );
+
+    final response = await registerIndividual(
+      email: profile['email'] as String? ?? '',
+      firstName: names.firstName,
+      lastName: names.lastName,
+      phone: profile['phone'] as String?,
+      profileImageUrl: profile['profileImageUrl'] as String?,
+    );
+
+    return response['success'] == true;
+  }
+
   static Future<Map<String, dynamic>> sendEmailCode(
       {required String email}) async {
     try {
@@ -259,6 +297,24 @@ class AuthApiService {
   }
 
   static Future<Map<String, dynamic>> getStats({String type = 'user'}) async {
+    if (isDevPreviewMode()) {
+      return {
+        'success': true,
+        'data': {
+          'conversionRate': 42,
+          'visitors': 128,
+          'avgSessionTime': 18,
+          'averageRating': 4.8,
+          'requestsCount': 14,
+          'completedRequests': 9,
+          'reviewsCount': 36,
+          'totalRevenue': 12680.0,
+          'offerCount': 2,
+          'couponRedemptions': 19,
+        },
+      };
+    }
+
     final userId = FirebaseBackendService.currentUserId;
     if (userId == null) {
       return {'success': false, 'error': 'not-authenticated'};

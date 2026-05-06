@@ -21,6 +21,7 @@ extension _MyBusinessesScreenCreateSheet on _MyBusinessesScreenState {
     final saved = await showModalBottomSheet<bool>(
       context: context,
       isScrollControlled: true,
+      useSafeArea: true,
       builder: (context) {
         return StatefulBuilder(
           builder: (context, setModalState) {
@@ -39,12 +40,12 @@ extension _MyBusinessesScreenCreateSheet on _MyBusinessesScreenState {
               setModalState(() {
                 formError = null;
                 titleError =
-                    title.isEmpty ? 'Please enter your business name.' : null;
+                    title.isEmpty ? l10n.errorBusinessName : null;
                 categoryError = selectedCategory == null
-                    ? 'Please choose a category.'
+                    ? l10n.errorBusinessCategory
                     : null;
                 websiteError = website.isNotEmpty && !hasValidWebsite
-                    ? 'Please enter a valid website link.'
+                    ? l10n.errorWebsiteLink
                     : null;
               });
 
@@ -75,7 +76,7 @@ extension _MyBusinessesScreenCreateSheet on _MyBusinessesScreenState {
                 );
 
                 if (created == null) {
-                  throw Exception('Business could not be created.');
+                  throw Exception(l10n.exceptionBusiness);
                 }
 
                 if (context.mounted) {
@@ -87,7 +88,7 @@ extension _MyBusinessesScreenCreateSheet on _MyBusinessesScreenState {
                   formError = error.toString();
                 });
                 if (context.mounted) {
-                  AppToast.show(context, message: error.toString());
+                  AppToast.showError(context, error);
                 }
               }
             }
@@ -101,7 +102,7 @@ extension _MyBusinessesScreenCreateSheet on _MyBusinessesScreenState {
                 }
               } catch (error) {
                 if (context.mounted) {
-                  AppToast.show(context, message: error.toString());
+                  AppToast.showError(context, error);
                 }
               }
             }
@@ -125,7 +126,7 @@ extension _MyBusinessesScreenCreateSheet on _MyBusinessesScreenState {
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
                                 Text(
-                                  'Add business',
+                                  l10n.addBusiness,
                                   style: Theme.of(context)
                                       .textTheme
                                       .titleLarge
@@ -133,7 +134,7 @@ extension _MyBusinessesScreenCreateSheet on _MyBusinessesScreenState {
                                 ),
                                 const SizedBox(height: 4),
                                 Text(
-                                  'Create a polished listing customers can trust.',
+                                  l10n.addBusinessSubtitle,
                                   style: Theme.of(context)
                                       .textTheme
                                       .bodyMedium
@@ -185,17 +186,16 @@ extension _MyBusinessesScreenCreateSheet on _MyBusinessesScreenState {
                               const SizedBox(height: defaultPadding),
                             ],
                             _CreateBusinessSection(
-                              eyebrow: 'Identity',
-                              title: 'Make the first impression clear.',
-                              description:
-                                  'Add the essentials people scan first: name, category, and a short description.',
+                              eyebrow: l10n.eyeBrowBusiness,
+                              title: l10n.createBusinessIdentityTitle,
+                              description: l10n.createBusinessIdentityDescription,
                               child: Column(
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
                                   _CreateBusinessField(
                                     controller: titleController,
-                                    label: 'Business name',
-                                    hintText: 'Enter your business name',
+                                    label: l10n.businessNameLabel,
+                                    hintText: l10n.enterBusinessNameHint,
                                     icon: Icons.business_center_outlined,
                                     errorText: titleError,
                                     onChanged: (_) => setModalState(() {
@@ -205,7 +205,7 @@ extension _MyBusinessesScreenCreateSheet on _MyBusinessesScreenState {
                                   ),
                                   const SizedBox(height: defaultPadding),
                                   Text(
-                                    'Category',
+                                    l10n.category,
                                     style: Theme.of(context)
                                         .textTheme
                                         .labelLarge
@@ -251,9 +251,8 @@ extension _MyBusinessesScreenCreateSheet on _MyBusinessesScreenState {
                                   const SizedBox(height: defaultPadding),
                                   _CreateBusinessField(
                                     controller: descriptionController,
-                                    label: 'Description',
-                                    hintText:
-                                        'Describe your business or services',
+                                    label: l10n.descriptionLabel,
+                                    hintText: l10n.createBusinessDescriptionHint,
                                     icon: Icons.notes_outlined,
                                     maxLines: 4,
                                   ),
@@ -262,31 +261,30 @@ extension _MyBusinessesScreenCreateSheet on _MyBusinessesScreenState {
                             ),
                             const SizedBox(height: defaultPadding),
                             _CreateBusinessSection(
-                              eyebrow: 'Presence',
-                              title: 'Share how people can reach you.',
-                              description:
-                                  'Address, phone, email, and website can all be refined later.',
+                              eyebrow: l10n.eyeBrowPresence,
+                              title: l10n.createBusinessPresenceTitle,
+                              description: l10n.createBusinessPresenceDescription,
                               child: Column(
                                 children: [
                                   _CreateBusinessField(
                                     controller: addressController,
-                                    label: 'Address',
-                                    hintText: 'Enter your business address',
+                                    label: l10n.addressLabel,
+                                    hintText: l10n.createBusinessAddressHint,
                                     icon: Icons.location_on_outlined,
                                     maxLines: 2,
                                   ),
                                   const SizedBox(height: defaultPadding),
                                   _CreateBusinessField(
                                     controller: phoneController,
-                                    label: 'Phone',
-                                    hintText: 'Enter phone number',
+                                    label: l10n.phoneLabel,
+                                    hintText: l10n.createBusinessPhoneHint,
                                     icon: Icons.phone_outlined,
                                     keyboardType: TextInputType.phone,
                                   ),
                                   const SizedBox(height: defaultPadding),
                                   _CreateBusinessField(
                                     controller: emailController,
-                                    label: 'Email',
+                                    label: l10n.emailLabel,
                                     hintText: 'hello@example.com',
                                     icon: Icons.mail_outline,
                                     keyboardType: TextInputType.emailAddress,
@@ -294,7 +292,7 @@ extension _MyBusinessesScreenCreateSheet on _MyBusinessesScreenState {
                                   const SizedBox(height: defaultPadding),
                                   _CreateBusinessField(
                                     controller: websiteController,
-                                    label: 'Website',
+                                    label: l10n.websiteLabel,
                                     hintText: 'https://example.com',
                                     icon: Icons.language_outlined,
                                     keyboardType: TextInputType.url,
@@ -309,10 +307,9 @@ extension _MyBusinessesScreenCreateSheet on _MyBusinessesScreenState {
                             ),
                             const SizedBox(height: defaultPadding),
                             _CreateBusinessSection(
-                              eyebrow: 'Brand',
-                              title: 'Add a logo that feels recognizable.',
-                              description:
-                                  'A square logo or wordmark makes the listing feel finished from day one.',
+                              eyebrow: l10n.eyeBrowBrand,
+                              title: l10n.createBusinessBrandTitle,
+                              description: l10n.createBusinessBrandDescription,
                               child: GestureDetector(
                                 onTap: () => pickImage(ImageSource.gallery),
                                 child: Container(
@@ -351,8 +348,8 @@ extension _MyBusinessesScreenCreateSheet on _MyBusinessesScreenState {
                                           children: [
                                             Text(
                                               selectedImage == null
-                                                  ? 'Upload logo'
-                                                  : 'Logo selected',
+                                                  ? l10n.uploadLogo
+                                                  : l10n.logoSelected,
                                               style: Theme.of(context)
                                                   .textTheme
                                                   .titleSmall
@@ -363,8 +360,8 @@ extension _MyBusinessesScreenCreateSheet on _MyBusinessesScreenState {
                                             const SizedBox(height: 5),
                                             Text(
                                               selectedImage == null
-                                                  ? 'Tap to choose an image.'
-                                                  : 'Tap to replace it.',
+                                                  ? l10n.tapToChooseImage
+                                                  : l10n.tapToReplaceImage,
                                               style: Theme.of(context)
                                                   .textTheme
                                                   .bodyMedium
@@ -394,7 +391,7 @@ extension _MyBusinessesScreenCreateSheet on _MyBusinessesScreenState {
                           Expanded(
                             child: ShadcnGhostButton(
                               onPressed: () => Navigator.pop(context, false),
-                              child: const Text('Cancel'),
+                              child: Text(l10n.cancel),
                             ),
                           ),
                           const SizedBox(width: defaultPadding),
@@ -402,7 +399,7 @@ extension _MyBusinessesScreenCreateSheet on _MyBusinessesScreenState {
                             child: ShadcnPrimaryButton(
                               onPressed: isSaving ? null : saveBusiness,
                               loading: isSaving,
-                              child: const Text('Create'),
+                              child: Text(l10n.createButton),
                             ),
                           ),
                         ],
@@ -417,16 +414,20 @@ extension _MyBusinessesScreenCreateSheet on _MyBusinessesScreenState {
       },
     );
 
-    for (final controller in [
-      titleController,
-      descriptionController,
-      addressController,
-      phoneController,
-      emailController,
-      websiteController,
-    ]) {
-      controller.dispose();
-    }
+    // Defer disposal to the next frame so any in-flight widget updates
+    // (e.g. animations closing the sheet) finish before controllers are gone.
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      for (final controller in [
+        titleController,
+        descriptionController,
+        addressController,
+        phoneController,
+        emailController,
+        websiteController,
+      ]) {
+        controller.dispose();
+      }
+    });
 
     if (saved == true) {
       await _loadBusinesses();

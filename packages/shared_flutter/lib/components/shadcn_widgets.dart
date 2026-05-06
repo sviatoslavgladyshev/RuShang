@@ -122,6 +122,7 @@ class ShadcnGhostButton extends StatelessWidget {
     return GestureDetector(
       onTap: onPressed,
       child: Container(
+        constraints: const BoxConstraints(minHeight: 48),
         padding:
             padding ?? const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
         decoration: BoxDecoration(
