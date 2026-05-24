@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:expandly/models/offer_model.dart';
 
@@ -24,7 +25,7 @@ class OfferService {
         return OfferModel.fromMap(data, doc.id);
       }).toList();
     } catch (e) {
-      print('Error fetching offers: $e');
+      debugPrint('Error fetching offers: $e');
       return [];
     }
   }
@@ -42,7 +43,7 @@ class OfferService {
       }
       return null;
     } catch (e) {
-      print('Error fetching offer: $e');
+      debugPrint('Error fetching offer: $e');
       return null;
     }
   }

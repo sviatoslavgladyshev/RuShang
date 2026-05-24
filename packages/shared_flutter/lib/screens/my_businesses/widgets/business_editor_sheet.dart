@@ -2,9 +2,10 @@ part of '../views/my_businesses_screen.dart';
 
 extension _MyBusinessesScreenEditorSheet on _MyBusinessesScreenState {
   Future<void> _openBusinessEditor(BusinessModel business) async {
+    final l10n = AppLocalizations.of(context)!;
     final businessId = business.id;
     if (businessId == null || businessId.isEmpty) {
-      AppToast.show(context, message: 'This business is missing an id.');
+      AppToast.show(context, message: l10n.businessMissingId);
       return;
     }
 
@@ -115,24 +116,24 @@ extension _MyBusinessesScreenEditorSheet on _MyBusinessesScreenState {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    service == null ? 'Add service' : 'Edit service',
+                    service == null ? AppLocalizations.of(context)!.addService : AppLocalizations.of(context)!.editService,
                     style: Theme.of(context).textTheme.titleLarge,
                   ),
                   const SizedBox(height: defaultPadding),
                   AppTextFormField(
                     controller: nameController,
-                    hintText: 'Service name',
+                    hintText: l10n.serviceName,
                   ),
                   const SizedBox(height: 12),
                   AppTextFormField(
                     controller: descriptionController,
-                    hintText: 'Description',
+                    hintText: l10n.descriptionLabel,
                     maxLines: 3,
                   ),
                   const SizedBox(height: 12),
                   AppTextFormField(
                     controller: priceController,
-                    hintText: 'Price',
+                    hintText: AppLocalizations.of(context)!.priceHint,
                     keyboardType: const TextInputType.numberWithOptions(
                       decimal: true,
                     ),
@@ -143,7 +144,7 @@ extension _MyBusinessesScreenEditorSheet on _MyBusinessesScreenState {
                       Expanded(
                         child: AppTextFormField(
                           controller: durationController,
-                          hintText: 'Duration minutes',
+                          hintText: AppLocalizations.of(context)!.durationMinutesHint,
                           keyboardType: TextInputType.number,
                         ),
                       ),
@@ -151,7 +152,7 @@ extension _MyBusinessesScreenEditorSheet on _MyBusinessesScreenState {
                       Expanded(
                         child: AppTextFormField(
                           controller: capacityController,
-                          hintText: 'Max per slot',
+                          hintText: AppLocalizations.of(context)!.maxPerSlotHint,
                           keyboardType: TextInputType.number,
                         ),
                       ),
@@ -159,19 +160,19 @@ extension _MyBusinessesScreenEditorSheet on _MyBusinessesScreenState {
                   ),
                   const SizedBox(height: 12),
                   Text(
-                    'Pricing model',
+                    AppLocalizations.of(context)!.pricingModel,
                     style: Theme.of(context).textTheme.bodySmall,
                   ),
                   const SizedBox(height: 6),
                   AppPopupMenu<String>(
-                    items: const [
+                    items: [
                       AppPopupMenuItem(
                         value: 'per_booking',
-                        child: Text('Per booking'),
+                        child: Text(AppLocalizations.of(context)!.perBooking),
                       ),
                       AppPopupMenuItem(
                         value: 'per_person',
-                        child: Text('Per guest'),
+                        child: Text(AppLocalizations.of(context)!.perGuest),
                       ),
                     ],
                     onSelected: (value) =>
@@ -183,8 +184,8 @@ extension _MyBusinessesScreenEditorSheet on _MyBusinessesScreenState {
                           Expanded(
                             child: Text(
                               pricingModel == 'per_person'
-                                  ? 'Per guest'
-                                  : 'Per booking',
+                                  ? AppLocalizations.of(context)!.perGuest
+                                  : AppLocalizations.of(context)!.perBooking,
                             ),
                           ),
                           const Text('v'),
@@ -195,7 +196,7 @@ extension _MyBusinessesScreenEditorSheet on _MyBusinessesScreenState {
                   const SizedBox(height: 12),
                   Row(
                     children: [
-                      const Expanded(child: Text('Requires approval')),
+                      Expanded(child: Text(AppLocalizations.of(context)!.requiresApproval)),
                       AppSwitch(
                         value: requiresApproval,
                         onChanged: (value) =>
@@ -206,7 +207,7 @@ extension _MyBusinessesScreenEditorSheet on _MyBusinessesScreenState {
                   const SizedBox(height: 12),
                   Row(
                     children: [
-                      const Expanded(child: Text('Active')),
+                      Expanded(child: Text(l10n.active)),
                       AppSwitch(
                         value: isActive,
                         onChanged: (value) =>
@@ -227,13 +228,13 @@ extension _MyBusinessesScreenEditorSheet on _MyBusinessesScreenState {
                           final capacity =
                               int.tryParse(capacityController.text.trim());
                           if (price == null) {
-                            throw Exception('Enter a valid service price.');
+                            throw Exception(AppLocalizations.of(context)!.enterValidServicePrice);
                           }
                           if (duration == null || duration < 5) {
-                            throw Exception('Enter a valid duration.');
+                            throw Exception(AppLocalizations.of(context)!.enterValidDuration);
                           }
                           if (capacity == null || capacity < 1) {
-                            throw Exception('Enter a valid slot capacity.');
+                            throw Exception(AppLocalizations.of(context)!.enterValidSlotCapacity);
                           }
                           if (service == null) {
                             final created = await BusinessServiceCatalogService
@@ -286,7 +287,7 @@ extension _MyBusinessesScreenEditorSheet on _MyBusinessesScreenState {
                         }
                       },
                       child: Text(
-                        service == null ? 'Create service' : 'Save service',
+                        service == null ? AppLocalizations.of(context)!.createService : AppLocalizations.of(context)!.saveService,
                       ),
                     ),
                   ),
@@ -310,6 +311,8 @@ extension _MyBusinessesScreenEditorSheet on _MyBusinessesScreenState {
 
     if (!mounted) return;
 
+    // TODO(ui-migrator): Migrate showModalBottomSheet to showAppBottomSheet once StatefulBuilder
+    // returning a typed value is supported by the custom wrapper.
     final saved = await showModalBottomSheet<bool>(
       context: context,
       isScrollControlled: true,
@@ -403,7 +406,7 @@ extension _MyBusinessesScreenEditorSheet on _MyBusinessesScreenState {
                         children: [
                           Expanded(
                             child: Text(
-                              'Manage ${business.title}',
+                              AppLocalizations.of(context)!.manageBusiness(business.title),
                               style: Theme.of(context).textTheme.titleLarge,
                             ),
                           ),
@@ -417,13 +420,13 @@ extension _MyBusinessesScreenEditorSheet on _MyBusinessesScreenState {
                                 color: Colors.black.withValues(alpha: 0.12),
                                 borderRadius: BorderRadius.circular(999),
                               ),
-                              child: const Text('Verified'),
+                              child: Text(AppLocalizations.of(context)!.verified),
                             ),
                         ],
                       ),
                       const SizedBox(height: 8),
                       Text(
-                        'Update your listing details and booking availability from one place.',
+                        AppLocalizations.of(context)!.manageBusinessSubtitle,
                         style: Theme.of(context).textTheme.bodyMedium,
                       ),
                       const SizedBox(height: defaultPadding),
@@ -431,38 +434,38 @@ extension _MyBusinessesScreenEditorSheet on _MyBusinessesScreenState {
                         child: ListView(
                           children: [
                             _EditorSection(
-                              title: 'Business profile',
+                              title: AppLocalizations.of(context)!.businessProfile,
                               child: Column(
                                 children: [
                                   AppTextFormField(
                                     controller: titleController,
-                                    hintText: 'Business name',
+                                    hintText: l10n.businessNameLabel,
                                   ),
                                   const SizedBox(height: 12),
                                   AppTextFormField(
                                     controller: categoryController,
-                                    hintText: 'Category',
+                                    hintText: l10n.category,
                                   ),
                                   const SizedBox(height: 12),
                                   AppTextFormField(
                                     controller: subcategoryController,
-                                    hintText: 'Subcategory',
+                                    hintText: AppLocalizations.of(context)!.subcategory,
                                   ),
                                   const SizedBox(height: 12),
                                   AppTextFormField(
                                     controller: cuisineController,
-                                    hintText: 'Cuisine or type',
+                                    hintText: AppLocalizations.of(context)!.cuisineOrType,
                                   ),
                                   const SizedBox(height: 12),
                                   AppTextFormField(
                                     controller: descriptionController,
-                                    hintText: 'Description',
+                                    hintText: l10n.descriptionLabel,
                                     maxLines: 5,
                                   ),
                                   const SizedBox(height: 12),
                                   AppTextFormField(
                                     controller: priceRangeController,
-                                    hintText: 'Price range',
+                                    hintText: AppLocalizations.of(context)!.priceRange,
                                   ),
                                   const SizedBox(height: 12),
                                   Row(
@@ -470,7 +473,7 @@ extension _MyBusinessesScreenEditorSheet on _MyBusinessesScreenState {
                                       Expanded(
                                         child: AppTextFormField(
                                           controller: latitudeController,
-                                          hintText: 'Latitude',
+                                          hintText: AppLocalizations.of(context)!.latitude,
                                           keyboardType: const TextInputType
                                               .numberWithOptions(
                                             decimal: true,
@@ -482,7 +485,7 @@ extension _MyBusinessesScreenEditorSheet on _MyBusinessesScreenState {
                                       Expanded(
                                         child: AppTextFormField(
                                           controller: longitudeController,
-                                          hintText: 'Longitude',
+                                          hintText: AppLocalizations.of(context)!.longitude,
                                           keyboardType: const TextInputType
                                               .numberWithOptions(
                                             decimal: true,
@@ -497,12 +500,12 @@ extension _MyBusinessesScreenEditorSheet on _MyBusinessesScreenState {
                             ),
                             const SizedBox(height: defaultPadding),
                             _EditorSection(
-                              title: 'Contact and discovery',
+                              title: AppLocalizations.of(context)!.contactAndDiscovery,
                               child: Column(
                                 children: [
                                   AppTextFormField(
                                     controller: addressController,
-                                    hintText: 'Address',
+                                    hintText: l10n.addressLabel,
                                     maxLines: 2,
                                   ),
                                   const SizedBox(height: 12),
@@ -511,14 +514,14 @@ extension _MyBusinessesScreenEditorSheet on _MyBusinessesScreenState {
                                       Expanded(
                                         child: AppTextFormField(
                                           controller: phoneController,
-                                          hintText: 'Phone',
+                                          hintText: l10n.phoneLabel,
                                         ),
                                       ),
                                       const SizedBox(width: 12),
                                       Expanded(
                                         child: AppTextFormField(
                                           controller: emailController,
-                                          hintText: 'Email',
+                                          hintText: l10n.emailLabel,
                                           keyboardType:
                                               TextInputType.emailAddress,
                                         ),
@@ -528,24 +531,24 @@ extension _MyBusinessesScreenEditorSheet on _MyBusinessesScreenState {
                                   const SizedBox(height: 12),
                                   AppTextFormField(
                                     controller: websiteController,
-                                    hintText: 'Website',
+                                    hintText: l10n.websiteLabel,
                                     keyboardType: TextInputType.url,
                                   ),
                                   const SizedBox(height: 12),
                                   AppTextFormField(
                                     controller: photosController,
-                                    hintText: 'Photo URLs, comma separated',
+                                    hintText: AppLocalizations.of(context)!.photoUrlsHint,
                                     maxLines: 3,
                                   ),
                                   const SizedBox(height: 12),
                                   AppTextFormField(
                                     controller: amenitiesController,
-                                    hintText: 'Amenities, comma separated',
+                                    hintText: AppLocalizations.of(context)!.amenitiesHint,
                                   ),
                                   const SizedBox(height: 12),
                                   AppTextFormField(
                                     controller: tagsController,
-                                    hintText: 'Tags, comma separated',
+                                    hintText: AppLocalizations.of(context)!.tagsHint,
                                   ),
                                   const SizedBox(height: 12),
                                   Row(
@@ -553,14 +556,14 @@ extension _MyBusinessesScreenEditorSheet on _MyBusinessesScreenState {
                                       Expanded(
                                         child: AppTextFormField(
                                           controller: telegramController,
-                                          hintText: 'Telegram',
+                                          hintText: l10n.telegram,
                                         ),
                                       ),
                                       const SizedBox(width: 12),
                                       Expanded(
                                         child: AppTextFormField(
                                           controller: wechatController,
-                                          hintText: 'WeChat',
+                                          hintText: l10n.wechat,
                                         ),
                                       ),
                                     ],
@@ -571,14 +574,14 @@ extension _MyBusinessesScreenEditorSheet on _MyBusinessesScreenState {
                                       Expanded(
                                         child: AppTextFormField(
                                           controller: whatsappController,
-                                          hintText: 'WhatsApp',
+                                          hintText: AppLocalizations.of(context)!.whatsapp,
                                         ),
                                       ),
                                       const SizedBox(width: 12),
                                       Expanded(
                                         child: AppTextFormField(
                                           controller: instagramController,
-                                          hintText: 'Instagram',
+                                          hintText: AppLocalizations.of(context)!.instagram,
                                         ),
                                       ),
                                     ],
@@ -589,8 +592,8 @@ extension _MyBusinessesScreenEditorSheet on _MyBusinessesScreenState {
                                       Expanded(
                                         child: Text(
                                           isVisible
-                                              ? 'Listing is visible to clients'
-                                              : 'Listing is hidden from discovery',
+                                              ? AppLocalizations.of(context)!.listingVisible
+                                              : AppLocalizations.of(context)!.listingHidden,
                                           style: Theme.of(context)
                                               .textTheme
                                               .bodyMedium,
@@ -610,23 +613,23 @@ extension _MyBusinessesScreenEditorSheet on _MyBusinessesScreenState {
                             ),
                             const SizedBox(height: defaultPadding),
                             _EditorSection(
-                              title: 'Bookable services',
+                              title: AppLocalizations.of(context)!.bookableServices,
                               child: Column(
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
                                   Text(
-                                    'These services are the authoritative booking and coupon pricing source.',
+                                    AppLocalizations.of(context)!.bookableServicesDescription,
                                     style:
                                         Theme.of(context).textTheme.bodySmall,
                                   ),
                                   const SizedBox(height: 12),
                                   if (services.isEmpty)
-                                    const AppCard(
-                                      padding: EdgeInsets.all(
+                                    AppCard(
+                                      padding: const EdgeInsets.all(
                                         defaultPadding,
                                       ),
                                       child: Text(
-                                        'No bookable services yet. Add at least one so clients can book with real pricing.',
+                                        AppLocalizations.of(context)!.noBookableServicesHint,
                                       ),
                                     )
                                   else
@@ -698,7 +701,7 @@ extension _MyBusinessesScreenEditorSheet on _MyBusinessesScreenState {
                                                         setModalState,
                                                         service: service,
                                                       ),
-                                                      child: const Text('Edit'),
+                                                      child: Text(l10n.edit),
                                                     ),
                                                     const SizedBox(height: 8),
                                                     AppSwitch(
@@ -745,7 +748,7 @@ extension _MyBusinessesScreenEditorSheet on _MyBusinessesScreenState {
                                     child: ShadcnGhostButton(
                                       onPressed: () =>
                                           openServiceEditor(setModalState),
-                                      child: const Text('Add Service'),
+                                      child: Text(AppLocalizations.of(context)!.addService),
                                     ),
                                   ),
                                 ],
@@ -753,11 +756,11 @@ extension _MyBusinessesScreenEditorSheet on _MyBusinessesScreenState {
                             ),
                             const SizedBox(height: defaultPadding),
                             _EditorSection(
-                              title: 'Weekly availability',
+                              title: AppLocalizations.of(context)!.weeklyAvailability,
                               child: Column(
                                 children: [
                                   Text(
-                                    'Use 24-hour time like 09:00 and 18:30. Leave break fields empty if you do not need them.',
+                                    AppLocalizations.of(context)!.weeklyAvailabilityHint,
                                     style:
                                         Theme.of(context).textTheme.bodySmall,
                                   ),
@@ -782,7 +785,7 @@ extension _MyBusinessesScreenEditorSheet on _MyBusinessesScreenState {
                           Expanded(
                             child: ShadcnGhostButton(
                               onPressed: () => Navigator.pop(context, false),
-                              child: const Text('Close'),
+                              child: Text(l10n.cancel),
                             ),
                           ),
                           const SizedBox(width: defaultPadding),
@@ -790,7 +793,7 @@ extension _MyBusinessesScreenEditorSheet on _MyBusinessesScreenState {
                             child: ShadcnPrimaryButton(
                               onPressed: isSaving ? null : saveBusiness,
                               loading: isSaving,
-                              child: const Text('Save Changes'),
+                              child: Text(AppLocalizations.of(context)!.saveChanges),
                             ),
                           ),
                         ],

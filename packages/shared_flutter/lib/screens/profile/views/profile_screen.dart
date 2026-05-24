@@ -1,23 +1,16 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_svg/svg.dart';
 import 'package:expandly/components/list_tile/divider_list_tile.dart';
-import 'package:expandly/components/network_image_with_loader.dart';
 import 'package:expandly/constants.dart';
 import 'package:expandly/l10n/app_localizations.dart';
 import 'package:expandly/route/screen_export.dart';
 import 'package:expandly/utils/account_type_manager.dart';
 import 'package:expandly/services/user_service.dart';
 import 'package:expandly/services/business_service.dart';
-import 'package:expandly/screens/bookings/views/bookings_screen.dart';
-import 'package:expandly/screens/b2b/views/b2b_offers_screen.dart';
 import 'package:expandly/services/location_service.dart';
 import 'package:expandly/components/location_picker.dart';
 import 'package:expandly/utils/translation_service.dart';
-import 'package:expandly/route/route_constants.dart';
 import 'package:expandly/main.dart';
 import 'package:expandly/services/auth_service.dart';
-import 'account_screen.dart';
-import 'package:expandly/components/shadcn_separator.dart';
 import 'package:expandly/components/custom_ui.dart';
 import 'package:expandly/route/custom_page_route.dart';
 
@@ -200,7 +193,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
             final business = await BusinessService.getBusinessById(businessId);
             businessLogoUrl = business?.image;
           } catch (e) {
-            print('Error fetching business logo: $e');
+            debugPrint('Error fetching business logo: $e');
           }
         }
       }
@@ -216,7 +209,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
         _isLoading = false;
       });
     } catch (e) {
-      print('Error loading user data: $e');
+      debugPrint('Error loading user data: $e');
       setState(() {
         _isLoading = false;
       });

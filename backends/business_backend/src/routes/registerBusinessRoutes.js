@@ -56,7 +56,11 @@ const {
   buildConnectionPayload,
   getConnectionOrThrow,
 } = connectionsDomain;
-const {createNotification} = notificationsDomain;
+const {
+  createNotification,
+  createBookingStatusNotification,
+  createChatMessageNotification,
+} = notificationsDomain;
 const {normalizeBoolean, normalizeString} = helpers;
 
 function sortByUpdatedDesc(items) {
@@ -124,6 +128,33 @@ async function findExistingConnection(sourceBusinessId, targetBusinessId) {
 function registerBusinessRoutes(app) {
   app.use('/business', loadUserProfile);
   app.use('/business', requireAccountType('business'));
+
+  app.post('/business/notifications/chat-message', asyncHandler(async (req, res) => {
+    const recipientId = normalizeString(req.body.recipientId, {max: 120});
+    const chatId = normalizeString(req.body.chatId, {max: 240});
+    const messageId = normalizeString(req.body.messageId, {max: 120});
+    const senderId = normalizeString(req.body.senderId, {max: 120});
+    const title = normalizeString(req.body.title, {max: 140});
+    const body = normalizeString(req.body.body, {max: 1000});
+
+    if (!recipientId || !chatId || !messageId || !senderId || !title || !body) {
+      throw createError(400, 'missing-field', 'recipientId, chatId, messageId, senderId, title, and body are required');
+    }
+    if (senderId !== req.user.uid) {
+      throw createError(403, 'invalid-sender', 'senderId must match the authenticated user');
+    }
+
+    const notificationId = await createChatMessageNotification({
+      recipientId,
+      chatId,
+      messageId,
+      senderId,
+      title,
+      body,
+    });
+
+    res.status(201).json({success: true, data: {id: notificationId}});
+  }));
 
   app.get('/business/dashboard', asyncHandler(async (req, res) => {
     const [businesses, offersSnapshot, bookingsSnapshot, connectionsSnapshot] = await Promise.all([
@@ -441,12 +472,13 @@ function registerBusinessRoutes(app) {
       cancelled: `${booking.businessName || 'Business'} cancelled your booking`,
     };
 
-    await createNotification({
-      recipientId: booking.clientUserId,
+    await createBookingStatusNotification({
+      userId: booking.clientUserId,
+      bookingId: booking.id,
+      businessId: booking.businessId,
+      status: nextStatus,
       title: notificationTitles[nextStatus] || 'Booking updated',
       body: notificationBodies[nextStatus] || 'Your booking status has changed',
-      type: `booking_${nextStatus}`,
-      data: {bookingId: booking.id, businessId: booking.businessId, status: nextStatus},
     });
 
     res.json({success: true, data: {id: booking.id, status: nextStatus}});

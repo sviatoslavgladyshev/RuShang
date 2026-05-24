@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:expandly/components/custom_ui.dart';
-import 'package:flutter_svg/flutter_svg.dart';
 import 'package:expandly/l10n/app_localizations.dart';
 import 'package:expandly/utils/translation_service.dart';
 
@@ -29,7 +28,6 @@ class ProductInfo extends StatefulWidget {
 }
 
 class _ProductInfoState extends State<ProductInfo> {
-  String? _translatedTitle;
   String? _translatedDescription;
   bool _isTranslating = false;
   bool _showOriginal = false;
@@ -61,18 +59,18 @@ class _ProductInfoState extends State<ProductInfo> {
         '${widget.title} ${widget.description}',
       );
 
-      print(
+      debugPrint(
           'Auto-translate: source=$_detectedSourceLanguage, target=$targetLanguage');
 
       // Only translate if target language is different from source
       if (targetLanguage == _detectedSourceLanguage) {
-        print('Languages match, skipping translation');
+        debugPrint('Languages match, skipping translation');
         return;
       }
 
       // Skip if description is empty
       if (widget.description.isEmpty) {
-        print('Description is empty, skipping translation');
+        debugPrint('Description is empty, skipping translation');
         return;
       }
 
@@ -88,7 +86,7 @@ class _ProductInfoState extends State<ProductInfo> {
         widget.title, // Product name should not be translated
       ];
 
-      print(
+      debugPrint(
           'Translating description: "${widget.description.substring(0, widget.description.length > 50 ? 50 : widget.description.length)}..."');
 
       // Don't translate the title - it IS the product name and should remain unchanged
@@ -101,21 +99,19 @@ class _ProductInfoState extends State<ProductInfo> {
         explicitProperNames: properNames,
       );
 
-      print(
+      debugPrint(
           'Translation successful: "${translatedDescription.substring(0, translatedDescription.length > 50 ? 50 : translatedDescription.length)}..."');
 
       if (mounted) {
         setState(() {
-          // Title stays as original (it's the product name)
-          _translatedTitle = null; // Don't translate product name
           _translatedDescription = translatedDescription;
           _isTranslating = false;
           _translationError = null;
         });
       }
     } catch (e, stackTrace) {
-      print('Translation error: $e');
-      print('Stack trace: $stackTrace');
+      debugPrint('Translation error: $e');
+      debugPrint('Stack trace: $stackTrace');
       if (mounted) {
         setState(() {
           _translationError = 'Translation failed: ${e.toString()}';

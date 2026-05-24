@@ -15,6 +15,7 @@ import 'package:expandly/utils/translation_service.dart';
 import 'package:expandly/dev_preview.dart';
 import 'package:expandly/firebase_options.dart';
 import 'package:expandly/services/auth_service.dart';
+import 'package:expandly/services/notification_service.dart';
 
 Future<void> bootstrapRuShangApp(RuShangProduct product) async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -56,6 +57,7 @@ Future<void> bootstrapRuShangApp(RuShangProduct product) async {
     options: DefaultFirebaseOptions.currentPlatform,
   );
   await AuthService.initialize();
+  await NotificationService.initializeAppLaunchHandling();
 
   runApp(MyApp(product: product));
 }
@@ -71,6 +73,7 @@ class MyApp extends StatefulWidget {
   @override
   State<MyApp> createState() => _MyAppState();
 
+  // ignore: library_private_types_in_public_api
   static _MyAppState? of(BuildContext context) =>
       context.findAncestorStateOfType<_MyAppState>();
 }

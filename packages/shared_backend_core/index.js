@@ -13,5 +13,6 @@ module.exports = {
   connectionsDomain: require('./src/domain/connections'),
   favoritesDomain: require('./src/domain/favorites'),
   notificationsDomain: require('./src/domain/notifications'),
+  recommendationsDomain: require('./src/domain/recommendations'),
   helpers: require('./src/utils/helpers'),
 };

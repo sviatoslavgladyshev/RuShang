@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:expandly/models/category_model.dart';
 
@@ -23,7 +24,7 @@ class CategoryService {
         return CategoryModel.fromMap(data, doc.id);
       }).toList();
     } catch (e) {
-      print('Error fetching categories: $e');
+      debugPrint('Error fetching categories: $e');
       // Return empty list on error - app will fall back to hardcoded data if needed
       return [];
     }
@@ -43,7 +44,7 @@ class CategoryService {
         return CategoryModel.fromMap(data, doc.id);
       }).toList();
     } catch (e) {
-      print('Error fetching categories with image: $e');
+      debugPrint('Error fetching categories with image: $e');
       return [];
     }
   }
@@ -61,7 +62,7 @@ class CategoryService {
       }
       return null;
     } catch (e) {
-      print('Error fetching category: $e');
+      debugPrint('Error fetching category: $e');
       return null;
     }
   }
@@ -80,7 +81,7 @@ class CategoryService {
         return CategoryModel.fromMap(data, doc.id);
       }).toList();
     } catch (e) {
-      print('Error fetching subcategories: $e');
+      debugPrint('Error fetching subcategories: $e');
       return [];
     }
   }

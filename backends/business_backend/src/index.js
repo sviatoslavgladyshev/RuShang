@@ -12,4 +12,11 @@ app.use('/business', requireAuth);
 registerBusinessRoutes(app);
 attachErrorHandler(app);
 
+if (require.main === module) {
+  const port = Number.parseInt(process.env.PORT || '5002', 10);
+  app.listen(port, () => {
+    console.log(`Business backend listening on http://localhost:${port}`);
+  });
+}
+
 exports.businessApi = onRequest({region: 'asia-east2', invoker: 'public'}, app);

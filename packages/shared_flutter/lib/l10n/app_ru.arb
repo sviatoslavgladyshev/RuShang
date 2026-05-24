@@ -727,6 +727,23 @@
   "sendMessage": "Отправить сообщение",
   "typeMessage": "Введите сообщение...",
   "startConversation": "Начните разговор",
+  "newMessageFrom": "Новое сообщение от {name}",
+  "@newMessageFrom": {
+    "description": "Notification title for a new chat message",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "messageRequired": "Напишите сообщение перед отправкой.",
+  "@messageRequired": {
+    "description": "Validation message when trying to send an empty chat message"
+  },
+  "failedToOpenChat": "Не удалось открыть чат.",
+  "@failedToOpenChat": {
+    "description": "Error message when a chat cannot be opened"
+  },
   "lastMessage": "Последнее сообщение",
   "@lastMessage": {
     "description": "Label for the last message in a conversation"
@@ -889,6 +906,22 @@
   "enterBookingDescription": "Введите описание бронирования или особые пожелания...",
   "submitBooking": "Отправить запрос",
   "bookingRequestSent": "Запрос на бронирование успешно отправлен!",
+  "partySize": "Размер группы",
+  "guest": "гость",
+  "guests": "гостей",
+  "notes": "Заметки",
+  "bookingNotesHint": "Добавьте заметки или особые пожелания",
+  "bookingDateHint": "ГГГГ-ММ-ДД",
+  "bookingTimeHint": "ЧЧ:ММ",
+  "selectService": "Выберите услугу",
+  "noAvailableTimes": "На эту дату нет доступного времени.",
+  "confirmBooking": "Подтвердить",
+  "rejectBooking": "Отклонить",
+  "bookingUpdated": "Бронирование обновлено.",
+  "failedToUpdateBooking": "Не удалось обновить бронирование.",
+  "enterValidBookingDate": "Введите корректную дату.",
+  "enterValidBookingTime": "Введите корректное время.",
+  "chooseServiceToSeeTimes": "Выберите услугу, чтобы увидеть доступное время.",
   "myRecentBookings": "Мои недавние бронирования",
   "viewAll": "Посмотреть все",
   "myBookings": "Бронирования",
@@ -1035,6 +1068,26 @@
   "emptyWalletHistory": "Пустая история кошелька",
   "emptyWalletDescription": "История транзакций вашего кошелька появится здесь после первой транзакции.",
   "chargeBalance": "+ Пополнить баланс",
+  "requestPayment": "Запросить платеж",
+  "paymentRequests": "Запросы на оплату",
+  "paymentRequestAmount": "Сумма",
+  "paymentRequestAmountHint": "Введите сумму",
+  "submitPaymentRequest": "Отправить запрос",
+  "paymentRequestSubmitted": "Запрос на оплату отправлен.",
+  "paymentRequestFailed": "Не удалось отправить запрос. Попробуйте еще раз.",
+  "walletLoadFailed": "Не удалось загрузить кошелек.",
+  "invalidPaymentAmount": "Введите корректную сумму.",
+  "noPaymentRequests": "Запросов на оплату пока нет.",
+  "approved": "Одобрено",
+  "requestedOn": "Запрошено {date}",
+  "@requestedOn": {
+    "description": "Payment request creation date",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
   "continueShopping": "Продолжить покупки",
   "checkout": "Оформить заказ",
   "addedToCart": "Добавлено в корзину",
@@ -1183,5 +1236,59 @@
   "areYouSure": "Вы уверены?",
   "@areYouSure": {
     "description": "Confirmation question"
-  }
+  },
+  "noBookableServices": "У этого заведения пока нет доступных услуг для бронирования.",
+  "invalidQrCodeMessage": "Этот QR-код не является кодом регистрации для бронирования.",
+  "bookingCheckedInSuccess": "Бронирование успешно зарегистрировано.",
+  "chatArchived": "Чат архивирован",
+  "failedToArchiveChat": "Не удалось архивировать чат",
+  "unableToLoadAvailableTimes": "Не удалось загрузить доступное время.",
+  "noEligiblePartnerBusinesses": "Подходящих партнёрских заведений пока нет.",
+  "couponApplied": "Купон {code} применён",
+  "businessMissingId": "У этого заведения отсутствует идентификатор.",
+  "addService": "Добавить услугу",
+  "editService": "Редактировать услугу",
+  "createService": "Создать услугу",
+  "saveService": "Сохранить услугу",
+  "priceHint": "Цена",
+  "durationMinutesHint": "Длительность (минуты)",
+  "maxPerSlotHint": "Макс. за слот",
+  "pricingModel": "Модель ценообразования",
+  "perBooking": "За бронирование",
+  "perGuest": "За гостя",
+  "requiresApproval": "Требует подтверждения",
+  "enterValidServicePrice": "Введите корректную цену услуги.",
+  "enterValidDuration": "Введите корректную длительность.",
+  "enterValidSlotCapacity": "Введите корректную вместимость слота.",
+  "manageBusiness": "Управление: {name}",
+  "manageBusinessSubtitle": "Обновляйте данные заведения и расписание бронирований в одном месте.",
+  "verified": "Подтверждено",
+  "businessProfile": "Профиль заведения",
+  "subcategory": "Подкатегория",
+  "cuisineOrType": "Кухня или тип",
+  "priceRange": "Ценовой диапазон",
+  "latitude": "Широта",
+  "longitude": "Долгота",
+  "contactAndDiscovery": "Контакты и видимость",
+  "photoUrlsHint": "Ссылки на фото, через запятую",
+  "amenitiesHint": "Удобства, через запятую",
+  "tagsHint": "Теги, через запятую",
+  "whatsapp": "WhatsApp",
+  "instagram": "Instagram",
+  "listingVisible": "Заведение видно клиентам",
+  "listingHidden": "Заведение скрыто от поиска",
+  "bookableServices": "Доступные для бронирования услуги",
+  "bookableServicesDescription": "Эти услуги являются основным источником цен для бронирований и купонов.",
+  "noBookableServicesHint": "Услуг пока нет. Добавьте хотя бы одну, чтобы клиенты могли бронировать с реальными ценами.",
+  "weeklyAvailability": "Еженедельное расписание",
+  "weeklyAvailabilityHint": "Используйте 24-часовой формат, например 09:00 и 18:30. Оставьте поля перерывов пустыми, если они не нужны.",
+  "saveChanges": "Сохранить изменения",
+  "closedAllDay": "Выходной день",
+  "openTimeHint": "Открытие 09:00",
+  "closeTimeHint": "Закрытие 18:00",
+  "breaks": "Перерывы",
+  "addBreak": "Добавить перерыв",
+  "noBreaks": "Перерывов нет",
+  "startHint": "Начало",
+  "endHint": "Конец"
 }

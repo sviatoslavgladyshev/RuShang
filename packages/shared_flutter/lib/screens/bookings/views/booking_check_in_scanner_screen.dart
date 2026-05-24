@@ -4,6 +4,7 @@ import 'package:expandly/components/app_toast.dart';
 import 'package:expandly/components/custom_ui.dart';
 import 'package:expandly/components/shadcn_widgets.dart';
 import 'package:expandly/constants.dart';
+import 'package:expandly/l10n/app_localizations.dart';
 import 'package:expandly/route/custom_page_route.dart';
 import 'package:expandly/services/backend_api_service.dart';
 import 'package:expandly/services/service_request_service.dart';
@@ -61,7 +62,7 @@ class _BookingCheckInScannerScreenState
       if (!mounted) return;
       AppToast.show(
         context,
-        message: 'This QR code is not a booking check-in code.',
+        message: AppLocalizations.of(context)!.invalidQrCodeMessage,
       );
       await _restartScanner();
     } catch (error) {
@@ -108,10 +109,10 @@ class _BookingCheckInScannerScreenState
           booking: updated,
           eligible: false,
           code: 'booking-already-checked-in',
-          message: 'Booking checked in successfully.',
+          message: AppLocalizations.of(context)!.bookingCheckedInSuccess,
         );
       });
-      AppToast.show(context, message: 'Booking checked in successfully.');
+      AppToast.show(context, message: AppLocalizations.of(context)!.bookingCheckedInSuccess);
     } catch (error) {
       if (!mounted) return;
       AppToast.show(
@@ -138,9 +139,9 @@ class _BookingCheckInScannerScreenState
     final resolution = _resolution;
 
     return AppScaffold(
-      appBar: AppTopBar(
+      appBar: const AppTopBar(
         showBackButton: true,
-        title: const Text('Scan booking QR'),
+        title: Text('Scan booking QR'),
       ),
       body: Padding(
         padding: const EdgeInsets.all(defaultPadding),
@@ -267,7 +268,7 @@ class _BookingCheckInScannerScreenState
                             ),
                           ),
                         );
-                        if (!mounted) return;
+                        if (!context.mounted) return;
                         if (updated == true) {
                           Navigator.pop(context, true);
                         }

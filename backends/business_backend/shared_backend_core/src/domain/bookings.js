@@ -220,6 +220,7 @@ function buildBookingPayload(input, context) {
 
   return pickDefinedEntries({
     clientUserId: context.clientUserId,
+    userId: context.clientUserId,
     clientId: context.clientUserId,
     clientName: context.clientName,
     clientEmail: context.clientEmail,
@@ -230,6 +231,7 @@ function buildBookingPayload(input, context) {
     businessName: context.businessName,
     businessImage: context.businessImage,
     bookingDate,
+    date: bookingDate,
     bookingTime,
     startTime: context.startTime,
     endTime: context.endTime,
@@ -238,6 +240,7 @@ function buildBookingPayload(input, context) {
     partySize,
     notes: normalizeString(input.notes, {max: 2000, allowEmpty: true}) || null,
     status: 'pending',
+    requestedAt: admin.firestore.FieldValue.serverTimestamp(),
     source: normalizeString(input.source, {max: 40}) || context.source || 'client_app',
     serviceId: context.serviceId,
     serviceName,

@@ -338,7 +338,7 @@ class _DynamicCategoriesState extends State<_DynamicCategories> {
     if (_isLoading && !hasRemote) {
       return SizedBox(
         height: chipHeight,
-        child: Center(child: AppSpinner(size: 6)),
+        child: const Center(child: AppSpinner(size: 6)),
       );
     }
 

@@ -44,7 +44,7 @@ class _PartnershipOpportunitiesState extends State<PartnershipOpportunities> {
         });
       }
     } catch (e) {
-      print('Error loading businesses: $e');
+      debugPrint('Error loading businesses: $e');
       if (mounted) {
         setState(() {
           _isLoading = false;

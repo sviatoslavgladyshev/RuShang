@@ -1460,6 +1460,17 @@ class AppLocalizationsRu extends AppLocalizations {
   String get startConversation => 'Начните разговор';
 
   @override
+  String newMessageFrom(String name) {
+    return 'Новое сообщение от $name';
+  }
+
+  @override
+  String get messageRequired => 'Напишите сообщение перед отправкой.';
+
+  @override
+  String get failedToOpenChat => 'Не удалось открыть чат.';
+
+  @override
   String get lastMessage => 'Последнее сообщение';
 
   @override
@@ -1627,6 +1638,55 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get bookingRequestSent => 'Запрос на бронирование успешно отправлен!';
+
+  @override
+  String get partySize => 'Размер группы';
+
+  @override
+  String get guest => 'гость';
+
+  @override
+  String get guests => 'гостей';
+
+  @override
+  String get notes => 'Заметки';
+
+  @override
+  String get bookingNotesHint => 'Добавьте заметки или особые пожелания';
+
+  @override
+  String get bookingDateHint => 'ГГГГ-ММ-ДД';
+
+  @override
+  String get bookingTimeHint => 'ЧЧ:ММ';
+
+  @override
+  String get selectService => 'Выберите услугу';
+
+  @override
+  String get noAvailableTimes => 'На эту дату нет доступного времени.';
+
+  @override
+  String get confirmBooking => 'Подтвердить';
+
+  @override
+  String get rejectBooking => 'Отклонить';
+
+  @override
+  String get bookingUpdated => 'Бронирование обновлено.';
+
+  @override
+  String get failedToUpdateBooking => 'Не удалось обновить бронирование.';
+
+  @override
+  String get enterValidBookingDate => 'Введите корректную дату.';
+
+  @override
+  String get enterValidBookingTime => 'Введите корректное время.';
+
+  @override
+  String get chooseServiceToSeeTimes =>
+      'Выберите услугу, чтобы увидеть доступное время.';
 
   @override
   String get myRecentBookings => 'Мои недавние бронирования';
@@ -1959,6 +2019,45 @@ class AppLocalizationsRu extends AppLocalizations {
   String get chargeBalance => '+ Пополнить баланс';
 
   @override
+  String get requestPayment => 'Запросить платеж';
+
+  @override
+  String get paymentRequests => 'Запросы на оплату';
+
+  @override
+  String get paymentRequestAmount => 'Сумма';
+
+  @override
+  String get paymentRequestAmountHint => 'Введите сумму';
+
+  @override
+  String get submitPaymentRequest => 'Отправить запрос';
+
+  @override
+  String get paymentRequestSubmitted => 'Запрос на оплату отправлен.';
+
+  @override
+  String get paymentRequestFailed =>
+      'Не удалось отправить запрос. Попробуйте еще раз.';
+
+  @override
+  String get walletLoadFailed => 'Не удалось загрузить кошелек.';
+
+  @override
+  String get invalidPaymentAmount => 'Введите корректную сумму.';
+
+  @override
+  String get noPaymentRequests => 'Запросов на оплату пока нет.';
+
+  @override
+  String get approved => 'Одобрено';
+
+  @override
+  String requestedOn(String date) {
+    return 'Запрошено $date';
+  }
+
+  @override
   String get continueShopping => 'Продолжить покупки';
 
   @override
@@ -2269,4 +2368,180 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get areYouSure => 'Вы уверены?';
+
+  @override
+  String get noBookableServices =>
+      'У этого заведения пока нет доступных услуг для бронирования.';
+
+  @override
+  String get invalidQrCodeMessage =>
+      'Этот QR-код не является кодом регистрации для бронирования.';
+
+  @override
+  String get bookingCheckedInSuccess =>
+      'Бронирование успешно зарегистрировано.';
+
+  @override
+  String get chatArchived => 'Чат архивирован';
+
+  @override
+  String get failedToArchiveChat => 'Не удалось архивировать чат';
+
+  @override
+  String get unableToLoadAvailableTimes =>
+      'Не удалось загрузить доступное время.';
+
+  @override
+  String get noEligiblePartnerBusinesses =>
+      'Подходящих партнёрских заведений пока нет.';
+
+  @override
+  String couponApplied(String code) {
+    return 'Купон $code применён';
+  }
+
+  @override
+  String get businessMissingId =>
+      'У этого заведения отсутствует идентификатор.';
+
+  @override
+  String get addService => 'Добавить услугу';
+
+  @override
+  String get editService => 'Редактировать услугу';
+
+  @override
+  String get createService => 'Создать услугу';
+
+  @override
+  String get saveService => 'Сохранить услугу';
+
+  @override
+  String get priceHint => 'Цена';
+
+  @override
+  String get durationMinutesHint => 'Длительность (минуты)';
+
+  @override
+  String get maxPerSlotHint => 'Макс. за слот';
+
+  @override
+  String get pricingModel => 'Модель ценообразования';
+
+  @override
+  String get perBooking => 'За бронирование';
+
+  @override
+  String get perGuest => 'За гостя';
+
+  @override
+  String get requiresApproval => 'Требует подтверждения';
+
+  @override
+  String get enterValidServicePrice => 'Введите корректную цену услуги.';
+
+  @override
+  String get enterValidDuration => 'Введите корректную длительность.';
+
+  @override
+  String get enterValidSlotCapacity => 'Введите корректную вместимость слота.';
+
+  @override
+  String manageBusiness(String name) {
+    return 'Управление: $name';
+  }
+
+  @override
+  String get manageBusinessSubtitle =>
+      'Обновляйте данные заведения и расписание бронирований в одном месте.';
+
+  @override
+  String get verified => 'Подтверждено';
+
+  @override
+  String get businessProfile => 'Профиль заведения';
+
+  @override
+  String get subcategory => 'Подкатегория';
+
+  @override
+  String get cuisineOrType => 'Кухня или тип';
+
+  @override
+  String get priceRange => 'Ценовой диапазон';
+
+  @override
+  String get latitude => 'Широта';
+
+  @override
+  String get longitude => 'Долгота';
+
+  @override
+  String get contactAndDiscovery => 'Контакты и видимость';
+
+  @override
+  String get photoUrlsHint => 'Ссылки на фото, через запятую';
+
+  @override
+  String get amenitiesHint => 'Удобства, через запятую';
+
+  @override
+  String get tagsHint => 'Теги, через запятую';
+
+  @override
+  String get whatsapp => 'WhatsApp';
+
+  @override
+  String get instagram => 'Instagram';
+
+  @override
+  String get listingVisible => 'Заведение видно клиентам';
+
+  @override
+  String get listingHidden => 'Заведение скрыто от поиска';
+
+  @override
+  String get bookableServices => 'Доступные для бронирования услуги';
+
+  @override
+  String get bookableServicesDescription =>
+      'Эти услуги являются основным источником цен для бронирований и купонов.';
+
+  @override
+  String get noBookableServicesHint =>
+      'Услуг пока нет. Добавьте хотя бы одну, чтобы клиенты могли бронировать с реальными ценами.';
+
+  @override
+  String get weeklyAvailability => 'Еженедельное расписание';
+
+  @override
+  String get weeklyAvailabilityHint =>
+      'Используйте 24-часовой формат, например 09:00 и 18:30. Оставьте поля перерывов пустыми, если они не нужны.';
+
+  @override
+  String get saveChanges => 'Сохранить изменения';
+
+  @override
+  String get closedAllDay => 'Выходной день';
+
+  @override
+  String get openTimeHint => 'Открытие 09:00';
+
+  @override
+  String get closeTimeHint => 'Закрытие 18:00';
+
+  @override
+  String get breaks => 'Перерывы';
+
+  @override
+  String get addBreak => 'Добавить перерыв';
+
+  @override
+  String get noBreaks => 'Перерывов нет';
+
+  @override
+  String get startHint => 'Начало';
+
+  @override
+  String get endHint => 'Конец';
 }

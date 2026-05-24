@@ -4,7 +4,18 @@ const {createError} = require('../utils/httpError');
 async function loadUserProfile(req, res, next) {
   try {
     const snapshot = await collections.users().doc(req.user.uid).get();
-    req.userProfile = snapshot.exists ? {id: snapshot.id, ...snapshot.data()} : null;
+    if (snapshot.exists) {
+      req.userProfile = {id: snapshot.id, ...snapshot.data()};
+    } else if (process.env.RUSHANG_LOCAL_AUTH_DISABLED === 'true') {
+      req.userProfile = {
+        id: req.user.uid,
+        email: req.user.email,
+        accountType: req.headers['x-local-account-type'] || 'individual',
+        isLocal: true,
+      };
+    } else {
+      req.userProfile = null;
+    }
     next();
   } catch (error) {
     next(error);

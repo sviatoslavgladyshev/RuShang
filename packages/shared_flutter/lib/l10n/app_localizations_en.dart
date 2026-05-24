@@ -1448,6 +1448,17 @@ class AppLocalizationsEn extends AppLocalizations {
   String get startConversation => 'Start a conversation';
 
   @override
+  String newMessageFrom(String name) {
+    return 'New message from $name';
+  }
+
+  @override
+  String get messageRequired => 'Write a message before sending.';
+
+  @override
+  String get failedToOpenChat => 'Unable to open chat.';
+
+  @override
   String get lastMessage => 'Last Message';
 
   @override
@@ -1613,6 +1624,55 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get bookingRequestSent => 'Booking request sent successfully!';
+
+  @override
+  String get partySize => 'Party size';
+
+  @override
+  String get guest => 'guest';
+
+  @override
+  String get guests => 'guests';
+
+  @override
+  String get notes => 'Notes';
+
+  @override
+  String get bookingNotesHint => 'Add notes or special requests';
+
+  @override
+  String get bookingDateHint => 'YYYY-MM-DD';
+
+  @override
+  String get bookingTimeHint => 'HH:MM';
+
+  @override
+  String get selectService => 'Select service';
+
+  @override
+  String get noAvailableTimes => 'No available times for this date.';
+
+  @override
+  String get confirmBooking => 'Confirm';
+
+  @override
+  String get rejectBooking => 'Reject';
+
+  @override
+  String get bookingUpdated => 'Booking updated.';
+
+  @override
+  String get failedToUpdateBooking => 'Failed to update booking.';
+
+  @override
+  String get enterValidBookingDate => 'Enter a valid date.';
+
+  @override
+  String get enterValidBookingTime => 'Enter a valid time.';
+
+  @override
+  String get chooseServiceToSeeTimes =>
+      'Choose a service to see available times.';
 
   @override
   String get myRecentBookings => 'My Recent Bookings';
@@ -1943,6 +2003,45 @@ class AppLocalizationsEn extends AppLocalizations {
   String get chargeBalance => '+ Charge Balance';
 
   @override
+  String get requestPayment => 'Request payment';
+
+  @override
+  String get paymentRequests => 'Payment requests';
+
+  @override
+  String get paymentRequestAmount => 'Amount';
+
+  @override
+  String get paymentRequestAmountHint => 'Enter amount';
+
+  @override
+  String get submitPaymentRequest => 'Submit request';
+
+  @override
+  String get paymentRequestSubmitted => 'Payment request submitted.';
+
+  @override
+  String get paymentRequestFailed =>
+      'Payment request failed. Please try again.';
+
+  @override
+  String get walletLoadFailed => 'Unable to load wallet.';
+
+  @override
+  String get invalidPaymentAmount => 'Enter a valid amount.';
+
+  @override
+  String get noPaymentRequests => 'No payment requests yet.';
+
+  @override
+  String get approved => 'Approved';
+
+  @override
+  String requestedOn(String date) {
+    return 'Requested on $date';
+  }
+
+  @override
   String get continueShopping => 'Continue shopping';
 
   @override
@@ -2253,4 +2352,177 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get areYouSure => 'Are you sure?';
+
+  @override
+  String get noBookableServices =>
+      'This business has no bookable services yet.';
+
+  @override
+  String get invalidQrCodeMessage =>
+      'This QR code is not a booking check-in code.';
+
+  @override
+  String get bookingCheckedInSuccess => 'Booking checked in successfully.';
+
+  @override
+  String get chatArchived => 'Chat archived';
+
+  @override
+  String get failedToArchiveChat => 'Failed to archive chat';
+
+  @override
+  String get unableToLoadAvailableTimes => 'Unable to load available times.';
+
+  @override
+  String get noEligiblePartnerBusinesses =>
+      'No eligible partner businesses are available yet.';
+
+  @override
+  String couponApplied(String code) {
+    return 'Coupon $code applied';
+  }
+
+  @override
+  String get businessMissingId => 'This business is missing an id.';
+
+  @override
+  String get addService => 'Add service';
+
+  @override
+  String get editService => 'Edit service';
+
+  @override
+  String get createService => 'Create service';
+
+  @override
+  String get saveService => 'Save service';
+
+  @override
+  String get priceHint => 'Price';
+
+  @override
+  String get durationMinutesHint => 'Duration minutes';
+
+  @override
+  String get maxPerSlotHint => 'Max per slot';
+
+  @override
+  String get pricingModel => 'Pricing model';
+
+  @override
+  String get perBooking => 'Per booking';
+
+  @override
+  String get perGuest => 'Per guest';
+
+  @override
+  String get requiresApproval => 'Requires approval';
+
+  @override
+  String get enterValidServicePrice => 'Enter a valid service price.';
+
+  @override
+  String get enterValidDuration => 'Enter a valid duration.';
+
+  @override
+  String get enterValidSlotCapacity => 'Enter a valid slot capacity.';
+
+  @override
+  String manageBusiness(String name) {
+    return 'Manage $name';
+  }
+
+  @override
+  String get manageBusinessSubtitle =>
+      'Update your listing details and booking availability from one place.';
+
+  @override
+  String get verified => 'Verified';
+
+  @override
+  String get businessProfile => 'Business profile';
+
+  @override
+  String get subcategory => 'Subcategory';
+
+  @override
+  String get cuisineOrType => 'Cuisine or type';
+
+  @override
+  String get priceRange => 'Price range';
+
+  @override
+  String get latitude => 'Latitude';
+
+  @override
+  String get longitude => 'Longitude';
+
+  @override
+  String get contactAndDiscovery => 'Contact and discovery';
+
+  @override
+  String get photoUrlsHint => 'Photo URLs, comma separated';
+
+  @override
+  String get amenitiesHint => 'Amenities, comma separated';
+
+  @override
+  String get tagsHint => 'Tags, comma separated';
+
+  @override
+  String get whatsapp => 'WhatsApp';
+
+  @override
+  String get instagram => 'Instagram';
+
+  @override
+  String get listingVisible => 'Listing is visible to clients';
+
+  @override
+  String get listingHidden => 'Listing is hidden from discovery';
+
+  @override
+  String get bookableServices => 'Bookable services';
+
+  @override
+  String get bookableServicesDescription =>
+      'These services are the authoritative booking and coupon pricing source.';
+
+  @override
+  String get noBookableServicesHint =>
+      'No bookable services yet. Add at least one so clients can book with real pricing.';
+
+  @override
+  String get weeklyAvailability => 'Weekly availability';
+
+  @override
+  String get weeklyAvailabilityHint =>
+      'Use 24-hour time like 09:00 and 18:30. Leave break fields empty if you do not need them.';
+
+  @override
+  String get saveChanges => 'Save Changes';
+
+  @override
+  String get closedAllDay => 'Closed all day';
+
+  @override
+  String get openTimeHint => 'Open 09:00';
+
+  @override
+  String get closeTimeHint => 'Close 18:00';
+
+  @override
+  String get breaks => 'Breaks';
+
+  @override
+  String get addBreak => 'Add break';
+
+  @override
+  String get noBreaks => 'No breaks';
+
+  @override
+  String get startHint => 'Start';
+
+  @override
+  String get endHint => 'End';
 }

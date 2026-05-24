@@ -1,6 +1,7 @@
 import 'dart:io';
 
 import 'package:flutter/material.dart';
+import 'package:hugeicons/hugeicons.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:expandly/components/app_toast.dart';
 import 'package:expandly/components/custom_ui.dart';
@@ -68,6 +69,13 @@ class _MyBusinessesScreenState extends State<MyBusinessesScreen> {
     return ordered;
   }
 
+  // TODO(ui-migrator): _categoryIcon returns Material IconData — migrate to HugeIcons.
+  // Suggested HugeIcons mappings: entertainment→strokeRoundedGameController01,
+  // restaurants→strokeRoundedRestaurant01, services→strokeRoundedTools,
+  // shops→strokeRoundedStore01, businesses→strokeRoundedBuilding03,
+  // education→strokeRoundedGraduationScroll, health→strokeRoundedHospital01,
+  // sports→strokeRoundedBasketball01, beauty→strokeRoundedFlower01,
+  // default→strokeRoundedGrid01
   IconData _categoryIcon(String category, AppLocalizations l10n) {
     if (category == l10n.entertainment) return Icons.local_activity_outlined;
     if (category == l10n.restaurants) return Icons.restaurant_outlined;
@@ -92,7 +100,8 @@ class _MyBusinessesScreenState extends State<MyBusinessesScreen> {
         actions: [
           AppIconButton(
             onPressed: _openBusinessCreator,
-            tooltip: 'Add business',
+            tooltip: l10n.addBusiness,
+            // TODO(ui-migrator): Replace Icons.add_business_outlined with HugeIcons equivalent (e.g. HugeIcons.strokeRoundedStore04)
             icon: const Icon(Icons.add_business_outlined),
           ),
         ],
@@ -103,6 +112,7 @@ class _MyBusinessesScreenState extends State<MyBusinessesScreen> {
               ? _MyBusinessesEmptyState(
                   onAddBusiness: _openBusinessCreator,
                 )
+              // TODO(ui-migrator): Replace RefreshIndicator with AppPullToRefresh once ListView variant is supported
               : RefreshIndicator(
                   onRefresh: _loadBusinesses,
                   child: ListView.builder(

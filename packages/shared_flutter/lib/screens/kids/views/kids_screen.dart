@@ -33,7 +33,7 @@ class _KidsScreenState extends State<KidsScreen> {
         });
       }
     } catch (e) {
-      print('Error loading businesses: $e');
+      debugPrint('Error loading businesses: $e');
       if (mounted) {
         setState(() {
           _isLoading = false;

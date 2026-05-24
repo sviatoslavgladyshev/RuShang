@@ -33,7 +33,7 @@ class _CategoriesModalState extends State<CategoriesModal> {
         });
       }
     } catch (e) {
-      print('Error loading categories: $e');
+      debugPrint('Error loading categories: $e');
       if (mounted) {
         setState(() {
           _isLoading = false;

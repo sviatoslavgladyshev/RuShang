@@ -169,7 +169,7 @@ class BookingDetailsScreen extends StatelessWidget {
                         style: Theme.of(context).textTheme.bodySmall),
                     const SizedBox(height: 4),
                     Text(
-                      dateTimeFormat.format(request.createdAt!),
+                      dateTimeFormat.format(request.createdAt),
                       style: Theme.of(context)
                           .textTheme
                           .bodyMedium

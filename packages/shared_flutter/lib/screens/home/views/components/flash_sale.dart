@@ -38,7 +38,7 @@ class _FlashSaleState extends State<FlashSale> {
         });
       }
     } catch (e) {
-      print('Error loading featured businesses: $e');
+      debugPrint('Error loading featured businesses: $e');
       if (mounted) {
         setState(() {
           _isLoading = false;

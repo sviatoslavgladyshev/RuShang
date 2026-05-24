@@ -1,9 +1,7 @@
-import 'dart:ui';
 import 'package:flutter/material.dart';
 import 'package:expandly/components/custom_ui.dart';
 import 'package:expandly/components/app_toast.dart';
 import 'package:intl/intl.dart';
-import 'package:expandly/constants.dart';
 import 'package:expandly/l10n/app_localizations.dart';
 import 'package:expandly/services/business_offer_service.dart';
 import 'package:expandly/components/network_image_with_loader.dart';
@@ -1053,18 +1051,16 @@ class _ShadcnBadge extends StatelessWidget {
   final String label;
   final bool isDestructive;
   final bool isSuccess;
-  final bool isOutline;
 
   const _ShadcnBadge({
     required this.label,
     this.isDestructive = false,
     this.isSuccess = false,
-    this.isOutline = false,
   });
 
   @override
   Widget build(BuildContext context) {
-    Color bg, text, border;
+    Color bg, text;
     final isDark = Theme.of(context).brightness == Brightness.dark;
 
     if (isDestructive) {
@@ -1072,22 +1068,14 @@ class _ShadcnBadge extends StatelessWidget {
           ? const Color(0xFF7F1D1D).withValues(alpha: 0.9)
           : const Color(0xFFFEF2F2);
       text = isDark ? const Color(0xFFFCA5A5) : const Color(0xFFDC2626);
-      border = Colors.transparent;
     } else if (isSuccess) {
       bg = isDark
           ? const Color(0xFF064E3B).withValues(alpha: 0.9)
           : const Color(0xFFECFDF5);
       text = isDark ? const Color(0xFF34D399) : const Color(0xFF059669);
-      border = Colors.transparent;
     } else {
       bg = isDark ? const Color(0xFF27272A) : const Color(0xFFF4F4F5);
       text = isDark ? const Color(0xFFFAFAFA) : const Color(0xFF09090B);
-      border = Colors.transparent;
-    }
-
-    if (isOutline) {
-      border = text.withValues(alpha: 0.3);
-      bg = Colors.transparent;
     }
 
     return Container(
@@ -1095,7 +1083,6 @@ class _ShadcnBadge extends StatelessWidget {
       decoration: BoxDecoration(
         color: bg,
         borderRadius: BorderRadius.circular(99),
-        border: Border.all(color: border),
       ),
       child: Text(
         label,

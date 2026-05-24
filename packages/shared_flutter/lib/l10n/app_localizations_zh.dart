@@ -1398,6 +1398,17 @@ class AppLocalizationsZh extends AppLocalizations {
   String get startConversation => '开始对话';
 
   @override
+  String newMessageFrom(String name) {
+    return '来自$name的新消息';
+  }
+
+  @override
+  String get messageRequired => '请先写一条消息。';
+
+  @override
+  String get failedToOpenChat => '无法打开聊天。';
+
+  @override
   String get lastMessage => '最后一条消息';
 
   @override
@@ -1561,6 +1572,54 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get bookingRequestSent => '预约请求已成功发送！';
+
+  @override
+  String get partySize => '人数';
+
+  @override
+  String get guest => '位客人';
+
+  @override
+  String get guests => '位客人';
+
+  @override
+  String get notes => '备注';
+
+  @override
+  String get bookingNotesHint => '添加备注或特殊要求';
+
+  @override
+  String get bookingDateHint => 'YYYY-MM-DD';
+
+  @override
+  String get bookingTimeHint => 'HH:MM';
+
+  @override
+  String get selectService => '选择服务';
+
+  @override
+  String get noAvailableTimes => '该日期没有可用时间。';
+
+  @override
+  String get confirmBooking => '确认';
+
+  @override
+  String get rejectBooking => '拒绝';
+
+  @override
+  String get bookingUpdated => '预约已更新。';
+
+  @override
+  String get failedToUpdateBooking => '无法更新预约。';
+
+  @override
+  String get enterValidBookingDate => '请输入有效日期。';
+
+  @override
+  String get enterValidBookingTime => '请输入有效时间。';
+
+  @override
+  String get chooseServiceToSeeTimes => '选择服务以查看可用时间。';
 
   @override
   String get myRecentBookings => '我的最近预约';
@@ -1886,6 +1945,44 @@ class AppLocalizationsZh extends AppLocalizations {
   String get chargeBalance => '+ 充值余额';
 
   @override
+  String get requestPayment => '请求付款';
+
+  @override
+  String get paymentRequests => '付款请求';
+
+  @override
+  String get paymentRequestAmount => '金额';
+
+  @override
+  String get paymentRequestAmountHint => '输入金额';
+
+  @override
+  String get submitPaymentRequest => '提交请求';
+
+  @override
+  String get paymentRequestSubmitted => '付款请求已提交。';
+
+  @override
+  String get paymentRequestFailed => '付款请求失败。请重试。';
+
+  @override
+  String get walletLoadFailed => '无法加载钱包。';
+
+  @override
+  String get invalidPaymentAmount => '请输入有效金额。';
+
+  @override
+  String get noPaymentRequests => '暂无付款请求。';
+
+  @override
+  String get approved => '已批准';
+
+  @override
+  String requestedOn(String date) {
+    return '请求日期 $date';
+  }
+
+  @override
   String get continueShopping => '继续购物';
 
   @override
@@ -2193,4 +2290,171 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get areYouSure => '你确定吗?';
+
+  @override
+  String get noBookableServices => '该商家目前没有可预约的服务。';
+
+  @override
+  String get invalidQrCodeMessage => '此二维码不是预约签到码。';
+
+  @override
+  String get bookingCheckedInSuccess => '预约签到成功。';
+
+  @override
+  String get chatArchived => '聊天已归档';
+
+  @override
+  String get failedToArchiveChat => '归档聊天失败';
+
+  @override
+  String get unableToLoadAvailableTimes => '无法加载可用时间。';
+
+  @override
+  String get noEligiblePartnerBusinesses => '暂无符合条件的合作商家。';
+
+  @override
+  String couponApplied(String code) {
+    return '优惠券 $code 已应用';
+  }
+
+  @override
+  String get businessMissingId => '此商家缺少 ID。';
+
+  @override
+  String get addService => '添加服务';
+
+  @override
+  String get editService => '编辑服务';
+
+  @override
+  String get createService => '创建服务';
+
+  @override
+  String get saveService => '保存服务';
+
+  @override
+  String get priceHint => '价格';
+
+  @override
+  String get durationMinutesHint => '时长（分钟）';
+
+  @override
+  String get maxPerSlotHint => '每时段最大人数';
+
+  @override
+  String get pricingModel => '定价模式';
+
+  @override
+  String get perBooking => '按预约收费';
+
+  @override
+  String get perGuest => '按人数收费';
+
+  @override
+  String get requiresApproval => '需要审批';
+
+  @override
+  String get enterValidServicePrice => '请输入有效的服务价格。';
+
+  @override
+  String get enterValidDuration => '请输入有效的时长。';
+
+  @override
+  String get enterValidSlotCapacity => '请输入有效的时段容量。';
+
+  @override
+  String manageBusiness(String name) {
+    return '管理：$name';
+  }
+
+  @override
+  String get manageBusinessSubtitle => '在一个地方更新您的商家信息和预约时间表。';
+
+  @override
+  String get verified => '已认证';
+
+  @override
+  String get businessProfile => '商家资料';
+
+  @override
+  String get subcategory => '子类别';
+
+  @override
+  String get cuisineOrType => '菜系或类型';
+
+  @override
+  String get priceRange => '价格范围';
+
+  @override
+  String get latitude => '纬度';
+
+  @override
+  String get longitude => '经度';
+
+  @override
+  String get contactAndDiscovery => '联系方式与曝光设置';
+
+  @override
+  String get photoUrlsHint => '照片链接，用逗号分隔';
+
+  @override
+  String get amenitiesHint => '设施，用逗号分隔';
+
+  @override
+  String get tagsHint => '标签，用逗号分隔';
+
+  @override
+  String get whatsapp => 'WhatsApp';
+
+  @override
+  String get instagram => 'Instagram';
+
+  @override
+  String get listingVisible => '商家对客户可见';
+
+  @override
+  String get listingHidden => '商家已从搜索中隐藏';
+
+  @override
+  String get bookableServices => '可预约服务';
+
+  @override
+  String get bookableServicesDescription => '这些服务是预约和优惠券定价的权威来源。';
+
+  @override
+  String get noBookableServicesHint => '暂无可预约服务。请添加至少一项，以便客户按真实价格预约。';
+
+  @override
+  String get weeklyAvailability => '每周时间表';
+
+  @override
+  String get weeklyAvailabilityHint =>
+      '请使用24小时制，例如 09:00 和 18:30。如不需要休息时间，请留空。';
+
+  @override
+  String get saveChanges => '保存更改';
+
+  @override
+  String get closedAllDay => '全天休息';
+
+  @override
+  String get openTimeHint => '开门 09:00';
+
+  @override
+  String get closeTimeHint => '关门 18:00';
+
+  @override
+  String get breaks => '休息时段';
+
+  @override
+  String get addBreak => '添加休息';
+
+  @override
+  String get noBreaks => '无休息';
+
+  @override
+  String get startHint => '开始';
+
+  @override
+  String get endHint => '结束';
 }

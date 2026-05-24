@@ -1,86 +1,87 @@
-import 'package:flutter/material.dart';
 import 'package:expandly/components/custom_ui.dart';
-import 'package:flutter_svg/flutter_svg.dart';
-import 'package:expandly/components/business/secondary_business_card.dart';
-
-import '../../../../constants.dart';
+import 'package:expandly/constants.dart';
+import 'package:expandly/l10n/app_localizations.dart';
+import 'package:expandly/services/wallet_service.dart';
+import 'package:flutter/widgets.dart';
+import 'package:hugeicons/hugeicons.dart';
+import 'package:intl/intl.dart';
 
 class WalletHistoryCard extends StatelessWidget {
   const WalletHistoryCard({
     super.key,
-    this.isReturn = false,
-    required this.date,
-    required this.amount,
-    required this.products,
+    required this.request,
   });
 
-  final bool isReturn;
-  final String date;
-  final double amount;
-  final List products;
+  final PaymentRequest request;
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      decoration: BoxDecoration(
-        borderRadius:
-            const BorderRadius.all(Radius.circular(defaultBorderRadious)),
-        border: Border.all(color: Theme.of(context).dividerColor),
-      ),
-      child: Column(
-        children: [
-          AppListTile(
-            minLeadingWidth: 24,
-            leading: SvgPicture.asset(
-              isReturn ? "assets/icons/Return.svg" : "assets/icons/Product.svg",
-              colorFilter: ColorFilter.mode(
-                Theme.of(context).iconTheme.color!,
-                BlendMode.srcIn,
-              ),
-              height: 24,
-              width: 24,
-            ),
-            title: Text(
-                isReturn ? "Возврат" : "Посещение"), // TODO: Use localization
-            subtitle: Padding(
-              padding: const EdgeInsets.only(top: defaultPadding / 4),
-              child: Text(
-                date,
-                style: TextStyle(
-                    fontSize: 12,
-                    color: Theme.of(context).textTheme.bodyMedium!.color),
-              ),
-            ),
-            trailing: Text(
-              isReturn
-                  ? "+ ¥${amount.toStringAsFixed(2)}"
-                  : "- ¥${amount.toStringAsFixed(2)}",
-              style: Theme.of(context)
-                  .textTheme
-                  .titleSmall!
-                  .copyWith(color: isReturn ? successColor : errorColor),
+    final l10n = AppLocalizations.of(context)!;
+    final locale = Localizations.localeOf(context).toString();
+    final amount = NumberFormat.simpleCurrency(
+      locale: locale,
+      name: request.currency,
+    ).format(request.amount);
+    final date = request.createdAt == null
+        ? null
+        : DateFormat.yMMMd(locale).format(request.createdAt!);
+
+    return AppCard(
+      borderRadius: defaultBorderRadious,
+      boxShadow: const [],
+      padding: EdgeInsets.zero,
+      child: AppListTile(
+        minLeadingWidth: 36,
+        leading: Container(
+          width: 36,
+          height: 36,
+          decoration: BoxDecoration(
+            color: _statusColor(request.status).withValues(alpha: 0.12),
+            borderRadius: BorderRadius.circular(8),
+          ),
+          child: Center(
+            child: HugeIcon(
+              icon: _statusIcon(request.status),
+              color: _statusColor(request.status),
+              size: 20,
             ),
           ),
-          const AppDivider(height: 1),
-          const SizedBox(height: defaultPadding),
-          ...List.generate(
-            products.length,
-            (index) => Padding(
-              padding: const EdgeInsets.only(
-                  bottom: defaultPadding,
-                  left: defaultPadding,
-                  right: defaultPadding),
-              child: SecondaryBusinessCard(
-                image: products[index].image,
-                category: products[index].category,
-                title: products[index].title,
-                rating: products[index].rating,
-                reviewCount: products[index].reviewCount,
-              ),
-            ),
+        ),
+        title: Text(amount),
+        subtitle: date == null ? null : Text(l10n.requestedOn(date)),
+        trailing: Text(
+          _statusLabel(l10n, request.status),
+          style: TextStyle(
+            color: _statusColor(request.status),
+            fontSize: 12,
+            fontWeight: FontWeight.w700,
           ),
-        ],
+        ),
       ),
     );
+  }
+
+  String _statusLabel(AppLocalizations l10n, String status) {
+    return switch (status) {
+      PaymentRequestStatus.approved => l10n.approved,
+      PaymentRequestStatus.rejected => l10n.rejected,
+      _ => l10n.pending,
+    };
+  }
+
+  List<List<dynamic>> _statusIcon(String status) {
+    return switch (status) {
+      PaymentRequestStatus.approved => HugeIcons.strokeRoundedTick02,
+      PaymentRequestStatus.rejected => HugeIcons.strokeRoundedCancel01,
+      _ => HugeIcons.strokeRoundedClock01,
+    };
+  }
+
+  Color _statusColor(String status) {
+    return switch (status) {
+      PaymentRequestStatus.approved => successColor,
+      PaymentRequestStatus.rejected => errorColor,
+      _ => warningColor,
+    };
   }
 }

@@ -41,7 +41,7 @@ class HomeSkeleton extends StatelessWidget {
   Widget _buildSectionTitleSkeleton(BuildContext context,
       {double width = 120}) {
     return Padding(
-      padding: EdgeInsets.symmetric(horizontal: defaultPadding),
+      padding: const EdgeInsets.symmetric(horizontal: defaultPadding),
       child: _SkeletonBox(
         width: width,
         height: 16,
@@ -175,7 +175,7 @@ class _SkeletonRecommendationCard extends StatelessWidget {
     final contentHeight =
         _HomeSkeletonMetrics.recommendationContentHeight(width);
     final badgeHeight = _HomeSkeletonMetrics.recommendationBadgeHeight(width);
-    return Container(
+    return SizedBox(
       width: width,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -197,15 +197,15 @@ class _SkeletonRecommendationCard extends StatelessWidget {
                   height: imageHeight,
                   borderRadius: defaultBorderRadious,
                 ),
-                Expanded(
+                const Expanded(
                   child: Padding(
-                    padding: const EdgeInsets.symmetric(
+                    padding: EdgeInsets.symmetric(
                       horizontal: 10,
                       vertical: 6,
                     ),
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
-                      children: const [
+                      children: [
                         _SkeletonBox(
                           width: 54,
                           height: 9,
@@ -268,12 +268,12 @@ class _SkeletonTrendingCard extends StatelessWidget {
             height: imageHeight,
             borderRadius: defaultBorderRadious,
           ),
-          Expanded(
+          const Expanded(
             child: Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+              padding: EdgeInsets.symmetric(horizontal: 10, vertical: 6),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
-                children: const [
+                children: [
                   _SkeletonBox(
                     width: 50,
                     height: 9,

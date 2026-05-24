@@ -38,7 +38,7 @@ class _BestSellersState extends State<BestSellers> {
         });
       }
     } catch (e) {
-      print('Error loading recommended businesses: $e');
+      debugPrint('Error loading recommended businesses: $e');
       if (mounted) {
         setState(() {
           _isLoading = false;

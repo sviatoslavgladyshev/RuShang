@@ -41,7 +41,7 @@ class _B2BOffersScreenState extends State<B2BOffersScreen> {
         });
       }
     } catch (e) {
-      print('Error loading B2B offers: $e');
+      debugPrint('Error loading B2B offers: $e');
       if (mounted) {
         setState(() => _isLoading = false);
       }

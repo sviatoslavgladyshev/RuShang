@@ -18,6 +18,8 @@ extension _MyBusinessesScreenCreateSheet on _MyBusinessesScreenState {
     File? selectedImage;
     bool isSaving = false;
 
+    // TODO(ui-migrator): Migrate showModalBottomSheet to showAppBottomSheet once StatefulBuilder
+    // returning a typed value is supported by the custom wrapper.
     final saved = await showModalBottomSheet<bool>(
       context: context,
       isScrollControlled: true,
@@ -285,7 +287,7 @@ extension _MyBusinessesScreenCreateSheet on _MyBusinessesScreenState {
                                   _CreateBusinessField(
                                     controller: emailController,
                                     label: l10n.emailLabel,
-                                    hintText: 'hello@example.com',
+                                    hintText: l10n.enterYourEmail,
                                     icon: Icons.mail_outline,
                                     keyboardType: TextInputType.emailAddress,
                                   ),
@@ -293,7 +295,7 @@ extension _MyBusinessesScreenCreateSheet on _MyBusinessesScreenState {
                                   _CreateBusinessField(
                                     controller: websiteController,
                                     label: l10n.websiteLabel,
-                                    hintText: 'https://example.com',
+                                    hintText: l10n.hintWebsite,
                                     icon: Icons.language_outlined,
                                     keyboardType: TextInputType.url,
                                     errorText: websiteError,

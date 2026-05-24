@@ -104,7 +104,7 @@ class _CreateB2BOfferScreenState extends State<CreateB2BOfferScreen> {
         }
       }
     } catch (e) {
-      print('Error creating B2B offer: $e');
+      debugPrint('Error creating B2B offer: $e');
       if (mounted) {
         final l10n = AppLocalizations.of(context)!;
         AppToast.show(context, message: l10n.errorOccurred);

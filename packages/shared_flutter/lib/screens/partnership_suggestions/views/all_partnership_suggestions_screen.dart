@@ -54,7 +54,7 @@ class _AllPartnershipSuggestionsScreenState extends State<AllPartnershipSuggesti
         });
       }
     } catch (e) {
-      print('Error loading partnership suggestions: $e');
+      debugPrint('Error loading partnership suggestions: $e');
       if (mounted) {
         setState(() {
           _error = e.toString();

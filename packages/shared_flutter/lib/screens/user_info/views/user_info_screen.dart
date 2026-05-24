@@ -47,7 +47,7 @@ class _UserInfoScreenState extends State<UserInfoScreen> {
             final business = await BusinessService.getBusinessById(businessId);
             businessLogoUrl = business?.image;
           } catch (e) {
-            print('Error fetching business logo: $e');
+            debugPrint('Error fetching business logo: $e');
           }
         }
       }
@@ -69,7 +69,7 @@ class _UserInfoScreenState extends State<UserInfoScreen> {
         _isLoading = false;
       });
     } catch (e) {
-      print('Error loading user data: $e');
+      debugPrint('Error loading user data: $e');
       setState(() {
         _isLoading = false;
       });

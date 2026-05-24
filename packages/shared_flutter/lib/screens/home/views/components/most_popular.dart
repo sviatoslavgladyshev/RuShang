@@ -37,7 +37,7 @@ class _MostPopularState extends State<MostPopular> {
         });
       }
     } catch (e) {
-      print('Error loading popular businesses: $e');
+      debugPrint('Error loading popular businesses: $e');
       if (mounted) {
         setState(() {
           _isLoading = false;

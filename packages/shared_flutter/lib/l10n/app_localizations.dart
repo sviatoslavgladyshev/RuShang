@@ -2830,6 +2830,24 @@ abstract class AppLocalizations {
   /// **'Start a conversation'**
   String get startConversation;
 
+  /// Notification title for a new chat message
+  ///
+  /// In en, this message translates to:
+  /// **'New message from {name}'**
+  String newMessageFrom(String name);
+
+  /// Validation message when trying to send an empty chat message
+  ///
+  /// In en, this message translates to:
+  /// **'Write a message before sending.'**
+  String get messageRequired;
+
+  /// Error message when a chat cannot be opened
+  ///
+  /// In en, this message translates to:
+  /// **'Unable to open chat.'**
+  String get failedToOpenChat;
+
   /// Label for the last message in a conversation
   ///
   /// In en, this message translates to:
@@ -3159,6 +3177,102 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Booking request sent successfully!'**
   String get bookingRequestSent;
+
+  /// No description provided for @partySize.
+  ///
+  /// In en, this message translates to:
+  /// **'Party size'**
+  String get partySize;
+
+  /// No description provided for @guest.
+  ///
+  /// In en, this message translates to:
+  /// **'guest'**
+  String get guest;
+
+  /// No description provided for @guests.
+  ///
+  /// In en, this message translates to:
+  /// **'guests'**
+  String get guests;
+
+  /// No description provided for @notes.
+  ///
+  /// In en, this message translates to:
+  /// **'Notes'**
+  String get notes;
+
+  /// No description provided for @bookingNotesHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Add notes or special requests'**
+  String get bookingNotesHint;
+
+  /// No description provided for @bookingDateHint.
+  ///
+  /// In en, this message translates to:
+  /// **'YYYY-MM-DD'**
+  String get bookingDateHint;
+
+  /// No description provided for @bookingTimeHint.
+  ///
+  /// In en, this message translates to:
+  /// **'HH:MM'**
+  String get bookingTimeHint;
+
+  /// No description provided for @selectService.
+  ///
+  /// In en, this message translates to:
+  /// **'Select service'**
+  String get selectService;
+
+  /// No description provided for @noAvailableTimes.
+  ///
+  /// In en, this message translates to:
+  /// **'No available times for this date.'**
+  String get noAvailableTimes;
+
+  /// No description provided for @confirmBooking.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm'**
+  String get confirmBooking;
+
+  /// No description provided for @rejectBooking.
+  ///
+  /// In en, this message translates to:
+  /// **'Reject'**
+  String get rejectBooking;
+
+  /// No description provided for @bookingUpdated.
+  ///
+  /// In en, this message translates to:
+  /// **'Booking updated.'**
+  String get bookingUpdated;
+
+  /// No description provided for @failedToUpdateBooking.
+  ///
+  /// In en, this message translates to:
+  /// **'Failed to update booking.'**
+  String get failedToUpdateBooking;
+
+  /// No description provided for @enterValidBookingDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a valid date.'**
+  String get enterValidBookingDate;
+
+  /// No description provided for @enterValidBookingTime.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a valid time.'**
+  String get enterValidBookingTime;
+
+  /// No description provided for @chooseServiceToSeeTimes.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a service to see available times.'**
+  String get chooseServiceToSeeTimes;
 
   /// No description provided for @myRecentBookings.
   ///
@@ -3790,6 +3904,78 @@ abstract class AppLocalizations {
   /// **'+ Charge Balance'**
   String get chargeBalance;
 
+  /// No description provided for @requestPayment.
+  ///
+  /// In en, this message translates to:
+  /// **'Request payment'**
+  String get requestPayment;
+
+  /// No description provided for @paymentRequests.
+  ///
+  /// In en, this message translates to:
+  /// **'Payment requests'**
+  String get paymentRequests;
+
+  /// No description provided for @paymentRequestAmount.
+  ///
+  /// In en, this message translates to:
+  /// **'Amount'**
+  String get paymentRequestAmount;
+
+  /// No description provided for @paymentRequestAmountHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter amount'**
+  String get paymentRequestAmountHint;
+
+  /// No description provided for @submitPaymentRequest.
+  ///
+  /// In en, this message translates to:
+  /// **'Submit request'**
+  String get submitPaymentRequest;
+
+  /// No description provided for @paymentRequestSubmitted.
+  ///
+  /// In en, this message translates to:
+  /// **'Payment request submitted.'**
+  String get paymentRequestSubmitted;
+
+  /// No description provided for @paymentRequestFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Payment request failed. Please try again.'**
+  String get paymentRequestFailed;
+
+  /// No description provided for @walletLoadFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Unable to load wallet.'**
+  String get walletLoadFailed;
+
+  /// No description provided for @invalidPaymentAmount.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a valid amount.'**
+  String get invalidPaymentAmount;
+
+  /// No description provided for @noPaymentRequests.
+  ///
+  /// In en, this message translates to:
+  /// **'No payment requests yet.'**
+  String get noPaymentRequests;
+
+  /// No description provided for @approved.
+  ///
+  /// In en, this message translates to:
+  /// **'Approved'**
+  String get approved;
+
+  /// Payment request creation date
+  ///
+  /// In en, this message translates to:
+  /// **'Requested on {date}'**
+  String requestedOn(String date);
+
   /// No description provided for @continueShopping.
   ///
   /// In en, this message translates to:
@@ -4395,6 +4581,330 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Are you sure?'**
   String get areYouSure;
+
+  /// Message shown when a business has no services available for booking
+  ///
+  /// In en, this message translates to:
+  /// **'This business has no bookable services yet.'**
+  String get noBookableServices;
+
+  /// Error shown when a scanned QR code is not a valid check-in QR code
+  ///
+  /// In en, this message translates to:
+  /// **'This QR code is not a booking check-in code.'**
+  String get invalidQrCodeMessage;
+
+  /// Success message after a booking is checked in
+  ///
+  /// In en, this message translates to:
+  /// **'Booking checked in successfully.'**
+  String get bookingCheckedInSuccess;
+
+  /// Confirmation message after archiving a chat
+  ///
+  /// In en, this message translates to:
+  /// **'Chat archived'**
+  String get chatArchived;
+
+  /// Error message when archiving a chat fails
+  ///
+  /// In en, this message translates to:
+  /// **'Failed to archive chat'**
+  String get failedToArchiveChat;
+
+  /// Error message when available booking times cannot be loaded
+  ///
+  /// In en, this message translates to:
+  /// **'Unable to load available times.'**
+  String get unableToLoadAvailableTimes;
+
+  /// Message shown when no partner businesses are available for B2B offers
+  ///
+  /// In en, this message translates to:
+  /// **'No eligible partner businesses are available yet.'**
+  String get noEligiblePartnerBusinesses;
+
+  /// Confirmation message when a coupon is applied
+  ///
+  /// In en, this message translates to:
+  /// **'Coupon {code} applied'**
+  String couponApplied(String code);
+
+  /// Error shown when a business record has no id
+  ///
+  /// In en, this message translates to:
+  /// **'This business is missing an id.'**
+  String get businessMissingId;
+
+  /// Button label to add a new bookable service
+  ///
+  /// In en, this message translates to:
+  /// **'Add service'**
+  String get addService;
+
+  /// Sheet title when editing an existing bookable service
+  ///
+  /// In en, this message translates to:
+  /// **'Edit service'**
+  String get editService;
+
+  /// Button label to create a new bookable service
+  ///
+  /// In en, this message translates to:
+  /// **'Create service'**
+  String get createService;
+
+  /// Button label to save changes to an existing bookable service
+  ///
+  /// In en, this message translates to:
+  /// **'Save service'**
+  String get saveService;
+
+  /// Hint text for the service price input field
+  ///
+  /// In en, this message translates to:
+  /// **'Price'**
+  String get priceHint;
+
+  /// Hint text for the service duration input field
+  ///
+  /// In en, this message translates to:
+  /// **'Duration minutes'**
+  String get durationMinutesHint;
+
+  /// Hint text for the max bookings per slot input field
+  ///
+  /// In en, this message translates to:
+  /// **'Max per slot'**
+  String get maxPerSlotHint;
+
+  /// Label for the pricing model selector
+  ///
+  /// In en, this message translates to:
+  /// **'Pricing model'**
+  String get pricingModel;
+
+  /// Pricing model option: fixed price per booking
+  ///
+  /// In en, this message translates to:
+  /// **'Per booking'**
+  String get perBooking;
+
+  /// Pricing model option: price multiplied by party size
+  ///
+  /// In en, this message translates to:
+  /// **'Per guest'**
+  String get perGuest;
+
+  /// Toggle label for whether a service requires manual approval
+  ///
+  /// In en, this message translates to:
+  /// **'Requires approval'**
+  String get requiresApproval;
+
+  /// Validation error for an invalid or missing service price
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a valid service price.'**
+  String get enterValidServicePrice;
+
+  /// Validation error for an invalid or missing service duration
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a valid duration.'**
+  String get enterValidDuration;
+
+  /// Validation error for an invalid or missing slot capacity
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a valid slot capacity.'**
+  String get enterValidSlotCapacity;
+
+  /// Title of the business editor sheet
+  ///
+  /// In en, this message translates to:
+  /// **'Manage {name}'**
+  String manageBusiness(String name);
+
+  /// Subtitle of the business editor sheet
+  ///
+  /// In en, this message translates to:
+  /// **'Update your listing details and booking availability from one place.'**
+  String get manageBusinessSubtitle;
+
+  /// Badge shown when a business is verified
+  ///
+  /// In en, this message translates to:
+  /// **'Verified'**
+  String get verified;
+
+  /// Section title for the business profile editor
+  ///
+  /// In en, this message translates to:
+  /// **'Business profile'**
+  String get businessProfile;
+
+  /// Hint text for the business subcategory field
+  ///
+  /// In en, this message translates to:
+  /// **'Subcategory'**
+  String get subcategory;
+
+  /// Hint text for the cuisine or business type field
+  ///
+  /// In en, this message translates to:
+  /// **'Cuisine or type'**
+  String get cuisineOrType;
+
+  /// Hint text for the price range field
+  ///
+  /// In en, this message translates to:
+  /// **'Price range'**
+  String get priceRange;
+
+  /// Hint text for the latitude coordinate field
+  ///
+  /// In en, this message translates to:
+  /// **'Latitude'**
+  String get latitude;
+
+  /// Hint text for the longitude coordinate field
+  ///
+  /// In en, this message translates to:
+  /// **'Longitude'**
+  String get longitude;
+
+  /// Section title for contact details and discovery settings
+  ///
+  /// In en, this message translates to:
+  /// **'Contact and discovery'**
+  String get contactAndDiscovery;
+
+  /// Hint text for the photo URLs input field
+  ///
+  /// In en, this message translates to:
+  /// **'Photo URLs, comma separated'**
+  String get photoUrlsHint;
+
+  /// Hint text for the amenities input field
+  ///
+  /// In en, this message translates to:
+  /// **'Amenities, comma separated'**
+  String get amenitiesHint;
+
+  /// Hint text for the tags input field
+  ///
+  /// In en, this message translates to:
+  /// **'Tags, comma separated'**
+  String get tagsHint;
+
+  /// Hint text for the WhatsApp contact field
+  ///
+  /// In en, this message translates to:
+  /// **'WhatsApp'**
+  String get whatsapp;
+
+  /// Hint text for the Instagram field
+  ///
+  /// In en, this message translates to:
+  /// **'Instagram'**
+  String get instagram;
+
+  /// Label shown when the business listing is visible
+  ///
+  /// In en, this message translates to:
+  /// **'Listing is visible to clients'**
+  String get listingVisible;
+
+  /// Label shown when the business listing is hidden
+  ///
+  /// In en, this message translates to:
+  /// **'Listing is hidden from discovery'**
+  String get listingHidden;
+
+  /// Section title for the list of bookable services
+  ///
+  /// In en, this message translates to:
+  /// **'Bookable services'**
+  String get bookableServices;
+
+  /// Description under the bookable services section header
+  ///
+  /// In en, this message translates to:
+  /// **'These services are the authoritative booking and coupon pricing source.'**
+  String get bookableServicesDescription;
+
+  /// Placeholder shown when a business has no bookable services
+  ///
+  /// In en, this message translates to:
+  /// **'No bookable services yet. Add at least one so clients can book with real pricing.'**
+  String get noBookableServicesHint;
+
+  /// Section title for the weekly schedule editor
+  ///
+  /// In en, this message translates to:
+  /// **'Weekly availability'**
+  String get weeklyAvailability;
+
+  /// Hint text explaining the time format for the schedule editor
+  ///
+  /// In en, this message translates to:
+  /// **'Use 24-hour time like 09:00 and 18:30. Leave break fields empty if you do not need them.'**
+  String get weeklyAvailabilityHint;
+
+  /// Button label to save all changes in the business editor
+  ///
+  /// In en, this message translates to:
+  /// **'Save Changes'**
+  String get saveChanges;
+
+  /// Label shown for a day that has no opening hours
+  ///
+  /// In en, this message translates to:
+  /// **'Closed all day'**
+  String get closedAllDay;
+
+  /// Hint text for the opening time input field
+  ///
+  /// In en, this message translates to:
+  /// **'Open 09:00'**
+  String get openTimeHint;
+
+  /// Hint text for the closing time input field
+  ///
+  /// In en, this message translates to:
+  /// **'Close 18:00'**
+  String get closeTimeHint;
+
+  /// Label for the breaks section in the schedule editor
+  ///
+  /// In en, this message translates to:
+  /// **'Breaks'**
+  String get breaks;
+
+  /// Button label to add a break period
+  ///
+  /// In en, this message translates to:
+  /// **'Add break'**
+  String get addBreak;
+
+  /// Placeholder shown when a day has no break periods
+  ///
+  /// In en, this message translates to:
+  /// **'No breaks'**
+  String get noBreaks;
+
+  /// Hint text for the break start time input field
+  ///
+  /// In en, this message translates to:
+  /// **'Start'**
+  String get startHint;
+
+  /// Hint text for the break end time input field
+  ///
+  /// In en, this message translates to:
+  /// **'End'**
+  String get endHint;
 }
 
 class _AppLocalizationsDelegate

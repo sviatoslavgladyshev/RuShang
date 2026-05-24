@@ -256,7 +256,7 @@ class _AccountScreenState extends State<AccountScreen> {
               businessLogoUrl = business.image;
             }
           } catch (e) {
-            print('Error fetching business data: $e');
+            debugPrint('Error fetching business data: $e');
           }
         }
       }
@@ -294,7 +294,7 @@ class _AccountScreenState extends State<AccountScreen> {
         }
       }
     } catch (e) {
-      print('Error loading user data: $e');
+      debugPrint('Error loading user data: $e');
       if (mounted && !silent) {
         setState(() {
           _isLoading = false;

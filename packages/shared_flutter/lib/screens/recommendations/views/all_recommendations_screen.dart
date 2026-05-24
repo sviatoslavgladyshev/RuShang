@@ -42,7 +42,7 @@ class _AllRecommendationsScreenState extends State<AllRecommendationsScreen> {
         });
       }
     } catch (e) {
-      print('Error loading recommendations: $e');
+      debugPrint('Error loading recommendations: $e');
       if (mounted) {
         setState(() {
           _error = e.toString();

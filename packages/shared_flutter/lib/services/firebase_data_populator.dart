@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
 
 /// Service to populate Firebase with sample data
@@ -10,7 +11,7 @@ class FirebaseDataPopulator {
     await populateCategories();
     await populateBusinesses();
     await populateOffers();
-    print('✅ All sample data populated successfully!');
+    debugPrint('✅ All sample data populated successfully!');
   }
 
   /// Populate categories collection
@@ -105,7 +106,7 @@ class FirebaseDataPopulator {
       batch.set(docRef, category);
     }
     await batch.commit();
-    print('✅ Categories populated');
+    debugPrint('✅ Categories populated');
   }
 
   /// Populate businesses collection
@@ -275,7 +276,7 @@ class FirebaseDataPopulator {
       batch.set(docRef, business);
     }
     await batch.commit();
-    print('✅ Businesses populated');
+    debugPrint('✅ Businesses populated');
   }
 
   /// Populate offers collection
@@ -316,7 +317,7 @@ class FirebaseDataPopulator {
       batch.set(docRef, offer);
     }
     await batch.commit();
-    print('✅ Offers populated');
+    debugPrint('✅ Offers populated');
   }
 }
 

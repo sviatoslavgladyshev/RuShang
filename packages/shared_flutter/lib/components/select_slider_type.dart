@@ -19,7 +19,6 @@ class SelectTypeSlider extends StatelessWidget {
     final l10n = AppLocalizations.of(context)!;
     return LayoutBuilder(
       builder: (context, constraints) {
-        final halfWidth = (constraints.maxWidth) / 2;
         const double padding = 2.0;
         final double indicatorWidth =
             (constraints.maxWidth / 2) - (padding * 2);
@@ -60,7 +59,7 @@ class SelectTypeSlider extends StatelessWidget {
                       ? Alignment.centerLeft
                       : Alignment.centerRight,
                   child: Container(
-                    margin: EdgeInsets.symmetric(
+                    margin: const EdgeInsets.symmetric(
                         vertical: padding, horizontal: padding),
                     width: indicatorWidth,
                     decoration: BoxDecoration(

@@ -1,8 +1,6 @@
-import 'dart:ui';
 import 'package:flutter/material.dart';
 import 'package:expandly/components/custom_ui.dart';
 import 'package:intl/intl.dart';
-import 'package:expandly/constants.dart';
 import 'package:expandly/l10n/app_localizations.dart';
 import 'package:expandly/services/b2b_offer_service.dart';
 import 'package:expandly/components/network_image_with_loader.dart';
@@ -289,7 +287,7 @@ class ConnectionRequestDetailsScreen extends StatelessWidget {
                     children: [
                       Expanded(
                         child: _ShadcnButton(
-                          label: l10n.reject ?? 'Reject',
+                          label: l10n.reject,
                           onTap: onReject ?? () {},
                           isDestructive: true,
                           isOutline: true,
@@ -298,7 +296,7 @@ class ConnectionRequestDetailsScreen extends StatelessWidget {
                       const SizedBox(width: 12),
                       Expanded(
                         child: _ShadcnButton(
-                          label: l10n.accept ?? 'Accept',
+                          label: l10n.accept,
                           onTap: onAccept ?? () {},
                           isPrimary: true,
                         ),
@@ -368,18 +366,6 @@ class ConnectionRequestDetailsScreen extends StatelessWidget {
                     fontWeight: FontWeight.bold,
                     color: textMain(context),
                   ),
-                ),
-                const SizedBox(height: 4),
-                Row(
-                  children: [
-                    Icon(Icons.location_on,
-                        size: 12, color: textMuted(context)),
-                    const SizedBox(width: 4),
-                    Text(
-                      'Shanghai, China', // Placeholder
-                      style: TextStyle(fontSize: 12, color: textMuted(context)),
-                    ),
-                  ],
                 ),
               ],
             ),

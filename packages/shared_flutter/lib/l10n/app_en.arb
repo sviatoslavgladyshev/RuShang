@@ -727,6 +727,23 @@
   "sendMessage": "Send Message",
   "typeMessage": "Type a message...",
   "startConversation": "Start a conversation",
+  "newMessageFrom": "New message from {name}",
+  "@newMessageFrom": {
+    "description": "Notification title for a new chat message",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "messageRequired": "Write a message before sending.",
+  "@messageRequired": {
+    "description": "Validation message when trying to send an empty chat message"
+  },
+  "failedToOpenChat": "Unable to open chat.",
+  "@failedToOpenChat": {
+    "description": "Error message when a chat cannot be opened"
+  },
   "lastMessage": "Last Message",
   "@lastMessage": {
     "description": "Label for the last message in a conversation"
@@ -889,6 +906,22 @@
   "enterBookingDescription": "Enter booking description or special requests...",
   "submitBooking": "Submit Booking",
   "bookingRequestSent": "Booking request sent successfully!",
+  "partySize": "Party size",
+  "guest": "guest",
+  "guests": "guests",
+  "notes": "Notes",
+  "bookingNotesHint": "Add notes or special requests",
+  "bookingDateHint": "YYYY-MM-DD",
+  "bookingTimeHint": "HH:MM",
+  "selectService": "Select service",
+  "noAvailableTimes": "No available times for this date.",
+  "confirmBooking": "Confirm",
+  "rejectBooking": "Reject",
+  "bookingUpdated": "Booking updated.",
+  "failedToUpdateBooking": "Failed to update booking.",
+  "enterValidBookingDate": "Enter a valid date.",
+  "enterValidBookingTime": "Enter a valid time.",
+  "chooseServiceToSeeTimes": "Choose a service to see available times.",
   "myRecentBookings": "My Recent Bookings",
   "viewAll": "View All",
   "myBookings": "Bookings",
@@ -1038,6 +1071,26 @@
   "emptyWalletHistory": "Empty wallet history",
   "emptyWalletDescription": "Your wallet transaction history will appear here once you make your first transaction.",
   "chargeBalance": "+ Charge Balance",
+  "requestPayment": "Request payment",
+  "paymentRequests": "Payment requests",
+  "paymentRequestAmount": "Amount",
+  "paymentRequestAmountHint": "Enter amount",
+  "submitPaymentRequest": "Submit request",
+  "paymentRequestSubmitted": "Payment request submitted.",
+  "paymentRequestFailed": "Payment request failed. Please try again.",
+  "walletLoadFailed": "Unable to load wallet.",
+  "invalidPaymentAmount": "Enter a valid amount.",
+  "noPaymentRequests": "No payment requests yet.",
+  "approved": "Approved",
+  "requestedOn": "Requested on {date}",
+  "@requestedOn": {
+    "description": "Payment request creation date",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
   "continueShopping": "Continue shopping",
   "checkout": "Checkout",
   "addedToCart": "Added to cart",
@@ -1231,5 +1284,231 @@
   "areYouSure": "Are you sure?",
   "@areYouSure": {
     "description": "Confirmation question"
+  },
+  "noBookableServices": "This business has no bookable services yet.",
+  "@noBookableServices": {
+    "description": "Message shown when a business has no services available for booking"
+  },
+  "invalidQrCodeMessage": "This QR code is not a booking check-in code.",
+  "@invalidQrCodeMessage": {
+    "description": "Error shown when a scanned QR code is not a valid check-in QR code"
+  },
+  "bookingCheckedInSuccess": "Booking checked in successfully.",
+  "@bookingCheckedInSuccess": {
+    "description": "Success message after a booking is checked in"
+  },
+  "chatArchived": "Chat archived",
+  "@chatArchived": {
+    "description": "Confirmation message after archiving a chat"
+  },
+  "failedToArchiveChat": "Failed to archive chat",
+  "@failedToArchiveChat": {
+    "description": "Error message when archiving a chat fails"
+  },
+  "unableToLoadAvailableTimes": "Unable to load available times.",
+  "@unableToLoadAvailableTimes": {
+    "description": "Error message when available booking times cannot be loaded"
+  },
+  "noEligiblePartnerBusinesses": "No eligible partner businesses are available yet.",
+  "@noEligiblePartnerBusinesses": {
+    "description": "Message shown when no partner businesses are available for B2B offers"
+  },
+  "couponApplied": "Coupon {code} applied",
+  "@couponApplied": {
+    "description": "Confirmation message when a coupon is applied",
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "businessMissingId": "This business is missing an id.",
+  "@businessMissingId": {
+    "description": "Error shown when a business record has no id"
+  },
+  "addService": "Add service",
+  "@addService": {
+    "description": "Button label to add a new bookable service"
+  },
+  "editService": "Edit service",
+  "@editService": {
+    "description": "Sheet title when editing an existing bookable service"
+  },
+  "createService": "Create service",
+  "@createService": {
+    "description": "Button label to create a new bookable service"
+  },
+  "saveService": "Save service",
+  "@saveService": {
+    "description": "Button label to save changes to an existing bookable service"
+  },
+  "priceHint": "Price",
+  "@priceHint": {
+    "description": "Hint text for the service price input field"
+  },
+  "durationMinutesHint": "Duration minutes",
+  "@durationMinutesHint": {
+    "description": "Hint text for the service duration input field"
+  },
+  "maxPerSlotHint": "Max per slot",
+  "@maxPerSlotHint": {
+    "description": "Hint text for the max bookings per slot input field"
+  },
+  "pricingModel": "Pricing model",
+  "@pricingModel": {
+    "description": "Label for the pricing model selector"
+  },
+  "perBooking": "Per booking",
+  "@perBooking": {
+    "description": "Pricing model option: fixed price per booking"
+  },
+  "perGuest": "Per guest",
+  "@perGuest": {
+    "description": "Pricing model option: price multiplied by party size"
+  },
+  "requiresApproval": "Requires approval",
+  "@requiresApproval": {
+    "description": "Toggle label for whether a service requires manual approval"
+  },
+  "enterValidServicePrice": "Enter a valid service price.",
+  "@enterValidServicePrice": {
+    "description": "Validation error for an invalid or missing service price"
+  },
+  "enterValidDuration": "Enter a valid duration.",
+  "@enterValidDuration": {
+    "description": "Validation error for an invalid or missing service duration"
+  },
+  "enterValidSlotCapacity": "Enter a valid slot capacity.",
+  "@enterValidSlotCapacity": {
+    "description": "Validation error for an invalid or missing slot capacity"
+  },
+  "manageBusiness": "Manage {name}",
+  "@manageBusiness": {
+    "description": "Title of the business editor sheet",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "manageBusinessSubtitle": "Update your listing details and booking availability from one place.",
+  "@manageBusinessSubtitle": {
+    "description": "Subtitle of the business editor sheet"
+  },
+  "verified": "Verified",
+  "@verified": {
+    "description": "Badge shown when a business is verified"
+  },
+  "businessProfile": "Business profile",
+  "@businessProfile": {
+    "description": "Section title for the business profile editor"
+  },
+  "subcategory": "Subcategory",
+  "@subcategory": {
+    "description": "Hint text for the business subcategory field"
+  },
+  "cuisineOrType": "Cuisine or type",
+  "@cuisineOrType": {
+    "description": "Hint text for the cuisine or business type field"
+  },
+  "priceRange": "Price range",
+  "@priceRange": {
+    "description": "Hint text for the price range field"
+  },
+  "latitude": "Latitude",
+  "@latitude": {
+    "description": "Hint text for the latitude coordinate field"
+  },
+  "longitude": "Longitude",
+  "@longitude": {
+    "description": "Hint text for the longitude coordinate field"
+  },
+  "contactAndDiscovery": "Contact and discovery",
+  "@contactAndDiscovery": {
+    "description": "Section title for contact details and discovery settings"
+  },
+  "photoUrlsHint": "Photo URLs, comma separated",
+  "@photoUrlsHint": {
+    "description": "Hint text for the photo URLs input field"
+  },
+  "amenitiesHint": "Amenities, comma separated",
+  "@amenitiesHint": {
+    "description": "Hint text for the amenities input field"
+  },
+  "tagsHint": "Tags, comma separated",
+  "@tagsHint": {
+    "description": "Hint text for the tags input field"
+  },
+  "whatsapp": "WhatsApp",
+  "@whatsapp": {
+    "description": "Hint text for the WhatsApp contact field"
+  },
+  "instagram": "Instagram",
+  "@instagram": {
+    "description": "Hint text for the Instagram field"
+  },
+  "listingVisible": "Listing is visible to clients",
+  "@listingVisible": {
+    "description": "Label shown when the business listing is visible"
+  },
+  "listingHidden": "Listing is hidden from discovery",
+  "@listingHidden": {
+    "description": "Label shown when the business listing is hidden"
+  },
+  "bookableServices": "Bookable services",
+  "@bookableServices": {
+    "description": "Section title for the list of bookable services"
+  },
+  "bookableServicesDescription": "These services are the authoritative booking and coupon pricing source.",
+  "@bookableServicesDescription": {
+    "description": "Description under the bookable services section header"
+  },
+  "noBookableServicesHint": "No bookable services yet. Add at least one so clients can book with real pricing.",
+  "@noBookableServicesHint": {
+    "description": "Placeholder shown when a business has no bookable services"
+  },
+  "weeklyAvailability": "Weekly availability",
+  "@weeklyAvailability": {
+    "description": "Section title for the weekly schedule editor"
+  },
+  "weeklyAvailabilityHint": "Use 24-hour time like 09:00 and 18:30. Leave break fields empty if you do not need them.",
+  "@weeklyAvailabilityHint": {
+    "description": "Hint text explaining the time format for the schedule editor"
+  },
+  "saveChanges": "Save Changes",
+  "@saveChanges": {
+    "description": "Button label to save all changes in the business editor"
+  },
+  "closedAllDay": "Closed all day",
+  "@closedAllDay": {
+    "description": "Label shown for a day that has no opening hours"
+  },
+  "openTimeHint": "Open 09:00",
+  "@openTimeHint": {
+    "description": "Hint text for the opening time input field"
+  },
+  "closeTimeHint": "Close 18:00",
+  "@closeTimeHint": {
+    "description": "Hint text for the closing time input field"
+  },
+  "breaks": "Breaks",
+  "@breaks": {
+    "description": "Label for the breaks section in the schedule editor"
+  },
+  "addBreak": "Add break",
+  "@addBreak": {
+    "description": "Button label to add a break period"
+  },
+  "noBreaks": "No breaks",
+  "@noBreaks": {
+    "description": "Placeholder shown when a day has no break periods"
+  },
+  "startHint": "Start",
+  "@startHint": {
+    "description": "Hint text for the break start time input field"
+  },
+  "endHint": "End",
+  "@endHint": {
+    "description": "Hint text for the break end time input field"
   }
 }

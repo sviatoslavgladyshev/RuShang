@@ -1318,11 +1318,12 @@ class _AppPullToRefreshState extends State<AppPullToRefresh> {
     try {
       await widget.onRefresh();
     } finally {
-      if (!mounted) return;
-      setState(() {
-        _isRefreshing = false;
-        _dragOffset = 0;
-      });
+      if (mounted) {
+        setState(() {
+          _isRefreshing = false;
+          _dragOffset = 0;
+        });
+      }
     }
   }
 

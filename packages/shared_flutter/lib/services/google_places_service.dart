@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:http/http.dart' as http;
 import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:expandly/core/http_json.dart';
@@ -62,7 +63,7 @@ class GooglePlacesService {
         }
       }
     } catch (e) {
-      print('Error fetching Google Places predictions: $e');
+      debugPrint('Error fetching Google Places predictions: $e');
     }
 
     return [];
@@ -103,7 +104,7 @@ class GooglePlacesService {
         }
       }
     } catch (e) {
-      print('Error fetching place details: $e');
+      debugPrint('Error fetching place details: $e');
     }
 
     return null;

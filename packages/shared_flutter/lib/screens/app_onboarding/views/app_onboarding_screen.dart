@@ -11,7 +11,6 @@ import 'package:expandly/l10n/app_localizations.dart';
 import 'package:expandly/core/colors.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:expandly/models/onbord_model.dart';
-import 'package:expandly/components/shadcn_widgets.dart';
 import 'components/onboarding_content.dart';
 
 class AppOnboardingScreen extends StatefulWidget {
@@ -199,15 +198,12 @@ class _AppOnboardingScreenState extends State<AppOnboardingScreen> {
                       ProductContext.onboardingCompletedKey,
                       true,
                     );
-                    Future.microtask(() {
-                      if (mounted) {
-                        Navigator.pushNamedAndRemoveUntil(
-                          context,
-                          authCheckScreenRoute,
-                          (route) => false,
-                        );
-                      }
-                    });
+                    if (!context.mounted) return;
+                    Navigator.pushNamedAndRemoveUntil(
+                      context,
+                      authCheckScreenRoute,
+                      (route) => false,
+                    );
                   },
                   child: Padding(
                     padding:
@@ -270,15 +266,12 @@ class _AppOnboardingScreenState extends State<AppOnboardingScreen> {
                         ProductContext.onboardingCompletedKey,
                         true,
                       );
-                      Future.microtask(() {
-                        if (mounted) {
-                          Navigator.pushNamedAndRemoveUntil(
-                            context,
-                            authCheckScreenRoute,
-                            (route) => false,
-                          );
-                        }
-                      });
+                      if (!context.mounted) return;
+                      Navigator.pushNamedAndRemoveUntil(
+                        context,
+                        authCheckScreenRoute,
+                        (route) => false,
+                      );
                     }
                   },
                   child: Container(

@@ -27,6 +27,7 @@ class EntryPoint extends StatefulWidget {
   @override
   State<EntryPoint> createState() => _EntryPointState();
 
+  // ignore: library_private_types_in_public_api
   static _EntryPointState? of(BuildContext context) =>
       context.findAncestorStateOfType<_EntryPointState>();
 }
@@ -321,13 +322,9 @@ class _EntryPointState extends State<EntryPoint> {
             if (isOffersTab)
               GestureDetector(
                 onTap: () =>
-                    Navigator.pushNamed(context, createOfferScreenRoute)
-                        .then((_) {
-                  final offerState =
-                      context.findAncestorStateOfType<_EntryPointState>();
-                }),
+                    Navigator.pushNamed(context, createOfferScreenRoute),
                 child: Padding(
-                  padding: EdgeInsets.symmetric(
+                  padding: const EdgeInsets.symmetric(
                     horizontal: defaultPadding / 2,
                     vertical: defaultPadding / 4,
                   ),
@@ -428,167 +425,6 @@ class _EntryPointState extends State<EntryPoint> {
         ),
       ),
     );
-  }
-
-  List<BottomNavigationBarItem> _buildIndividualNavItems(
-    AppLocalizations l10n,
-    SvgPicture Function(String, {Color? color}) svgIcon,
-  ) {
-    return [
-      BottomNavigationBarItem(
-        icon: Padding(
-          padding: const EdgeInsets.only(bottom: 4),
-          child: HugeIcon(
-            icon: HugeIcons.strokeRoundedHome04,
-            size: 22,
-            color: Theme.of(context).brightness == Brightness.dark
-                ? Colors.grey.shade400
-                : Colors.grey.shade600,
-          ),
-        ),
-        activeIcon: const Padding(
-          padding: EdgeInsets.only(bottom: 4),
-          child: HugeIcon(
-              icon: HugeIcons.strokeRoundedHome04,
-              size: 22,
-              color: Colors.white),
-        ),
-        label: l10n.home,
-      ),
-      BottomNavigationBarItem(
-        icon: Padding(
-          padding: const EdgeInsets.only(bottom: 4),
-          child: svgIcon("assets/icons/Search.svg"),
-        ),
-        activeIcon: Padding(
-          padding: const EdgeInsets.only(bottom: 4),
-          child: svgIcon("assets/icons/Search.svg", color: Colors.white),
-        ),
-        label: l10n.search,
-      ),
-      BottomNavigationBarItem(
-        icon: Padding(
-          padding: const EdgeInsets.only(bottom: 4),
-          child: HugeIcon(
-              icon: HugeIcons.strokeRoundedNotebook,
-              size: 20,
-              color: Theme.of(context).brightness == Brightness.dark
-                  ? Colors.grey.shade400
-                  : Colors.grey.shade600),
-        ),
-        activeIcon: const Padding(
-          padding: EdgeInsets.only(bottom: 4),
-          child: HugeIcon(
-              icon: HugeIcons.strokeRoundedNotebook,
-              size: 20,
-              color: Colors.white),
-        ),
-        label: l10n.myBookings,
-      ),
-      BottomNavigationBarItem(
-        icon: Padding(
-          padding: const EdgeInsets.only(bottom: 4),
-          child: HugeIcon(
-              icon: HugeIcons.strokeRoundedUserCircle,
-              size: 20,
-              color: Theme.of(context).brightness == Brightness.dark
-                  ? Colors.grey.shade400
-                  : Colors.grey.shade600),
-        ),
-        activeIcon: const Padding(
-          padding: EdgeInsets.only(bottom: 4),
-          child: HugeIcon(
-              icon: HugeIcons.strokeRoundedUserCircle,
-              size: 20,
-              color: Colors.white),
-        ),
-        label: l10n.profile,
-      ),
-    ];
-  }
-
-  List<BottomNavigationBarItem> _buildBusinessNavItems(
-    AppLocalizations l10n,
-    SvgPicture Function(String, {Color? color}) svgIcon,
-  ) {
-    return [
-      BottomNavigationBarItem(
-        icon: Padding(
-          padding: const EdgeInsets.only(bottom: 4),
-          child: HugeIcon(
-              icon: HugeIcons.strokeRoundedHome04,
-              size: 22,
-              color: Theme.of(context).brightness == Brightness.dark
-                  ? Colors.grey.shade400.withValues(alpha: 0.3)
-                  : Colors.grey.shade600.withValues(alpha: 1)),
-        ),
-        activeIcon: const Padding(
-          padding: EdgeInsets.only(bottom: 4),
-          child: HugeIcon(
-              icon: HugeIcons.strokeRoundedHome04,
-              size: 22,
-              color: Colors.white),
-        ),
-        label: l10n.home,
-      ),
-      BottomNavigationBarItem(
-        icon: Padding(
-          padding: const EdgeInsets.only(bottom: 4),
-          child: HugeIcon(
-              icon: HugeIcons.strokeRoundedNotebook,
-              size: 22,
-              color: Theme.of(context).brightness == Brightness.dark
-                  ? Colors.grey.shade400.withValues(alpha: 0.3)
-                  : Colors.grey.shade600.withValues(alpha: 1)),
-        ),
-        activeIcon: const Padding(
-          padding: EdgeInsets.only(bottom: 4),
-          child: HugeIcon(
-              icon: HugeIcons.strokeRoundedNotebook,
-              size: 22,
-              color: Colors.white),
-        ),
-        label: l10n.myBookings,
-      ),
-      BottomNavigationBarItem(
-        icon: Padding(
-          padding: const EdgeInsets.only(bottom: 4),
-          child: HugeIcon(
-              icon: HugeIcons.strokeRoundedBriefcase01,
-              size: 22,
-              color: Theme.of(context).brightness == Brightness.dark
-                  ? Colors.grey.shade400
-                  : Colors.grey.shade600),
-        ),
-        activeIcon: const Padding(
-          padding: EdgeInsets.only(bottom: 4),
-          child: HugeIcon(
-              icon: HugeIcons.strokeRoundedBriefcase01,
-              size: 22,
-              color: Colors.white),
-        ),
-        label: l10n.business,
-      ),
-      BottomNavigationBarItem(
-        icon: Padding(
-          padding: const EdgeInsets.only(bottom: 4),
-          child: HugeIcon(
-              icon: HugeIcons.strokeRoundedUserCircle,
-              size: 22,
-              color: Theme.of(context).brightness == Brightness.dark
-                  ? Colors.grey.shade400.withValues(alpha: 0.3)
-                  : Colors.grey.shade600.withValues(alpha: 1)),
-        ),
-        activeIcon: const Padding(
-          padding: EdgeInsets.only(bottom: 4),
-          child: HugeIcon(
-              icon: HugeIcons.strokeRoundedUserCircle,
-              size: 22,
-              color: Colors.white),
-        ),
-        label: l10n.profile,
-      ),
-    ];
   }
 
   List<Widget> _buildIndividualShadcnItems(

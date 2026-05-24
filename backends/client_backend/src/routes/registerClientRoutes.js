@@ -44,7 +44,11 @@ const {
   generateAvailableSlots,
 } = availabilityDomain;
 const {buildFavoriteId, serializeFavorite} = favoritesDomain;
-const {createNotification} = notificationsDomain;
+const {
+  createNotification,
+  createBookingRequestReceivedNotification,
+  createChatMessageNotification,
+} = notificationsDomain;
 const {rankBusinessesForUser} = recommendationsDomain;
 const {normalizeBoolean, normalizeNumber, normalizeString} = helpers;
 
@@ -160,6 +164,33 @@ function registerClientRoutes(app) {
         unreadNotifications: unreadNotifications.size,
       },
     });
+  }));
+
+  app.post('/client/notifications/chat-message', asyncHandler(async (req, res) => {
+    const recipientId = normalizeString(req.body.recipientId, {max: 120});
+    const chatId = normalizeString(req.body.chatId, {max: 240});
+    const messageId = normalizeString(req.body.messageId, {max: 120});
+    const senderId = normalizeString(req.body.senderId, {max: 120});
+    const title = normalizeString(req.body.title, {max: 140});
+    const body = normalizeString(req.body.body, {max: 1000});
+
+    if (!recipientId || !chatId || !messageId || !senderId || !title || !body) {
+      throw createError(400, 'missing-field', 'recipientId, chatId, messageId, senderId, title, and body are required');
+    }
+    if (senderId !== req.user.uid) {
+      throw createError(403, 'invalid-sender', 'senderId must match the authenticated user');
+    }
+
+    const notificationId = await createChatMessageNotification({
+      recipientId,
+      chatId,
+      messageId,
+      senderId,
+      title,
+      body,
+    });
+
+    res.status(201).json({success: true, data: {id: notificationId}});
   }));
 
   app.get('/client/recommendations', asyncHandler(async (req, res) => {
@@ -437,12 +468,12 @@ function registerClientRoutes(app) {
       responsePayload = payload;
     });
 
-    await createNotification({
-      recipientId: business.ownerId,
+    await createBookingRequestReceivedNotification({
+      businessOwnerId: business.ownerId,
+      bookingId: bookingRef.id,
+      businessId: business.id,
       title: 'New booking request',
       body: `${responsePayload.clientName} requested a booking at ${responsePayload.bookingDate} ${responsePayload.bookingTime}`,
-      type: 'booking_created',
-      data: {bookingId: bookingRef.id, businessId: business.id},
     });
 
     res.status(201).json({

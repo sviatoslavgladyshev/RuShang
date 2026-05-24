@@ -9,7 +9,6 @@ import 'package:expandly/main.dart';
 import 'package:expandly/l10n/app_localizations.dart';
 import 'package:expandly/core/colors.dart';
 import 'package:expandly/models/onbord_model.dart';
-import 'package:expandly/components/shadcn_widgets.dart';
 import 'components/onboarding_content.dart';
 
 class OnboardingScreen extends StatefulWidget {
@@ -191,12 +190,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                     if (shouldBypassDevPreviewActions()) {
                       return;
                     }
-
-                    Future.microtask(() {
-                      if (mounted) {
-                        Navigator.pushNamed(context, signUpScreenRoute);
-                      }
-                    });
+                    Navigator.pushNamed(context, signUpScreenRoute);
                   },
                   child: Padding(
                     padding:
@@ -254,11 +248,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                         return;
                       }
 
-                      Future.microtask(() {
-                        if (mounted) {
-                          Navigator.pushNamed(context, signUpScreenRoute);
-                        }
-                      });
+                      Navigator.pushNamed(context, signUpScreenRoute);
                     }
                   },
                   child: Container(

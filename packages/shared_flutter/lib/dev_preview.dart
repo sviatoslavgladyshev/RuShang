@@ -43,6 +43,7 @@ import 'package:expandly/route/route_constants.dart';
 /// - `true`: always enable preview mode.
 /// - `false`: always disable preview mode, even if a code-side target is set.
 /// - `null`: auto-enable only when a code-side target or component is set.
+// ignore: unnecessary_nullable_for_final_variable_declarations
 const bool? devPreviewEnabledInCode = true;
 
 /// Code-side screen/model selector. Matches preview title or route in the dev
@@ -52,6 +53,7 @@ const bool? devPreviewEnabledInCode = true;
 /// - 'My Businesses'
 /// - 'Verification Code Input' if registered as a component below
 /// - myBusinessesScreenRoute
+// ignore: unnecessary_nullable_for_final_variable_declarations
 const String? devPreviewName = 'Home (Business)';
 
 /// Code-side direct route override. Prefer [devPreviewName] for screens that
@@ -66,6 +68,7 @@ const String? devPreviewRouteFromCode = null;
 /// - 'zh'
 ///
 /// Leave empty to use the saved or device locale.
+// ignore: unnecessary_nullable_for_final_variable_declarations
 const String? devPreviewLanguageCode = 'ru';
 
 /// Optional code-side preview args as query string.
@@ -73,6 +76,7 @@ const String? devPreviewLanguageCode = 'ru';
 /// Example:
 /// - 'step=2&mock=true'
 /// - 'tab=offers&status=pending'
+// ignore: unnecessary_nullable_for_final_variable_declarations
 const String? devPreviewArgsFromCode = 'step=2&mock=true';
 
 /// Enable the custom component preview entry below.

@@ -33,7 +33,7 @@ class _OnSaleScreenState extends State<OnSaleScreen> {
         });
       }
     } catch (e) {
-      print('Error loading businesses: $e');
+      debugPrint('Error loading businesses: $e');
       if (mounted) {
         setState(() {
           _isLoading = false;

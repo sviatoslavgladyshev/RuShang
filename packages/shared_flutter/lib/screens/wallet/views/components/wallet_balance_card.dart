@@ -1,6 +1,7 @@
-import 'package:flutter/material.dart';
 import 'package:expandly/components/shadcn_widgets.dart';
 import 'package:expandly/l10n/app_localizations.dart';
+import 'package:flutter/widgets.dart';
+import 'package:intl/intl.dart';
 
 import '../../../../constants.dart';
 
@@ -8,14 +9,22 @@ class WalletBalanceCard extends StatelessWidget {
   const WalletBalanceCard({
     super.key,
     required this.balance,
-    required this.onTabChargeBalance,
+    required this.currency,
+    required this.onTapRequestPayment,
   });
 
   final double balance;
-  final VoidCallback onTabChargeBalance;
+  final String currency;
+  final VoidCallback onTapRequestPayment;
 
   @override
   Widget build(BuildContext context) {
+    final locale = Localizations.localeOf(context).toString();
+    final formattedBalance = NumberFormat.simpleCurrency(
+      locale: locale,
+      name: currency,
+    ).format(balance);
+
     return AspectRatio(
       aspectRatio: 2,
       child: Column(
@@ -43,19 +52,20 @@ class WalletBalanceCard extends StatelessWidget {
                   ),
                   const SizedBox(height: defaultPadding / 2),
                   Text(
-                    "\$${balance.toStringAsFixed(2)}",
-                    style: Theme.of(context)
-                        .textTheme
-                        .headlineSmall!
-                        .copyWith(color: Colors.white),
+                    formattedBalance,
+                    style: const TextStyle(
+                      color: whiteColor,
+                      fontSize: 24,
+                      fontWeight: FontWeight.w700,
+                    ),
                   )
                 ],
               ),
             ),
           ),
           ShadcnPrimaryButton(
-            onPressed: onTabChargeBalance,
-            child: Text(AppLocalizations.of(context)!.chargeBalance),
+            onPressed: onTapRequestPayment,
+            child: Text(AppLocalizations.of(context)!.requestPayment),
           )
         ],
       ),

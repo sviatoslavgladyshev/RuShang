@@ -7,7 +7,8 @@
     "node": "20"
   },
   "scripts": {
-    "start": "node src/index.js"
+    "start": "RUSHANG_LOCAL_AUTH_DISABLED=true PORT=5001 node src/index.js",
+    "start:firebase": "node src/index.js"
   },
   "dependencies": {
     "@rushang/shared-backend-core": "file:./shared_backend_core",

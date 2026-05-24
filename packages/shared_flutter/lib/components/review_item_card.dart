@@ -99,8 +99,8 @@ class _ReviewItemCardState extends State<ReviewItemCard> {
         });
       }
     } catch (e, stackTrace) {
-      print('Review translation error: $e');
-      print('Stack trace: $stackTrace');
+      debugPrint('Review translation error: $e');
+      debugPrint('Stack trace: $stackTrace');
       
       if (mounted) {
         setState(() {

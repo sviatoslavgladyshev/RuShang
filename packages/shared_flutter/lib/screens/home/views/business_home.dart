@@ -238,7 +238,7 @@ class BusinessHomeScreen extends StatelessWidget {
                             child: Row(
                               mainAxisSize: MainAxisSize.min,
                               children: [
-                                HugeIcon(
+                                const HugeIcon(
                                   icon: HugeIcons.strokeRoundedImageAdd01,
                                   size: 15,
                                 ),

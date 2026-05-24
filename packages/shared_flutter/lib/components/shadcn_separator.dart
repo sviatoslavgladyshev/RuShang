@@ -15,12 +15,14 @@ class ShadSeparator extends StatelessWidget {
   });
 
   factory ShadSeparator.horizontal({
+    Key? key,
     double thickness = 2,
     EdgeInsetsGeometry margin = EdgeInsets.zero,
     BorderRadiusGeometry radius = const BorderRadius.all(Radius.circular(0)),
     Color? color,
   }) {
     return ShadSeparator._internal(
+      key: key,
       thickness: thickness,
       margin: margin,
       radius: radius,

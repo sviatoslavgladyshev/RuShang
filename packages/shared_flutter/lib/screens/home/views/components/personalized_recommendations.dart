@@ -217,35 +217,13 @@ class _PersonalizedRecommendationsState
         });
       }
     } catch (e) {
-      print('Error loading recommendations: $e');
+      debugPrint('Error loading recommendations: $e');
       if (mounted) {
         setState(() => _isLoading = false);
       }
     }
   }
 
-  String _getReasonText(AppLocalizations l10n, String reason) {
-    switch (reason) {
-      case 'matches_preferences':
-        return l10n.matchesYourPreferences;
-      case 'highly_rated':
-        return l10n.highlyRated;
-      case 'popular':
-        return l10n.popular;
-      case 'nearby':
-        return l10n.nearYou;
-      case 'in_your_area':
-        return l10n.inYourArea;
-      case 'featured':
-        return l10n.featured;
-      case 'new':
-        return l10n.newBusiness;
-      case 'has_offers':
-        return l10n.hasOffers;
-      default:
-        return reason;
-    }
-  }
 
   @override
   Widget build(BuildContext context) {
@@ -538,7 +516,7 @@ class _TrendingSectionState extends State<TrendingSection> {
         });
       }
     } catch (e) {
-      print('Error loading trending: $e');
+      debugPrint('Error loading trending: $e');
       if (mounted) {
         setState(() => _isLoading = false);
       }
@@ -627,7 +605,7 @@ class RelatedBusinessesVerticalCarousel extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
-    final allItems = _mockRelatedBusinesses;
+    const allItems = _mockRelatedBusinesses;
     final related = category == null || category!.trim().isEmpty
         ? allItems.take(6).toList()
         : allItems
@@ -959,7 +937,7 @@ class _B2BPartnerRecommendationsState extends State<B2BPartnerRecommendations> {
         });
       }
     } catch (e) {
-      print('Error loading B2B partners: $e');
+      debugPrint('Error loading B2B partners: $e');
       if (mounted) {
         setState(() => _isLoading = false);
       }

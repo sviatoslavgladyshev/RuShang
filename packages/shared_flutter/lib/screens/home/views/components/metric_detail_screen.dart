@@ -79,13 +79,16 @@ class _MetricDetailScreenState extends State<MetricDetailScreen> {
     }
 
     final now = DateTime.now();
-    if (timeframe == '24h')
+    if (timeframe == '24h') {
       return List.generate(24, (i) => now.subtract(Duration(hours: 23 - i)));
-    if (timeframe == '7d')
+    }
+    if (timeframe == '7d') {
       return List.generate(
           12, (i) => now.subtract(Duration(days: (12 - 1 - i) * 7)));
-    if (timeframe == '30d')
+    }
+    if (timeframe == '30d') {
       return List.generate(30, (i) => now.subtract(Duration(days: 29 - i)));
+    }
     return List.generate(90, (i) => now.subtract(Duration(days: 89 - i)));
   }
 

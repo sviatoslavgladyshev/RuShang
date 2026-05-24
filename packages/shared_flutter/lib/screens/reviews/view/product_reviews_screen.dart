@@ -42,7 +42,7 @@ class _ProductReviewsScreenState extends State<ProductReviewsScreen> {
         });
       }
     } catch (e) {
-      print('Error loading reviews: $e');
+      debugPrint('Error loading reviews: $e');
       if (mounted) {
         setState(() {
           _isLoading = false;

@@ -8,7 +8,6 @@ import 'package:expandly/constants.dart';
 import 'package:expandly/l10n/app_localizations.dart';
 import 'package:expandly/screens/product/views/product_returns_screen.dart';
 import 'package:expandly/screens/messages/views/start_chat_screen.dart';
-import 'package:expandly/screens/b2b/views/create_b2b_offer_screen.dart';
 import 'package:expandly/screens/booking/views/booking_screen.dart';
 import 'package:expandly/utils/account_type_manager.dart';
 import 'package:expandly/services/business_service.dart';
@@ -102,7 +101,7 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
         _cachedBusinessId = widget.businessId;
       }
     } catch (e) {
-      print('Error loading business: $e');
+      debugPrint('Error loading business: $e');
       if (mounted) {
         setState(() {
           _business = _buildMockBusiness(widget.businessId!);
@@ -198,7 +197,7 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
         });
       }
     } catch (e) {
-      print('Error loading user business: $e');
+      debugPrint('Error loading user business: $e');
     }
   }
 
@@ -362,7 +361,7 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
                         businessId,
                         senderBusinessId: _userBusinessId,
                       );
-                      if (chat != null && mounted) {
+                      if (chat != null && context.mounted) {
                         Navigator.push(
                           context,
                           createCustomPageRoute(

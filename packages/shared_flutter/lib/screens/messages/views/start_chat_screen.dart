@@ -1,24 +1,15 @@
-import 'package:flutter/material.dart';
-import 'package:expandly/route/custom_page_route.dart';
+import 'package:expandly/components/custom_ui.dart';
 import 'package:expandly/components/shadcn_widgets.dart';
-import 'package:expandly/components/app_toast.dart';
 import 'package:expandly/constants.dart';
 import 'package:expandly/l10n/app_localizations.dart';
 import 'package:expandly/screens/messages/views/chat_screen.dart';
 import 'package:expandly/services/chat_service.dart';
-import 'package:expandly/components/custom_ui.dart';
+import 'package:expandly/services/user_service.dart';
+import 'package:flutter/services.dart';
+import 'package:flutter/widgets.dart';
+import 'package:hugeicons/hugeicons.dart';
 
-/// Screen to start a new chat with a business
-/// Supports both user-to-business and B2B chats
 class StartChatScreen extends StatefulWidget {
-  final String businessId;
-  final String businessName;
-  final String? businessImage;
-  final String businessOwnerId;
-  final bool isB2B;
-  final String? senderBusinessId;
-  final String? senderBusinessName;
-
   const StartChatScreen({
     super.key,
     required this.businessId,
@@ -30,6 +21,14 @@ class StartChatScreen extends StatefulWidget {
     this.senderBusinessName,
   });
 
+  final String businessId;
+  final String businessName;
+  final String? businessImage;
+  final String businessOwnerId;
+  final bool isB2B;
+  final String? senderBusinessId;
+  final String? senderBusinessName;
+
   @override
   State<StartChatScreen> createState() => _StartChatScreenState();
 }
@@ -37,6 +36,14 @@ class StartChatScreen extends StatefulWidget {
 class _StartChatScreenState extends State<StartChatScreen> {
   final TextEditingController _messageController = TextEditingController();
   bool _isLoading = false;
+  String? _errorMessage;
+  String? _senderName;
+
+  @override
+  void initState() {
+    super.initState();
+    _loadSenderName();
+  }
 
   @override
   void dispose() {
@@ -44,36 +51,62 @@ class _StartChatScreenState extends State<StartChatScreen> {
     super.dispose();
   }
 
-  Future<void> _startChat() async {
-    final message = _messageController.text.trim();
-    if (message.isEmpty) return;
+  Future<void> _loadSenderName() async {
+    final data = await UserService.getUserData();
+    final name =
+        data?['businessName'] as String? ?? data?['firstName'] as String?;
+    if (mounted) {
+      setState(() => _senderName = name);
+    }
+  }
 
-    setState(() => _isLoading = true);
+  Future<void> _startChat() async {
+    final l10n = AppLocalizations.of(context)!;
+    final message = _messageController.text.trim();
+    if (message.isEmpty) {
+      setState(() => _errorMessage = l10n.messageRequired);
+      return;
+    }
+
+    setState(() {
+      _isLoading = true;
+      _errorMessage = null;
+    });
 
     try {
-      // Use backend API to get or create chat
-      final chat = await ChatService.getOrCreateChat(widget.businessId, senderBusinessId: widget.senderBusinessId);
-      if (chat == null) throw Exception('Failed to create or get chat');
-
-      // Send the first message
-      await ChatService.sendMessage(chat.id, message);
-
-      if (mounted) {
-        Navigator.pushReplacement(
-          context,
-          createCustomPageRoute(child: ChatScreen(
-              chatId: chat.id,
-              otherName: widget.businessName,
-              otherImage: widget.businessImage,
-              otherId: widget.businessId,
-              isBusiness: widget.isB2B,
-            ),
-          ),
-        );
+      final chat = await ChatService.getOrCreateChat(
+        widget.businessId,
+        senderBusinessId: widget.senderBusinessId,
+      );
+      if (chat == null) {
+        throw StateError(l10n.failedToOpenChat);
       }
-    } catch (e) {
+
+      final senderName = _senderName?.trim().isNotEmpty == true
+          ? _senderName!.trim()
+          : l10n.messages;
+      await ChatService.sendMessage(
+        chat.id,
+        message,
+        notificationTitle: l10n.newMessageFrom(senderName),
+        notificationBody: message,
+      );
+
+      if (!mounted) return;
+      Navigator.of(context).pushReplacement(
+        PageRouteBuilder<void>(
+          pageBuilder: (_, __, ___) => ChatScreen(
+            chatId: chat.id,
+            otherName: widget.businessName,
+            otherImage: widget.businessImage,
+            otherId: widget.businessId,
+            isBusiness: true,
+          ),
+        ),
+      );
+    } catch (_) {
       if (mounted) {
-        AppToast.show(context, message: 'Error: $e');
+        setState(() => _errorMessage = l10n.failedToOpenChat);
       }
     } finally {
       if (mounted) {
@@ -91,37 +124,17 @@ class _StartChatScreenState extends State<StartChatScreen> {
         showBackButton: true,
         title: Text(l10n.newMessage),
       ),
+      useSafeArea: true,
       body: Padding(
         padding: const EdgeInsets.all(defaultPadding),
         child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
+          crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            // Business Info
-            Container(
-              padding: const EdgeInsets.all(defaultPadding),
-              decoration: BoxDecoration(
-                color: Colors.grey[100],
-                borderRadius: BorderRadius.circular(12),
-              ),
+            AppCard(
+              boxShadow: const [],
               child: Row(
                 children: [
-                  CircleAvatar(
-                    radius: 28,
-                    backgroundImage: widget.businessImage != null
-                        ? NetworkImage(widget.businessImage!)
-                        : null,
-                    child: widget.businessImage == null
-                        ? Text(
-                            widget.businessName.isNotEmpty
-                                ? widget.businessName[0].toUpperCase()
-                                : '?',
-                            style: const TextStyle(
-                              fontSize: 20,
-                              fontWeight: FontWeight.bold,
-                            ),
-                          )
-                        : null,
-                  ),
+                  _BusinessAvatar(imageUrl: widget.businessImage),
                   const SizedBox(width: defaultPadding),
                   Expanded(
                     child: Column(
@@ -129,17 +142,20 @@ class _StartChatScreenState extends State<StartChatScreen> {
                       children: [
                         Text(
                           widget.businessName,
-                          style:
-                              Theme.of(context).textTheme.titleMedium?.copyWith(
-                                    fontWeight: FontWeight.bold,
-                                  ),
+                          style: const TextStyle(
+                            color: blackColor,
+                            fontSize: 16,
+                            fontWeight: FontWeight.w800,
+                          ),
                         ),
+                        const SizedBox(height: 4),
                         Text(
                           l10n.sendingMessageTo,
-                          style:
-                              Theme.of(context).textTheme.bodySmall?.copyWith(
-                                    color: Colors.grey[600],
-                                  ),
+                          style: const TextStyle(
+                            color: blackColor60,
+                            fontSize: 13,
+                            fontWeight: FontWeight.w500,
+                          ),
                         ),
                       ],
                     ),
@@ -147,42 +163,40 @@ class _StartChatScreenState extends State<StartChatScreen> {
                 ],
               ),
             ),
-            const SizedBox(height: defaultPadding * 2),
-
-            // Message Input
+            const SizedBox(height: defaultPadding),
             Text(
               l10n.yourMessage,
-              style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                    fontWeight: FontWeight.bold,
-                  ),
+              style: const TextStyle(
+                color: blackColor,
+                fontSize: 14,
+                fontWeight: FontWeight.w800,
+              ),
             ),
-            const SizedBox(height: defaultPadding),
+            const SizedBox(height: defaultPadding / 2),
             AppTextField(
               controller: _messageController,
               maxLines: 5,
               textCapitalization: TextCapitalization.sentences,
               hintText: l10n.writeYourMessage,
+              enabled: !_isLoading,
             ),
-            const Spacer(),
-
-            // Send Button
-            SizedBox(
-              width: double.infinity,
-              height: 50,
-              child: ShadcnPrimaryButton(
-                onPressed: _isLoading ? null : _startChat,
-                child: _isLoading
-                    ? const AppSpinner(size: 5)
-                    : Text(
-                        l10n.sendMessage,
-                        style: const TextStyle(
-                          fontSize: 16,
-                          fontWeight: FontWeight.bold,
-                        ),
-                      ),
+            if (_errorMessage != null) ...[
+              const SizedBox(height: defaultPadding / 2),
+              Text(
+                _errorMessage!,
+                style: const TextStyle(
+                  color: errorColor,
+                  fontSize: 12,
+                  fontWeight: FontWeight.w600,
+                ),
               ),
+            ],
+            const Spacer(),
+            ShadcnPrimaryButton(
+              onPressed: _isLoading ? null : _startChat,
+              loading: _isLoading,
+              child: Text(l10n.sendMessage),
             ),
-            SizedBox(height: MediaQuery.of(context).padding.bottom),
           ],
         ),
       ),
@@ -190,3 +204,38 @@ class _StartChatScreenState extends State<StartChatScreen> {
   }
 }
 
+class _BusinessAvatar extends StatelessWidget {
+  const _BusinessAvatar({required this.imageUrl});
+
+  final String? imageUrl;
+
+  @override
+  Widget build(BuildContext context) {
+    return ClipOval(
+      child: Container(
+        width: 56,
+        height: 56,
+        color: lightGreyColor,
+        child: imageUrl == null || imageUrl!.isEmpty
+            ? const Center(
+                child: HugeIcon(
+                  icon: HugeIcons.strokeRoundedStore03,
+                  color: blackColor60,
+                  size: 28,
+                ),
+              )
+            : Image.network(
+                imageUrl!,
+                fit: BoxFit.cover,
+                errorBuilder: (_, __, ___) => const Center(
+                  child: HugeIcon(
+                    icon: HugeIcons.strokeRoundedStore03,
+                    color: blackColor60,
+                    size: 28,
+                  ),
+                ),
+              ),
+      ),
+    );
+  }
+}

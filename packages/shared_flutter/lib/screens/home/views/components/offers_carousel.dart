@@ -78,7 +78,7 @@ class _OffersCarouselState extends State<OffersCarousel> {
         });
       }
     } catch (e) {
-      print('Error loading offers: $e');
+      debugPrint('Error loading offers: $e');
       if (mounted) {
         setState(() {
           _isLoading = false;
@@ -138,7 +138,7 @@ class _OffersCarouselState extends State<OffersCarousel> {
     if (_isLoading) {
       return AspectRatio(
         aspectRatio: aspectRatio,
-        child: Center(child: AppSpinner()),
+        child: const Center(child: AppSpinner()),
       );
     }
 

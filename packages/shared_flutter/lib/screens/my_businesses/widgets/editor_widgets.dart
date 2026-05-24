@@ -57,7 +57,7 @@ class _ScheduleEditorCard extends StatelessWidget {
             children: [
               Expanded(
                 child: Text(
-                  _weekdayLabel(draft.weekday),
+                  _weekdayLabel(draft.weekday, context),
                   style: Theme.of(context).textTheme.titleSmall,
                 ),
               ),
@@ -73,7 +73,7 @@ class _ScheduleEditorCard extends StatelessWidget {
           const SizedBox(height: 12),
           if (!draft.isOpen)
             Text(
-              'Closed all day',
+              AppLocalizations.of(context)!.closedAllDay,
               style: Theme.of(context).textTheme.bodyMedium,
             )
           else ...[
@@ -82,14 +82,14 @@ class _ScheduleEditorCard extends StatelessWidget {
                 Expanded(
                   child: AppTextFormField(
                     controller: draft.openTimeController,
-                    hintText: 'Open 09:00',
+                    hintText: AppLocalizations.of(context)!.openTimeHint,
                   ),
                 ),
                 const SizedBox(width: 12),
                 Expanded(
                   child: AppTextFormField(
                     controller: draft.closeTimeController,
-                    hintText: 'Close 18:00',
+                    hintText: AppLocalizations.of(context)!.closeTimeHint,
                   ),
                 ),
               ],
@@ -99,7 +99,7 @@ class _ScheduleEditorCard extends StatelessWidget {
               children: [
                 Expanded(
                   child: Text(
-                    'Breaks',
+                    AppLocalizations.of(context)!.breaks,
                     style: Theme.of(context).textTheme.bodySmall,
                   ),
                 ),
@@ -111,13 +111,13 @@ class _ScheduleEditorCard extends StatelessWidget {
                     ));
                     onChanged();
                   },
-                  child: const Text('Add break'),
+                  child: Text(AppLocalizations.of(context)!.addBreak),
                 ),
               ],
             ),
             if (draft.breaks.isEmpty)
               Text(
-                'No breaks',
+                AppLocalizations.of(context)!.noBreaks,
                 style: Theme.of(context).textTheme.bodyMedium,
               )
             else
@@ -128,14 +128,14 @@ class _ScheduleEditorCard extends StatelessWidget {
                     Expanded(
                       child: AppTextFormField(
                         controller: draft.breaks[index].startController,
-                        hintText: 'Start',
+                        hintText: AppLocalizations.of(context)!.startHint,
                       ),
                     ),
                     const SizedBox(width: 12),
                     Expanded(
                       child: AppTextFormField(
                         controller: draft.breaks[index].endController,
-                        hintText: 'End',
+                        hintText: AppLocalizations.of(context)!.endHint,
                       ),
                     ),
                     const SizedBox(width: 8),
@@ -144,7 +144,11 @@ class _ScheduleEditorCard extends StatelessWidget {
                         draft.breaks.removeAt(index).dispose();
                         onChanged();
                       },
-                      icon: const Icon(Icons.close, size: 18),
+                      icon: HugeIcon(
+                        icon: HugeIcons.strokeRoundedCancel01,
+                        size: 18,
+                        color: Theme.of(context).colorScheme.onSurface,
+                      ),
                     ),
                   ],
                 ),
@@ -156,22 +160,23 @@ class _ScheduleEditorCard extends StatelessWidget {
   }
 }
 
-String _weekdayLabel(int weekday) {
+String _weekdayLabel(int weekday, BuildContext context) {
+  final l10n = AppLocalizations.of(context)!;
   switch (weekday) {
     case 1:
-      return 'Monday';
+      return l10n.monday;
     case 2:
-      return 'Tuesday';
+      return l10n.tuesday;
     case 3:
-      return 'Wednesday';
+      return l10n.wednesday;
     case 4:
-      return 'Thursday';
+      return l10n.thursday;
     case 5:
-      return 'Friday';
+      return l10n.friday;
     case 6:
-      return 'Saturday';
+      return l10n.saturday;
     case 7:
     default:
-      return 'Sunday';
+      return l10n.sunday;
   }
 }

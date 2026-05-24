@@ -76,7 +76,7 @@ class _MyOffersScreenState extends State<MyOffersScreen> {
     if (senderBusinessId == null || _candidateBusinesses.isEmpty) {
       AppToast.show(
         context,
-        message: 'No eligible partner businesses are available yet.',
+        message: AppLocalizations.of(context)!.noEligiblePartnerBusinesses,
       );
       return;
     }
@@ -139,9 +139,9 @@ class _MyOffersScreenState extends State<MyOffersScreen> {
                     style: Theme.of(context).textTheme.bodySmall),
                 const SizedBox(height: 6),
                 if (selectedTarget == null)
-                  AppCard(
-                    padding: const EdgeInsets.all(defaultPadding),
-                    child: const Text('No eligible businesses'),
+                  const AppCard(
+                    padding: EdgeInsets.all(defaultPadding),
+                    child: Text('No eligible businesses'),
                   )
                 else
                   AppPopupMenu<String>(
@@ -230,6 +230,7 @@ class _MyOffersScreenState extends State<MyOffersScreen> {
                               }
                             } catch (error) {
                               setModalState(() => isSubmitting = false);
+                              if (!context.mounted) return;
                               AppToast.show(
                                 context,
                                 message: error.toString(),
@@ -549,6 +550,7 @@ class _MyOffersScreenState extends State<MyOffersScreen> {
                           Navigator.pop(context, true);
                         }
                       } catch (error) {
+                        if (!context.mounted) return;
                         AppToast.showError(context, error);
                       }
                     },
